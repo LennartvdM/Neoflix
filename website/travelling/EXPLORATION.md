@@ -7,8 +7,6 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **Words with the picture moving behind them, briefly** (278, at 927 by 640; there before that round too): "Explain what you do." for half a second when somebody goes on, back and on again quickly
-  (`travelling-words.mjs --only 17`), and "The people in it." for 0.2 s on the way from the first question to the second (`--only 19`).
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
@@ -64,6 +62,12 @@ first, or it is done twice. No check should depend on what the words are or how 
   /publications). This branch has not been merged with it.
 
 ## Rounds
+
+### 279 · Two moments with the picture behind the words (2026-12-27)
+
+Both left over from 278, caught frame by frame at a quarter of the speed. **Back from "On film":** the words went along with their room while the recording came to the front past them. They go at once now (`swift`),
+as they always did upright. **Into "The first look" (Leiden and Melbourne):** whoever wheels the screen in goes off through the place where the words were just coming; they come a third of a second later.
+What stirs behind them goes from 18 to 5 and from 33 to 4 (`travelling-words.mjs --only 17,19`).
 
 ### 278 · The small letters shrink less than the stage (2026-12-27)
 

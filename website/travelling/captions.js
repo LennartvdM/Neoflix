@@ -66,7 +66,7 @@ const after = (s) => ({ at: [s, s + 1.1] });
 const ANSWERS = {
   // One room for all four; only its cameras are others. So nothing moves aside.
   recorded: [0, 1, 2, 3].map(() => ({ ...LEFT, film: [0.63, 0.51, 0.79] })),
-  firstlook: [{ ...LEFT, ...after(-0.15) }, RIGHT, OVER, { ...LEFT, ...after(-0.15) }],
+  firstlook: [{ ...LEFT, ...after(0.2) }, RIGHT, OVER, { ...LEFT, ...after(0.2) }],
   // In Vienna they fill the room from wall to wall; over their heads it is free.
   room: [{ ...LEFT, film: [0.645, 0.515, 0.765] }, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
   staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-2.08, -1.05, -0.02].map((x) => [x, 3.02, -0.6]), stalk: [8, 8, 8] }, LEFT, RIGHT, { ...LEFT, on: [[1.1, 2.75, 0.3], [2.85, 2.75, 0.5]], stalk: [10, 10] }], // over the three ticks; over who says it, and who signs

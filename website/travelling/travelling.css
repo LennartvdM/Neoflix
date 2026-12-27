@@ -698,6 +698,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .trv-opens.path.yours:not(.looks) > span { background: none; color: var(--accent); }
 .trv-words.gone { animation: trv-gone 0.8s 0.5s ease-in both; }
 .trv-words.gone.stays { animation: trv-gone 0.35s ease-out both; }
+.trv-words.gone.swift { animation: trv-gone 0.16s ease-out both; }
 /* Upright they stand under the picture, and as soon as one goes the picture comes down over them: so there they are gone before that, where
    they stand. (The owner, of a phone: "copy text doesn't fit well especially during the travels".) */
 .upright .trv-words.gone { animation: trv-gone 0.16s ease-out both; transform: none !important; }

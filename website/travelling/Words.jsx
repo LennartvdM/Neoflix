@@ -89,9 +89,9 @@ const STOOD = {};
 /**
  * One place's words. `cue` is how many of its cues have gone by: 1 the
  * words, 2 the turn (or the rest of an answer). `gone`: we have walked on;
- * `stays`: only to another unit, the room is the same.
+ * `stays`: only to another unit, the room is the same; `swift`: back into the lens, and the screen comes to the front past them.
  */
-export function Words({ name, cue, there, depth, gone, stays, flightRef, onLeave, asked, onPath }) {
+export function Words({ name, cue, there, depth, gone, stays, swift, flightRef, onLeave, asked, onPath }) {
   const said = saidAt(name);
   const at = arrange(said.scene, said.unit);
   const ref = useRef(null);
@@ -222,7 +222,7 @@ export function Words({ name, cue, there, depth, gone, stays, flightRef, onLeave
     </>
   );
   return (
-    <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : cue >= 1 ? ' said' : ''}${stays ? ' stays' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
+    <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : cue >= 1 ? ' said' : ''}${stays ? ' stays' : ''}${swift ? ' swift' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
       <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
         <span className={`trv-words__tag${on(1)}`}>{said.tag}</span>
         {said.ask ? <p className={`trv-words__ask${on(1)}`}>{said.ask}</p> : null}
@@ -324,7 +324,7 @@ export default function WordsIn({ name, shown, lit, depth, back, still, flightRe
   if (!shown) return null;
   return (
     <>
-      {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} flightRef={flightRef} />)}
+      {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} swift={saidAt(o.name).scene === 'onfilm' && said.scene === 'rounds'} flightRef={flightRef} />)}
       <Words key={name} name={name} cue={cue} there={lit} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} />
     </>
   );
