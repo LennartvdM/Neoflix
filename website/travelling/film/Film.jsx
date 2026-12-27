@@ -57,6 +57,7 @@ const settled = async () => {
 const MOST = 2; // device pixels per pixel, at most
 /** A phone has three of them per pixel, and little to draw them with. */
 const isLight = () => !!window.matchMedia?.('(pointer: coarse)').matches;
+const SHRINKS = 900; // (ms) the page has come up by then, and the film is as small as it gets: before that nothing is taken from it
 /** `?perf`: what it costs, on the page (perf.js). Asked once: the address goes along with where you are. */
 const looksIn = typeof window !== 'undefined' && (/[?&]perf\b/.test(window.location.search) || !!window.__PERF);
 const density = () => Math.min(window.devicePixelRatio || 1, isLight() ? 2 : 9);
@@ -199,7 +200,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const placedRef = useRef(placed);
   placedRef.current = placed;
   const wasRef = useRef(null);
-  const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * density()) * ratioRef.current, placed());
+  const smallRef = useRef({ is: 1, since: 0 }); // above a page it stands there small (Travelling.jsx, `small`)
+  const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * density()) * ratioRef.current * smallRef.current.is, placed());
   const fitRef = useRef(fit);
   fitRef.current = fit;
 
@@ -339,6 +341,13 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       timeRef.current += step * flightRef.current.pace;
       // A machine that cannot keep up gives something up (pace.js).
       // Before it is drawn: another size empties the canvas.
+      const small = smallRef.current;
+      const { small: asks = 1 } = flightRef.current;
+      if (asks === small.is) small.since = 0;
+      else if (asks > small.is || now - (small.since ||= now) > SHRINKS) {
+        smallRef.current = { is: asks, since: 0 };
+        fitRef.current();
+      }
       const gives = step && paceRef.current(step);
       if (gives) {
         givesRef.current = gives;
