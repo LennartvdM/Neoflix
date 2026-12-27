@@ -16,8 +16,7 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
-- **One site (284, `website/ONE-SITE.md`), in this order:** one address for a page (`/questions/<slug>` opens the page under the film; today it is still the plain page);
-  the story's own pictures as panels in a page (`film-strip.mjs`); "Contents" in the panel of the questions too; the old toolbox's pages leading on to their new page; a page for the desk, the notes and the colleague, which
+- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); "Contents" in the panel of the questions too; the old toolbox's pages leading on to their new page; a page for the desk, the notes and the colleague, which
   now share "Who sees it first?". Substance on the pages (`more`) is asked of the wider site's session: look at what it brings and merge it.
 
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
@@ -81,6 +80,15 @@ it left one somewhere else: a door now leaves the film where it is; only going o
 **The same day, from the wider site's session:** substance for three pages (`wider/content/more.js`: "What do you record?" with the equipment compared and what each unit uses, "Who is in the room?", "Who sees it first?"), merged and drawn: tables
 as wide as the page (on a phone every row is a card with its columns' names), what was said in the film as a script, a source under every part. The fourteen steps moved there too. An answer's "The whole story" took a line of its own
 and pushed its sources out of small windows (39 faults in the sweeps): it stands where "More on this" stood now, and in a small window the row is that and the first source.
+
+### 285. One address (2026-12-27)
+
+**Expected:** that a page has one address, `/questions/<slug>`, and that it is the same thing whether one comes through the story's door or by a link: until now the
+door led to `/travelling?read=…` and the link to the wider site's plain page, two versions of one page. **Built:** `App.jsx` gives `/questions…` to the story, which
+opens with that page under its film; `site.js` reads and writes the address; the window is called what the page is called; `?read=` stays for the preview, which
+has no addresses. **Seen:** all twenty by their address in two windows, through the door at a place of the story and one Back to it, both sweeps 96 good.
+Merged with it: the wider site's "How do we start?" (what Leiden ran into) and the performance session's round 16 (the film rests when the page covers it).
+**Kept.** What it costs: who comes by a link to a page fetches the film too (it comes after the page, at low priority). `/sheets/<id>` is still the plain sheet.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

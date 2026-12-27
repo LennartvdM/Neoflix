@@ -60,7 +60,7 @@ export function useBacks({ s, q, u, step }, flow, { toStory, go }, reads = false
         return;
       }
       const to = state?.trv;
-      if (!to || readAt(window.location.search)) return; // (back at a page: it says itself where the film goes)
+      if (!to || readAt(window.location)) return; // (back at a page: it says itself where the film goes)
       const here = hereRef.current;
       if (to.s != null) {
         if (to.s !== here.s) doesRef.current.toStory(to.s);

@@ -10,7 +10,7 @@ import { arrange } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
-import { CONTENTS_PAGE, READ, homeOf, pageUnder, readAt, titleOf } from './site.js';
+import { CONTENTS_PAGE, homeOf, pageAddress, pageUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
 import { firstGoes } from './first.js';
 import {
   LYING,
@@ -1273,7 +1273,7 @@ function Moves({ tab }) {
 export default function Travelling() {
   // Who comes in by a page's address (site.js) is at that page's place in the story.
   const [linked] = useState(() => {
-    const read = readAt(window.location.search);
+    const read = readAt(window.location);
     const home = read && read !== CONTENTS_PAGE ? homeOf(read) : null;
     return placeAt(window.location.search) || (home ? (home.s != null ? { ...START, s: home.s } : { q: home.q, u: 0 }) : null);
   });
@@ -1375,9 +1375,9 @@ export default function Travelling() {
   const stateRef = useRef(state);
   stateRef.current = state;
   // A PAGE UNDER THE PLACE (Page.jsx, site.js; the owner, 2026-12-27: "the entire site … flow out of this story, not as this
-  // journey"). The film stays, as a band above; the page is an ordinary one, under it. It is in the address (?read=), and one
+  // journey"). The film stays, as a band above; the page is an ordinary one, under it. It has its own address (/questions/<slug>; site.js), and one
   // Back shuts it; going from page to page adds no stops, and the film walks to where each page is at home.
-  const [reading, setReading] = useState(() => readAt(window.location.search));
+  const [reading, setReading] = useState(() => readAt(window.location));
   const [anchor, setAnchor] = useState(null);
   const readRef = useRef(reading);
   readRef.current = reading;
@@ -1395,7 +1395,7 @@ export default function Travelling() {
     const { history, location } = window;
     try {
       const url = new URL(location.href);
-      url.searchParams.set(READ, slug);
+      toPage(url, slug);
       if (readRef.current) history.replaceState({ ...history.state, read: slug }, '', url);
       else {
         const { idx } = history.state || {};
@@ -1417,7 +1417,7 @@ export default function Travelling() {
       // (Opened here and nothing has moved since: that is one Back. Else the stop stays, and becomes the place the film is at.)
       if (history.state?.opened && !to && openedAt.current === whereNow()) return history.back();
       const url = new URL(location.href);
-      url.searchParams.delete(READ);
+      toStoryAddress(url);
       history.replaceState({ ...history.state, read: undefined, opened: undefined }, '', url);
     } catch {
       // (as above)
@@ -1427,7 +1427,7 @@ export default function Travelling() {
   };
   useEffect(() => {
     const onPop = () => {
-      const slug = readAt(window.location.search);
+      const slug = readAt(window.location);
       setReading(slug);
       setAnchor(null);
       if (slug && slug !== CONTENTS_PAGE) moveTo(homeOf(slug));
@@ -1443,7 +1443,7 @@ export default function Travelling() {
     const name = here.s != null ? `s:${here.s}` : `${here.q}:${here.u}`;
     const page = readRef.current;
     // (From a page: the card leads back to that page.)
-    if (page) leaveWalk({ state: here, published }, { tag: 'Neoflix', headline: page === CONTENTS_PAGE ? 'Contents' : titleOf(page), to: `/travelling?${READ}=${page}` });
+    if (page) leaveWalk({ state: here, published }, { tag: 'Neoflix', headline: page === CONTENTS_PAGE ? 'Contents' : titleOf(page), to: pageAddress(page) });
     else leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
   };
   const go = (nq, nu, way) => {
@@ -1811,7 +1811,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} band={band} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} does={{ onRead: read, onShut: shut, onLeave }} />
+          <Page slug={reading} anchor={anchor} band={band} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} does={{ onRead: read, onShut: shut, onLeave, onCovers: (is) => (flightRef.current.covered = is) }} />
         </Suspense>
       ) : null}
     </div>

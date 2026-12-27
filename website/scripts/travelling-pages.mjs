@@ -19,27 +19,39 @@ for (const [name, viewport, phone] of [['window', { width: 927, height: 640 }, f
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   const fault = (slug, what) => faults.push(`${name}: ${slug}: ${what}`);
   for (const slug of [CONTENTS_PAGE, ...ORDER]) {
-    await page.goto(`${base}/travelling/?read=${slug}`);
+    await page.goto(`${base}${slug === CONTENTS_PAGE ? '/questions/' : `/questions/${slug}/`}`);
     const there = await page.waitForSelector('.trv-pg h1', { timeout: 20000 }).catch(() => null);
     if (!there) { fault(slug, 'no page'); continue; }
     await page.waitForTimeout(300);
     const got = await page.evaluate(() => {
       const el = document.querySelector('.trv-pg');
       const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div') && x.getBoundingClientRect().right > window.innerWidth + 1).map((x) => x.className || x.tagName);
-      return { title: el.querySelector('h1').textContent, wide: [...new Set(wide)].slice(0, 4), small: [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => x.childElementCount === 0 && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 12).length };
+      return { named: document.title, title: el.querySelector('h1').textContent, wide: [...new Set(wide)].slice(0, 4), small: [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => x.childElementCount === 0 && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 12).length };
     });
     if (slug !== CONTENTS_PAGE && got.title !== PLACES[slug].title) fault(slug, `is called "${got.title}"`);
+    if (slug !== CONTENTS_PAGE && !got.named.startsWith(PLACES[slug].title)) fault(slug, `the window is called "${got.named}"`);
     if (got.wide.length) fault(slug, `wider than the window: ${got.wide.join(', ')}`);
     if (got.small) fault(slug, `${got.small} texts under 12 px`);
   }
   // On to the next from a page, and back to the film.
-  await page.goto(`${base}/travelling/?read=${ORDER[0]}`);
+  await page.goto(`${base}/questions/${ORDER[0]}/`);
   await page.waitForSelector('.trv-pg h1');
   await page.click('.trv-pg__on a.next');
   await page.waitForFunction((title) => document.querySelector('.trv-pg h1')?.textContent === title, PLACES[ORDER[1]].title, { timeout: 8000 }).catch(() => fault(ORDER[0], 'its way on does not open the next page'));
+  if (!new URL(page.url()).pathname.endsWith(`/questions/${ORDER[1]}`)) fault(ORDER[0], `on at the next page, the address is ${page.url()}`);
   await page.click('.trv-pg__film');
   await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 8000 }).catch(() => fault(ORDER[1], 'does not shut'));
-  if (/[?&]read=/.test(page.url())) fault(ORDER[1], 'shut, and still in the address');
+  if (!/^\/travelling\/?$/.test(new URL(page.url()).pathname)) fault(ORDER[1], `shut, and the address is ${page.url()}`);
+  // By the story's door: the address is the page's own, and one Back is the story again. And the old address (the preview's) still opens it.
+  await page.goto(`${base}/travelling/?s=3`);
+  await page.click('.trv-wayin__more', { timeout: 60000 }).catch(() => fault('the story', 'no door to a page at its fourth place'));
+  await page.waitForSelector('.trv-pg h1', { timeout: 8000 }).catch(() => null);
+  if (!/^\/questions\/[\w-]+$/.test(new URL(page.url()).pathname)) fault('the story', `through its door, the address is ${page.url()}`);
+  await page.goBack();
+  await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 8000 }).catch(() => fault('the story', 'Back does not shut the page'));
+  if (!/^\/travelling\/?$/.test(new URL(page.url()).pathname)) fault('the story', `after Back, the address is ${page.url()}`);
+  await page.goto(`${base}/travelling/?read=${ORDER[2]}`);
+  await page.waitForSelector('.trv-pg h1', { timeout: 20000 }).catch(() => fault(ORDER[2], 'does not open by ?read='));
   errors.forEach((e) => fault('an error', e.slice(0, 200)));
   await context.close();
 }
