@@ -30,6 +30,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 59 · The clips, at the equipment
+
+- The story's session made a way to show clips, and put the three there. Looked at each from beginning to end in stills: no patient in view. The third isn't the same moment as the second (another room, and it begins on a table), so its caption says so now.
+- Of the old toolbox only the PowerPoint, the guideline's figure and the full sample protocol are left; each waits for a decision (`OLD-TOOLBOX.md`).
+- **Kept.**
+
 ### 58 · What the old toolbox still said
 
 - Went through all 74 old pages against the new ones. Expected a handful of loose ends; found two whole subjects that were nowhere: how you keep it going, and what else you can use a recording for (teaching, a study, something new). Two new pages, `to-keep-going` and `other-uses`.
