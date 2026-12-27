@@ -63,6 +63,11 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 275 · Larger letters on the phone (2026-12-27)
+
+Android can be set to larger letters. Imitated at 1.3 times (Chromium's own switch for it, and the style a browser would apply): five places, the same as ever, nothing runs out of its place.
+`text-size-adjust: 100%` on the stage sees to that. The other side of it: who has their phone on larger letters does not get them here. Nothing changed.
+
 ### 274 · The film taken away, and the phone turned (2026-12-27)
 
 A phone may take the graphics away while one is in another app, and it gets turned. Both tried on the way and at rest: the words stay, the film is back by itself, and lying down or
