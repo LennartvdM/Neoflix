@@ -10,6 +10,22 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 20 · A line that leaves depth, and the opening once more (2026-12-27)
+
+**From the owner,** through the story's session: "Outlines are buggy actually, they're more like halos through which anything can pass." That session had the line leave depth (`outline.js`, one word). It had been left without on purpose
+(what is see-through is drawn after it), and nothing needed that. **Expected:** no cost; if anything a gain, for what lies behind a line is passed over.
+
+| ms a frame, in software, twice each | before | now |
+| --- | --- | --- |
+| `packet` | 118, 124 | 127, 133 |
+| `units` | 177, 170 | 183, 201 |
+| `fork` | 156, 173 | 144, 130 |
+| `moment` | 116, 119 | 123, 114 |
+
+Some up, some down: nothing one can tell from chance. It stays.
+
+**But** the video it opens with had the old line in it still: 0.58% other than the film on a phone, 0.37% wide. Baked again: 0.14 and 0.10%. Whoever changes how people look has to bake (`travelling-opening.mjs --check` says so).
+
 ## 19 · The small drawings on a page (2026-12-27)
 
 **From the story's session:** "What changed?" has living drawings now, with a renderer of their own beside the film's, in a window (a phone has their pictures). **Expected:** two at once is much.
