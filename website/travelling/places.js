@@ -287,7 +287,7 @@ export const QUESTIONS = [
       {
         h: "The people in it.",
         from: ["Toolbox 10"],
-        b: "They watch it with our coordinator before anyone else does, and decide whether it goes to a session.",
+        b: "They watch it with the session’s chair before anyone else does, and decide whether it goes to a session.", // (the chair, not a coordinator: papers 2 to 4; paper 4, figure 2)
         film: { frame: "p023", face: [0.62, 0.3], wide: 470, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
       },
       null,

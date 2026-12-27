@@ -127,6 +127,13 @@ eleven things on it, and nothing says what is further down. **Expected:** the na
 page one can find one's way on (the owner: "consistent threads and breadcrumbs"). **Built:** `Outline` in `Page.jsx`: only for a page with four named things
 or more (ten of the 21), what is to take along marked as such; a door scrolls there, calmly, under the bar. Not in print. `travelling-pages` checks that every
 door has what it names and lands at the top. **Seen:** at 927 one or two rows, on the phone four; it reads as the page's own contents. **Kept.**
+
+**The facts, checked (same day).** The wider site's session had its 21 pages checked claim by claim against the papers by a reader without its context (twenty
+corrections, merged), and read the story's 32 unit answers against the units' pages and the papers itself. They hold. One correction: in Leiden the people in
+a recording watch it first with the session's *chair*, not "our coordinator" (papers 2 to 4). Left as they are, on purpose: Leiden's "We delete recordings
+with faces after use" (the unit's own page says so; paper 4 says "at the end of the project": the page under it gives both, and it is a question for Veerle),
+and the aside about AI (the owner's own thought, and it says so in the code). Not in Leiden's answer to "What do you record?": the eye-tracking glasses; they
+are in the table on the page under it.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)
