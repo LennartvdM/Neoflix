@@ -12,7 +12,7 @@ export const CHANGED = [
   { id: 'opening', title: '', text: `Over nine months, the unit in Leiden held eighteen sessions. They noted 120 points for improvement along the way, and sorted them by what to do with them.` },
   { id: 'variation', title: 'Most of it was variation, not error', text: `Seven in ten were colleagues doing the same thing in different ways: putting on a tourniquet, thermal care, calling out a desaturation. Since what works best depends on the child and the situation, these were passed on as tips and not turned into rules.
 
-One of them was that nurses could take the lead in judging how much sedation a baby needs, since they know the baby best, and on later recordings they were indeed more assertive about it.` },
+One of them was that the nurse, who spends the most time with a baby, might be the first to say whether it needs more sedation, and on later recordings nurses did speak up sooner.` },
   { id: 'gloves', title: 'The gloves by the sink', text: `A few things did need a rule. On recordings of line insertions, for instance, the sterile gloves turned out to be lying next to the sink.` },
   { id: 'held', title: 'Not everything held the first time.', text: `About one in five of the points came back on a later recording and needed another round.` },
   { id: 'command', title: 'One command, two meanings', text: `During intubation, not everybody understood the command to “lift” the laryngoscope in the same way. The team made a short training film that shows what each command asks for, after which it didn’t come up again.` },
