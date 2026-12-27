@@ -105,7 +105,7 @@ It has gaps of its own, of course. You can’t tell from a recording how full th
   },
   'does-it-work': {
     title: 'Does it work?',
-    text: `For guideline adherence there’s reasonable evidence. When resuscitations in Leiden from before and after the start of weekly review were compared, adherence had gone from 63 to 77 percent, and correct documentation from 39 to 65. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Teams elsewhere found similar effects, particularly where review was combined with training, and in an endoscopy unit where people had become better at doing the time-out before a procedure, that was still the case after two years.
+    text: `For guideline adherence there’s reasonable evidence. When resuscitations in Leiden from before and after the start of weekly review were compared, adherence had gone from 63 to 77 percent, and correct documentation from 39 to 65. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Teams elsewhere found similar effects, particularly where review was combined with training, and in an endoscopy unit where recordings were audited, people had become better at doing the time-out before a procedure and still were after two years.
 
 Whether patients are better off is an open question. There is one study in which newborns reached effective spontaneous breathing sooner, but skills training was introduced at the same time, which makes it difficult to separate the two. The group in Leiden is planning to look into this.
 
