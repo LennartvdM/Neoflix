@@ -11,20 +11,22 @@ import { SHEETS } from './content/sheets.js';
 /** What people type, and what it's called here. Only words that a visitor uses and the pages don't, or not everywhere. */
 const ALSO = [
   ['film', 'video', 'recording', 'footage'], ['privacy', 'gdpr', 'confidential'], ['parent', 'family', 'families', 'mother', 'father'], ['cost', 'price', 'money', 'budget'],
-  ['gopro', 'action camera'], ['tobii', 'eye-tracking', 'glasses'], ['lawyer', 'legal', 'court'], ['error', 'mistake', 'incident', 'complication'], ['permission', 'consent'],
+  ['gopro', 'action camera'], ['tobii', 'eye-tracking', 'glasses'], ['lawyer', 'legal', 'court'], ['error', 'mistake', 'incident', 'complication', 'blame'], ['permission', 'consent'],
   ['store', 'storage', 'server', 'kept', 'keep'], ['delete', 'erase'], ['sound', 'audio', 'microphone'], ['evidence', 'study', 'studies'], ['phone', 'smartphone', 'mobile'],
-  ['facilitator', 'moderator', 'chair'], ['safe', 'safety'], ['teach', 'teaching', 'training', 'education'], ['questionnaire', 'form', 'forms', 'survey', 'evaluation'], ['surfactant', 'mist', 'lisa'],
+  ['facilitator', 'moderator', 'chair'], ['safe', 'safety'], ['teach', 'teaching', 'training', 'education'], ['questionnaire', 'form', 'forms', 'survey', 'evaluation'], ['surfactant', 'mist', 'lisa'], ['residents', 'fellows', 'trainees'], ['template', 'sheet', 'proposal', 'agreement'],
+  ['colleagues', 'staff'], ['refuse', 'objection', 'object'], ['mortality', 'survival', 'outcomes'],
 ];
 /** What a page is about, where its title and its text don't say so in the words somebody would type. */
 const ABOUT = {
-  'we-debrief': 'debriefing', 'being-recorded': 'nervous camera refuse', 'a-mistake': 'legal court incident error complication lawyer', 'does-it-work': 'evidence effect results outcomes research',
+  'we-debrief': 'debriefing', 'being-recorded': 'nervous camera refuse filmed colleagues', 'a-mistake': 'legal court incident error complication lawyer', 'does-it-work': 'evidence effect results outcomes research',
   'what-it-costs': 'cost price money time hours budget', 'a-session': 'meeting film example', 'two-units': 'vienna network multicentre', elsewhere: 'surgery trauma adults other specialties',
   'like-ours': 'leiden vienna philadelphia melbourne compare', 'what-is-recorded': 'camera equipment gopro glasses phone sound microphone settings', 'the-first-look': 'preview', 'the-room': 'safe safety feedback rules nurses doctors chair psychological',
-  'the-staffs-say': 'consent staff permission refuse', 'the-familys-say': 'consent parents family patients permission privacy', 'kept-for': 'store storage delete keep access server usb', 'the-family-sees-it': 'parents watch copy',
+  'the-staffs-say': 'consent staff permission refuse filmed colleagues', 'the-familys-say': 'consent parents family patients permission privacy refuse', 'kept-for': 'store storage delete keep access server usb watches video', 'the-family-sees-it': 'parents watch copy',
   'what-changed': 'improvement protocol results tips', 'how-to-begin': 'start begin steps first', 'to-decide': 'management manager head', 'to-keep-going': 'continue sustain', 'other-uses': 'teaching research education study training',
 };
 const flat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
-const SMALL = new Set(['a', 'an', 'the', 'of', 'to', 'in', 'on', 'is', 'are', 'do', 'does', 'we', 'i', 'you', 'it', 'and', 'or', 'for', 'how', 'what', 'who', 'when', 'can', 'my', 'our', 'with', 'if', 'be', 'no', 'not', 'say', 'says', 'there', 'they', 'them', 'this', 'that', 'should', 'have', 'has', 'get', 'which', 'where', 'why']);
+const SMALL = new Set(['a', 'an', 'the', 'of', 'to', 'in', 'on', 'is', 'are', 'do', 'does', 'we', 'i', 'you', 'it', 'and', 'or', 'for', 'how', 'what', 'who', 'when', 'can', 'my', 'our', 'with', 'if', 'be', 'no', 'not', 'say', 'says', 'there', 'they', 'them', 'this', 'that', 'should', 'have', 'has', 'get', 'which', 'where', 'why',
+  'someone', 'somebody', 'something', 'anyone', 'want', 'wants', 'need', 'needs', "don't", "doesn't", "won't", "can't", 'dont', 'make', 'makes', 'take', 'takes', 'much', 'many', 'long', 'use', 'used', 'will', 'would', 'did', 'was', 'were', 'at', 'by', 'from', 'about', 'any', 'their', 'your', 'me', 'us']);
 /** Without its ending, so that “recordings” finds “recorded”; short words stay whole. */
 const stem = (w) => {
   const s = w.replace(/(ings?|ed|es|s)$/, '');
@@ -65,9 +67,9 @@ export function find(asked, most = 12) {
     const i = seen.indexOf(Math.max(...seen));
     return { x, points, row: x.rows[i] || '' };
   }).filter(Boolean).sort((a, b) => b.points - a.points).slice(0, most);
-  // Every word has to be there, in one form or another; if that gives nothing, all but one.
-  const all = look(0);
-  const hits = all.length || ways.length < 2 ? all : look(1);
+  // Every word has to be there, in one form or another; if that gives nothing, all but one, and so on, down to half of them.
+  let hits = look(0);
+  for (let missing = 1; !hits.length && missing <= ways.length / 2; missing += 1) hits = look(missing);
   return hits.map(({ x, row }) => ({ ...(x.sheet ? { sheet: x.sheet } : { page: x.page }), ...(x.part ? { part: x.part } : {}), title: x.title, says: marked(row, ways.flatMap(([, ...all]) => all)) }));
 }
 /** A piece of `row` round the first word that was found, some 140 characters, with what was found apart. */

@@ -31,6 +31,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 66 · Asked as a visitor asks
+
+Expected: the search field answers most of what a colleague would type. Tried forty questions in their words. Single terms did well; whole sentences did not
+("what if someone makes a mistake on video" found nothing, for each little word had to be there), nor did *template*, *residents* and *mortality*. **Kept:** little
+words no longer count, a long question may miss half its words, and a few more everyday words are known. Nine of the questions are in the build's check.
+
+- *Mortality* leads to "Does it work?", which says that patient outcomes are open. That is the answer, so it should be found.
+- *Simulation*, *weekend* and *crying* find nothing, and rightly: no page says anything about them. Not filled in: the old toolbox only names simulation in passing, in its history (1.3).
+- The story's branch merged (a sheet printed from within a page is one sheet of paper).
+
 ### 65 · Read by those who'd have to stand behind it
 
 - The two new sheets and the proposal, read as a data protection officer, a staff representative and a parent. None of the three would sign or hand them out. Fifteen points, all taken in.
