@@ -20,7 +20,7 @@ import { DRAWN } from '../wider/content/what-changed';
 import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
-import { resolveRouteMeta } from '../shared/routeMeta.js';
+import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { CONTENTS, CONTENTS_PAGE, ORDER, homeOf, pageAddress } from './site.js';
 
 const ROUND = 30; // the paper's round corners (page.css): beside them one still sees the film
@@ -301,6 +301,8 @@ function Place({ slug, does }) {
   return (
     <>
       <article className="trv-pg__read">
+        {/* On paper only: where this sheet is from. */}
+        <p className="trv-pg__printed">Neoflix · {SITE_URL.replace(/^https?:\/\//, '')}{pageAddress(slug)}</p>
         <h1 tabIndex={-1}>{title}</h1>
         <div className="trv-pg__answer"><Prose text={text} does={does} /></div>
         <aside>
@@ -381,7 +383,13 @@ export default function Page({ slug, anchor, band, said, does }) {
     const was = document.title;
     const title = resolveRouteMeta(pageAddress(slug))?.title;
     if (title) document.title = title;
-    return () => { document.title = was; };
+    // Afterwards: only if nobody has named the window since (somebody who leaves for the toolbox gets its name from the site: lib/hooks/useDocumentMeta.js,
+    // and that mustn't be undone here). Back in the story it is the story's name, also for somebody who came in by a page's own address.
+    return () => {
+      if (document.title !== title) return;
+      const story = /^\/travelling\/?$/.test(window.location.pathname) ? resolveRouteMeta('/travelling')?.title : null;
+      document.title = story || was;
+    };
   }, [slug]);
   useEffect(() => {
     const el = ref.current;

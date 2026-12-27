@@ -499,7 +499,7 @@ function RecordWords({ record, onDeeper }) {
       {sub}
       {record.kind === 'guidance' && NOW[record.key.slice('guidance:'.length)] != null && (
         <p className="prose now">
-          {NOW[record.key.slice('guidance:'.length)] === '' ? 'There is a newer, shorter version of this toolbox: ' : 'There is a newer, shorter answer to this: '}
+          {NOW[record.key.slice('guidance:'.length)] === '' ? 'There is a newer version of this toolbox: ' : 'There is a newer answer to this, with its sources: '}
           <Link to={`/questions/${NOW[record.key.slice('guidance:'.length)]}`.replace(/\/$/, '')}>{PLACES[NOW[record.key.slice('guidance:'.length)]]?.title || 'all questions'}</Link>
         </p>
       )}

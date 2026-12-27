@@ -55,6 +55,7 @@
 /* Beside the answer: what isn't known and where it is from. Under them, as wide as the page: what there is to use. */
 .trv-pg__main { grid-column: 1 / -1; display: grid; gap: clamp(28px, 4vw, 44px); align-content: start; margin-top: clamp(30px, 4.4vw, 50px); }
 .trv-pg__main:empty { display: none; }
+.trv-pg__printed { display: none; }
 /* What is on the page, by name: a row of small doors under the answer. */
 .trv-pg__here { grid-column: 1 / -1; margin-top: clamp(26px, 3.6vw, 40px); padding-top: 16px; border-top: 1px solid rgba(49, 46, 129, 0.14); }
 .trv-pg__here h2 { font: 600 13px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal, #0f766e); margin: 0 0 10px; }
@@ -250,6 +251,20 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__sheet-of-paper { box-shadow: none; background: #fff; }
   .trv-pg__sheet > header button { display: none; }
   .trv-pg__read { display: block; }
+  .trv-pg__read > aside details { display: none; }
+  .trv-pg__printed { display: block; margin: 0 0 14px; font: 500 12px/1.3 var(--text); letter-spacing: 0.04em; color: var(--soft); }
+  /* On paper nothing scrolls: a wide table takes the sheet's width, whole. */
+  .trv-pg__table > div { overflow: visible; }
+  .trv-pg__table table { table-layout: auto; font-size: 13px; }
+  .trv-pg__table th, .trv-pg__table td { padding: 8px 9px; }
+  .trv-pg__table thead th { white-space: normal; }
+  .trv-pg__table tbody th { min-width: 0; font-size: 15px; }
+  /* Nothing is cut in two by the edge of a sheet, and a heading stays with what it is the heading of. */
+  .trv-pg h2, .trv-pg h3, .trv-pg__sheet > header { break-after: avoid; }
+  .trv-pg__units article, .trv-pg__table tr, .trv-pg__steps li, .trv-pg__list li, .trv-pg__number, .trv-pg__passage, .trv-pg__draw, .trv-pg__drawn, .trv-pg__clips figure,
+  .trv-pg__moments li, .trv-pg__said-there, .trv-pg__history, .trv-pg__text, .trv-pg__sheet > div > div, .trv-pg__read > aside { break-inside: avoid; }
+  .trv-pg__clips video::-webkit-media-controls { display: none !important; }
   /* (one thing of the page by itself: Page.jsx, printOnly) */
   .trv-pg[data-prints] .trv-pg__read > :not(.trv-pg__main), .trv-pg[data-prints] .trv-pg__main > :not(.prints) { display: none; }
+  .trv-pg[data-prints] .trv-pg__read > .trv-pg__printed { display: block; }
 }
