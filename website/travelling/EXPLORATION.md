@@ -63,6 +63,14 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## Rounds
 
+### 271 · Something to choose from before there is a film (2026-12-27)
+
+The other fourteen answers looked at at the owner's width: nothing touches anything. Then the first seconds on a slowed-down phone (3x), coming in by a link.
+At an answer the words are there within a second and the picture follows: good. At the wall it said "What do you want to ask them? Start anywhere."
+for some six seconds with nothing to choose. But the rooms stand where they stand, and the camera before them too: `seenAt` (film/wall.js) works out
+where each will be without a film. Now each is a plain tile in its own colour at once, with its question, and can be pressed; the film comes up exactly
+over it. The camera's place there and the rooms' colours have one home for both (`looksOn`, `TONES`). Pressed in the first second: straight to the answer.
+
 ### 270 · What an answer rests on, with the answer (2026-12-27)
 
 Sixteen answers looked at at the owner's width. In three of them the words stand in the middle over the picture, and their sources stood alone in

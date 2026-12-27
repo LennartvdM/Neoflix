@@ -20,7 +20,7 @@ import { strides } from '../carry.js';
 import { niche } from '../niche.js';
 import { thinker } from '../thinker.js';
 import { SCENES } from '../../world.js';
-import { H, ROOMS, middleOf, standing } from '../wall.js';
+import { H, ROOMS, looksOn, middleOf, standing } from '../wall.js';
 import { ACTS } from './fork-acts.js';
 
 const JOURNEY = 6.4;
@@ -137,7 +137,8 @@ export default function fork({ scene }) {
       [...rooms.keys()].sort((a, b) => all[a].z - all[b].z || a - b).forEach((i, n) => rooms[i].lies(n));
       Object.assign(hero, { x: -24, y: 1.42, z: 0, s: 1 }); // (so far off that not even its shadow is in the room)
       const wide = again ? 1 : seg(t, WAITS + 0.8, WAITS + ARRIVES, ease.sine);
-      Object.assign(cam, { x: 0, y: mix(2.5, middle + 0.1, wide), z: mix(12.4, 12.9, wide), tx: 0, ty: mix(1.4, middle - 0.02, wide), tz: 0 });
+      const rests = looksOn(high);
+      Object.assign(cam, { x: 0, y: mix(2.5, rests.y, wide), z: mix(12.4, rests.z, wide), tx: 0, ty: mix(1.4, rests.ty, wide), tz: 0 });
     },
   };
 }

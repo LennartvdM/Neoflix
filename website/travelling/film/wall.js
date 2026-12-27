@@ -32,6 +32,9 @@ export const ROOMS = ROWS.flatMap((row, r) => row.map((w, c) => {
   return { w, r, c, x: (left + w / 2) * REST - ALL.w / 2, y: MID + ((1 - r) * (H + GAP)) * REST };
 }));
 
+/** What colour each one is inside. */
+export const TONES = ['#aebff2', '#b7d4e6', '#bccaf0', '#aed6dc', '#c3cdf4', '#b4c8ee', '#bccaf0', '#b7dcdc', '#a3b4f3'];
+
 export const middleOf = (high) => MID + (high ? apart() : 0); // (it stands on the same floor)
 
 const [mix, held] = [(a, b, k) => a + (b - a) * k, (v, most) => Math.max(-most, Math.min(most, v))];
@@ -62,4 +65,21 @@ export function standing(near, into = [], high = false) {
     const y = mix(room.y + ay * YIELDS.aside * (1 - n), middle + held(room.y - middle, Math.max((tall * 0.96 - h) / 2, 0)) * mix(1, 0.9, n), n);
     return { x, y: mix(y, middle, d) - h / 2, z: Z + OPENED.z * n - YIELDS.z * others + ENTERED.z * d, s, w, h };
   });
+}
+
+/** How the camera looks at the wall once it stands still there (scenes/fork.js has it from here). */
+export const looksOn = (high) => ({ x: 0, y: middleOf(high) + 0.1, z: 12.9, tx: 0, ty: middleOf(high) - 0.02, tz: 0 });
+const HALF = Math.tan((26 / 2) * (Math.PI / 180)); // (its lens: CAMERA_HOME.fov, stage.js)
+/**
+ * Where a point of the wall is on the stage, in pixels, for as long as there is no film yet to ask: its rooms stand
+ * where they stand, so whoever comes in here has something to choose from at once. `film`: where the picture is (captions.js).
+ */
+export function seenAt([x, y, z], film, high) {
+  const c = looksOn(high);
+  const [dy, dz] = [c.ty - c.y, c.tz - c.z];
+  const far = Math.hypot(dy, dz);
+  const [fy, fz] = [dy / far, dz / far];
+  const [ry, rz] = [y - c.y, z - c.z];
+  const k = film.tall / 2 / HALF / (ry * fy + rz * fz);
+  return { x: film.x + x * k, y: film.y - (rz * fy - ry * fz) * k };
 }
