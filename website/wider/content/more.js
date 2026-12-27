@@ -209,4 +209,29 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 4'],
     },
   ],
+  // The toolbox's quick-start: its fourteen steps in its own four parts, in our words; each leads to where it is told in full. (`continues`: the count goes on.)
+  'how-to-begin': [
+      { kind: 'steps', name: 'Before anything is recorded', from: ['Quick-start'], steps: [
+        { title: 'Decide what you want from it', text: 'Getting better at one procedure, for instance, or seeing where a process stalls.' },
+        { title: 'Explain it to the team and to management', text: 'To everybody who will be involved, and in more than one meeting. Management has to agree, and [this is what they tend to ask](/questions/to-decide).' },
+        { title: 'Write down how you handle privacy', text: 'Consent of [staff](/questions/the-staffs-say) and [families](/questions/the-familys-say), where a recording is stored, who may see it and [how long it’s kept](/questions/kept-for).' },
+      ] },
+      { kind: 'steps', name: 'A first recording', continues: true, from: ['Quick-start'], steps: [
+        { title: 'Find a few people who want to go first', text: 'Colleagues who don’t mind being recorded and who can explain it to the others.' },
+        { title: 'Choose something routine', text: 'A familiar procedure with little at stake, so that the first recording isn’t the difficult one. [What the four units record](/questions/what-is-recorded).' },
+        { title: 'Keep the equipment simple', text: 'A phone will do, and ask for technical help where you need it.' },
+        { title: 'Watch it with the people who are in it', text: 'What went well comes first, and then what could be better. There are [questions for that first look](/sheets/first-look).' },
+      ] },
+      { kind: 'steps', name: 'A first session', continues: true, from: ['Quick-start'], steps: [
+        { title: 'Agree on how feedback is given', text: 'Be specific, describe without judging, and talk about what was done instead of who did it. [Who is in the room](/questions/the-room) has more on why.' },
+        { title: 'Say that it’s for learning', text: 'At the start, every time.' },
+        { title: 'Thank the people who let themselves be recorded' },
+        { title: 'Help people say what they saw', text: 'There’s [a list for the chair](/sheets/chair), from the week before to the last five minutes.' },
+        { title: 'End with what you take from it' },
+      ] },
+      { kind: 'steps', name: 'Afterwards', continues: true, from: ['Quick-start'], steps: [
+        { title: 'Ask the team how it was', text: 'What they learned, and whether it felt safe. [A few questions](/sheets/afterwards) they can fill in before they leave.' },
+        { title: 'Then decide how to go on', text: 'With the trial and what the team said about it you can write your own way of working, and widen it from there: longer recordings, and procedures that are less simple.' },
+      ] },
+    ],
 };

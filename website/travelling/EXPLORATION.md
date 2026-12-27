@@ -78,6 +78,9 @@ on an answer, "Contents" on the wall, and walking on from the last slide. In the
 **Looked at:** at 927x640 and on a phone: the band is the slide in small, the page reads as a page, the contents reads as the story. From a slide's own door the film first walked off to the page's home (a question's room), so shutting
 it left one somewhere else: a door now leaves the film where it is; only going on from page to page moves it.
 **Kept.** `scripts/travelling-pages.mjs` opens all twenty in two windows.
+**The same day, from the wider site's session:** substance for three pages (`wider/content/more.js`: "What do you record?" with the equipment compared and what each unit uses, "Who is in the room?", "Who sees it first?"), merged and drawn: tables
+as wide as the page (on a phone every row is a card with its columns' names), what was said in the film as a script, a source under every part. The fourteen steps moved there too. An answer's "The whole story" took a line of its own
+and pushed its sources out of small windows (39 faults in the sweeps): it stands where "More on this" stood now, and in a small window the row is that and the first source.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

@@ -7,13 +7,14 @@
  *
  * What it says is wider/content/places.js; where it belongs in the story is site.js. One page is built from parts, always in
  * this order: the answer; the four units side by side (for the eight questions); moments of the real session; what the place
- * has more (`more`: a table, steps, a list, a number, a passage, a small history); what to take along, in full, not behind a
+ * has more (wider/content/more.js: a table, steps, a list, a number, a passage, what was said, a small history); what to take along, in full, not behind a
  * click; the old toolbox's pages on it; what nobody knows; where it is from; and on to the next, as the story goes.
  */
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { NOW } from '../wider/content/from-toolbox.js';
+import { MORE } from '../wider/content/more.js';
 import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
@@ -79,7 +80,7 @@ function Moments({ moments }) {
         <li key={at}>
           <a href={`${LINKS.film}#t=${at}s`} target="_blank" rel="noopener">
             <img src={media(`videos/session/${still}.webp`)} alt="" loading="lazy" />
-            <span><b>{Math.floor(at / 60)}:{String(at % 60).padStart(2, '0')}</b>{text}</span>
+            <span><b>{clock(at)}</b>{text}</span>
           </a>
         </li>
       ))}
@@ -92,6 +93,9 @@ const From = ({ name, does }) => {
   const { to, title } = sourceOf(name);
   return to ? <Go to={to} does={does}>{title}</Go> : title;
 };
+/** Where one part is from: a name or a few. */
+const Froms = ({ names, does }) => [].concat(names || []).map((name, n) => <React.Fragment key={name}>{n ? '; ' : ''}<From name={name} does={does} /></React.Fragment>);
+const clock = (at) => `${Math.floor(at / 60)}:${String(at % 60).padStart(2, '0')}`;
 
 /** Steps that go on from the list before (`continues`) count on from it: the fourteen steps in four parts. */
 const countBefore = (more, n) => (more[n].kind === 'steps' && more[n].continues && n > 0 && more[n - 1].kind === 'steps' ? countBefore(more, n - 1) + more[n - 1].steps.length : 0);
@@ -100,14 +104,14 @@ const countBefore = (more, n) => (more[n].kind === 'steps' && more[n].continues 
 function More({ part, does, count = 0 }) {
   const { kind, name, note } = part;
   const head = name ? <h2>{name}</h2> : null;
-  const foot = note ? <p className="trv-pg__small"><Line text={note} does={does} /></p> : null;
+  const foot = note || part.from ? <p className="trv-pg__small">{note ? <><Line text={note} does={does} />{' '}</> : null}{part.from ? <span className="trv-pg__from">From: <Froms names={part.from} does={does} />.</span> : null}</p> : null;
   if (kind === 'table') {
     return (
       <section className="trv-pg__table">
         {head}
         <div role="region" aria-label={name} tabIndex={0}>
           <table>
-            <thead><tr>{part.heads.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+            <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h}</th>)}</tr></thead>
             <tbody>{part.rows.map((row) => <tr key={row[0]}>{row.map((cell, n) => (n ? <td key={part.heads[n]} data-head={part.heads[n]}><Line text={cell} does={does} /></td> : <th key="0" scope="row">{cell}</th>))}</tr>)}</tbody>
           </table>
         </div>
@@ -129,7 +133,7 @@ function More({ part, does, count = 0 }) {
     return (
       <figure className="trv-pg__number">
         <b>{part.figure}</b>
-        <figcaption><Line text={part.what} does={does} />{part.from ? <small><From name={part.from} does={does} /></small> : null}</figcaption>
+        <figcaption><Line text={part.what} does={does} />{part.from ? <small><Froms names={part.from} does={does} /></small> : null}</figcaption>
       </figure>
     );
   }
@@ -137,8 +141,17 @@ function More({ part, does, count = 0 }) {
     return (
       <figure className="trv-pg__passage">
         <blockquote>{paragraphs(part.text).map((p) => <p key={p}>{p}</p>)}</blockquote>
-        <figcaption>{part.who ? `${part.who}, ` : ''}{part.from ? <From name={part.from} does={does} /> : null}<small>Word for word.</small></figcaption>
+        <figcaption>{part.who ? `${part.who}, ` : ''}{part.from ? <Froms names={part.from} does={does} /> : null}<small>Word for word.</small></figcaption>
       </figure>
+    );
+  }
+  if (kind === 'dialogue') {
+    return (
+      <section className="trv-pg__said-there">
+        {head}
+        <dl>{part.lines.map((l, n) => <div key={n}><dt>{l.who}</dt><dd>{l.text}</dd></div>)}</dl>
+        <p className="trv-pg__small">Word for word, from the film’s subtitles{part.at != null ? <>, <a href={`${LINKS.film}#t=${part.at}s`} target="_blank" rel="noopener">from {clock(part.at)}</a></> : null}. {note ? <Line text={note} does={does} /> : null}</p>
+      </section>
     );
   }
   return <section className={kind === 'history' ? 'trv-pg__history' : 'trv-pg__text'}>{head}<Prose text={part.text} does={does} />{foot}</section>;
@@ -186,7 +199,8 @@ function Sheet({ id, does }) {
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
 
 function Place({ slug, does }) {
-  const { title, text, open, from, sheets, moments, more } = PLACES[slug];
+  const { title, text, open, from, sheets, moments } = PLACES[slug];
+  const more = MORE[slug];
   const home = homeOf(slug);
   const old = Object.entries(NOW).filter(([path, to]) => to === slug && path);
   const n = ORDER.indexOf(slug);
@@ -196,13 +210,7 @@ function Place({ slug, does }) {
     <>
       <article className="trv-pg__read">
         <h1 tabIndex={-1}>{title}</h1>
-        <div className="trv-pg__main">
-          <div className="trv-pg__answer"><Prose text={text} does={does} /></div>
-          {home.q != null ? <Units q={home.q} does={does} /> : null}
-          {moments ? <Moments moments={moments} /> : null}
-          {more?.map((part, n) => <More key={part.name || part.figure || part.text} part={part} does={does} count={countBefore(more, n)} />)}
-          {sheets?.map((id) => <Sheet key={id} id={id} does={does} />)}
-        </div>
+        <div className="trv-pg__answer"><Prose text={text} does={does} /></div>
         <aside>
           <h2>What we don’t know</h2>
           <p>{open}</p>
@@ -216,6 +224,12 @@ function Place({ slug, does }) {
             </details>
           ) : null}
         </aside>
+        <div className="trv-pg__main">
+          {home.q != null ? <Units q={home.q} does={does} /> : null}
+          {moments ? <Moments moments={moments} /> : null}
+          {more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} does={does} count={countBefore(more, n)} />)}
+          {sheets?.map((id) => <Sheet key={id} id={id} does={does} />)}
+        </div>
       </article>
       <nav className="trv-pg__on" aria-label="On from here">
         {before ? <Go to={`/questions/${before}`} does={does}><span>Before this</span>{PLACES[before].title}</Go> : <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>All of it</span>Contents</a>}

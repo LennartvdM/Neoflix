@@ -33,7 +33,7 @@ otherwise. Rounds are logged in `travelling/EXPLORATION.md` (from 284) and `wide
 | The order: which page is under which place | `travelling/site.js` |
 | The page under the film, and the contents | `travelling/Page.jsx`, `travelling/page.css` |
 | Opening, shutting, the address (`/travelling?read=<slug>`), Back | `travelling/Travelling.jsx` (search for `reading`), `backs.js` |
-| What a page says | `wider/content/places.js`, `sheets.js`, `from-toolbox.js` (the wider site's session) |
+| What a page says | `wider/content/places.js`, `more.js`, `sheets.js`, `from-toolbox.js` (the wider site's session) |
 | The check | `scripts/travelling-pages.mjs` |
 
 Doors: every slide of the story has "Read more" with the name of its page; an answer has "The whole story"; the wall has
@@ -43,7 +43,7 @@ A page is built from parts, always in this order: the answer · the four units (
 session film · `more` · what to take along, whole · what we don't know · where it is from · the old toolbox's pages on it
 · the page before and the next.
 
-`more` is the substance, as plain data in `places.js`:
+`more` is the substance, as plain data in `wider/content/more.js` (every part has `from`: names of sources):
 
 ```js
 more: [
@@ -53,6 +53,7 @@ more: [
   { kind: 'number', figure, what, from },
   { kind: 'passage', text, who, from },      // word for word: an open-licence paper, the film's subtitles, the toolbox
   { kind: 'history', name, text },           // what went wrong, and what they did
+  { kind: 'dialogue', name, at, lines: [{ who, text }], note },   // what was said in the film, from second `at`
   { kind: 'text', name, text },
 ]
 ```
@@ -62,8 +63,8 @@ its page.
 
 ## What is not there yet
 
-1. **Substance on most pages.** Only "How do we start?" has `more` (the fourteen steps). Asked of the wider site's session,
-   in this order: what-is-recorded (the cameras: toolbox 6 to 8, 3.3), the-room, the-first-look, then the rest.
+1. **Substance on most pages.** It is in `wider/content/more.js` (`MORE[slug]`, not in `places.js`: that is in the first chunk of every page), written by the wider site's
+   session and checked by `scripts/wider-more.mjs`. There so far: what-is-recorded, the-room, the-first-look, how-to-begin. The rest follows, one a round.
 2. **One address.** `/questions/<slug>` still shows the plain page (`wider/pages/Plain.jsx`); it should open this one, with
    the film above. Then `/sheets/<id>` is only the printable sheet.
 3. **Pictures in the page.** Stills of the story's own scenes as panels between the parts (`scripts/film-strip.mjs` can make
