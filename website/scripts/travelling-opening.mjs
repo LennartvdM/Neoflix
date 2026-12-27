@@ -38,11 +38,12 @@ const { outputFiles: [{ text }] } = await build({
       import { makeStage } from './travelling/film/stage.js';
       import { FILM } from './travelling/film/scenes/index.js';
       const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
-      window.opens = ({ w, h, tall, area }) => {
+      window.opens = ({ w, h, tall, area, shown, shadows }) => {
         const c = document.createElement('canvas');
-        // (Drawn at twice the size and made smaller: as soft at its edges as on a screen with small pixels.)
-        const stage = makeStage(c, FILM, { shadows: 2048 });
-        stage.size(w, h, 2, { x: -area.left * tall, y: -area.top * tall, tall });
+        // (Drawn as large as it is shown, with so many points to a pixel that it is twice the size of the video, and then made smaller.)
+        const stage = makeStage(c, FILM, { shadows });
+        const by = shown / tall;
+        stage.size(w * by, h * by, 2 / by, { x: -area.left * shown, y: -area.top * shown, tall: shown });
         stage.spares({ walls: true });
         stage.go('moment', 0, 0, 'start');
         stage.draw(0);
@@ -81,12 +82,12 @@ const { outputFiles: [{ text }] } = await build({
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const out = (name) => resolve(site, `public/videos/opening/${name}.webm`);
 const even = (v) => Math.round(v / 2) * 2;
-const page = async (tall) => {
+const page = async ({ tall, shown, shadows }) => {
   const p = await browser.newPage();
   p.on('pageerror', (e) => { throw e; });
   await p.goto('data:text/html,<meta charset=utf-8>');
   await p.addScriptTag({ content: text });
-  await p.evaluate((of) => window.opens(of), { w: even((AREA.right - AREA.left) * tall), h: even((AREA.foot - AREA.top) * tall), tall, area: AREA });
+  await p.evaluate((of) => window.opens(of), { w: even((AREA.right - AREA.left) * tall), h: even((AREA.foot - AREA.top) * tall), tall, area: AREA, shown, shadows });
   return p;
 };
 const run = (args, input) => new Promise((yes, no) => {
@@ -99,7 +100,8 @@ const run = (args, input) => new Promise((yes, no) => {
   else f.stdin.end();
 });
 
-async function bake(name, { tall, crf }) {
+async function bake(name, how) {
+  const { crf } = how;
   const frames = Array.from({ length: Math.round(LASTS * FPS) }, () => null);
   const kept = resolve(tmpdir(), `travelling-opening-${name}`);
   mkdirSync(kept, { recursive: true });
@@ -107,7 +109,7 @@ async function bake(name, { tall, crf }) {
   if (again) frames.forEach((_, n) => { frames[n] = readFileSync(file(n)); });
   let next = again ? frames.length : 0;
   if (!again) await Promise.all(Array.from({ length: HANDS }, async () => {
-    const p = await page(tall);
+    const p = await page(how);
     while (next < frames.length) {
       const n = next++;
       frames[n] = Buffer.from(await p.evaluate((t) => window.at(t), n / FPS), 'base64');
@@ -135,8 +137,8 @@ async function bake(name, { tall, crf }) {
 }
 
 /** The scene now beside the video, at a few moments: how many of the points of who is there are another colour. */
-async function check(name, { tall }) {
-  const p = await page(tall);
+async function check(name, how) {
+  const p = await page(how);
   let worst = 0;
   for (const n of [30, 105, 240, Math.round(LASTS * FPS) - 20]) {
     const now = await p.evaluate((t) => window.at(t), n / FPS);

@@ -10,6 +10,37 @@ say much about filling in, too little about triangles, and nothing about how a p
   "Test this slide" on a slow one, and take a picture of the screen. It says which part of a frame takes the time there. Nothing is sent.
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 21 · The silhouettes of the opening (2026-12-27)
+
+**From the owner:** "On page load the silhouette is grainy, but elsewhere it looks much better now than before." It is the video. **Expected:** packed too hard, so more bytes.
+
+**Measured:** the first four seconds without any packing (four times, twice the points), and how far each way of packing them is off along the edges and lines (0 to 255), over the page's grey, at the size it is shown.
+
+| phone (747 real px high) | off | kB, 4 s |
+| --- | --- | --- |
+| the film itself, there | 7.1 | |
+| 512 high, crf 36: what it was | 10.2 | 225 |
+| 512, crf 26 / crf 16 | 9.3 / 8.8 | 457 / 816 |
+| 720, crf 40 / crf 36 | 7.6 / 7.2 | 296 / 411 |
+| 798, crf 48 / crf 36 | 8.4 / 6.8 | 193 / 515 |
+
+A wide window (786 high): 840, crf 38, what it was: 5.7; 1200, crf 42: 4.9; crf 36: 4.4. With two points to a px: 12.4, 9.8, 9.0.
+
+So not more bytes: **more points.** The colours of a video have half its points, and a line is thin. And a mistake of mine: it was drawn as if it were shown as large as the video is, so that on a phone a drawn line was half as thick as
+the film's. **Now** (`SIZES` in `opening.js`): 720 high at crf 38 and 1200 at crf 40, drawn at the size at which it is shown.
+
+| | before | now |
+| --- | --- | --- |
+| `phone.webm` / `wide.webm` | 900 / 1380 kB | 1232 / 1797 kB |
+| phone, processor four times slower, 4.5 Mbit/s, four each: the video begins | 1.68 to 1.70 s | 1.64 to 1.68 s |
+| the film takes over | 9.7 to 10.0 s | 9.9 to 10.0 s |
+| frames it left out | 0 to 3 of 240 | 0 |
+
+On the phone it costs the start nothing: it begins long before it is all there. In a wide window (processor twice as slow, 20 Mbit/s, two each) the video begins as soon as it did (1.13 to 1.15 s), and the film takes over 0.6 s later
+(11.3 against 10.7), under the video. **Compared,** the page itself, enlarged, at 2.8, 1 and 2 points to a px. Other than the film: 0.12 and 0.07%.
+
+**What stays:** a teal line of 2 px has a little less colour than in the film.
+
 ## 20 · A line that leaves depth, and the opening once more (2026-12-27)
 
 **From the owner,** through the story's session: "Outlines are buggy actually, they're more like halos through which anything can pass." That session had the line leave depth (`outline.js`, one word). It had been left without on purpose
