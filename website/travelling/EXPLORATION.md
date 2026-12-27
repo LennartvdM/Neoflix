@@ -262,6 +262,15 @@ name that leads to everything is what people try anyway. **Built:** "Neoflix" op
 (there it led to the start of the path: that is now the first picture on the contents, which lands there). A finger gets more than the letters, also where
 only the four dots are left (the questions' bar on the phone). **Tried** in both windows, at a story place and at a question, with a finger on the phone:
 it opens the contents, Back is where one was. **Kept.** On the desk the word "Contents" beside the name stays: there the door is also said.
+
+### 302. The line at somebody's feet (2026-12-27)
+
+300 was seen in stills only, so: the same in motion (the corridor, the opening scene, the change from one scene to the next). Nothing passes through anybody
+where they cross. **But** where somebody stands on the floor, or the baby lies on the table, the floor showed between the body and its line: a loose sliver
+round the feet. The line is pushed outward, so its lower side was in the floor. **Built:** its lower side comes nearer by as much as the floor is before it
+there (`LINE.lift`), more the flatter one looks. **First try, dropped:** for everything alike; it filled the hands, which are small and stand on nothing. So only
+for what is large enough to stand (`LINE.stands`), or who lies there. **Kept.** The owner, on 300: "elsewhere it looks much better now than before", and "On page
+load the silhouette is grainy": that is the baked opening, a compressed video; with the performance session.
 **Not there yet** (ONE-SITE.md): substance on the other pages (asked of the wider site's session), one address for a page, the story's pictures in the page, the film resting while covered.
 
 ### 283 · Her head (the owner, 2026-12-27)

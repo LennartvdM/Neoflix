@@ -19,7 +19,7 @@
 import * as THREE from 'three';
 import { HAZE, TELLS, telling } from './haze.js';
 
-export const LINE = { wide: 3.4, at: 11.5, least: 0.9, near: 0.3, saturation: 0.42, deep: 0.82, dark: 0.3, fine: 0.32 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner); `fine`: that many times as wide round a string
+export const LINE = { wide: 3.4, at: 11.5, least: 0.9, near: 0.3, saturation: 0.42, deep: 0.82, dark: 0.3, fine: 0.32, lift: 1.6, most: 0.5, stands: 0.2 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner); `fine`: that many times as wide round a string; `lift`: how far its lower side comes out of the floor (1: just level with it), and never more than `most` of how large it is; what is smaller than `stands` (a hand) stands on nothing, unless it is one who lies there (a baby is a capsule)
 
 /** The same, in the units of the room: what `wide` is there, at `at`. */
 const THICK = (LINE.wide / 620) * 2 * Math.tan((13 * Math.PI) / 180) * LINE.at; // (13: half of what the camera sees, `CAMERA_HOME.fov` in stage.js)
@@ -71,7 +71,7 @@ const vertexShader = `
   #include <clipping_planes_pars_vertex>
   uniform vec2 px;
   uniform vec3 tone;
-  uniform float back, paler, thick, usual;
+  uniform float back, paler, thick, usual, most;
   varying vec3 vTone;
   attribute vec3 string;
   varying float vBack;
@@ -104,8 +104,14 @@ const vertexShader = `
     float many = thick * projectionMatrix[ 1 ][ 1 ] / ( gl_Position.w * px.y );
     if ( many > usual ) many = usual * pow( many / usual, ${LINE.near.toFixed(2)} );
     many = max( many, ${LINE.least.toFixed(2)} );
-    gl_Position.xy += normalize( out_ / px + 1e-6 ) * px * many * ( string.z > 0.5 ? ${LINE.fine.toFixed(3)} : 1.0 ) * gl_Position.w;
-    vec4 deeper = projectionMatrix * vec4( mvPosition.xy, mvPosition.z - ( string.z >= ${DRAWN.toFixed(1)} ? max( back, ${ON.cap.toFixed(2)} ) : back ), 1.0 );
+    vec2 goes = normalize( out_ / px + 1e-6 ) * many * ( string.z > 0.5 ? ${LINE.fine.toFixed(3)} : 1.0 );
+    gl_Position.xy += goes * px * gl_Position.w;
+    // Under somebody who stands on something the line would be in the floor, and the floor would show between them and it.
+    // So its lower side comes nearer, by as much as the floor is before it there (more, the flatter one looks along it).
+    float under = max( -goes.y, 0.0 ) * px.y * gl_Position.w / projectionMatrix[ 1 ][ 1 ];
+    float steep = -dot( normalize( mvPosition.xyz ), normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) );
+    float lift = min( under / max( steep, 0.05 ) * ${LINE.lift.toFixed(2)}, most );
+    vec4 deeper = projectionMatrix * vec4( mvPosition.xy, mvPosition.z - ( string.z >= ${DRAWN.toFixed(1)} ? max( back, ${ON.cap.toFixed(2)} ) : back - lift ), 1.0 );
     gl_Position.z = deeper.z / deeper.w * gl_Position.w;
     vBack = ( modelMatrix * vec4( transformed, 1.0 ) ).z;
     #include <clipping_planes_vertex>
@@ -141,7 +147,7 @@ export function outlines() {
       depthWrite: true,
       fog: true,
       clipping: true,
-      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, thick: { value: THICK }, usual: { value: 1 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
+      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, thick: { value: THICK }, usual: { value: 1 }, most: { value: 0 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
       vertexShader,
       fragmentShader,
     });
@@ -172,6 +178,9 @@ export function outlines() {
       s.material.uniforms.tone.value = line.color;
       s.material.uniforms.thick.value = THICK * (many ? o.matrixWorld.getMaxScaleOnAxis() : big);
       s.material.uniforms.back.value = o.userData.lineOn;
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+      const wide = o.geometry.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis();
+      s.material.uniforms.most.value = wide > LINE.stands || o.geometry.type === 'CapsuleGeometry' ? wide * LINE.most : 0;
       s.material.uniforms.haze.value = m.customProgramCacheKey() === 'haze' ? HAZE.much : 0;
       s.material.clippingPlanes = m.clippingPlanes;
       all.children.push(s);
