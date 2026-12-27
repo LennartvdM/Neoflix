@@ -387,18 +387,27 @@ function legacyRedirects() {
    page, then (when that is up) the film. Its HTML names them all, so they
    come beside each other; the film's last (`low`), and nothing of it runs
    before the page asks for it (travelling/film/Film.jsx). */
-async function filmLinks(outDir) {
+async function filmLinks(outDir, template) {
   const names = await fs.readdir(path.join(outDir, 'assets')).catch(() => []);
   const page = names.find((name) => /^Travelling-\w+\.js$/.test(name));
   if (!page) return '';
-  const code = await fs.readFile(path.join(outDir, 'assets', page), 'utf8');
-  const film = [...new Set([...code.matchAll(/import\("\.\/([\w-]+\.js)"\)/g)].map((found) => found[1]))]
+  const codeOf = (name) => fs.readFile(path.join(outDir, 'assets', name), 'utf8');
+  /** These, and whatever they can't begin without. (How the bundler cuts is its own affair: once another page shared the film's shapes, most of the film stood in a chunk nobody had named, and it came 1.2 s later.) */
+  const withAll = async (from) => {
+    const all = new Set(from);
+    for (const name of all) for (const [, needs] of (await codeOf(name)).matchAll(/(?:from|import)\s*"\.\/([\w-]+\.js)"/g)) all.add(needs);
+    return [...all];
+  };
+  const inPage = new Set([...template.matchAll(/\/assets\/([\w-]+\.js)/g)].map((found) => found[1])); // (it names those itself)
+  const first = (await withAll([page])).filter((name) => !inPage.has(name));
+  const later = [...(await codeOf(page)).matchAll(/import\("\.\/([\w-]+\.js)"\)/g)].map((found) => found[1])
     .filter((name) => !name.startsWith('perf-')); // (the measuring panel: only who asks for it, with ?perf)
+  const film = (await withAll(later)).filter((name) => !inPage.has(name) && !first.includes(name));
   if (!film.some((name) => name.startsWith('stage-'))) throw new Error('[route-html] the film is not among the chunks of /travelling any more');
   const styles = names.find((name) => /^Travelling-\w+\.css$/.test(name));
   return [
     '<script src="/travelling-start.js" async></script>', // the video it opens with, before anything else
-    `<link rel="modulepreload" crossorigin href="/assets/${page}">`,
+    ...first.map((name) => `<link rel="modulepreload" crossorigin href="/assets/${name}">`),
     styles && `<link rel="preload" as="style" href="/assets/${styles}">`,
     ...film.map((name) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/assets/${name}">`),
   ].filter(Boolean).map((link) => `    ${link}\n`).join('');
@@ -431,7 +440,7 @@ async function main() {
       .map((slug) => `/toolbox/${slug}`),
   ];
 
-  const film = await filmLinks(outDir);
+  const film = await filmLinks(outDir, template);
   const sitemapPaths = [];
   for (const routePath of routePaths) {
     const meta = resolveRouteMeta(routePath, {

@@ -69,7 +69,7 @@ its page.
 3. **Pictures in the page.** Stills of the story's own scenes as panels between the parts (`scripts/film-strip.mjs` can make
    them), and small living scenes where one earns it (`wider/film/`).
 4. **The old toolbox's pages** leading on to their new page (on this branch that line is in `composition/Page.jsx`).
-5. **The film rests while it is covered** by the page (the performance session's: `stage.js`).
+5. ~~The film rests while it is covered by the page.~~ It does (`onCovers` in `Page.jsx`, `covered` in `film/Film.jsx`; PERFORMANCE-LOG 16).
 6. **Places of the story without a page of their own**: the desk, the notes and the colleague all open "Who sees it first?";
    "Your turn to teach" opens "How do we start?".
 
