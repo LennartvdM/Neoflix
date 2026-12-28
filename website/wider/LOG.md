@@ -30,6 +30,18 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 114 · No page an island
+
+The owner, to the story's session: "the slides are silo'd which is ironically the thing Neoflix seeks to solve … the substance is okay but the mesh isn't", and "our information is poorly categorised". Its answer is two threads through the
+pages (`travelling/threads.js`). **Here:** counted which page speaks of which, in its text. "How the four compare" was mentioned nowhere, "How long do you keep it?" and "Can two units watch together?" led nowhere, and five pages were
+mentioned once. **Made:** 32 links, nearly all on words that were there already, and four sentences where two pages missed each other: an incident can change how long a recording is kept; the Sydney study matters if you already debrief;
+comfort came up with Vienna and in Leiden's own sessions; you can write to the four if you know nobody. The build now fails if a page is mentioned by fewer than two others, or leads to fewer than two.
+
+- **Seen:** the first cell of a table doesn't make links; one stood there as raw text. The build looks for it now.
+- **Lesson:** most of the mesh was there in the words, only without the link. Count before writing.
+- **Asked** (the story's session): a link that goes to a part and not only to a page.
+- **For later:** links say *that* pages belong together, not how. The same subject in two places (being afraid, time, what is written down) is still told twice here and there.
+
 ### 113 · The study that found nothing
 
 The one study we have in which looking at a recording did no better than talking it over (Wyer 2021, read in full) stood on "Outside neonatal care" only. **Now also** in the table and the drawing of "Does it work?", twelve studies instead of
