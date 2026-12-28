@@ -87,13 +87,24 @@ export const MORE = {
       from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9', 'Paper 4', 'units', 'Quick-start'],
     },
     {
-      kind: 'history', name: 'What gets missed',
-      text: 'Recordings are often missing because nobody remembered to start one, there was no time, or people weren’t used to the equipment. Leiden mentions it at the morning handover, and it helps if the equipment only has to be switched on.\n\nIn Philadelphia the biggest problem at the University hospital is an unexpected, acute resuscitation, where the beginning may be missing because nobody pressed the button in time. Now and then a recording is also stopped too early. They describe this as rare. The mobile set-up is hard to get into place quickly and doesn’t always give a good view, and the glasses take time to set up and to analyse.',
+      kind: 'steps', name: 'What gets missed',
+      steps: [
+        { title: 'All of it', text: 'This happens often: nobody remembered to start one, there was no time, or people weren’t used to the equipment. Leiden mentions it at the morning handover, and it helps if the equipment only has to be switched on.' },
+        { title: 'The beginning', text: 'At the University hospital in Philadelphia this is the biggest problem. When a resuscitation is unexpected, nobody may have pressed the button in time.' },
+        { title: 'The end', text: 'Now and then somebody there stops a recording too early.' },
+        { title: 'A good view', text: 'Their mobile set-up is hard to get into place quickly, and doesn’t always give a good view. The glasses take time to set up and to analyse.' },
+      ],
+      note: 'In Philadelphia they describe a missing beginning or end as rare.',
       from: ['Paper 2', 'Paper 4', 'units'],
     },
     {
-      kind: 'history', name: 'The sound in Leiden',
-      text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound. After sound was added, it turned out after a few sessions that there was too much background noise in the delivery room to judge how people communicated, so wireless microphones (Rode Wireless Go) were added. Since people can be recognised by their voices, the toolbox advises asking staff for explicit consent for the sound, and deleting it afterwards if you don’t need it.',
+      kind: 'steps', name: 'The sound in Leiden',
+      steps: [
+        { title: 'No sound', text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound.' },
+        { title: 'All the sound', text: 'After sound was added, it turned out after a few sessions that there was too much background noise in the delivery room to judge how people communicated.' },
+        { title: 'Their voices', text: 'So wireless microphones (Rode Wireless Go) were added.' },
+      ],
+      note: 'People can be recognised by their voices. So the toolbox advises asking staff for explicit consent for the sound, and deleting it afterwards if you don’t need it.',
       from: ['Paper 4', 'Toolbox 3.3'],
     },
   ],
