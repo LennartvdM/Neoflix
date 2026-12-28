@@ -887,12 +887,15 @@ So the form changed along the way. They added a closing round, in which the chai
     {
       kind: 'steps', name: 'Half an hour, from beginning to end',
       tells: [
-        { at: 'Beforehand', text: '{them: The people in the recording} have watched it with {chair: the chair}, and agreed that it’s shown. They’re there themselves if they can be. Doctors and nurses are both invited, for a time when both can come.' },
-        { at: 'The first minutes', text: '{chair: The chair} says what it’s for: learning from how we work, and not an assessment. Then {rules: the three rules}: be specific, describe without judging, and talk about what was done and not about the person. And a thank you to those who let themselves be recorded.' },
-        { at: 'A fragment, and then talking', text: 'About fifteen minutes of the half hour are for {fragment: the recording}, so that half of the time is left to talk. The chair begins with what went well, and asks {quiet: people who haven’t spoken yet} what they saw.' },
-        { at: 'When it gets personal', text: 'It can happen that {one: somebody’s remark} is about the person, and not about what was done. Then {chair: the chair steps in} straight away, and asks for it to be put as an observation or a question. There’s an example from the film at [Who is in the room?](/questions/the-room)' },
-        { at: 'The last five minutes', text: '{end: These} are for what comes out of it. {chair: The chair} sums up, asks what we can conclude, and agrees with the others on {takes: who takes each point further}. Before they leave, everybody fills in [a few questions](/sheets/afterwards).' },
-        { at: 'And on your own ward', text: 'For a first one you need {chair: somebody who chairs} and dares to step in, {screen: a screen} with sound you can hear, and {time: half an hour} in which doctors and nurses can both come.\n\nThe chair’s part is on [one page to take along](/sheets/chair), from the week before to the last five minutes.' },
+        { at: 'Beforehand', text: 'The people in the recording have watched it with the chair, [before anybody else](/questions/the-first-look), and agreed that it’s shown. They’re there themselves if they can be. Doctors and nurses are both invited, for a time when both can come.' },
+        { at: 'The first minutes', text: 'The chair thanks those who let themselves be recorded, and says what it’s for: learning from how we work, and not an assessment. Then [the rules](/questions/the-room). In the film it goes like this:', said: [{ who: 'Chair', text: 'Great to see everyone here. Let’s get started with the Neoflix. Feel free to ask questions, please do, actually, but keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments.' }] },
+        { at: 'The recording', text: 'About fifteen minutes of the half hour are for the recording, often in a few fragments. So half of the time is left to talk.' },
+        { at: 'Talking about it', text: 'The chair begins with what went well, and asks people who haven’t spoken yet what they saw. Ruben was there, so he can tell what isn’t in the picture.', from: 177, said: [{ who: 'Colleague', text: 'Did you agree on when to say something if the saturations dropped?' }, { who: 'Ruben', text: 'No, we didn’t set a specific threshold.' }, { who: 'Ruben', text: 'But I did ask them to keep me updated on the baby’s condition. They did a great job at that.' }] },
+        { at: 'Something others can use', text: 'Sometimes it’s about one small thing that somebody does differently.', from: 270, said: [{ who: 'Chair', text: 'Anyone have a question about this?' }, { who: 'Colleague', text: 'Yeah, I do. I noticed you used a curve, and it worked really well. Do you do that often?' }, { who: 'Ruben', text: 'Yeah, I’ve been doing it since then.' }, { who: 'Colleague', text: 'I wonder if others use that too.' }] },
+        { at: 'What could be better', text: 'And this is how somebody can say that something wasn’t clear.', from: 309, said: [{ who: 'Colleague', text: 'Yeah, while we’re on the subject of communication, I think there could be more clarity about the exact dose.' }, { who: 'Ruben', text: 'Yeah, that wasn’t very clear, I realize that now.' }] },
+        { at: 'If it gets personal', text: 'It can happen that a remark is about the person, and not about what was done. Then the chair steps in straight away, and asks for it to be put as an observation or a question. It happens in the film as well, and you can read it at [Who is in the room?](/questions/the-room)' },
+        { at: 'The last five minutes', text: 'These are for what comes out of it. The chair sums up, asks what we can conclude, and agrees with the others on who takes each point further. Before they leave, everybody fills in [a few questions](/sheets/afterwards).' },
+        { at: 'And on your own ward', text: 'For a first one you need somebody who chairs and dares to step in, a screen with sound you can hear, and half an hour in which doctors and nurses can both come.\n\nThe chair’s part is on [one page to take along](/sheets/chair).' },
       ],
       steps: [
         { title: 'Beforehand', text: 'The people in the recording have watched it with the chair, and agree that it’s shown.' },
@@ -901,7 +904,8 @@ So the form changed along the way. They added a closing round, in which the chai
         { title: 'If a remark gets personal', text: 'The chair steps in straight away, and asks for it to be put as an observation or a question.' },
         { title: 'The last five minutes', text: 'Summing up, who takes each point further, and the questions afterwards.' },
       ],
-      from: ['Toolbox 11.3', 'Toolbox 10', 'Paper 4'],
+      note: 'What people say here is word for word from the film’s subtitles. Where it would come in a half hour is ours, because the film is edited.',
+      from: ['Toolbox 11.3', 'Toolbox 10', 'Paper 4', 'film'],
     },
     {
       kind: 'table', name: 'If your first one is this week',
@@ -916,39 +920,6 @@ So the form changed along the way. They added a closing round, in which the chai
       ],
       note: 'What can wait is our own judgement, after what Leiden had in place at the start and what it added later. If something in the first column isn’t there, next month is better.',
       from: ['Paper 4', 'Quick-start'],
-    },
-    {
-      kind: 'passage',
-      text: 'Great to see everyone here. Let’s get started with the Neoflix. Feel free to ask questions, please do, actually, but keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments.',
-      who: 'The chair, opening the session', from: ['film'],
-    },
-    {
-      kind: 'dialogue', name: 'About what was agreed', at: 177,
-      lines: [
-        { who: 'Colleague', text: 'Did you agree on when to say something if the saturations dropped?' },
-        { who: 'Ruben', text: 'No, we didn’t set a specific threshold.' },
-        { who: 'Ruben', text: 'But I did ask them to keep me updated on the baby’s condition. They did a great job at that.' },
-      ],
-      from: ['film'],
-    },
-    {
-      kind: 'dialogue', name: 'About a bend in the catheter', at: 270,
-      lines: [
-        { who: 'Chair', text: 'Anyone have a question about this?' },
-        { who: 'Colleague', text: 'Yeah, I do. I noticed you used a curve, and it worked really well. Do you do that often?' },
-        { who: 'Ruben', text: 'Yeah, I’ve been doing it since then.' },
-        { who: 'Colleague', text: 'I wonder if others use that too.' },
-      ],
-      from: ['film'],
-    },
-    {
-      kind: 'dialogue', name: 'About what could be better', at: 309,
-      lines: [
-        { who: 'Colleague', text: 'Yeah, while we’re on the subject of communication, I think there could be more clarity about the exact dose.' },
-        { who: 'Ruben', text: 'Yeah, that wasn’t very clear, I realize that now.' },
-      ],
-      note: 'What happens when somebody is worried is at [Who is in the room?](/questions/the-room)',
-      from: ['film'],
     },
     {
       kind: 'steps', name: 'How it goes in Melbourne', steps: [

@@ -1,4 +1,5 @@
 /** all.jsx — the figures themselves, in one chunk of their own (Figure.jsx asks for it). A figure gets the part it stands for, and reads its numbers there. */
+import { Along } from './along';
 import { SCENES } from './aside';
 import { AskedThrice } from './asked';
 import { Begins } from './begins';
@@ -11,7 +12,6 @@ import { Asked } from './family';
 import { FirstLook } from './first';
 import { Filled } from './forms';
 import { Decide, Fields, Glance, Mark, RanInto } from './glance';
-import { HalfAnHour } from './halfhour';
 import { Hours } from './hours';
 import { HowLong } from './keeps';
 import { LessRoom, Looking } from './looking';
@@ -37,6 +37,7 @@ import { Works } from './works';
 export default {
   ...SCENES,
   afterwards: Afterwards,
+  along: Along,
   'asked-thrice': AskedThrice,
   asks: Asks,
   attempt: Attempt,
@@ -54,7 +55,6 @@ export default {
   'first-look': FirstLook,
   glance: Glance,
   grew: Grew,
-  'half-an-hour': HalfAnHour,
   'holds-back': HoldsBack,
   'how-long': HowLong,
   kept: Kept,

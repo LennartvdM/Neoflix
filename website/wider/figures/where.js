@@ -88,9 +88,8 @@ export const WHERE = {
     },
   },
   'a-session': {
-    'Half an hour, from beginning to end': { figure: 'half-an-hour', how: 'instead', words: 'The five moments in short', high: 2800 },
+    'Half an hour, from beginning to end': { figure: 'along', how: 'instead', words: 'The five moments in short', high: 5200 },
     'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 620 },
-    'About what was agreed': talk(330), 'About a bend in the catheter': talk(400), 'About what could be better': talk(230),
   },
   'the-staffs-say': {
     'What people were hesitant about': { figure: 'worries', how: 'instead', words: 'The four in a table', high: 2350, holds: ['They forgot about it once they were working.', 'Trust grew once they had sat in on a few, among nurses in particular.', 'The trainees saw it as one more chance to learn.'] },

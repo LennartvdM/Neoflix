@@ -511,3 +511,34 @@
 .nfg-fills .phone { fill: #fff; stroke: #5f6fb0; stroke-width: 1.8; }
 @media screen and (prefers-reduced-motion: no-preference) { .nfg-fills.lit { animation: nfg-hops 0.75s calc(var(--n) * 160ms) cubic-bezier(0.3, 0, 0.4, 1); } }
 @media (prefers-reduced-motion: reduce) { .nfg-one, .nfg-one *, .nfg-forms__all { transition: none; } }
+
+/* Half an hour as one long picture (along.jsx): it goes by while one scrolls down. */
+.nfg-along { --piece: min(630px, 88cqw); position: relative; }
+.nfg-along__frame { position: sticky; top: 46px; overflow: clip; border-radius: 16px; background: #fff; }
+.nfg-along__frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0) 22px calc(100% - 22px), #fff); }
+.nfg-along__strip { position: relative; display: flex; width: max-content; will-change: transform; padding-bottom: 40px; background: linear-gradient(transparent calc(100% - 118px), #eef3fc 0 calc(100% - 40px), transparent 0); }
+.nfg-along__piece { box-sizing: border-box; width: var(--piece); display: flex; flex-direction: column; padding-top: 16px; }
+.nfg-along__piece > :not(svg) { margin-inline: 26px; }
+.nfg-along__piece.out { background: linear-gradient(#f1f5fd, #e7edf9); }
+.nfg-along__piece h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; font: 500 21px/1.25 var(--display); color: var(--brand); margin-bottom: 5px; } .nfg-along__piece h3 a { font: 400 14px var(--text); }
+.nfg-along__piece p { font-size: 16.5px; line-height: 1.5; color: var(--ink); } .nfg-along__piece p + p { margin-top: 8px; }
+.nfg-along__piece svg { display: block; width: 100%; height: auto; margin-top: auto; overflow: visible; }
+.nfg-along__piece dl { display: grid; gap: 6px; margin-top: 8px; margin-bottom: 8px; }
+.nfg-along__piece dl > div { max-width: 86%; justify-self: start; padding: 6px 13px; border-radius: 14px 14px 14px 4px; background: #e6f4f5; font-size: 15.5px; line-height: 1.4; color: var(--ink); } .nfg-along__piece dl > .right { justify-self: end; border-radius: 14px 14px 4px 14px; background: #e6ebfd; }
+.nfg-along__piece dl > div > * { display: inline; margin: 0; } .nfg-along__piece dt { font-size: 14px; color: var(--soft); } .nfg-along__piece dt::after { content: ' '; white-space: pre; } .nfg-along__piece .again dt { display: none; }
+.nfg-along .tube { fill: none; stroke: #74bcc6; stroke-width: 13; } .nfg-along .ring { fill: none; stroke: var(--doctor); stroke-width: 3; }
+.nfg-along__time { position: absolute; bottom: 24px; left: var(--piece); right: var(--piece); height: 8px; border-radius: 4px; background: #dfe6f4; }
+.nfg-along__time i { position: absolute; inset: 0; border-radius: 4px; background: #8fa1f4; transform-origin: 0 0; transform: scaleX(var(--gone, 1)); }
+.nfg-along__time span { position: absolute; top: 9px; font-size: 13px; color: var(--soft); translate: -50% 0; white-space: nowrap; } .nfg-along__time span:first-of-type { translate: 0 0; } .nfg-along__time span:last-child { translate: -100% 0; }
+@media print { .nfg-along { height: auto !important; } .nfg-along__frame { position: static; overflow: visible; } .nfg-along__strip { transform: none !important; } }
+@media print, (prefers-reduced-motion: reduce) {
+  .nfg-along__frame { position: static; } .nfg-along__frame::after { display: none; } .nfg-along__frame { background: none; } .nfg-along__strip { display: grid; gap: 12px; width: auto; padding: 0; background: none; } .nfg-along__time { display: none; }
+  .nfg-along__piece { width: 100%; max-width: 640px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #fff; }
+  .nfg-along__piece svg { margin-top: 7cqw; background: linear-gradient(transparent 62%, #eef3fc 0); }
+}
+/* (On a phone a piece with its words is higher than what one sees of the page: there too one under the other.) */
+@container (max-width: 640px) {
+  .nfg-along__frame { position: static; } .nfg-along__frame::after { display: none; } .nfg-along__frame { background: none; } .nfg-along__strip { display: grid; gap: 12px; width: auto; padding: 0; background: none; } .nfg-along__time { display: none; }
+  .nfg-along__piece { width: 100%; max-width: 640px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #fff; }
+  .nfg-along__piece svg { margin-top: 7cqw; background: linear-gradient(transparent 62%, #eef3fc 0); }
+}

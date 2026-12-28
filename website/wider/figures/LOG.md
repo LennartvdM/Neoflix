@@ -8,7 +8,8 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say, the-familys-say. Next: kept-for.
+- All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say, the-familys-say, a-session.
+- Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"): the second one on the-staffs-say and on the-familys-say is the same room again. Give those another form, and then read all seven at a reader's pace.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
 ## For the owner
@@ -53,6 +54,15 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 25 · Half an hour, as one long picture (2026-12-28)
+
+- **a-session no longer has a walk but one long picture** (`along.jsx`; `halfhour.jsx` is gone): from the door on the left to the door on the right, with the half hour under it. It goes by while one scrolls down, and the words
+  stand in it. The story's session asked for another form, since there were twelve walks with the same row of people.
+- **What was said in the film has its place in it**: the chair's opening and the three conversations stood further down as parts of their own. They are `said` in the `tells` now, word for word, and `wider-more.mjs` checks
+  them against the subtitles as before. That the order within the half hour is ours is said under it.
+- For the recording one looks at the room from behind; for the bend in the catheter there is only the bend. Another scale now and then does more than another scene.
+- On a phone, on paper and with less motion it is cut into its pieces, one under the other: a piece with its words is higher than what one sees of the page on a phone.
 
 ### 24 · Is the family all right with it?, whole (2026-12-28)
 

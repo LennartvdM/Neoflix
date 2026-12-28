@@ -39,6 +39,7 @@ for (const [slug, more] of Object.entries(MORE)) {
     if (x.kind === 'table') for (const row of x.rows) if (row.length !== x.heads.length) no(`the row ${row[0]} has ${row.length} cells`);
     // (A clip has its picture, which is what shows until it plays: public/travelling/clips/<name>.webp.)
     if (x.kind === 'clip') for (const c of x.clips) { if (!c.what || !c.alt) no(`a clip without words: ${c.src}`); if (!existsSync(resolve(root, 'website/public/travelling/clips', `${c.src.split('/').pop().replace(/\.\w+$/, '')}.webp`))) no(`no picture for ${c.src}`); }
+    for (const l of (x.tells || []).flatMap((stop) => stop.said || [])) if (!flat(QUOTED.film()).includes(flat(l.text))) no(`“${l.text.slice(0, 40)}…” is not a subtitle`);
     if (x.kind === 'dialogue') for (const l of x.lines) if (!flat(QUOTED.film()).includes(flat(l.text))) no(`“${l.text.slice(0, 40)}…” is not a subtitle`);
     if (x.kind === 'passage') {
       const [from] = x.from;
