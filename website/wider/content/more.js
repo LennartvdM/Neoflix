@@ -428,7 +428,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 3', 'Toolbox 13.4'],
     },
     {
-      kind: 'history', name: 'Who judges the sedation',
+      kind: 'history', name: 'How much sedation is needed',
       text: 'It came up in a session that nobody spends as much time with a baby as the nurse does, so that the nurse might be the first to say whether it needs more. Everybody was told, and on later recordings nurses spoke up sooner about a baby’s comfort.',
       from: ['Paper 3', 'Toolbox 13.3'],
     },
@@ -601,7 +601,7 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'two-units': [
     {
-      kind: 'table', name: 'Seven that led to something',
+      kind: 'table', name: 'Seven differences',
       heads: ['', 'Leiden', 'Vienna', 'What changed'],
       rows: [
         ['Checking the position of the tube', 'A CO₂ detector, always', 'A CO₂ detector only when in doubt', 'Vienna uses it more often.'],

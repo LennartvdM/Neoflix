@@ -60,7 +60,7 @@ export const TOOLS = [
       { page: 'what-it-costs', part: 'The hours in Leiden' },
       { page: 'kept-for', part: 'How long, where, and for whom', as: 'How long each unit keeps recordings' },
       { page: 'the-familys-say', part: 'What the units ask', as: 'When to ask a family for consent' },
-      { page: 'two-units', part: 'Seven that led to something', as: 'Seven differences between Leiden and Vienna' },
+      { page: 'two-units', part: 'Seven differences', as: 'Seven differences between Leiden and Vienna' },
     ],
   },
 ];
