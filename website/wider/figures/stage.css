@@ -17,7 +17,7 @@
 .nfg-stage .dots circle { fill: #a9b8f6; transition: fill 0.4s; }
 .nfg-stage .thing[data-is='rest'] .dots circle { fill: #c3cfe8; }
 .nfg-stage .thing.lit .dots circle { fill: #5f76e6; }
-.nfg-stage .nfg-who.office, .nfg-who.parent { --cap: #b4c2e2; --body: #c9d5ec; --line: #8292bd; }
+.nfg-stage .nfg-who.office, .nfg-who.parent { --cap: #a9b8de; --body: #eef3fc; --line: #8292bd; }
 .nfg-stage .dots.pale circle, .nfg-stage .thing.lit .dots.pale circle { fill: #e3e9f6; }
 .nfg-stage .long { fill: #8fa1f4; transition: fill 0.4s; }
 .nfg-stage .pale .long { fill: #c3cfe8; }

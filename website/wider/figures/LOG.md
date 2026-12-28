@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 37 · One cast (2026-12-28)
+
+- The owner: "The 2D figures lack the charm of the film … when humans see two different character ontologies there's a small dissonance". Measured against the film's model, the sizes were within a few percent; what was
+  different was everything one recognises somebody by: a flat swimming cap on a white ball instead of a cap that is tipped back, a bell instead of a dome, hands stuck to it, no light.
+- **`shape.js` has the film's measurements and projects them.** The outline of the cap is worked out per turn of the head, always with as many points, so in a walk one shape goes over into the other as they turn. Parents are in white
+  with hair, as in the film. All figures on all pages changed at once, because everybody came from `people.jsx` already.
+- The sheet with all figures left out `stage.css`, so some things on it were black. On the pages they never were.
+
 ### 36 · Slightly out of focus (2026-12-28)
 
 - The owner, on round 34: "That's too blurred, you can still use the original element but it should sit slightly out of focus so it's not obtrusive. The whole site is about handling medical footage so camera effects are
