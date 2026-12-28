@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 92 · What else can you use it for, beginning with one person
+
+**Expected:** the page only needed another order and an end. **Kept:** first somebody who looks back with one other person, then teaching in general, then how a recording became a study, then what a hospital hadn't known, the
+conditions, and an end that asks for two minutes that go well. The study now also says how few could take part (68 couples agreed, twenty babies): somebody who thinks of doing research wants to know that.
+
 ### 91 · Outside neonatology, with something to read
 
 The page was a table of six studies at one line each. **Expected:** two or three of them told, and a reader from another department recognises something. **Kept:** an open intensive care ward, a protocol that was acted out

@@ -1118,6 +1118,11 @@ So the sessions changed along the way. They added a closing round, in which the 
   ],
   'other-uses': [
     {
+      kind: 'history', name: 'Coaching in Melbourne',
+      text: 'In Melbourne somebody can go through a recording of their own resuscitation with one other person, a senior doctor or a nurse educator. They stop it now and then, and talk about what they see. Seven fellows and two nurses did so, in fourteen sessions altogether, and were interviewed about it afterwards.\n\nThey remembered more of what had happened, and got feedback on what they wanted to learn themselves. Not everybody was equally comfortable watching themselves, but all of them found that it was worth it.\n\nIt’s a small study, so far only published as a conference abstract, and it’s about what they thought of it. Whether they did anything differently afterwards wasn’t looked at.',
+      from: ['Ni 2025'],
+    },
+    {
       kind: 'table', name: 'For teaching',
       heads: ['', 'How', 'Where'],
       rows: [
@@ -1133,10 +1138,10 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'steps', name: 'From a recording to a study',
       steps: [
-        { title: 'Something keeps coming back', text: 'On recordings of births, ventilating very preterm babies through a mask often did little as long as they didn’t breathe themselves.' },
-        { title: 'It becomes a question', text: 'Could it be that their vocal cords are closed?' },
-        { title: 'You look at it properly', text: 'Leiden did so with ultrasound, in twenty babies born before thirty weeks. The ethics committee had approved it, and parents had given consent before the birth.' },
-        { title: 'There’s an answer', text: 'In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation. [The study](/publications/driving-research) is on this site.' },
+        { title: 'Something keeps coming back', text: 'On recordings of births, ventilating very preterm babies through a mask often did little as long as they didn’t breathe themselves. Something seemed to be in the way.' },
+        { title: 'It becomes a question', text: 'Could it be that their vocal cords are closed? In animals that had been seen already.' },
+        { title: 'You look at it properly', text: 'Leiden did so with ultrasound, in twenty babies born before thirty weeks. The ethics committee had approved it, and parents had given consent before the birth. That takes patience: 68 couples had agreed, and in the end twenty babies could take part, for instance because many were born later than thirty weeks after all.' },
+        { title: 'There’s an answer', text: 'In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation. When they were closed, less air went in. [The study](/publications/driving-research) is on this site.' },
         { title: 'And you can look again', text: 'If practice changes because of it, new recordings can show whether that helps.' },
       ],
       from: ['Paper 5', 'Toolbox 13.2'],
@@ -1157,9 +1162,9 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Toolbox 15', 'Toolbox 9', 'FAQ'],
     },
     {
-      kind: 'history', name: 'Coaching in Melbourne',
-      text: 'Seven fellows and two nurses went through recordings of their own resuscitations with a coach, in fourteen sessions altogether, and were interviewed about it. They remembered more of what had happened, and got feedback on what they wanted to learn themselves. Not everybody was equally comfortable watching themselves, but all of them found that it was worth it.\n\nIt’s a small study, so far only published as a conference abstract, and it’s about what they thought of it. Whether they did anything differently afterwards wasn’t looked at.',
-      from: ['Ni 2025'],
+      kind: 'text', name: 'On your own ward',
+      text: 'The easiest place to begin is the teaching you already do. When there’s a moment in a session that shows something well, such as a clear instruction and the answer to it, ask the people in it whether you may keep those two minutes for new colleagues. Tell them who will see it and until when, and check what was agreed with the family.\n\nMake it something that goes well. It’s a pleasant thing to be asked for, and newcomers see how it’s done on your ward, with your own equipment. This is our own suggestion, after what Leiden did with examples of clear communication, which went into its course on newborn life support.',
+      from: ['Toolbox 13.4', 'Toolbox 14'],
     },
   ],
 };
