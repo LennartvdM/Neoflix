@@ -577,6 +577,12 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 352. The ring on the floor is paint (2026-12-28)
+
+The owner, with three pictures of the step forward in `beside`: "See how the outline still intersects with assets? (white ring on the floor)". The ring lay 1.3 cm above the floor as a thing, so the line round whoever stood on it, which lies a little
+behind them, was behind the ring as well. It is drawn first now, before everything, and hides nothing (`building.js`); so is the long line one follows, which was drawn last of all. Shadows fall over both, as over paint.
+**For whatever is flat on the floor from now on:** `depthWrite: false` and a low `renderOrder`.
+
 ### 351. The sign spinner (2026-12-28)
 
 The owner, of who holds the recording over their head (`onfilm`): "Idle move should be showing off his crazy moves like a roadside sign spinner." The waving, calling and peeping are gone.
