@@ -184,7 +184,7 @@ How staff are asked differs, from three times in Leiden to being informed in one
     text: `This depends very much on the hospital and the country. As a rule none of the four asks parents separately for each recording that is made to improve care. How it’s arranged instead differs: a form for opting out, consent on admission, a waiver, or asking only when family can be seen in it.
 
 The rules usually become stricter once people can be recognised, or when a recording is going to be used for research or for teaching elsewhere. Your privacy officer will know what applies. It helps to have this arranged beforehand, because in an acute situation there’s hardly ever time to ask. There are [a few sentences](/sheets/parents) you could use at the bedside.`,
-    open: 'How this works when the patient is an adult who can speak for themselves.',
+    open: 'How this goes in practice when the patient is an adult who can speak for themselves. What some of them said about it is under “Outside neonatology”.',
     from: ['units', 'Toolbox 3.1', 'FAQ'],
     sheets: ['parents'],
   },
