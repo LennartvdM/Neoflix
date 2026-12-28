@@ -20,8 +20,8 @@ await Promise.all([0, 1, 2, 3].map(async () => {
     const slug = todo.shift();
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     await page.goto(`${base}/questions/${slug}/`, { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction((n) => { const all = [...document.querySelectorAll('.nfg:not(.nfg-glance)')]; return all.length === n && all.every((x) => x.childElementCount); }, Object.keys(WHERE[slug]).length, { timeout: 20000 });
-    got[slug] = await page.evaluate(() => { document.querySelectorAll('.nfg').forEach((el) => el.classList.add('in')); return [...document.querySelectorAll('.nfg')].filter((el) => el.querySelector('*') && !(el.matches('.nfg-glance') && !el.querySelector('svg'))).map((el) => ({ small: !!el.closest('.nfg-beside, article.open, .trv-pg__units'), name: el.closest('.nfg-part, .nfg-beside')?.querySelector('h2')?.textContent || el.closest('.trv-pg__units article')?.querySelector('button')?.textContent || '', html: el.outerHTML })); });
+    await page.waitForFunction((n) => { const all = [...document.querySelectorAll('.nfg:not(.nfg-glance, .nfg-mark)')]; return all.length === n && all.every((x) => x.childElementCount); }, Object.keys(WHERE[slug]).length, { timeout: 20000 });
+    got[slug] = await page.evaluate(() => { document.querySelectorAll('.nfg').forEach((el) => el.classList.add('in')); return [...document.querySelectorAll('.nfg')].filter((el) => el.querySelector('*') && !el.matches('.nfg-mark') && !(el.matches('.nfg-glance') && !el.querySelector('svg'))).map((el) => ({ small: !!el.closest('.nfg-beside, article.open, .trv-pg__units'), name: el.closest('.nfg-part, .nfg-beside')?.querySelector('h2')?.textContent || el.closest('.trv-pg__units article')?.querySelector('button')?.textContent || '', html: el.outerHTML })); });
     await page.close();
   }
 }));

@@ -3,7 +3,7 @@ import React from 'react';
 import Walk from './Walk';
 import { Bed, Door, Dots, Paper, Phone, Says, Shows, Table, stage } from './stage';
 
-const CAST = { court: 'grey', legal: 'grey', director: 'grey', t1: 'doctor', t2: 'nurse', t3: 'nurse', t4: 'doctor', bo: 'nurse', ada: 'doctor', you: 'other' };
+const CAST = { court: 'office', legal: 'office', director: 'grey', t1: 'doctor', t2: 'nurse', t3: 'nurse', t4: 'doctor', bo: 'nurse', ada: 'doctor', you: 'other' };
 const Picture = stage(CAST, [
   { title: 'The camera was on', who: { you: [206, 'back', 'you', 1], bo: [318, 'back', 'with', -1] }, things: [[Bed, { is: 'baby', x: 262, y: 262, front: true }], [Phone, { key: 'phone', x: 470, on: true }], [Table, { key: 'side', x: 88, y: 300, wide: 84, front: true }], [Paper, { is: 'report', x: 88, y: 264, big: 1.5, front: true }]] },
   { title: 'Who looks first', who: { you: [150, 'front', 'them', 1], bo: [214, 'front', 'them', 0.6], director: [470, 'front', 'director', -1] }, things: [[Shows, { x: 300, y: 128 }]] },

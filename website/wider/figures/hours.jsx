@@ -37,18 +37,3 @@ export function HalfHour({ line }) {
     </div>
   );
 }
-
-/** 58 sessions and 113 recordings: a square each, and a small screen each. */
-export function Sessions({ part }) {
-  const sessions = +part.figure.match(/\d+/)[0];
-  const recordings = +part.what.match(/(\d+) recordings/)[1];
-  return (
-    <div className="nfg-card nfg-of nfg-eleven">
-      <p><b>{part.figure}</b> {bare(part.what)}</p>
-      <div>
-        <span><span aria-hidden="true">{Array.from({ length: sessions }, (_, n) => <i key={n} className="doctor" style={{ '--n': n }} />)}</span><small>sessions</small></span>
-        <span><span aria-hidden="true">{Array.from({ length: recordings }, (_, n) => <i key={n} className="recording" style={{ '--n': n }} />)}</span><small>recordings</small></span>
-      </div>
-    </div>
-  );
-}

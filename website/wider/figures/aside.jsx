@@ -113,9 +113,9 @@ const Cover = () => (
 const Parents = () => (
   <Scene>
     <Shade x={110} w={72} />
-    <Person x={76} y={FLOOR} k={1.4} as="other" look={0.8} hands={[[-20, -13]]} /><Person x={146} y={FLOOR} k={1.4} as="guide" look={-0.8} hands={[[21, -13]]} />
+    <Person x={76} y={FLOOR} k={1.4} as="parent" look={0.8} hands={[[-20, -13]]} /><Person x={146} y={FLOOR} k={1.4} as="partner" look={-0.8} hands={[[21, -13]]} />
     <g className="nfg-a-up"><path d="M88 176 q-4 -22 18 -24 q34 -2 36 12 q0 14 -26 16 q-22 2 -28 -4 z" fill="#fff" stroke={LINE} strokeWidth="1.8" /><circle cx="99" cy="152" r="13" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M87 148 a13 13 0 0 1 22 -5" fill="#9fdde3" stroke={TONES.nurse.line} strokeWidth="1.4" /></g>
-    <Hand x={92} y={178} as="other" /><Hand x={136} y={174} as="guide" />
+    <Hand x={92} y={178} as="parent" /><Hand x={136} y={174} as="partner" />
   </Scene>
 );
 
@@ -182,7 +182,7 @@ const Watch = () => (
   <Scene>
     <rect x="46" y="40" width="128" height="80" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" />
     <ellipse cx="116" cy="84" rx="31" ry="13" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><circle cx="80" cy="81" r="12" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><Hand x={104} y={63} as="nurse" r={8} /><Hand x={130} y={65} as="doctor" r={8} />
-    {[['other', 74], ['guide', 118], ['nurse', 182]].map(([as, x]) => <g key={x}><path d={`M${x - 24} 212 q2 -26 24 -26 q22 0 24 26 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={166} as={as} turned /></g>)}
+    {[['parent', 74], ['partner', 118], ['nurse', 182]].map(([as, x]) => <g key={x}><path d={`M${x - 24} 212 q2 -26 24 -26 q22 0 24 26 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={166} as={as} turned /></g>)}
   </Scene>
 );
 

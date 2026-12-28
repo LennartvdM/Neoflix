@@ -34,7 +34,7 @@ export function WhoComes({ part }) {
   const rows = [
     ['Leiden, in 2018', <Heads groups={[['doctor', 14, 'medical staff'], ['nurse', 1, 'nurse']]} />],
     ['Leiden, in 2022', <Heads groups={[['doctor', 7, 'medical staff'], ['nurse', 8, 'nurses'], ['other', 1, 'student or researcher']]} />],
-    ['Leiden and Vienna together', <Heads groups={[['doctor', 11, 'from Leiden'], ['guide', 5, 'from Vienna']]} />],
+    ['Leiden and Vienna together', <Heads groups={[['other', 11, 'from Leiden'], ['guide', 5, 'from Vienna']]} />],
     ['Melbourne', <Squares groups={[['doctor', 37, 'for junior doctors'], ['nurse', 9, 'for nurses'], ['mixed', 8, 'mixed'], ['one', 10, 'one to one']]} />],
   ];
   const others = [['Philadelphia, University hospital', 'The whole unit, led by the fellows'], ['Vienna', 'Staff from more than one discipline']];

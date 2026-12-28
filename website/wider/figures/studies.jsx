@@ -7,7 +7,7 @@ export const GROUPS = [
     { what: 'Followed the guideline', where: 'Births in Leiden (Root)', at: [63, 77], but: '42 births against 170 later, and the equipment had changed' },
     { what: 'Correct documentation', where: 'Births in Leiden (Root)', at: [39, 65], but: 'The same study' },
     { what: 'Followed the guideline', where: 'Newborns in Norway (Skåre)', at: [77, 89], but: 'Training began at the same time. One of two hospitals' },
-    { what: 'Did the time-out', where: 'Endoscopy (Raphael)', at: [70, 95], but: 'One habit, audited from a distance' },
+    { what: 'Did the time-out', where: 'Endoscopy (Raphael)', at: [70, 95], but: 'Other things were changed as well. Audited from a distance' },
   ] },
   { name: 'How patients do', rows: [
     { what: 'Time until breathing well', where: 'Newborns in Norway (Skåre)', says: 'From 196 to 144 seconds', but: 'Training began at the same time' },

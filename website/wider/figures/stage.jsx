@@ -2,14 +2,15 @@
  * stage.jsx — a room for a walk (Walk.jsx): the people in it stay the same people from stop to stop, and what they need comes and goes with them.
  *
  *   const Picture = stage(CAST, STOPS);
- *   CAST   { name: 'doctor' | 'nurse' | 'other' | 'grey' }, those who stand behind first
+ *   CAST   { name: 'doctor' | 'nurse' | 'other' | 'grey' | 'office' }, those who stand behind first
  *   STOPS  one per stop of `tells`: { title, who: { name: [x, row, is, look] }, things: [[Thing, { is, x, … }]] }
  *          row: 'back' or 'front'; is: what the text calls them, one or more words with a space between; look: where to, -1 to 1 (else: to the middle).
  *          Who isn't named isn't there: they come from the side of the text, and go back there.
- * A thing that stands there in two stops running (the same `key`) stays where it is. Blue is medical staff, green a nurse, grey somebody of whom it isn't said or who is from elsewhere.
+ * A thing that stands there in two stops running (the same `key`) stays where it is. Blue is medical staff, green a nurse, grey somebody of whom it isn't said, `office` who works elsewhere in the building: no cap.
  * `you` has a word above the head: that is the reader, and we don't know what they are.
  */
 import React from 'react';
+import { CAP, HAIR, capTurn } from './people';
 import './stage.css';
 
 const W = 560;
@@ -24,12 +25,15 @@ function Somebody({ name, as, p, at, lit, points, k }) {
     <g className={`nfg-who ${as}${p ? '' : ' gone'}${points && p && !said ? ' dim' : ''}${said ? ' lit' : ''}`} data-is={words(is)[0] || undefined} style={{ transform: `translate(${x}px, ${FEET[row]}px)`, '--k': k, '--from': k % 5 }}>
       <g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
         <path d="M-10 -34 C-15 -28 -18 -14 -18 -5 Q-18 0 -12 0 H12 Q18 0 18 -5 C18 -14 15 -28 10 -34 Z" className="body" />
-        <circle cy="-51" r="23" className="cap" />
+        {/* (Who doesn't work on the ward has hair: BRIEF.md, “Heads”.) */}
+        <circle cy="-51" r="23" className="face" />
+        <g transform="translate(0 -51)">{as === 'office'
+          ? <path d={HAIR} transform={`scale(${eyes > 0 ? 1 : -1} 1)`} className="cap" />
+          : <path d={CAP} className="cap" style={{ transform: `rotate(${capTurn(eyes)}deg)` }} />}</g>
         <path d="M-15 -64 A20 20 0 0 1 3 -70.5" className="shine" />
-        <ellipse cy="-46" rx="16.6" ry="13.4" className="face" style={{ transform: `translateX(${eyes * 5}px)` }} />
         <circle cx="-21" cy="-13" r="5.6" className="hand" /><circle cx="21" cy="-13" r="5.6" className="hand right" />
       </g></g>
-      {name === 'you' ? <text y="-82" textAnchor="middle" className="nfg-you">you</text> : null}
+      {name === 'you' ? <text y="-86" textAnchor="middle" className="nfg-you">you</text> : null}
     </g>
   );
 }

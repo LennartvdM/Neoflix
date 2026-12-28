@@ -17,3 +17,4 @@
 .nfg-stage .dots circle { fill: #a9b8f6; transition: fill 0.4s; }
 .nfg-stage .thing[data-is='rest'] .dots circle { fill: #c3cfe8; }
 .nfg-stage .thing.lit .dots circle { fill: #5f76e6; }
+.nfg-stage .nfg-who.office { --cap: #b4c2e2; --body: #c9d5ec; --line: #8292bd; }
