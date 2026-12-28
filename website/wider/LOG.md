@@ -31,6 +31,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 75 · The studies themselves
+
+The table "What the studies found" repeated what the literature review said about five studies. Read their summaries. **Kept:** the figures, and three things that make it soberer: in Norway no fewer
+babies went to intensive care, in Nadler's study only one point on teamwork improved clearly and intubation got a lower score, and in the endoscopy unit more was changed than the recording.
+Our line on "We already debrief" ("worked together better in later ones") was too strong and is corrected. **Lesson:** a review's sentence about a study isn't the study.
+
 ### 74 · Finding what was added
 
 Looked up the studies of the last rounds in a visitor's words. *Proof*, *barriers*, *Monash* and *low resource* found nothing; they do now. *Camera* led first to "The camera itself", which is
