@@ -110,3 +110,14 @@ export const Patient = () => (
     <Person x={160} y={176} k={1.2} as="partner" look={-0.8} /><Person x={56} y={FLOOR} k={1.3} as="doctor" look={0.8} />
   </Scene>
 );
+
+/** Two who sit down together. The recording lies there, shut, and there is no hurry. */
+export const Later = () => (
+  <Scene>
+    <Shade x={110} w={86} />
+    {[40, 180].map((x) => <g key={x}><path d={`M${x - 15} 198 V168 M${x + 15} 198 V168`} stroke={LINE} strokeWidth="5" strokeLinecap="round" /><rect x={x - 20} y="164" width="40" height="9" rx="4.5" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" /></g>)}
+    <Person x={40} y={168} k={1.15} as="nurse" look={0.7} /><Person x={180} y={168} k={1.15} as="doctor" look={-0.7} />
+    <path d="M110 170 V198 M92 198 H128" stroke={LINE} strokeWidth="5" strokeLinecap="round" /><ellipse cx="110" cy="168" rx="36" ry="6.5" fill="#dde6f3" stroke={LINE} strokeWidth="1.6" />
+    <rect x="92" y="156" width="36" height="7" rx="3.5" fill="#c9d4ea" stroke={LINE} strokeWidth="1.6" />
+  </Scene>
+);
