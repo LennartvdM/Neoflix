@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 42 · What isn't on it (2026-12-28)
+
+- All seven pages from top to bottom again. The longest stretch without a picture: the end of What do you record?, two cards of text in a row. Both are about something that isn't there, and that can be drawn (`gaps.jsx`).
+  What gets missed is one strip of four pictures, four times: all of it, the beginning, the end, and somebody's head in front. The sound in Leiden is one line that runs on under three screens: nothing, everything at once, and
+  then who speaks. The voices are the same bars in the second and the third, so they were there all along.
+- The text went into the pieces and lost nothing. "This is rare" stood behind the end only; in the unit's own words it is about the beginning as well, so now it stands under all of them.
+
 ### 41 · What stands under the text (2026-12-28)
 
 - The story's session made the frame in which the words stand in the picture, out of focus there. Under every text was the same window; now it can be what the text is at (`Near` in `props.jsx`, left of 0): the colleagues who don't

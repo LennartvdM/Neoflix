@@ -114,6 +114,8 @@ export const WHERE = {
     },
     'On the day': { figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
+    'What gets missed': { figure: 'missed', how: 'instead', whole: true, high: 420 },
+    'The sound in Leiden': { figure: 'sound', how: 'instead', whole: true, high: 330 },
   },
 };
 
