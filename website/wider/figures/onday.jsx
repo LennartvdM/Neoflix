@@ -1,51 +1,68 @@
 /**
- * onday.jsx — on the day (What do you record?): one procedure, from putting the camera in place to the recording on the server. The same three at the same
- * bed; the camera is what the text is about. One of them stands right in front of it, until the text says so. At the foot the recording itself, as long as it is by then.
+ * onday.jsx — on the day (What do you record?): what the camera sees. One looks through it all the way, from putting it in place (somebody's head is right in front) to
+ * the time-out and whoever comes running when it goes differently; then it gives what it has to the server, and at the end it is a phone on a stand. Under it the
+ * recording itself, as long as it is by then.
  */
-import React from 'react';
+import React, { useId } from 'react';
+import { Person } from './people';
 import Walk from './Walk';
-import { BACK, Bed, Camera, FRONT, Folk, Recording, Room, Says, Set } from './props';
+import { Bed, Folk, Recording, Room, Says, Set } from './props';
 
-const at = (as, is, x, y, more) => ({ as, is, x, y, ...more });
-const CAM = [452, 330];
-/** Per stop: who is where, and how much there is of the recording (`tape`: from, to, of the whole line). */
+const [FRONT, BACK] = [314, 262];
+const at = (as, is, x, y, look) => ({ as, is, x, y, look });
+/** Per stop: who is in the picture, and how much there is of the recording (`tape`: from, to, of the whole line). `frame`: the camera itself, x, y, wide, high. */
+const WHOLE = [28, 50, 504, 288];
 const STOPS = [
-  { title: 'Beforehand', bed: true, people: [at('nurse', 'sets', 514, FRONT, { look: 452 }), at('doctor', 'front', 398, 296, { look: 200 }), at('nurse', 'other', 150, BACK, { look: 280 })] },
-  { title: 'Just before you begin', bed: true, runs: true, people: [at('nurse', 'says', 104, FRONT, { look: 300 }), at('doctor', 'team', 222, BACK, { look: 100 }), at('nurse', 'team', 338, BACK, { look: 100 })], tape: [0, 0.06] },
-  { title: 'The preparation', bed: true, runs: true, people: [at('nurse', 'all', 176, BACK, { look: 280 }), at('doctor', 'all', 280, BACK, { look: 280 }), at('nurse', 'all', 384, BACK, { look: 280 })], tape: [0, 0.5] },
-  { title: 'And when it goes differently', bed: true, runs: true, people: [at('nurse', 'comes', 236, BACK, { look: 280 }), at('doctor', 'comes', 300, BACK, { look: 270 }), at('nurse', 'comes', 118, FRONT, { look: 280 })], tape: [0, 1] },
-  { title: 'Afterwards', server: true, people: [at('nurse', 'takes', 330, FRONT, { look: 200 })], tape: [0, 1] },
-  { title: 'Your ward', phone: true, people: [at('nurse', 'who', 200, FRONT, { look: 330 }), at('parent', 'it', 420, FRONT, { look: 330 })] },
+  { title: 'Beforehand', frame: WHOLE, view: true, people: [at('nurse', 'other', 132, BACK, 280)] },
+  { title: 'Just before you begin', frame: WHOLE, view: true, runs: true, people: [at('nurse', 'says', 126, FRONT, 126), at('doctor', 'team', 236, BACK, 130), at('nurse', 'team', 340, BACK, 130)], tape: [0, 0.06] },
+  { title: 'The preparation', frame: WHOLE, view: true, runs: true, people: [at('nurse', 'all', 186, BACK, 280), at('doctor', 'all', 284, BACK, 240), at('nurse', 'all', 382, BACK, 280)], tape: [0, 0.5] },
+  { title: 'And when it goes differently', frame: WHOLE, view: true, runs: true, people: [at('nurse', 'comes', 216, BACK, 280), at('doctor', 'comes', 292, BACK, 250), at('nurse', 'comes', 126, FRONT, 280), at('doctor', 'comes', 428, FRONT, 280)], tape: [0, 1] },
+  { title: 'Afterwards', frame: [52, 128, 148, 96], server: true, people: [at('nurse', 'takes', 280, FRONT, 420)], tape: [0, 1] },
+  { title: 'Your ward', frame: [236, 62, 88, 156], phone: true, people: [at('nurse', 'who', 130, FRONT, 280), at('parent', 'it', 430, FRONT, 280)] },
 ];
-const THINGS = ['camera', 'sound', 'start', 'timeout', 'on', 'server', 'phone', 'button'];
-const Server = () => <g transform="translate(128 214)"><rect x="-56" y="-108" width="112" height="196" rx="12" className="box" />{[-84, -52, -20].map((y) => <g key={y}><rect x="-42" y={y} width="84" height="22" rx="5" className="paper" /><circle cx="28" cy={y + 11} r="3.4" className="light" /></g>)}<path d="M-11 44 v-10 a11 11 0 0 1 22 0 v10" className="lock" /><rect x="-17" y="42" width="34" height="27" rx="5" className="locked" /></g>;
-const Phone = () => <g transform="translate(312 330)"><path d="M0 -112 L-20 0 M0 -112 L20 0 M0 -112 V-10" className="leg" /><rect x="-21" y="-190" width="42" height="78" rx="8" className="box" /><rect x="-16" y="-183" width="32" height="62" rx="3" className="paper" /><path d="M-6 -152 v-5 a6 6 0 0 1 12 0 v5" className="lock" /><rect x="-9" y="-153" width="18" height="15" rx="3" className="locked" /></g>;
+const THINGS = ['camera', 'front', 'sound', 'start', 'timeout', 'server', 'phone', 'button'];
+const Server = () => <g transform="translate(440 206)"><rect x="-56" y="-108" width="112" height="196" rx="12" className="box" />{[-84, -52, -20].map((y) => <g key={y}><rect x="-42" y={y} width="84" height="22" rx="5" className="paper" /><circle cx="28" cy={y + 11} r="3.4" className="light" /></g>)}<path d="M-11 44 v-10 a11 11 0 0 1 22 0 v10" className="lock" /><rect x="-17" y="42" width="34" height="27" rx="5" className="locked" /></g>;
 
 function Day({ at: n, lit }) {
+  const clip = useId();
   const now = STOPS[n];
-  const people = now.people.map((p) => (p.is === 'front' && lit === 'front' ? { ...p, x: 268, y: BACK } : p)); // (and out of the picture's way)
-  const moved = n === 4 && (lit === 'server' || lit === 'takes' || lit == null);
+  const late = n === 2 && lit === 'button'; // (nobody pressed the button in time)
+  const pause = n === 2 && lit === 'timeout';
+  const people = now.people.map((p) => (pause ? { ...p, look: p.x } : p));
+  const [x, y, wide, high] = now.frame;
   const says = (k) => (n === 1 ? (k === 0 ? 'told' : lit === 'team' ? 'yes' : null) : n === 5 && k === 1 && lit === 'it' ? 'yes' : null);
-  const [from, to] = n === 2 && lit === 'button' ? [0.45, 0.5] : now.tape || [0, 0]; // (nobody pressed the button in time)
+  const taken = n === 4 && lit !== 'takes';
+  const [from, to] = late ? [0.45, 0.5] : now.tape || [0, 0];
+  const folk = [0, 1, 2, 3].map((k) => <Folk key={k} k={k} p={people[k]} at={n} lit={lit} things={THINGS} />);
   return (
     <Room title={now.title}>
-      <Set on={now.bed}><Bed x={246} y={300} /></Set>
-      <Set on={now.server} is="server" lit={lit}><Server /></Set>
-      <Set on={now.phone} is="phone" lit={lit}><Phone /></Set>
-      {[0, 1, 2].map((k) => <Folk key={k} k={k} p={people[k]} at={n} lit={lit} things={THINGS} />)}
-      <Set on={!now.phone} is="camera" lit={lit === 'on' ? 'camera' : lit}>
-        <Camera x={CAM[0]} y={CAM[1]} runs={now.runs} />
-        {/* What it sees. */}
-        <path d="M430 228 L150 130 L150 326 Z" className={`sees${lit === 'front' || lit === 'camera' ? ' on' : ''}`} />
-        <g className={`sound${lit === 'sound' ? ' on' : ''}`}><path d="M486 216 q12 12 0 24 M496 208 q20 20 0 40 M506 200 q28 28 0 56" /></g>
+      <clipPath id={clip}><rect x="40" y="62" width="480" height="264" rx="12" /></clipPath>
+      <Set on={now.phone}><path d="M280 214 L256 330 M280 214 L304 330 M280 214 V318" className="leg" /></Set>
+      <g data-is={now.phone ? 'phone' : 'camera'} className={`nfg-has nfg-sees${lit === 'camera' || lit === 'phone' ? ' lit' : ''}`}>
+        <rect className="box" style={{ x, y, width: wide, height: high, rx: 18 }} />
+        <rect className="glass" style={{ x: x + 12, y: y + 12, width: wide - 24, height: high - 24, rx: 10 }} />
+      </g>
+      {/* What it sees. */}
+      <g clipPath={`url(#${clip})`} className={`nfg-view${now.view ? ' on' : ''}${late ? ' late' : ''}`}>
+        <rect x="40" y="264" width="480" height="62" className="ground" />
+        <Set on><Bed x={284} y={290} /></Set>
+        {now.view ? folk : null}
+        <g data-is="front" className={`nfg-front${n === 0 ? ' on' : ''}${lit === 'front' || lit === 'sound' ? ' aside' : ''}`}><Person x={330} y={436} k={4.5} as="doctor" turned /></g>
+      </g>
+      {now.view ? null : folk}
+      <Set on={now.view}>
+        <g className={`nfg-runs${now.runs && !late ? ' on' : ''}`}><circle cx="62" cy="84" r="7" /><path d="M78 84 h34" /></g>
+        <g data-is="sound" className={`nfg-level${lit === 'sound' ? ' lit' : ''}`}>{[9, 16, 24, 14, 20].map((h, k) => <rect key={k} x={458 + k * 10} y={96 - h} width="6" height={h} rx="3" style={{ '--n': k }} />)}</g>
       </Set>
-      <Recording x={moved ? 128 : 442} y={moved ? 176 : 228} k={moved ? 0.8 : 0.7} on={n === 4} />
+      <Set on={now.server} is="server" lit={lit}><Server /></Set>
+      <Set on={now.phone} is="phone" lit={lit}><path d="M272 138 v-8 a8 8 0 0 1 16 0 v8" className="lock" /><rect x="267" y="137" width="26" height="21" rx="4" className="locked" /></Set>
+      <Recording x={taken ? 440 : 126} y={taken ? 168 : 176} k={0.9} on={n === 4} />
       {[0, 1, 2].map((k) => <Says key={k} x={people[k]?.x ?? 0} y={people[k]?.y ?? FRONT} says={says(k)} />)}
       <Set on={!!now.tape}>
-        <text x="20" y="376" className="many">The recording</text>
-        <rect x="140" y="364" width="400" height="13" rx="6.5" className="tape" />
-        <g className="taped" style={{ transform: `translate(${140 + from * 400}px, 364px) scaleX(${to - from})` }}><rect width="400" height="13" rx="6.5" /></g>
-        {[['start', 0.06, 'preparation'], ['timeout', 0.4, 'time-out']].map(([is, x, name]) => <g key={is} data-is={is} className={`mark${n === 2 ? ' on' : ''}${lit === is ? ' lit' : ''}`}><circle cx={140 + x * 400} cy="370.5" r="7" /><text x={140 + x * 400} y="354" textAnchor={is === 'start' ? 'start' : 'middle'} dx={is === 'start' ? -8 : 0}>{name}</text></g>)}
+        <text x="20" y="384" className="many">The recording</text>
+        <rect x="140" y="372" width="392" height="13" rx="6.5" className="tape" />
+        <g className="taped" style={{ transform: `translate(${140 + from * 392}px, 372px) scaleX(${to - from})` }}><rect width="392" height="13" rx="6.5" /></g>
+        {[['start', 0.06, 'preparation'], ['timeout', 0.4, 'time-out']].map(([is, m, name]) => <g key={is} data-is={is} className={`mark${n === 2 ? ' on' : ''}${lit === is ? ' lit' : ''}`}><circle cx={140 + m * 392} cy="378.5" r="7" /><text x={140 + m * 392} y="362" textAnchor={is === 'start' ? 'start' : 'middle'} dx={is === 'start' ? -8 : 0}>{name}</text></g>)}
       </Set>
     </Room>
   );
