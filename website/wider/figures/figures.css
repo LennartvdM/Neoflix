@@ -557,3 +557,17 @@
 .nfg-questions dt span { padding: 8px 14px; border-radius: 14px 14px 14px 4px; background: #eaeffa; font: 500 16.5px/1.3 var(--display); color: var(--brand); }
 .nfg-questions dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); } .nfg-questions p + p { margin-top: 6px; }
 @container (max-width: 640px) { .nfg-questions > div { grid-template-columns: minmax(0, 1fr); } .nfg-pairs section { grid-template-columns: minmax(0, 1fr); } .nfg-pairs .to { margin: 2px auto; rotate: 90deg; } }
+
+/* The road of a recording (road.jsx): one line under five places. */
+.nfg-road-of { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 18px; position: relative; }
+.nfg-road-of li { position: relative; padding: 0; } .nfg-road-of li::before { content: none; }
+.nfg-road-of svg { display: block; width: 100%; max-width: 176px; height: auto; }
+.nfg-road-of p::before { content: ''; position: absolute; left: 0; right: -18px; top: -13px; height: 3px; border-radius: 2px; background: #c3cfe8; }
+.nfg-road-of p { position: relative; margin-top: 22px; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+.nfg-road-of .box { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.8; stroke-linejoin: round; } .nfg-road-of .dark { fill: #5d698a; } .nfg-road-of .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; }
+.nfg-road-of .line { fill: none; stroke: #8b9ac2; stroke-width: 4; stroke-linecap: round; } .nfg-road-of .lines { fill: none; stroke: #8fa1f4; stroke-width: 5; stroke-linecap: round; }
+.nfg-road-of .net { fill: none; stroke: var(--doctor); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 9; } .nfg-road-of .crossed { fill: none; stroke: var(--brand); stroke-width: 3.6; stroke-linecap: round; }
+.nfg-road-of .lock { fill: var(--brand); } .nfg-road-of .shackle { fill: none; stroke: var(--brand); stroke-width: 3; }
+.nfg-road-of .rec { fill: #fff; stroke: var(--doctor); stroke-width: 2.6; } .nfg-road-of .play { fill: var(--doctor); } .nfg-road-of .gone .rec { fill: none; stroke: #8b9ac2; stroke-dasharray: 5 5; } .nfg-road-of .gone .play { fill: #c3cfe8; }
+.nfg-road-of li:last-child p::before { right: 45%; }
+@container (max-width: 640px) { .nfg-road-of { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-road-of li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; } .nfg-road-of p { margin-top: 0; } .nfg-road-of p::before { display: none; } }

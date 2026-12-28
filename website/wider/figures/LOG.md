@@ -9,7 +9,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
 - All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say, the-familys-say, a-session.
-- Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). Next: kept-for, and then all seven read from top to bottom at a reader's pace, taking out what competes.
+- Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). Next: all seven read from top to bottom at a reader's pace, taking out what competes.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
 ## For the owner
@@ -54,6 +54,12 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 27 · The road of a recording (2026-12-28)
+
+- **To arrange with IT, on How long do you keep it?** (`road.jsx`): from the camera to the day it is deleted, one line under five places, and what to arrange under each. The part's own five lines, word for word. The backup
+  comes back at the end, dashed as well: that it has to go too is what one forgets.
+- The walk on that page stays: time on one scale is the one thing it can show and a table can't.
 
 ### 26 · Two second walks, undone (2026-12-28)
 

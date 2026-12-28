@@ -17,6 +17,7 @@ import { HowLong } from './keeps';
 import { LessRoom, Looking } from './looking';
 import { Mistake } from './mistake';
 import { OnTheDay } from './onday';
+import { Road } from './road';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
 import { Melbourne } from './steps';
@@ -70,6 +71,7 @@ export default {
   'on-the-day': OnTheDay,
   pemba: Pemba,
   'ran-into': RanInto,
+  road: Road,
   stopped: Stopped,
   studies: Studies,
   talk: Talk,
