@@ -4,7 +4,7 @@ import { Dot } from './people';
 
 const ORDER = {
   Leiden: [[['doctor', 'nurse', 'guide'], 'the people in it, with the chair'], [['doctor', 'nurse', 'doctor', 'nurse', 'nurse', 'doctor'], 'the session']],
-  Vienna: [[['guide', 'guide'], 'the study team'], null, [['doctor', 'nurse', 'other', 'doctor'], 'staff, during a review']],
+  Vienna: [[['guide', 'guide'], 'the study team, on a computer with a password'], null, [['doctor', 'nurse', 'other', 'doctor'], 'staff, during a review']],
   'Philadelphia, University hospital': [[['doctor', 'nurse', 'doctor', 'nurse', 'other', 'nurse', 'doctor', 'nurse'], 'everybody who works on the unit, also on their own']],
   'Philadelphia, Children’s Hospital': [[['other', 'other'], 'those with permission from the audiovisual committee']],
   Melbourne: [[['doctor', 'guide'], 'whoever led it can look first, with a senior doctor'], [['doctor', 'nurse', 'doctor', 'doctor'], 'a group, unless they decide against it']],

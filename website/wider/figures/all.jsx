@@ -1,4 +1,5 @@
 /** all.jsx — the figures themselves, in one chunk of their own (Figure.jsx asks for it). A figure gets the part it stands for, and reads its numbers there. */
+import { Along } from './along';
 import { SCENES } from './aside';
 import { AskedThrice } from './asked';
 import { Begins } from './begins';
@@ -11,11 +12,12 @@ import { Asked } from './family';
 import { FirstLook } from './first';
 import { Filled } from './forms';
 import { Decide, Fields, Glance, Mark, RanInto } from './glance';
-import { HalfHour, Hours } from './hours';
+import { Hours } from './hours';
 import { HowLong } from './keeps';
 import { LessRoom, Looking } from './looking';
 import { Mistake } from './mistake';
 import { OnTheDay } from './onday';
+import { Road } from './road';
 import { Recorded } from './recorded';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
@@ -26,16 +28,19 @@ import { Asks, Need, Teach, Ways } from './tables';
 import { Takes } from './takes';
 import { Talk } from './talk';
 import { Grew, Kept } from './time';
+import { ToKnow } from './toknow';
 import { Moved } from './two';
 import { Uses } from './uses';
 import { Views } from './views';
 import { WatchedTogether } from './watched';
+import { Worries } from './worries';
 import { Works } from './works';
 
 // One on a line: three sessions add to this.
 export default {
   ...SCENES,
   afterwards: Afterwards,
+  along: Along,
   'asked-thrice': AskedThrice,
   asks: Asks,
   attempt: Attempt,
@@ -53,7 +58,6 @@ export default {
   'first-look': FirstLook,
   glance: Glance,
   grew: Grew,
-  'half-hour': HalfHour,
   'holds-back': HoldsBack,
   'how-long': HowLong,
   kept: Kept,
@@ -69,17 +73,20 @@ export default {
   'on-the-day': OnTheDay,
   pemba: Pemba,
   'ran-into': RanInto,
+  road: Road,
   recorded: Recorded,
   stopped: Stopped,
   studies: Studies,
   takes: Takes,
   talk: Talk,
   teach: Teach,
+  'to-know': ToKnow,
   uses: Uses,
   views: Views,
   watched: WatchedTogether,
   ways: Ways,
   'who-comes': WhoComes,
   'who-sees': WhoSees,
+  worries: Worries,
   works: Works,
 };
