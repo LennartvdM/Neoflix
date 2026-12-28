@@ -1022,23 +1022,23 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'list', name: 'What helps, according to Leiden',
       lines: [
-        'More than one person who leads it, from more than one profession.',
-        'As few steps as possible to make a recording, and to prepare a session.',
-        'Telling everybody what came out of it, and marking it when something has worked.',
+        'More than one person who leads it, from more than one profession, so that it doesn’t depend on anybody in particular.',
+        'As few steps as possible to make a recording, with a camera that only has to be switched on, for instance, and as few as possible to prepare a session.',
+        'Telling everybody what came out of it, also those who weren’t there, and marking it when something has worked.',
         'Recording the same procedure again after a few months, so that you can see [whether anything changed](/questions/what-changed).',
       ],
       from: ['FAQ', 'Toolbox 17', 'Paper 3'],
     },
     {
-      kind: 'list', name: 'Once in a while, together',
-      lines: [
-        'Do people still say on [the forms](/sheets/afterwards) that they feel safe enough to speak?',
-        'What came out of the sessions, and what has been done with it?',
-        'What else would colleagues like to see recorded?',
-        'Would it help to put the camera somewhere else?',
-        'Is there somebody whose side we never see, such as the nurse’s, or the family’s?',
-      ],
-      from: ['Toolbox 17', 'Paper 2'],
+      kind: 'passage',
+      text: 'Den Boer et al already noticed that previous VR meetings on our department evolved into more open discussions when VR sessions were performed regularly.',
+      who: 'The team in Leiden (VR is video review)', from: ['Paper 4'],
+    },
+    {
+      kind: 'history', name: 'Where it stopped',
+      text: 'In a survey among 221 trauma centres in the United States, published in 1999, one in ten had recorded resuscitations and given it up. Nine out of ten of those had run into problems. A third of them mentioned a lack of support from the staff, and a quarter a lack of people to help run it. But of the centres that still did it, four in ten mentioned a lack of people too, so that alone doesn’t explain it. Among centres that had never done it, a third expected legal problems.\n\nOf the 52 neonatal training programmes that answered a survey in 2024 and 2025, four had used video review and no longer did. Why they stopped isn’t reported.',
+      note: 'Of the first survey we have only read the summary.',
+      from: ['Ellis 1999', 'Hill 2026'],
     },
     {
       kind: 'table', name: 'When there’s less room for it',
@@ -1064,21 +1064,16 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Toolbox 17', 'Paper 3', 'Paper 4'],
     },
     {
-      kind: 'list', name: 'What staff in Leiden miss',
-      lines: ['Chest drains and lumbar punctures.', 'The nurse’s point of view.', 'Teaching.', 'What parents think.'],
-      note: 'From the interviews, so some of it may have been done by now.',
-      from: ['Paper 2'],
-    },
-    {
-      kind: 'passage',
-      text: 'Den Boer et al already noticed that previous VR meetings on our department evolved into more open discussions when VR sessions were performed regularly.',
-      who: 'The team in Leiden (VR is video review)', from: ['Paper 4'],
-    },
-    {
-      kind: 'history', name: 'Where it stopped',
-      text: 'In a survey among 221 trauma centres in the United States, published in 1999, one in ten had recorded resuscitations and given it up. Nine out of ten of those had run into problems. A third of them mentioned a lack of support from the staff, and a quarter a lack of people to help run it. But of the centres that still did it, four in ten mentioned a lack of people too, so that alone doesn’t explain it. Among centres that had never done it, a third expected legal problems.\n\nOf the 52 neonatal training programmes that answered a survey in 2024 and 2025, four had used video review and no longer did. Why they stopped isn’t reported.',
-      note: 'Of the first survey we have only read the summary.',
-      from: ['Ellis 1999', 'Hill 2026'],
+      kind: 'list', name: 'Once in a while, together',
+      lines: [
+        'Do people still say on [the forms](/sheets/afterwards) that they feel safe enough to speak?',
+        'What came out of the sessions, and what has been done with it?',
+        'What else would colleagues like to see recorded? In Leiden they mentioned chest drains and lumbar punctures, in the interviews.',
+        'Would it help to put the camera somewhere else?',
+        'Is there somebody whose side we never see? In Leiden people missed the nurse’s point of view, and what parents think.',
+      ],
+      note: 'You don’t have to go through all of them at once. One of these at the end of a session is a beginning, and that’s our own suggestion.',
+      from: ['Toolbox 17', 'Paper 2'],
     },
   ],
   'other-uses': [

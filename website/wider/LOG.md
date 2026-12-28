@@ -30,6 +30,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 88 · How do you keep it going, in an order one can read
+
+No walk. The page was six lists in a row, each a good one. **Kept:** what helps, then where it stopped, then what to do when there's less room, what to keep count of, and last what a team can go through together. "What staff
+in Leiden miss" went into the questions it answers.
+
+- **Caught on the way:** after a merge no figure came on any page, and the build was green. An import had been lost in `all.jsx`, and `Figure.jsx` keeps silent when that file doesn't load. `figures-check` looks for it now.
+  It was found by looking at a page, not by a check.
+
+
 ### 87 · What changed, told instead of listed
 
 The story's session: twelve walks with the same people in a row is a fixed format again; what-changed "is an example of something else that works". So no walk here. Read the page from top to bottom at the owner's

@@ -9,6 +9,7 @@ import { Attempt, Cords, Pemba, Stopped } from './counts';
 import { Asked } from './family';
 import { FirstLook } from './first';
 import { Filled } from './forms';
+import { Decides } from './decides';
 import { Decide, Fields, Glance, Mark, RanInto } from './glance';
 import { HalfHour, Hours } from './hours';
 import { HowLong } from './keeps';
