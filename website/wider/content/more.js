@@ -973,18 +973,40 @@ So the sessions changed along the way. They added a closing round, in which the 
   ],
   elsewhere: [
     {
-      kind: 'table', name: 'Where it has been done',
+      kind: 'history', name: 'An open ward in Sydney',
+      text: 'An intensive care unit in Sydney had been built as one open space. That was safe in one way, because you could always find each other, and less so in another, because anybody could be interrupted at any moment.\n\nThe staff looked at recordings of their own work, in four group discussions. It turned out that they were already solving part of it themselves, with a curtain, some tape or a sign, and sometimes simply by where they stood. Afterwards they used the same approach for other places on the ward that gave trouble.\n\nIt was a study of how people work. It didn’t count whether there were fewer interruptions afterwards.',
+      note: 'We have only read the summary.',
+      from: ['Hor 2014'],
+    },
+    {
+      kind: 'history', name: 'A protocol that was acted out first',
+      text: 'What do you do when a colleague collapses in full protective clothing, in a room nobody can simply walk into? A centre in New South Wales for patients with dangerous infections had a protocol for that on paper. They acted it out, recorded it, looked at it together, changed something and did it again, six times in all.\n\nThe last version differed considerably from the first. On the recordings they saw risks that hadn’t come up on paper, or when they talked it over straight after. And because it was acted out, there was no patient in the picture.',
+      note: 'Of this one too we have only read the summary.',
+      from: ['Wyer 2024'],
+    },
+    {
+      kind: 'history', name: 'Where it made little difference',
+      text: 'Researchers in Sydney also tried it with new doctors who were learning to put protective clothing on and take it off. One group looked at recordings of themselves and the other only talked about it. Both got better at it over the year, and there was no clear difference between them.\n\nThe researchers write that they had hoped for more, and that the numbers don’t show it. In what the new doctors said to each other they did hear something that ordinary training doesn’t give. The groups were small by then, 39 people altogether of the 72 who had begun.',
+      from: ['Wyer 2021'],
+    },
+    {
+      kind: 'table', name: 'Where else it has been done',
       heads: ['', 'What they used recordings for', 'Study'],
       rows: [
         ['Trauma: the pace', 'To see where time was lost, and set goals for the main steps', 'Taylor'],
         ['Trauma: leadership', 'To see who was leading, and what the team needed for that', 'Sarcevic'],
-        ['Intensive care', 'To redesign an open ward, so that people were interrupted less often', 'Hor'],
+        ['Intensive care', 'To see how the staff of an open ward kept interruptions away', 'Hor, 2014'],
         ['Caesarean section', 'To look at skin-to-skin contact in the first two hours, of which there turned out to be little', 'Stevens'],
         ['Endoscopy', 'To check whether the time-out was done', 'Raphael, 2019'],
         ['Emergency department', 'To improve resuscitation during cardiac arrest', 'Brooks, 2021'],
       ],
       note: 'After the literature review from Leiden and the toolbox. We haven’t read the studies themselves in full. [What came of it](/questions/does-it-work), as far as it was measured, is on another page.',
       from: ['Paper 1', 'Toolbox 1.4'],
+    },
+    {
+      kind: 'text', name: 'In your own department',
+      text: 'If recording patients is still a long way off where you work, you could begin as they did in New South Wales. Choose something you don’t do often but have to be able to do together, act it out in the room where it would happen, and record that. You need your colleagues’ consent for it, and no patient’s.\n\nYou’ll find out how it is to look at yourselves, and whether people would want to do it again. After that, [the first real recording](/questions/how-to-begin) is a smaller step. This is our own suggestion.',
+      from: ['Wyer 2024'],
     },
   ],
   'to-decide': [
