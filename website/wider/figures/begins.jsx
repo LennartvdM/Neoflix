@@ -1,7 +1,7 @@
 /** begins.jsx — how to start, one step at a time: you, a few who go first, and then the others (`tells` in wider/content/more.js, 'how-to-begin'). */
 import React from 'react';
 import Walk from './Walk';
-import { Bed, Clock, Cups, Door, Paper, Phone, Says, Shows, stage } from './cast';
+import { Bed, Clock, Cups, Door, Paper, Phone, Says, Shows, stage } from './stage';
 
 const CAST = { head: 'grey', privacy: 'grey', it: 'grey', t1: 'doctor', t2: 'nurse', t3: 'nurse', t4: 'doctor', t5: 'nurse', t6: 'doctor', cas: 'nurse', bo: 'nurse', ada: 'doctor', you: 'other' };
 const bed = [Bed, { key: 'bed', is: 'procedure', x: 262, y: 262, front: true }];
