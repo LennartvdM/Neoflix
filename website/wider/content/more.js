@@ -204,7 +204,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         { at: 'What the camera missed', text: 'Then you watch it. The recording doesn’t show {around: what was going on around it}: how busy it was, the time of day, what had happened just before. {them: They can say so}, and the group won’t know it otherwise.' },
         { at: 'Which part to show', text: 'For a session of half an hour {fifteen: about fifteen minutes} is enough, so that half of the time is left to talk. {cut: The beginning and the end}, where nothing happens, can go.' },
         { at: 'Whether it can be shown', text: 'This is a separate question from whether it could be recorded, and {them: the answer can be different}. [If one of them says no](/questions/the-staffs-say), it isn’t shown.' },
-        { at: 'And on your own ward', text: 'In Leiden it costs the chair {time: two to three hours} to prepare a session, with this included. You can keep it smaller to begin with: one recording, the people who are in it, and {ask: one question}, for instance what went well.\n\nThere are more of them on [the sheet for a first look](/sheets/first-look).' },
+        { at: 'And on your own ward', text: 'To begin with you can keep it smaller than {time: the two to three hours} in Leiden: one recording, the people who are in it, and {ask: one question}, for instance what went well.\n\nThere are more of them on [the sheet for a first look](/sheets/first-look).' },
       ],
       steps: [
         { title: 'Look at it together', text: 'The chair and the people in the recording, before anybody else.' },

@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 115 · Told twice
+
+Looked up fifteen subjects that keep coming back (being nervous, the chair's hours, no assessment, saying no, the 120 points …) and laid the sentences side by side. **Expected:** things to take out. **Found:** between pages mostly one
+sentence each, and they agree; whoever comes in by looking something up needs that sentence. Kept. One repeat within a page went ("Who sees it first?", the hours). So what the owner calls poorly categorised isn't doubled text: it is that
+one can't see, on a page, where the rest of a subject is. That is what the links and the story's threads are for.
+
+
 ### 114 · No page an island
 
 The owner, to the story's session: "the slides are silo'd which is ironically the thing Neoflix seeks to solve … the substance is okay but the mesh isn't", and "our information is poorly categorised". Its answer is two threads through the
