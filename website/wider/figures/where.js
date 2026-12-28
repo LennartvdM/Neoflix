@@ -102,7 +102,7 @@ export const WHERE = {
   'a-session': {
     'Half an hour, from beginning to end': { figure: 'along', how: 'instead', words: 'The five moments in short', high: 5200 },
     'If your first one is this week': { figure: 'this-week', how: 'instead', whole: true, high: 860, holds: ['A second camera, editing, better sound', 'Joining online', 'A complete guideline', 'Somebody who writes down what came out'] },
-    'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 620 },
+    'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 980 },
   },
   'the-staffs-say': {
     '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 },
