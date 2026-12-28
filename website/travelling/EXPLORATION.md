@@ -535,6 +535,11 @@ vague, and walks into focus when it is their turn. The rings run on under the te
 
 Dropped: a monitor behind the words. Blurred it was a dark patch that looked like the highlighter. A window stayed, pale. On a phone nothing changed: there the picture is above the text.
 
+Then turned down from 7 to 2 px, with a little more white over it. The owner, of the figures: "too blurred, you can still use the original element but it should sit slightly out of focus so it's not
+obtrusive … camera effects are appropriate, only subtly". At 7 px it was a smudge; at 2 one sees colleagues, or the servers, and the words stay easy to read.
+Merged with it (db89128, 13f44ec): the people in the figures have the build of the film's, every screen shows the film's own picture, who has hair has an ear, the titles that said the same twice are
+gone, thirteen small corrections against the papers. The performance session has been ended by the owner; its rules are in `PERFORMANCE-LOG.md`.
+
 Also: on a phone the light behind the title in the strip goes no further than the words (it made the people beside them pale). Merged: the softer highlighter, drawings out of focus behind their own
 labels, `other-uses` and `like-ours` retold. New: a session for footage in warm, real colours (`film/FOOTAGE.md`).
 
