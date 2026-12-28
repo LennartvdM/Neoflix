@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 52 · The same recording all along the road (2026-12-28)
+
+- To arrange with IT: in the camera's line, in the folder with a lock, in the backup, with its name and then only an outline, it is the recording itself now and no longer a play mark (`road.jsx`).
+- *Thrown out:* the catheter sliding back, in Ruben's own bubble at "It kept moving backward". It looked clumsy, and what it showed was a guess at anatomy. His words do it alone.
+
 ### 51 · The swaddled one (2026-12-28)
 
 - The owner has chosen another baby for the film ("I like the swaddled one"), so every baby here is that one now (`Child` in `child.jsx`): a little hat with a turned-up edge and one round knot, the face free and turned up, a cloth that
