@@ -140,6 +140,8 @@
 .nfg-views p { padding-bottom: 24px; font-size: 15px; line-height: 1.55; }
 .nfg-views .but { color: var(--soft); }
 
+@container (min-width: 641px) and (max-width: 860px) { .nfg-ways thead th > svg { display: block; margin: 0 0 8px; } .nfg-ways thead tr > th { vertical-align: bottom; } }
+
 /* Two units, and who moved. */
 .nfg .nineteen { align-items: center; flex-wrap: nowrap; gap: 18px; margin-bottom: 14px; font-size: 15px; color: var(--ink); }
 .nfg .nineteen .row { flex: none; display: grid; grid-template-columns: repeat(10, 14px); gap: 4px; }

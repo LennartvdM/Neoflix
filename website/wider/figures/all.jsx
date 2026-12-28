@@ -10,7 +10,7 @@ import { Settings } from './settings';
 import { ThisWeek } from './thisweek';
 import { Missed, Sound } from './gaps';
 import { Discomfort, Nine } from './consent';
-import { Attempt, Cords, Pemba, Stopped } from './counts';
+import { Attempt, Cords, Pemba, Stopped, Stopwatch } from './counts';
 import { Decides } from './decides';
 import { Asked } from './family';
 import { FirstLook } from './first';
@@ -95,6 +95,7 @@ export default {
   shared: Shared,
   speaks: Speaks,
   stopped: Stopped,
+  stopwatch: Stopwatch,
   studies: Studies,
   takes: Takes,
   talk: Talk,

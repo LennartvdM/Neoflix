@@ -11,6 +11,7 @@ const Marks = ({ kinds, columns = 13, name }) => {
   );
 };
 export const Pemba = () => <Marks columns={12} name="139 mothers who had agreed to it: 126 were comfortable with it, one wasn’t, twelve didn’t answer" kinds={[['yes', 126, '126 mothers comfortable'], ['no', 1, '1 wasn’t'], ['none', 12, '12 didn’t answer']]} />;
+export const Stopwatch = () => <Marks columns={8} name="48 times that were written down and also timed on the recording: 44 were longer on the recording, 4 were shorter" kinds={[['yes', 44, '44 longer on the recording'], ['no', 4, '4 shorter']]} />;
 export const Stopped = () => <Marks columns={10} name="One in ten trauma centres had recorded and given it up" kinds={[['no', 1, 'one in ten had given it up'], ['none', 9]]} />;
 
 /** Two times, on one scale. */

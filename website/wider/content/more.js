@@ -381,10 +381,11 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Doctors in training (Robbrecht, 2025)', 'Knowledge, skills or behaviour, in most of eleven studies', 'They looked at a recording of themselves, mostly with a supervisor, so not in a session with the team. Most studies had no group to compare with. Only one looked at patients, and found that anaesthetic blocks worked better.'],
         ['Endoscopy (Raphael, 2019)', 'Doing the time-out before a procedure, from 70 to 95 percent, still so after nearly two years', 'One specific habit. They also gave somebody the lead and made the checklist shorter, and the recordings were audited from a distance, which is something else than colleagues looking back together.'],
         ['Practising on a mannequin in Uganda (Odongkara, 2020)', 'Knowledge and skills in resuscitating newborns, over the six months after a training: a score of 84 where recordings of the practice had been looked at, and 81 where they hadn’t', 'Which of the 26 health facilities got it was decided by drawing lots, and that makes it the fairest comparison here. They were practising, though, so it doesn’t tell how real births went. The difference is small as well.'],
+        ['New doctors in Sydney, putting on protective clothing (Wyer, 2021)', 'Nothing more than in the group that only talked it over. Both improved somewhat in the course of a year.', 'It was a small study: 72 began and 39 finished. The other group had the same discussions, only without the recording, and those may have helped too. [More about it](/questions/elsewhere) is on another page.'],
         ['Trauma teams, a review of 28 studies (Othman, 2026)', 'How teams worked together, how well they kept to the protocol, and the time until important steps', 'There was little evidence that it lasts, or that patients are better off.'],
       ],
-      note: 'The studies by Root, Skåre, Nadler and Odongkara are about newborns. We have read Root, Murray, Robbrecht and Odongkara in full and part of Rolston, and the summaries of the others.',
-      from: ['Odongkara 2020', 'Othman 2026', 'Paper 1', 'Root 2019', 'Skåre 2018', 'Nadler 2011', 'Scherer 2003', 'Murray 2025', 'Brooks 2021', 'Rolston 2020', 'Robbrecht 2025', 'Raphael 2019'],
+      note: 'The studies by Root, Skåre, Nadler and Odongkara are about newborns. We have read Root, Murray, Robbrecht, Odongkara and Wyer in full and part of Rolston, and the summaries of the others.',
+      from: ['Odongkara 2020', 'Wyer 2021', 'Othman 2026', 'Paper 1', 'Root 2019', 'Skåre 2018', 'Nadler 2011', 'Scherer 2003', 'Murray 2025', 'Brooks 2021', 'Rolston 2020', 'Robbrecht 2025', 'Raphael 2019'],
     },
     {
       kind: 'list', name: 'What seems to matter',
@@ -892,6 +893,12 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Weimar 2025'],
     },
     {
+      kind: 'history', name: 'Even with a stopwatch',
+      text: 'In a hospital in Uganda midwives were asked to time how long they ventilated a newborn, with a stopwatch, and to write it down. Afterwards the researchers timed the same thing on the recordings. They compared 48 of them.\n\nIn 44 the recording showed a longer time than the form, and in half of all 48 it was at least a quarter longer. In five it was at least twice as long. The researchers found the written times too inaccurate to use in their first article.\n\nThe paper doesn’t say how it came about. But somebody who is ventilating a baby has other things to do than to watch a clock, so a time in the file may well be off with you too, without anybody having been careless.',
+      note: 'The counting is ours, from the table in the paper. The last paragraph is our own reading of it.',
+      from: ['Olson 2022'],
+    },
+    {
       kind: 'table', name: 'What you get from each',
       heads: ['', 'Talking it over', 'With the recording'],
       rows: [
@@ -917,8 +924,8 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'On your own ward',
-      text: 'If your debriefings go well, there’s no need to change them. You could find out what they leave open, though. The next time, ask everybody how long one thing took, such as the time until the tube was in, before anybody looks it up. Then see what the monitor or the notes say.\n\nIf that’s close together, you may not need a recording for it. If it’s far apart, or nobody can look it up, that would be [a good first thing to record](/questions/how-to-begin). This is our own suggestion. Keep it to the time something took, so that nobody has to feel they were wrong.',
-      from: ['Weimar 2025'],
+      text: 'If your debriefings go well, there’s no need to change them. You could find out what they leave open, though. The next time, ask everybody how long one thing took, such as the time until the tube was in, before anybody looks it up. Then see whether it can be looked up anywhere, on the monitor for example. The time in the notes was written down by somebody who was busy too, so that may be off as well.\n\nIf the answers are close together, you may not need a recording for it. If they’re far apart, and it can’t be looked up either, that would be [a good first thing to record](/questions/how-to-begin). This is our own suggestion. Keep it to the time something took, so that nobody has to feel they were wrong.',
+      from: ['Weimar 2025', 'Olson 2022'],
     },
   ],
   'like-ours': [

@@ -50,12 +50,12 @@
 .trv-pg__table thead th:first-child { width: 31%; }
 .trv-pg__table thead:has(th:nth-child(4)) th:first-child { width: 22%; }
 
-/* (A white card that would stop just short of the page's edge goes on to it; the lines in it stay as long as they may be.) */
+/* (A white card that would stop just short of the page's edge goes on to it; the lines in it stay as long as they may be. Also with a drawing beside it, which isn't there then.) */
 @container part (max-width: 820px) {
-  .trv-pg__part > :is(.trv-pg__history, .trv-pg__number, .trv-pg__said-there, .trv-pg__steps) { max-width: none; }
+  .trv-pg__part :is(.trv-pg__history, .trv-pg__number, .trv-pg__said-there, .trv-pg__steps) { max-width: none; }
 }
 @container part (max-width: 760px) {
-  .nfg-beside, .nfg-beside.left { grid-template-columns: minmax(0, var(--measure)); }
+  .nfg-beside, .nfg-beside.left { grid-template-columns: minmax(0, 1fr); }
   .nfg-beside > .nfg { display: none; }
 }
 @container part (max-width: 540px) {

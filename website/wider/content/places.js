@@ -96,11 +96,11 @@ The film from Leiden gives a fair impression, although it was made to explain Ne
     title: 'We already debrief',
     text: `A recording mostly adds something where people remember it differently, or didn’t see it because they were busy with something else. The notes often don’t settle that. When they were compared with recordings of the same resuscitations, they turned out to be inaccurate quite often.
 
-With the recording on the screen you can look up when ventilation was started, or who was talking to whom while you were watching the monitor. There’s some evidence that this helps. In one trauma centre, guideline adherence improved more after video review than after verbal feedback alone, and in a small study of newborn resuscitations [the teamwork improved somewhat](/questions/does-it-work).
+With the recording on the screen you can look up when ventilation was started, or who was talking to whom while you were watching the monitor. There’s some evidence that this helps. In one trauma centre, guideline adherence improved more after video review than after verbal feedback alone, and in a small study of newborn resuscitations [the teamwork improved somewhat](/questions/does-it-work). Among new doctors in Sydney who were learning to put on protective clothing it made [no clear difference](/questions/elsewhere) whether they looked at a recording or only talked it over.
 
 A recording leaves things out as well. You can’t tell from a recording how full the unit was, or what had been agreed in the corridor just before, which is why you’d still want [the people who were there](/questions/the-first-look) in the discussion.`,
     open: 'How much it adds in a unit where debriefing already goes very well.',
-    from: ['Paper 1'],
+    from: ['Paper 1', 'Wyer 2021'],
   },
   'does-it-work': {
     title: 'Does it work?',
@@ -296,6 +296,7 @@ export const LINKS = {
   'Hill 2026': 'https://doi.org/10.1038/s41372-026-02733-7', 'Ellis 1999': 'https://doi.org/10.1016/s0736-4679(99)00048-7', 'Succar 2024': 'https://doi.org/10.1097/ta.0000000000004408',
   'Gallant 2022': 'https://doi.org/10.1097/sla.0000000000004759', 'Walsh 2023': 'https://doi.org/10.1093/bjsopen/zrad063',
   'Odongkara 2020': 'https://doi.org/10.1080/16549716.2020.1743496', 'Othman 2026': 'https://doi.org/10.1016/j.jss.2026.11.021',
+  'Olson 2022': 'https://doi.org/10.3389/fped.2022.952489',
   'Hor 2014': 'https://doi.org/10.1136/bmjqs-2014-002835', 'Wyer 2024': 'https://doi.org/10.1089/hs.2023.0165', 'Wyer 2021': 'https://doi.org/10.1136/bmjopen-2021-052985',
   film: 'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1',
   'Toolbox 1.1': '/toolbox/level-1-fundamentals/1.-preproduction/1.1-beyond-the-procedure',
@@ -337,6 +338,7 @@ export const NAMES = {
   'Hill 2026': 'Survey of units in the United States, Hill (2026)', 'Ellis 1999': 'Survey of trauma centres, Ellis (1999)', 'Succar 2024': 'Trauma video review and the law, Succar (2024)',
   'Gallant 2022': 'What patients think of recording, Gallant (2022)', 'Walsh 2023': 'Recording operations, a review, Walsh (2023)',
   'Odongkara 2020': 'Practising in Uganda, Odongkara (2020)', 'Othman 2026': 'Trauma teams, a review, Othman (2026)',
+  'Olson 2022': 'Recording in Uganda and Vietnam, Olson (2022)',
   'Hor 2014': 'An open ward in Sydney, Hor (2014)', 'Wyer 2024': 'A protocol acted out, Wyer (2024)', 'Wyer 2021': 'Protective clothing, Wyer (2021)',
   units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
   'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',

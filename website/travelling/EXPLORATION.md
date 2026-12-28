@@ -577,6 +577,16 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 365. Content that didn't know the rules (2026-12-28)
+
+**Expected:** three rounds of the wider session's own work (a twelfth study, a new part with a stopwatch, longer advice), made without `layout.css`, are the nearest thing there is to a CMS: if the
+rules hold, nothing has to be done to it.
+
+**Seen:** nothing over, cut off or squeezed in 462 looks, and the new part stood where it should. By eye two things the check can't know: a card with a drawing beside it stopped short of the
+edge once that drawing had gone, and a heading ran on under its own icon. The first was in the rules and is right everywhere now; the second in one table.
+
+**Kept.**
+
 ### 364. One set of rules for every section (2026-12-28)
 
 **The owner:** "The layout problem exists all over the site so try to solve this hollistically, with the anticipation that a CMS will hydrate new sections one day."

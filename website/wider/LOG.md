@@ -30,6 +30,28 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 113 · The study that found nothing
+
+The one study we have in which looking at a recording did no better than talking it over (Wyer 2021, read in full) stood on "Outside neonatal care" only. **Now also** in the table and the drawing of "Does it work?", twelve studies instead of
+eleven, and in the answer of "We already debrief", which named only studies in favour. Its other group debriefed too, so it is the closest thing there is to that question.
+
+- **Lesson:** a finding against belongs where the findings for are, not only where its subject is.
+
+### 112 · The page against itself
+
+"We already debrief" read from top to bottom after four rounds of adding. **Expected:** parts that say the same thing. **Found:** a contradiction. "On your own ward" told people to check what they remember against the notes, while the
+part added in round 111 shows that written times are often off. It now says so there too. No other page makes that mistake. The stopwatch part can be found by "documentation", "charting" and "notes".
+
+- **Lesson:** after adding a finding, read the advice further down the same page against it.
+
+### 111 · Even with a stopwatch
+
+Olson (2022) had been put aside because it doesn't give the price we lacked. **Overlooked then:** a table of 48 times of ventilation, written down with a stopwatch in hand, beside the same times from the recording. Counted: 44 longer on
+the recording, four shorter, half of them at least a quarter longer, five at least twice as long. **Kept,** on "We already debrief", with a mark for each. All 25 studies linked to were looked up as well (round before): each address is the study it
+says.
+
+- **Lesson:** a source put aside for one question may answer another. Note what else is in it when putting it aside.
+
 ### 110 · On paper
 
 Three pages with today's new parts, and all seven sheets, printed and looked at. The new parts stand well on paper (a scene beside a story isn't printed). Each sheet by itself is one sheet of A4 at 10 points. Passed on to the story's
