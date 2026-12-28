@@ -434,7 +434,6 @@
 /* The family (family.jsx). */
 .nfg-room .small { font-size: 14px; } .nfg-has .tick { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-has .road { fill: none; stroke: #c3cfe8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 10; }
 .nfg-has .edge { opacity: 0; transform: translateX(-34px); transition: opacity 0.4s, transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .edge.on { opacity: 1; transform: none; }
-.nfg-has .crossed { fill: none; stroke: var(--brand); stroke-width: 5; stroke-linecap: round; opacity: 0; transition: opacity 0.4s; } .nfg-has .crossed.on { opacity: 1; } .nfg-has.lit .lines.number { stroke: var(--doctor); }
 .far-off text { transition: fill 0.4s; } .far-off.lit text { fill: var(--brand); }
 
 /* Half an hour (halfhour.jsx). */
@@ -482,7 +481,7 @@
   .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(#f5f9fe calc(100% - 14px), rgba(244, 248, 254, 0)); }
   .nfg-walk__picture > div { position: static; }
   .nfg-walk__stop { min-height: max(300px, 46vh); }
-  :is(.nfg-how-long, .nfg-asked-thrice, .nfg-first-look, .nfg-worries, .nfg-to-know) .nfg-room .title { font-size: 25px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: 21px; } .nfg-asked-thrice .nfg-asked-mark { translate: 14px 0; }
+  :is(.nfg-how-long, .nfg-asked-thrice, .nfg-first-look) .nfg-room .title { font-size: 25px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: 21px; } .nfg-asked-thrice .nfg-asked-mark { translate: 14px 0; }
   .nfg-how-long .kept .where { display: none; } .nfg-how-long .kept .many { translate: 0 8px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -542,3 +541,19 @@
   .nfg-along__piece { width: 100%; max-width: 640px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #fff; }
   .nfg-along__piece svg { margin-top: 7cqw; background: linear-gradient(transparent 62%, #eef3fc 0); }
 }
+
+/* What it was, and what became of it (worries.jsx). */
+.nfg-pairs { display: grid; gap: 34px; }
+.nfg-pairs section { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); gap: 10px 14px; align-items: start; max-width: 860px; break-inside: avoid; }
+.nfg-pairs h3 { grid-column: 1 / -1; font: 500 19px/1.25 var(--display); color: var(--brand); }
+.nfg-pairs .nfg-room { display: block; width: 100%; height: auto; border-radius: 14px; background: #fff; }
+.nfg-pairs p { margin-top: 9px; font-size: 16.5px; line-height: 1.5; color: var(--ink); }
+.nfg-pairs .to { width: 26px; margin-top: 74px; fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.nfg-pairs .own { display: block; max-width: 640px; }
+/* What they ask, and what to have ready (toknow.jsx). */
+.nfg-questions { display: grid; } .nfg-questions > div { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: 6px 26px; align-items: center; padding: 15px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); break-inside: avoid; }
+.nfg-questions > div:first-child { padding-top: 0; border-top: 0; } .nfg-questions > div:last-child { padding-bottom: 0; }
+.nfg-questions dt { display: flex; align-items: center; gap: 10px; } .nfg-questions dt svg { flex: none; width: 46px; height: 46px; }
+.nfg-questions dt span { padding: 8px 14px; border-radius: 14px 14px 14px 4px; background: #eaeffa; font: 500 16.5px/1.3 var(--display); color: var(--brand); }
+.nfg-questions dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink); } .nfg-questions p + p { margin-top: 6px; }
+@container (max-width: 640px) { .nfg-questions > div { grid-template-columns: minmax(0, 1fr); } .nfg-pairs section { grid-template-columns: minmax(0, 1fr); } .nfg-pairs .to { margin: 2px auto; rotate: 90deg; } }

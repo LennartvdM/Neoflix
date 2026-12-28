@@ -92,7 +92,7 @@ export const WHERE = {
     'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 620 },
   },
   'the-staffs-say': {
-    'What people were hesitant about': { figure: 'worries', how: 'instead', words: 'The four in a table', high: 2350, holds: ['They forgot about it once they were working.', 'Trust grew once they had sat in on a few, among nurses in particular.', 'The trainees saw it as one more chance to learn.'] },
+    'What people were hesitant about': { figure: 'worries', how: 'instead', whole: true, high: 1400, holds: ['They forgot about it once they were working.', 'Trust grew once they had sat in on a few, among nurses in particular.', 'The trainees saw it as one more chance to learn.'] },
     'Asking three times, as in Leiden': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no.'] },
     'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
     'If somebody says no': beside('cover'),
@@ -100,7 +100,7 @@ export const WHERE = {
   'the-familys-say': {
     'What the units ask': { figure: 'family-asked', how: 'instead', words: 'What is asked, in a table', high: 2300 },
     'In the United States': { figure: 'nine', how: 'instead', whole: true, high: 130, holds: ['Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.'] },
-    'What a family will want to know': { figure: 'to-know', how: 'instead', words: 'The five in short', high: 2350 },
+    'What a family will want to know': { figure: 'to-know', how: 'instead', whole: true, high: 620 },
   },
   'what-it-costs': {
     '11 hours': { figure: 'eleven', how: 'instead', whole: true, high: 190, holds: ['eight and a half for the seventeen people who come, and two to three for the chair'] },

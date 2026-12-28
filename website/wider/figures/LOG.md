@@ -9,7 +9,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
 - All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say, the-familys-say, a-session.
-- Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"): the second one on the-staffs-say and on the-familys-say is the same room again. Give those another form, and then read all seven at a reader's pace.
+- Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). Next: kept-for, and then all seven read from top to bottom at a reader's pace, taking out what competes.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
 ## For the owner
@@ -54,6 +54,14 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 26 · Two second walks, undone (2026-12-28)
+
+- Rounds 23 and 24 gave two pages a second walk, in the same room as the first. Both have another form now, which says the same and is there at once.
+- **What people were hesitant about: four pairs**, what it was and what became of it, side by side with a sentence under each (`worries.jsx`). In the walk one had to remember the before; here one sees both. `then` in the
+  `tells` is what became of it.
+- **What a family will want to know: their questions, and next to each what to have ready** (`toknow.jsx`). It's something one looks up before going to the bedside, so it shouldn't have to be scrolled through.
+- Learned: a walk is for something that goes on (asking, a day, a session). For a before and an after, or for looking up, it is in the way.
 
 ### 25 · Half an hour, as one long picture (2026-12-28)
 

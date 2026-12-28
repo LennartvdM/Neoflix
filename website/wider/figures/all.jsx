@@ -25,12 +25,12 @@ import { HoldsBack } from './survey';
 import { Asks, Need, Teach, Ways } from './tables';
 import { Talk } from './talk';
 import { Grew, Kept } from './time';
-import { WantsToKnow } from './toknow';
+import { ToKnow } from './toknow';
 import { Moved } from './two';
 import { Uses } from './uses';
 import { Views } from './views';
 import { WatchedTogether } from './watched';
-import { WhatWorried } from './worries';
+import { Worries } from './worries';
 import { Works } from './works';
 
 // One on a line: three sessions add to this.
@@ -74,13 +74,13 @@ export default {
   studies: Studies,
   talk: Talk,
   teach: Teach,
-  'to-know': WantsToKnow,
+  'to-know': ToKnow,
   uses: Uses,
   views: Views,
   watched: WatchedTogether,
   ways: Ways,
   'who-comes': WhoComes,
   'who-sees': WhoSees,
-  worries: WhatWorried,
+  worries: Worries,
   works: Works,
 };

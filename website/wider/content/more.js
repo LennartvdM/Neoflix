@@ -514,11 +514,11 @@ So the form changed along the way. They added a closing round, in which the chai
     {
       kind: 'table', name: 'What people were hesitant about',
       tells: [
-        { at: 'A camera in the room', text: 'Some of the staff in Leiden {nervous: were nervous} about having a camera on them. All of them said that {forgot: they forgot about it} once the work began.' },
-        { at: 'A session you’ve never been to', text: 'If you’ve never been to a session, it’s hard to know what you’re agreeing to. {nurses: Nurses} in particular trusted it more after they had {sat: sat in on a few}, before they were recorded themselves.' },
-        { at: 'Somebody who is still learning', text: '{consultant: The consultants} were somewhat hesitant to record trainees. {trainee: The trainees themselves} saw it as one more chance to learn.' },
-        { at: 'That it has to be perfect', text: 'Some were concerned that {perfect: everything had to be perfect}. That’s something to keep an eye on. At each session {chair: the chair says} that it’s for learning, and not an assessment.' },
-        { at: 'And your own colleagues', text: 'They may have the same concerns, or other ones. {ask: Ask about it} before there’s a camera, so that there’s time to do something with what they say.\n\nAs long as you don’t have sessions of your own to sit in on, you could let them {see: see what one is like}. There’s [one here](/questions/a-session), from beginning to end.' },
+        { at: 'Having a camera on you', text: 'Some of the staff in Leiden were nervous at first.', then: 'All of them said that they forgot about it once the work began.' },
+        { at: 'Not knowing what a session is like', text: 'If you’ve never been to one, it’s hard to know what you’re agreeing to.', then: 'Nurses in particular trusted it more after they had sat in on a few.' },
+        { at: 'Recording a trainee', text: 'The consultants were somewhat hesitant about that.', then: 'The trainees saw it as one more chance to learn.' },
+        { at: 'That it has to be perfect', text: 'Some were concerned about that, and it’s something to keep an eye on.', then: 'At each session the chair says that it’s for learning, and not an assessment.' },
+        { at: 'And your own colleagues', text: 'They may have the same concerns, or other ones. Ask about it before there’s a camera, so that there’s time to do something with what they say.\n\nAs long as you don’t have sessions of your own to sit in on, you could let them see [what one is like](/questions/a-session), from beginning to end.' },
       ],
       heads: ['', 'Who mentioned it', 'What became of it'],
       rows: [
@@ -594,11 +594,11 @@ So the form changed along the way. They added a closing round, in which the chai
     {
       kind: 'list', name: 'What a family will want to know',
       tells: [
-        { at: 'What is it for?', text: 'For learning from {team: how you work together}. Their child will be in the picture, but it’s about you. It helps to say {not: what you won’t use it for} as well.' },
-        { at: 'Who gets to see it?', text: '{who: The people who come to a session}, and perhaps {it: somebody from IT}. If you’ve agreed on that beforehand, and on {where: where it’s kept}, everybody can give the same answer.' },
-        { at: 'How long do you keep it?', text: 'That {long: differs a lot between units}, so it’s good to know [how long it is with you](/questions/kept-for). They may also ask whether {delete: it can be deleted}. Agree on who decides about that.' },
-        { at: 'Can we see it?', text: 'It’s best not to say no at the bedside, since parents may have {see: a right to it}. You can say that you’ll ask {with: who can look at it with them}. This is [how it was for parents in Leiden](/questions/the-family-sees-it).' },
-        { at: 'Who can we call?', text: 'Nobody has to decide or remember everything there and then. {card: A name and a number} on paper will do.\n\nFor the rest there are [sentences you could use](/sheets/parents), also for when it has already been recorded.' },
+        { at: 'What is it for?', text: 'For learning from how you work together. Their child will be in the picture, but it’s about you. It helps to say what you won’t use it for as well.' },
+        { at: 'Who gets to see it?', text: 'The people who come to a session, and perhaps somebody from IT. If you’ve agreed on that beforehand, and on where it’s kept, everybody can give the same answer.' },
+        { at: 'How long do you keep it?', text: 'That differs a lot between units, so it’s good to know [how long it is with you](/questions/kept-for). They may also ask whether it can be deleted. Agree on who decides about that.' },
+        { at: 'Can we see it?', text: 'It’s best not to say no at the bedside, since parents may have a right to it. You can say that you’ll ask who can look at it with them. This is [how it was for parents in Leiden](/questions/the-family-sees-it).' },
+        { at: 'Who can we call?', text: 'Nobody has to decide or remember everything there and then. A name and a number on paper will do.\n\nFor the rest there are [sentences you could use](/sheets/parents), also for when it has already been recorded.' },
       ],
       lines: [
         'What it’s for, and what it won’t be used for.',
