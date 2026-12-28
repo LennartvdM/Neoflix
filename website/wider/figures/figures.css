@@ -571,3 +571,13 @@
 .nfg-road-of .rec { fill: #fff; stroke: var(--doctor); stroke-width: 2.6; } .nfg-road-of .play { fill: var(--doctor); } .nfg-road-of .gone .rec { fill: none; stroke: #8b9ac2; stroke-dasharray: 5 5; } .nfg-road-of .gone .play { fill: #c3cfe8; }
 .nfg-road-of li:last-child p::before { right: 45%; }
 @container (max-width: 640px) { .nfg-road-of { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-road-of li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; } .nfg-road-of p { margin-top: 0; } .nfg-road-of p::before { display: none; } }
+
+/* The first look (first.jsx): the recording large, and the three who watch it. */
+.nfg-first-look .floor { opacity: 0; } .nfg-first-look .nfg-room { overflow: hidden; border-radius: 16px; }
+.nfg-piece { transition: transform 1.5s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.7s; }
+.nfg-piece .frame { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 2; vector-effect: non-scaling-stroke; transition: fill 0.5s, stroke 0.5s; } .nfg-piece.lit .frame { fill: #d3dbfb; stroke: var(--doctor); }
+.nfg-piece .frame.no { fill: #fff; stroke-dasharray: 7 7; }
+.nfg-piece .on-it { transition: opacity 0.6s; } .nfg-piece .on-it.off { opacity: 0; }
+.nfg-peek { opacity: 0; transform: translateX(70px); transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s; pointer-events: none; } .nfg-peek.on { opacity: 1; transform: translateX(34px); pointer-events: auto; } .nfg-peek.on.lit { transform: translateX(8px); }
+.nfg-has .door { stroke-width: 5; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .nfg-piece, .nfg-piece *, .nfg-peek { transition: none; } }

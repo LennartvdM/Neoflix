@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 29 · Who sees it first?, with the recording as what one looks at (2026-12-28)
+
+- **The walk there is drawn again, with not a word changed** (`first.jsx`). It was the row of people in the room once more; now it is one recording, large, with three who have their backs to us. It is off as long as one tells
+  what one remembers (and each remembers something else), it gets small when the text is about the room round it, it falls apart into pieces of which the first and the last go, and it isn't there any more when one says no.
+- Learned: ask what the text is about, and make that the large thing. In five of the six walks that wasn't the people. On the day (the camera) and How long do you keep it? (time) could go the same way.
+
 ### 28 · Read from top to bottom (2026-12-28)
 
 No new figure; seven pages read whole, and what said something twice or stood in the wrong place is gone or moved.
