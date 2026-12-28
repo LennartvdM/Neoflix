@@ -262,6 +262,11 @@
 .trv-pg__sheet > header button { border: 0; border-radius: 999px; padding: 7px 14px; background: #fff; font-size: 14px; font-weight: 600; color: var(--brand); white-space: nowrap; }
 .trv-pg__sheet > header button:hover { background: var(--brand); color: #fff; }
 .trv-pg__sheet > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 28px; padding: 18px 22px 20px; font-size: 15px; line-height: 1.45; }
+/* From four parts on: two columns, read down, as on paper. (In rows the fourth and fifth stood under the first two, with half a sheet of nothing beside them.) */
+@media screen and (min-width: 861px) {
+  .trv-pg__sheet > div:has(> div:nth-child(4)) { display: block; columns: 2; column-gap: 34px; padding-bottom: 2px; }
+  .trv-pg__sheet > div:has(> div:nth-child(4)) > div { break-inside: avoid; padding-bottom: 18px; }
+}
 .trv-pg__sheet li { position: relative; padding-left: 18px; }
 .trv-pg__sheet li + li { margin-top: 6px; }
 .trv-pg__sheet li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }

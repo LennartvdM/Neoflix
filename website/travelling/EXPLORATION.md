@@ -363,6 +363,11 @@ I read the contents as somebody who looks for something, in the owner's window: 
 and the page went from 5560 to 4090 px with nothing taken out. Also: four drawn steps stand two and two ("The gloves by the sink" was three and one, as if something was missing). **Kept.** On a phone and on paper it is as it was.
 Looked at first and not needed: something for the pointer in six more scenes. The globe turns already; what is left there are people, and they look up.
 
+### 320. The sheets as sheets (2026-12-28)
+
+All seven sheets ("To take along") photographed side by side. Those with four or five parts stood in rows of three, so the last ones were under the first two with half a sheet of nothing beside them. **Built:** from four parts on they run in two columns, read down, as they already did on paper. "The whole of it on one page" went from 911 to 676 px high, the proposal from 1135 to 965; and by luck
+the proposal now has what we want on the left and what is to be filled in on the right. **Kept.** (To photograph a page's part: make the window as tall as the page. Taking the scroller's clipping off instead shows only the background.)
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
