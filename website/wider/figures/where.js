@@ -110,7 +110,7 @@ export const WHERE = {
       figure: 'uses', how: 'instead', words: 'With what exactly, unit by unit', high: 430,
       holds: ['A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Fixed cameras, among them a GoPro, and glasses', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'so that the monitor is in the picture as well', 'the staff by their voices; of them you see hands and arms'],
     },
-    'On the day': { figure: 'day', how: 'instead', whole: true, high: 520 },
+    'On the day': { figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
     '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 } },
 };

@@ -276,13 +276,13 @@
 .nfg-decide dl > div { grid-template-columns: 76px minmax(0, 4fr) minmax(0, 8fr) minmax(0, 5fr); } .nfg-decide .more { text-align: right; }
 
 /* Steps with a picture where the number stood. */
-:is(.nfg-day, .nfg-melbourne) ol { border-radius: 16px; background: #fff; padding: 5px 18px 5px 14px; }
-:is(.nfg-day, .nfg-melbourne) li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; padding: 9px 0; }
-:is(.nfg-day, .nfg-melbourne) li + li { border-top: 1px solid rgba(28, 28, 110, 0.08); }
-:is(.nfg-day, .nfg-melbourne) li > svg { width: 104px; overflow: hidden; }
-:is(.nfg-day, .nfg-melbourne) p { max-width: 68ch; font-size: 16px; line-height: 1.48; }
-:is(.nfg-day, .nfg-melbourne) b { display: block; font: 500 18px/1.3 var(--display); }
-:is(.nfg-day, .nfg-melbourne) b i { margin-right: 9px; color: var(--accent); }
+.nfg-melbourne ol { border-radius: 16px; background: #fff; padding: 5px 18px 5px 14px; }
+.nfg-melbourne li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; padding: 9px 0; }
+.nfg-melbourne li + li { border-top: 1px solid rgba(28, 28, 110, 0.08); }
+.nfg-melbourne li > svg { width: 104px; overflow: hidden; }
+.nfg-melbourne p { max-width: 68ch; font-size: 16px; line-height: 1.48; }
+.nfg-melbourne b { display: block; font: 500 18px/1.3 var(--display); }
+.nfg-melbourne b i { margin-right: 9px; color: var(--accent); }
 
 /* Who sees it, and after whom. */
 .nfg-who-sees dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 5px 20px; padding: 12px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
@@ -330,7 +330,7 @@
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
   .nfg-half-hour .over { padding-left: 0; font-size: 14px; }
   .nfg-half-hour .under span:nth-child(6) { display: none; }
-  :is(.nfg-day, .nfg-melbourne) li { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: start; } :is(.nfg-day, .nfg-melbourne) li > svg { width: 72px; }
+  .nfg-melbourne li { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: start; } .nfg-melbourne li > svg { width: 72px; }
   .nfg-who-sees dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-who-sees dt { grid-row: auto; }
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
   .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead svg { width: 28px; } .nfg-uses thead .who { display: none; } .nfg-uses tbody th { font-size: 14px; } .nfg-uses tbody .who { grid-column: 1 / -1; padding: 0 0 9px; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
@@ -444,6 +444,11 @@
 .nfg-who .shine { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0.28; }
 .nfg-who :is(.body, .cap) { transition: fill 0.7s 0.2s, stroke 0.7s 0.2s; }
 /* What they have, on the stage of a walk (stage.jsx). */
+.nfg-has .lock { fill: none; stroke: var(--brand); stroke-width: 3.4; } .nfg-has .locked { fill: var(--brand); }
+.nfg-has .sees { fill: #8fa1f4; opacity: 0; transition: opacity 0.6s; } .nfg-has .sees.on { opacity: 0.28; }
+.nfg-has .sound { fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity 0.5s; } .nfg-has .sound.on { opacity: 1; }
+.nfg-has .tape { fill: #e3e9f6; } .nfg-has .taped { transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .taped rect { fill: #8fa1f4; }
+.nfg-has .mark { opacity: 0; transition: opacity 0.5s 0.8s; } .nfg-has .mark.on { opacity: 1; } .nfg-has .mark circle { fill: #fff; stroke: var(--doctor); stroke-width: 2.6; transition: fill 0.4s; } .nfg-has .mark.lit circle { fill: var(--brand); } .nfg-has .mark text { font: 500 13.5px var(--text); fill: var(--soft); } .nfg-has .mark.lit text { fill: var(--brand); }
 .nfg-who.chair { --cap: #a9b5d8; --body: #93a0c8; --line: #6c7aa8; }
 .nfg-has .leg { fill: none; stroke: #8b9ac2; stroke-width: 4.5; stroke-linecap: round; }
 .nfg-has .box { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.8; transition: fill 0.4s; } .nfg-has .lens { fill: #5d698a; } .nfg-has .light { fill: #1f9298; }

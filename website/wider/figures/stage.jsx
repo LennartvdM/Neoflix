@@ -36,6 +36,7 @@ const SAYS = {
   ask: <><path d="M-6 -5 q1 -7 7 -7 q7 0 7 6 q0 4 -7 7" /><circle cx="1" cy="8" r="1.7" className="dot" /></>,
   yes: <path d="M-8 -1 l6 6 l11 -12" className="yes" />,
   no: <path d="M-7 -8 l14 14 M7 -8 l-14 14" />,
+  told: <path d="M-12 -6 h24 M-12 4 h15" />,
 };
 /** What somebody at (x, y) says: a question, a yes or a no. */
 export const Says = ({ x, y, says, on = true }) => (

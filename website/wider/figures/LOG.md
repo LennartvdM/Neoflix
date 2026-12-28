@@ -8,7 +8,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- One page a round, whole and calm. Next: What do you record?, the recording's way from the camera to the server; then How long do you keep it?.
+- One page a round, whole and calm. Next: How long do you keep it?, where the recording that now lies on the server goes on; then Who sees it first?.
 - On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
 - `stage.jsx` has the people and the things of a walk: a new picture is mostly who stands where.
 
@@ -54,6 +54,15 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 17 · On the day, as a walk (2026-12-28)
+
+- **One procedure in six stops** on What do you record?: somebody stands right in front of the camera until the text says so; one sentence before one begins; the recording grows along the foot of the picture, and at "nobody
+  pressed the button in time" only its end is left; then it goes to the server, under a lock. *Kept.* The ward's phone and somebody from IT are the last stop.
+- Two sentences of mine went out again before anybody saw them: "much of what you'd want to talk about happens before the procedure" and "what you want to see later is often how people came to help". They sound true and
+  no source says them. In their place what Philadelphia tells about the missing beginning, and what the toolbox says about the response being on it. Writing the text myself, this is what to watch.
+- It works in the narrow column beside the film too: 300 px of text and 430 of picture.
+
 
 ### 16 · Asked three times, as a walk (2026-12-28)
 

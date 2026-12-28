@@ -58,6 +58,14 @@ export const MORE = {
     },
     {
       kind: 'steps', name: 'On the day',
+      tells: [
+        { at: 'Before the procedure', text: 'If {camera: the camera} is in place beforehand, it only has to be switched on. Check that {front: nobody will be standing in front of it}, and listen to {sound: a few seconds of sound}.' },
+        { at: 'Say that it’s on', text: '{says: One sentence} before you begin is enough, as long as {team: everybody in the room} has heard it.' },
+        { at: 'Start early', text: '{start: The preparation} and {timeout: the time-out} are part of it. At one of the hospitals in Philadelphia the beginning is sometimes missing, because {button: nobody pressed the button in time}.' },
+        { at: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. Then how {comes: everybody responded} is on it as well.\n\nA complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake).' },
+        { at: 'Take it off the device', text: 'In Leiden this is the first thing that happens after a recording: {takes: somebody takes it off}, and it goes to {server: a protected server}. [How long it’s kept](/questions/kept-for) there differs a lot between the units.' },
+        { at: 'And on your own ward', text: 'You can begin with {phone: a phone that belongs to the ward}, on a stand. Have {it: somebody from IT} set it up, so that it’s locked and nothing goes to the cloud.\n\nAnd agree on {who: who takes the recording off it}, so that it never stays there.' },
+      ],
       steps: [
         { title: 'Prepare what you can', text: 'Put the camera in place before the procedure, so that it only has to be switched on. Check that nobody will be standing in front of it, and listen to a few seconds of sound.' },
         { title: 'Say that it’s on', text: 'One sentence before you begin is enough, as long as everybody in the room has heard it.' },
@@ -65,7 +73,7 @@ export const MORE = {
         { title: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. A complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake).' },
         { title: 'Take it off the device', text: 'In Leiden this is the first thing that happens after a recording, and then it’s stored on a protected server. Agree with IT on how. [How long it’s kept](/questions/kept-for) after that differs a lot between the units.' },
       ],
-      from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9', 'Paper 4'],
+      from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9', 'Paper 4', 'units', 'Quick-start'],
     },
     {
       kind: 'list', name: 'Settings',
