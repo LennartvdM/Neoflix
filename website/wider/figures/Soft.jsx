@@ -9,20 +9,22 @@ import React, { useId } from 'react';
 export default function Soft({ words, children, wide = 560, high = 400 }) {
   const id = useId().replace(/:/g, '');
   const all = { maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: wide, height: high };
-  const places = (fill) => words.map(({ text, x, y, size = 18, start, on = true }) => {
+  // (black and white here only say what is hidden and what shows)
+  const places = (fill, more = 0) => words.map(({ text, x, y, size = 18, start, on = true }) => {
     const long = text.length * size * 0.56 + 26;
-    return <rect key={`${text}${x}`} className="nfg-soft" x={start ? x - 13 : x - long / 2} y={y - size - 5} width={long} height={size * 1.4 + 10} rx="14" fill={fill} opacity={on ? 1 : 0} filter={`url(#${id}e)`} />;
+    return <rect key={`${text}${x}`} className="nfg-soft" x={(start ? x - 13 : x - long / 2) - more} y={y - size - 5 - more} width={long + 2 * more} height={size * 1.4 + 10 + 2 * more} rx="14" fill={fill} opacity={on ? 1 : 0} filter={`url(#${id}e)`} />;
   });
   return (
     <>
       <defs>
         <filter id={`${id}b`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9" /></filter>
         <filter id={`${id}e`} x="-40%" y="-120%" width="180%" height="340%"><feGaussianBlur stdDeviation="6" /></filter>
-        <mask id={`${id}m`} {...all}><rect width={wide} height={high} fill="#fff" />{places('#000')}</mask>
-        <mask id={`${id}w`} {...all}>{places('#fff')}</mask>
+        <mask id={`${id}m`} {...all}><rect width={wide} height={high} fill="#fff" />{places('black')}</mask>
+        <mask id={`${id}w`} {...all}>{places('#fff', 18)}</mask>
       </defs>
-      <g mask={`url(#${id}m)`}>{children}</g>
+      {/* The blurred one lies under it, and further than the hole in the sharp one: otherwise there is a pale edge where the two meet. */}
       <g mask={`url(#${id}w)`} aria-hidden="true"><g filter={`url(#${id}b)`}>{children}</g></g>
+      <g mask={`url(#${id}m)`}>{children}</g>
     </>
   );
 }

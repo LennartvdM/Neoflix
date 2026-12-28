@@ -384,8 +384,12 @@
 .nfg-walk__stop p + p { margin-top: 18px; }
 .nfg-says { border-radius: 4px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: rgba(95, 118, 230, 0.35); -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background 0.45s, box-shadow 0.45s; }
 .nfg-says[data-is^='nurse'] { text-decoration-color: rgba(31, 146, 152, 0.5); }
-.nfg-says.lit { background: #dbe3ff; box-shadow: 0 0 0 2px #dbe3ff; text-decoration-color: transparent; }
-.nfg-says[data-is^='nurse'].lit { background: #cdeff0; box-shadow: 0 0 0 2px #cdeff0; }
+.nfg-says.lit { text-decoration-color: transparent; }
+.nfg-walk__stop { position: relative; isolation: isolate; }
+.nfg-marker { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.nfg-marker i { position: absolute; margin: -2px -9px; padding: 2px 9px; box-sizing: content-box !important; border-radius: 9px; background: rgba(95, 118, 230, 0.21); filter: blur(4px); opacity: 0; transition: opacity 0.7s; } .nfg-marker i.on { opacity: 1; }
+.nfg-marker i[data-tone^='nurse'] { background: rgba(31, 146, 152, 0.2); }
+@media print { .nfg-marker { display: none; } } @media (prefers-reduced-motion: reduce) { .nfg-marker i { transition: none; } }
 .nfg-walk__picture > div { position: sticky; top: 46px; }
 .nfg-walk__picture svg { width: 100%; height: auto; }
 .nfg-room .card { fill: #fff; }

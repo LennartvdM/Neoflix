@@ -10,12 +10,29 @@
  * The picture is a component that gets { at: which stop, lit: what is pointed at, point(name) }; everything in it that can be pointed at has data-is="name".
  * On arriving at a stop its words are gone through once, one after the other, so that one sees what belongs to what.
  */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { paragraphs } from '../content/places.js';
 
 const bits = (text) => text.split(/(\{[\w-]+: [^}]+\})/).filter(Boolean).map((bit) => { const m = bit.match(/^\{([\w-]+): ([^}]+)\}$/); return m ? { is: m[1], words: m[2] } : bit; });
 const named = (text) => bits(text).filter((b) => b.is).map((b) => b.is);
 const [ARRIVE, EACH] = [2100, 1900]; // ms: until those in the picture stand where they go, and how long each is pointed at
+
+/**
+ * The highlighter: soft patches that lie behind the text (the owner, 2026-12-28: "more subtle … sit behind the text … a bit more transparency and also its own subtle blur … fit more
+ * comfortably with slight horizontal padding"). They are laid where the words are, one to a line, so the words themselves don't move for it.
+ */
+function Marker({ names, lit }) {
+  const ref = useRef(null);
+  const [places, setPlaces] = useState({});
+  useLayoutEffect(() => {
+    if (!lit || !names.includes(lit)) return;
+    const stop = ref.current.parentNode; const from = stop.getBoundingClientRect();
+    // (A word that comes twice in one stop is lit twice.)
+    const boxes = [...stop.querySelectorAll('.nfg-says')].filter((el) => el.dataset.is === lit).flatMap((el) => [...el.getClientRects()]).filter((b) => b.width > 1);
+    setPlaces((all) => ({ ...all, [lit]: boxes.map((b) => ({ left: b.left - from.left, top: b.top - from.top, width: b.width, height: b.height })) }));
+  }, [lit, names]);
+  return <span ref={ref} className="nfg-marker" aria-hidden="true">{names.map((name) => places[name]?.map((box, k) => <i key={`${name}${k}`} data-tone={name} className={lit === name ? 'on' : ''} style={box} />))}</span>;
+}
 
 export default function Walk({ stops, line, Picture }) {
   const ref = useRef(null);
@@ -48,6 +65,7 @@ export default function Walk({ stops, line, Picture }) {
       <div className="nfg-walk__text">
         {stops.map((stop, n) => (
           <div key={stop.at} className={`nfg-walk__stop${n === at ? ' on' : ''}`}>
+            <Marker names={named(stop.text)} lit={n === at ? lit : null} />
             <h3>{stop.at}</h3>
             {paragraphs(stop.text).map((p) => (
               <p key={p}>{bits(p).map((b, k) => (b.is
