@@ -100,3 +100,13 @@ export const Alone = () => (
     <Person x={58} y={FLOOR} k={1.35} as="other" look={0.9} />
   </Scene>
 );
+
+/** Somebody who is going to have an operation is asked, and has a question of their own. */
+export const Patient = () => (
+  <Scene>
+    <Shade x={58} /><Shade x={160} w={46} />
+    {[[70, TONES.doctor.line], [152, TONES.partner.line]].map(([x, line], n) => <g key={x} className={n ? 'nfg-a-up' : undefined}><path d={`M${x - 24} ${n ? 26 : 42} h48 q8 0 8 8 v22 q0 8 -8 8 h${n ? -14 : -30} l${n ? '-2 13 -10 -13' : '-10 13 -2 -13'} h${n ? -22 : -6} q-8 0 -8 -8 v-22 q0 -8 8 -8 z`} fill="#fff" stroke={line} strokeWidth="1.8" strokeLinejoin="round" /><text x={x} y={n ? 52 : 68} textAnchor="middle" fontSize="22" fontWeight="600" fill={line}>?</text></g>)}
+    <path d="M122 178 H204 M132 178 V199 M194 178 V199" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
+    <Person x={160} y={176} k={1.2} as="partner" look={-0.8} /><Person x={56} y={FLOOR} k={1.3} as="doctor" look={0.8} />
+  </Scene>
+);
