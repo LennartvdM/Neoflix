@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 45 · What can wait is out of focus (2026-12-28)
+
+- "If your first one is this week" was a table of what has to be there and what can wait. It is one room now, as a camera sees it (`thisweek.jsx`): what has to be there is in focus, what can wait stands there as well, slightly out of it.
+  At one half of a row its things come into focus and the rest steps back, and the picture stays in the window as long as the rows do. The rows are as they were.
+
 ### 44 · The last two lists (2026-12-28)
 
 - Thirteen sentences on the question pages were corrected against their sources (the story's session); my figures follow, nothing in them had to change besides what was done there.
