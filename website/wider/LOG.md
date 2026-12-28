@@ -30,7 +30,21 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 79 · Round 77 the other way round
+
+The owner, 2026-12-28, by way of the story's session: "The illustrations shouldn't cannibalise the text but enrich the text though the text can be rewritten to use the illustrations where appropriate.
+We're going to handhold the user through everything and the tex and illustrations can overlap and dance and riff and interact". So 77 was the wrong idea: a table that says it isn't the same as somebody
+telling it. Went through the seven answers and put back what a reader needs told: what being recorded brought people, why 45 weren't recorded, the four units one at a time, why trauma centres stopped, what the
+120 points were. **Kept** from 77: a few plainer sentences, and "Does it work?" without a list of percentages. *Who is in the room?* is left alone: the story's session makes it the example, and sends the
+pattern. After that, text and figures of a page come from one hand.
+
+
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 78 · Looking at the figures as the keeper of the facts
+
+48 figures by the illustration session are on the pages. Went through eight of the busiest against the text: right, with two remarks sent to that session (the endoscopy unit changed more than the recording;
+Leiden's eleven in the joint sessions wear the colour of doctors). In the text one note pointed to "the first three" rows of a table that is folded now; it names them.
 
 ### 77 · Less of a slog
 
