@@ -26,7 +26,7 @@ function Somebody({ name, as, p, at, lit, points, k }) {
       <g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
         <Body look={eyes} hair={as === 'office'} />
       </g></g>
-      {name === 'you' ? <text y="-86" textAnchor="middle" className="nfg-you">you</text> : null}
+      {name === 'you' ? <text y={row === 'front' ? 18 : -86} textAnchor="middle" className="nfg-you">you</text> : null}
     </g>
   );
 }

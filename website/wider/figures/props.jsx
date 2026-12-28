@@ -23,7 +23,7 @@ export function Folk({ p, k, at, lit, things = [], groups = {} }) {
   return (
     <g className={`nfg-who ${here ? p.as : 'gone'}${dim ? ' dim' : ''}${me ? ' lit' : ''}`} data-is={p?.is} style={{ transform: `translate(${x}px, ${p?.y ?? FRONT}px)`, '--k': k, '--from': k % 6 }}>
       <g style={{ opacity: p?.o ?? 1 }}><g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
-        <Body look={looks} />
+        <Body look={looks} hair={p?.as === 'parent' || p?.as === 'partner'} />
       </g></g></g>
     </g>
   );

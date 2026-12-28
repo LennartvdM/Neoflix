@@ -9,6 +9,7 @@ import { Attempt, Cords, Pemba, Stopped } from './counts';
 import { Filled } from './forms';
 import { Decide, Fields, Glance, Mark, RanInto } from './glance';
 import { HalfHour, Hours } from './hours';
+import { HowLong } from './keeps';
 import { LessRoom, Looking } from './looking';
 import { Mistake } from './mistake';
 import { OnTheDay } from './onday';
@@ -44,6 +45,7 @@ export default {
   grew: Grew,
   'half-hour': HalfHour,
   'holds-back': HoldsBack,
+  'how-long': HowLong,
   kept: Kept,
   'less-room': LessRoom,
   looking: Looking,

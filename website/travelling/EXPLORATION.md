@@ -451,6 +451,15 @@ hold the pace, and they end on the reader's own ward or this week. Both had made
 with the room, so the people in a walk are drawn in one place from now on (`Body`, `figures/people.jsx`). My first merge was committed with its conflict marks in it, because a `;` stood where the chain should have
 stopped; it never left this machine without the repair on top.
 
+### 333. Two more walks, and merging without accidents
+
+Merged: "If something goes wrong" on `/questions/a-mistake` (the wider site, 2d0e61f), "How long, where, and for whom" on kept-for (illustration, c265794), performance round 26 (only its log). The scale that moves on from two months
+to seven years, so that 28 days all but disappears, is the best a picture has done for a text so far. Corrected while looking: parents with caps, and "you" written across somebody's head (it stands under the feet
+now, in the front row). The names the sessions had given their files themselves are kept: `stage.jsx` (the wider site), `props.jsx` (illustration).
+
+For next time: `figures/all.jsx` has one figure on a line now, so that three sessions can add to it; a merge goes through a check for conflict marks before it is committed; and git may take a renamed file for a removed
+one, so look at what is deleted. The 297 heads of round 331 run at 20 to 28 pictures a second for two seconds at two stops on the slow phone profile, and smoothly otherwise (the performance session's numbers): left as it is.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
