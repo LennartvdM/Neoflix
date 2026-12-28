@@ -72,6 +72,11 @@ const inWindow = async (name, viewport, phone) => {
   await page.waitForTimeout(600);
   if (await page.$('.trv-pg h1')) fault('the wall', 'Back from the contents does not shut it');
   // The name is that door everywhere: in the way in's bar and in the questions' bar.
+  // Where the film stands beside the text, what is on the page can be reached from the first screen.
+  if (!phone) {
+    await page.goto(`${base}/questions/a-session/`);
+    if (!(await page.waitForSelector('.trv-pg.beside .trv-pg__drops button', { timeout: 6000 }).catch(() => null))) fault('a-session', 'no list of parts in the bar');
+  }
   // A unit's name brings that unit on in the film, and the page stays where it was.
   await page.goto(`${base}/questions/the-room/`);
   const vienna = page.locator('.trv-pg__units button', { hasText: 'Vienna' });
