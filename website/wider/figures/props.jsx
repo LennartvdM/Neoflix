@@ -1,10 +1,10 @@
 /**
  * props.jsx — what the pictures of a Walk share (Walk.jsx): the room of comes.jsx, 560 by 400, with people who stay the same people from stop to stop and
- * walk in from the side of the text, and the few things they have. Looks: figures.css, `.nfg-room`, `.nfg-who`, `.nfg-has`.
+ * come and go in their own place (useStands, people.jsx), and the few things they have. Looks: figures.css, `.nfg-room`, `.nfg-who`, `.nfg-has`.
  */
 import React from 'react';
 import { Child, Recorded } from './child';
-import { Body, Person, TONES } from './people';
+import { Body, Person, TONES, useStands } from './people';
 
 export const W = 560;
 export const BACK = 232; // where feet stand, in the row behind and in the one before it
@@ -17,12 +17,12 @@ const near = (x) => Math.max(-1, Math.min(1, x));
  */
 export function Folk({ p, k, at, lit, things = [], groups = {} }) {
   const here = !!p?.as;
-  const x = here ? p.x : -52;
+  const { x, y, comes, side } = useStands(here ? [p.x, p.y ?? FRONT] : null);
   const me = here && lit && (lit === p.is || groups[lit]?.includes(p.is));
   const dim = here && lit && !me && !things.includes(lit);
   const looks = here && p.look != null ? near((p.look - x) / 160) : near((W / 2 - x) / 260);
   return (
-    <g className={`nfg-who ${here ? p.as : 'gone'}${dim ? ' dim' : ''}${me ? ' lit' : ''}`} data-is={p?.is} style={{ transform: `translate(${x}px, ${p?.y ?? FRONT}px)`, '--k': k, '--from': k % 6 }}>
+    <g className={`nfg-who ${here ? p.as : 'gone'}${comes}${dim ? ' dim' : ''}${me ? ' lit' : ''}`} data-is={p?.is} style={{ transform: `translate(${x}px, ${y}px)`, '--k': k, '--from': k % 6, '--side': side }}>
       <g style={{ opacity: p?.o ?? 1 }}><g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
         <Body look={looks} hair={TONES[p?.as]?.hair} bun={TONES[p?.as]?.bun} />
       </g></g></g>

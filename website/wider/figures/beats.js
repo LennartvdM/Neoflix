@@ -13,6 +13,7 @@
  *   const stops = beats(root, { rests, goes })
  *     rests: () => [{ y, long }]     in px of the text: where each comes to rest, and how much further it can be read there
  *     goes: (n) => …                 it sets off for the n-th
+ *     rest: () => …                  it is there, or somebody stopped it on its way
  *   stops()                          no more
  */
 import { WHEEL, stepper } from '../../travelling/gesture.js';
@@ -21,10 +22,10 @@ const [NEAR, TAKES, READS, DRAG, QUIET] = [0.3, 680, 260, 24, 130]; // how near 
 const ease = (k) => 1 - (1 - k ** 1.5) ** 4;
 const KEYS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
 
-export function beats(root, { rests, goes = () => {} }) {
+export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
   if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
   let [frame, going, timer] = [0, null, 0]; // `going`: to which one
-  const stop = () => { cancelAnimationFrame(frame); going = null; root.style.overflowY = ''; };
+  const stop = () => { cancelAnimationFrame(frame); const was = going; going = null; root.style.overflowY = ''; if (was !== null) rest(); };
   const moves = (to, takes) => {
     cancelAnimationFrame(frame);
     const [y, t0] = [root.scrollTop, performance.now()];

@@ -5,13 +5,13 @@
  *   CAST   { name: 'doctor' | 'nurse' | 'other' | 'grey' | 'office' }, those who stand behind first
  *   STOPS  one per stop of `tells`: { title, who: { name: [x, row, is, look] }, things: [[Thing, { is, x, … }]] }
  *          row: 'back' or 'front'; is: what the text calls them, one or more words with a space between; look: where to, -1 to 1 (else: to the middle).
- *          Who isn't named isn't there: they come from the side of the text, and go back there.
+ *          Who isn't named isn't there: they come and go in their own place (useStands, people.jsx).
  * A thing that stands there in two stops running (the same `key`) stays where it is. Blue is medical staff, green a nurse, grey somebody of whom it isn't said, `office` who works elsewhere in the building: no cap.
  * `you` has a word above the head: that is the reader, and we don't know what they are.
  */
 import React from 'react';
 import { Child, Recorded } from './child';
-import { Body } from './people';
+import { Body, useStands } from './people';
 import './stage.css';
 
 const W = 560;
@@ -19,15 +19,16 @@ const FEET = { back: 236, front: 322 };
 const words = (is) => (is || '').split(' ');
 
 function Somebody({ name, as, p, at, lit, points, k }) {
-  const [x, row, is, look] = p || [-46, 'front'];
+  const [, row, is, look] = p || [];
+  const { x, y, comes, side } = useStands(p ? [p[0], FEET[row]] : null);
   const said = points && words(is).includes(lit);
   const eyes = look ?? Math.max(-1, Math.min(1, (W / 2 - x) / 260));
   return (
-    <g className={`nfg-who ${as}${p ? '' : ' gone'}${points && p && !said ? ' dim' : ''}${said ? ' lit' : ''}`} data-is={words(is)[0] || undefined} style={{ transform: `translate(${x}px, ${FEET[row]}px)`, '--k': k, '--from': k % 5 }}>
+    <g className={`nfg-who ${as}${p ? '' : ' gone'}${comes}${points && p && !said ? ' dim' : ''}${said ? ' lit' : ''}`} data-is={words(is)[0] || undefined} style={{ transform: `translate(${x}px, ${y}px)`, '--k': k, '--from': k % 5, '--side': side }}>
       <g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
         <Body look={eyes} hair={as === 'office'} />
       </g></g>
-      {name === 'you' ? <text y={row === 'front' ? 18 : -86} textAnchor="middle" className="nfg-you">you</text> : null}
+      {name === 'you' ? <text y={y === FEET.back ? -86 : 18} textAnchor="middle" className="nfg-you">you</text> : null}
     </g>
   );
 }

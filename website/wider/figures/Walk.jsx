@@ -8,9 +8,13 @@
  * sight yet, and the last is about the reader's own ward.
  *
  * The picture is a component that gets { at: which stop, lit: what is pointed at, point(name) }; everything in it that can be pointed at has data-is="name".
- * At every stop the picture is on the other side (the owner, 2026-12-28: "this is where you can switch images as well, the image will have to travel horizontally for the next text to move into the new
- * position first"): it sets off at once, and the next words come up where it was. They stand halfway up the picture ("the text isn't vertically centered on the image"):
- * the panel is one calm sheet, with nothing behind the words but its floor, and a camera (frame.js) that has what is to be seen at a stop large, and level with them.
+ * It is one panel, which stands still in the window with the picture and the words of one stop in it. Scrolling only says which stop. (The words used to scroll by, over a picture that stayed: wherever
+ * one stopped between two stops, or made the window another size, they stood beside the panel. The owner, 2026-12-28, with three pictures of that: "it's all terrible".) Three ways to lay it out,
+ * chosen in one place, `lays`, and figures.css goes by that (`data-lies`):
+ *   beside  the words next to the picture, and at every stop the picture on the other side ("the image will have to travel horizontally for the next text to move into the new position first")
+ *   under   a narrower page: the picture above, the words under it
+ *   flow    a phone, or a window too low for a panel: there the words do scroll, under a picture that stays
+ * In a panel a camera (frame.js) has what is to be seen at a stop large, and in the middle of its own part of it.
  * On arriving at a stop its words are gone through once, one after the other, so that one sees what belongs to what.
  */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -21,8 +25,10 @@ import { frame, seen as shows } from './frame.js';
 
 const bits = (text) => text.split(/(\{[\w-]+: [^}]+\})/).filter(Boolean).map((bit) => { const m = bit.match(/^\{([\w-]+): ([^}]+)\}$/); return m ? { is: m[1], words: m[2] } : bit; });
 const named = (text) => bits(text).filter((b) => b.is).map((b) => b.is);
-const [HANGS, HIGH, OVER] = [30, 0.43, 28]; // px: the panel stays at least so far under the top of the text; how high it is, of its width; and px of it above and under the longest text
-const [LOWER, APART, HEAD] = [0.42, 0.82, 22]; // of the room there is above and under the picture, so much is above; from stop to stop, of the window; px over a text that is higher than the picture
+const [BESIDE, PANEL] = [660, 460]; // px wide: from here on beside each other, and from here on a panel at all
+const [LEAST, MOST, ROOM, OVER] = [0.43, 0.5, 0.74, 28]; // beside: how high the panel is, of its width, at least and at most; at most so much of the window; px over and under the longest text
+const [ABOVE, UNDER] = [0.62, [6, 30]]; // under: how high the picture is, of the width; px over and under the longest text
+const [HANGS, LOWER, STEP, HEAD] = [16, 0.42, 0.45, 22]; // px: the panel stays at least so far under the top of the text; of the room round it, so much is above; how far one scrolls from stop to stop, of the window; px over a text (flow)
 const TURNS = 620; // ms: the picture to the other side (figures.css)
 const [ARRIVE, EACH] = [2100, 1900]; // ms: until those in the picture stand where they go, and how long each is pointed at
 
@@ -75,27 +81,67 @@ export default function Walk({ stops, line, Picture }) {
   useEffect(() => { if (!turns) return undefined; const timer = setTimeout(() => setTurns(false), TURNS); return () => clearTimeout(timer); }, [at, turns]);
   useLayoutEffect(() => setFirst(!!ref.current.closest('.nfg-part.left')), []);
   const left = (n) => (n % 2 ? !first : first);
-  // How high the panel is, where it stays, and how far the stops are apart: so that no two texts are in sight. It is as high as the longest text needs.
-  const [panel, setPanel] = useState(null); // { wide, high, svg } in px, where there is room for both beside each other
+  // How it is laid out, how high the panel is and where it stays: all of that is decided here.
+  const [panel, setPanel] = useState(null); // { lies, wide, high, above, svg } in px; null: flow
+  const moved = useRef({ within: false, going: false }); // is one at this scrollytell now; is it on its way to a stop (beats.js)
+  /** Where each stop comes to rest, in px of the text. */
+  const rests = () => {
+    const el = ref.current;
+    const root = el.closest('.trv-pg__scroll');
+    const [top, room] = [root.getBoundingClientRect().top - root.scrollTop, root.clientHeight];
+    const name = el.closest('.nfg-part')?.querySelector('h2');
+    const title = name ? name.getBoundingClientRect().top - top - 34 : Infinity;
+    const holds = (y) => Math.max(0, Math.min(y, root.scrollHeight - room));
+    if (el.dataset.lies !== 'flow') {
+      const from = el.getBoundingClientRect().top - top;
+      const [high, hangs, step] = ['--high', '--hangs', '--step'].map((v) => parseFloat(el.style.getPropertyValue(v)));
+      // (The first with the name of the part above it, when the panel can be seen whole then.)
+      return stops.map((_, n) => ({ y: holds(n ? from - hangs + n * step : Math.min(from - hangs, Math.max(title, from + high + HANGS - room))), long: 0 }));
+    }
+    const picture = el.querySelector('.nfg-walk__picture').offsetHeight;
+    return [...el.querySelectorAll('.nfg-walk__stop')].map((stop, n) => {
+      const [from, to] = [stop.querySelector('h3').getBoundingClientRect().top - top, stop.lastElementChild.getBoundingClientRect().bottom - top];
+      const y = holds(Math.min(from - picture - 6, n ? Infinity : title));
+      return { y, long: Math.max(0, to + 26 - room - y) };
+    });
+  };
   useLayoutEffect(() => {
     const el = ref.current;
     const root = el.closest('.trv-pg__scroll');
     if (!root) return undefined;
-    const holds = el.querySelector('.nfg-walk__picture > div');
-    const measures = () => {
+    const longest = () => Math.max(...[...el.querySelectorAll('.nfg-walk__stop')].map((stop) => stop.lastElementChild.getBoundingClientRect().bottom - stop.querySelector('h3').getBoundingClientRect().top));
+    const lays = () => {
       const [room, wide] = [root.clientHeight, el.clientWidth];
       if (!room || !wide) return;
-      const both = wide > 640;
-      const texts = [...el.querySelectorAll('.nfg-walk__stop')].map((stop) => stop.lastElementChild.getBoundingClientRect().bottom - stop.querySelector('h3').getBoundingClientRect().top);
-      const h = both ? Math.round(Math.max(wide * HIGH, Math.max(...texts) + 2 * OVER)) : holds.offsetHeight;
-      el.style.setProperty('--high', `${h}px`);
-      el.style.setProperty('--hangs', `${Math.round(Math.max(HANGS, (room - h) * LOWER))}px`);
-      el.style.setProperty('--apart', `${Math.round(Math.max(60, room * APART - h))}px`);
-      setPanel((was) => (!both ? null : was?.wide === wide && was.high === h ? was : { wide, high: h, svg: holds.querySelector('svg').clientWidth }));
+      const fits = room - 2 * HANGS;
+      let it = null;
+      // (`small`: the words a size smaller, when the longest wouldn't fit)
+      for (const small of wide < 980 ? [true] : [false, true]) {
+        if (wide < PANEL) break;
+        el.dataset.lies = wide < BESIDE ? 'under' : 'beside';
+        el.dataset.small = small;
+        const text = longest();
+        const above = wide < BESIDE ? Math.round(Math.min(wide * ABOVE, fits - text - UNDER[0] - UNDER[1])) : 0;
+        const high = Math.round(above ? above + text + UNDER[0] + UNDER[1] : Math.max(wide * LEAST, text + 2 * OVER, Math.min(wide * MOST, room * ROOM)));
+        const fit = above ? above >= 0.34 * wide : text + 2 * OVER <= fits;
+        if (fit) { it = { lies: el.dataset.lies, wide, high: Math.min(high, fits), above, room }; break; }
+      }
+      if (!it) { el.dataset.lies = 'flow'; delete el.dataset.small; }
+      const px = (name, v) => el.style.setProperty(name, `${Math.round(v)}px`);
+      if (it) {
+        px('--high', it.high);
+        px('--above', it.above);
+        px('--hangs', Math.max(HANGS, (room - it.high) * LOWER));
+        px('--step', Math.max(220, room * STEP));
+        it.svg = el.querySelector('.nfg-walk__picture svg').clientWidth;
+      }
+      setPanel((was) => (JSON.stringify(was) === JSON.stringify(it) ? was : it));
+      // Another window, the same stop.
+      if (moved.current.within && !moved.current.going) root.scrollTop = rests()[now.current].y;
     };
-    measures();
-    document.fonts?.ready.then(measures);
-    const sizes = new ResizeObserver(measures);
+    lays();
+    document.fonts?.ready.then(lays);
+    const sizes = new ResizeObserver(lays);
     sizes.observe(root);
     sizes.observe(el);
     return () => sizes.disconnect();
@@ -106,41 +152,39 @@ export default function Walk({ stops, line, Picture }) {
   useLayoutEffect(() => {
     if (probe >= 0) setEdges((all) => [...all, shows(ref.current.querySelector('.nfg-walk__probe svg')) || [0, 0, 1, 0.7]]);
   }, [probe]);
-  const view = panel && edges[at] ? frame(edges[at], { ...panel, left: left(at) }) : null;
-  // Which stop one is at, however one got there: the one a little below the middle of what shows of the text.
-  useEffect(() => {
-    const all = [...ref.current.querySelectorAll('.nfg-walk__stop')];
-    const root = ref.current.closest('.trv-pg__scroll');
-    // (On a phone the picture is above the text and covers the upper part of it: there one reads lower down.)
-    const low = ref.current.getBoundingClientRect().width <= 640;
-    const looks = new IntersectionObserver((them) => them.forEach((it) => { if (it.isIntersecting) { arrives(all.indexOf(it.target)); setSeen(true); } }), { root, rootMargin: low ? '-78% 0px -21% 0px' : '-58% 0px -41% 0px' });
-    all.forEach((el) => looks.observe(el));
-    return () => looks.disconnect();
-  }, []);
-  // From stop to stop (beats.js). Each comes to rest halfway up the picture, on a phone right under it; the first with the name of the part above it.
+  /** The picture's own part of the panel. */
+  const box = () => {
+    const { lies, wide, high, above } = panel;
+    if (lies === 'under') return { x: wide * 0.05, y: 26, w: wide * 0.9, h: above - 26 - 14 };
+    const [air, w] = [0.045 * wide, wide * (wide > 980 ? 0.54 : 0.51)];
+    return { x: left(at) ? air : wide - air - w, y: Math.min(air, high * 0.1), w, h: high - 2 * Math.min(air, high * 0.1) };
+  };
+  const view = panel && edges[at] ? frame(edges[at], box(), panel.svg) : null;
+  // Which stop one is at, however one got there; and from stop to stop (beats.js).
   useEffect(() => {
     const el = ref.current;
     const root = el.closest('.trv-pg__scroll');
     if (!root) return undefined;
-    return beats(root, {
-      goes: (n) => { arrives(n); setSeen(true); },
-      rests: () => {
-        const top = root.getBoundingClientRect().top - root.scrollTop;
-        const picture = el.querySelector('.nfg-walk__picture');
-        const low = el.getBoundingClientRect().width <= 640;
-        const high = root.clientHeight;
-        const middle = low ? 0 : parseFloat(getComputedStyle(picture.firstElementChild).top) + picture.firstElementChild.offsetHeight / 2;
-        const name = el.closest('.nfg-part')?.querySelector('h2');
-        return [...el.querySelectorAll('.nfg-walk__stop')].map((stop, n) => {
-          const [from, to] = [stop.querySelector('h3').getBoundingClientRect().top - top, stop.lastElementChild.getBoundingClientRect().bottom - top];
-          let y = low ? from - picture.offsetHeight - 6 : Math.min((from + to) / 2 - middle, from - HEAD);
-          if (!n && name) y = Math.min(y, name.getBoundingClientRect().top - top - 34);
-          y = Math.max(0, Math.min(y, root.scrollHeight - high));
-          return { y, long: Math.max(0, to + 26 - high - y) };
-        });
-      },
-    });
+    const all = [...el.querySelectorAll('.nfg-walk__stop')];
+    const looks = () => {
+      if (moved.current.going) return;
+      const them = rests();
+      const [y, room] = [root.scrollTop, root.clientHeight];
+      moved.current.within = y > them[0].y - 60 && y < them[them.length - 1].y + them[them.length - 1].long + 60;
+      if (y > them[0].y - 0.4 * room) setSeen(true);
+      // In a panel the nearest; where the words scroll, the one that has come up to where one reads.
+      const last = el.dataset.lies === 'flow'
+        ? all.findLastIndex((stop) => stop.getBoundingClientRect().top < root.getBoundingClientRect().top + 0.78 * room)
+        : them.reduce((best, it, n) => (Math.abs(it.y - y) < Math.abs(them[best].y - y) ? n : best), 0);
+      arrives(Math.max(0, last));
+    };
+    looks();
+    root.addEventListener('scroll', looks, { passive: true });
+    const done = beats(root, { rests, goes: (n) => { moved.current = { within: true, going: true }; arrives(n); setSeen(true); }, rest: () => { moved.current.going = false; looks(); } });
+    return () => { done(); root.removeEventListener('scroll', looks); };
   }, []);
+  /** Somebody goes through the links with the keys: then the words of that stop are there. */
+  const comes = (n) => { if (n === now.current || ref.current.dataset.lies === 'flow') return; ref.current.closest('.trv-pg__scroll').scrollTop = rests()[n].y; arrives(n); };
   useEffect(() => {
     setOwn(null);
     if (!seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -151,10 +195,10 @@ export default function Walk({ stops, line, Picture }) {
   }, [at, seen, stops]);
   const over = (event) => setOwn(event.target.closest?.('[data-is]')?.dataset.is || null);
   return (
-    <div ref={ref} className={`nfg-walk${left(at) ? ' left' : ''}${turns ? ' turns' : ''}`}>
+    <div ref={ref} className={`nfg-walk${left(at) ? ' left' : ''}${turns ? ' turns' : ''}`} style={{ '--stops': stops.length }}>
       <div className="nfg-walk__text">
         {stops.map((stop, n) => (
-          <div key={stop.at} className={`nfg-walk__stop${left(n) ? ' left' : ''}${n === at ? ' on' : ''}`}>
+          <div key={stop.at} className={`nfg-walk__stop${left(n) ? ' left' : ''}${n === at ? ' on' : n < at ? ' before' : ''}`} onFocus={() => comes(n)}>
             <Marker names={named(stop.text)} lit={n === at ? lit : null} />
             {paper ? <div className="nfg-walk__still"><Picture at={n} lit={null} /></div> : null}
             <h3>{stop.at}</h3>

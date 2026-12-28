@@ -386,37 +386,54 @@
 .nfg-near { display: none; opacity: 0; transform: translateX(-70px); transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.9s; pointer-events: none; } .nfg-near.on { opacity: 1; transform: none; } .nfg-near.leans { transform: translateX(84px); }
 @media (prefers-reduced-motion: reduce) { .nfg-near { transition: none; } }
 .nfg-walk__probe { position: absolute; left: 0; top: 0; width: 560px; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; } .nfg-walk__probe * { transition: none !important; animation: none !important; }
-/* Wide enough for both: one sheet as wide as the page, with the picture on one side of it and the words on the other; at the next stop (`.left`: the picture) it is the other way round. The camera
-   (`--view`, frame.js) has what is to be seen large and halfway up, as the words are. Behind the words there is the floor, or the circles, and nobody. */
-@media screen { @container (min-width: 641px) {
-  .nfg-walk { --part: 63%; --goes: 0.62s cubic-bezier(0.5, 0, 0.12, 1); position: relative; grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .nfg-walk > * { grid-row: 1; grid-column: 1; }
-  .nfg-walk__text { z-index: 1; padding-top: 0; pointer-events: none; }
-  .nfg-walk__stop { box-sizing: border-box; width: 34%; margin-left: 4.5%; min-height: calc(var(--high, 480px) + var(--apart, 160px)); padding-bottom: var(--apart, 160px); display: flex; flex-direction: column; justify-content: center; pointer-events: auto; }
-  .nfg-walk__stop.left { margin-left: auto; margin-right: 4.5%; }
-  .nfg-walk__stop:last-child { min-height: var(--high, 480px); padding-bottom: 0; }
-  .nfg-walk__picture > div { top: var(--hangs, 46px); height: var(--high, 480px); overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(20, 20, 58, 0.04), 0 10px 30px rgba(20, 20, 58, 0.05); }
-  .nfg-walk__picture > div > svg { display: block; width: var(--part); overflow: visible; transform-origin: 0 0; transform: var(--view, none); transition: transform var(--goes); }
-  .nfg-walk.turns .nfg-walk__picture > div > svg { will-change: transform; }
-  .nfg-walk .nfg-room > .card { fill: none; }
-  .nfg-walk .nfg-room .floor { x: -1500px; width: 3600px; height: 1200px; }
-  /* (`said`: the heading right beside it says the same. Others say more, "in percent", and stay.) */
-  .nfg-walk .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
-  .nfg-walk .nfg-room > .title { font-size: 17px; }
-  /* (only the circles have lines that run on through the words) */
-  .nfg-walk__picture > div:has(.nfg-rings) .nfg-walk__soft { display: block; } .nfg-walk__soft { position: absolute; inset: 0 auto 0 0; width: 42%; background: rgba(255, 255, 255, 0.6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); -webkit-mask: linear-gradient(90deg, #fff 82%, transparent); mask: linear-gradient(90deg, #fff 82%, transparent); pointer-events: none; transition: opacity 0.4s; }
-  .nfg-walk__soft.right { inset: 0 0 0 auto; -webkit-mask: linear-gradient(270deg, #fff 82%, transparent); mask: linear-gradient(270deg, #fff 82%, transparent); }
-  .nfg-walk:not(.left) .nfg-walk__soft.right, .nfg-walk.left .nfg-walk__soft:not(.right) { opacity: 0; }
-  /* (in a smaller window the words get a little more of the width and stand closer, or the longest wouldn't fit the panel, nor the panel the window) */
-  @container (max-width: 980px) {
-    .nfg-walk__stop { width: 37%; margin-left: 4%; } .nfg-walk__stop.left { margin-right: 4%; }
-    .nfg-walk__stop h3 { font-size: 19px; margin-bottom: 8px; } .nfg-walk__stop p { font-size: 15px; line-height: 1.52; } .nfg-walk__stop p + p { margin-top: 11px; }
+/* One panel that stands still in the window (`data-lies`, Walk.jsx: beside or under), with the picture and the words of one stop in it. The camera (`--view`, frame.js) has what is to be seen large and in the
+   middle of its own part. Behind the words there is the floor, or the circles, and nobody. */
+@media screen {
+  .nfg-walk:is([data-lies='beside'], [data-lies='under']) { --goes: 0.62s cubic-bezier(0.5, 0, 0.12, 1); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; height: calc(var(--high) + (var(--stops) - 1) * var(--step)); }
+  .nfg-walk:is([data-lies='beside'], [data-lies='under']) {
+    > * { grid-row: 1; grid-column: 1; }
+    .nfg-walk__text, .nfg-walk__picture { position: sticky; top: var(--hangs); height: var(--high); margin: 0; padding: 0; background: none; }
+    .nfg-walk__text { z-index: 1; pointer-events: none; }
+    .nfg-walk__picture { z-index: 0; }
+    .nfg-walk__picture > div { position: relative; top: 0; height: 100%; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(20, 20, 58, 0.04), 0 10px 30px rgba(20, 20, 58, 0.05); }
+    .nfg-walk__picture > div > svg { display: block; width: 63%; overflow: visible; transform-origin: 0 0; transform: var(--view, none); transition: transform var(--goes); }
+    &.turns .nfg-walk__picture > div > svg { will-change: transform; }
+    .nfg-room > .card { fill: none; }
+    .nfg-room .floor { x: -1500px; width: 3600px; height: 1200px; }
+    /* (`said`: the heading right beside it says the same. Others say more, "in percent", and stay.) */
+    .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
+    .nfg-room > .title { font-size: 17px; }
+    /* The words of one stop at a time: those one leaves are gone before the picture is there, the next come up where it was. */
+    .nfg-walk__stop { position: absolute; box-sizing: border-box; min-height: 0; padding: 0; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 0.18s, transform 0s 0.2s; }
+    .nfg-walk__stop.before { transform: translateY(-14px); }
+    .nfg-walk__stop.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity 0.34s 0.16s, transform 0.5s 0.16s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    &[data-small='true'] .nfg-walk__stop { h3 { font-size: 19px; margin-bottom: 8px; } p { font-size: 15px; line-height: 1.52; } p + p { margin-top: 11px; } }
   }
-  /* The words of one stop at a time: those one leaves are gone before the picture is there, the next come up where it was. */
-  .trv-pg__scroll .nfg-walk__stop { opacity: 0; transition: opacity 0.2s; }
-  .trv-pg__scroll .nfg-walk__stop.on { opacity: 1; transition: opacity 0.34s 0.14s; }
+  .nfg-walk[data-lies='beside'] {
+    .nfg-walk__stop { top: 0; bottom: 0; left: 4.5%; width: 34%; display: flex; flex-direction: column; justify-content: center; }
+    &[data-small='true'] .nfg-walk__stop { width: 37%; }
+    .nfg-walk__stop.left { left: auto; right: 4.5%; }
+  }
+  .nfg-walk[data-lies='under'] {
+    .nfg-walk__stop { top: calc(var(--above) + 6px); left: 6%; right: 6%; }
+    .nfg-walk__picture > div > svg { width: 100%; }
+  }
+  /* (only the circles have lines that run on through the words) */
+  .nfg-walk .nfg-walk__soft { position: absolute; background: rgba(255, 255, 255, 0.6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); pointer-events: none; transition: opacity 0.4s; }
+  .nfg-walk:is([data-lies='beside'], [data-lies='under']) .nfg-walk__picture > div:has(.nfg-rings) .nfg-walk__soft { display: block; }
+  .nfg-walk[data-lies='beside'] .nfg-walk__soft { inset: 0 auto 0 0; width: 42%; -webkit-mask: linear-gradient(90deg, #fff 82%, transparent); mask: linear-gradient(90deg, #fff 82%, transparent); }
+  .nfg-walk[data-lies='beside'] .nfg-walk__soft.right { inset: 0 0 0 auto; -webkit-mask: linear-gradient(270deg, #fff 82%, transparent); mask: linear-gradient(270deg, #fff 82%, transparent); }
+  .nfg-walk[data-lies='beside']:not(.left) .nfg-walk__soft.right, .nfg-walk[data-lies='beside'].left .nfg-walk__soft:not(.right), .nfg-walk[data-lies='under'] .nfg-walk__soft.right { opacity: 0; }
+  .nfg-walk[data-lies='under'] .nfg-walk__soft { inset: calc(var(--above) - 24px) 0 0; -webkit-mask: linear-gradient(transparent, #fff 40px); mask: linear-gradient(transparent, #fff 40px); }
+}
+/* A phone, or a window too low for a panel: the words scroll under a picture that stays. */
+@media screen { .nfg-walk[data-lies='flow'] {
+  display: flex; flex-direction: column-reverse;
+  .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(#f5f9fe calc(100% - 14px), rgba(244, 248, 254, 0)); }
+  .nfg-walk__picture > div { position: static; max-width: max(300px, 62vh); margin: 0 auto; }
+  .nfg-walk__stop { min-height: max(300px, 46vh); }
 } }
-@media (prefers-reduced-motion: reduce) { .nfg-walk__picture > div, .nfg-walk__picture > div > svg, .nfg-walk__soft, .trv-pg__scroll .nfg-walk__stop, .trv-pg__scroll .nfg-walk__stop.on { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nfg-walk.nfg-walk.nfg-walk :is(.nfg-walk__picture > div > svg, .nfg-walk__soft, .nfg-walk__stop) { transition: none; } }
 .nfg-room .card { fill: #fff; }
 .nfg-room .floor { fill: #eef3fc; }
 .nfg-room .title { font: 500 21px var(--display); fill: var(--brand); }
@@ -447,7 +464,9 @@
 .nfg-who.nurse { --cap: #86d3d9; --body: #74bcc6; --line: #1f9298; }
 .nfg-who.other { --cap: #c3cfe8; --body: #b9c8e4; --line: #8b9ac2; }
 .nfg-who.grey { --cap: #d5ddee; --body: #ccd6ea; --line: #97a5c9; }
-.nfg-who.gone { opacity: 0; pointer-events: none; }
+.nfg-who.gone { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.nfg-who.comes { transition: opacity 0.5s calc(0.25s + var(--k) * 45ms); } .nfg-who.comes > g { animation: nfg-comes 0.9s calc(0.25s + var(--k) * 45ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+@keyframes nfg-comes { from { transform: translateX(calc(var(--side) * 26px)); } }
 /* (As a camera shifts its focus: whoever the text isn't about is still there, a little out of focus.) */
 .nfg-who.dim, .nfg-room .dim { opacity: 0.6; }
 .nfg-who > g { transition: opacity 0.6s 0.4s, filter 0.7s; } .nfg-who.dim > g { filter: blur(0.8px); }
@@ -507,11 +526,6 @@
 .nfg-rec rect { fill: #fff; stroke: var(--doctor); stroke-width: 2.6; } .nfg-rec path { fill: var(--doctor); }
 .nfg-rec.gone rect { stroke: #8b9ac2; stroke-dasharray: 5 5; } .nfg-rec.gone path { fill: #aebbdb; }
 @container (max-width: 640px) {
-  .nfg-walk { display: flex; flex-direction: column-reverse; }
-  .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(#f5f9fe calc(100% - 14px), rgba(244, 248, 254, 0)); }
-  .nfg-walk__picture > div { position: static; }
-  .nfg-walk__picture > div > .nfg-walk__beyond { display: none; } /* (it lies behind the text beside it, and here there is none: shown all the same it stood under the picture, empty, and the text went by behind it) */
-  .nfg-walk__stop { min-height: max(300px, 46vh); }
   :is(.nfg-how-long, .nfg-asked-thrice, .nfg-first-look) .nfg-room .title { font-size: 25px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: 21px; } .nfg-asked-thrice .nfg-asked-mark { translate: 14px 0; }
   .nfg-how-long .kept .where { display: none; } .nfg-how-long .kept .many { translate: 0 8px; }
 }
@@ -521,7 +535,7 @@
   .nfg-who.lit .nfg-who__hops { animation: nfg-hops 0.75s calc(var(--from) * 40ms) cubic-bezier(0.3, 0, 0.4, 1); }
   .nfg-who.lit .hand.right { animation: nfg-waves 1.1s calc(var(--from) * 40ms); }
 }
-@media (prefers-reduced-motion: reduce) { .nfg-who, .nfg-who *, .nfg-room__set, .nfg-rec, .nfg-has * { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nfg-who, .nfg-who *, .nfg-room__set, .nfg-rec, .nfg-has * { transition: none; animation: none; } }
 @keyframes nfg-walks-a { 0%, 25%, 50%, 75%, 100% { transform: none; } 12%, 62% { transform: translateY(-5px) rotate(-3deg); } 37%, 87% { transform: translateY(-5px) rotate(3deg); } }
 @keyframes nfg-walks-b { 0%, 25%, 50%, 75%, 100% { transform: none; } 12%, 62% { transform: translateY(-5px) rotate(3deg); } 37%, 87% { transform: translateY(-5px) rotate(-3deg); } }
 @keyframes nfg-hops { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.05, 0.94); } 55% { transform: translateY(-8px) scale(0.98, 1.03); } 85% { transform: scale(1.03, 0.97); } }

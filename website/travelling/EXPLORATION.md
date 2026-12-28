@@ -577,6 +577,22 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 362. Coming in, in one's own place (2026-12-28)
+
+**Expected:** the new panels were looked at in rest only; the way from
+one to the next may still be wrong.
+
+**Tried:** the browser's own animations at a tenth of their speed, and
+a picture every half second. Most of it is calm. But whoever joined used
+to walk in from beside the picture, and there is no beside any more: in
+"The session itself" six colleagues came out of one spot, through each
+other. Now they fade in where they belong, one after the other, with one
+step from the nearer side, and who leaves does so where they stood
+(`useStands`, `wider/figures/people.jsx`; in all three kinds of room).
+
+**Kept.** Whoever stays still walks to their next place, and may pass
+somebody on the way there.
+
 ### 361. A scrollytell gets a camera (2026-12-28)
 
 The owner, with a picture of "You do your work": "I don't understand

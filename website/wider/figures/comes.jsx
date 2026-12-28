@@ -5,7 +5,7 @@
 import React from 'react';
 import { Recorded } from './child';
 import Walk from './Walk';
-import { Body } from './people';
+import { Body, useStands } from './people';
 
 const W = 560;
 const SPOTS = { back: 232, front: 322 }; // where feet stand
@@ -49,12 +49,12 @@ const THINGS = ['often', 'half', 'time'];
 
 function Somebody({ c, p, at, lit, k }) {
   const here = p?.as;
-  const x = here ? p.x : -46; // (they come from where the text is, and go back there)
+  const { x, comes, side } = useStands(here ? [p.x, SPOTS[c.row]] : null);
   const few = lit === 'few' && here; // (all of them, then)
   const away = lit && !few && !THINGS.includes(lit) && here && p.is !== lit;
   const looks = clampLook((W / 2 - x) / 260);
   return (
-    <g className={`nfg-who ${here ? p.as : 'gone'}${away ? ' dim' : ''}${here && (few || lit === p.is) ? ' lit' : ''}`} data-is={p?.is} style={{ transform: `translate(${x}px, ${SPOTS[c.row]}px)`, '--k': k, '--from': c.n }}>
+    <g className={`nfg-who ${here ? p.as : 'gone'}${comes}${away ? ' dim' : ''}${here && (few || lit === p.is) ? ' lit' : ''}`} data-is={p?.is} style={{ transform: `translate(${x}px, ${SPOTS[c.row]}px)`, '--k': k, '--from': c.n, '--side': side }}>
       {/* (another name at every stop: then they walk again) */}
       <g style={{ opacity: p?.o ?? 1 }}><g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
         <Body look={looks} />

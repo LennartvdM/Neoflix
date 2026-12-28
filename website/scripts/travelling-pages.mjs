@@ -28,7 +28,7 @@ const inWindow = async (name, viewport, phone) => {
     await page.waitForTimeout(300);
     const got = await page.evaluate(() => {
       const el = document.querySelector('.trv-pg');
-      const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div, .nfg-walk__picture > div') && x.getBoundingClientRect().right > window.innerWidth + 1).map((x) => x.className || x.tagName);
+      const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div, .nfg-walk__picture > div') && x.getBoundingClientRect().right > window.innerWidth + 1).map((x) => `${x.tagName.toLowerCase()}.${x.getAttribute('class') || ''} in ${x.closest('svg')?.parentElement.className || x.parentElement.className}`);
       // On a phone the picture of a walk stays in view while its text goes by under it: so there has to be room under it.
       const scroller = el.querySelector('.trv-pg__scroll');
       const covers = [...el.querySelectorAll('.nfg-walk__picture')].filter((x) => getComputedStyle(x).position === 'sticky' && x.offsetHeight > 0.7 * scroller.clientHeight).map((x) => `${x.offsetHeight} of ${scroller.clientHeight}`);
