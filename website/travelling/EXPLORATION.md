@@ -373,6 +373,13 @@ the proposal now has what we want on the left and what is to be filled in on the
 The first screen of all 21 pages side by side, in the owner's window. Seventeen show "On this page" at once; the four with the film beside the text ("Does it work?", "What does a session look like?", "Can two units watch together?", "What do you record?") showed it only as a button, and only after one had scrolled past a row that is under the first screen. The owner asked for the opposite ("anything navigation that should stay accessible
 regardless of where you scroll"). **Built:** there the button is in the bar from the start. **Kept.** Considered: the whole list in the column with the film, which has room above and under the scene. With eight parts in 180 px it is as high as the scene, and the scene is what that column is for.
 
+### 322. Every place of the story has an address (2026-12-28)
+
+I wanted all sixteen scenes side by side in the owner's window and got sixteen times the first one: only the wall and the questions had an address. So whoever reloaded at the desk was back at the beginning, and nobody could send a colleague a link to one scene. **Built:** `/travelling?at=desk`, `?at=notes` and so on, by the name each place has in `places.js`; the address goes along as one walks, with nothing added to the history, so Back
+does what it did. The first place has none: that is `/travelling` itself. **Kept.**
+
+With that the sixteen could be looked at after all, and in the corridor "at your back." stood behind "Read more", in every wide window. The words stand higher there now. The sweep knew: its part `tale` reports it in four windows, but I had been running only `phone` and `desk` since that button came. A check that is not run finds nothing; the three go together from here on.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

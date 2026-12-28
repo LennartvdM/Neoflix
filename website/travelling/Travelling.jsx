@@ -68,6 +68,7 @@ import {
   inWorld,
   isNeighbour,
   addressOf,
+  storyAddress,
   placeAt,
 } from './world.js';
 import { toldOf } from './told.js';
@@ -1492,7 +1493,7 @@ export default function Travelling() {
     const page = readRef.current;
     // (From a page: the card leads back to that page.)
     if (page) leaveWalk({ state: here, published }, { tag: 'Neoflix', headline: page === CONTENTS_PAGE ? 'Contents' : titleOf(page), to: pageAddress(page) });
-    else leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
+    else leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${here.s != null ? storyAddress(here.s) : addressOf(here.q, here.u)}` });
   };
   const go = (nq, nu, way) => {
     headingRef.current = null;
