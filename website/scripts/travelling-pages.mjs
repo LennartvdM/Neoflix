@@ -101,13 +101,17 @@ const inWindow = async (name, viewport, phone) => {
   for (const slug of ['we-debrief', 'does-it-work', 'contents']) {
     await page.goto(`${base}/questions/${slug === 'contents' ? '' : `${slug}/`}`);
     await page.waitForSelector('.trv-pg__band .name', { state: 'attached' });
-    const shows = async (top) => {
+    const says = () => page.evaluate(() => [...document.querySelectorAll('.trv-pg__band .trv-pg__said')].filter((x) => getComputedStyle(x).opacity > 0.9).map((x) => (x.matches('.name') ? x.querySelector('b').textContent : 'film')).join());
+    // (As long as it takes on a busy machine, and not a fixed time.)
+    const shows = async (top, wants) => {
       await page.evaluate((to) => document.querySelector('.trv-pg__scroll').scrollTo({ top: to, behavior: 'instant' }), top);
-      await page.waitForTimeout(900);
-      return page.evaluate(() => [...document.querySelectorAll('.trv-pg__band .trv-pg__said')].filter((x) => getComputedStyle(x).opacity > 0.9).map((x) => (x.matches('.name') ? x.querySelector('b').textContent : 'film')).join());
+      await page.waitForTimeout(200);
+      let got = await says();
+      for (let n = 0; got !== wants && n < 25; n += 1) { await page.waitForTimeout(200); got = await says(); }
+      return got;
     };
     const name = await page.evaluate(() => document.querySelector('.trv-pg h1').textContent);
-    for (const [top, wants] of [[0, 'film'], [500, name], [0, 'film']]) { const got = await shows(top); if (got !== wants) fault(slug, `scrolled to ${top} the film's place says \u201c${got}\u201d, not \u201c${wants}\u201d`); }
+    for (const [top, wants] of [[0, 'film'], [500, name], [0, 'film']]) { const got = await shows(top, wants); if (got !== wants) fault(slug, `scrolled to ${top} the film's place says \u201c${got}\u201d, not \u201c${wants}\u201d`); }
   }
   // A unit's name brings that unit on in the film, and the page stays where it was.
   await page.goto(`${base}/questions/the-room/`);
@@ -260,7 +264,7 @@ const inWindow = async (name, viewport, phone) => {
     const box = await page.locator('.trv-pg__drops .trv-pg__parts').boundingBox({ timeout: 3000 }).catch(() => null);
     if (!box || box.x < 0 || box.x + box.width > page.viewportSize().width) fault('at hand', `the list of parts stands at ${JSON.stringify(box)}`);
   } else {
-    const where = () => page.evaluate(() => { const at = (x) => document.querySelector(x).getBoundingClientRect(); const [a, bar, film] = [at('.trv-pg__aside.floats'), at('.trv-pg__crumb'), at('.trv-pg__film')]; return { top: Math.round(a.top), foot: Math.round(a.bottom), left: a.left, bar: bar.bottom, film: film.top, head: film.bottom, now: document.querySelectorAll('.trv-pg__parts a[aria-current]').length }; });
+    const where = () => page.evaluate(() => { const at = (x) => document.querySelector(x).getBoundingClientRect(); const [a, bar, film] = [at('.trv-pg__aside.floats'), at('.trv-pg__crumb'), at('.trv-pg__film')]; return { top: Math.round(a.top), foot: Math.round(a.bottom), left: a.left, bar: bar.bottom, off: (film.top + film.bottom) / 2 - at('.trv-pg__band').height / 2, now: document.querySelectorAll('.trv-pg__parts a[aria-current]').length }; });
     const rests = await where();
     await scrolls(60);
     await page.waitForTimeout(300);
@@ -269,7 +273,7 @@ const inWindow = async (name, viewport, phone) => {
     await scrolls(1800);
     await page.waitForTimeout(1200);
     const there = await where();
-    if (there.top < 0 || there.top > 20 || there.foot > there.bar + 2 || there.film < 8 || there.head > there.top + 60 || there.now !== 1) fault('at hand', `the column doesn't stay in the strip: ${JSON.stringify(there)}`);
+    if (Math.abs(there.off) > 1.5 || there.foot > there.bar + 24 || there.now !== 1) fault('at hand', `the column doesn't stay in the strip: ${JSON.stringify(there)}`);
   }
   errors.forEach((e) => fault('an error', e.slice(0, 200)));
   await context.close();

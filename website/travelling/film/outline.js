@@ -17,7 +17,7 @@
  *   const lines = outlines(); lines.round(scene, size, high); … ; lines.off()
  */
 import * as THREE from 'three';
-import { HAZE, TELLS, telling } from './haze.js';
+import { HAZE, LINED, telling } from './haze.js';
 
 export const LINE = { wide: 3.4, at: 11.5, least: 0.9, near: 0.3, saturation: 0.42, deep: 0.82, dark: 0.3, fine: 0.32, lift: 1.6, most: 0.5, stands: 0.2 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner); `fine`: that many times as wide round a string; `lift`: how far its lower side comes out of the floor (1: just level with it), and never more than `most` of how large it is; what is smaller than `stands` (a hand) stands on nothing, unless it is one who lies there (a baby is a capsule)
 
@@ -129,7 +129,7 @@ const fragmentShader = `
   void main() {
     #include <clipping_planes_fragment>
     float far_ = haze * smoothstep( ${HAZE.from.toFixed(1)}, ${HAZE.to.toFixed(1)}, vBack );
-    gl_FragColor = vec4( mix( vTone, hazeIs, far_ ), 1.0 - telling * ${TELLS.toFixed(3)} * far_ );
+    gl_FragColor = vec4( mix( vTone, hazeIs, far_ ), 1.0 - telling * ${LINED.toFixed(3)} );
     #include <colorspace_fragment>
     #include <fog_fragment>
   }`;

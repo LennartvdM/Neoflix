@@ -485,6 +485,15 @@ room it took. The contents, a phone, and a film beside the text have no such col
 **A merge that git calls clean can still be broken.** With a09f856 one import in `figures/all.jsx` was gone. The build passed, `figures-check` passed, and not one figure came on any page, since the door swallows the error. I only noticed because
 I photographed the walks at phone size. `figures-check` now fails when a figure's name isn't imported. It was never in the preview.
 
+### 337. A line with lines of its own, and room round the way back
+
+The owner (2026-12-28, with a screenshot): "now the outlines appear to have their own thin black stroke on the inner and outer side". They did, since the outlines leave depth (fb7428f): the older, finer line is drawn wherever the depth
+jumps (`cel.js`), and so it went along both sides of the new one. The outline now says in its alpha that it is a line (`LINED`, haze.js, just past the most haze there can be), and neither it nor what lies against it gets that finer line.
+Things without an outline keep theirs. The opening is a recording, so it has to be baked again with it.
+
+And of the index: "'back to the film' should sit at the vertical center of the strip", with "comfortable headspace" and space "in between it and the index", and more padding at the sides. The button stands in the middle of the strip, however
+high that is; the card goes on over it to the top of the window; 26 px under it, 28 at the sides. For that room the index hangs a little into the text, as far as it fades there, and shows the part one is in with its neighbours.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
