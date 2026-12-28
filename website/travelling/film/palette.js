@@ -38,7 +38,7 @@ export const REAL = {
   wall: ['#e0dae2', '#cfc2d3', '#bba7c3'],
   low: ['#b5abbb', '#8c7896', '#6f5780'],
   floor: ['#c6b1a8', '#a87d66', '#965c42'],
-  floorIn: ['#b3a8b9', '#8f7f9b', '#75628a'], // where they operate: the table is brown there, and brown on brown is nothing (the owner, 2026-12-28)
+  floorIn: ['#aaa8c2', '#807ea8', '#625f94'], // where they operate: the table is brown there, and brown on brown is nothing (the owner, 2026-12-28; and then: "floor should also be colder hue")
   floorLit: ['#d9cbc8', '#c39c89', '#b07a62'], // where the floor is only what is behind everybody: no light of its own falls on it
   under: ['#f5f1f5', '#f6eef3', '#f2e4ec'], // under words that stand in it: its floor, much lighter
   ceiling: ['#ebe6ec', '#e5dce8', '#dacbe0'],

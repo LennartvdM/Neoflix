@@ -178,9 +178,17 @@ export function drawn(renderer) {
       if (behind) {
         // Through an opening there is more than would fit there (corridors.js, `through`): first that, and only as far as the opening goes; then all that is on this side of it, over it.
         const { inside, outside, x, y, w, h } = behind;
-        const [l, t] = [Math.max(0, Math.floor(x * size.x)), Math.max(0, Math.floor(y * size.y))];
+        const [l, t] = [Math.max(0, Math.floor(x * size.x) - 8), Math.max(0, Math.floor(y * size.y) - 8)]; // (a little more than it is: cut to the pixel there was a black sliver at the threshold)
+        // The background everywhere first: laid inside the opening only, the far end of the corridor was black.
+        const { background } = scene;
+        if (background?.isColor) {
+          const [was, alpha] = [renderer.getClearColor(new THREE.Color()), renderer.getClearAlpha()];
+          renderer.setClearColor(background, 1);
+          renderer.clear();
+          renderer.setClearColor(was, alpha);
+        }
         o.scissorTest = true;
-        o.scissor.set(l, t, Math.max(1, Math.min(size.x, Math.ceil((x + w) * size.x)) - l), Math.max(1, Math.min(size.y, Math.ceil((y + h) * size.y)) - t));
+        o.scissor.set(l, t, Math.max(1, Math.min(size.x, Math.ceil((x + w) * size.x) + 8) - l), Math.max(1, Math.min(size.y, Math.ceil((y + h) * size.y) + 8) - t));
         renderer.setRenderTarget(o);
         outside.visible = false;
         draws();
@@ -188,7 +196,6 @@ export function drawn(renderer) {
         renderer.setRenderTarget(o);
         outside.visible = true;
         inside.visible = renderer.autoClear = false;
-        const { background } = scene;
         scene.background = null; // (a colour is a clear, whatever one asks)
         draws();
         scene.background = background;

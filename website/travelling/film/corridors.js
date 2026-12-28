@@ -471,13 +471,14 @@ export function corridors({ near, end }) {
       const open = seg(past, -1.5, 0.3);
       sign.visible = gate.visible = true;
       gate.rotation.y = sign.rotation.y = Math.atan2(-w.nx, -w.nz);
-      const [n, aside] = [node(w.k), open * 1.2 * (w.sd - w.k * D < D / 2 ? 1 : -1)]; // away from the corner
+      const [n, aside] = [node(w.k), open * (DOOR.w + 0.1) * (w.sd - w.k * D < D / 2 ? 1 : -1)]; // away from the corner
       gate.position.set(w.P.x + n.dx * aside, DOOR.h / 2, w.P.z + n.dz * aside);
       sign.position.set(w.P.x - w.nx * 0.22, DOOR.h + 0.3, w.P.z - w.nz * 0.22);
       grow(sign, seg(e, 0.15, 0.4));
       cut.constant = open > 0.001 ? -(near - WALL / 2 - 0.02) : 1e5;
       group.rotation.y = w.turn;
       group.position.copy(w.shift);
+      group.position.y = 0.008; // the room's floor goes on under this one, at the same height: where they meet it flickered
       group.visible = past < W + 0.7;
       walk.at.applyAxisAngle(up, w.turn).add(w.shift);
       walk.ahead.applyAxisAngle(up, w.turn);

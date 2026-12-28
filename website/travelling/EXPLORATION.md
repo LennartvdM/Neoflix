@@ -577,6 +577,12 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 353. The threshold of the operating room (2026-12-28)
+
+The owner: "add a simple white threshold because the current floor seam is jittering … or solve the jitter, even better". Solved, so there is no threshold. The room's floor went on under the corridor's at the same height, and the two took turns;
+the corridor lies 8 mm higher now, for as long as one goes in. The black sliver beside it: with a room drawn first behind an opening (349) the background was only laid inside that opening. The far end of the corridor was a black square for
+a third of a second, too; it had been live since this afternoon. A brown hairline in the jamb was the door itself, which slid 1.20 m aside and is 1.24 wide. And "floor should also be colder hue": the operating room's went from mauve to blue-violet (`floorIn`).
+
 ### 352. The ring on the floor is paint (2026-12-28)
 
 The owner, with three pictures of the step forward in `beside`: "See how the outline still intersects with assets? (white ring on the floor)". The ring lay 1.3 cm above the floor as a thing, so the line round whoever stood on it, which lies a little
