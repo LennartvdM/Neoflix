@@ -79,7 +79,7 @@ It’s probably difficult to keep going if people have to do it on top of everyt
   },
   'a-session': {
     title: 'What does a session look like?',
-    text: `Half an hour, at a time when both doctors and nurses can come. The chair shows a recording, or parts of one, and people talk about what they see, with those who were there filling in the rest.
+    text: `In Leiden it’s half an hour, at a time when both doctors and nurses can come. The chair shows a recording, or parts of one, and people talk about what they see, with those who were there filling in the rest.
 
 The film from Leiden gives a fair impression, although it was made to explain Neoflix and has a voice-over for that reason. In it, Ruben goes back over a MIST, in which surfactant is given through a thin catheter while the baby breathes for itself. It was during an evening shift, and the catheter kept slipping back and the baby desaturated while he was trying. It’s in Dutch with English subtitles and takes about seven minutes, with the session itself starting around 1:54.`,
     moments: [
@@ -105,7 +105,7 @@ A recording leaves things out as well. You can’t tell from a recording how ful
   },
   'does-it-work': {
     title: 'Does it work?',
-    text: `For guideline adherence there’s reasonable evidence, while the effect on patients is still an open question. When 212 resuscitations in Leiden from before and after the start of weekly review were compared, adherence had gone from 63 to 77 percent, and correct documentation from 39 to 65. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Teams elsewhere found similar effects, particularly where review was combined with training, and in an endoscopy unit where recordings were audited, people had become better at doing the time-out before a procedure and still were after two years.
+    text: `For guideline adherence there’s reasonable evidence, while the effect on patients is still an open question. When 212 resuscitations in Leiden from before and after the start of weekly review were compared, adherence had gone from 63 to 77 percent, and correct documentation from 39 to 65. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Most teams elsewhere saw improvement as well, particularly where review was combined with training, although in one of the other two studies in newborns the guideline was followed no better than before. In an endoscopy unit where recordings were audited, people had become better at doing the time-out before a procedure and still were after two years.
 
 As for patients, there is one study in which newborns reached effective spontaneous breathing sooner, though no fewer of them went to intensive care. In adults with a cardiac arrest, circulation returned more often in a hospital that had begun with video review, although survival didn’t clearly improve. In both, other things were introduced at the same time, so it’s difficult to say what made the difference. The group in Leiden is planning to look into this.
 
@@ -130,7 +130,7 @@ For equipment you can start with a phone that belongs to the ward. The more expe
 That doesn’t settle the legal side entirely. In some countries recordings for quality improvement have some protection by law, but that differs, and it isn’t clear whether they could be used as evidence in court. Until your legal department has said otherwise, you’d better assume that a recording can be asked for. It’s something to ask before the first recording.
 
 In practice error is a smaller part of it than you might expect. Of the 120 points that Leiden noted in nine months, 84 were about colleagues doing the same thing in different ways.`,
-    open: 'Whether a recording can be used in court where you work, and what any of the four did with one after a serious incident.',
+    open: 'Whether a recording can be used in court where you work, and how it went when there really was a serious incident on one.',
     from: ['den Boer 2018', 'Toolbox 3.2', 'Paper 4', 'FAQ', 'Toolbox 1.1'],
   },
   'being-recorded': {
@@ -176,7 +176,7 @@ Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia 
 
 One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. The rules matter most when somebody is worried, as in the exchange from the film below. It’s about a procedure by Ruben, one of their colleagues. The senior nurse is asked to put it differently, and ends up with the same concern in a form that he can answer.
 
-Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It also needs watching for as long as you go on. According to one of the consultants in Leiden it even matters more once everybody is used to it.`,
+Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It needs [attention for as long as you go on](/questions/to-keep-going).`,
     open: 'Whether mixed sessions work better than separate ones, which nobody has compared as far as we know.',
     from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'units'],
     sheets: ['chair', 'afterwards'],
@@ -258,7 +258,7 @@ You don’t have to call it Neoflix, by the way. Leiden picked that name because
   },
   'to-keep-going': {
     title: 'How do you keep it going?',
-    text: `Not much is known about why it lasts in one unit and not in another. In trauma centres that had stopped, a lack of support and of people to run it played a part. For the rest we can only offer what the four do, and mostly what Leiden does. There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
+    text: `Not much is known about why it lasts in one unit and not in another. Trauma centres that had stopped mentioned too little support from the staff and too few people to run it, but centres that carried on were short of people as well. So we can only offer what the four do, and mostly what Leiden does. There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
 
 It has also grown gradually, from three procedures to nine in about two years. The advice from there is to let colleagues set the pace, because once it feels imposed they’re less likely to come up with ideas of their own.
 
@@ -290,10 +290,10 @@ The recordings were anonymised and only shared on screen, so they never left the
     title: 'Outside neonatology',
     text: `We can only speak from experience about neonatal units, since that’s what all four of them are. Recording and review has been studied in other places as well, including trauma, obstetrics, paediatrics and resuscitation teams, and some of that work goes back to the 1960s.
 
-Much of what you’ll find here is about working with colleagues, such as [asking for their consent](/questions/the-staffs-say), [watching it with them first](/questions/the-first-look) and [discussing each other’s work](/questions/the-room), and we’d expect that to be much the same elsewhere. Consent from patients is likely to be different, because yours can often speak for themselves.
+Much of what you’ll find here is about working with colleagues, such as [asking for their consent](/questions/the-staffs-say), [watching it with them first](/questions/the-first-look) and [discussing each other’s work](/questions/the-room), and we’d expect that to be much the same elsewhere. There’s [a trauma team that was asked about it](/questions/the-staffs-say) before and after they began. Consent from patients is likely to be different, because yours can often speak for themselves.
 
 If you try it in your own field, we’d be interested to hear how it went.`,
-    open: 'A first account from outside neonatal care.',
+    open: 'How it goes in a unit outside neonatal care that has begun with these pages.',
     from: ['Paper 1', 'Toolbox 1.3'],
   },
 };

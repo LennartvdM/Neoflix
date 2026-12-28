@@ -31,6 +31,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 76 · Read by somebody else, after a night of adding
+
+A reader without our notes went through the twelve pages with new studies, against the sources and as a sceptical nurse and attending. Fourteen points, all taken in. **Kept.** The ones to remember:
+
+- Mistakes: Pemba recorded four weeks, not two months, and twelve of the thirteen "uncomfortable" mothers hadn't answered. Ellis asked about *problems*, not about reasons for stopping, and centres
+  that carried on were short of people more often.
+- Dropped caveats: Nadler had no "before", Skåre's guideline score is from one hospital, half of those interviewed in Melbourne had been to one session.
+- The answer of "Does it work?" said more than its own table. And there were two tables, by how *we* came by the studies; it's one now, newborns first.
+- In the wrong place: a hospital that hadn't changed anything yet stood under "What changed because of it?".
+- **Lesson:** four rounds of adding need one round of somebody else reading.
+
 ### 75 · The studies themselves
 
 The table "What the studies found" repeated what the literature review said about five studies. Read their summaries. **Kept:** the figures, and three things that make it soberer: in Norway no fewer
