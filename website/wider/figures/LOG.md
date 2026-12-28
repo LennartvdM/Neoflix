@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 59 · On paper (2026-12-28)
+
+- The page check only counts, so three of my pages were printed and looked at. The half hour took a page a piece, and is two pieces to a page now; the one who asks was cut off by the edge; The sound in Leiden was cut in two; headings and
+  their pictures stood on different pages; a hard line in a gradient came out dark. All of it is in one `@media print` at the end of `figures.css`.
+
 ### 58 · In a section of 578 (2026-12-28)
 
 - Every section gets a frame of its own (the story's session), and a column page gives it about 578 px. Fifteen of my figures tried at that width before it is here: What the units use had half of its phone form there, so its pictures stood

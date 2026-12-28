@@ -573,13 +573,13 @@
 @media print, (prefers-reduced-motion: reduce) {
   .nfg-along__frame { position: static; } .nfg-along__frame::after { display: none; } .nfg-along__frame { background: none; } .nfg-along__strip { display: grid; gap: 12px; width: auto; padding: 0; background: none; } .nfg-along__time { display: none; }
   .nfg-along__piece { width: 100%; max-width: 640px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #fff; }
-  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(transparent 53%, #eef3fc 0); } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
+  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(#eef3fc, #eef3fc) 0 100% / 100% 47% no-repeat; } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
 }
 /* (On a phone a piece with its words is higher than what one sees of the page: there too one under the other.) */
 @container (max-width: 640px) {
   .nfg-along__frame { position: static; } .nfg-along__frame::after { display: none; } .nfg-along__frame { background: none; } .nfg-along__strip { display: grid; gap: 12px; width: auto; padding: 0; background: none; } .nfg-along__time { display: none; }
   .nfg-along__piece { width: 100%; max-width: 640px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #fff; }
-  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(transparent 53%, #eef3fc 0); } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
+  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(#eef3fc, #eef3fc) 0 100% / 100% 47% no-repeat; } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
 }
 
 /* What it was, and what became of it (worries.jsx). */
@@ -716,3 +716,10 @@
 
 /* So many of so many (room.jsx): in a narrow section the heads stand under the number, or they are dots. */
 @container (max-width: 640px) { .nfg-of { grid-template-columns: minmax(0, 1fr); } }
+
+/* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
+@media print {
+  .nfg-part > h2, .nfg .nfg-key, .nfg .nfg-views__head { break-after: avoid; } .nfg-sound-of, .nfg-set-so, .nfg-uses .nfg-card, .nfg-views li, .nfg-both, .nfg-asks .nfg-card { break-inside: avoid; }
+  .nfg .nfg-asks .nfg-card > svg, .nfg-asks .nfg-card > svg { width: 72px; margin: 0; }
+  .nfg-along__strip { display: block; } .nfg-along__piece { padding-top: 14px; margin-bottom: 14px; } .nfg-along__piece svg { width: 70%; margin: 10px auto 0; } .nfg-along__piece svg.tall { margin-top: 92px; }
+}
