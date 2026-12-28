@@ -407,13 +407,16 @@ async function filmLinks(outDir, template) {
   const film = (await withAll(later.filter((name) => !reads.includes(name)))).filter((name) => !inPage.has(name) && !first.includes(name) && !reads.includes(name));
   if (!reads.length) throw new Error('[route-html] the page under the story is not among the chunks of /travelling any more');
   if (!film.some((name) => name.startsWith('stage-'))) throw new Error('[route-html] the film is not among the chunks of /travelling any more');
-  const styles = names.find((name) => /^Travelling-\w+\.css$/.test(name));
+  // Their styles too: a chunk is not shown before those are there, and they are only asked for once it is.
+  const styleOf = (chunk, low) => names.filter((name) => name.endsWith('.css') && name.startsWith(`${chunk}-`)).map((name) => `<link rel="preload" as="style"${low ? ' fetchpriority="low"' : ''} href="/assets/${name}">`);
+  // And what the page itself asks for next (its figures).
+  const figures = (await withAll([...(await codeOf(reads.find((name) => name.startsWith('Page-')))).matchAll(/import\("\.\/(all-[\w-]+\.js)"\)/g)].map((found) => found[1]))).filter((name) => ![...inPage, ...first, ...reads, ...film].includes(name));
   const link = (name, low) => `<link rel="modulepreload" crossorigin${low ? ' fetchpriority="low"' : ''} href="/assets/${name}">`;
   const inOrder = (...links) => links.flat().filter(Boolean).map((x) => `    ${x}\n`).join('');
-  const begins = [first.map((name) => link(name)), styles && `<link rel="preload" as="style" href="/assets/${styles}">`];
+  const begins = [first.map((name) => link(name)), styleOf('Travelling')];
   return {
-    story: inOrder('<script src="/travelling-start.js" async></script>', ...begins, [...film, ...reads].map((name) => link(name, true))), // (the video it opens with, before anything else)
-    page: inOrder(...begins, reads.map((name) => link(name)), film.map((name) => link(name, true))),
+    story: inOrder('<script src="/travelling-start.js" async></script>', ...begins, [...film, ...reads].map((name) => link(name, true)), styleOf('Page', true)), // (the video it opens with, before anything else)
+    page: inOrder(...begins, reads.map((name) => link(name)), styleOf('Page'), figures.map((name) => link(name, true)), film.map((name) => link(name, true))),
   };
 }
 

@@ -11,6 +11,36 @@ say much about filling in, too little about triangles, and nothing about how a p
 - Beside a page the small film is drawn 20 times a second on a phone while one reads. Is that calm, or choppy? (round 23)
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 25 · The illustrations have come (2026-12-28)
+
+**Expected:** figures on the pages (15 kB of code, all drawn) cost next to nothing. **Seen:** who arrives on a page had its text a quarter of a second later. Not by their weight: the page's chunk has a style sheet of its own now, and that was only asked for
+once the code was there. One more round trip.
+
+**Now** (`styleOf`, `figures` in `build-route-html.mjs`) the HTML names the styles of a page as well, and its figures behind it (`low`).
+
+| processor four times slower, 4.5 Mbit/s, the text is there after | |
+| --- | --- |
+| before the figures (three) | 1.42 to 1.44 s |
+| with them (nine) | 1.63 to 1.74 s |
+| now (six) | 1.35 to 1.56 s |
+
+Walking on with a page open: the page stands still for 167 to 233 ms as a step begins (183 before), 433 for `the-first-look` (367). `/travelling` opens as it did.
+
+**Learnt:** the third time it is the same (rounds 16 and 17): not what is added, but that nobody says beforehand that it is needed. After every merge with new chunks: look at what the page asks for late.
+
+## 24 · The text that comes along with a step (2026-12-28)
+
+**From the story's session:** with a page open the next text is put up at the first moment of a step now, not 0.9 s after it. **Expected:** a hitch as the journey begins, on a slow phone.
+
+**Seen** (phone, processor four times slower, the drawing itself left out; how long the page stands still, in ms, for six steps):
+
+| | as the step begins | on the way |
+| --- | --- | --- |
+| text after 0.9 s | 133, 133, 100, 117, 0, 283 | up to 100, five of them |
+| text at once | 150, 183, 150, 183, 0, 400 | up to 100, three of them |
+
+**Nothing changed: it is better like this.** The beginning takes some 50 ms longer, when nothing has moved yet, and the hitch in the middle of the walk is gone in the first three steps. (400: `the-first-look`, a long page and a room with it.)
+
 ## 23 · The film beside a page: a strip, and fewer pictures (2026-12-27)
 
 **With the story's round "the story stays in the window"** the film is always to be seen while somebody reads, small, in a strip above the page or beside it. So the rest of round 16 (nothing drawn under the paper) is gone, and round 18 (fewer points) with it.
