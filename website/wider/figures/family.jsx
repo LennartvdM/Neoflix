@@ -4,6 +4,7 @@
  */
 import React from 'react';
 import { Head } from './people';
+import Soft from './Soft';
 import Walk from './Walk';
 import { Folk, Recording, Room, Says, Screen, Set, Sheet } from './props';
 
@@ -24,6 +25,12 @@ const THINGS = ['record', 'seen', 'admission', 'form', 'waiver', 'longer', 'stag
 /** Where it goes when it goes further, and what stands there. */
 const FAR = { longer: [312, 140], stage: [478, 140], ethics: [384, 278] };
 const NAMES = { longer: 'kept longer', stage: 'a conference', ethics: 'research' };
+/** The words that stand over the rings, and at which stop: behind them the lines go out of focus (Soft.jsx). */
+const WORDS = [
+  ...RINGS.map(([, name, x]) => [name, x, 388]), ['outside', 494, 388],
+  ['Philadelphia', 196, 198, 2], ['Vienna', 306, 256, 2], ['Melbourne', 410, 188, 2],
+  ...Object.entries(FAR).map(([is, [x, y]]) => [NAMES[is], x, y + 54, 3]),
+];
 
 function Family({ at: n, lit }) {
   const now = STOPS[n];
@@ -36,7 +43,9 @@ function Family({ at: n, lit }) {
   return (
     <Room>
       <g className="nfg-rings">
-        {RINGS.map(([r, name]) => <circle key={name} cx={CX} cy={CY} r={r} />)}
+        <Soft words={[{ text: now.title, x: 20, y: 34, size: 23, start: true }, ...WORDS.map(([text, x, y, stop]) => ({ text, x, y, on: stop == null || stop === n }))]}>
+          {RINGS.map(([r, name]) => <circle key={name} cx={CX} cy={CY} r={r} />)}
+        </Soft>
         {[...RINGS, [0, 'outside', 494]].map(([, name, x]) => <text key={name} x={x} y="388" textAnchor="middle">{name}</text>)}
       </g>
       <text x="20" y="34" className="title">{now.title}</text>

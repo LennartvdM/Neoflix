@@ -3,6 +3,7 @@
  * in the text, and have no caption. One scene is 220 wide and stands on its floor at y = 200.
  */
 import React from 'react';
+import { Child } from './child';
 import { Head, Person, TONES } from './people';
 
 const LINE = '#8b9ac2';
@@ -22,10 +23,10 @@ const Sheet = ({ x, y, w = 34, h = 44, turn = 0, lines = 4 }) => (
 const Explain = () => (
   <Scene>
     <Shade x={52} /><Shade x={150} /><Shade x={190} w={24} />
-    <Person x={52} y={FLOOR} k={1.25} as="nurse" look={0.9} hands={[[-22, -14]]} />
+    <Person x={52} y={FLOOR} k={1.25} as="nurse" look={0.9} hands={[[-22.4, -18.7]]} />
     <g className="nfg-a-up"><Sheet x={101} y={118} turn={6} /><Hand x={86} y={130} as="nurse" /></g>
     <Person x={188} y={FLOOR - 4} k={0.98} as="doctor" look={-0.8} />
-    <Person x={150} y={FLOOR} k={1.1} as="guide" look={-0.9} hands={[[-20, -12], [17, -11]]} />
+    <Person x={150} y={FLOOR} k={1.1} as="guide" look={-0.9} hands={[[-22.4, -18.7], [22.4, -18.7]]} />
   </Scene>
 );
 
@@ -37,7 +38,7 @@ const Phone = () => (
     <rect x="118" y="58" width="76" height="50" rx="8" fill="#5d698a" />
     <svg x="123" y="63" width="66" height="40" viewBox="0 0 66 40"><rect width="66" height="40" rx="3" fill="#e4ecfa" /><g className="nfg-a-near"><Head x={30} y={30} k={1.35} as="doctor" look={0.5} /></g></svg>
     <rect x="149" y="108" width="14" height="22" rx="4" fill={LINE} />
-    <g className="nfg-a-lean"><Person x={66} y={FLOOR} k={1.4} as="doctor" look={0.95} hands={[[-22, -14]]} /><Hand x={112} y={96} as="doctor" r={8} /></g>
+    <g className="nfg-a-lean"><Person x={66} y={FLOOR} k={1.4} as="doctor" look={0.95} hands={[[-22.4, -18.7]]} /><Hand x={112} y={96} as="doctor" r={8} /></g>
   </Scene>
 );
 
@@ -45,7 +46,7 @@ const Phone = () => (
 const Row = () => (
   <Scene>
     <rect x="38" y="34" width="144" height="84" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" />
-    <ellipse cx="116" cy="80" rx="35" ry="15" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><circle cx="76" cy="77" r="13" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" />
+    <Child x={108} y={79} k={1.4} />
     <Hand x={102} y={56} as="doctor" r={9} /><Hand x={138} y={58} as="doctor" r={9} /><Hand x={118} y={101} as="nurse" r={9} />
     <g className="nfg-a-up"><path d="M176 170 V130" stroke={TONES.nurse.body} strokeWidth="10" strokeLinecap="round" /><Hand x={176} y={124} as="nurse" r={8} /></g>
     {[['doctor', 34], ['nurse', 88], ['doctor', 142], ['nurse', 196]].map(([as, x], n) => <g key={x}><path d={`M${x - 23} 214 q2 -24 23 -24 q21 0 23 24 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={170 - (n % 2) * 3} k={0.98} as={as} turned /></g>)}
@@ -56,9 +57,9 @@ const Row = () => (
 const Form = () => (
   <Scene>
     <Shade x={72} /><Shade x={146} />
-    <Person x={150} y={FLOOR} k={1.3} as="doctor" look={0.9} hands={[[24, -14]]} />
+    <Person x={150} y={FLOOR} k={1.3} as="doctor" look={0.9} hands={[[22.4, -18.7]]} />
     <Sheet x={118} y={152} w={30} h={38} turn={-7} lines={3} />
-    <Person x={66} y={FLOOR} k={1.3} as="nurse" look={0.95} hands={[[-22, -14]]} />
+    <Person x={66} y={FLOOR} k={1.3} as="nurse" look={0.95} hands={[[-22.4, -18.7]]} />
     <g className="nfg-a-write"><path d="M108 150 l14 -13" stroke="#5f76e6" strokeWidth="4" strokeLinecap="round" /><Hand x={105} y={153} as="nurse" /></g>
   </Scene>
 );
@@ -77,8 +78,8 @@ const Behind = () => (
 const Chair = () => (
   <Scene>
     <Shade x={44} /><Shade x={178} /><Shade x={112} w={26} />
-    <Person x={42} y={FLOOR} k={1.25} as="doctor" look={0.9} hands={[[-22, -14]]} />
-    <Person x={180} y={FLOOR} k={1.25} as="nurse" look={-0.9} hands={[[22, -14]]} />
+    <Person x={42} y={FLOOR} k={1.25} as="doctor" look={0.9} hands={[[-22.4, -18.7]]} />
+    <Person x={180} y={FLOOR} k={1.25} as="nurse" look={-0.9} hands={[[22.4, -18.7]]} />
     <g className="nfg-a-pass">
       <path d="M96 198 V162 H128 V198 M96 162 V120 Q96 114 102 114 H104 Q108 114 108 120 V162" fill="none" stroke={LINE} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><rect x="92" y="156" width="40" height="9" rx="4.5" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" />
     </g>
@@ -105,7 +106,7 @@ const Cover = () => (
     <path d="M164 118 L146 198 M164 118 L182 198 M164 118 V190" stroke={LINE} strokeWidth="4" strokeLinecap="round" />
     <rect x="128" y="76" width="62" height="42" rx="8" fill="#b9c8e4" stroke={LINE} strokeWidth="1.8" /><circle cx="140" cy="97" r="13" fill="#5d698a" />
     <g className="nfg-a-on"><path d="M120 84 h26 q5 0 5 5 v16 q0 5 -5 5 h-26 z" fill={TONES.nurse.cap} stroke={TONES.nurse.line} strokeWidth="1.8" /><Hand x={114} y={102} as="nurse" /></g>
-    <Person x={74} y={FLOOR} k={1.35} as="nurse" look={0.9} hands={[[-22, -14]]} />
+    <Person x={74} y={FLOOR} k={1.35} as="nurse" look={0.9} hands={[[-22.4, -18.7]]} />
   </Scene>
 );
 
@@ -113,7 +114,7 @@ const Cover = () => (
 const Parents = () => (
   <Scene>
     <Shade x={110} w={72} />
-    <Person x={76} y={FLOOR} k={1.4} as="parent" look={0.8} hands={[[-20, -13]]} /><Person x={146} y={FLOOR} k={1.4} as="partner" look={-0.8} hands={[[21, -13]]} />
+    <Person x={76} y={FLOOR} k={1.4} as="parent" look={0.8} hands={[[-22.4, -18.7]]} /><Person x={146} y={FLOOR} k={1.4} as="partner" look={-0.8} hands={[[22.4, -18.7]]} />
     <g className="nfg-a-up"><path d="M88 176 q-4 -22 18 -24 q34 -2 36 12 q0 14 -26 16 q-22 2 -28 -4 z" fill="#fff" stroke={LINE} strokeWidth="1.8" /><circle cx="99" cy="152" r="13" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M87 148 a13 13 0 0 1 22 -5" fill="#9fdde3" stroke={TONES.nurse.line} strokeWidth="1.4" /></g>
     <Hand x={92} y={178} as="parent" /><Hand x={136} y={174} as="partner" />
   </Scene>
@@ -125,7 +126,7 @@ const Blur = () => (
     <Shade x={74} /><Shade x={160} />
     <Person x={160} y={FLOOR} k={1.4} as="doctor" look={0} />
     <g className="nfg-a-pass">{[0, 1, 2, 3].flatMap((c) => [0, 1, 2].map((r) => <rect key={`${c}${r}`} x={132 + c * 14} y={118 + r * 14} width="14.4" height="14.4" fill={['#dbe4f6', '#f2f6fd', '#c3cfe8', '#e6edf9'][(c * 3 + r * 2 + ((c * r) % 3)) % 4]} />))}</g>
-    <Hand x={126} y={146} as="nurse" /><Person x={74} y={FLOOR} k={1.3} as="nurse" look={0.9} hands={[[-22, -14]]} />
+    <Hand x={126} y={146} as="nurse" /><Person x={74} y={FLOOR} k={1.3} as="nurse" look={0.9} hands={[[-22.4, -18.7]]} />
   </Scene>
 );
 
@@ -133,8 +134,8 @@ const Blur = () => (
 const Glass = () => (
   <Scene>
     <Shade x={64} /><Shade x={166} />
-    <Person x={166} y={FLOOR} k={1.35} as="doctor" look={-0.5} hands={[[-20, -22], [21, -13]]} />
-    <g className="nfg-a-lean"><path d="M104 146 L88 164" stroke={LINE} strokeWidth="7" strokeLinecap="round" /><circle cx="118" cy="130" r="22" fill="#eaf4fb" fillOpacity="0.85" stroke={LINE} strokeWidth="5" /><Hand x={138 - 20} y={132} as="doctor" r={12} /><Person x={64} y={FLOOR} k={1.35} as="guide" look={1} hands={[[-22, -14]]} /><Hand x={90} y={162} as="guide" /></g>
+    <Person x={166} y={FLOOR} k={1.35} as="doctor" look={-0.5} hands={[[-20, -22], [22.4, -18.7]]} />
+    <g className="nfg-a-lean"><path d="M104 146 L88 164" stroke={LINE} strokeWidth="7" strokeLinecap="round" /><circle cx="118" cy="130" r="22" fill="#eaf4fb" fillOpacity="0.85" stroke={LINE} strokeWidth="5" /><Hand x={138 - 20} y={132} as="doctor" r={12} /><Person x={64} y={FLOOR} k={1.35} as="guide" look={1} hands={[[-22.4, -18.7]]} /><Hand x={90} y={162} as="guide" /></g>
   </Scene>
 );
 
@@ -155,8 +156,8 @@ const Self = () => (
   <Scene>
     <Shade x={62} />
     <rect x="112" y="66" width="98" height="76" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M161 142 V196 M136 198 H186" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
-    <svg x="117" y="71" width="88" height="66" viewBox="0 0 88 66"><rect width="88" height="66" rx="5" fill="#e9effb" /><Person x={46} y={76} k={0.95} as="nurse" look={-0.7} hands={[[21, -13], [-30, -42]]} /></svg>
-    <Person x={60} y={FLOOR} k={1.35} as="nurse" look={0.8} hands={[[-22, -14]]} /><g className="nfg-a-up"><Hand x={98} y={136} as="nurse" /></g>
+    <svg x="117" y="71" width="88" height="66" viewBox="0 0 88 66"><rect width="88" height="66" rx="5" fill="#e9effb" /><Person x={46} y={76} k={0.95} as="nurse" look={-0.7} hands={[[22.4, -18.7], [-30, -42]]} /></svg>
+    <Person x={60} y={FLOOR} k={1.35} as="nurse" look={0.8} hands={[[-22.4, -18.7]]} /><g className="nfg-a-up"><Hand x={98} y={136} as="nurse" /></g>
   </Scene>
 );
 
@@ -165,7 +166,7 @@ const Told = () => (
   <Scene>
     <Shade x={42} /><Shade x={118} w={26} /><Shade x={158} w={26} /><Shade x={196} w={22} />
     <Person x={196} y={FLOOR - 6} k={0.95} as="nurse" look={-0.9} hands={[]} /><Person x={158} y={FLOOR - 3} k={1.02} as="doctor" look={-0.9} hands={[]} /><Person x={118} y={FLOOR} k={1.08} as="nurse" look={-0.9} />
-    <Person x={42} y={FLOOR} k={1.4} as="guide" look={0.9} hands={[[-22, -14]]} /><g className="nfg-a-up"><Hand x={78} y={150} as="guide" /></g>
+    <Person x={42} y={FLOOR} k={1.4} as="guide" look={0.9} hands={[[-22.4, -18.7]]} /><g className="nfg-a-up"><Hand x={78} y={150} as="guide" /></g>
   </Scene>
 );
 
@@ -181,7 +182,7 @@ const Few = () => (
 const Watch = () => (
   <Scene>
     <rect x="46" y="40" width="128" height="80" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" />
-    <ellipse cx="116" cy="84" rx="31" ry="13" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><circle cx="80" cy="81" r="12" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><Hand x={104} y={63} as="nurse" r={8} /><Hand x={130} y={65} as="doctor" r={8} />
+    <Child x={108} y={83} k={1.25} /><Hand x={104} y={63} as="nurse" r={8} /><Hand x={130} y={65} as="doctor" r={8} />
     {[['parent', 74], ['partner', 118], ['nurse', 182]].map(([as, x]) => <g key={x}><path d={`M${x - 24} 212 q2 -26 24 -26 q22 0 24 26 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={166} as={as} turned /></g>)}
   </Scene>
 );

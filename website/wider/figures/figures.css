@@ -192,21 +192,21 @@
 .nfg-uses thead th { width: 10.4%; padding: 0 3px 9px; vertical-align: bottom; font: 500 13.5px/1.25 var(--text); color: var(--ink); text-align: center; }
 .nfg-uses thead .who { width: auto; padding-left: 14px; text-align: left; }
 .nfg-uses thead svg { width: 38px; margin: 0 auto 4px; }
-.nfg-uses tbody tr > * { padding: 9px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-uses tbody tr > * { padding: 16px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
 .nfg-uses tbody th { text-align: left; font: 500 16px/1.2 var(--display); color: var(--brand); }
 .nfg-uses tbody i { display: block; width: 18px; height: 18px; margin: 0 auto; border-radius: 6px; background: var(--doctor); }
 .nfg-uses tbody .who { padding-left: 14px; font-size: 14px; line-height: 1.35; color: var(--soft); }
-.nfg-uses .nfg-key { margin: 6px 0 0; }
+.nfg-uses .nfg-key { margin: 14px 0 0; }
 
 /* The four side by side. */
 .nfg-compare .nfg-card { padding-block: 20px; }
-.nfg-compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14.5px; line-height: 1.4; }
-.nfg-compare :is(td, th) { padding: 9px 14px 9px 0; text-align: left; vertical-align: top; }
+.nfg-compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14.5px; line-height: 1.55; }
+.nfg-compare :is(td, th) { padding: 18px 20px 18px 0; text-align: left; vertical-align: top; }
 .nfg-compare tbody tr > * { border-top: 1px solid rgba(28, 28, 110, 0.1); }
 .nfg-compare thead th { font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-compare thead td { width: 16%; }
 .nfg-compare tbody th { font: 500 16px/1.25 var(--display); color: var(--brand); }
 .nfg-compare .pic { display: flex; align-items: center; gap: 4px; height: 26px; margin-bottom: 4px; }
-.nfg-compare .pic svg { height: 21px; width: auto; } .nfg-compare .pic svg[viewBox^="-25"] { height: 26px; }
+.nfg-compare .pic svg { height: 21px; width: auto; } .nfg-compare .pic svg[viewBox^="-27"] { height: 26px; }
 .nfg-compare .pic s { width: 2px; height: 22px; margin: 0 5px; background: #aebbdb; }
 .nfg-compare .long { flex: 1; height: 11px; border-radius: 4px; background: #edf1fa; } .nfg-compare .long i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--doctor); }
 
@@ -220,10 +220,10 @@
 .nfg-mark svg { width: 76px; height: 42px; }
 
 /* Six fields. */
-:is(.nfg-fields, .nfg-teach) ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
-:is(.nfg-fields, .nfg-teach) li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 16px; background: #fff; }
+:is(.nfg-fields, .nfg-teach) ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+:is(.nfg-fields, .nfg-teach) li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; align-items: center; padding: 24px 26px 24px 20px; border-radius: 16px; background: #fff; }
 :is(.nfg-fields, .nfg-teach) h3 { font: 500 18px/1.25 var(--display); margin-bottom: 2px; }
-:is(.nfg-fields, .nfg-teach) p { font-size: 15px; line-height: 1.42; } :is(.nfg-fields, .nfg-teach) small { font-size: 14px; color: var(--soft); }
+:is(.nfg-fields, .nfg-teach) p { font-size: 15px; line-height: 1.55; } :is(.nfg-fields, .nfg-teach) small { font-size: 14px; color: var(--soft); }
 
 /* As it is asked, and why. */
 .nfg-asks .nfg-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 28px; padding-block: 28px; }
@@ -236,14 +236,14 @@
 /* Who one needs. */
 .nfg-need .nfg-card { padding-block: 22px; }
 .nfg-need .nfg-key { margin: 0 0 6px; } .nfg-need .nfg-key b { margin-left: calc(20% + (80% - 40px) * 0.5 + 40px); }
-.nfg-need dl > div { display: grid; grid-template-columns: 20% minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; padding: 9px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-need dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } .nfg-need dd { font-size: 14.5px; line-height: 1.42; }
-.nfg-need .there span { display: flex; gap: 2px; margin-bottom: 3px; } .nfg-need .there svg { width: 25px; height: 25px; }
+.nfg-need dl > div { display: grid; grid-template-columns: 20% minmax(0, 1fr) minmax(0, 1fr); gap: 6px 30px; padding: 20px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-need dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } .nfg-need dd { font-size: 15px; line-height: 1.55; }
+.nfg-need .there span { display: flex; gap: 2px; margin-bottom: 7px; } .nfg-need .there svg { width: 25px; height: 25px; }
 
 /* Two ways, and what each tells. */
-.nfg-ways table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.42; }
-.nfg-ways thead td { width: 24%; } .nfg-ways thead th { padding: 0 16px 8px 0; text-align: left; font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-ways thead svg { display: inline-block; width: 66px; margin-right: 10px; vertical-align: middle; }
-.nfg-ways tbody tr > * { padding: 9px 16px 9px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); text-align: left; vertical-align: top; }
+.nfg-ways table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.55; }
+.nfg-ways thead td { width: 24%; } .nfg-ways thead th { padding: 0 28px 16px 0; text-align: left; font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-ways thead svg { display: inline-block; width: 66px; margin-right: 10px; vertical-align: middle; }
+.nfg-ways tbody tr > * { padding: 18px 28px 18px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); text-align: left; vertical-align: top; }
 .nfg-ways tbody th { font: 500 16.5px/1.25 var(--display); color: var(--brand); }
 .nfg-ways i { float: left; width: 16px; height: 16px; margin: 3px 9px 0 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--doctor); }
 .nfg-ways i + span { display: block; overflow: hidden; }
@@ -257,9 +257,9 @@
 
 /* When there is less room. */
 :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) .nfg-card { padding-block: 16px; }
-:is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { display: grid; grid-template-columns: 76px minmax(0, 5fr) minmax(0, 8fr); gap: 4px 20px; align-items: center; padding: 6px 0; }
+:is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { display: grid; grid-template-columns: 76px minmax(0, 5fr) minmax(0, 8fr); gap: 6px 28px; align-items: center; padding: 15px 0; }
 :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.1); }
-:is(.nfg-less-room, .nfg-decide, .nfg-ran-into) svg { width: 76px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { font-size: 15px; line-height: 1.4; }
+:is(.nfg-less-room, .nfg-decide, .nfg-ran-into) svg { width: 76px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { font-size: 15px; line-height: 1.55; }
 
 .nfg-decide dl > div { grid-template-columns: 76px minmax(0, 4fr) minmax(0, 8fr) minmax(0, 5fr); } .nfg-decide .more { text-align: right; }
 
@@ -285,7 +285,7 @@
 
 
 /* Beside a list that leaves room: a small scene (aside.jsx). Without that room it isn't there. */
-.nfg-beside { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: 0 20px; align-items: center; }
+.nfg-beside { display: grid; grid-template-columns: minmax(0, 760px) minmax(216px, 1fr); gap: 0 32px; align-items: center; }
 .nfg-beside > section { min-width: 0; }
 .nfg-beside > .nfg > svg { width: 100%; max-width: 250px; margin: 0 auto; }
 @container (max-width: 900px) { .nfg-beside { grid-template-columns: minmax(0, 760px); } .nfg-beside > .nfg { display: none; } }
@@ -384,8 +384,12 @@
 .nfg-walk__stop p + p { margin-top: 18px; }
 .nfg-says { border-radius: 4px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: rgba(95, 118, 230, 0.35); -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background 0.45s, box-shadow 0.45s; }
 .nfg-says[data-is^='nurse'] { text-decoration-color: rgba(31, 146, 152, 0.5); }
-.nfg-says.lit { background: #dbe3ff; box-shadow: 0 0 0 2px #dbe3ff; text-decoration-color: transparent; }
-.nfg-says[data-is^='nurse'].lit { background: #cdeff0; box-shadow: 0 0 0 2px #cdeff0; }
+.nfg-says.lit { text-decoration-color: transparent; }
+.nfg-walk__stop { position: relative; isolation: isolate; }
+.nfg-marker { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.nfg-marker i { position: absolute; margin: -2px -7px; padding: 2px 7px; box-sizing: content-box !important; border-radius: 9px; background: rgba(95, 118, 230, 0.17); filter: blur(1.5px); opacity: 0; transition: opacity 0.7s; } .nfg-marker i.on { opacity: 1; }
+.nfg-marker i[data-tone^='nurse'] { background: rgba(31, 146, 152, 0.16); }
+@media print { .nfg-marker { display: none; } } @media (prefers-reduced-motion: reduce) { .nfg-marker i { transition: none; } }
 .nfg-walk__picture > div { position: sticky; top: 46px; }
 .nfg-walk__picture svg { width: 100%; height: auto; }
 .nfg-room .card { fill: #fff; }
@@ -415,18 +419,19 @@
 .nfg-room__set.on { opacity: 1; pointer-events: auto; transition-delay: 0.6s; }
 .nfg-room__set > g { transition: opacity 0.25s; }
 .nfg-who { --cap: #8fa1f4; --body: #8296f0; --line: #5f76e6; transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--from) * 50ms), opacity 0.6s calc(var(--from) * 50ms); }
-.nfg-who > g { transition: opacity 0.6s 0.4s; }
 .nfg-who.nurse { --cap: #86d3d9; --body: #74bcc6; --line: #1f9298; }
 .nfg-who.other { --cap: #c3cfe8; --body: #b9c8e4; --line: #8b9ac2; }
 .nfg-who.grey { --cap: #d5ddee; --body: #ccd6ea; --line: #97a5c9; }
 .nfg-who.gone { opacity: 0; pointer-events: none; }
-.nfg-who.dim, .nfg-room .dim { opacity: 0.38; }
-.nfg-who .body { fill: var(--body); stroke: var(--line); stroke-width: 1.8; }
-.nfg-who .cap { fill: var(--cap); stroke: var(--line); stroke-width: 1.8; stroke-linejoin: round; }
-.nfg-who .face { fill: #fbfcff; stroke: var(--line); stroke-width: 1.8; }
-.nfg-who .hand { fill: #fbfcff; stroke: var(--line); stroke-width: 1.6; }
-.nfg-who .shine { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0.28; }
-.nfg-who :is(.body, .cap, .face) { transition: fill 0.7s 0.2s, stroke 0.7s 0.2s, transform 0.6s; }
+/* (As a camera shifts its focus: whoever the text isn't about is still there, a little out of focus.) */
+.nfg-who.dim, .nfg-room .dim { opacity: 0.6; }
+.nfg-who > g { transition: opacity 0.6s 0.4s, filter 0.7s; } .nfg-who.dim > g { filter: blur(0.8px); }
+.nfg-who .body { fill: var(--body); stroke: var(--line); stroke-width: 1.4; }
+.nfg-who .cap { fill: var(--cap); stroke: var(--line); stroke-width: 1.4; stroke-linejoin: round; }
+.nfg-who .face { fill: #f8faff; stroke: var(--line); stroke-width: 1.4; } .nfg-who .tie { stroke-width: 1.1; } .nfg-who .shade { fill: var(--line); opacity: 0.2; } .nfg-who .shade.more { opacity: 0.28; } .nfg-who .ground { fill: #2a3a72; opacity: 0.1; }
+.nfg-who .hand { fill: #f8faff; stroke: var(--line); stroke-width: 1.3; }
+.nfg-who .shine { fill: #fff; opacity: 0.32; transition: transform 0.6s; }
+.nfg-who :is(.body, .cap, .face) { transition: fill 0.7s 0.2s, stroke 0.7s 0.2s, transform 0.6s, d 0.6s; }
 /* Watching with the parents (watched.jsx): quiet. */
 .nfg-watched .nfg-who :is(.nfg-who__hops, .nfg-who__walks, .hand) { animation: none !important; } .nfg-watched .nfg-who { transition-duration: 2.4s; }
 .nfg-has .baby { fill: #fff; stroke: #8b9ac2; stroke-width: 1.5; }
@@ -462,7 +467,7 @@
 .nfg-has .sound { fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity 0.5s; } .nfg-has .sound.on { opacity: 1; }
 .nfg-has .tape { fill: #e3e9f6; } .nfg-has .taped { transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .taped rect { fill: #8fa1f4; }
 .nfg-has .mark { opacity: 0; transition: opacity 0.5s 0.8s; } .nfg-has .mark.on { opacity: 1; } .nfg-has .mark circle { fill: #fff; stroke: var(--doctor); stroke-width: 2.6; transition: fill 0.4s; } .nfg-has .mark.lit circle { fill: var(--brand); } .nfg-has .mark text { font: 500 13.5px var(--text); fill: var(--soft); } .nfg-has .mark.lit text { fill: var(--brand); }
-.nfg-who.partner { --cap: #94a4d2; --body: #b3c0e0; --line: #6c7aa8; }
+.nfg-who.partner { --cap: #6f7fae; --body: #e6ecf9; --line: #66749f; }
 .nfg-who.chair { --cap: #a9b5d8; --body: #93a0c8; --line: #6c7aa8; }
 .nfg-has .leg { fill: none; stroke: #8b9ac2; stroke-width: 4.5; stroke-linecap: round; }
 .nfg-has .box { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.8; transition: fill 0.4s; } .nfg-has .lens { fill: #5d698a; } .nfg-has .light { fill: #1f9298; }
@@ -598,3 +603,6 @@
 @container (max-width: 640px) { .nfg-rings text, .nfg-family-asked .nfg-room .small { font-size: 18px; } .nfg-family-asked .nfg-room .title { font-size: 25px; } }
 /* (Where the window is higher there is more white in it.) */
 @media (min-height: 800px) { .nfg-along__piece { padding-top: 34px; } .nfg-along__piece h3 { margin-bottom: 12px; } .nfg-along__piece dl { gap: 12px; margin-block: 16px 24px; } .nfg-along__piece dl > div { padding: 11px 18px 12px; } }
+/* Behind words in a picture it is out of focus (Soft.jsx). */
+.nfg-soft { transition: opacity 0.6s; }
+@media (prefers-reduced-motion: reduce) { .nfg-soft { transition: none; } }

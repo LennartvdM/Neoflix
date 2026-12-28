@@ -55,6 +55,39 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 38 · The film's own picture on the screens (2026-12-28)
+
+- After the people, what they look at. On every screen there were two tubes and a pill, and on every bed a white blob; the picture everybody knows from the film is two mint gloves on blue sleeves from the corners, a child in its
+  cloth with a little hat, the colleague across, and the line of the monitor. `child.jsx` draws both, with the child's measurements from `infant` in `kit.js`. One is on every screen, bed and small card now, also in `stage.jsx` and `comes.jsx`.
+- It can still be read as small as a stamp (five in a row at Which part to show). For the parents (`watched.jsx`) only the child and the hands.
+
+### 37 · One cast (2026-12-28)
+
+- The owner: "The 2D figures lack the charm of the film … when humans see two different character ontologies there's a small dissonance". Measured against the film's model, the sizes were within a few percent; what was
+  different was everything one recognises somebody by: a flat swimming cap on a white ball instead of a cap that is tipped back, a bell instead of a dome, hands stuck to it, no light.
+- **`shape.js` has the film's measurements and projects them.** The outline of the cap is worked out per turn of the head, always with as many points, so in a walk one shape goes over into the other as they turn. Parents are in white
+  with hair, as in the film. All figures on all pages changed at once, because everybody came from `people.jsx` already.
+- The sheet with all figures left out `stage.css`, so some things on it were black. On the pages they never were.
+
+### 36 · Slightly out of focus (2026-12-28)
+
+- The owner, on round 34: "That's too blurred, you can still use the original element but it should sit slightly out of focus so it's not obtrusive. The whole site is about handling medical footage so camera effects are
+  appropriate, only subtly". Behind the words the lines are there again, at 1.7 instead of 9; the marker has its shape back, at 1.5 instead of 4 and a little paler.
+- **A camera shifts its focus**: whoever the text isn't about went pale (0.38), and is out of focus now by about a pixel and stays better visible (0.6). In every walk that uses `.nfg-who`.
+
+### 35 · The white, on everybody's pages (2026-12-28)
+
+- The other fourteen pages looked at whole after round 33. The comic panels, the dark number card and the tables with small drawings had stayed tight and have their room now.
+- A side effect mended: with the wider margin the drawings beside a text were squeezed until their letters couldn't be read. They are never narrower than 216 px.
+
+### 34 · Out of focus behind words, and a softer marker (2026-12-28)
+
+- The owner, on the rings: "Use a (baked?) background blur for where the image and text overlap". `Soft.jsx`: what is drawn goes out of focus behind the words that stand over it. It is part of the drawing (two copies and a
+  mask), so nothing is worked out while one scrolls. The blurred copy lies under the sharp one and further than the hole in it: with the two edge to edge there was a pale rim round every word.
+- The owner, on the highlighter in a walk: "should be more subtle, if you make it sit behind the text and give it bit more transparency and also its own subtle blur then you can also make it fit more comfortably with
+  slight horizontal padding". `Marker` in `Walk.jsx`: soft patches behind the text, one to a line, laid where the words are, so the words don't move. It holds for every walk, on everybody's pages.
+- The hard blue ring in my photos is the keyboard's focus and not the highlighter; it stays, for whoever goes by keyboard. Photograph with the pointer on a word from now on.
+
 ### 33 · White round the text (2026-12-28)
 
 - The owner: "make sure the text has plenty of white space padding for a calm vibe". So on every page, in `travelling/page.css` and in the figures: the margin beside the text goes from 20 to about 50 px (`--edge`, and the

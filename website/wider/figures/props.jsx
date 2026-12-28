@@ -3,6 +3,7 @@
  * walk in from the side of the text, and the few things they have. Looks: figures.css, `.nfg-room`, `.nfg-who`, `.nfg-has`.
  */
 import React from 'react';
+import { Child, Recorded } from './child';
 import { Body, TONES } from './people';
 
 export const W = 560;
@@ -40,15 +41,15 @@ const SAYS = {
 export const Says = ({ x, y, says, on = true }) => (
   <g className={`nfg-says-it${says && on ? ' on' : ''}`} transform={`translate(${x} ${y - 100})`}><path d="M-16 -18 h32 q8 0 8 8 v16 q0 8 -8 8 h-11 l-7 8 v-8 h-14 q-8 0 -8 -8 v-16 q0 -8 8 -8 z" className="paper" /><g className="ink">{SAYS[says]}</g></g>
 );
-/** The screen they look at; `off`: there is nothing on it. */
-export const Screen = ({ x = 280, y = 96, off, children }) => (
-  <g transform={`translate(${x} ${y})`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" />{off ? children : <><path d="M-60 26 C-46 4 -30 2 -16 8 M60 26 C46 4 30 2 16 8" className="arms" /><circle cx="-16" cy="7" r="6" className="hands" /><circle cx="16" cy="7" r="6" className="hands" /><rect x="-20" y="12" width="40" height="15" rx="7.5" className="baby" /></>}</g>
+/** The screen they look at; `off`: there is nothing on it; `hands`: only the child and the hands. */
+export const Screen = ({ x = 280, y = 96, off, hands, children }) => (
+  <g transform={`translate(${x} ${y})`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" />{off ? children : <Recorded who={!hands} />}</g>
 );
 /** The camera on its stand, its foot at (x, y). `capped`: it has its cap on; `runs`: a small light. */
 export const Camera = ({ x, y, capped, runs }) => (
   <g transform={`translate(${x} ${y})`}><path d="M0 -84 L-20 0 M0 -84 L20 0 M0 -84 V-10" className="leg" /><rect x="-26" y="-120" width="52" height="36" rx="8" className="box" /><circle cx="-10" cy="-102" r="11" className="lens" /><g className={`cap-on${capped ? ' on' : ''}`}><rect x="-27" y="-116" width="28" height="28" rx="7" /></g>{runs ? <circle cx="17" cy="-111" r="3.4" className="light" /> : null}</g>
 );
-export const Bed = ({ x = 280, y = 300 }) => <g transform={`translate(${x} ${y})`}><path d="M-58 8 V40 M58 8 V40" className="leg" /><rect x="-76" y="-4" width="152" height="13" rx="6.5" className="box" /><ellipse cx="10" cy="-15" rx="34" ry="14" className="baby" /><circle cx="-32" cy="-16" r="13" className="baby" /></g>;
+export const Bed = ({ x = 280, y = 300 }) => <g transform={`translate(${x} ${y})`}><path d="M-58 8 V40 M58 8 V40" className="leg" /><rect x="-76" y="-4" width="152" height="13" rx="6.5" className="box" /><Child y={-18} k={1.25} /></g>;
 /** A recording. It goes where `x`, `y` are; `gone`: it isn't one any more. */
 export const Recording = ({ x, y, k = 1, on, gone }) => <g className={`nfg-rec${on ? ' on' : ''}${gone ? ' gone' : ''}`} style={{ transform: `translate(${x}px, ${y}px) scale(${k}) rotate(${gone ? -14 : 0}deg)` }}><rect x="-30" y="-21" width="60" height="42" rx="8" /><path d="M-8 -11 L12 0 L-8 11 Z" /></g>;
 export const Sheet = ({ x, y }) => <g transform={`translate(${x} ${y})`}><rect x="-34" y="-46" width="68" height="92" rx="6" className="paper" /><path d="M-22 -28 h44 M-22 -14 h44 M-22 0 h30" className="lines" /><path d="M-20 28 q8 -16 12 -2 q4 9 10 -3 q4 -7 12 2" className="ink" /></g>;
