@@ -32,6 +32,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 77 · Less of a slog
+
+The owner asked for illustration "to make the texts less of a slog" (`figures/BRIEF.md`). That is about the words too. Shortened the seven longest answers by up to a third: what stands in a table right
+below them is said there only. Nothing is gone from a page that wasn't also in a part under it, except the endoscopy unit in the answer of "Does it work?", which has its row. **Kept.**
+"Does it work?" gained most: it told the studies one by one, and now says what they come to, with the table for whoever wants to judge.
+
 ### 76 · Read by somebody else, after a night of adding
 
 A reader without our notes went through the twelve pages with new studies, against the sources and as a sceptical nurse and attending. Fourteen points, all taken in. **Kept.** The ones to remember:
