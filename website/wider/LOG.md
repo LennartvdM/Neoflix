@@ -30,6 +30,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 106 · Two more studies, and one amount of money
+
+Looked for how long it lasts and how it goes in smaller hospitals. On those two: nothing. **Found and kept:** a trial in Uganda in which lots decided who looked at recordings of their practice (Odongkara 2020, in full), the only one of
+its kind on the page, with a small difference, on a mannequin; a review of 28 studies on trauma teams (Othman 2026, summary), which says as well that lasting effects and patients are hardly shown; and from that one the only amount of
+money we've met, 9,000 to 40,000 dollars, without what it's made of.
+
 ### 105 · If the patient can speak for themselves
 
 "Outside neonatology" only said that consent would be different there, and "How this works when the patient is an adult" stood under what we don't know. Looked for whether patients have been asked. **Found and kept:** 49 of them, before an
