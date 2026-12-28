@@ -457,6 +457,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   /* (two columns that fill up evenly, not rows of a grid: a short part beside a long one leaves no hole) */
   .trv-pg[data-prints] .trv-pg__sheet > div { display: block; columns: 2; column-gap: 26px; padding: 12px 16px 8px; font-size: 10pt; line-height: 1.4; }
   .trv-pg[data-prints] .trv-pg__sheet > div > div { margin-bottom: 12px; }
+  .trv-pg[data-prints] .trv-pg__sheet > div:has(> div:nth-child(4)) > div { padding-bottom: 14px; } /* (the white is for the window; a sheet has to fit on one or two) */
   .trv-pg[data-prints] .trv-pg__sheet h3 { font-size: 11.5pt; margin-bottom: 3px; }
   .trv-pg[data-prints] .trv-pg__sheet li + li { margin-top: 3px; }
   .trv-pg[data-prints] .trv-pg__sheet dl > div + div { margin-top: 4px; }
