@@ -636,7 +636,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
-      notice.on(s.group, point && !whole && !s.picks && api.arrived(t) ? point : null, t, seen, [hero]);
+      notice.on(s.group, point && !whole && !s.picks && api.arrived(t) ? point : null, t, seen, [hero, blind.touch]);
       // Every other frame; and not in the one that has the picture in the picture to draw as well, or one would take twice as long as the next.
       if (!key.shadow.autoUpdate) {
         const { films } = renderer;

@@ -34,6 +34,7 @@ const GIVES = {
   rattles: { roll: 0.32, stiff: 24 }, // a lock, that stays shut
   stands: { roll: 0.014, nod: 0.012 }, // a cabinet
   hums: { puff: 0.018, roll: 0.012 }, // a machine
+  peeks: { secs: 1.3 }, // a blind (it does it itself: `does`; and it `covers` what is behind it, blind.js)
   spins: { turns: 1, secs: 2.4 }, // a globe
 };
 const PUSH = { stiff: 15, rests: 0.22, secs: 1.6 }; // rad/s; how soon it is spent (1: at once); and by then it is still
@@ -96,21 +97,23 @@ export function makeNotice(camera) {
     let [on, least, side] = [null, Infinity, 1];
     if (point) {
       for (const o of things) {
-        if (!seen(o)) continue;
+        const { covers } = o.userData.gives;
+        if (!seen(o) || covers?.() === false) continue;
         const b = where(o, view);
         if (!b || point[0] < b[0] || point[0] > b[2] || point[1] < b[1] || point[1] > b[3]) continue;
-        const size = (b[2] - b[0]) * (b[3] - b[1]);
+        const size = (b[2] - b[0]) * (b[3] - b[1]) * (covers ? 0.5 : 1); // (as large as what it covers, and before it)
         if (size < least) [on, least, side] = [o, size, point[0] < (b[0] + b[2]) / 2 ? -1 : 1];
       }
     }
     if (on && on !== touched && !pushes.has(on)) pushes.set(on, { since: t, side });
     touched = on;
     for (const [o, { since, side: way }] of pushes) {
-      const { roll = 0, nod = 0, puff = 0, turns = 0, secs = PUSH.secs, stiff, foot } = o.userData.gives;
+      const { roll = 0, nod = 0, puff = 0, turns = 0, secs = PUSH.secs, stiff, foot, does } = o.userData.gives;
       if (t < since || t - since > secs) {
         pushes.delete(o);
         continue;
       }
+      does?.((t - since) / secs); // (what draws itself anew every time, of which nothing need be taken off)
       const k = pushed(t - since, stiff);
       moved.push({ o, p: o.position.clone(), r: o.rotation.clone(), s: o.scale.clone() });
       // Its foot stays where it is.

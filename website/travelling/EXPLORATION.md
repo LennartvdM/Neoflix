@@ -340,6 +340,12 @@ Expected: the recording is in nearly every scene and the largest thing in it, an
 `notice.js`; it isn't in a scene's group, so the stage hands it over). The same for the calendars, for what somebody says, and for Leiden's cabinet, that is too heavy to do much. And Vienna's lock rattles, and stays shut: the one of these that says what the scene says.
 **Seen** in six scenes; with a thing in front of it (a head, a sheet) that one is meant, as before. **Kept.** Next: a scene that answers with its subject, like the lock, is worth more than another thing that gives.
 
+### 316. A blind one can't look under (2026-12-28)
+
+Expected: the second of those that say what their scene says (315). In "Is your team all right with it?" and "And the family?" the recording is behind a blind until everybody has said yes. **Built:** touch it and it goes up a little way, a strip of the monitor's line shows, and it
+drops again, with one small bounce; whoever stands there looks round at it (`blind.js`, `peeks`). In Vienna, where there is a lock on it, it hardly moves.
+**Seen first:** nothing at all: the recording behind it was as large and took the push. What covers something goes before it now, and what is smaller, as the lock, before both. **Kept.**
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

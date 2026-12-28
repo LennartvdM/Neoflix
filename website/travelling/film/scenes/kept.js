@@ -576,7 +576,7 @@ export default function kept({ scene }) {
       const vie = run(1).p;
       rolls(vienna.pad, PAD, inV, now);
       const shade = (now.left ? 1 - seg(clock - gone, 0, 0.3) : 1) * V;
-      if (!now.left) Object.assign(hero, { shade: V, blind: vienna.at(vie).blind * V });
+      if (!now.left) Object.assign(hero, { shade: V, blind: vienna.at(vie).blind * V, locked: V });
       const [offs, comesV] = [0, 0.14].map((late) => offstage(now, 1, { t0: JOURNEY - 2.2, takes: 2.4, late, after: late })).reduce(([o, c], [off, comes]) => [[...o, off], c || comes], [[], false]);
       vienna.draw(vie, { hero, k: shade, off: offs, comes: comesV, clock, out: now.out });
 
