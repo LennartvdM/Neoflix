@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 50 · Beside a quotation (2026-12-28)
+
+- Two passages from the guideline stood alone with white beside them. At the first look somebody watches with the chair, whose hand is on their shoulder; at what deleting costs somebody looks for a recording that is no longer there
+  (`Beforehand`, `Deleted` in `aside.jsx`). The passages are as they were.
+- In The four units, in short, and on the sheets, what is on a screen is footage as well, so it has its colours (`Film` in `glance.jsx`).
+
 ### 49 · Two numbers with somebody in them (2026-12-28)
 
 - Discomfort from 3 to 2 was a line with two dots. Now somebody stands that far from the camera, and a year later one step nearer (`Discomfort` in `consent.jsx`); the scale is under their feet.
