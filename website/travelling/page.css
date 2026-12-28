@@ -29,7 +29,7 @@
 .trv-pg__band > :is(.trv-pg__said, em) { pointer-events: none; }
 .trv-pg__band em { position: absolute; font-style: normal; right: max(20px, calc(50% - 560px)); bottom: 12px; padding: 6px 13px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.66); font: 600 13px/1.2 var(--text); color: var(--brand); transition: opacity 0.4s; }
 .trv-pg__band em.gone { opacity: 0; }
-.trv-pg__said { animation: trv-pg-said 0.5s 0.1s both; position: absolute; left: max(20px, calc(50% - 560px)); top: calc(50% - 16px); translate: 0 -50%; width: min(38%, 360px); display: grid; gap: 5px; }
+.trv-pg__said { animation: trv-pg-said 0.5s 0.1s backwards; position: absolute; left: max(20px, calc(50% - 560px)); top: calc(50% - 16px); translate: 0 -50%; width: min(38%, 360px); display: grid; gap: 5px; }
 .trv-pg__said i { font: 600 13px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
 .trv-pg__said b { font: 500 clamp(18px, 2.1vw, 24px)/1.12 var(--display); letter-spacing: -0.015em; color: var(--brand); text-wrap: balance; }
 
@@ -47,6 +47,12 @@
 .trv-pg__said.over b { color: var(--accent); }
 
 @keyframes trv-pg-said { from { opacity: 0; } }
+
+/* The page's name, once it has scrolled away in the text, comes up into the place of the film's words, the way it was going; and sinks back again. */
+.trv-pg__said { transition: opacity 0.26s 0.12s, transform 0.42s 0.06s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.trv-pg__said.ducks { opacity: 0; transform: translateY(-16px); transition: opacity 0.14s, transform 0.3s cubic-bezier(0.5, 0, 0.9, 0.5); }
+.trv-pg__said.name { animation: none; }
+.trv-pg__said.name.waits { opacity: 0; transform: translateY(34px); transition: opacity 0.14s, transform 0.3s cubic-bezier(0.5, 0, 0.9, 0.5); }
 .trv-pg.beside .trv-pg__band { left: auto; width: var(--side); height: 100%; }
 /* (What hangs from a ceiling does not run through the words.) */
 /* Behind the words it is hazy: a line on the wall, or whoever goes by, doesn't cross them. */
@@ -85,12 +91,14 @@
 /* (The column of the text goes by here, up into the strip: what stands in its way makes way.) */
 .trv-pg__crumb { pointer-events: none; }
 .trv-pg__crumb > * { pointer-events: auto; }
-.trv-pg__crumb > .trv-pg__film { transition: margin-right 0.55s cubic-bezier(0.3, 1.45, 0.5, 1); }
-.trv-pg[data-bars] .trv-pg__crumb > .trv-pg__film { margin-right: 288px; }
 .trv-pg__band em { transition: opacity 0.3s; }
 .trv-pg[data-docks] .trv-pg__band em { opacity: 0; }
-.trv-pg__crumb > .trv-pg__film { margin-left: auto; flex: none; padding: 9px 14px; border-radius: 999px; background: var(--night); color: #fff; font-weight: 600; font-size: 14px; }
-.trv-pg__crumb > .trv-pg__film:hover { background: var(--brand); color: #fff; text-decoration: none; }
+.trv-pg .trv-pg__film { flex: none; border: 0; padding: 9px 14px; border-radius: 999px; background: var(--night); color: #fff; font: 600 14px/1.4 var(--text); }
+.trv-pg .trv-pg__film:hover { background: var(--brand); color: #fff; text-decoration: none; }
+.trv-pg__crumb > .trv-pg__film { margin-left: auto; animation: trv-pg-said 0.3s backwards; }
+/* Where it is the head of what comes loose (Page.jsx, `Loose`), and rests against the top of the window with it. */
+.trv-pg__aside.floats > .trv-pg__film { position: relative; display: block; width: 100%; margin-bottom: 14px; }
+.trv-pg.struts .trv-pg__crumb > b { margin-right: 288px; }
 
 .trv-pg__read, .trv-pg__contents { max-width: 1160px; margin: 0 auto; padding: clamp(18px, 3.4vw, 44px) 20px 30px; }
 .trv-pg h1 { font: 500 clamp(34px, 5.4cqi, 60px)/1.04 var(--display); letter-spacing: -0.02em; color: var(--brand); text-wrap: balance; margin-bottom: clamp(18px, 2.6vw, 30px); }
@@ -399,6 +407,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) {
   .trv-pg, .trv-pg.goes, .trv-pg__said, .trv-pg__leaf { animation: none !important; }
+  .trv-pg__said { transition: none !important; }
   .trv-pg__sheet-of-paper { transition: none; }
 }
 @media print {
