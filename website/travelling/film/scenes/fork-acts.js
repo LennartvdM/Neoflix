@@ -17,6 +17,7 @@ import { headset, worn } from '../thinker.js';
 import { makeCalendar } from '../calendar.js';
 import { makeCot } from '../cot.js';
 import { tick } from '../blind.js';
+import { real } from '../palette.js';
 
 const [LH, RH] = [[-0.4, 0.55, 0.12], [0.4, 0.55, 0.12]];
 const at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
@@ -52,20 +53,20 @@ function sight(a, b, r, tone = '#9fb2ff') {
   };
   return o;
 }
-/** A screen with a pair of hands and a child on it, as small as that: its middle at 0. */
+/** A screen with a pair of hands and a child on it, in the colours of what is on film (palette.js), as small as that: its middle at 0. */
 function panel(w, h) {
   const g = new THREE.Group();
   const back = slab(w, h, 0.09, clay('#ffffff'), { r: 0.1 });
-  const lit = slab(w - 0.12, h - 0.12, 0.03, glow('#cfdcff', 0.25), { r: 0.06 });
+  const lit = slab(w - 0.12, h - 0.12, 0.03, glow(real('wall'), 0.25), { r: 0.06 });
   lit.position.z = 0.045;
   const s = Math.min(w, h);
-  const child = pill(0.12 * s, 0.26 * s, clay(INK.mint));
+  const child = pill(0.12 * s, 0.26 * s, clay(real('towel')));
   child.rotation.z = Math.PI / 2 - 0.12;
   child.scale.z = 0.3;
-  const head = ball(0.13 * s, clay('#ffffff'));
+  const head = ball(0.13 * s, clay(real('baby')));
   head.scale.z = 0.3;
   // Two arms, in from below. (Two round hands over a child were a face, and a frog's at that.)
-  const hands = [-1, 1].map((side) => { const o = pill(0.065 * s, 0.34 * s, clay(INK.iris)); o.scale.z = 0.35; o.rotation.z = side * -0.75; return o; });
+  const hands = [-1, 1].map((side) => { const o = pill(0.065 * s, 0.34 * s, clay(real('gloves'))); o.scale.z = 0.35; o.rotation.z = side * -0.75; return o; });
   at(child, 0.08 * s, 0.1 * s, 0.065);
   at(head, -0.23 * s, 0.13 * s, 0.065);
   g.add(back, lit, child, head, ...hands);

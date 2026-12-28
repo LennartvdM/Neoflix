@@ -177,6 +177,7 @@ export function handiwork(cloth) {
 
   return {
     group,
+    thin: (tone) => [left, right].forEach((h) => h.thin(tone)),
     draw({ n, on, holds, clock, comes, dress = null, path, flesh }) {
       group.visible = comes > 0.01;
       if (!group.visible) return;

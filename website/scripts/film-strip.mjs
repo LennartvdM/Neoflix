@@ -14,6 +14,7 @@
  * `--thrift`: as on a machine that cannot keep up (film/pace.js). Take `--step 0.034` with it.
  * `--bare`: as on one that cannot do that either (pace.js, 3): no shadows, no line round things.
  * `--plain`: no seconds written in the pictures. And an `<out>` that ends in .webp is written as one (scripts/travelling-stills.mjs).
+ * `--degree 0`: what is on film in another degree of colour (film/palette.js, `DEGREE`), to compare.
  * `--upright`: as in an upright window, the film at the top (try --size 192x370).
  * `--point fork:3@16,fork:-1@19`: the visitor points at the fourth thing there from second 16 on, and at none from 19.
  * `--over 220x195@14,-1x0@16`: the pointer is there in the picture from second 14 on, and nowhere from 16 (film/notice.js). Take `--step 0.05` with it.
@@ -21,7 +22,7 @@
  * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
  * with the same scene and another unit is a step round the question.
  */
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -40,6 +41,7 @@ const [w, h] = opt('size', '640x400').split('x').map(Number);
 const step = Number(opt('step', 0));
 const points = opt('point', '').split(',').filter(Boolean).map((one) => { const [, name, n, sec] = one.match(/^(\w+):(-?\d+)@([\d.]+)$/); return { name, n: Number(n), at: Number(sec) }; });
 const overs = opt('over', '').split(',').filter(Boolean).map((one) => { const [, x, y, sec] = one.match(/^(-?\d+)x(-?\d+)@([\d.]+)$/); return { point: [Number(x), Number(y)], at: Number(sec) }; });
+const degree = opt('degree', '');
 const thrift = args.includes('--thrift') && args.splice(args.indexOf('--thrift'), 1);
 const bare = args.includes('--bare') && args.splice(args.indexOf('--bare'), 1);
 const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
@@ -93,6 +95,7 @@ stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) s
   bundle: true,
   define: { 'import.meta.env.BASE_URL': '"/"' },
   write: false,
+  plugins: degree ? [{ name: 'degree', setup: (b) => b.onLoad({ filter: /film\/palette\.js$/ }, ({ path }) => ({ loader: 'js', contents: readFileSync(path, 'utf8').replace(/DEGREE = \d/, `DEGREE = ${degree}`) })) }] : [],
   format: 'iife',
   target: 'es2022',
 });

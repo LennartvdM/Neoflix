@@ -55,6 +55,32 @@ photo look that the round heads can't carry. The faces stay empty. No black. It 
 
 (newest at the bottom)
 
+### 1 · Everything on film has its colours (2026-12-28)
+
+**Expected:** that a yellow filter over the blue picture would look like a filter, so every thing needs a colour of its own: skin, wood, scrubs, a towel.
+**Made:** `palette.js` (the colours by name, in three degrees; `DEGREE` picks) and `footage.js` (who and what gets which, and the light it stands in). `scripts/film-strip.mjs … --degree 0|1|2`
+draws a scene in another degree. Three degrees in the same scenes on one sheet, for the owner. Built: the middle one.
+**Where:** the walk and the operation (`headcam.js`, `corridors.js`), so every screen that shows them; what the cameras of `recorded` see (the pale room is given its real colours for as long as the picture is taken);
+the small screens in the wall of rooms (`fork-acts.js`); the beads a deleted recording falls apart into have its colours (`kept.js`). The light under the words in the corridor is that floor's, much lighter: it was a blue cloud on brown.
+
+**Decided by looking**
+- *The thought at the start stays pale.* Colour comes into the story when the camera looks for the first time (`rounds`, the frame before his forehead).
+- *The thought at the end (`yours`) has its colours*, in one head and then in four: it has been on film, and they have all seen it.
+- *The endoscope's picture (`moment`) stays pale:* nobody records it, and in colour it would be there before the camera is.
+- *The whiteboard stays pale:* drawn with a marker.
+- *Everybody keeps the hue of their clothes* (blue, green, violet, grey), so they are known in both worlds. Skins differ.
+- *The baby's cap* was red first: close up, in `recorded`, that looked like a wound. It is soft green now, as it is mint outside.
+- *The light that says it records* is red, on film only.
+- *The thread* keeps its indigo and mint: against wood and skin it stands out more than it did.
+
+**What it costs:** nothing in drawing (the same calls and triangles in seven scenes, `travelling-passes.mjs`). Our own time a frame is within what it varies by.
+**Not known:** how it looks on the phone itself, on its own screen.
+
+**Next:** the figures on the pages: their session has put the film's own picture on every screen in them (e6b2df2, not merged here yet); when it is, that gets `palette.js`.
+
 ## For the owner
 
 (what is theirs to decide, with what was assumed meanwhile)
+
+- **Which degree?** Built in the middle one, "warm and rich". Another is one number (`DEGREE` in `palette.js`).
+- **The thought at the end in colour:** assumed yes.
