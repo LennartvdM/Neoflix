@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import { Child, Recorded } from './child';
-import { Body, TONES } from './people';
+import { Body, Person, TONES } from './people';
 
 export const W = 560;
 export const BACK = 232; // where feet stand, in the row behind and in the one before it
@@ -52,5 +52,14 @@ export const Camera = ({ x, y, capped, runs }) => (
 export const Bed = ({ x = 280, y = 300 }) => <g transform={`translate(${x} ${y})`}><path d="M-58 8 V40 M58 8 V40" className="leg" /><rect x="-76" y="-4" width="152" height="13" rx="6.5" className="box" /><Child y={-18} k={1.25} /></g>;
 /** A recording. It goes where `x`, `y` are; `gone`: it isn't one any more. */
 export const Recording = ({ x, y, k = 1, on, gone }) => <g className={`nfg-rec${on ? ' on' : ''}${gone ? ' gone' : ''}`} style={{ transform: `translate(${x}px, ${y}px) scale(${k}) rotate(${gone ? -14 : 0}deg)` }}><rect x="-30" y="-21" width="60" height="42" rx="8" /><path d="M-8 -11 L12 0 L-8 11 Z" /></g>;
+/**
+ * What stands under the text: left of 0, large and close by, and the frame has it out of focus there (Walk.jsx). It belongs to what the text is at, so it changes with it; nothing that one
+ * has to see is there, and on a phone it isn't there at all. `leans`: pointed at, so that it comes into the picture, and into focus.
+ */
+export const Near = ({ on, is, leans, children }) => <g data-is={is} className={`nfg-near nfg-has${on ? ' on' : ''}${leans ? ' leans' : ''}`}>{children}</g>;
+/** Those who watch as well, seen from behind: [as, x, y, how large]. */
+export const Others = ({ them }) => them.map(([as, x, y, k]) => <Person key={x} x={x} y={y} k={k} as={as} turned />);
+/** A server, 112 by 196. */
+export const Rack = ({ x, y, k = 1, locked }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-56" y="-108" width="112" height="196" rx="12" className="box" />{(locked ? [-84, -52, -20] : [-84, -52, -20, 12, 44]).map((v) => <g key={v}><rect x="-42" y={v} width="84" height="22" rx="5" className="paper" /><circle cx="28" cy={v + 11} r="3.4" className="light" /></g>)}{locked ? <><path d="M-11 44 v-10 a11 11 0 0 1 22 0 v10" className="lock" /><rect x="-17" y="42" width="34" height="27" rx="5" className="locked" /></> : null}</g>;
 export const Sheet = ({ x, y }) => <g transform={`translate(${x} ${y})`}><rect x="-34" y="-46" width="68" height="92" rx="6" className="paper" /><path d="M-22 -28 h44 M-22 -14 h44 M-22 0 h30" className="lines" /><path d="M-20 28 q8 -16 12 -2 q4 9 10 -3 q4 -7 12 2" className="ink" /></g>;
 export const Room = ({ title, children }) => <svg viewBox={`0 0 ${W} 400`} className="nfg-room" aria-hidden="true"><rect width={W} height="400" rx="16" className="card" /><rect y="244" width={W} height="96" className="floor" /><text x="20" y="34" className="title">{title}</text>{children}</svg>;
