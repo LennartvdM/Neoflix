@@ -892,6 +892,12 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Weimar 2025'],
     },
     {
+      kind: 'history', name: 'Even with a stopwatch',
+      text: 'In a hospital in Uganda midwives were asked to time how long they ventilated a newborn, with a stopwatch, and to write it down. Afterwards the researchers timed the same thing on the recordings. They compared 48 of them.\n\nIn 44 the recording showed a longer time than the form, and in half of all 48 it was at least a quarter longer. In five it was at least twice as long. The researchers found the written times too inaccurate to use in their first article.\n\nThe paper doesn’t say how it came about. But somebody who is ventilating a baby has other things to do than to watch a clock, so a time in the file may well be off with you too, without anybody having been careless.',
+      note: 'The counting is ours, from the table in the paper. The last paragraph is our own reading of it.',
+      from: ['Olson 2022'],
+    },
+    {
       kind: 'table', name: 'What you get from each',
       heads: ['', 'Talking it over', 'With the recording'],
       rows: [

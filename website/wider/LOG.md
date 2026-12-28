@@ -30,6 +30,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 111 · Even with a stopwatch
+
+Olson (2022) had been put aside because it doesn't give the price we lacked. **Overlooked then:** a table of 48 times of ventilation, written down with a stopwatch in hand, beside the same times from the recording. Counted: 44 longer on
+the recording, four shorter, half of them at least a quarter longer, five at least twice as long. **Kept,** on "We already debrief", with a mark for each. All 25 studies linked to were looked up as well (round before): each address is the study it
+says.
+
+- **Lesson:** a source put aside for one question may answer another. Note what else is in it when putting it aside.
+
 ### 110 · On paper
 
 Three pages with today's new parts, and all seven sheets, printed and looked at. The new parts stand well on paper (a scene beside a story isn't printed). Each sheet by itself is one sheet of A4 at 10 points. Passed on to the story's
