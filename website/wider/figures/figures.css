@@ -636,3 +636,13 @@
 .nfg .nfg-questions { position: relative; } .nfg-questions > .look { position: absolute; right: 44px; bottom: 100%; width: 132px; margin-bottom: -6px; }
 @container (min-width: 641px) { .nfg .nfg-asks .nfg-card, .nfg-asks .nfg-card { grid-template-columns: 84px minmax(0, 1fr); } .nfg-asks .nfg-card > svg { width: 116px; margin: 0 0 -24px -60px; align-self: end; } }
 @container (max-width: 640px) { .nfg-questions > .look { display: none; } }
+
+/* Seen through a camera everything has its real colours, as in the film: they come from travelling/film/palette.js (people.jsx, `filmed`). Nothing outside a camera or a screen has them. */
+.nfg-filmed .wall { fill: var(--wall); }
+.nfg-room .nfg-filmed .ground { fill: var(--floor); }
+.nfg-room .nfg-filmed .nfg-who .ground { fill: var(--iron); opacity: 0.18; }
+.nfg-room .nfg-filmed .box { fill: var(--sheet); stroke: var(--iron); }
+.nfg-room .nfg-filmed .leg { stroke: var(--steel); }
+.nfg-filmed .nfg-who.doctor { --cap: var(--doctor); --body: var(--doctor); --line: var(--doctor-line); } .nfg-filmed .nfg-who.doctor :is(.face, .hand) { fill: var(--doctor-skin); }
+.nfg-filmed .nfg-who.nurse { --cap: var(--nurse); --body: var(--nurse); --line: var(--nurse-line); } .nfg-filmed .nfg-who.nurse :is(.face, .hand) { fill: var(--nurse-skin); }
+.nfg-filmed .nfg-who.other { --cap: var(--other); --body: var(--other); --line: var(--other-line); } .nfg-filmed .nfg-who.other :is(.face, .hand) { fill: var(--other-skin); }

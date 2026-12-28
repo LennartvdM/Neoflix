@@ -2,6 +2,7 @@
  * people.jsx — the film's people, flat: a very large head on a small body, a cap that is tied behind, no face, two hands that float beside it. Their build is the film's own (shape.js); the light
  * comes from the left above, as there. Outlines in their own colour. Everybody on every page is from here: never draw a head by hand.
  */
+import { edge, real } from '../../travelling/film/palette.js';
 import React from 'react';
 import { AT, BUN, NECK, PALM, R, TRUNK, behind, onHead, shade, shineAt } from './shape';
 
@@ -15,6 +16,10 @@ export const TONES = {
   partner: { cap: '#6f7fae', body: '#e6ecf9', line: '#66749f', skin: '#fbfcff', hair: true, bun: true },
   nobody: { cap: '#e9eef8', body: '#e9eef8', line: '#b9c5de', skin: '#fdfdff' },
 };
+/** The same people on film: their real colours (travelling/film/palette.js). */
+const FILMED = Object.fromEntries(['doctor', 'nurse', 'other', 'guide'].map((as) => [as, { cap: real(as), body: real(as), line: edge(as), skin: real(`${as}Skin`) }]));
+/** The same for what the CSS colours (`.nfg-filmed`, figures.css): on the group that is seen through a camera. */
+export const filmed = { '--rec': real('rec'), '--wall': real('wall'), '--floor': real('floorLit'), '--sheet': real('sheet'), '--steel': real('steel'), '--iron': real('iron'), ...Object.fromEntries(Object.entries(FILMED).flatMap(([as, t]) => [[`--${as}`, t.body], [`--${as}-line`, t.line], [`--${as}-skin`, t.skin]])) };
 const LINE = 1.4;
 const SHADE = shade(R);
 /** Two short ends and a knot (ties.js). */
@@ -25,8 +30,8 @@ const Tie = ({ look, turned, ...ink }) => {
 };
 
 /** A head round (x, y). `look`: -1 to the left, 1 to the right; `turned`: with its back to us. */
-export function Head({ x = 0, y = 0, k = 1, as = 'doctor', look = 0, turned }) {
-  const t = TONES[as];
+export function Head({ x = 0, y = 0, k = 1, as = 'doctor', look = 0, turned, film }) {
+  const t = (film && FILMED[as]) || TONES[as];
   const sheet = { fill: t.cap, stroke: t.line, strokeWidth: LINE, strokeLinejoin: 'round' };
   const bun = t.bun ? behind('bun', look, turned) : null;
   const knot = <Tie look={look} turned={turned} {...sheet} strokeWidth={1.1} />;
@@ -44,14 +49,14 @@ export function Head({ x = 0, y = 0, k = 1, as = 'doctor', look = 0, turned }) {
 }
 
 /** Somebody, standing on (x, y): 75 high. `hands`: where the two are, from the middle of the body. */
-export function Person({ x = 0, y = 0, k = 1, as = 'doctor', look = 0, turned, hands = AT }) {
-  const t = TONES[as];
+export function Person({ x = 0, y = 0, k = 1, as = 'doctor', look = 0, turned, film, hands = AT }) {
+  const t = (film && FILMED[as]) || TONES[as];
   return (
     <g transform={`translate(${x} ${y}) scale(${k})`}>
       <ellipse cx="4" cy="0.6" rx="19" ry="3.4" fill="#2a3a72" opacity="0.1" />
       <path d={TRUNK} fill={t.body} stroke={t.line} strokeWidth={LINE} />
       <path d="M16.6 -8 C16.8 -1.6 14.6 0.6 9.5 0.9 C4 1.5 -4 1.5 -9.5 0.9 C1 -1 11 -3.4 16.6 -8 Z" fill={t.line} opacity="0.28" />
-      <Head y={-NECK} as={as} look={look} turned={turned} />
+      <Head y={-NECK} as={as} look={look} turned={turned} film={film} />
       {hands.map(([a, b], i) => <circle key={i} cx={a} cy={b} r={PALM} fill={t.skin} stroke={t.line} strokeWidth="1.3" />)}
     </g>
   );

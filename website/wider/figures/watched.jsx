@@ -4,6 +4,7 @@
  * and nowhere on this walk does anybody walk, hop or wave (figures.css).
  */
 import React from 'react';
+import { real } from '../../travelling/film/palette.js';
 import { Child } from './child';
 import Walk from './Walk';
 import { FRONT, Folk, Room, Screen, Set } from './props';
@@ -18,7 +19,7 @@ const STOPS = [
   { title: 'Before you offer it', people: [...them(), at('nurse', 'contact', 388, FRONT, { look: 260 })], still: true },
 ];
 const THINGS = ['still', 'beginning', 'copy'];
-const Still = ({ lit }) => <g data-is="still" className={`nfg-has${lit ? ' lit' : ''}`} transform="translate(259 214) rotate(-4)"><rect x="-32" y="-25" width="64" height="50" rx="4" className="paper" /><rect x="-26" y="-19" width="52" height="32" rx="2" className="box" /><Child y={-3} k={0.6} /></g>;
+const Still = ({ lit }) => <g data-is="still" className={`nfg-has${lit ? ' lit' : ''}`} transform="translate(259 214) rotate(-4)"><rect x="-32" y="-25" width="64" height="50" rx="4" className="paper" /><rect x="-26" y="-19" width="52" height="32" rx="2" className="box" style={{ fill: real('air') }} /><Child y={-3} k={0.6} film /></g>;
 
 function Watched({ at: n, lit }) {
   const now = STOPS[n];

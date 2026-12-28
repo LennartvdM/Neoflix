@@ -77,7 +77,12 @@ the small screens in the wall of rooms (`fork-acts.js`); the beads a deleted rec
 **What it costs:** nothing in drawing (the same calls and triangles in seven scenes, `travelling-passes.mjs`). Our own time a frame is within what it varies by.
 **Not known:** how it looks on the phone itself, on its own screen.
 
-**Next:** the figures on the pages: their session has put the film's own picture on every screen in them (e6b2df2, not merged here yet); when it is, that gets `palette.js`.
+### 2 · The screens in the figures (2026-12-28)
+
+Their session had just put the film's own picture on every screen (`Recorded` in `wider/figures/child.jsx`), so one change does them all: that picture, the still on a sheet (`watched.jsx`) and the whole
+view through the camera (`onday.jsx`) have the colours of `palette.js`. A child in a room, a thought (`bare`) and everybody before the screen stay pale. **Looked at:** the sheet of all figures, and "On the day" stop by stop, in a window and on a phone.
+
+**Next:** the real clips beside the drawn footage: are they one family, or is the drawn a shade too orange? And the haze behind working hands: on film the room behind them could keep more of its colour.
 
 ## For the owner
 

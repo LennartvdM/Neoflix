@@ -3,28 +3,32 @@
  * two gloved hands that come in from the corners, the colleague across, and the line of the monitor under it.
  */
 import React, { useId } from 'react';
+import { edge, real } from '../../travelling/film/palette.js';
 import { Head } from './people';
 
 const LINE = '#1f9298';
+/** What is on a screen has its real colours, as in the film (travelling/film/FOOTAGE.md); a child in a room, and what somebody only thinks of, is as pale as all the rest. */
+const PALE = { cloth: '#c4ebee', skin: '#fbfdff', hat: '#8fdbe0', line: LINE, sleeve: '#8296f0', cuff: '#74cdd4', glove: '#97e0e5', sleeves: '#5f76e6', gloves: LINE };
+const FILM = { cloth: real('towel'), skin: real('baby'), hat: real('hat'), line: edge('hat', 0.6), sleeve: real('doctor'), cuff: edge('gloves', 0.86), glove: real('gloves'), sleeves: edge('doctor'), gloves: edge('gloves') };
 /** On its back, its head to the left, its middle at (x, y): 61 long and 22 high beside somebody of 75. */
-export const Child = ({ x = 0, y = 0, k = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${k})`} stroke={LINE} strokeWidth="1.4" strokeLinejoin="round">
-    <rect x="-16.5" y="-11.2" width="46" height="22.4" rx="11.2" fill="#c4ebee" />
-    <path d="M29.4 2 C28.4 8 24 11.2 18.3 11.2 H-5.3 C10 10.4 22 8 29.4 2 Z" fill={LINE} opacity="0.2" stroke="none" />
-    <circle cx="-21.4" cy="-0.6" r="10.1" fill="#fbfdff" />
-    <path d="M-23.2 -10.9 A10.5 10.5 0 0 0 -23.2 9.7 Q-19.4 -0.6 -23.2 -10.9 Z" fill="#8fdbe0" />
+export const Child = ({ x = 0, y = 0, k = 1, film, c = film ? FILM : PALE }) => (
+  <g transform={`translate(${x} ${y}) scale(${k})`} stroke={c.line} strokeWidth="1.4" strokeLinejoin="round">
+    <rect x="-16.5" y="-11.2" width="46" height="22.4" rx="11.2" fill={c.cloth} />
+    <path d="M29.4 2 C28.4 8 24 11.2 18.3 11.2 H-5.3 C10 10.4 22 8 29.4 2 Z" fill={c.line} opacity="0.2" stroke="none" />
+    <circle cx="-21.4" cy="-0.6" r="10.1" fill={c.skin} />
+    <path d="M-23.2 -10.9 A10.5 10.5 0 0 0 -23.2 9.7 Q-19.4 -0.6 -23.2 -10.9 Z" fill={c.hat} />
     <ellipse cx="4" cy="-6.6" rx="12" ry="1.9" fill="#fff" opacity="0.6" stroke="none" />
   </g>
 );
 
 const Thick = ({ d, wide, fill, line }) => <><path d={d} stroke={line} strokeWidth={wide + 2.2} /><path d={d} stroke={fill} strokeWidth={wide} /></>;
 /** One hand and its sleeve, from the corner on the left below. */
-const Glove = () => (
+const Glove = ({ c }) => (
   <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <Thick d="M-82 54 L-54 25" wide={16} fill="#8296f0" line="#5f76e6" />
-    <Thick d="M-51 22 L-47 18" wide={13} fill="#74cdd4" line={LINE} />
-    <path d="M-45 16 L-35 8 M-36 5 L-29 -3 M-33 6 L-23.5 1 M-33 9 L-22 6.5" stroke={LINE} strokeWidth="7" /><path d="M-43 14.5 L-36 9" stroke={LINE} strokeWidth="13.4" />
-    <path d="M-43 14.5 L-36 9" stroke="#97e0e5" strokeWidth="11.2" /><path d="M-36 5 L-29 -3 M-33 6 L-23.5 1 M-33 9 L-22 6.5" stroke="#97e0e5" strokeWidth="4.8" />
+    <Thick d="M-82 54 L-54 25" wide={16} fill={c.sleeve} line={c.sleeves} />
+    <Thick d="M-51 22 L-47 18" wide={13} fill={c.cuff} line={c.gloves} />
+    <path d="M-45 16 L-35 8 M-36 5 L-29 -3 M-33 6 L-23.5 1 M-33 9 L-22 6.5" stroke={c.gloves} strokeWidth="7" /><path d="M-43 14.5 L-36 9" stroke={c.gloves} strokeWidth="13.4" />
+    <path d="M-43 14.5 L-36 9" stroke={c.glove} strokeWidth="11.2" /><path d="M-36 5 L-29 -3 M-33 6 L-23.5 1 M-33 9 L-22 6.5" stroke={c.glove} strokeWidth="4.8" />
   </g>
 );
 /**
@@ -33,18 +37,21 @@ const Glove = () => (
  */
 export function Recorded({ left = true, right = true, who = true, line = true, bare }) {
   const id = useId().replace(/:/g, '');
+  const c = bare ? PALE : FILM;
   return (
     <g clipPath={bare ? undefined : `url(#${id})`}>
       {bare ? null : (
         <>
           <clipPath id={id}><rect x="-75" y="-43" width="150" height="86" rx="9" /></clipPath>
-          {who ? <><circle cx="-44" cy="-25" r="15" fill="#cbd7f4" /><circle cx="58" cy="-24" r="13" fill="#cbd7f4" /><Head x={12} y={-23} k={0.86} as="nurse" look={-0.45} /></> : null}
-          <path d="M-33 -2 Q-29 -8 -21 -8 H21 Q29 -8 33 -2 L49 26 Q51 34 42 34 H-42 Q-51 34 -49 26 Z" fill="#f8faff" stroke="#aebbdb" strokeWidth="1.4" />
+          <rect x="-75" y="-43" width="150" height="86" fill={real('wall')} /><rect x="-75" y="-19" width="150" height="62" fill={real('air')} /><rect x="-75" y="-20" width="150" height="5" fill={real('low')} opacity="0.55" />
+          {who ? <><circle cx="-44" cy="-25" r="15" fill={real('steel')} opacity="0.75" /><circle cx="58" cy="-24" r="13" fill={real('learner')} opacity="0.6" /><Head x={12} y={-23} k={0.86} as="nurse" look={-0.45} film /></> : null}
+          <path d="M-33 -2 Q-29 -8 -21 -8 H21 Q29 -8 33 -2 L49 26 Q51 34 42 34 H-42 Q-51 34 -49 26 Z" fill={real('wood')} stroke={edge('wood', 0.78)} strokeWidth="1.4" />
         </>
       )}
-      <Child x={-1} y={9} k={0.58} />
-      {left ? <Glove /> : null}
-      {right ? <g transform="scale(-1 1)"><Glove /></g> : null}
+      {bare ? null : <rect x="-22" y="7" width="44" height="12" rx="6" fill={real('sheet')} />}
+      <Child x={-1} y={9} k={0.58} c={c} />
+      {left ? <Glove c={c} /> : null}
+      {right ? <g transform="scale(-1 1)"><Glove c={c} /></g> : null}
       {bare || !line ? null : <><path d="M-76 27 H76 V44 H-76 Z" fill="#fbfcff" stroke="#c9d5ec" strokeWidth="1" /><path d="M-68 36 q6.5 -9 13 0 t13 0 t13 0 t13 0 t13 0 t13 0 t13 0 t13 0" fill="none" stroke={LINE} strokeWidth="2.4" strokeLinecap="round" /></>}
     </g>
   );
