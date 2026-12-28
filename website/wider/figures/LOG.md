@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 49 · Two numbers with somebody in them (2026-12-28)
+
+- Discomfort from 3 to 2 was a line with two dots. Now somebody stands that far from the camera, and a year later one step nearer (`Discomfort` in `consent.jsx`); the scale is under their feet.
+- The nine hospitals in the United States were squares; a parent each now, with a form that is signed, one with which they can say no, or nothing.
+
 ### 48 · What one gets, instead of a mark (2026-12-28)
 
 - What the units use was a grid of blue squares under five icons. Now in every square stands what one gets: the room, the hands, the monitor, the sound, what the glasses see (`uses.jsx`). Where nothing stands, the unit doesn't mention it.

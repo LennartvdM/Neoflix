@@ -160,13 +160,11 @@
 
 /* Nine hospitals; and eleven hours. */
 .nfg-nine { max-width: 760px; }
-.nfg-nine > p { font-size: 16px; line-height: 1.45; margin-bottom: 12px; }
+.nfg-nine > p { font-size: 16px; line-height: 1.6; margin-bottom: 26px; }
 .nfg-nine > div > span { transition: opacity 0.3s; } .nfg-nine .dim { opacity: 0.25; }
-.nfg-nine > div { display: flex; flex-wrap: wrap; gap: 12px 34px; }
-.nfg-nine > div span > span, .nfg-eleven > div span > span { display: flex; flex-wrap: wrap; gap: 4px; }
-.nfg-nine i { width: 30px; height: 30px; border-radius: 7px; background: var(--none); }
-.nfg-nine .yes { background: var(--doctor); }
-.nfg-nine .out { background: linear-gradient(135deg, var(--doctor) 50%, var(--none) 50%); }
+.nfg-nine > div { display: flex; flex-wrap: wrap; gap: 24px 38px; }
+.nfg-nine > div span > span { display: flex; gap: 0; } .nfg-eleven > div span > span { display: flex; flex-wrap: wrap; gap: 4px; }
+.nfg-nine svg { width: 60px; height: auto; } .nfg-nine > .key { margin: 22px 0 0; font-size: 14px; color: var(--soft); }
 .nfg-nine small, .nfg-eleven small { display: block; margin-top: 5px; font-size: 14px; line-height: 1.4; }
 .nfg-eleven { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); }
 .nfg .nfg-eleven > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -349,7 +347,7 @@
   .nfg:not(.in) .nfg-a-drop { transform: translateY(-46px); }
   .nfg:not(.in) .nfg-a-look { transform: translate(-90px, 24px); }
   .nfg-a-back { transition: transform 1s 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-  .nfg:not(.in) .nfg-a-back { transform: translateX(44px); }
+  .nfg:not(.in) .nfg-a-back { transform: translateX(36px); }
   .nfg:not(.in) .nfg-a-on { transform: translate(-22px, 20px); }
   .nfg:not(.in) .nfg-a-up { transform: translateY(26px); }
   .nfg:not(.in) .nfg-a-near { transform: translate(-30px, 12px) scale(0.5); }
