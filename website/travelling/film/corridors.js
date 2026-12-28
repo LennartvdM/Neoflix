@@ -23,6 +23,7 @@ import { bake, together } from './scenes/changed-bits.js';
 import { jumps } from './handheld.js';
 import { KINDS, passer } from './passers.js';
 import { paint, portraits } from './portrait.js';
+import { HALLS, PASSERS, develops, real } from './footage.js';
 
 const D = 14; // from crossing to crossing
 const [W, H] = [1.75, 2.9]; // half the width; the height
@@ -134,7 +135,7 @@ export function corridors({ near, end }) {
   const window_ = slab(0.42, 0.62, 0.13, clay('#ffffff'), { r: 0.12, many: true });
   const leaves = many(leaf.geometry, clay('#ffffff'), TILES.length * doors.length);
   const panes = many(window_.geometry, glow('#e6fbf6', 0.45), TILES.length * doors.length);
-  const [plain, pale] = [new THREE.Color(INK.sky), new THREE.Color('#aab9f3')];
+  const [plain, pale] = [new THREE.Color(real('wood')), new THREE.Color(real('deepWood'))];
 
   const painted = paint();
   const hangs = portraits().map((geo) => many(geo, painted, 3));
@@ -169,6 +170,13 @@ export function corridors({ near, end }) {
     about[kind].userData.kind = kind;
     group.add(about[kind]);
   }
+
+  // All of this is on film (footage.js), whoever is in it and whatever hangs there.
+  const crowd = new Set(people);
+  develops(group, HALLS, { skip: (o) => crowd.has(o) || !!o.userData.kind })(true);
+  Object.values(about).forEach((o) => develops(o, PASSERS)(true));
+  const dressed = people.map((p) => develops(p, PASSERS));
+  dressed.forEach((paints) => paints(true));
 
   // ── their way ──
   const nodes = [{ x: 0, z: 0, dx: 0, dz: -1 }];
@@ -319,7 +327,7 @@ export function corridors({ near, end }) {
       const turn = Math.atan2(dz * side, -dx * side);
       p.rotation.y = turn;
       round.push({ p, side });
-      p.tone(TONES[Math.floor(dice(n + 20) * TONES.length)]);
+      dressed[i].whoever(p, TONES[Math.floor(dice(n + 20) * TONES.length)]);
       const to = Math.atan2(at.x - p.position.x, at.z - p.position.z) - turn;
       const sees = 1 - seg(Math.abs(where - s), 3.4, 4.4);
       p.look(clamp(Math.atan2(Math.sin(to), Math.cos(to)), -1.2, 1.2) * sees, 0.25 * (1 - sees) + 0.5 * span(where - s, 1.3, 1.7, 1.9, 2.3)).bob(clock, n);

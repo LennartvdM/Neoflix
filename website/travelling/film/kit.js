@@ -241,14 +241,67 @@ function maskGeometry(r = 0.31) {
 
 /** Who does not work in the ward has hair, and no cap (the owner, 2026-12-22: "patients and non-medical staff shouldn't wear caps"). */
 export const HAIR = { dark: '#5f6f9f', fair: '#a9b8de', grey: '#b9c6df' };
-/** Round the origin of a head, as a cap; `bun`: a knot at the back. */
-export function hair(tone, { bun = false } = {}) {
+/**
+ * Hair: a ball that lies a little up and back on the head, as far down as it comes out of it. Its edge is worked out and not left to the two of them cutting through each other: that was ragged
+ * from close by.
+ */
+const LOCKS = { r: 0.31 * 1.04, wide: [1.02, 0.95, 0.94], y: 0.055, z: -0.055 };
+function hairGeometry(rows = 11) {
+  const { r, wide, y: cy, z: cz } = LOCKS;
+  const s = Math.SQRT1_2;
+  const lies = 0.31 * 1.004; // on the head
+  // From the crown (up and back), `to` radians down, on the side `a`: 0 is a side, a quarter further the forehead.
+  const way = (a, to) => [Math.sin(to) * Math.cos(a), s * (Math.cos(to) + Math.sin(to) * Math.sin(a)), s * (Math.sin(to) * Math.sin(a) - Math.cos(to))];
+  const far = ([x, y, z]) => {
+    const [d, c] = [[x, y, z].map((v, i) => v / wide[i]), [0, cy, cz].map((v, i) => v / wide[i])];
+    const [A, B, C] = [d.reduce((n, v) => n + v * v, 0), d.reduce((n, v, i) => n + v * c[i], 0), c.reduce((n, v) => n + v * v, 0) - r * r];
+    return (B + Math.sqrt(B * B - A * C)) / A;
+  };
+  const edge = (a) => {
+    let [on, off] = [0.6, 2.6];
+    for (let i = 0; i < 24; i += 1) {
+      const to = (on + off) / 2;
+      if (far(way(a, to)) > lies) on = to; else off = to;
+    }
+    return on;
+  };
+  const round = Array.from({ length: 48 }, (_, i) => (i / 48) * Math.PI * 2);
+  const [pos, idx] = [[...way(0, 0).map((v) => v * far(way(0, 0)))], []];
+  round.forEach((a) => {
+    const end = edge(a);
+    for (let k = 1; k <= rows; k += 1) {
+      const d = way(a, (k / rows) * end);
+      pos.push(...d.map((v) => v * Math.max(far(d), lies)));
+    }
+    pos.push(...way(a, end + 0.012).map((v) => v * 0.296)); // and in, under the skin
+  });
+  const [n, long] = [round.length, rows + 1];
+  const at = (c, k) => 1 + (c % n) * long + k;
+  for (let c = 0; c < n; c += 1) {
+    idx.push(0, at(c + 1, 0), at(c, 0));
+    for (let k = 0; k < rows; k += 1) idx.push(at(c, k), at(c + 1, k), at(c, k + 1), at(c, k + 1), at(c + 1, k), at(c + 1, k + 1));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+/**
+ * The ears: with those one sees that it is hair and no cap (the owner, 2026-12-28, of the drawings on the pages; the same is in wider/figures/shape.js). A round piece in the colour of the
+ * face, on the hair where that ends; what of it is lower than the hairline is within the head. (Cut out of the hair, as in the drawings, it got corners.)
+ */
+const EAR = { r: 0.25, x: 0.97, y: -0.105, z: 0.19 }; // (how wide, in radians; and where, seen from the middle of the hair)
+const earsGeometry = () => mergeGeometries([-1, 1].map((side) => new THREE.SphereGeometry(LOCKS.r * 1.012, 24, 4, 0, Math.PI * 2, 0, EAR.r)
+  .applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(side * EAR.x, EAR.y, EAR.z).normalize()))
+  .scale(...LOCKS.wide).translate(0, LOCKS.y, LOCKS.z)));
+/** Round the origin of a head, as a cap; `bun`: a knot at the back; `skin`: what the face is made of. */
+export function hair(tone, { bun = false, skin = null } = {}) {
   const g = new THREE.Group();
   const stuff = clay(tone);
-  const top = mesh(new THREE.SphereGeometry(0.31 * 1.04, 36, 26), stuff);
-  top.scale.set(1.02, 0.95, 0.94);
-  top.position.set(0, 0.055, -0.055);
-  g.add(top);
+  g.add(mesh(shape('hair', hairGeometry), stuff));
+  if (skin) g.add(mesh(shape('ears', earsGeometry), skin));
   if (bun) {
     const knot = mesh(new THREE.SphereGeometry(0.12, 18, 12), stuff);
     knot.position.set(0, 0.29, -0.2);
@@ -322,7 +375,7 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
   const hat = mesh(shape(`cap ${tie}`, () => capGeometry(14, 40, tie)), stuff);
   hat.visible = cap;
   head.add(hat);
-  if (locks) head.add(hair(locks, { bun }));
+  if (locks) head.add(hair(locks, { bun, skin: head.material }));
   const [left, right] = [ball(PALM, head.material), ball(PALM, head.material)];
   const upper = new THREE.Group();
   upper.add(head, left, right);

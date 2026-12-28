@@ -186,7 +186,7 @@ export default function yours({ scene }) {
         for (const k in rest) him[k] = mix(rest[k], pose[k], does);
         him.mask = seg(T, 2.3, 2.8);
       }
-      wanted.need[4] = who.holds(group) && who.put({ ...him, size: enter, bx: mix(1.35, 0.45, shared), by: mix(2.66, 2.28, shared), bz: -0.4, bubble: mix(0.96, SMALL, shared) * (again ? 1 : seg(T, 3.7, 4.7, ease.out)) }, clock) && out < 0.99;
+      wanted.need[4] = who.holds(group) && who.put({ ...him, real: 1, size: enter, bx: mix(1.35, 0.45, shared), by: mix(2.66, 2.28, shared), bz: -0.4, bubble: mix(0.96, SMALL, shared) * (again ? 1 : seg(T, 3.7, 4.7, ease.out)) }, clock) && out < 0.99;
       lens.on = wanted.need[4];
       table.group.position.x = there;
       // The thread is lost again, as at the beginning. With the light on, it stays.

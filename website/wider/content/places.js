@@ -142,9 +142,9 @@ If you’ve never been to a session, and there aren’t any where you work yet, 
   },
   'what-is-recorded': {
     title: 'What do you record?',
-    text: `In Leiden it’s stabilisation at birth, intubation and surfactant administration, and sterile line insertions, which all happen often enough to see how different people go about them. For a first recording, something routine is probably easiest, with a phone that belongs to the ward, on a stand and with its notifications off.
+    text: `During the study, Leiden recorded stabilisation at birth, intubation and surfactant administration, and sterile line insertions, all of them things that doctors and nurses do together. By now they have recorded nine different procedures. For a first recording, something routine is probably easiest, with a phone that belongs to the ward, on a stand and with its notifications off.
 
-What you get to see depends a lot on where the camera is. More angles show more, but they also have to be set up, and there’s rarely time for that. Sound is worth the trouble, because a lot of what you’d want to discuss is in how people talk to each other.`,
+What you get to see depends a lot on where the camera is. More angles show more, but they also take more time to set up, which is why Leiden kept it to one or two. Sound is worth the trouble, because a lot of what you’d want to discuss is in how people talk to each other.`,
     open: 'An easy way to combine the picture with the monitor’s data without special software.',
     from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Toolbox 8.2', 'units'],
   },
@@ -172,7 +172,7 @@ Nearly everybody who filled in the questionnaire felt safe enough to speak. When
   },
   'the-staffs-say': {
     title: 'Is your team all right with it?',
-    text: `In Leiden most people were, especially once they had seen a session or two. Nobody there refused to have their recording shown, though the researchers point out that some may have felt obliged. That’s a reason to ask more than once.
+    text: `In Leiden most people were, especially once they had been to a few sessions, and nurses in particular. Nobody there refused to have their recording shown, though the researchers point out that some may have felt obliged. That’s a reason to ask more than once.
 
 How staff are asked differs, from three times in Leiden to being informed in one of the hospitals in Philadelphia. There’s [an agreement](/sheets/agreement) to put on paper what recordings won’t be used for, and [a separate page](/questions/being-recorded) for colleagues who have been asked themselves.`,
     open: 'Whether people feel free to say no, and how this goes in a neonatal unit that has never been recorded.',
@@ -190,7 +190,7 @@ The rules usually become stricter once people can be recognised, or when a recor
   },
   'kept-for': {
     title: 'How long do you keep it?',
-    text: `That differs a lot between the units, from until it has been used in a session to seven years. Much of it follows from whether people can be recognised, and whether the recording is considered part of the medical record, so it’s useful to have decided on that before you begin. Staff will probably want to know as well.
+    text: `That differs a lot between the units, from until it has been used in a session to seven years. In Leiden it depends on whether people can be recognised, and whether the recording is part of the medical record. In Melbourne it follows from the rules of the state. It’s useful to have decided on it before you begin. Staff will probably want to know as well.
 
 Wherever you keep them, it’s best to use the hospital’s own systems and avoid USB sticks.`,
     open: 'How long Vienna keeps its recordings.',

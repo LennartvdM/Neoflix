@@ -5,6 +5,7 @@ import { STORY, QUESTIONS, UNITS, SOURCES, answerOf } from './places.js';
 import { STAGE, SEAMS_OPEN_AT, cellOf, roomOf, sceneOf } from './world.js';
 import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
+import { real } from './film/palette.js';
 import { firstGoes } from './first.js';
 import { ROUTE_META } from '../shared/routeMeta.js';
 
@@ -224,7 +225,7 @@ export function Words({ name, cue, there, depth, gone, stays, swift, flightRef, 
     </>
   );
   return (
-    <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : cue >= 1 ? ' said' : ''}${stays ? ' stays' : ''}${swift ? ' swift' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
+    <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : cue >= 1 ? ' said' : ''}${stays ? ' stays' : ''}${swift ? ' swift' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} style={at.within ? { '--under': real('under') } : undefined} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
       <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
         <span className={`trv-words__tag${on(1)}`}>{said.tag}</span>
         {said.ask ? <p className={`trv-words__ask${on(1)}`}>{said.ask}</p> : null}
