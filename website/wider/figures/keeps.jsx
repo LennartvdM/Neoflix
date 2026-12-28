@@ -30,8 +30,8 @@ function Keeps({ at: n, lit }) {
   return (
     <Room title={now.title}>
       <Near on={n < 2}><g opacity="0.7"><Rack x={-276} y={396} k={1.5} /><Rack x={-94} y={396} k={1.5} /></g></Near>
-      <Set on={now.screen && !gone}><Screen /></Set>
-      <Set on={gone}><Screen off /></Set>
+      <Set on={now.screen && !gone}><Screen near /></Set>
+      <Set on={gone}><Screen off near /></Set>
       <Recording x={280} y={gone ? 150 : 96} on={gone} gone={gone} />
       {/* The child's record, and the recording in it. */}
       <Set on={now.record} is="record" lit={lit}><path d="M60 92 h56 l14 16 h92 q10 0 10 10 v112 q0 10 -10 10 h-162 q-10 0 -10 -10 v-128 q0 -10 10 -10 z" className="box" /><rect x="66" y="126" width="150" height="100" rx="6" className="paper" /></Set>

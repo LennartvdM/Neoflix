@@ -46,8 +46,8 @@ function Asked({ at: n, lit }) {
       <Near on={n === 4}><Others them={[['doctor', -250, 478, 2.4], ['nurse', -112, 492, 2.7]]} /></Near>
       <Set on={now.bed} ><Bed x={280} y={300} /></Set>
       <Set on={!!now.camera} is="camera" lit={lit}><Camera x={474} y={330} capped={now.camera === 'capped'} runs={now.camera === 'ready' && lit === 'team'} /></Set>
-      <Set on={now.screen && !out}><Screen /></Set>
-      <Set on={out}><Screen off /></Set>
+      <Set on={now.screen && !out}><Screen near={n !== 4} /></Set>
+      <Set on={out}><Screen off near /></Set>
       <Set on={now.sheet} is="paper" lit={lit}><Sheet x={400} y={150} /></Set>
       <Recording x={out ? -14 : 280} y={out ? 150 : 96} on={out} gone={out} />
       {Array.from({ length: 10 }, (_, k) => (k < 4 ? 9 - k : k - 4)).reverse().map((k) => <Folk key={k} k={k} p={who[k]} at={n} lit={lit} things={THINGS} groups={GROUPS} />)}

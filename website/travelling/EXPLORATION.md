@@ -577,6 +577,43 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 361. A scrollytell gets a camera (2026-12-28)
+
+The owner, with a picture of "You do your work": "I don't understand
+how you could think this is good." Rightly so. The words stood halfway
+up the panel, and I had measured that and nothing else. What was in the
+panel was three small figures low in a large empty one, a second
+heading loose at the seam, blurred heads behind the last lines, and a
+light cone cut off halfway over the table.
+
+**Expected:** each stop is framed for what is to be seen there, so it
+is large and level with the words beside it.
+
+**Tried:** `wider/figures/frame.js`. Every stop is drawn once out of
+sight, its edges are measured, and the picture's transform follows from
+that. The panel is one white sheet whose floor runs on under the words;
+nobody stands behind them any more, nor a window. Only the circles of
+"What does the family have a say in?" go on there, under a veil. A
+picture's own heading is only there when it says more than the text's
+("before: 63 percent"). In a smaller window the words stand a little
+closer, or the longest didn't fit. Where a small screen hung high above
+one row of people, it is now larger and lower (`near`).
+
+**Kept**, after all 92 stops at the size of the owner's window.
+Measured at rest in 927, 1026, 1440 and 1890: words and picture both
+within a pixel of the middle, and the panel wholly in sight.
+
+**Learnt:** a number that comes out right says only that this number is
+right. Look at each stop at its real size, not at a sheet of small ones.
+
+### 360. On paper (2026-12-28)
+
+The layout with words and picture beside each other had spoiled the
+print: the words in a strip, no pictures, an empty sheet of paper.
+**Kept:** the wide layout is for screens only, and on paper every stop
+has its own picture beside it. `travelling-pages.mjs` checks that, on A4
+and Letter.
+
 ### 359. Who is on film, checked (2026-12-28)
 
 Your rule for the cast (mostly white, a few not, never the janitor) held because somebody had looked. Now `scripts/travelling-cast.mjs` looks, in build.sh: it makes everybody who walks the

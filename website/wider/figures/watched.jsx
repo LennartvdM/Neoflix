@@ -25,7 +25,7 @@ function Watched({ at: n, lit }) {
   const now = STOPS[n];
   return (
     <Room title={now.title}>
-      <Set on={now.screen}><Screen y={104} hands /></Set>
+      <Set on={now.screen}><Screen y={104} hands near /></Set>
       {[0, 1, 2].map((k) => <Folk key={k} k={k} p={now.people[k]} at={0} lit={lit} things={THINGS} />)}
       <Set on={now.still}><Still lit={lit === 'still' || lit === 'copy'} /></Set>
     </Room>

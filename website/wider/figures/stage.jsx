@@ -50,7 +50,7 @@ export function stage(cast, stops) {
       <svg viewBox={`0 0 ${W} 360`} className="nfg-room nfg-stage" aria-hidden="true">
         <rect width={W} height="360" rx="16" className="card" />
         <rect y="248" width={W} height="96" className="floor" />
-        {now.title ? <text x="20" y="34" className="title">{now.title}</text> : null}
+        {now.title ? <text x="20" y="34" className={`title${(now.things || []).some(([Thing]) => Thing === Dots || Thing === Bar) ? '' : ' said'}`}>{now.title}</text> : null}
         {drawn(false)}
         {Object.entries(cast).map(([name, as], k) => <Somebody key={name} name={name} as={as} k={k} at={at} lit={lit} points={points} p={now.who[name]} />)}
         {drawn(true)}
@@ -61,9 +61,10 @@ export function stage(cast, stops) {
 
 /* What can stand there. Each is drawn round (0, 0), and gets its place from x and y. */
 export const Bed = ({ x = 280, y = 300 }) => <g transform={`translate(${x} ${y})`}><path d="M-50 6 V34 M50 6 V34" className="leg" /><rect x="-64" y="-8" width="128" height="17" rx="8" className="screen" /><Child y={-19.5} k={1.02} /></g>;
-export const Phone = ({ x = 470, y = 322, on }) => <g transform={`translate(${x} ${y})`}>{on ? <path d="M-10 -86 L-150 -112 V-28 Z" className="sees" /> : null}<path d="M0 -62 V-30 M0 -34 L-20 0 M0 -34 L20 0 M0 -34 V0" className="leg" /><rect x="-11" y="-108" width="22" height="46" rx="5" className="device" /><circle cx="-4" cy="-100" r="3" className={on ? 'light on' : 'light'} /></g>;
+export const Phone = ({ x = 470, y = 322, on }) => <g transform={`translate(${x} ${y})`}>{on ? <><defs><linearGradient id="nfg-sees" gradientUnits="userSpaceOnUse" x1="-10" x2="-282" y1="0" y2="0"><stop offset="0" stopColor="#5fc3ca" stopOpacity="0.42" /><stop offset="0.6" stopColor="#86d3d9" stopOpacity="0.2" /><stop offset="1" stopColor="#86d3d9" stopOpacity="0" /></linearGradient></defs><path d="M-10 -86 L-282 -150 V-14 Z" className="sees" /></> : null}<path d="M0 -62 V-30 M0 -34 L-20 0 M0 -34 L20 0 M0 -34 V0" className="leg" /><rect x="-11" y="-108" width="22" height="46" rx="5" className="device" /><circle cx="-4" cy="-100" r="3" className={on ? 'light on' : 'light'} /></g>;
 export const Door = ({ x, says }) => <g transform={`translate(${x} 248)`}><rect x="-44" y="-138" width="88" height="138" rx="5" className="screen" /><circle cx="33" cy="-62" r="4" className="knob" /><text y="-150" textAnchor="middle" className="many">{says}</text></g>;
-export const Shows = ({ x = 280, y = 100, small }) => <g transform={`translate(${x} ${y}) scale(${small ? 0.72 : 1})`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" /><Recorded /></g>;
+/** `small`: on the table between them; `near`: larger, for one row of people under it. */
+export const Shows = ({ x = 280, y = 100, small, near }) => <g transform={`translate(${x} ${y}) scale(${small ? 0.72 : near ? 1.42 : 1})`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" /><Recorded /></g>;
 export const Clock = ({ x = 502, y = 92, half }) => <g transform={`translate(${x} ${y})`} className="clock"><circle r="33" className="screen" />{half ? <path d="M0 0 V-27 A27 27 0 0 1 0 27 Z" className="half" /> : null}<path d={half ? 'M0 0 V-21 M0 0 V21' : 'M0 0 V-21 M0 0 L13 9'} className="hands-of" /></g>;
 /** Something said: a question, or how it is told (lines). */
 export const Says = ({ x, y = 120, what = 'asks' }) => <g transform={`translate(${x} ${y})`} className="says"><path d="M-30 -26 H30 Q40 -26 40 -16 V8 Q40 18 30 18 H-4 L-16 32 V18 H-30 Q-40 18 -40 8 V-16 Q-40 -26 -30 -26 Z" className="balloon" />{what === 'asks' ? <text y="6" textAnchor="middle" className="asks">?</text> : <path d="M-24 -12 H24 M-24 -2 H24 M-24 8 H8" className="lines" />}</g>;
@@ -75,4 +76,4 @@ export const Dots = ({ x = 280, y = 90, n, from = 0, wide = 20, says, pale }) =>
 /** How long something took: a line from the left, `n` of `most`, with what it was at its end. */
 export const Bar = ({ x = 40, y = 100, n, most, wide = 440, says, pale }) => <g transform={`translate(${x} ${y})`} className={pale ? 'pale' : undefined}><rect width={(n / most) * wide} height="22" rx="6" className="long" /><text x="0" y="-9" className="many">{says}</text></g>;
 /** Where a recording was. */
-export const Gone = ({ x = 280, y = 120 }) => <g transform={`translate(${x} ${y})`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="gone-from" /></g>;
+export const Gone = ({ x = 280, y = 120 }) => <g transform={`translate(${x} ${y}) scale(1.42)`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="gone-from" /></g>;

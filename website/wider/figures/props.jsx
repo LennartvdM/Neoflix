@@ -41,9 +41,9 @@ const SAYS = {
 export const Says = ({ x, y, says, on = true }) => (
   <g className={`nfg-says-it${says && on ? ' on' : ''}`} transform={`translate(${x} ${y - 100})`}><path d="M-16 -18 h32 q8 0 8 8 v16 q0 8 -8 8 h-11 l-7 8 v-8 h-14 q-8 0 -8 -8 v-16 q0 -8 8 -8 z" className="paper" /><g className="ink">{SAYS[says]}</g></g>
 );
-/** The screen they look at; `off`: there is nothing on it; `hands`: only the child and the hands. */
-export const Screen = ({ x = 280, y = 96, off, hands, children }) => (
-  <g transform={`translate(${x} ${y})`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" />{off ? children : <Recorded who={!hands} />}</g>
+/** The screen they look at; `off`: there is nothing on it; `hands`: only the child and the hands; `near`: with one row of people under it, larger and lower, so that they belong together. */
+export const Screen = ({ x = 280, y = 96, off, hands, near, children }) => (
+  <g style={{ transform: near ? `translate(${x}px, 122px) scale(1.42)` : `translate(${x}px, ${y}px)`, transition: 'transform 0.5s ease' }}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" />{off ? children : <Recorded who={!hands} />}</g>
 );
 /** The camera on its stand, its foot at (x, y). `capped`: it has its cap on; `runs`: a small light. */
 export const Camera = ({ x, y, capped, runs }) => (
