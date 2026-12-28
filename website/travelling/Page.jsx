@@ -513,13 +513,16 @@ function Loose({ children, does, goes, host }) {
       const y = Math.max(at.dock, at.top - st);
       if (!runs) el.style.transform = `translateY(${y}px)`;
       // What comes up under it pushes it shut.
-      const shut = Math.max(-at.dock - LOOSE.foot, Math.min(at.full, at.next - st - LOOSE.air - y));
+      const shut = Math.min(at.full, Math.max(-at.dock - LOOSE.foot, at.next - st - LOOSE.air - y));
       const folded = shut < at.full - 4;
       folds.style.height = `${openRef.current && folded ? Math.min(at.full, window.innerHeight - 90) : shut}px`;
       el.classList.toggle('loose', st > LOOSE.least);
       el.classList.toggle('folded', folded && !openRef.current);
       if (y < 0) page.dataset.docks = '';
       else delete page.dataset.docks;
+      // (A short one goes through the bar, and is above it then.)
+      if (y < 0 && y + shut > 4 - at.bar) page.dataset.bars = '';
+      else delete page.dataset.bars;
       const k = Math.max(0, Math.min(1, (y + at.bar) / (at.dock + at.bar)));
       if (k !== was) does.onAside((was = k));
       // Which part one is at: the last one that has come to the top third.
@@ -569,6 +572,7 @@ function Loose({ children, does, goes, host }) {
       all.removeEventListener('scroll', place);
       el.removeEventListener('wheel', onWheel);
       delete page.dataset.docks;
+      delete page.dataset.bars;
       does.onAside(0);
     };
   }, [goes, host]);

@@ -321,6 +321,11 @@ In a window 1720 wide the scene is as large as the strip is high, so there is ro
 through them. **Built:** the spare room goes for 85% to the side of the words (`besidePage`), and behind the words it is hazy (`trv-pg__back`). In "The family sees it" he still comes in past the words, in the haze, and is gone in a moment.
 **Kept**, at 1026 as well.
 
+### 313. A short list is a short card (2026-12-28)
+
+Seen by the wider site's session: with two parts "On this page" was a tall card, mostly empty. The height it may at least have was also what it had. **Mended** (`Loose`, `shut`); and where the card ends above the bar, "Back to the film" goes back to its place.
+Merged: their round with a district hospital in Tanzania and what people in Toronto asked beforehand; the numbers compared with the two summaries: right.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

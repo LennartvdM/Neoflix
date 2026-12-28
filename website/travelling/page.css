@@ -86,7 +86,7 @@
 .trv-pg__crumb { pointer-events: none; }
 .trv-pg__crumb > * { pointer-events: auto; }
 .trv-pg__crumb > .trv-pg__film { transition: margin-right 0.55s cubic-bezier(0.3, 1.45, 0.5, 1); }
-.trv-pg[data-docks] .trv-pg__crumb > .trv-pg__film { margin-right: 288px; }
+.trv-pg[data-bars] .trv-pg__crumb > .trv-pg__film { margin-right: 288px; }
 .trv-pg__band em { transition: opacity 0.3s; }
 .trv-pg[data-docks] .trv-pg__band em { opacity: 0; }
 .trv-pg__crumb > .trv-pg__film { margin-left: auto; flex: none; padding: 9px 14px; border-radius: 999px; background: var(--night); color: #fff; font-weight: 600; font-size: 14px; }
