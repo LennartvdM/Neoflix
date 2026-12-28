@@ -11,6 +11,6 @@ const Picture = stage(CAST, [
   { title: 'Your answer', who: { you: [150, 'front', 'you', 1], bo: [410, 'front', 'others', -1], ada: [476, 'front', 'chair', -1] }, things: [[Shows, { is: 'shown', x: 280, y: 128 }]] },
   { title: 'In the session', who: { you: [150, 'front', 'you', 1], bo: [216, 'front', 'with', 0.5], ada: [70, 'front', 'chair', 1], t1: [196, 'back', 'team', 0.3], t2: [262, 'back', 'team', 0], t3: [328, 'back', 'team', -0.3], t4: [394, 'back', 'team', -0.4], t5: [344, 'front', 'team', -1] }, things: [[Shows, { x: 280, y: 104 }], [Clock, { half: true }], [Says, { is: 'tell', x: 120, y: 180, what: 'tells' }]] },
   { title: 'Afterwards', who: { you: [246, 'front', 'you', 0], ada: [312, 'front', 'with', 0] }, things: [[Gone, { is: 'gone', x: 280, y: 128 }]] },
-  { title: 'If you’ve just been asked', who: { you: [150, 'front', 'you', 1], ada: [410, 'front', 'asks', -1] }, things: [[Table, { x: 280, y: 300, wide: 150, front: true }], [Paper, { is: 'list', x: 280, y: 256, big: 1.9, front: true }]] },
+  { title: null, who: { you: [150, 'front', 'you', 1], ada: [410, 'front', 'asks', -1] }, things: [[Table, { x: 280, y: 300, wide: 150, front: true }], [Paper, { is: 'list', x: 280, y: 256, big: 1.9, front: true }]] },
 ]);
 export const Recorded = ({ part, line }) => <Walk stops={part.tells} line={line} Picture={Picture} />;
