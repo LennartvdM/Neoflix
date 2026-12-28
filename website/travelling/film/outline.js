@@ -17,6 +17,7 @@
  *   const lines = outlines(); lines.round(scene, size, high); … ; lines.off()
  */
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { HAZE, LINED, telling } from './haze.js';
 
 export const LINE = { wide: 3.4, at: 11.5, least: 0.9, near: 0.3, saturation: 0.42, deep: 0.82, dark: 0.3, fine: 0.32, lift: 1.6, most: 0.5, stands: 0.2 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner); `fine`: that many times as wide round a string; `lift`: how far its lower side comes out of the floor (1: just level with it), and never more than `most` of how large it is; what is smaller than `stands` (a hand) stands on nothing, unless it is one who lies there (a baby is a capsule)
@@ -26,7 +27,7 @@ const THICK = (LINE.wide / 620) * 2 * Math.tan((13 * Math.PI) / 180) * LINE.at; 
 
 const PALER = 0.72; // how much white there is in the colour of a head (kit.js)
 /** How far behind itself the line is of what lies on a head: a cap and its strings hardly (they also hang before a chair), a mask with its bands more. */
-export const ON = { cap: 0.05, mask: 0.16 };
+export const ON = { cap: 0.05, mask: 0.16, camera: -0.06 }; // (the camera stands out from a forehead: its line comes before it, or the forehead shows between the two)
 
 /**
  * A string (of a cap, of a mask) is hardly thicker than the line itself: round it the line is `LINE.fine` as wide. (The owner,
@@ -54,6 +55,23 @@ if (!chunk.stringsDone) {
   chunk.project_vertex = chunk.project_vertex.replace('gl_Position =', `#ifdef STRINGS\n${FACES}\n#endif\ngl_Position =`);
 }
 
+/**
+ * A thing with facets (a slab: the camera on a forehead) has every corner more than once, each looking its own way; pushed out like that its second skin comes apart into strips, and
+ * there was a mesh of lines round it instead of one (the owner, 2026-12-28). So it gets a skin that is closed: every corner once, looking out from all that meet there.
+ */
+const closed = new WeakMap();
+const skinOf = (geometry) => {
+  if (geometry.type !== 'ExtrudeGeometry') return geometry;
+  if (!closed.has(geometry)) {
+    const bare = new THREE.BufferGeometry().setAttribute('position', geometry.attributes.position.clone());
+    if (geometry.index) bare.setIndex(geometry.index);
+    const one = mergeVertices(bare, 1e-3);
+    one.computeVertexNormals();
+    closed.set(geometry, one);
+    geometry.addEventListener('dispose', () => one.dispose());
+  }
+  return closed.get(geometry);
+};
 export function lined(mesh, material = mesh.material, on = 0) {
   mesh.userData.line = material;
   mesh.userData.lineOn = on;
@@ -71,7 +89,7 @@ const vertexShader = `
   #include <clipping_planes_pars_vertex>
   uniform vec2 px;
   uniform vec3 tone;
-  uniform float back, paler, thick, usual, most;
+  uniform float back, paler, thick, usual, most, deep, hue;
   varying vec3 vTone;
   attribute vec3 string;
   varying float vBack;
@@ -79,8 +97,8 @@ const vertexShader = `
   vec3 line( vec3 c ) {
     c = pow( max( c, 0.0 ), vec3( 1.0 / 2.2 ) );
     float high = max( c.r, max( c.g, c.b ) ), low = min( c.r, min( c.g, c.b ) ), l = ( high + low ) / 2.0;
-    float to = max( l * ${LINE.deep.toFixed(3)}, ${LINE.dark.toFixed(3)} );
-    return pow( clamp( to + ( c - l ) / max( high - low, 0.001 ) * ( 1.0 - abs( 2.0 * to - 1.0 ) ) * ${LINE.saturation.toFixed(3)}, 0.0, 1.0 ), vec3( 2.2 ) );
+    float to = max( l * deep, ${LINE.dark.toFixed(3)} );
+    return pow( clamp( to + ( c - l ) / max( high - low, 0.001 ) * ( 1.0 - abs( 2.0 * to - 1.0 ) ) * hue, 0.0, 1.0 ), vec3( 2.2 ) );
   }
   void main() {
     vec3 transformed = position, n = normal, wears = tone;
@@ -147,7 +165,7 @@ export function outlines() {
       depthWrite: true,
       fog: true,
       clipping: true,
-      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, thick: { value: THICK }, usual: { value: 1 }, most: { value: 0 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
+      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, thick: { value: THICK }, usual: { value: 1 }, most: { value: 0 }, deep: { value: LINE.deep }, hue: { value: LINE.saturation }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
       vertexShader,
       fragmentShader,
     });
@@ -171,7 +189,7 @@ export function outlines() {
         for (const f of ['instanceMatrix', 'instanceColor', 'count']) s[f] = o[f];
         s.material.uniforms.paler.value = o.userData.crowd;
       }
-      s.geometry = o.geometry;
+      s.geometry = skinOf(o.geometry);
       s.matrixWorld.copy(o.matrixWorld);
       // After all that is solid (of the same layer, scenes/wider.js) and before all that is not.
       s.renderOrder = o.renderOrder + 2;
@@ -201,6 +219,7 @@ export function outlines() {
       all.children.forEach(({ material: { uniforms: u } }) => {
         u.px.value.set(2 / size.x, 2 / size.y);
         u.usual.value = (LINE.wide * high) / 620;
+        [u.deep.value, u.hue.value] = scene.userData.lined ?? [LINE.deep, LINE.saturation]; // (on film what they wear is darker already, and brighter: footage.js)
       });
       scene.children.push(all);
     },

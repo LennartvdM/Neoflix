@@ -97,6 +97,12 @@ depth: their darkest twentieth was at 0.34 to 0.50 of white, that of the real on
 **Looked at as well:** going in through his forehead, picture by picture. We go through his blue cap, and the colours come up out of that blue within a quarter of a second: no jump, left as it is.
 Not touched: `films` (p003) is blue because it was filmed so.
 
+### 5 · Outlines, hair, and the light under the words (2026-12-28)
+
+Seen by the story's session in the preview. **The lines** round who walks by were bright green, yellow and blue: the line's own rule gives every colour the same saturation, right for pale clothes, too much for real ones.
+On film they have less of it and are darker (`LINED`, `footage.js`; a scene tells `outline.js` by `userData.lined`). Darker alone was tried first and wasn't enough. **The first one he passes** was one orange ball: brown hair now, light skin,
+and a patient's pale gown in place of yellow. **The light under the words** had an edge: softer, and as long as the corridor isn't there yet (a link straight to it, a slow machine) it is the pale room's (`data-whole` on the film's canvas, set by `stage.js`).
+
 **Next:** nothing large left. The two people drawn on a screen by hand in the newest figures (`gaps.jsx`, `aside.jsx`): the figures' session does those.
 
 ## For the owner

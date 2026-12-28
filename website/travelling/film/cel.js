@@ -70,25 +70,29 @@ export function drawn(renderer) {
     depthTest: false,
     depthWrite: false,
     blending: THREE.NoBlending,
-    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, tint: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 } },
+    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, one: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, tint: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 } },
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }',
     // Of a flat thing the depth runs straight over the picture: only where it bends there is an edge.
-    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,range,far; uniform vec3 tint; uniform float much; varying vec2 vU;
-      float at(vec2 o){ return texture2D(deep,vU+o*px).x; }
+    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,one,range,far; uniform vec3 tint; uniform float much; varying vec2 vU;
+      float by(vec2 p,vec2 o){ return texture2D(deep,vU+p+o*px).x+texture2D(deep,vU+p-o*px).x; }
+      // How much of a line there is at a pixel (x), and whether there is an edge near it at all, on whichever side (y).
+      vec2 edge(vec2 p){
+        float d=texture2D(deep,vU+p).x; float n=range.x; float f=range.y;
+        float z=n*f/(f-d*(f-n)); float k=z*z*(f-n)/(n*f); float lim=.09+.008*z;
+        vec4 b=(vec4(by(p,vec2(1.,0.)),by(p,vec2(0.,1.)),by(p,vec2(.7,.7)),by(p,vec2(.7,-.7)))-2.*d)*k;
+        float e=min(dot(smoothstep(lim,lim*1.6,b),vec4(1.))/2.6,1.)*mix(.8,.22,smoothstep(far.x,far.y,z));
+        return vec2(e,any(greaterThan(abs(b),vec4(lim)))?1.:0.);
+      }
       float lined(vec2 o){ float a=texture2D(map,vU+o*px).a; return a>.95?smoothstep(${(LINED * 0.86).toFixed(4)},${(LINED * 0.96).toFixed(4)},1.-a):0.; }
       void main(){
         vec4 c=texture2D(map,vU);
         float haze=0.; if(c.a>.95){ haze=(1.-c.a)/${TELLS.toFixed(3)}; c.a=1.; }
         c.rgb=min(c.rgb,c.a); // (at an edge: never brighter than it is there)
         if(much<=0.||c.a<=0.){ gl_FragColor=c; return; } // (where nothing is there is no line either: on a phone half of the window)
-        float d=at(vec2(0.)); float n=range.x; float f=range.y;
-        float z=n*f/(f-d*(f-n)); float k=z*z*(f-n)/(n*f);
-        float e=0.; float lim=.09+.008*z;
-        e+=smoothstep(lim,lim*1.6,(at(vec2(1.,0.))+at(vec2(-1.,0.))-2.*d)*k);
-        e+=smoothstep(lim,lim*1.6,(at(vec2(0.,1.))+at(vec2(0.,-1.))-2.*d)*k);
-        e+=smoothstep(lim,lim*1.6,(at(vec2(.7,.7))+at(vec2(-.7,-.7))-2.*d)*k);
-        e+=smoothstep(lim,lim*1.6,(at(vec2(.7,-.7))+at(vec2(-.7,.7))-2.*d)*k);
-        e=min(e/2.6,1.)*mix(.8,.22,smoothstep(far.x,far.y,z))*(1.-min(1.2*haze,1.))*c.a*much;
+        vec2 z=edge(vec2(0.)); float e=z.x;
+        // The depth has one value to a pixel, so the line has steps where the thing itself has none. Only along an edge, a few pixels in a hundred, those round it are asked too.
+        if(z.y>0.) e=.4*e+.15*(edge(vec2(one.x,0.)).x+edge(vec2(-one.x,0.)).x+edge(vec2(0.,one.y)).x+edge(vec2(0.,-one.y)).x);
+        e*=(1.-min(1.2*haze,1.))*c.a*much;
         if(e>0.) e*=1.-max(max(lined(vec2(0.)),max(max(lined(vec2(1.,0.)),lined(vec2(-1.,0.))),max(lined(vec2(0.,1.)),lined(vec2(0.,-1.))))),max(max(lined(vec2(.4,.4)),lined(vec2(-.4,-.4))),max(lined(vec2(.4,-.4)),lined(vec2(-.4,.4)))));
         gl_FragColor=vec4(mix(c.rgb,pow(max(c.rgb,0.),vec3(1.25))*tint,e),c.a);
       }`,
@@ -162,6 +166,7 @@ export function drawn(renderer) {
       u.map.value = o.texture;
       u.deep.value = o.depthTexture;
       u.px.value.set(thick / size.x, thick / size.y);
+      u.one.value.set(1 / size.x, 1 / size.y);
       u.range.value.set(camera.near, camera.far);
       u.far.value.set(...(target ? [3, 14] : [13.5, 19]));
       // What the thing's own colour goes by: a little towards the ink, and no darker than that. (On film it is another one: footage.js.)

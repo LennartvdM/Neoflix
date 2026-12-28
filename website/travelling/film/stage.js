@@ -597,6 +597,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       inner?.record(renderer, cel, seen, renderer.getPixelRatio(), key.castShadow, t);
       const whole = inner?.whole && now.name === inner.of;
       // While the recording is all there is, whoever holds this one looks straight at it: it has its own.
+      if (renderer.covered !== !!whole) canvas.toggleAttribute('data-whole', !!whole); // (for the light under the words: travelling.css)
       renderer.covered = !!whole; // (nothing of this room is to be seen: the motion logger does not look at it either)
       if (whole) {
         by.cuts();
