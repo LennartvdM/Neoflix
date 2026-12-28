@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 110 · On paper
+
+Three pages with today's new parts, and all seven sheets, printed and looked at. The new parts stand well on paper (a scene beside a story isn't printed). Each sheet by itself is one sheet of A4 at 10 points. Passed on to the story's
+session, whose styles they are: with a whole page the proposal ends with one line on a third sheet; and six of the seven fill a third to two thirds of the paper, so they could be set larger, above all the one to hang up.
+
+- **A false alarm of my own:** the second sheet seemed to come out at 7 points. My test hadn't cleared the first, as the site does after printing.
+
 ### 109 · If it ended badly
 
 Forty things somebody might look up, tried. "Death of a baby" and "stress after a bad outcome" led nowhere useful, and no page said anything on it, apart from Melbourne's director. **Found and kept:** in the Melbourne interviews staff
