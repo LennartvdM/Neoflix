@@ -85,6 +85,11 @@ When a figure makes words superfluous, send the wider site's session one short m
 7. When there is something finished and green, one short message to the story's session with the commit, which merges it and updates the preview the owner looks at. Don't wait for that.
 8. Have one artifact of your own (never a second one, never the story's, never change its sharing) with all figures so far on one sheet, so that the owner can see them side by side.
 
+## When every page has a walk
+
+There are twelve now, and the owner wanted to get away from a fixed format ("the rigid 2x3 six beat format of the old site"). So a second walk on a page has to be worth it, and it shouldn't be the same room again: another
+place, another scale, one thing large, or a page that is quiet (`watched.jsx`). What people look something up in stays a table. A page that reads well without one doesn't need one.
+
 ## Heads
 
 The owner, 2026-12-28: "The figures are starting to look like they're wearing hijabs or niqabs rather than medical caps". There was colour all the way round the face. A cap ends above where the eyes would

@@ -27,6 +27,7 @@ export const WHERE = {
     '101 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 },
   },
   'does-it-work': {
+    'What we know so far': { figure: 'works', how: 'instead', words: 'In short', high: 3300, holds: ['42 births from 2012 and 2013, compared with 170 from 2016', 'from 196 to 144 seconds', 'Nineteen recordings from the first half of nine months', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'from 63 to 77 percent'] },
     'What the studies found': {
       figure: 'studies', how: 'instead', words: 'The nine studies in full, with what to bear in mind', high: 720,
       holds: ['Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', 'The recording equipment had changed in between', '42 births from 2012 and 2013, compared with 170 from 2016', 'Nineteen recordings from the first half of nine months of weekly review, compared with nineteen from the second', 'from 196 to 144 seconds, and following the guideline, from 77 to 89 percent', 'Skills training was introduced at the same time', 'The score for the guideline is from one of the two hospitals', 'There was no clear difference in how soon the heart rate came up, or in how many babies went to intensive care', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'were introduced together with the review. Survival went from 3 to 7 percent, a difference small enough to be chance', 'Doing the time-out before a procedure, from 70 to 95 percent', 'They also gave somebody the lead and made the checklist shorter', 'the recordings were audited from a distance', 'though only one of them clearly', 'Following the guideline hardly changed, and for intubation the score went down', 'Three months of feedback without a recording had changed nothing', 'The teams with and without a recording weren’t the same ones', 'people rated the communication and the leadership higher', 'It’s what they thought of it themselves', 'Shorter interruptions for checking the pulse', 'It improved in the same period, which doesn’t show that it was because of the review', 'in most of eleven studies', 'Most studies had no group to compare with'],
@@ -71,7 +72,7 @@ export const WHERE = {
     'Two ways of looking': { figure: 'looking', how: 'instead', whole: true, high: 390 },
     'What to watch for': beside('glass'),
   },
-  'to-decide': {
+  'to-decide': { 'If they come to you': { figure: 'decides', how: 'instead', words: 'In short', high: 3300, holds: ['ten led to a change in a protocol or a piece of equipment'] },
     'What there is to decide': { figure: 'decide', how: 'instead', whole: true, high: 400 },
     'What has to come from you': beside('told'),
   },

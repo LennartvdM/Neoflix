@@ -65,8 +65,9 @@ export function Person({ x = 0, y = 0, k = 1, as = 'doctor', look = 0, turned, h
 export const Dot = ({ as, look, className, style }) => <svg viewBox="-25 -25 50 50" className={className} style={style} aria-hidden="true"><Head as={as} look={look} /></svg>;
 
 /** Somebody in the room of a walk (comes.jsx, stage.jsx, props.jsx): coloured by `.nfg-who`, so that they can change while they stand there. `look`: as for a head; `hair`: who doesn't work on the ward. */
-export const Body = ({ look = 0, hair }) => (
+export const Body = ({ look = 0, hair, bun }) => (
   <>
+    {bun ? <circle cx={look > 0 ? -11 : 11} cy="-75" r="8" className="cap" /> : null}
     <path d="M-10 -34 C-15 -28 -18 -14 -18 -5 Q-18 0 -12 0 H12 Q18 0 18 -5 C18 -14 15 -28 10 -34 Z" className="body" />
     <circle cy="-51" r="23" className="face" />
     <g transform="translate(0 -51)">{hair ? <path d={HAIR} transform={`scale(${look > 0 ? 1 : -1} 1)`} className="cap" /> : <path d={CAP} className="cap" style={{ transform: `rotate(${capTurn(look)}deg)` }} />}</g>
