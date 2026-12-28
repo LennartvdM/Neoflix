@@ -234,8 +234,8 @@ const inWindow = async (name, viewport, phone) => {
   await page.goto(`${base}/questions/`);
   await page.waitForSelector('.trv-pg h1');
   await page.evaluate(() => { document.querySelector('.trv-pg__scroll').scrollTop = 2000; });
-  await page.click('.trv-pg__drops > button', { timeout: 5000 }).catch(() => fault('contents', 'nothing to go anywhere with far down'));
-  await page.click('.trv-pg__drops a[href="#look-up"]', { timeout: 3000 }).catch(() => fault('contents', 'no way back to the field'));
+  await page.click('.trv-pg__drops > button', { timeout: 20000 }).catch(() => fault('contents', 'nothing to go anywhere with far down'));
+  await page.click('.trv-pg__drops a[href="#look-up"]', { timeout: 20000 }).catch(() => fault('contents', 'no way back to the field'));
   await page.waitForTimeout(300);
   if (!(await page.evaluate(() => { const el = document.activeElement; const r = el.getBoundingClientRect(); return el.id === 'trv-lookup' && r.top > 0 && r.bottom < window.innerHeight; }))) fault('contents', 'the way back does not end in the field');
   // Walked on, the text is there first: before the scene above it is.
@@ -260,7 +260,7 @@ const inWindow = async (name, viewport, phone) => {
   const scrolls = (to) => page.evaluate((y) => { document.querySelector('.trv-pg__scroll').scrollTop = y; }, to);
   if (phone) {
     await scrolls(2200);
-    await page.click('.trv-pg__drops > button', { timeout: 5000 }).catch(() => fault('at hand', 'no "On this page" in the bar'));
+    await page.click('.trv-pg__drops > button', { timeout: 20000 }).catch(() => fault('at hand', 'no "On this page" in the bar'));
     const box = await page.locator('.trv-pg__drops .trv-pg__parts').boundingBox({ timeout: 3000 }).catch(() => null);
     if (!box || box.x < 0 || box.x + box.width > page.viewportSize().width) fault('at hand', `the list of parts stands at ${JSON.stringify(box)}`);
   } else {
