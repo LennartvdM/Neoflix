@@ -8,11 +8,19 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - What do you record? is still 145 px longer than before the figures. "In use" and the two small histories at the end are what is left.
-- The two sheets at the end of How do we start?: four windows, and they are to print. A mark per part, perhaps.
+- Make the pages shorter again: together they are a few percent longer than before the figures.
+- What to ask, and why (Who sees it first?) and Who you need (How do we start?): the longest tables that are still only words.
 
 ## For the owner
 
 ## Rounds
+
+### 11 · A mark at the head of each part of a sheet (2026-12-28)
+
+- On four sheets (the whole on one page, the proposal, for the chair, a first look): a mark that floats beside the lines, in the pieces of the unit cards. *Kept, on trial.* They cost next to nothing in height and each
+  sheet has to stay one sheet of paper (`travelling-pages.mjs` prints them). They are signposts and no figures: `figures-look.mjs` counts them as something to see, so its last column flatters a page with a sheet.
+  The agreement and what to tell a parent have none on purpose: those are to be read, and signed.
+
 
 ### 10 · Something to see near the top (2026-12-28)
 

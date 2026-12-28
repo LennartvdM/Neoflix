@@ -242,6 +242,10 @@
 .nfg-glance { align-self: end; margin-top: 6px; }
 .nfg-glance svg { width: min(100%, 150px); height: auto; aspect-ratio: 120 / 46; }
 
+/* At the head of a sheet's part: beside its lines. */
+.nfg-mark { float: right; width: 76px; margin: -2px 0 4px 12px; }
+.nfg-mark svg { width: 76px; height: 42px; }
+
 /* Six fields. */
 .nfg-fields ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
 .nfg-fields li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 16px; background: #fff; }

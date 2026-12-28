@@ -26,7 +26,7 @@ import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/c
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
-import Figure, { GLANCE, figureAt } from '../wider/figures/Figure';
+import Figure, { GLANCE, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
@@ -303,8 +303,9 @@ function Sheet({ id, does }) {
         <button type="button" onClick={(event) => printOnly(event.currentTarget.closest('.trv-pg__sheet'))}>Print this</button>
       </header>
       <div>
-        {parts.map((part) => (
+        {parts.map((part, n) => (
           <div key={part.name}>
+            <Figure {...sheetMark(id, n)} part={{ sheet: id, n }} />
             <h3>{part.name}</h3>
             {part.lines ? <ul className={ticks ? 'ticks' : undefined}>{part.lines.map((l) => <li key={l}>{l}</li>)}</ul> : <dl>{part.fill.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
           </div>

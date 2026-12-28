@@ -81,6 +81,36 @@ export function Glance({ part }) {
   return it ? <svg viewBox="0 0 120 46" aria-hidden="true">{it}</svg> : <span />;
 }
 
+/** The sheets, part by part: 84 by 46. */
+export const MARKS = {
+  overview: [
+    <><Ask x={18} /><Cam x={62} /></>,
+    <><Heads of={['doctor', 'guide']} gap={19} x={12} /><Laptop x={62} /></>,
+    <><Screen x={42} y={17} /><Heads x={20} y={38} of={['doctor', 'nurse', 'doctor']} gap={22} /></>,
+    <><Paper x={20} tick /><path d="M74 25 a13 13 0 1 1 -5 -10 m0 -7 v8 h-8" {...line} stroke={BLUE} strokeWidth="2.4" /></>,
+  ],
+  proposal: [
+    <><Cam x={16} /><Heads x={46} gap={22} of={['doctor', 'nurse']} /></>,
+    <><Ask x={18} /><On x={44} /><Heads x={70} of={['nurse']} /></>,
+    <><circle cx="60" cy="24" r="17" fill="#fff" stroke={L} strokeWidth="2" /><path d="M60 24 V13 M60 24 h8" {...line} stroke={BLUE} strokeWidth="2.6" /></>,
+    <><Paper x={60} /><path d="M70 40 l10 -12" {...line} stroke={BLUE} strokeWidth="4" /></>,
+    <><Laptop x={26} /><Lock x={68} /></>,
+  ],
+  chair: [
+    <><Heads of={['guide', 'doctor']} gap={19} x={12} /><Laptop x={62} /></>,
+    <><Head x={24} y={27} k={0.5} as="guide" look={0.7} /><Ask x={58} y={20} says="told" /></>,
+    <><Ask x={26} /><Ask x={62} y={20} says="told" /></>,
+    <><circle cx="60" cy="24" r="17" fill="#fff" stroke={L} strokeWidth="2" /><path d="M60 24 V7 A17 17 0 0 0 45.3 15.5 Z" fill="#8fd3d8" /><path d="M60 24 V10" {...line} stroke={TEAL} strokeWidth="2.6" /></>,
+  ],
+  'first-look': [
+    <><Screen x={52}><path d="M-5 -8 L9 0 L-5 8 Z" fill={BLUE} /></Screen></>,
+    <><Screen x={50} off><Head x={34} y={2} k={0.42} as="nurse" look={-0.7} /></Screen></>,
+    <><Head x={24} y={27} k={0.5} as="doctor" look={0.7} /><Ask x={58} y={20} /></>,
+    <><Ask x={26} /><Ask x={62} says="yes" /></>,
+  ],
+};
+export const Mark = ({ part }) => <svg viewBox="0 0 84 46" aria-hidden="true">{MARKS[part.sheet]?.[part.n]}</svg>;
+
 const Icon = ({ children }) => <svg viewBox="0 0 90 64" aria-hidden="true">{children}</svg>;
 const FIELDS = {
   'Trauma: the pace': <Icon><circle cx="45" cy="36" r="22" fill="#fff" stroke={L} strokeWidth="2.2" /><path d="M39 8 h12 M45 8 v6 M62 17 l4 4" {...line} stroke={L} strokeWidth="3" /><path d="M45 36 V20 A16 16 0 0 1 59 44 Z" fill="#c6cffa" /><path d="M45 36 V21" {...line} stroke={BLUE} strokeWidth="3" /></Icon>,
