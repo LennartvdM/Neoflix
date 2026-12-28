@@ -103,6 +103,12 @@ Seen by the story's session in the preview. **The lines** round who walks by wer
 On film they have less of it and are darker (`LINED`, `footage.js`; a scene tells `outline.js` by `userData.lined`). Darker alone was tried first and wasn't enough. **The first one he passes** was one orange ball: brown hair now, light skin,
 and a patient's pale gown in place of yellow. **The light under the words** had an edge: softer, and as long as the corridor isn't there yet (a link straight to it, a slow machine) it is the pale room's (`data-whole` on the film's canvas, set by `stage.js`).
 
+### 6 · Browns and purples, and who works there (2026-12-28, the story's session)
+
+The owner: "everything is brown now. I'd rather see browns and desaturated purples". Walls, panelling, air and shadow are purple; doors, wood and the corridor's floor brown. In the operating room the floor is purple (`floorIn`)
+and the table brown: both brown had no contrast. **Skins:** "it needs to be representative of the Dutch population": mostly white, a few not, and **the janitor is never black**: nobody knows on a first visit that it is chance.
+**Skin in the shade** is warmer, not bluer (`cel.js`).
+
 **Next:** nothing large left. The two people drawn on a screen by hand in the newest figures (`gaps.jsx`, `aside.jsx`): the figures' session does those.
 
 ## For the owner

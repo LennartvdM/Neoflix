@@ -67,7 +67,10 @@ const when = (there) => {
 export function corridors({ near, end }) {
   const group = new THREE.Group();
   const cut = new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e5); // what is behind the chosen door gives way
-  const cuts = (m) => Object.assign(m, { clippingPlanes: [cut] });
+  // Only what is behind it AND in sight through the opening (left, right, above): beside it the corridor round the corner is as whole as ever. (The owner, 2026-12-28: "the inside of the surgery room shows
+  // inside the perpendicular adjacent corridor … It's allowed to be larger on the inside … as long as it doesn't show from the outside.")
+  const sight = [0, 1, 2].map(() => new THREE.Plane(new THREE.Vector3(0, 0, 1), -1e5));
+  const cuts = (m) => Object.assign(m, { clippingPlanes: [cut, ...sight], clipIntersection: true });
 
   // ── one crossing with half a corridor each way ──
   const [wall, low, white] = [clay('#cfdcf3'), clay('#b7c4f6'), clay('#f6f9fe')];
@@ -395,6 +398,21 @@ export function corridors({ near, end }) {
   let way = null;
   return {
     group,
+    /** What is to be seen through the open door by who is at `eye` (after `enter`): lays the cut round that, and gives the four corners of the opening; null: nothing, or they are in it already. */
+    through(eye) {
+      sight.forEach((o) => o.setComponents(0, 0, 1, -1e5));
+      const z = near - WALL / 2 - 0.02;
+      if (cut.constant > 1e4 || eye.z - z < 0.12) return null;
+      const [l, r, h] = [-DOOR.w / 2, DOOR.w / 2, DOOR.h];
+      const [a_, b_] = [v3(l, 0, z), v3(l, h, z)];
+      const [c_, d_] = [v3(r, h, z), v3(r, 0, z)];
+      // (Each looks away from the middle of the opening: what is on the near side of all of them is cut.)
+      [[a_, b_], [d_, c_], [b_, c_]].forEach(([p, q], i) => {
+        const o = sight[i].setFromCoplanarPoints(eye, p, q);
+        if (o.distanceToPoint(off3.set(0, h / 2, z)) > 0) o.negate();
+      });
+      return [a_, b_, c_, d_];
+    },
     people: () => [...people, ...Object.values(about)],
     roam(clock, walk) {
       const s = place(clock);
@@ -457,7 +475,7 @@ export function corridors({ near, end }) {
       gate.position.set(w.P.x + n.dx * aside, DOOR.h / 2, w.P.z + n.dz * aside);
       sign.position.set(w.P.x - w.nx * 0.22, DOOR.h + 0.3, w.P.z - w.nz * 0.22);
       grow(sign, seg(e, 0.15, 0.4));
-      cut.constant = past > -0.7 ? -(near - WALL / 2 - 0.02) : 1e5;
+      cut.constant = open > 0.001 ? -(near - WALL / 2 - 0.02) : 1e5;
       group.rotation.y = w.turn;
       group.position.copy(w.shift);
       group.visible = past < W + 0.7;
