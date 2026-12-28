@@ -34,6 +34,7 @@ export const REST = {
   lit: 1, // and its light
   mask: 0, // at the table they wear one
   tall: 1, // stretched, or squashed (acting.js)
+  real: 0, // what they think of is only in their head, and pale; 1: it has been on film, and has its colours (footage.js)
 };
 /** A place in the room, from where they stand (`x`, `y`, `z`, `turn`): what their hands want. */
 export const reach = ({ x, y = 0, z, turn = 0 }, [tx, ty, tz]) => {
@@ -222,6 +223,7 @@ function make(scene) {
         o.position.y += 0.34 * (1 - u) + 0.02 * Math.sin(clock * 1.3 + i);
         o.scale.setScalar(clamp(b * 1.6));
       });
+      film.recalls(s.real > 0.5);
       need[4] = thought.visible;
       return need[4];
     },

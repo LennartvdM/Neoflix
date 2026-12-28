@@ -44,10 +44,12 @@ import { HAIR, INK, ROLE, ball, clamp, ease, grow, clay, glow, mesh, mix, person
 import { gives } from './notice.js';
 import { BOX, ROUND, makeHero, HOME, path } from './hero.js';
 import { jumps, steps, sway } from './handheld.js';
+import { GLOVE } from './hands.js';
 import { DRESSES, SNAPS, handiwork, lingers } from './handiwork.js';
 import { settles } from './improv.js';
 import { bake, figure, together } from './scenes/changed-bits.js';
 import { corridors } from './corridors.js';
+import { PEOPLE, THINGS, daylit, develops, real, skinOf } from './footage.js';
 
 /** How the recording stands once it is a screen (`onfilm`), and what of it is screen. */
 export const OPEN = { s: 1.24, y: 1.62 };
@@ -190,10 +192,12 @@ function monitor() {
     }));
     o.position.set(0, y, 0.068);
     g.add(o);
-    return o.material.uniforms.t;
+    return o.material.uniforms;
   });
   g.add(bake(together(shell, glass, pole, foot)));
-  g.beat = (clock) => lines.forEach((t, i) => (t.value = (clock * (i ? 0.2 : 0.34)) % 1));
+  g.beat = (clock) => lines.forEach(({ t }, i) => (t.value = (clock * (i ? 0.2 : 0.34)) % 1));
+  /** What colour its two lines have; null: their own. */
+  g.tones = (two) => lines.forEach(({ tone }, i) => tone.value.set(two?.[i] ?? [INK.mint, '#ffffff'][i]));
   return g;
 }
 
@@ -273,7 +277,8 @@ function recorder(outer) {
     return halls_;
   };
   scene.fog = new THREE.Fog('#d9e4f5', 60, 200);
-  scene.add(new THREE.HemisphereLight('#eef4ff', '#a3b4da', 0.95), key, fill, room);
+  const sky = new THREE.HemisphereLight('#eef4ff', '#a3b4da', 0.95);
+  scene.add(sky, key, fill, room);
 
   // The table, the child, the thread and their own two hands: the same ones as always.
   const work = makeHero();
@@ -309,6 +314,25 @@ function recorder(outer) {
   const theirs = [[bench(2.3, 6), -0.6, -3.35, 0], [breather(), -2.45, -2.0, 0.5], [bench(1.3, 4), 3.35, 0.05, -Math.PI / 2], [bench(1.3, 4), -3.5, 0.3, Math.PI / 2]];
   room.add(vitals, ...theirs.map(([o]) => o));
 
+  // What is recorded has its own colours, warm and real; what is only in his head is as pale as the rest of the film (footage.js).
+  const { child } = work.parts;
+  const team = new Set([mate, kin, ...crew]);
+  const own = new Set([child, hands.group]);
+  const paints = [
+    develops(room, THINGS, { skip: (o) => team.has(o) || own.has(o) }),
+    ...[...team].map((p) => develops(p, PEOPLE)),
+    develops(hands.group, { ...THINGS, [GLOVE]: 'gloves' }, { skip: (o) => o.material === cloth }),
+    develops(child, { '#a9c4f7': 'towel', '#ffffff': 'baby', [INK.mint]: 'hat' }, { skip: (o) => o === child.parts.heart }),
+    develops(child.parts.heart, { [INK.mint]: 'heart' }),
+  ];
+  const dressed = develops(new THREE.Object3D(), PEOPLE); // who is another one in every recording: across the table, and whose hands these are
+  const light = daylit(scene, { sky, key, fill });
+  const develop = (yes) => {
+    [...paints, dressed, light].forEach((o) => o(yes));
+    hands.thin(yes ? real('glovesThin') : null);
+    vitals.tones(yes ? [real('leafLight'), real('straw')] : null);
+  };
+
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 0.04, 40);
   camera.rotation.order = 'YXZ';
 
@@ -334,6 +358,7 @@ function recorder(outer) {
     ink: { value: 0 },
     dark: { value: new THREE.Color(INK.iris) },
     red: { value: new THREE.Color(INK.mint) },
+    rec: { value: new THREE.Color(real('rec')) },
     monitor: { value: 0 },
     paper: { value: new THREE.Color('#e6edf8') },
     rim: { value: new THREE.Color(INK.mint) },
@@ -352,7 +377,7 @@ function recorder(outer) {
       defines: i === THOUGHT ? { CLOUD: CLOUD.length } : {},
       vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
       // In the middle the part the screen holds; what is outside it goes first.
-      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,fish,levels,wide,roundOf,all,melt,ink,lit,voice,says,blur,rails,gone,stops,monitor; uniform vec3 dark,red,marks,paper,rim,teal,line; varying vec2 vU;
+      fragmentShader: `uniform sampler2D map; uniform vec2 mid,halfOf; uniform float ratio,fish,levels,wide,roundOf,all,melt,ink,lit,voice,says,blur,rails,gone,stops,monitor; uniform vec3 dark,red,rec,marks,paper,rim,teal,line; varying vec2 vU;
         #ifndef CLOUD
         ${TRACE}
         #endif
@@ -377,7 +402,7 @@ function recorder(outer) {
           vec2 a=b-abs(p); float n=.012; float far=.09;
           float tick=(1.-smoothstep(n,n+w,min(abs(a.x-far),abs(a.y-far))))*step(far-n,min(a.x,a.y))*step(max(a.x,a.y),far+.13);
           float dot_=1.-smoothstep(.026,.026+w,length(p-vec2(b.x-.2,b.y-.2)));
-          c=mix(c,vec3(1.),tick*.8*(1.-melt)); c=mix(c,red,dot_*lit);
+          c=mix(c,vec3(1.),tick*.8*(1.-melt)); c=mix(c,rec,dot_*lit);
           // And they say what they do: a voice, along the foot.
           float i=floor(p.x/.05+.5); float said=.35+.65*smoothstep(-.35,.25,sin(voice*1.1)+.6*sin(voice*2.7+1.));
           float tall=(.012+.075*said*abs(sin(voice*7.+i*1.9)*sin(voice*4.3+i*.8)))*(1.-abs(i)/8.);
@@ -444,7 +469,7 @@ function recorder(outer) {
     });
     return who;
   };
-  const [skinOf, white] = [new THREE.Color(), new THREE.Color('#ffffff')];
+  const [flesh, white] = [new THREE.Color(), new THREE.Color('#ffffff')];
   const now = { t: ROUNDS.from + 13.4, clock: 0, last: 0, roams: false, alone: 0, wants: 0, kin: 0, asks: 0 }; // where the first recording is
   /** Who is with them steps out of the picture, or comes back into it, also from one scene to the next. */
   const parts = (clock) => {
@@ -507,12 +532,12 @@ function recorder(outer) {
         o.geometry.attributes[k].array.set(lines[n][i][j]);
         o.geometry.attributes[k].needsUpdate = true;
       }));
-      cloth.color.set(who.cuff);
-      mate.tone(who.mate);
+      dressed.set(cloth, who.cuff, PEOPLE[who.cuff]);
+      dressed.whoever(mate, who.mate);
       mate.position.set(who.side * 0.5, 0, -0.95);
       mate.rotation.y = -0.35 * who.side;
     }
-    hands.draw({ n: n % HANDS, on, holds: seg(t, TAKE.works + 1.7, TAKE.works + 2.6), clock, comes, dress, path: who.path, flesh: skinOf.set(who.cuff).lerp(white, 0.72) });
+    hands.draw({ n: n % HANDS, on, holds: seg(t, TAKE.works + 1.7, TAKE.works + 2.6), clock, comes, dress, path: who.path, flesh: !paints[0].is() ? flesh.set(who.cuff).lerp(white, 0.72) : flesh.set(skinOf(who.cuff)) });
     const ring = seg(t, TAKE.works - 0.2, TAKE.works + 0.4);
     work.parts.line.visible = ring > 0.01;
     who.path((on - 0.03) * Math.PI * 2, tip);
@@ -780,6 +805,8 @@ function recorder(outer) {
       size.multiplyScalar(NOTE.on);
       return place.copy(notes[i].position).applyMatrix4(front.matrixWorld);
     },
+    /** What is thought of has the colours of what is on film (`yours`), or it is pale. */
+    recalls: (yes) => void (now.real = yes),
     /** Makes the corridors: they will walk about, before long. */
     walks: () => void halls(),
     /** They walk about, and go on doing so. */
@@ -810,6 +837,7 @@ function recorder(outer) {
       last[n] = Math.max(clock, 0);
       shades(sheets[renderer.light ? 1 : 0]);
       aim(n);
+      develop(true);
       pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
       cel.render(scene, camera, targets[n], null);
       renderer.setRenderTarget(null);
@@ -836,6 +864,7 @@ function recorder(outer) {
         renderer.films = true; // (this frame has that to draw: stage.js)
         shades(sheets[renderer.light && (n || look.all.value <= 0) ? 1 : 0]);
         aim(n, stage, ratio);
+        develop(!who.thought || now.real);
         if (n) pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
         else if (now.roams) roams(clock);
         else pose(0, now.t, now.clock);

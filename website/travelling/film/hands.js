@@ -242,12 +242,14 @@ export const blend = (a, b, k) => (k <= 0 ? a : k >= 1 ? b : a.map((v, i) => mix
 /** How far its edge is from the middle of the hand, `on` of the way. */
 const EDGE = (on) => mix(0.12, WRIST, on);
 /** Rubber: from the palm to its edge it can be pushed up and drawn out, and where it is thin it is paler. */
+const THIN = [0.86, 0.95, 1.0];
 function stretchy(material) {
-  const u = { on: { value: 1 }, pull: { value: v3() }, wave: { value: new THREE.Vector2() } };
+  const u = { on: { value: 1 }, pull: { value: v3() }, wave: { value: new THREE.Vector2() }, thin: { value: new THREE.Color().setRGB(...THIN) } };
   material.onBeforeCompile = (shader) => {
     shader.uniforms.gOn = u.on;
     shader.uniforms.gPull = u.pull;
     shader.uniforms.gWave = u.wave;
+    shader.uniforms.thinIs = u.thin;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nuniform float gOn; uniform vec3 gPull; uniform vec2 gWave; varying float vThin;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -267,8 +269,8 @@ function stretchy(material) {
           vThin = clamp(far * 1.5, 0., 0.75) * g;
         }`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vThin;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.95, 1.0), vThin);');
+      .replace('#include <common>', '#include <common>\nvarying float vThin; uniform vec3 thinIs;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, thinIs, vThin);');
   };
   material.customProgramCacheKey = () => 'glove';
   return { material, ...u };
@@ -289,7 +291,7 @@ function bare(side) {
   return (bares[side] = g);
 }
 
-const GLOVE = '#8ecbd8'; // as the masks; deeper, for it is right under the lamp
+export const GLOVE = '#8ecbd8'; // as the masks; deeper, for it is right under the lamp
 export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
   const g = new THREE.Group();
   g.rotation.order = 'YXZ';
@@ -342,6 +344,8 @@ export function gloved({ side = 1, size = 1, tone = GLOVE } = {}) {
     if (own && flesh) own.material.color.set(flesh);
     return g;
   };
+  /** What colour it has where it is drawn out (footage.js); null: its own. */
+  g.thin = (tone) => (tone ? rubber.thin.value.set(tone) : rubber.thin.value.setRGB(...THIN));
   /** The edge of it, on the side of the thumb, where another hand takes hold: in the hand's own space. */
   g.edge = (out) => out.set(-0.1 * side * mix(1.5, 1, rubber.on.value), 0.05, 0).add(v3(0, 0, EDGE(rubber.on.value))).add(v3(rubber.pull.value.x, rubber.pull.value.y, rubber.pull.value.z));
   const [bend, tilt, q] = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
