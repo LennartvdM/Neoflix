@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 100 · Looking something up finds the new parts
+
+Sixteen things a visitor might type, tried. "Simulation" and "tunnel vision" gave nothing, "another department" gave the agreement with the staff. **Kept:** parts and sheets can say what they are about in words the text doesn't use
+(`PART_ABOUT`, `find.js`), and "What there is to use" has three of the new parts: trying it out without a patient, which of the four looks like yours, and what to ask them. Eight of the sixteen are in the build's check now.
+
+- **Lesson:** a new part isn't finished until one can get to it. Try what somebody would type for it in the same round.
+
 ### 99 · The one story that still stood bare
 
 What changed because of it, top to bottom with everything in it: the sedation story was the only one without a drawing. **Kept:** the nurse says something about the baby, and the doctor turns round (`Speaks`, `figures/sides.jsx`).

@@ -16,6 +16,7 @@ export const TOOLS = [
       { page: 'a-mistake', part: 'To ask your legal department', as: 'What to ask your legal department' },
       { page: 'kept-for', part: 'To arrange with IT', as: 'What to arrange with IT' },
       { page: 'what-it-costs', part: 'What to put in a budget' },
+      { page: 'elsewhere', part: 'In your own department', as: 'Trying it out without a patient' },
     ],
   },
   {
@@ -55,7 +56,9 @@ export const TOOLS = [
   {
     name: 'To look something up',
     of: [
+      { page: 'like-ours', part: 'Which one looks like yours?', as: 'Which of the four units looks like yours' },
       { page: 'like-ours', part: 'Side by side', as: 'The four units side by side' },
+      { page: 'like-ours', part: 'If you write to one of them', as: 'What to ask one of the four units' },
       { page: 'does-it-work', part: 'What the studies found' },
       { page: 'what-it-costs', part: 'The hours in Leiden' },
       { page: 'kept-for', part: 'How long, where, and for whom', as: 'How long each unit keeps recordings' },
