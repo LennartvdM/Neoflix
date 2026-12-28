@@ -20,7 +20,7 @@ export const TONES = {
 export const CAP = 'M-23.7 -1.5 A23.7 23.7 0 0 1 23.7 -1.5 Q0 3 -23.7 -1.5 Z';
 export const capTurn = (look) => look * -27;
 const BACK = 'M-16.5 17 A23.7 23.7 0 1 1 16.5 17 Q0 23 -16.5 17 Z';
-const HAIR = 'M-23.7 3 A23.7 23.7 0 1 1 23.7 3 Q19.5 -1 17.5 -8 Q7 -5 -4 -12.5 Q-9 -3.5 -17.5 -4 Q-20 1 -23.7 3 Z'; // (with a parting)
+export const HAIR = 'M-23.7 3 A23.7 23.7 0 1 1 23.7 3 Q19.5 -1 17.5 -8 Q7 -5 -4 -12.5 Q-9 -3.5 -17.5 -4 Q-20 1 -23.7 3 Z'; // (with a parting)
 const KNOT = 'M0 0 L-6.5 7.5 M0 0 L-1.5 9.5';
 
 /** A head, 48 across round (x, y). `look`: -1 to the left, 1 to the right; `turned`: with its back to us. */
@@ -63,3 +63,14 @@ export function Person({ x = 0, y = 0, k = 1, as = 'doctor', look = 0, turned, h
 }
 /** One small head as a picture in a line of them. */
 export const Dot = ({ as, look, className, style }) => <svg viewBox="-25 -25 50 50" className={className} style={style} aria-hidden="true"><Head as={as} look={look} /></svg>;
+
+/** Somebody in the room of a walk (comes.jsx, stage.jsx, props.jsx): coloured by `.nfg-who`, so that they can change while they stand there. `look`: as for a head; `hair`: who doesn't work on the ward. */
+export const Body = ({ look = 0, hair }) => (
+  <>
+    <path d="M-10 -34 C-15 -28 -18 -14 -18 -5 Q-18 0 -12 0 H12 Q18 0 18 -5 C18 -14 15 -28 10 -34 Z" className="body" />
+    <circle cy="-51" r="23" className="face" />
+    <g transform="translate(0 -51)">{hair ? <path d={HAIR} transform={`scale(${look > 0 ? 1 : -1} 1)`} className="cap" /> : <path d={CAP} className="cap" style={{ transform: `rotate(${capTurn(look)}deg)` }} />}</g>
+    <path d="M-15 -64 A20 20 0 0 1 3 -70.5" className="shine" />
+    <circle cx="-21" cy="-13" r="5.6" className="hand" /><circle cx="21" cy="-13" r="5.6" className="hand right" />
+  </>
+);

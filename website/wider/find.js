@@ -32,7 +32,7 @@ const stem = (w) => {
   const s = w.replace(/(ings?|ed|es|s)$/, '');
   return s.length >= 5 ? s : w.length > 3 ? w.replace(/s$/, '') : w;
 };
-const rowsOf = (x) => [x.text, x.what, x.note, ...(x.lines || []).map((l) => l.text || l), ...(x.steps || []).map((s) => [s.title, s.text].filter(Boolean).join(': ')), ...(x.rows || []).map((r) => r.join(' · ')), ...(x.clips || []).map((c) => c.what)].filter(Boolean).flatMap((t) => bare(t).split(/\n\s*\n/));
+const rowsOf = (x) => [...(x.tells || []).map((t) => `${t.at}: ${t.text.replace(/\{[\w-]+: ([^}]+)\}/g, '$1')}`), x.text, x.what, x.note, ...(x.lines || []).map((l) => l.text || l), ...(x.steps || []).map((s) => [s.title, s.text].filter(Boolean).join(': ')), ...(x.rows || []).map((r) => r.join(' · ')), ...(x.clips || []).map((c) => c.what)].filter(Boolean).flatMap((t) => bare(t).split(/\n\s*\n/));
 const EVERY = [
   ...Object.entries(PLACES).flatMap(([page, x]) => [
     { page, title: x.title, name: x.title, about: ABOUT[page], rows: [...bare(x.text).split(/\n\s*\n/), ...(x.moments || []).map((m) => m.text)] },

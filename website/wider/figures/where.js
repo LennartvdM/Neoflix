@@ -33,10 +33,7 @@ export const WHERE = {
     },
   },
   'how-to-begin': {
-    'Before anything is recorded': beside('explain'),
-    'A first recording': beside('phone'),
-    'A first session': beside('row'),
-    Afterwards: beside('form'),
+    'Step by step': { figure: 'begins', how: 'instead', words: 'All of it in a list', high: 4200 },
     'What Leiden ran into': { figure: 'ran-into', how: 'instead', whole: true, high: 400 },
     'Who you need': { figure: 'need', how: 'instead', whole: true, high: 420, holds: ['Five people, whom the toolbox introduces by name', 'Five trained chairs, doctors and nurses, who take turns', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety'] },
     'How it grew in Leiden': { figure: 'grew', how: 'instead', whole: true, high: 230, holds: ['The baby and the hands, at birth', 'Weekly review, mostly with doctors', 'Also the whole room, with sound, and procedures on the unit', 'Neoflix: every other week, with doctors and nurses'] },
@@ -70,6 +67,7 @@ export const WHERE = {
     'Coaching in Melbourne': beside('two'),
   },
   'a-mistake': {
+    'If something goes wrong': { figure: 'mistake', how: 'instead', words: 'In short', high: 3300, holds: ['84 were about colleagues doing the same thing in different ways'] },
     'Two ways of looking': { figure: 'looking', how: 'instead', whole: true, high: 390 },
     'What to watch for': beside('glass'),
   },

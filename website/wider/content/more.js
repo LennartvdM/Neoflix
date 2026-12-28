@@ -247,28 +247,39 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   // The toolbox's quick-start, its fourteen steps in its own four parts, in our words (the story's session made these); then what Leiden ran into.
   'how-to-begin': [
-    { kind: 'steps', name: 'Before anything is recorded', steps: [
+    {
+      kind: 'steps', name: 'Step by step',
+      // Read along with a picture (wider/figures/begins.jsx): {name: these words} point at something in it.
+      tells: [
+        { at: 'Find a few who want to go first', text: 'Begin with {few: a few colleagues who don’t mind being recorded}. It helps if others trust them, and if they aren’t all from one profession. In Leiden there were five.\n\nYou’ll need them twice: to be in the first recording, and to explain it to the rest. You could {ask: ask it} like this: “We’d like to record something we do every day, and look at it together afterwards. Would you mind being in the first one?”' },
+        { at: 'Tell everybody', text: 'Then {team: the rest of the team}. Everybody who may be involved should hear about it before it begins, and in more than one meeting, because there’s always somebody who couldn’t be there.\n\nWhat they’ll want to {told: hear from you} is what it’s for, who gets to see a recording, and [how long it’s kept](/questions/kept-for). That it won’t be used to assess anybody can’t be said too often.' },
+        { at: 'Knock on three doors', text: '{head: Management} has to agree. A small trial is the easiest thing to ask for, and [this is what they tend to ask](/questions/to-decide).\n\n{privacy: Privacy or legal} can tell you what has to be asked of [families](/questions/the-familys-say) and of [staff](/questions/the-staffs-say). {it: IT} can set up the phone, and arrange how a recording gets from there to a protected place.\n\nIn an American survey, this is what held units back most when they wanted to begin, so it’s worth starting early.' },
+        { at: 'Choose something ordinary', text: 'Take {procedure: a procedure you do often and know well}, with little at stake, so that the first recording isn’t the difficult one. Keep it short.\n\n{phone: A phone that belongs to the ward} will do. Put it on a stand, with its notifications off, and look beforehand whether somebody will be standing in front of it. [What the four units use](/questions/what-is-recorded) can wait until later.' },
+        { at: 'Record it', text: 'On the day itself you ask {them: everybody who will be in it}. If one of them would rather not, you don’t record, and you try again another time.\n\nWhen {on: it’s on}, say so once, and leave it running. Afterwards the recording goes from the phone to the place you agreed on with IT.' },
+        { at: 'Look at it with those who were in it', text: 'Nobody else has seen it yet. {them: The people who were in it} look at it with you, and you begin with what went well.\n\nAt the end you ask whether {shown: it can be shown} to the others. That’s a new question, and the answer can be a different one. There are [a few questions for this first look](/sheets/first-look) that you can take along.' },
+        { at: 'Half an hour with the team', text: 'Choose {time: half an hour in which both doctors and nurses can come}. {you: You} open it: it’s for learning, and thank you to {them: the people who let themselves be recorded}.\n\nThen a few rules for {team: everybody}. Be specific, describe without judging, and talk about what was done, not about who did it. The rest is mostly helping people say what they saw. [A list for the chair](/sheets/chair) goes from the week before to the last five minutes.' },
+        { at: 'Before they leave', text: 'Ask {form: how it was}: what they learned, and whether it felt safe enough to speak. There are [a few questions](/sheets/afterwards) ready to use.\n\nThen take {one: one point} that came up, and agree on {who: who takes it further}. Tell the others as well what came out of it, also those who weren’t there.\n\nAfter that you can decide together whether you go on, and with what.' },
+        { at: 'And this week', text: 'For the first step you don’t need a camera or a plan yet. {ask: Ask} {colleague: one colleague}, over coffee, whether they’d like to try this with you.\n\nIf they do, there’s [one page with the whole of it](/sheets/overview) to look at together, and [a proposal](/sheets/proposal) for when you go to management.' },
+      ],
+      steps: [
       { title: 'Decide what you want from it', text: 'Getting better at one procedure, for instance, or seeing where a process stalls.' },
       { title: 'Explain it to the team and to management', text: 'To everybody who will be involved, and in more than one meeting. Management has to agree, and [this is what they tend to ask](/questions/to-decide).' },
       { title: 'Write down how you handle privacy', text: 'Consent of [staff](/questions/the-staffs-say) and [families](/questions/the-familys-say), where a recording is stored, who may see it and [how long it’s kept](/questions/kept-for).' },
-    ], from: ['Quick-start'] },
-    { kind: 'steps', name: 'A first recording', continues: true, steps: [
       { title: 'Find a few people who want to go first', text: 'Colleagues who don’t mind being recorded and who can explain it to the others.' },
       { title: 'Choose something routine', text: 'A familiar procedure with little at stake, so that the first recording isn’t the difficult one. [What the four units record](/questions/what-is-recorded).' },
       { title: 'Keep the equipment simple', text: 'A phone that belongs to the ward will do. Have IT set it up, so that it’s locked and nothing goes to the cloud.' },
       { title: 'Watch it with the people who are in it', text: 'What went well comes first, and then what could be better. There are [questions for that first look](/sheets/first-look).' },
-    ], from: ['Quick-start'] },
-    { kind: 'steps', name: 'A first session', continues: true, steps: [
       { title: 'Agree on how feedback is given', text: 'Be specific, describe without judging, and talk about what was done instead of who did it. [Who is in the room](/questions/the-room) has more on why.' },
       { title: 'Say that it’s for learning', text: 'At the start, every time.' },
       { title: 'Thank the people who let themselves be recorded' },
       { title: 'Help people say what they saw', text: 'There’s [a list for the chair](/sheets/chair), from the week before to the last five minutes.' },
       { title: 'End with what you take from it' },
-    ], from: ['Quick-start'] },
-    { kind: 'steps', name: 'Afterwards', continues: true, steps: [
       { title: 'Ask the team how it was', text: 'What they learned, and whether it felt safe. [A few questions](/sheets/afterwards) they can fill in before they leave.' },
       { title: 'Then decide how to go on', text: 'With the trial and what the team said about it you can write your own way of working, and widen it from there: longer recordings, and procedures that are less simple.' },
-    ], from: ['Quick-start'] },
+      ],
+      note: 'What you could say to a colleague is our own suggestion.',
+      from: ['Quick-start', 'Toolbox 2.1', 'Toolbox 2.3', 'Paper 4'],
+    },
     {
       kind: 'table', name: 'Who you need',
       heads: ['', 'What for', 'In Leiden'],
@@ -618,6 +629,25 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'a-mistake': [
     {
+      kind: 'list', name: 'If something goes wrong',
+      tells: [
+        { at: 'Something goes wrong', text: 'Say {you: you} are being recorded, and something goes wrong. For {baby: the baby} you do what you would always do.\n\nAfterwards it’s {report: reported in the usual way}, just as it would be without a recording.' },
+        { at: 'Who looks at it first', text: 'In Leiden {them: the people who were in it} see a recording before anybody else, and if one of them says no it isn’t shown.\n\nIn Melbourne there’s one more step. If a recording shows a serious departure from the usual care, or something that may be distressing for the team, such as a death, {director: the director of the unit} is asked about it before it’s shown in a session.' },
+        { at: 'Can somebody else ask for it?', text: 'Perhaps this is what worries you. {court: Whether a court could ask for it} isn’t clear, and it differs by country. Until your legal department has said otherwise, you’d better assume that it can.\n\nWhat we do know is that Leiden has reviewed recordings since 2014 without any medicolegal problems. And for the United States, a review found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording.' },
+        { at: 'So ask beforehand', text: '{legal: Your legal department} can look into it before anything is recorded. There are {four: four questions}: whether a recording could be used in court, whether it has any protection, whether it has to be kept after an incident, and whether it’s part of the medical record.\n\nThey’re written out further down this page, so that you can send them on.' },
+        { at: 'If it’s shown in a session', text: 'Then {chair: the chair} sees to it that nobody goes looking for somebody to blame. The question is {how: how it could come about}. How busy was it, what could you see from where you stood, who had just left?\n\nAn error is discussed, but as something that happened to people who were trying to do it well.' },
+        { at: 'Mostly it’s about something else', text: 'In nine months Leiden noted 120 points, a dot for each. {most: 84 of them} were about colleagues doing the same thing in different ways, where what works best depends on the child and the situation.\n\n{rest: The other 36} were something to practise, something to change in a protocol or the equipment, or a question for somebody else.' },
+        { at: 'On your own ward', text: 'Three things are good to have on paper before the first recording: that it {not: won’t be used to assess anybody}, {told: who is told} if there has been an incident, and whether the recording then {kept: has to be kept}.\n\nThey’re in [an agreement with the staff](/sheets/agreement) that you can adapt. If you’re the one who has been asked to be recorded, you can ask for it.' },
+      ],
+      lines: [
+        'It’s reported in the usual way, as it would be without a recording.',
+        'In Leiden the people who were in it see it first, and decide whether it’s shown. In Melbourne the director of the unit is asked first when it’s serious, or may be distressing for the team.',
+        'Until your legal department has said otherwise, assume that somebody outside the hospital can ask for it.',
+        'In a session the question is how it could come about, and not who did it.',
+      ],
+      from: ['Paper 4', 'Weimar 2025', 'Toolbox 1.1', 'Toolbox 3.1', 'Succar 2024', 'Paper 3'],
+    },
+    {
       kind: 'list', name: 'To ask your legal department',
       lines: [
         'Could a recording be used in court here?',
@@ -653,11 +683,6 @@ So the form changed along the way. They added a closing round, in which the chai
       text: 'For the United States, a review from 2024 found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording. That kind of protection depends on the recording being made as part of quality improvement, and it says nothing about other countries. Much of the other case law on hospital video was about recordings that had been destroyed, which is one more reason to agree beforehand on what is deleted, and when.',
       note: 'We have only read the summary.',
       from: ['Succar 2024'],
-    },
-    {
-      kind: 'text', name: 'What Melbourne does first',
-      text: 'If a recording shows a serious departure from the usual care, or something that may be distressing for the team, such as a death, the director of the unit is asked about it before it’s shown in a session.',
-      from: ['Weimar 2025'],
     },
   ],
   'two-units': [

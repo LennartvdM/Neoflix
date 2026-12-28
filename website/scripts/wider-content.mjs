@@ -25,7 +25,7 @@ const partIds = new Map(Object.entries(MORE).flatMap(([slug, all]) => all.map((x
 const idOf = (x) => partIds.get(x);
 const hrefOf = ({ sheet, page, part }) => (sheet ? `sheet-${sheet}` : part ? idOf(MORE[page].find((x) => x.name === part)) : page);
 const countBefore = (all, n) => (all[n].continues && all[n - 1]?.steps ? countBefore(all, n - 1) + all[n - 1].steps.length : 0);
-const under = (x, n, all) => `<div class="m" id="${idOf(x)}">${x.name ? `<h4>${esc(x.name)}</h4>` : ''}${{
+const under = (x, n, all) => `<div class="m" id="${idOf(x)}">${x.name ? `<h4>${esc(x.name)}</h4>` : ''}${(x.tells || []).map((t) => `<h5>${esc(t.at)}</h5>${p(paragraphs(t.text.replace(/\{[\w-]+: ([^}]+)\}/g, '$1')))}`).join('')}${x.tells ? '<p class="n">On the page this goes with a picture, one step at a time. In short:</p>' : ''}${{
   table: () => `<div class="w"><table><thead><tr>${x.heads.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(([a, ...rest]) => `<tr><th scope="row">${esc(a)}</th>${rest.map((c) => `<td>${line(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
   steps: () => `<ol start="${countBefore(all, n) + 1}">${x.steps.map((s) => `<li><b>${esc(s.title)}.</b>${s.text ? ` ${line(s.text)}` : ''}</li>`).join('')}</ol>`,
   list: () => `<ul>${x.lines.map((l) => `<li>${line(l)}</li>`).join('')}</ul>`,

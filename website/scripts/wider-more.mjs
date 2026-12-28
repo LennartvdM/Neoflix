@@ -46,7 +46,7 @@ for (const [slug, more] of Object.entries(MORE)) {
       if (!source) no(`${from} may not be quoted`);
       else if (!flat(source).includes(flat(x.text))) no('not word for word in its source');
     }
-    for (const text of [x.text, x.what, x.note, ...(x.lines || []).map((l) => l.text || l), ...(x.rows || []).flat(), ...(x.steps || []).map((s) => s.text)].filter(Boolean)) {
+    for (const text of [x.text, x.what, x.note, ...(x.lines || []).map((l) => l.text || l), ...(x.rows || []).flat(), ...(x.steps || []).map((s) => s.text), ...(x.tells || []).map((t) => t.text)].filter(Boolean)) {
       for (const { to } of cut(text).filter((b) => b.to)) {
         const [, kind, id] = to.split('/');
         if ((kind === 'questions' && !PLACES[id]) || (kind === 'sheets' && !SHEETS[id])) no(`${to} is no page`);

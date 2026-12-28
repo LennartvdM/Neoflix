@@ -473,7 +473,8 @@
 .nfg-has .sound { fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity 0.5s; } .nfg-has .sound.on { opacity: 1; }
 .nfg-has .tape { fill: #e3e9f6; } .nfg-has .taped { transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .taped rect { fill: #8fa1f4; }
 .nfg-has .mark { opacity: 0; transition: opacity 0.5s 0.8s; } .nfg-has .mark.on { opacity: 1; } .nfg-has .mark circle { fill: #fff; stroke: var(--doctor); stroke-width: 2.6; transition: fill 0.4s; } .nfg-has .mark.lit circle { fill: var(--brand); } .nfg-has .mark text { font: 500 13.5px var(--text); fill: var(--soft); } .nfg-has .mark.lit text { fill: var(--brand); }
-.nfg-who.chair { --cap: #a9b5d8; --body: #93a0c8; --line: #6c7aa8; } .nfg-who.parent { --body: #c9d5ec; --line: #8292bd; } .nfg-who.partner { --body: #b3c0e0; --line: #6c7aa8; }
+.nfg-who.partner { --cap: #94a4d2; --body: #b3c0e0; --line: #6c7aa8; }
+.nfg-who.chair { --cap: #a9b5d8; --body: #93a0c8; --line: #6c7aa8; }
 .nfg-has .leg { fill: none; stroke: #8b9ac2; stroke-width: 4.5; stroke-linecap: round; }
 .nfg-has .box { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.8; transition: fill 0.4s; } .nfg-has .lens { fill: #5d698a; } .nfg-has .light { fill: #1f9298; }
 .nfg-has.lit .box { fill: #b3c1f8; }

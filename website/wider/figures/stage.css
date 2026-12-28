@@ -1,0 +1,20 @@
+/* stage.css — what a walk's room has (stage.jsx) beside its people, who are in figures.css. */
+.nfg-stage .leg { fill: none; stroke: #8b9ac2; stroke-width: 4; stroke-linecap: round; }
+.nfg-stage .device { fill: #5b6aa6; stroke: #46538a; stroke-width: 1.6; }
+.nfg-stage .light { fill: #c9d3ee; }
+.nfg-stage .light.on { fill: #7fe3df; }
+.nfg-stage .sees { fill: #86d3d9; opacity: 0.2; }
+.nfg-stage .knob { fill: #8b9ac2; }
+.nfg-stage .balloon { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; stroke-linejoin: round; }
+.nfg-stage .asks { font: 500 24px var(--display); fill: var(--brand); }
+.nfg-stage .lines { fill: none; stroke: #8fa1f4; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nfg-stage .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.6; }
+.nfg-stage .nfg-you { font: 600 14px var(--text); fill: var(--brand); }
+.nfg-stage .thing :is(.screen, .balloon, .paper, .device, .half) { transition: fill 0.4s, stroke 0.4s; }
+.nfg-stage .thing.lit :is(.screen, .balloon, .paper) { fill: #dbe3ff; stroke: #5f76e6; }
+.nfg-stage .thing.lit .device { fill: #3f57cf; }
+.nfg-stage .thing.lit .half { fill: #8fa1f4; }
+.nfg-stage .dots circle { fill: #a9b8f6; transition: fill 0.4s; }
+.nfg-stage .thing[data-is='rest'] .dots circle { fill: #c3cfe8; }
+.nfg-stage .thing.lit .dots circle { fill: #5f76e6; }
+.nfg-stage .nfg-who.office, .nfg-who.parent { --cap: #b4c2e2; --body: #c9d5ec; --line: #8292bd; }
