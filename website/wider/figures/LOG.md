@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 41 · What stands under the text (2026-12-28)
+
+- The story's session made the frame in which the words stand in the picture, out of focus there. Under every text was the same window; now it can be what the text is at (`Near` in `props.jsx`, left of 0): the colleagues who don't
+  see the recording yet, large and from behind, who lean into focus at "the others"; two more in the room who hear that the camera is on; the server of the hospital, twice, because it is the same one.
+- Where a text comes down to the foot of the picture nobody stands under it: large heads behind a link made it hard to read. The servers are at half strength for the same reason.
+- The picture's own title is gone beside a text: it said the heading next to it once more. Above a text, on a phone, it is still there.
+
 ### 40 · An ear (2026-12-28)
 
 - The owner: "Maybe a small round ident in the headpiece for the characters that have hair, to suggest ears and differentiate them from caps which also separates them from medical personnel". It is a bite out of the hairline in

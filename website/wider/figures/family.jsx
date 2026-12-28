@@ -43,7 +43,7 @@ function Family({ at: n, lit }) {
   return (
     <Room>
       <g className="nfg-rings">
-        <Soft words={[{ text: now.title, x: 20, y: 34, size: 23, start: true }, { text: now.title, x: 540, y: 34, size: 23, end: true } /* (left on a phone, right beside a text) */, ...WORDS.map(([text, x, y, stop]) => ({ text, x, y, on: stop == null || stop === n }))]}>
+        <Soft words={[{ text: now.title, x: 20, y: 34, size: 23, start: true, title: true }, ...WORDS.map(([text, x, y, stop]) => ({ text, x, y, on: stop == null || stop === n }))]}>
           {RINGS.map(([r, name]) => <circle key={name} cx={CX} cy={CY} r={r} />)}
         </Soft>
         {[...RINGS, [0, 'outside', 494]].map(([, name, x]) => <text key={name} x={x} y="388" textAnchor="middle">{name}</text>)}
