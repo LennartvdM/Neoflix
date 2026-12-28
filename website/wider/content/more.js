@@ -902,6 +902,18 @@ So the sessions changed along the way. They added a closing round, in which the 
   ],
   'like-ours': [
     {
+      kind: 'table', name: 'Which one looks like yours?',
+      heads: ['', 'Look at', 'What they ran into'],
+      rows: [
+        ['You’re starting on your own, with hardly any time or equipment', '[Melbourne](/questions/what-is-recorded). One camera with a wide lens on the resuscitator, held by magnets, which has the monitor in view as well.', 'The camera overheats. And of the 108 recordings, 37 have been formally reviewed.'],
+        ['You’d like doctors and nurses to look back together', '[Leiden](/questions/the-room). Half an hour every other week, with everybody asked three times.', 'Because it’s voluntary, not everything is recorded. And [the preparation takes hours](/questions/what-it-costs).'],
+        ['Your hospital wants to arrange it for everybody at once', '[Philadelphia](/questions/the-familys-say). It’s part of the consent on admission, with a way to opt out, and recordings are deleted after 28 or 45 days.', 'Somebody forgets to press the button, and then the beginning is missing. And reviewing takes a lot of time there too.'],
+        ['You’re thinking of procedures on the unit, not only of births', '[Vienna](/questions/what-is-recorded). From lines and lumbar punctures to surgery, partly with eye-tracking glasses.', 'Getting approval for privacy, and arranging the consent.'],
+      ],
+      note: 'The division is ours. You can also take the camera from one and the consent from another, as long as your own hospital agrees to it.',
+      from: ['units', 'Paper 4'],
+    },
+    {
       kind: 'table', name: 'Side by side',
       heads: ['', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
       rows: [
@@ -920,6 +932,11 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'history', name: 'With hardly any means',
       text: 'A district hospital on Pemba, an island of Tanzania, with some 5,000 births a year, tried recording for four weeks in 2019. It had a camera over the resuscitation table that switched itself on when something moved. It ran on power banks, because the electricity wasn’t reliable, and a shield round it showed everybody that only the baby and the hands were in the picture.\n\nOf the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer. Of the 26 staff, 24 were comfortable with it. More than a third of the women couldn’t be asked, because they were in too much pain, came in late or had an emergency.\n\nThis was research. The recordings were scored against the guideline, and the paper doesn’t say whether the staff looked at them together.',
       from: ['Holm-Hansen 2022'],
+    },
+    {
+      kind: 'text', name: 'If you write to one of them',
+      text: 'Each of the four has an address [on its page](/toolbox/level-1-fundamentals/4.-learning-from-success-stories), and they say themselves that you can ask them. It helps if you tell them in a few lines what your ward is like: how many of you there are, what you’d want to record, and where you’re stuck.\n\nWhat isn’t on any of these pages is how the first months went. You could ask who was against it and what happened then, what they would do differently now, and whether you may see the papers they used, such as the form for staff or the letter to the hospital. Those are our suggestions. Here you’ll find an example of [what you can agree with the staff](/sheets/agreement), and of [a proposal for the hospital](/sheets/proposal).',
+      from: ['units'],
     },
   ],
   'a-session': [

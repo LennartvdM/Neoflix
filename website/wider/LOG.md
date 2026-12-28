@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 93 · How the four compare, beginning with your own ward
+
+The page compared four hospitals in seven rows, and left it to the reader to find out which of them was any use. **Kept:** first four situations a reader may be in, which unit to look at then, and what that unit ran into;
+then the seven rows; then the hospital on Pemba; then what to put in a message to one of them. This was the last of the thirteen.
+
 ### 92 · What else can you use it for, beginning with one person
 
 **Expected:** the page only needed another order and an end. **Kept:** first somebody who looks back with one other person, then teaching in general, then how a recording became a study, then what a hospital hadn't known, the
