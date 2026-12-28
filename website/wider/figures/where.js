@@ -68,13 +68,12 @@ export const WHERE = {
     'Coaching in Melbourne': beside('two'),
   },
   'a-mistake': {
-    'If something goes wrong': { figure: 'mistake', how: 'instead', words: 'In short', high: 3300, holds: ['84 were about colleagues doing the same thing in different ways'] },
+    'If something goes wrong': { figure: 'mistake', how: 'instead', words: 'In short', high: 3300, holds: ['{most: 84 of them} were about colleagues doing the same thing in different ways'] },
     'Two ways of looking': { figure: 'looking', how: 'instead', whole: true, high: 390 },
     'What to watch for': beside('glass'),
   },
-  'to-decide': { 'If they come to you': { figure: 'decides', how: 'instead', words: 'In short', high: 3300, holds: ['ten led to a change in a protocol or a piece of equipment'] },
+  'to-decide': { 'If they come to you': { figure: 'decides', how: 'instead', words: 'In short', high: 3300, holds: ['{change: Ten} led to a change in a protocol or a piece of equipment'] },
     'What there is to decide': { figure: 'decide', how: 'instead', whole: true, high: 400 },
-    'What has to come from you': beside('told'),
   },
   'we-debrief': {
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
@@ -104,8 +103,7 @@ export const WHERE = {
     'What a family will want to know': { figure: 'to-know', how: 'instead', whole: true, high: 620 },
   },
   'what-it-costs': {
-    'The hours in Leiden': { figure: 'takes', how: 'instead', words: 'All of it in a table', high: 3300, holds: ['eight and a half for the seventeen people who come', '2 to 3 hours for each session, with the first look included', 'Half an hour, with seventeen people on average'] },
-    '11 hours': { figure: 'eleven', how: 'instead', whole: true, high: 190, holds: ['eight and a half for the seventeen people who come, and two to three for the chair'] },
+    'The hours in Leiden': { figure: 'takes', how: 'instead', words: 'All of it in a table', high: 3300, holds: ['Seventeen times half an hour is {together: eight and a half hours}', '2 to 3 hours for each session, with the first look included', 'Half an hour, with seventeen people on average'] },
   },
   'what-is-recorded': {
     'What the units use': {

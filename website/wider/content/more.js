@@ -416,11 +416,6 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 4', 'Paper 2'],
     },
     {
-      kind: 'number', figure: '11 hours',
-      what: 'of staff time, at the least, goes into one session: eight and a half for the seventeen people who come, and two to three for the chair. The sum is ours, and everything we don’t know the hours of is left out.',
-      from: ['Paper 4'],
-    },
-    {
       kind: 'table', name: 'What to put in a budget',
       heads: ['', 'To begin with', 'Later on'],
       rows: [
@@ -670,7 +665,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       tells: [
         { at: 'Something goes wrong', text: 'Say {you: you} are being recorded, and something goes wrong. For {baby: the baby} you do what you would always do.\n\nAfterwards it’s {report: reported in the usual way}, just as it would be without a recording.' },
         { at: 'Who looks at it first', text: 'In Leiden {them: the people who were in it} see a recording before anybody else, and if one of them says no it isn’t shown.\n\nIn Melbourne there’s one more step. If a recording shows a serious departure from the usual care, or something that may be distressing for the team, such as a death, {director: the director of the unit} is asked about it before it’s shown in a session.' },
-        { at: 'Can somebody else ask for it?', text: 'Perhaps this is what worries you. {court: Whether a court could ask for it} isn’t clear, and it differs by country. Until your legal department has said otherwise, you’d better assume that it can.\n\nWhat we do know is that Leiden has reviewed recordings since 2014 without any medicolegal problems. And for the United States, a review found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording.' },
+        { at: 'Can somebody else ask for it?', text: 'Perhaps this is what worries you. {court: Whether a court could ask for it} isn’t clear, and it differs by country. Until your legal department has said otherwise, you’d better assume that it can.\n\nIn Leiden it hasn’t led to any problems so far. What is known from courts in the United States is at the end of this page.' },
         { at: 'So ask beforehand', text: '{legal: Your legal department} can look into it before anything is recorded. There are {four: four questions}: whether a recording could be used in court, whether it has any protection, whether it has to be kept after an incident, and whether it’s part of the medical record.\n\nThey’re written out further down this page, so that you can send them on.' },
         { at: 'If it’s shown in a session', text: 'Then {chair: the chair} sees to it that nobody goes looking for somebody to blame. The question is {how: how it could come about}. How busy was it, what could you see from where you stood, who had just left?\n\nAn error is discussed, but as something that happened to people who were trying to do it well.' },
         { at: 'Mostly it’s about something else', text: 'In nine months Leiden noted 120 points, a dot for each. {most: 84 of them} were about colleagues doing the same thing in different ways, where what works best depends on the child and the situation.\n\n{rest: The other 36} were something to practise, something to change in a protocol or the equipment, or a question for somebody else.' },
@@ -819,7 +814,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'steps', name: 'What happens, in Leiden',
       tells: [
-        { at: 'Somebody asks you', text: 'Before the procedure, {asks: a colleague} asks {question: whether it’s all right with you} that it’s recorded. If you say no, it isn’t.\n\nThis goes for recordings in which you can be recognised. When only hands are in the picture, you’re told about it and can object, but you aren’t asked each time.' },
+        { at: 'Somebody asks you', text: 'Before the procedure, {asks: a colleague} asks {question: whether it’s all right with you} that it’s recorded. If you say no, it isn’t.\n\nThis goes for recordings in which you can be recognised. Those that only show hands are made at nearly every stabilisation at birth there, and become part of the medical record. Staff know about them and can object, but they aren’t asked each time.' },
         { at: 'You do your work', text: '{camera: The camera} is already in place, or one of you wears the glasses. You do what you always do.\n\nSeveral people in Leiden had been nervous beforehand. In the interviews all of them said that they forgot about the camera once they were working.' },
         { at: 'You look at it', text: 'With {chair: the chair} and {others: the others who are in it}, before anybody else does. They’ll ask you what you remember, what went well, and what was going on that the camera didn’t catch.\n\nSeeing yourself can be uncomfortable. People in Melbourne who have done it say so too, and that it was worth it for what they learned.' },
         { at: 'You decide', text: 'You’re asked again, now about {shown: showing it to the others}. If you’d rather not, it isn’t used, even when {others: a colleague who was there} has no objection.\n\nIf you say yes you can still change your mind, until the session begins.' },
@@ -1059,16 +1054,6 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Follow-up', 'Who sees to it that something is done with what comes out', '[What changed because of it?](/questions/what-changed)'],
       ],
       from: ['Toolbox 2.3', 'Toolbox 3.1', 'Toolbox 3.2', 'Paper 4'],
-    },
-    {
-      kind: 'list', name: 'What has to come from you',
-      lines: [
-        'Permission, for a trial and for a certain period.',
-        'Telling the staff yourself what it’s for, more than once: in a meeting, at the handover, in the newsletter.',
-        'Room in the roster, for whoever chairs and for whoever attends.',
-        'Keeping to it if somebody would rather not take part.',
-      ],
-      from: ['Toolbox 2.3', 'Quick-start'],
     },
   ],
   'to-keep-going': [

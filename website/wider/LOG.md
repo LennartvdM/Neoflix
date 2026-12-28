@@ -30,6 +30,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 94 · All thirteen read as one text
+
+Read every word of the thirteen, in order. **Found:** the six pages with a walk said the same thing twice, the answer at the top and the walk under it, often in the same sentence, and now and then a list a third time. The
+answers were written before there were walks, and nobody had read the two together. **Changed:** on those six the answer now says what it comes to and leaves the telling to the walk. What only the answer had went into the walk.
+
+- Gone: the "11 hours" drawing (the walk above it draws the same hours) and "What has to come from you" (the walk above it says all four).
+- The proposal for management stood open on two pages. It is on "How do we start?" only now, and every link to it goes there.
+- The illustration session gave every page more white space, after the owner: "plenty of white space padding for a calm vibe". Fewer words helps that as well.
+- **Lesson:** when a new form comes under an old text, read them in one go. Each was fine by itself.
+
 ### 93 · How the four compare, beginning with your own ward
 
 The page compared four hospitals in seven rows, and left it to the reader to find out which of them was any use. **Kept:** first four situations a reader may be in, which unit to look at then, and what that unit ran into;
