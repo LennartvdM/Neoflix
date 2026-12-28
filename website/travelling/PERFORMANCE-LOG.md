@@ -11,6 +11,19 @@ say much about filling in, too little about triangles, and nothing about how a p
 - Beside a page the small film is drawn 20 times a second on a phone while one reads. Is that calm, or choppy? (round 23)
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 24 · The text that comes along with a step (2026-12-28)
+
+**From the story's session:** with a page open the next text is put up at the first moment of a step now, not 0.9 s after it. **Expected:** a hitch as the journey begins, on a slow phone.
+
+**Seen** (phone, processor four times slower, the drawing itself left out; how long the page stands still, in ms, for six steps):
+
+| | as the step begins | on the way |
+| --- | --- | --- |
+| text after 0.9 s | 133, 133, 100, 117, 0, 283 | up to 100, five of them |
+| text at once | 150, 183, 150, 183, 0, 400 | up to 100, three of them |
+
+**Nothing changed: it is better like this.** The beginning takes some 50 ms longer, when nothing has moved yet, and the hitch in the middle of the walk is gone in the first three steps. (400: `the-first-look`, a long page and a room with it.)
+
 ## 23 · The film beside a page: a strip, and fewer pictures (2026-12-27)
 
 **With the story's round "the story stays in the window"** the film is always to be seen while somebody reads, small, in a strip above the page or beside it. So the rest of round 16 (nothing drawn under the paper) is gone, and round 18 (fewer points) with it.
