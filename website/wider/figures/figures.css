@@ -171,20 +171,26 @@
 .nfg-half-hour .under span { position: absolute; translate: -50%; white-space: nowrap; }
 .nfg-half-hour .under span:first-child { translate: 0; } .nfg-half-hour .under span:last-child { translate: -100%; }
 
-/* Asked three times: the way goes on, and each time there is a way out. */
-.nfg-thrice ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.nfg-thrice li { padding-right: 20px; }
-.nfg-thrice li > svg { width: min(100%, 230px); }
-.nfg-way { position: relative; height: 44px; margin-right: -20px; }
-.nfg-thrice li:last-child .nfg-way { margin-right: 0; }
-.nfg-way i { position: absolute; left: 0; right: 0; top: 4px; height: 8px; background: var(--doctor); }
-.nfg-thrice li:first-child i { border-radius: 4px 0 0 4px; }
-.nfg-thrice li:last-child i { right: 13px; }
-.nfg-thrice li:last-child .nfg-way::after { content: ''; position: absolute; right: 0; top: -2px; border: solid transparent; border-width: 10px 0 10px 15px; border-left-color: var(--doctor); }
-.nfg-way u { position: absolute; left: 26px; top: 12px; width: 26px; height: 32px; border: solid #aebbdb; border-width: 0 0 5px 5px; border-radius: 0 0 0 14px; }
-.nfg-thrice .no { margin: -14px 0 12px 58px; font-size: 15px; line-height: 1.4; }
-.nfg-thrice h3 { font: 500 18px/1.3 var(--display); margin-bottom: 2px; }
-.nfg-thrice p { font-size: 15px; line-height: 1.5; }
+/* Asked three times, read along: the recording is at the height one reads at (`--y`), or out over the edge (`--out`). */
+.nfg-along .nfg-card { position: relative; max-width: 880px; padding: 14px 26px 16px 86px; }
+.nfg-along .rail { position: absolute; left: 42px; top: 0; bottom: 0; --y: calc(100% - 52px); }
+.nfg-along .rail > i { position: absolute; left: -3px; top: 26px; bottom: 80px; width: 6px; border-radius: 3px; background: #dfe6f4; }
+.nfg-along .rail > i::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--y) - 26px); max-height: 100%; border-radius: 3px; background: var(--doctor); }
+.nfg-along .rail > b { position: absolute; z-index: 2; left: -22px; top: calc(var(--y) - 16px); width: 44px; }
+.nfg-along .left .rail > i::after { height: calc(var(--out) - 26px); }
+.nfg-along .left .rail > b { top: calc(var(--out) - 10px); transform: translateX(-46px) rotate(-14deg); }
+.nfg-along .left .rail rect { stroke-dasharray: 4 4; stroke: #8b9ac2; } .nfg-along .left .rail path { fill: #aebbdb; }
+.nfg-along li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: center; min-height: 142px; }
+.nfg-along li > svg { width: 132px; }
+.nfg-along h3 { font: 500 21px/1.25 var(--display); margin-bottom: 4px; }
+.nfg-along li p { font-size: 17px; line-height: 1.6; }
+.nfg-along [role='button'] { display: inline; border: 0; padding: 1px 3px 2px; margin: 0 -3px; border-radius: 6px; background: #e4eafd; font: inherit; color: var(--brand); text-align: left; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.nfg-along [role='button']:is(:hover, [aria-pressed='true']) { background: var(--brand); color: #fff; }
+.nfg-along .says { opacity: 0; } .nfg-along .says:is(.ask, .yes, .no) { opacity: 1; }
+.nfg-along .end { display: flex; align-items: center; gap: 12px; height: 72px; margin-left: -80px; }
+.nfg-along .screen { width: 72px; height: 54px; flex: none; border-radius: 8px; border: 2px solid #8b9ac2; background: #f3f6fd; }
+.nfg-along .end span + span { display: flex; gap: 3px; } .nfg-along .end svg { width: 34px; height: 34px; }
+.nfg-along .left .end { opacity: 0.35; }
 
 /* Nine hospitals; and eleven hours. */
 .nfg-nine { max-width: 760px; }
@@ -335,7 +341,7 @@
 .nfg-talk > .trv-pg__small { margin-top: 12px; }
 
 @container (max-width: 560px) {
-  .nfg-ba dl > div, .nfg-long dl > div, .nfg-survey dl > div, .nfg-steps3 ol, .nfg-ba ul, .nfg-thrice ol, .nfg-eleven { grid-template-columns: minmax(0, 1fr); }
+  .nfg-ba dl > div, .nfg-long dl > div, .nfg-survey dl > div, .nfg-steps3 ol, .nfg-ba ul, .nfg-eleven { grid-template-columns: minmax(0, 1fr); }
   .nfg-long dt { grid-row: auto; } .nfg-long .who { grid-column: 1; }
   .nfg .nfg-axis { margin-left: 0; }
   .nfg-survey > svg { display: none; }
@@ -349,6 +355,7 @@
   .nfg-who-sees dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-who-sees dt { grid-row: auto; }
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
   .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead svg { width: 28px; } .nfg-uses thead .who { display: none; } .nfg-uses tbody th { font-size: 14px; } .nfg-uses tbody .who { grid-column: 1 / -1; padding: 0 0 9px; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
+  .nfg.nfg-along .nfg-card { padding: 12px 16px 14px 60px; } .nfg-along .rail { left: 30px; } .nfg-along .rail > b { width: 36px; left: -18px; } .nfg-along li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0 12px; } .nfg-along li > svg { width: 104px; } .nfg-along .end { margin-left: -54px; } .nfg-along .screen { width: 48px; height: 42px; } .nfg-along .end svg { width: 28px; height: 28px; }
   .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { grid-template-columns: 60px minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div > svg { width: 60px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { grid-column: 2; }
   .nfg-decide .more { text-align: left; }
   .nfg-asks .nfg-card { grid-template-columns: minmax(0, 1fr); gap: 8px; } .nfg-asks dl { gap: 14px; } .nfg-asks dl > div, .nfg-need dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-asks .nfg-card > svg { justify-self: start; width: 48px; }
@@ -390,8 +397,7 @@
   .nfg-a-back { transition: transform 1s 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
   .nfg:not(.in) .nfg-a-back { transform: translateX(44px); }
   .nfg:not(.in) .nfg-a-on { transform: translate(-22px, 20px); }
-  .nfg-way i { transition: clip-path 0.5s linear; transition-delay: calc(var(--n) * 0.45s + 0.2s); clip-path: inset(0); }
-  .nfg:not(.in) .nfg-way i { clip-path: inset(0 100% 0 0); }
+  .nfg-along .rail > b { transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); } .nfg-along :is(.says, .end, [role='button']) { transition: opacity 0.25s, background 0.2s; }
   .nfg:not(.in) .nfg-a-up { transform: translateY(26px); }
   .nfg:not(.in) .nfg-a-near { transform: translate(-30px, 12px) scale(0.5); }
   .nfg:not(.in) .nfg-a-lean { transform: rotate(-7deg); }

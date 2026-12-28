@@ -7,9 +7,9 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- Wait for nothing, but add no new `instead`: the pattern comes from the story's session, with Who is in the room? as its example.
-- Then the list under "Together", from the top.
-- Until then: make the parts of a figure addressable (one name per row, dot or person), so that a sentence can point at them.
+- Compare Asking three times with the pattern of the story's session once that stands, and make the two one way of doing it.
+- Then the list under "Together", from the top; Does it work? first.
+- No new `instead` without its text beside it.
 
 ## For the owner
 
@@ -53,6 +53,19 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 15 · Read along: asked three times (2026-12-28)
+
+The first try at the owner's new direction, while the story's session makes Who is in the room? Another page, another means, so that there are two to compare.
+
+- **The steps are back as text**, large, and a recording comes along beside them at the height one is reading. Whoever is asked has a question until it has passed, and then a yes. *Kept.* The one-line path with its three
+  labels of mine ("It isn't recorded") is gone: the text says it better, in the page's own words.
+- **The words are the doors.** "If somebody in the team would rather not, you don't record" is coloured, and under the pointer, with the keyboard or with a finger the recording leaves right there, over the edge of the card,
+  and the row of people at the end goes pale. Three sentences that said the same thing now do it.
+- What it taught: tied to the reading line it needs no instruction, and it is still a page. It only works because the text runs down; side by side it couldn't. The coloured words have to be real words in the line, not
+  a button that pushes the line apart.
+- 170 px higher than the path was. With reduced motion and on paper the recording has arrived.
+
 
 ### 14 · Two more tables, two corrections, and one figure out (2026-12-28)
 
