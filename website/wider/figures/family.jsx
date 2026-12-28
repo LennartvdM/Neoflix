@@ -48,7 +48,7 @@ function Family({ at: n, lit }) {
         </Soft>
         {[...RINGS, [0, 'outside', 494]].map(([, name, x]) => <text key={name} x={x} y="388" textAnchor="middle">{name}</text>)}
       </g>
-      <text x="20" y="34" className="title">{now.title}</text>
+      <text x="20" y="34" className="title said">{now.title}</text>
       <Set on={n === 0} is="record" lit={lit}><g transform="translate(372 190) scale(0.68) translate(-411 -153)"><path d="M330 84 h56 l14 16 h92 q10 0 10 10 v112 q0 10 -10 10 h-162 q-10 0 -10 -10 v-128 q0 -10 10 -10 z" className="box" /><rect x="336" y="118" width="150" height="100" rx="6" className="paper" /></g></Set>
       <Set on={n === 1}><g transform="translate(228 146) scale(0.86)"><Screen x={0} y={0} />{/* Somebody of the family, at the edge of the picture. */}<g className={`edge${lit === 'seen' ? ' on' : ''}`}><Head x={-56} y={-16} k={0.5} as="parent" look={0.6} /></g></g></Set>
       {/* What was arranged before it came to that, on the way in. */}
