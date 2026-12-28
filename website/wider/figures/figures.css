@@ -316,8 +316,6 @@
   .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
   .nfg-melbourne li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0; } .nfg-melbourne li > svg { width: 190px; margin-left: -18px; }
-  .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-  .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead .who { display: none; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
   .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { grid-template-columns: 60px minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div > svg { width: 60px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { grid-column: 2; }
   .nfg-decide .more { text-align: left; }
   .nfg-asks .nfg-card { grid-template-columns: minmax(0, 1fr); gap: 8px; } .nfg-asks dl { gap: 14px; } .nfg-asks dl > div, .nfg-need dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-asks .nfg-card > svg { justify-self: start; width: 48px; }
@@ -729,4 +727,11 @@
 @container (max-width: 640px) { .nfg .nfg-near-it li { grid-template-columns: minmax(0, 1fr); } .nfg-near-it div { padding: 16px 18px 20px; } }
 
 /* (On a phone the name and who can be recognised have a line of their own, with the five between them.) */
-@container (max-width: 640px) { .nfg-uses .nfg-card tr { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 4px; } .nfg-uses .nfg-card thead td { display: none; } .nfg-uses .nfg-card tbody tr > :is(th, .who) { grid-column: 1 / -1; width: auto; max-width: none; padding: 14px 0 8px; } .nfg-uses .nfg-card tbody tr > td { padding: 0; } .nfg-uses .nfg-card tbody tr > .who { padding: 10px 0 16px; } }
+@container (max-width: 640px) {
+  .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+  .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead .who { display: none; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
+  .nfg-uses .nfg-card tr { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 4px; } .nfg-uses .nfg-card thead td { display: none; } .nfg-uses .nfg-card tbody tr > :is(th, .who) { grid-column: 1 / -1; width: auto; max-width: none; padding: 14px 0 8px; } .nfg-uses .nfg-card tbody tr > td { padding: 0; } .nfg-uses .nfg-card tbody tr > .who { padding: 10px 0 16px; }
+}
+
+/* So many of so many (room.jsx): in a narrow section the heads stand under the number, or they are dots. */
+@container (max-width: 640px) { .nfg-of { grid-template-columns: minmax(0, 1fr); } }
