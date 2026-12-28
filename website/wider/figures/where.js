@@ -43,7 +43,7 @@ export const WHERE = {
     'What holds other units back': { figure: 'holds-back', how: 'instead', whole: true, high: 440, holds: ['Of the 95 who were asked, 52 answered. Eight use video review, and these are the nine who would like to but can’t.', 'Of the 44 that don’t'] },
   },
   'kept-for': {
-    'How long, where, and for whom': { figure: 'kept', how: 'instead', whole: true, high: 440, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
+    'How long, where, and for whom': { figure: 'how-long', how: 'instead', words: 'All of it in a table, with where it’s kept and who can open it', high: 2800, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
   },
   'the-first-look': {
     'From the recording to the session': beside('two'),

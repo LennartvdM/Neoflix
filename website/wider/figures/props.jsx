@@ -1,5 +1,5 @@
 /**
- * stage.jsx — what the pictures of a Walk share (Walk.jsx): the room of comes.jsx, 560 by 400, with people who stay the same people from stop to stop and
+ * props.jsx — what the pictures of a Walk share (Walk.jsx): the room of comes.jsx, 560 by 400, with people who stay the same people from stop to stop and
  * walk in from the side of the text, and the few things they have. Looks: figures.css, `.nfg-room`, `.nfg-who`, `.nfg-has`.
  */
 import React from 'react';

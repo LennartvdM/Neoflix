@@ -557,6 +557,14 @@ So the form changed along the way. They added a closing round, in which the chai
   'kept-for': [
     {
       kind: 'table', name: 'How long, where, and for whom',
+      tells: [
+        { at: 'Leiden, if you can recognise people', text: 'Here a recording is kept until {used: it has been used}, and then {gone: it’s deleted}. During the study that meant at the end of the project. Until then it’s on a protected server in the hospital, and named members of the team can open it.' },
+        { at: 'Leiden, only the hands', text: 'When only the baby and the hands are in the picture, it’s different. Then the recording is part of {record: the medical record}, and stays in it. {parents: The parents} can ask for a copy.' },
+        { at: 'Philadelphia', text: 'Both hospitals delete a recording after a fixed number of days. At the University hospital it’s {days28: 28 days}, and at the Children’s Hospital {days45: 45 days}. Keeping one longer is possible, {consent: with consent}.' },
+        { at: 'Melbourne', text: 'In Melbourne it’s {years: seven years}, because of the rules in Victoria. {small: The 28 and the 45 days} are still there, at the same scale.' },
+        { at: 'Vienna', text: 'Vienna keeps recordings on a computer with a password, without names, and {team: the study team} can open it. {unknown: How long} isn’t described, so we don’t know.' },
+        { at: 'And on your own ward', text: 'What is right for you depends on your hospital and your country, and it’s good to have decided before the first recording. It comes down to two things: {when: when it’s deleted}, and {who: who does that}.\n\nAnd then tell {staff: your colleagues}, since they’ll probably want to know as well.' },
+      ],
       heads: ['', 'How long', 'Where', 'Who can open it'],
       rows: [
         ['Leiden, people recognisable', 'Until it has been used. During the study that meant until the end of the project.', 'A protected server in the hospital', 'Named members of the team'],
@@ -566,7 +574,7 @@ So the form changed along the way. They added a closing round, in which the chai
         ['Philadelphia, Children’s Hospital', '45 days, longer with consent', 'A secure server with a login', 'Those with permission from the audiovisual committee'],
         ['Melbourne', 'Seven years, because of the rules in Victoria', 'A secure location with a password', 'Not described'],
       ],
-      from: ['units', 'Paper 4'],
+      from: ['units', 'Paper 4', 'Toolbox 3.2'],
     },
     {
       kind: 'list', name: 'To arrange with IT',

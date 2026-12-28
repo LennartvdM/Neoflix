@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import Walk from './Walk';
-import { BACK, Bed, Camera, FRONT, Folk, Recording, Room, Says, Set } from './stage';
+import { BACK, Bed, Camera, FRONT, Folk, Recording, Room, Says, Set } from './props';
 
 const at = (as, is, x, y, more) => ({ as, is, x, y, ...more });
 const CAM = [452, 330];

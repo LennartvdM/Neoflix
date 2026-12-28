@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import Walk from './Walk';
-import { BACK, Bed, Camera, FRONT, Folk, Recording, Room, Says, Screen, Set, Sheet } from './stage';
+import { BACK, Bed, Camera, FRONT, Folk, Recording, Room, Says, Screen, Set, Sheet } from './props';
 
 const at = (as, is, x, y, more) => ({ as, is, x, y, ...more });
 /** Per stop who is where: [the nurse who asks, a doctor, a nurse, the chair, and whoever comes to a session]. */
