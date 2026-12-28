@@ -16,12 +16,14 @@ import { HowLong } from './keeps';
 import { LessRoom, Looking } from './looking';
 import { Mistake } from './mistake';
 import { OnTheDay } from './onday';
+import { Recorded } from './recorded';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
 import { Asks, Need, Teach, Ways } from './tables';
+import { Takes } from './takes';
 import { Talk } from './talk';
 import { Grew, Kept } from './time';
 import { Moved } from './two';
@@ -67,8 +69,10 @@ export default {
   'on-the-day': OnTheDay,
   pemba: Pemba,
   'ran-into': RanInto,
+  recorded: Recorded,
   stopped: Stopped,
   studies: Studies,
+  takes: Takes,
   talk: Talk,
   teach: Teach,
   uses: Uses,

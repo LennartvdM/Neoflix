@@ -140,9 +140,16 @@ export const MORE = {
       from: ['Paper 4', 'Paper 6', 'units'],
     },
     {
+      kind: 'history', name: 'What had to be adjusted',
+      text: `In nine months the study group in Leiden wrote down 68 points about how the sessions themselves were going, more than half of them in the first three months. About a third were about safety, and a quarter about logistics.
+
+So the sessions changed along the way. They added a closing round, in which the chair repeats what was learned and people agree on what follows from it. The chairing went round among doctors and nurses who had been trained for it, partly to share out the two to three hours of preparation. A newsletter was started for those who couldn’t be there.`,
+      from: ['Paper 4'],
+    },
+    {
       kind: 'table', name: 'What people said afterwards',
       tells: [
-        { at: 'Everybody who came', text: 'In those nine months there were eighteen sessions in Leiden. {all: Each head} is one time that somebody came, 297 altogether. Afterwards they were asked how it had been.' },
+        { at: 'Everybody who came', text: 'In those nine months there were eighteen sessions in Leiden. {all: Each head} is one time that somebody came, 297 altogether.\n\nOf the 125 people who worked on the unit, 101 had been to at least one. Afterwards they were asked how it had been.' },
         { at: 'The ones who filled in a form', text: 'They could do that without their name, and time was taken for it. Even so, {none: about four in ten} left without filling one in, and what they thought isn’t known.\n\nThat leaves {forms: 179 forms}: 72 by medical staff, 104 by nurses, and three by students or researchers.' },
         { at: 'Did it feel safe?', text: 'Nearly everybody who filled one in had {safe: felt safe enough to voice their opinion}: 173 of the 179. {not: Six} hadn’t, or weren’t sure. That’s few, but it’s good to know that they were there.' },
         { at: 'Was there room to speak?', text: '169 thought that they’d had {speak: enough opportunity to speak}, and 170 that {rules: the rules for feedback} had been used sufficiently.' },
@@ -160,21 +167,9 @@ export const MORE = {
       from: ['Paper 4'],
     },
     {
-      kind: 'history', name: 'What had to be adjusted',
-      text: `In nine months the study group in Leiden wrote down 68 points about how the sessions themselves were going, more than half of them in the first three months. About a third were about safety, and a quarter about logistics.
-
-So the form changed along the way. They added a closing round, in which the chair repeats what was learned and people agree on what follows from it. The chairing went round among doctors and nurses who had been trained for it, partly to share out the two to three hours of preparation. A newsletter was started for those who couldn’t be there.`,
-      from: ['Paper 4'],
-    },
-    {
       kind: 'passage',
       text: 'Everyone in the room and on the video is smart, well-trained, trying their best, wants to improve, and everything in the session is confidential.',
       who: 'What everybody signs for in Melbourne', from: ['units'],
-    },
-    {
-      kind: 'number', figure: '101 of 125',
-      what: 'people working on the unit in Leiden had been to at least one session after nine months.',
-      from: ['Paper 4'],
     },
     {
       kind: 'history', name: 'What staff in Melbourne said',
@@ -407,6 +402,15 @@ So the form changed along the way. They added a closing round, in which the chai
   'what-it-costs': [
     {
       kind: 'table', name: 'The hours in Leiden',
+      tells: [
+        { at: 'Whoever chairs', text: '{chair: The chair} needs {hours: two to three hours} for each session. That’s to watch the recording with {them: the people who are in it}, choose the fragments, and think about how to begin.\n\nIn Leiden five doctors and nurses have been trained for it, and they take turns, so it isn’t the same person every time.' },
+        { at: 'Everybody else', text: 'For {team: the others} it’s {half: half an hour}, every other week. On average there are seventeen of them.\n\nThey try not to run over, because people have to fit it in around their shift.' },
+        { at: 'Added up', text: 'Seventeen times half an hour is {together: eight and a half hours}, and with {alone: the chair’s two to three} it comes to about eleven for one session. The sum is ours.\n\nIt’s the least it takes. What we don’t know the hours of isn’t in it.' },
+        { at: 'What comes after', text: 'Somebody has to do something with what came up. In Leiden {group: a small group} met every two weeks to go through it. How long that took {unknown: isn’t described}.\n\nThey also had {researcher: a researcher}, who observed the sessions and worked out what came of them. How well it would run without one is difficult to say.' },
+        { at: 'The equipment', text: 'You can start with {phone: a phone that belongs to the ward}, on a stand. The more expensive things can wait until you know that you’ll go on.\n\n[What the four units use](/questions/what-is-recorded) is on another page, and further down here is what to put in a budget.' },
+        { at: 'What we can’t tell you', text: 'Whether the chair’s hours are paid time, what it costs in money, and who looks after {beds: the beds} during that half hour. It isn’t written down anywhere we’ve looked.\n\nYou’ll probably be asked, so it’s good to have thought about {covers: who stays on the ward}.' },
+        { at: 'On your own ward', text: 'It can be smaller. With {few: six people} a session is {three: three hours} together, and two to three for whoever chairs. That makes five to six, and for a trial you only need a few of those.\n\nThe hours after the session come on top of it here as well. Agree beforehand on who does that.' },
+      ],
       heads: ['', 'How much', 'What isn’t known'],
       rows: [
         ['The chair', '2 to 3 hours for each session, with the first look included', 'Whether this is paid time'],
@@ -790,6 +794,15 @@ So the form changed along the way. They added a closing round, in which the chai
   'being-recorded': [
     {
       kind: 'steps', name: 'What happens, in Leiden',
+      tells: [
+        { at: 'Somebody asks you', text: 'Before the procedure, {asks: a colleague} asks {question: whether it’s all right with you} that it’s recorded. If you say no, it isn’t.\n\nThis goes for recordings in which you can be recognised. When only hands are in the picture, you’re told about it and can object, but you aren’t asked each time.' },
+        { at: 'You do your work', text: '{camera: The camera} is already in place, or one of you wears the glasses. You do what you always do.\n\nSeveral people in Leiden had been nervous beforehand. In the interviews all of them said that they forgot about the camera once they were working.' },
+        { at: 'You look at it', text: 'With {chair: the chair} and {others: the others who are in it}, before anybody else does. They’ll ask you what you remember, what went well, and what was going on that the camera didn’t catch.\n\nSeeing yourself can be uncomfortable. People in Melbourne who have done it say so too, and that it was worth it for what they learned.' },
+        { at: 'You decide', text: 'You’re asked again, now about {shown: showing it to the others}. If you’d rather not, it isn’t used, even when {others: a colleague who was there} has no objection.\n\nIf you say yes you can still change your mind, until the session begins.' },
+        { at: 'You come along', text: '{team: The others} see what the camera saw. {tell: You can tell them} what isn’t in the picture, and ask them what you’d like to know yourself.\n\nIn the film, Ruben wanted to know how others keep the catheter in place. During the session a colleague noticed the bend that Ruben had put in it, and that became a tip others could use.' },
+        { at: 'It’s deleted', text: 'After it has been used, {gone: the recording goes}. Ask when that will be, because it can take a while: during the study in Leiden it was at the end of the project.\n\nIn other hospitals it’s different. There it can be [a fixed number of days, or years](/questions/kept-for).' },
+        { at: 'If you’ve just been asked', text: 'You don’t have to answer straight away. {list: A few questions} that you could ask first are in the next part, and one of them is whether you can sit in on a session before you decide. In Leiden that helped, for nurses in particular.\n\nThere’s also [an agreement](/sheets/agreement) you can ask for, so that it’s on paper that you won’t be assessed on it.' },
+      ],
       steps: [
         { title: 'Somebody asks you', text: 'Before the procedure. If you say no, it isn’t recorded.' },
         { title: 'You do your work', text: 'The camera is already in place, or one of you wears the glasses.' },
@@ -798,7 +811,7 @@ So the form changed along the way. They added a closing round, in which the chai
         { title: 'You come along', text: 'To tell the others what isn’t in the picture, and to ask what you’d like to know from them.' },
         { title: 'It’s deleted', text: 'After it has been used. You can ask when that will be: during the study it was at the end of the project.' },
       ],
-      from: ['Paper 4', 'Toolbox 5.1', 'units'],
+      from: ['Paper 4', 'Paper 2', 'Toolbox 5.1', 'units', 'film', 'Weimar 2025'],
     },
     {
       kind: 'list', name: 'What you could ask first',
