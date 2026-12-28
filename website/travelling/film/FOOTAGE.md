@@ -103,11 +103,18 @@ Seen by the story's session in the preview. **The lines** round who walks by wer
 On film they have less of it and are darker (`LINED`, `footage.js`; a scene tells `outline.js` by `userData.lined`). Darker alone was tried first and wasn't enough. **The first one he passes** was one orange ball: brown hair now, light skin,
 and a patient's pale gown in place of yellow. **The light under the words** had an edge: softer, and as long as the corridor isn't there yet (a link straight to it, a slow machine) it is the pale room's (`data-whole` on the film's canvas, set by `stage.js`).
 
+### 6 · Browns beside purples, and who has which skin (2026-12-28)
+
+The owner, on the colours in the preview (as passed on by the story's session, which made this, 48776e7): warm works, but everything was brown; browns *and* desaturated purples, for contrast. And nearly everybody on the staff had become dark-skinned: as in Leiden, mostly white,
+a few not, and never the janitor. **Now:** walls, panelling, air and shadow purple; floor, doors and wood brown; the skins said per person (the rule stands at `PEOPLE` in `footage.js`).
+**Learnt:** a warm colour is only warm beside something that is not. And a skin is not a colour like that of a wall: with one per colour of clothes, chance said something nobody meant.
+The pictures of the places (`public/travelling/places`) and the owner's sheet made again.
+
 **Next:** nothing large left. The two people drawn on a screen by hand in the newest figures (`gaps.jsx`, `aside.jsx`): the figures' session does those.
 
 ## For the owner
 
 (what is theirs to decide, with what was assumed meanwhile)
 
-- **Which degree?** Built in the middle one, "warm and rich". Another is one number (`DEGREE` in `palette.js`).
+- **Which degree?** Built in the middle one, "warm and rich" (since round 6: browns beside calm purples, on the owner's word). Another is one number (`DEGREE` in `palette.js`).
 - **The thought at the end in colour:** assumed yes.
