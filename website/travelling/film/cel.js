@@ -14,6 +14,9 @@
  * The line is drawn afterwards, over the finished picture, where one thing
  * is in front of another. It is the thing's own colour, a good deal deeper;
  * what is far away hardly has one, nor what stands in the haze (haze.js).
+ * People have one of their own (outline.js), and neither that nor what lies
+ * against it gets this one as well: a line with a thin dark line along both
+ * sides (the owner, 2026-12-28), since the day it became solid.
  *
  *   const cel = drawn(renderer)
  *   cel.render(scene, camera, target)   to the window, or into a picture (headcam.js)
@@ -28,7 +31,7 @@
  * samples there, nor depth; and in the colours of a screen a byte is enough, half of what it took.
  */
 import * as THREE from 'three';
-import { TELLS, telling } from './haze.js';
+import { LINED, TELLS, telling } from './haze.js';
 import { outlines } from './outline.js';
 
 const chunk = THREE.ShaderChunk;
@@ -65,6 +68,7 @@ export function drawn(renderer) {
     // Of a flat thing the depth runs straight over the picture: only where it bends there is an edge.
     fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,range,far; uniform vec3 ink; uniform float much; varying vec2 vU;
       float at(vec2 o){ return texture2D(deep,vU+o*px).x; }
+      float lined(vec2 o){ float a=texture2D(map,vU+o*px).a; return a>.95?smoothstep(${(LINED * 0.86).toFixed(4)},${(LINED * 0.96).toFixed(4)},1.-a):0.; }
       void main(){
         vec4 c=texture2D(map,vU);
         float haze=0.; if(c.a>.95){ haze=(1.-c.a)/${TELLS.toFixed(3)}; c.a=1.; }
@@ -78,6 +82,7 @@ export function drawn(renderer) {
         e+=smoothstep(lim,lim*1.6,(at(vec2(.7,.7))+at(vec2(-.7,-.7))-2.*d)*k);
         e+=smoothstep(lim,lim*1.6,(at(vec2(.7,-.7))+at(vec2(-.7,.7))-2.*d)*k);
         e=min(e/2.6,1.)*mix(.8,.22,smoothstep(far.x,far.y,z))*(1.-min(1.2*haze,1.))*c.a*much;
+        if(e>0.) e*=1.-max(lined(vec2(0.)),max(max(lined(vec2(1.,0.)),lined(vec2(-1.,0.))),max(lined(vec2(0.,1.)),lined(vec2(0.,-1.)))));
         gl_FragColor=vec4(mix(c.rgb,c.rgb*.35+ink*.5,e),c.a);
       }`,
   });

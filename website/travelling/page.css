@@ -97,7 +97,7 @@
 .trv-pg .trv-pg__film:hover { background: var(--brand); color: #fff; text-decoration: none; }
 .trv-pg__crumb > .trv-pg__film { margin-left: auto; animation: trv-pg-said 0.3s backwards; }
 /* Where it is the head of what comes loose (Page.jsx, `Loose`), and rests against the top of the window with it. */
-.trv-pg__aside.floats > .trv-pg__film { position: relative; display: block; width: 100%; margin-bottom: 14px; }
+.trv-pg__aside.floats > .trv-pg__film { position: relative; display: block; width: 100%; margin-bottom: 26px; }
 .trv-pg.struts .trv-pg__crumb > b { margin-right: 288px; }
 
 .trv-pg__read, .trv-pg__contents { max-width: 1160px; margin: 0 auto; padding: clamp(18px, 3.4vw, 44px) 20px 30px; }
@@ -128,8 +128,8 @@
 .trv-pg__aside { align-self: start; font-size: 15px; line-height: 1.5; }
 /* It comes loose (Page.jsx, `Loose`): a sheet of its own, that goes up with the text and stays in the strip of film. */
 .trv-pg__gap { align-self: start; }
-.trv-pg__aside.floats { position: absolute; top: 0; z-index: 4; }
-.trv-pg__aside.floats::before { content: ''; position: absolute; inset: -12px -16px -10px; border-radius: 16px; background: #fbfcff; box-shadow: 0 10px 30px rgba(20, 20, 90, 0.16); opacity: 0; transition: opacity 0.3s; }
+.trv-pg__aside.floats { position: absolute; top: 0; z-index: 4; padding: 0 12px; }
+.trv-pg__aside.floats::before { content: ''; position: absolute; inset: calc(var(--head, 24px) * -1) -16px -20px; border-radius: 18px; background: #fbfcff; box-shadow: 0 10px 30px rgba(20, 20, 90, 0.16); opacity: 0; transition: opacity 0.3s; }
 .trv-pg__aside.floats.loose::before { opacity: 1; }
 .trv-pg__aside.floats > div { position: relative; margin: 0 -10px; padding: 0 10px; overflow: hidden; transition: height 0.12s; }
 .trv-pg__aside.floats > div > div { transition: transform 0.25s; }
@@ -142,6 +142,7 @@
 .trv-pg__parts a[aria-current] { background: var(--brand); color: #fff; }
 .trv-pg__parts a span { display: none; }
 .trv-pg__aside .trv-pg__parts li + li { margin: 0; }
+.trv-pg__aside.floats .trv-pg__parts a { padding: 5px 10px 6px; }
 /* And the same in the bar, for where there is no such column. */
 .trv-pg__drops { margin-left: auto; flex: none; }
 .trv-pg__drops > button { border: 0; padding: 8px 13px 9px; border-radius: 999px; background: #fff; color: var(--brand); font-weight: 600; font-size: 14px; }

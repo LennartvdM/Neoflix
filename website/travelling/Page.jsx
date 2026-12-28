@@ -541,9 +541,10 @@ function Contents({ does }) {
  * and the bar are high; pointed at it opens again.
  * "Back to the film" is its head (the owner, 2026-12-28: "it's better if the back to film is part of the sidebar that moves to the top, that also gives it a nice
  * comfortable strut against the top so the index doesn't scroll all the way to the top"), so nothing in the bar has to dodge it. Only where there is no such
- * column (the contents, a phone, a film beside the text) does it stand in the bar.
+ * column (the contents, a phone, a film beside the text) does it stand in the bar. There it "should sit at the vertical center of the strip", with "comfortable
+ * headspace" and "comfortable space in between it and the index": the card reaches up to the top of the window, and as far down as the text fades.
  */
-const LOOSE = { top: 12, foot: 10, air: 22, least: 6, under: 14 };
+const LOOSE = { foot: 14, air: 34, least: 6, under: 26, head: 24 }; // foot: how far into the text; air: to what comes up under it; under: the button; head: over it, on the way up
 const loosens = (high, wide) => high > 0 && wide > 820 && !calm();
 function Loose({ children, does, goes, host }) {
   const roomRef = useRef(null); // the place it leaves open in the text
@@ -564,15 +565,19 @@ function Loose({ children, does, goes, host }) {
       const y = Math.max(at.dock, at.top - st);
       if (!runs) el.style.transform = `translateY(${y}px)`;
       // What comes up under it pushes it shut.
-      const shut = Math.min(at.full, Math.max(-at.dock - LOOSE.foot, at.next - st - LOOSE.air - y) - at.head);
+      const shut = Math.min(at.full, Math.max(-at.dock + LOOSE.foot, at.next - st - LOOSE.air - y) - at.head);
       const folded = shut < at.full - 4;
-      folds.style.height = `${openRef.current && folded ? Math.min(at.full, window.innerHeight - 90 - at.head) : shut}px`;
+      folds.style.height = `${openRef.current && folded ? Math.min(at.full, window.innerHeight - at.home - y - at.head - 40) : shut}px`;
       el.classList.toggle('loose', st > LOOSE.least);
       el.classList.toggle('folded', folded && !openRef.current);
       if (y < 0) page.dataset.docks = '';
       else delete page.dataset.docks;
       const k = Math.max(0, Math.min(1, (y + at.bar) / (at.dock + at.bar)));
-      if (k !== was) does.onAside((was = k));
+      if (k !== was) {
+        does.onAside((was = k));
+        // (Up there the card goes on to the top of the window, and its round corners over it.)
+        el.style.setProperty('--head', `${LOOSE.head + (at.home + at.dock + 18 - LOOSE.head) * k}px`);
+      }
       // Which part one is at: the last one that has come to the top third.
       const links = [...inner.querySelectorAll('.trv-pg__parts a')];
       const now = links.filter((a) => (at.parts[a.hash] ?? Infinity) - st < all.clientHeight * 0.33).pop();
@@ -590,7 +595,9 @@ function Loose({ children, does, goes, host }) {
       const [own, bar, st] = [room.getBoundingClientRect(), page.querySelector('.trv-pg__crumb').offsetHeight, all.scrollTop];
       const under = [...room.parentNode.children].slice([...room.parentNode.children].indexOf(room) + 1).find((x) => x.offsetHeight) || room.parentNode.nextElementSibling;
       const down = (x) => x.getBoundingClientRect().top - leaf.top + st;
-      at = { head, top: own.top - leaf.top + st, bar, dock: LOOSE.top - bar - page.querySelector('.trv-pg__band').offsetHeight, full: inner.offsetHeight, next: down(under), parts: {} };
+      const high = page.querySelector('.trv-pg__band').offsetHeight;
+      was = null;
+      at = { head, home: bar + high, top: own.top - leaf.top + st, bar, dock: (high - film.offsetHeight) / 2 - bar - high, full: inner.offsetHeight, next: down(under), parts: {} };
       inner.querySelectorAll('.trv-pg__parts a').forEach((a) => { const part = all.querySelector(a.hash); if (part) at.parts[a.hash] = down(part); });
       Object.assign(el.style, { left: `${own.left - leaf.left}px`, width: `${own.width}px` });
       // Where the browser can: exactly along with the text, also when the page itself is busy.
