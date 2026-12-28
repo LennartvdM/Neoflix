@@ -30,6 +30,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 101 · Nine hospitals, eight programmes
+
+The story's session held the other eight pages against the sources: thirteen corrections, taken over here. Its question, nine hospitals on one page and eight programmes on another: both are right (Hill 2026: "8 fellowship programs across
+9 hospitals", one records in two), and the family's page says so now. The overview has the film's new colours.
+
+- Picture titles that say more than the heading are back (the illustration session): two of mine said "in percent" a second time and say now what the percent is of, “Followed the guideline”, “Circulation returned”.
+- `travelling-pages` crashed once while two other browsers were busy, and passed by itself (three minutes now, the film is heavier). Not beside others from now on.
+
 ### 100 · Looking something up finds the new parts
 
 Sixteen things a visitor might type, tried. "Simulation" and "tunnel vision" gave nothing, "another department" gave the agreement with the staff. **Kept:** parts and sheets can say what they are about in words the text doesn't use

@@ -628,6 +628,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'text', name: 'In the United States',
       text: 'Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.',
+      note: 'These are the hospitals of eight training programmes. One of them records in two hospitals.',
       from: ['Hill 2026'],
     },
   ],
