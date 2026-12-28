@@ -27,6 +27,7 @@ import { hazed } from './haze.js';
 import { headcam } from './headcam.js';
 import { softens } from './soften.js';
 import { gives, makeNotice } from './notice.js';
+import { leads, makePointing } from './pointing.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
@@ -122,7 +123,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const camera = new THREE.PerspectiveCamera(CAMERA_HOME.fov, 1.6, 0.1, 80);
   const hero = makeHero();
   hero.name = 'recording';
-  scene.add(gives(hero, 'hangs'));
+  scene.add(leads(gives(hero, 'hangs'), 'recording'));
   const stand = makeStand();
   const blind = makeBlind();
   stand.name = blind.name = 'its own'; // (for scripts/travelling-flow.mjs: what hangs on the recording is not in its way)
@@ -179,8 +180,12 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   let opens = 0; // 0 where one is, 1 on the way
   let point = null; // where the pointer is on the canvas
   const notice = makeNotice(camera);
+  const pointing = makePointing(camera);
+  let led = null; // the name of what leads somewhere and is pointed at (../Leads.jsx)
+  let seenLast = null; // the picture as it was drawn last: { w, h, tall }
   let since = HURRY.every - 2; // how many times by a link since somebody was in a hurry
   let hurried = 0; // and how often they were
+  const more = [hero, blind.touch]; // what stands in every scene and is in none of them
   const lean = { to: null, k: 0, x: 0, y: 0, in: [0, 1, 2].map(() => ({ at: 0, goes: 0 })) }; // where the pointer is, and how far the picture has leaned
   const way = { to: 0, at: 0, goes: 0, frame: null }; // how far the picture has made way, and for where
   let drew = null;
@@ -261,6 +266,15 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     /** It is at this point of the canvas, in pixels: whoever is there notices (notice.js). Null: nowhere. */
     points(at) {
       point = at ?? null;
+    },
+    /** Which of the things called `names` is there, `slack` pixels round it included: { name, box }, or null (pointing.js). Not on the way, and not while one looks through a camera. */
+    leadAt: (names, point, slack, t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.at(names, point, seenLast, slack) : null),
+    /** Where that thing is now, in pixels of the canvas: [left, top, right, foot]; or null. */
+    leadBox: (name, t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.box(name, seenLast) : null),
+    leadCrowd: (t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.crowd(seenLast) : []),
+    /** It is pointed at, or has the focus: it answers (notice.js). Null: none. */
+    leads(name) {
+      led = name ?? null;
     },
     shadows(yes) {
       if (key.castShadow === yes) return;
@@ -638,7 +652,12 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
-      notice.on(s.group, point && !whole && !s.picks && api.arrived(t) ? point : null, t, seen, [hero, blind.touch]);
+      seenLast = seen;
+      pointing.looks(s.group, more);
+      const answers = !whole && !s.picks && api.arrived(t);
+      let it = led && answers ? pointing.thing(led, seen) : null;
+      while (it && !it.userData.gives) it = it.parent;
+      notice.on(s.group, answers ? point : null, t, seen, more, it);
       // Every other frame; and not in the one that has the picture in the picture to draw as well, or one would take twice as long as the next.
       if (!key.shadow.autoUpdate) {
         const { films } = renderer;

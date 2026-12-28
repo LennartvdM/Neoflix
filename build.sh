@@ -29,6 +29,8 @@ node scripts/figures-check.mjs
 # The travelling map is laid out by rules: nothing on it may overlap, and
 # what comes up round a station must fit the window at every depth
 node scripts/travelling-check.mjs
+# What can be clicked in the film leads to a part of a page that is there
+node scripts/travelling-leads.mjs
 # One gesture on it is one step, on recorded trackpads and mice
 node scripts/travelling-gestures.mjs
 # Whoever walks the hospital's corridors walks round everyone in them

@@ -25,6 +25,8 @@
  * AND ON IT GOES. It is not today. They fill the time: see `lives`.
  */
 import * as THREE from 'three';
+import { gives as gives_ } from '../notice.js';
+import { leads } from '../pointing.js';
 import { ROOMS } from '../operator.js';
 import { HEAD, INK, ball, capGeometry, clamp, clay, ease, grow, mesh, mix, onBody, pill, rim, seg, slab, span, thread, v3 } from '../kit.js';
 import { tieOf } from '../ties.js';
@@ -217,8 +219,8 @@ export default function plan({ scene }) {
   const room = office(scene);
   if (!room.group.parent) room.take(group);
 
-  const board = new THREE.Group();
-  Object.assign(board, { name: 'board', userData: { wide: BOARD.w } }); // (travelling-clips: nobody goes through it)
+  const board = Object.assign(new THREE.Group(), { name: 'board', userData: { wide: BOARD.w } }); // (travelling-clips: nobody goes through it)
+  leads(gives_(board, 'stands', { foot: -BOARD.y }), 'board', { from: -BOARD.h / 2 });
   const edge = slab(BOARD.w + 0.12, BOARD.h + 0.12, 0.05, clay(INK.sky), { r: 0.2 });
   edge.position.z = -0.03;
   board.add(edge, slab(BOARD.w, BOARD.h, 0.08, clay('#ffffff'), { r: 0.16 }));
