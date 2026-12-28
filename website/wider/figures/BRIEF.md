@@ -90,12 +90,21 @@ When a figure makes words superfluous, send the wider site's session one short m
 There are twelve now, and the owner wanted to get away from a fixed format ("the rigid 2x3 six beat format of the old site"). So a second walk on a page has to be worth it, and it shouldn't be the same room again: another
 place, another scale, one thing large, or a page that is quiet (`watched.jsx`). What people look something up in stays a table. A page that reads well without one doesn't need one.
 
-## Heads
+## People
 
-The owner, 2026-12-28: "The figures are starting to look like they're wearing hijabs or niqabs rather than medical caps". There was colour all the way round the face. A cap ends above where the eyes would
-be, and cheeks and chin are free; whoever looks aside has it lower at the back, with a small knot, as in the film. No mask under it either in these drawings: cap and mask together cover the face again.
-From behind the knot sits in the nape (in the middle of the head it is a nose). Who doesn't work on the ward has hair and no cap (`parent`, `partner`). Always take `Head`, `Person` or `CAP` from `people.jsx`; never draw a
-head by hand.
+> The 2D figures lack the charm of the film, it's good that they're minimal but the proportions should somewhat match for the sake of recognisability and production value. It's not that they look bad, but when humans
+> see two different character ontologies there's a small dissonance that they don't even realise exist and must bridge (the owner, 2026-12-28, 12:12)
+
+There is one cast. `shape.js` has the measurements of the film's own model (`person`, `capGeometry` and `hair` in `travelling/film/kit.js`) and projects them flat, so the cap lies as it lies in the film however the
+head is turned: high on the forehead, down behind the cheek, tied at the back. The body is the same dome, the hands float where they float there, and the light comes from the left above. If the build in the film changes,
+the numbers at the top of `shape.js` follow, and nothing else.
+
+- Always take `Head`, `Person`, `Dot` or `Body` from `people.jsx`; never draw one by hand, and don't put a cap on a circle.
+- The child is `Child`, and what is on a screen is `Recorded` (`child.jsx`): the gloves from the corners, the colleague across, the line of the monitor. Without `who` it is only the child and the hands, as Leiden records them and as parents see it.
+- Hands at rest are left out (`hands` has the film's own place); give them only when they do something.
+- Nobody looks straight ahead: a ball with a cap is then only a ball. A quarter turn is best.
+- Who doesn't work on the ward has hair, no cap, and is in white (`parent`, `partner`).
+- The earlier remark still holds: "The figures are starting to look like they're wearing hijabs or niqabs rather than medical caps". There was colour all the way round the face; here the chin and the cheek towards us are always free. No mask under it either.
 
 ## Text and picture together (the owner, 2026-12-28; this goes before what stands above)
 
@@ -105,10 +114,16 @@ head by hand.
 
 > make sure the text has plenty of white space padding for a calm vibe (2026-12-28, 11:30)
 
+> That's too blurred, you can still use the original element but it should sit slightly out of focus so it's not obtrusive. The whole site is about handling medical footage so camera effects are appropriate, only subtly (2026-12-28, 12:05)
+
+> assets are allowed to slightly protrude from the white squares. If tasteful, slight playfulness and such. But don't overdo it (2026-12-28, 12:41)
+
 What follows from it:
 
 - **Nothing goes from the text because a picture shows it.** The text says everything; the picture shows it while one reads. A page may get longer. "The page is 400 px shorter" is no longer a result.
 - **White round the text**, always more than seems needed: beside the page (`--edge` in `travelling/page.css`, everything in line with the text takes it), between two parts, between paragraphs, and inside a card (28 px or more). When something doesn't fit, it gets another place or fewer words, not less white.
+- **What isn't meant is slightly out of focus**, as with a camera: behind words (`Soft.jsx`), and whoever the text isn't pointing at. One to two pixels, never so much that one can't see what it is.
+- **Something may stick out of its card, a little**: one thing per picture at most, not in every picture, and where it says something (who isn't in it yet, who hides, who looks in). To the right it has to stay inside the window (`travelling-pages.mjs` measures it).
 - **One thing at a time.** One short paragraph in view with one picture; the next comes when one scrolls. Nothing moves twice, nothing hurries.
 - **They answer each other.** A sentence points at somebody, and that one waves; point at somebody, and the sentence lights up. Whoever comes into a picture comes from where the text is, and stays the same person from one stop to the next.
 - **It ends with the reader's own ward**: something one can do, that takes little, with where it comes from.

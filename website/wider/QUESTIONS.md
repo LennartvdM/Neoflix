@@ -15,7 +15,7 @@ The new pages behind the Neoflix story are written, from your papers, the toolbo
 3. The session in the film: was it a real one, or was it (partly) acted for the film? We would like to say so on the page.
 4. Who covers the beds during a session, and are the chair's two to three hours paid time? And is the price of the eye-tracking glasses in the toolbox (10,000 to 20,000) in euros?
 5. Has there ever been a recording of a serious incident, and what happened to it?
-6. One paper says 47 procedures were recorded, another 48. Which is right?
+6. One paper says 47 procedures were recorded, another 48. Which is right? And are staff asked for consent twice, as the interview paper says, or three times, as your page in the toolbox says?
 
 **About the others**
 

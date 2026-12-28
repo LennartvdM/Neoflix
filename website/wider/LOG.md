@@ -2,7 +2,7 @@
 
 Newest first. What was expected, what was made, what it looked like, kept or dropped.
 
-The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e8187-3561-484c-b810-2f62a6c5a3cc, made with `scripts/wider-preview.mjs`; the three shapes of round 2 with `wider-stills.mjs` and `wider-page.mjs`). Update that one, never a second.
+The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e8187-3561-484c-b810-2f62a6c5a3cc, made with `node scripts/wider-overview.mjs wider/out/overview` and published with mode `replace`; the three shapes of round 2 with `wider-stills.mjs` and `wider-page.mjs`). Update that one, never a second.
 
 ## For the owner
 
@@ -29,6 +29,42 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 97 · Six small scenes beside the stories
+
+With words and drawings in one overview it showed at once: "Outside neonatology" and "Can two units watch together?" were long white cards with an empty third of the page beside them. **Kept:** six scenes in `figures/sides.jsx`, in the
+illustration session's way (`beside`): a curtain in an open ward, somebody who plays the colleague on the floor and waves, two who come out much the same, two with their guidelines down for a moment, two hospitals at one picture, and
+somebody who sees only what is in hand. They cost no height, and say nothing the text doesn't.
+
+- Also merged: the room that goes on under the text (the story's session), and whoever sticks out of a card (the illustration session).
+
+### 96 · The overview is the pages themselves
+
+The owner: "The overview needs the illustrations to be able to judge the content, it's out of date". The overview was set apart from the site (`wider-content.mjs`), words only, with storyboards from three days ago in place of the
+drawings. **Kept:** `scripts/wider-overview.mjs`, the site's own page without the film, with a bar over it to go from one page to the next. Same source, so words, figures and living drawings are what the site has. Looked at: every one
+of the 21 pages, no figure without its drawing.
+
+- **Lesson:** a copy for showing falls behind what it shows. Every round that changes a page builds this again, with the illustration session's newest merged in.
+
+### 95 · What I had retold, held against the sources
+
+Somebody who hadn't written it compared the pages with the papers. **Found:** thirteen things, none in a clinical fact or a study's result, all of them small additions while telling: a reason ("spends the most time with a baby",
+where the paper says "knows the baby best"), an "often" where it says "some", a cause between two things that only stood in one list, a "gradually". Each was looked up again before it was changed. **All corrected**, on the pages, in
+the proposal for management and in the texts of the living drawings.
+
+- "At least eleven hours" is "about eleven": eight and a half and two to three is ten and a half to eleven and a half.
+- Four suggestions of our own now say that they are.
+- With question 6 for Veerle now: Paper 2 speaks of double consent, Leiden's own page of triple. The pages follow Leiden's page, and tell the two moments that both agree on.
+
+### 94 · All thirteen read as one text
+
+Read every word of the thirteen, in order. **Found:** the six pages with a walk said the same thing twice, the answer at the top and the walk under it, often in the same sentence, and now and then a list a third time. The
+answers were written before there were walks, and nobody had read the two together. **Changed:** on those six the answer now says what it comes to and leaves the telling to the walk. What only the answer had went into the walk.
+
+- Gone: the "11 hours" drawing (the walk above it draws the same hours) and "What has to come from you" (the walk above it says all four).
+- The proposal for management stood open on two pages. It is on "How do we start?" only now, and every link to it goes there.
+- The illustration session gave every page more white space, after the owner: "plenty of white space padding for a calm vibe". Fewer words helps that as well.
+- **Lesson:** when a new form comes under an old text, read them in one go. Each was fine by itself.
 
 ### 93 · How the four compare, beginning with your own ward
 

@@ -1,6 +1,6 @@
 /**
- * Soft.jsx — words in a picture that stand over something drawn: there the picture goes out of focus, so that no line runs through them (the owner, 2026-12-28: "Use a (baked?)
- * background blur for where the image and text overlap"). It is part of the drawing and not a filter over the page, so it costs nothing while one scrolls.
+ * Soft.jsx — words in a picture that stand over something drawn: there the picture goes out of focus, as with a lens: what is drawn is still there, only softer (the owner, 2026-12-28: "Use a (baked?)
+ * background blur for where the image and text overlap", and then: "too blurred … it should sit slightly out of focus so it's not obtrusive"). It is part of the drawing and not a filter over the page, so it costs nothing while one scrolls.
  *
  * `children`: what lies behind the words. `words`: [{ text, x, y, size?, start?, end?, on? }], x and y as of the words themselves; `on`: whether they are there now.
  */
@@ -17,7 +17,7 @@ export default function Soft({ words, children, wide = 560, high = 400 }) {
   return (
     <>
       <defs>
-        <filter id={`${id}b`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9" /></filter>
+        <filter id={`${id}b`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.7" /></filter>
         <filter id={`${id}e`} x="-40%" y="-120%" width="180%" height="340%"><feGaussianBlur stdDeviation="6" /></filter>
         <mask id={`${id}m`} {...all}><rect x={-wide} width={2 * wide} height={high} fill="#fff" />{places('black')}</mask>
         <mask id={`${id}w`} {...all}>{places('#fff', 18)}</mask>

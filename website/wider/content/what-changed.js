@@ -10,15 +10,15 @@
 /** The text, part by part: `text` is markdown, a blank line between paragraphs. */
 export const CHANGED = [
   { id: 'opening', title: '', text: `Over nine months, the unit in Leiden held eighteen sessions. They noted 120 points for improvement along the way, and sorted them by what to do with them.` },
-  { id: 'variation', title: 'Most of it was variation, not error', text: `Seven in ten were colleagues doing the same thing in different ways: putting on a tourniquet, thermal care, calling out a desaturation. Since what works best depends on the child and the situation, these were passed on as tips and not turned into rules.
+  { id: 'variation', title: 'Most of it was variation, not error', text: `Seven in ten were colleagues doing the same thing in different ways: putting on a tourniquet, thermal care, how to call out the saturation. Since what works best depends on the child and the situation, these were passed on as tips and not turned into rules.
 
-One of them was that the nurse, who spends the most time with a baby, might be the first to say whether it needs more sedation, and on later recordings nurses did speak up sooner.` },
+One of them was that the nurse knows the baby best, and could take the lead in saying how much sedation it needs. On later recordings nurses were more assertive about it.` },
   { id: 'gloves', title: 'The gloves by the sink', text: `A few things did need a rule. On recordings of line insertions, for instance, the sterile gloves turned out to be lying next to the sink.` },
   { id: 'held', title: 'Not everything held the first time.', text: `About one in five of the points came back on a later recording and needed another round.` },
   { id: 'command', title: 'One command, two meanings', text: `During intubation, not everybody understood the command to “lift” the laryngoscope in the same way. The team made a short training film that shows what each command asks for, after which it didn’t come up again.` },
   { id: 'longer', title: 'Some things take longer', text: `Communication was a theme that kept coming back, also after good examples had been added to the training.
 
-So they introduced a time-out before a procedure: who does what, and is everything there. They tried out the checklist on camera, reviewed that recording as well and adjusted it, which took up to six months altogether.` },
+So they introduced a time-out before a procedure: who does what, and is everything there. They tried out the checklist on camera, reviewed that recording as well and adjusted it. Introducing it took up to six months.` },
   { id: 'questions', title: 'Some points were questions', text: `Six of the 120 went to an expert, another unit or the research team, and sometimes a study comes out of that. An older example is the question whether closed vocal cords keep air out of the lungs of very preterm infants, which had come up in earlier recordings of births. Leiden looked at it with ultrasound in twenty infants. In those who were apnoeic, the cords were closed for a median of 93 percent of the time during ventilation. [The study of the vocal cords](/publications/driving-research)` },
   { id: 'source', title: '', text: `The 120 points: Leiden, 2021 to 2022, after [“Record, reflect and refine”](/publications/record-reflect-refine) (2024). The words are ours, and so is what the people in the drawings hold up or carry.` },
   { id: 'film', title: '', text: `Ruben, in the middle, after a session on his own recording. Much of what people pick up is like this, too small for a protocol.` },

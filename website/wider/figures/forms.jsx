@@ -4,7 +4,8 @@
  */
 import React from 'react';
 import Walk from './Walk';
-import { CAP, Person } from './people';
+import { Person } from './people';
+import { onHead } from './shape';
 
 const W = 560;
 const [CAME, FORMS, MEDICAL, NURSES] = [297, 179, 72, 104];
@@ -48,7 +49,7 @@ function Forms({ at, lit }) {
       <g className={`nfg-forms__all${stop.yours ? ' gone' : ''}`}>
         {HEADS.map((head) => {
           const { xy: [x, y], is, as = '' } = place(head, stop.yours ? 4 : at, not || 'better');
-          return <g key={head.seat} data-is={is} className={`nfg-one ${as}${has && lit !== is ? ' dim' : ''}`} style={{ transform: `translate(${x}px, ${y}px)`, '--n': Math.floor(head.seat / 17) }}><circle r="8.2" /><path d={CAP} transform="scale(0.357)" /></g>;
+          return <g key={head.seat} data-is={is} className={`nfg-one ${as}${has && lit !== is ? ' dim' : ''}`} style={{ transform: `translate(${x}px, ${y}px)`, '--n': Math.floor(head.seat / 17) }}><circle r="8.2" /><path d={onHead('cap', ((head.seat * 7) % 5) / 3 - 0.7)} transform="scale(0.34)" /></g>;
         })}
       </g>
       <g className={`nfg-room__set${at ? '' : ' on'}`}><text x="422" y="112" className="nfg-forms__many">297</text><text x="423" y="138" className="many">times that</text><text x="423" y="158" className="many">somebody came</text></g>

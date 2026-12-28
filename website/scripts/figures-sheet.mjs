@@ -26,7 +26,7 @@ await Promise.all([0, 1, 2, 3].map(async () => {
   }
 }));
 await browser.close();
-const css = readFileSync(new URL('../wider/figures/figures.css', import.meta.url), 'utf8');
+const css = ['figures.css', 'stage.css'].map((f) => readFileSync(new URL(`../wider/figures/${f}`, import.meta.url), 'utf8')).join('\n');
 const all = pages.flatMap((slug) => got[slug]);
 const away = (html) => html.replace(/href="\/(?!\/)/g, `href="${site}/`);
 writeFileSync(process.argv[2], `<!DOCTYPE html>
