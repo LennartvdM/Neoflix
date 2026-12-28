@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 107 · The tone of what is new today
+
+The other eight pages read once, as a reader: nothing at odds with mine. Then the thirteen gone through for what the owner calls typical Claude prose, by pattern ("X, not Y", "that's something", a short sentence that closes the door).
+Sixteen hits in all, most of them plain statements; three were not, and are smoother now.
+
 ### 106 · Two more studies, and one amount of money
 
 Looked for how long it lasts and how it goes in smaller hospitals. On those two: nothing. **Found and kept:** a trial in Uganda in which lots decided who looked at recordings of their practice (Odongkara 2020, in full), the only one of
