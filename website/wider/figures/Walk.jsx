@@ -34,6 +34,17 @@ function Marker({ names, lit }) {
   return <span ref={ref} className="nfg-marker" aria-hidden="true">{names.map((name) => places[name]?.map((box, k) => <i key={`${name}${k}`} data-tone={name} className={lit === name ? 'on' : ''} style={box} />))}</span>;
 }
 
+/**
+ * The room goes on under the text (the owner, 2026-12-28: "the background blur overlap doesn't work yet because the text and image are still separate and cleanly divided"). So the
+ * picture is as wide as the page, the words stand in it, and there it is out of focus. This is what stands there; and whoever isn't needed yet waits there, near by and so
+ * large and vague, and walks into focus when it's their turn (figures.css, `.gone` in a walk). Left of 0 in the pictures' own measure: nothing that one has to see is there.
+ */
+const Beyond = () => (
+  <svg viewBox="0 0 560 400" className="nfg-walk__beyond" aria-hidden="true">
+    <g className="window"><rect x="-318" y="26" width="168" height="150" rx="10" /><path d="M-234 26 V176 M-318 100 H-150" /></g>
+  </svg>
+);
+
 export default function Walk({ stops, line, Picture }) {
   const ref = useRef(null);
   const [at, setAt] = useState(0);
@@ -75,7 +86,7 @@ export default function Walk({ stops, line, Picture }) {
           </div>
         ))}
       </div>
-      <div className="nfg-walk__picture"><div onPointerOver={over} onPointerLeave={() => setOwn(null)}><Picture at={at} lit={lit} /></div></div>
+      <div className="nfg-walk__picture"><div onPointerOver={over} onPointerLeave={() => setOwn(null)}><Beyond /><Picture at={at} lit={lit} /><i className="nfg-walk__soft" /></div></div>
     </div>
   );
 }

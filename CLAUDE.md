@@ -64,7 +64,8 @@ working in; they're short, and GitHub renders them when browsing too.
   made of below films/papers/toolbox pages (claims, findings, concepts
   with explainer-animation slots, practices, roles, units), with typed
   links; system-check fails on a broken one. No warm colours anywhere
-  (the owner: warm is a deviation from sterility).
+  (the owner: warm is a deviation from sterility), except in footage: the real clips, and since 2026-12-28 as an
+  experiment what is on a recording (`website/travelling/film/FOOTAGE.md`).
 - **The papers as readings** → `website/system/content/readings/` (read
   its README). The four open-licence papers are there **verbatim** (her
   PhD work: never edit the passages; our notes are a separate layer),
