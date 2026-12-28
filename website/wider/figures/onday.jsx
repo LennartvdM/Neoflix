@@ -4,7 +4,7 @@
  * recording itself, as long as it is by then.
  */
 import React, { useId } from 'react';
-import { Person } from './people';
+import { Person, filmed } from './people';
 import Walk from './Walk';
 import { Bed, Folk, Near, Others, Rack, Recording, Room, Says, Set } from './props';
 
@@ -45,15 +45,15 @@ function Day({ at: n, lit }) {
         <rect className="glass" style={{ x: x + 12, y: y + 12, width: wide - 24, height: high - 24, rx: 10 }} />
       </g>
       {/* What it sees. */}
-      <g clipPath={`url(#${clip})`} className={`nfg-view${now.view ? ' on' : ''}${late ? ' late' : ''}`}>
-        <rect x="40" y="264" width="480" height="62" className="ground" />
-        <Set on><Bed x={284} y={290} /></Set>
+      <g clipPath={`url(#${clip})`} style={filmed} className={`nfg-view nfg-filmed${now.view ? ' on' : ''}${late ? ' late' : ''}`}>
+        <rect x="40" y="62" width="480" height="264" className="wall" /><rect x="40" y="264" width="480" height="62" className="ground" />
+        <Set on><Bed x={284} y={290} film /></Set>
         {now.view ? folk : null}
-        <g data-is="front" className={`nfg-front${n === 0 ? ' on' : ''}${lit === 'front' || lit === 'sound' ? ' aside' : ''}`}><Person x={330} y={436} k={4.5} as="doctor" turned /></g>
+        <g data-is="front" className={`nfg-front${n === 0 ? ' on' : ''}${lit === 'front' || lit === 'sound' ? ' aside' : ''}`}><Person x={330} y={436} k={4.5} as="doctor" turned film /></g>
       </g>
       {now.view ? null : folk}
       <Set on={now.view}>
-        <g className={`nfg-runs${now.runs && !late ? ' on' : ''}`}><circle cx="62" cy="84" r="7" /><path d="M78 84 h34" /></g>
+        <g className={`nfg-runs${now.runs && !late ? ' on' : ''}`}><circle cx="62" cy="84" r="7" style={{ fill: filmed['--rec'] }} /><path d="M78 84 h34" /></g>
         <g data-is="sound" className={`nfg-level${lit === 'sound' ? ' lit' : ''}`}>{[9, 16, 24, 14, 20].map((h, k) => <rect key={k} x={458 + k * 10} y={96 - h} width="6" height={h} rx="3" style={{ '--n': k }} />)}</g>
       </Set>
       <Set on={now.server} is="server" lit={lit}><Rack x={440} y={206} locked /></Set>

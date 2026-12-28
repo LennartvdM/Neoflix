@@ -180,6 +180,26 @@ function Drawings({ more, children }) {
   return <Lives.Provider value><Acts from={from} load={DRAWINGS[from].load}>{children}</Acts></Lives.Provider>;
 }
 
+const BESIDE = ['history', 'text', 'passage', 'dialogue'];
+/**
+ * On which side of the text a picture stands: about half of them left, half right (the owner, 2026-12-28: "vary where the image sits per section … it offers more grounding if about half
+ * of them are to the left"). The large ones that are read along with (Walk.jsx) take turns all through the site, so one page has it left and the next one right; a small one beside a
+ * few lines stands across from the picture before it. `right` in where.js: that one is drawn for its side (rings that go on under the text), and stays.
+ */
+const LEFT = new Set();
+{
+  let [walk, last] = ['left', 'left'];
+  ORDER.forEach((slug) => (MORE[slug] || []).forEach((part) => {
+    const figure = figureAt(slug, part);
+    const large = figure?.how === 'instead' && !!part.tells;
+    if (!large && figure?.how !== 'beside' && !(part.draw && !figure && BESIDE.includes(part.kind))) return;
+    last = figure?.right ? 'right' : (large ? walk : last) === 'left' ? 'right' : 'left';
+    if (large) walk = last;
+    if (last === 'left') LEFT.add(part);
+  }));
+}
+const side = (name, part) => `${name}${LEFT.has(part) ? ' left' : ''}`;
+
 /** What a place has more than its answer. Every kind is material, not more prose: something to compare, to do, to check. */
 function More({ part, id, does, slug, count = 0 }) {
   // A figure of the illustration session's (wider/figures/where.js): before, after or beside the part, or in its place, with the part's own words folded under it.
@@ -187,7 +207,7 @@ function More({ part, id, does, slug, count = 0 }) {
   if (figure?.how === 'instead') {
     const { name, note, from, ...rest } = part;
     return (
-      <section className="nfg-part">
+      <section className={side('nfg-part', part)}>
         {name ? <h2 id={id}>{name}</h2> : null}
         <Figure {...figure} part={part} line={(text) => <Line text={text} does={does} />} />
         {figure.whole ? null : <details className="nfg-words"><summary>{figure.words}</summary><Part part={{ ...rest, label: name, draw: null }} does={does} count={count} /></details>}
@@ -195,20 +215,19 @@ function More({ part, id, does, slug, count = 0 }) {
       </section>
     );
   }
-  if (figure?.how === 'beside') return <div className="nfg-beside"><Told part={part} id={id} does={does} count={count} /><Figure {...figure} part={part} /></div>;
+  if (figure?.how === 'beside') return <div className={side('nfg-beside', part)}><Told part={part} id={id} does={does} count={count} /><Figure {...figure} part={part} /></div>;
   if (figure) return <>{figure.how === 'before' ? <Figure {...figure} part={part} /> : null}<Told part={part} id={id} does={does} count={count} />{figure.how === 'after' ? <Figure {...figure} part={part} /> : null}</>;
   return <Told part={part} id={id} does={does} count={count} />;
 }
 function Told({ part, id, does, count }) {
   // (A drawing stands beside a few lines, and between the name and the body of a table or a list.)
   if (!part.draw || !BESIDE.includes(part.kind)) return <Part part={part} id={id} does={does} count={count} />;
-  return <div className={`trv-pg__drawn ${part.kind}`}><Part part={{ ...part, draw: null }} id={id} does={does} count={count} /><Drawing draw={part.draw} /></div>;
+  return <div className={side(`trv-pg__drawn ${part.kind}`, part)}><Part part={{ ...part, draw: null }} id={id} does={does} count={count} /><Drawing draw={part.draw} /></div>;
 }
 /** Under a part: what to bear in mind, and where it is from. */
 function Foot({ note, from, does }) {
   return note || from ? <p className="trv-pg__small">{note ? <><Line text={note} does={does} />{' '}</> : null}{from ? <span className="trv-pg__from">From: <Froms names={from} does={does} />.</span> : null}</p> : null;
 }
-const BESIDE = ['history', 'text', 'passage', 'dialogue'];
 function Part({ part, id, does, count }) {
   const asks = useContext(Playing).q != null;
   const { kind, name, note } = part;

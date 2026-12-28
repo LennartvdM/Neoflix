@@ -237,6 +237,7 @@
 @media (hover: none) { .trv-pg__draw .wd-again { opacity: 1; background: rgba(255, 255, 255, 0.78); } }
 /* With a part: beside it where that is a few lines; between the name and the body of a table or a list. */
 .trv-pg__drawn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 14px 26px; align-items: center; max-width: 1000px; }
+.trv-pg__drawn.left { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); } .trv-pg__drawn.left > .trv-pg__draw { order: -1; }
 :is(.trv-pg__table, .trv-pg__steps, .trv-pg__list) > .trv-pg__draw { width: min(100%, 520px); margin-bottom: 18px; }
 .trv-pg__table > .trv-pg__draw { aspect-ratio: 1100 / 430; width: min(100%, 760px); }
 .trv-pg__table > .trv-pg__draw :is(img, canvas) { object-position: 50% 52%; }
@@ -408,7 +409,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__said-there dl > div { grid-template-columns: minmax(0, 1fr); }
   .trv-pg__number { grid-template-columns: minmax(0, 1fr); padding: 26px 24px 28px; } /* (a long figure, and its text under it) */
   .trv-pg__number b { white-space: normal; }
-  .trv-pg__drawn { grid-template-columns: minmax(0, 1fr); }
+  .trv-pg__drawn, .trv-pg__drawn.left { grid-template-columns: minmax(0, 1fr); }
   .trv-pg__drawn > .trv-pg__draw { order: -1; }
   .trv-pg__steps.panels ol { grid-template-columns: minmax(0, 1fr); }
 }

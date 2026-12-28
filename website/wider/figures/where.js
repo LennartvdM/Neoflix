@@ -5,6 +5,7 @@
  *   figure  its name in all.jsx
  *   how     'before' or 'after' the part; 'beside' it, in what is left free there (it costs no height, and where nothing is free it isn't there); or 'instead': then the part's own words are folded under it (`words`: what that fold is called), and its
  *           note and its source stay. `whole`: the figure says every word of the part itself, so nothing is folded.
+ *   right   it stays right of the text; the others take turns, left and right (travelling/Page.jsx, `LEFT`)
  *           (A picture that is read along with, Walk.jsx, stands there as `instead` too: its text is the part's `tells`, and the table is folded under it.)
  *   foot    false: the figure says itself where it is from
  *   high    about how high it is in the owner's window: the place that is kept until it is here
@@ -110,7 +111,7 @@ export const WHERE = {
     'If somebody says no': beside('cover'),
   },
   'the-familys-say': {
-    'What the units ask': { figure: 'family-asked', how: 'instead', words: 'What is asked, in a table', high: 2300 },
+    'What the units ask': { figure: 'family-asked', how: 'instead', right: true, words: 'What is asked, in a table', high: 2300 },
     'In the United States': { figure: 'nine', how: 'instead', whole: true, high: 130, holds: ['Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.'] },
     'What a family will want to know': { figure: 'to-know', how: 'instead', whole: true, high: 620 },
   },

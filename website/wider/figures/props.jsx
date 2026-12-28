@@ -49,7 +49,7 @@ export const Screen = ({ x = 280, y = 96, off, hands, children }) => (
 export const Camera = ({ x, y, capped, runs }) => (
   <g transform={`translate(${x} ${y})`}><path d="M0 -84 L-20 0 M0 -84 L20 0 M0 -84 V-10" className="leg" /><rect x="-26" y="-120" width="52" height="36" rx="8" className="box" /><circle cx="-10" cy="-102" r="11" className="lens" /><g className={`cap-on${capped ? ' on' : ''}`}><rect x="-27" y="-116" width="28" height="28" rx="7" /></g>{runs ? <circle cx="17" cy="-111" r="3.4" className="light" /> : null}</g>
 );
-export const Bed = ({ x = 280, y = 300 }) => <g transform={`translate(${x} ${y})`}><path d="M-58 8 V40 M58 8 V40" className="leg" /><rect x="-76" y="-4" width="152" height="13" rx="6.5" className="box" /><Child y={-18} k={1.25} /></g>;
+export const Bed = ({ x = 280, y = 300, film }) => <g transform={`translate(${x} ${y})`}><path d="M-58 8 V40 M58 8 V40" className="leg" /><rect x="-76" y="-4" width="152" height="13" rx="6.5" className="box" /><Child y={-18} k={1.25} film={film} /></g>;
 /** A recording. It goes where `x`, `y` are; `gone`: it isn't one any more. */
 export const Recording = ({ x, y, k = 1, on, gone }) => <g className={`nfg-rec${on ? ' on' : ''}${gone ? ' gone' : ''}`} style={{ transform: `translate(${x}px, ${y}px) scale(${k}) rotate(${gone ? -14 : 0}deg)` }}><rect x="-30" y="-21" width="60" height="42" rx="8" /><path d="M-8 -11 L12 0 L-8 11 Z" /></g>;
 /**

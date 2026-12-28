@@ -49,7 +49,7 @@ import { DRESSES, SNAPS, handiwork, lingers } from './handiwork.js';
 import { settles } from './improv.js';
 import { bake, figure, together } from './scenes/changed-bits.js';
 import { corridors } from './corridors.js';
-import { PEOPLE, THINGS, daylit, develops, real, skinOf } from './footage.js';
+import { DEEP, PEOPLE, THINGS, daylit, develops, real, skinOf } from './footage.js';
 
 /** How the recording stands once it is a screen (`onfilm`), and what of it is screen. */
 export const OPEN = { s: 1.24, y: 1.62 };
@@ -109,7 +109,7 @@ const [WORKS, SNAP] = [TAKE.works - 3.5, TAKE.hands + SNAPS];
 const ROUNDS = { from: 6.6 + WORKS, every: 13 };
 const EYE = 1.42;
 /** Behind the hands, while they are at work (metres from the eye): from here on, and that much further it is at its palest. */
-const HAZE = { near: 0.9, deep: 1.15 };
+const HAZE = { near: 0.9, deep: 1.15, filmed: 2.6 }; // (`filmed`: blue hands before warm colours stand out by themselves, and what is behind them keeps more of its own)
 
 /**
  * Who else is there, besides the one across the table: x (toward `side`), z, which way they face (then x, z of
@@ -326,7 +326,7 @@ function recorder(outer) {
     develops(child.parts.heart, { [INK.mint]: 'heart' }),
   ];
   const dressed = develops(new THREE.Object3D(), PEOPLE); // who is another one in every recording: across the table, and whose hands these are
-  const light = daylit(scene, { sky, key, fill });
+  const light = daylit(scene, { sky, key, fill }, { power: DEEP });
   const develop = (yes) => {
     [...paints, dressed, light].forEach((o) => o(yes));
     hands.thin(yes ? real('glovesThin') : null);
@@ -629,7 +629,7 @@ function recorder(outer) {
     gaze.set(mix(gx, tip.x, follows), mix(gy, tip.y, follows), mix(gz, tip.z, follows));
     // Eyes on the work: what is behind it grows paler, and the hands stand out. Eyes up: there they are again.
     const intent = seg(t, TAKE.hands, TAKE.hands + 1.2, ease.sine) * (1 - span(s, 4.4, 4.9, 5.6, 6.3));
-    if (intent > 0) [scene.fog.near, scene.fog.far] = [HAZE.near, HAZE.near + HAZE.deep / Math.max(intent, 0.01)];
+    if (intent > 0) [scene.fog.near, scene.fog.far] = [HAZE.near, HAZE.near + (paints[0].is() ? HAZE.filmed : HAZE.deep) / Math.max(intent, 0.01)];
     if (enters) gaze.lerp(ahead3(low).lerp(nail.set(0, 1.15, NEAR - 1.4), walk.aims), 1 - seg(t, 1.0, 1.7));
     turnTo(n, clock, jumps(t, [[0, 0], [1.55, 0.03], [2.15, -0.045], [WORKS + 4.55, 0.03], [WORKS + 5.35, -0.01]], { pace: 5, loose: 0.85 }) + 0.045 * settles(t, { seed: 8 + n * 9, every: [2.5, 6], takes: 0.9 })[0] * seg(t, ROUNDS.from, ROUNDS.from + 1), foot);
   };
