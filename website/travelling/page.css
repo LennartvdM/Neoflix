@@ -371,6 +371,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 }
 /* (A strip is low: what it says stands high in it, and the way on under that.) */
 @media (max-width: 860px) {
+  .trv-pg:not(.beside) .trv-pg__band::before { width: calc(var(--edge) + 46% + 18px); background: linear-gradient(90deg, rgba(232, 239, 252, 0.86) 86%, transparent); } /* (no further than the words: people stand right beside them) */
   .trv-pg:not(.beside) .trv-pg__said { left: var(--edge); top: 14px; translate: none; width: 46%; }
   .trv-pg:not(.beside) .trv-pg__said i { font-size: 11px; }
   .trv-pg:not(.beside) .trv-pg__said b { font-size: 17px; }
