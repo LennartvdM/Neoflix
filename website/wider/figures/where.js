@@ -13,6 +13,7 @@ const talk = (high) => ({ figure: 'talk', how: 'instead', whole: true, foot: fal
 const beside = (figure) => ({ figure, how: 'beside', high: 200 });
 
 export const WHERE = {
+  elsewhere: { 'Where it has been done': { figure: 'fields', how: 'instead', whole: true, high: 330 } },
   'the-room': {
     'When somebody is worried': talk(560),
     'Who comes, and how often': {
@@ -99,6 +100,9 @@ export const WHERE = {
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
     '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 } },
 };
+
+/** At the foot of each unit's card, under one of the eight questions (glance.jsx). */
+export const GLANCE = { figure: 'glance', high: 46 };
 
 export const keyOf = (part) => part.name || part.figure || part.who;
 export function figureAt(slug, part) {
