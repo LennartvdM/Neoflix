@@ -193,7 +193,7 @@ const MADE = {
   },
   /** Two of them, with something to tell each other: the one tells it with both hands, and the other has to laugh. */
   duo(fig) {
-    const [a, b] = [fig({ tone: ROLE.nurse }), fig({ tone: ROLE.guide })];
+    const [a, b] = [fig({ tone: ROLE.nurse }), fig({ tone: '#93a5cf' })];
     return [[a, b], ({ d, clock, look }) => {
       const it = habit('duo', d / KINDS.duo.pace);
       const [L, whispers, answers] = [it.lasts, it('whispers'), it('answers')];

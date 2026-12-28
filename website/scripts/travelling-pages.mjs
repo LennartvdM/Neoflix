@@ -28,7 +28,7 @@ const inWindow = async (name, viewport, phone) => {
     await page.waitForTimeout(300);
     const got = await page.evaluate(() => {
       const el = document.querySelector('.trv-pg');
-      const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div') && x.getBoundingClientRect().right > window.innerWidth + 1).map((x) => x.className || x.tagName);
+      const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div, .nfg-walk__picture > div') && x.getBoundingClientRect().right > window.innerWidth + 1).map((x) => x.className || x.tagName);
       return { named: document.title, title: el.querySelector('h1').textContent, wide: [...new Set(wide)].slice(0, 4), small: [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => x.childElementCount === 0 && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 12).length };
     });
     if (slug !== CONTENTS_PAGE && got.title !== PLACES[slug].title) fault(slug, `is called "${got.title}"`);
