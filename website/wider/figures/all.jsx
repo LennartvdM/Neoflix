@@ -18,12 +18,14 @@ import { LessRoom, Looking } from './looking';
 import { Mistake } from './mistake';
 import { OnTheDay } from './onday';
 import { Road } from './road';
+import { Recorded } from './recorded';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
 import { Asks, Need, Teach, Ways } from './tables';
+import { Takes } from './takes';
 import { Talk } from './talk';
 import { Grew, Kept } from './time';
 import { ToKnow } from './toknow';
@@ -72,8 +74,10 @@ export default {
   pemba: Pemba,
   'ran-into': RanInto,
   road: Road,
+  recorded: Recorded,
   stopped: Stopped,
   studies: Studies,
+  takes: Takes,
   talk: Talk,
   teach: Teach,
   'to-know': ToKnow,

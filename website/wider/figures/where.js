@@ -24,7 +24,6 @@ export const WHERE = {
     'What had to be adjusted': beside('chair'),
     'What staff in Melbourne said': beside('behind'),
     'What people said afterwards': { figure: 'filled', how: 'instead', words: 'All of it in a table', high: 2700, holds: ['There were 297 attendances'] },
-    '101 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 },
   },
   'does-it-work': {
     'What we know so far': { figure: 'works', how: 'instead', words: 'In short', high: 3300, holds: ['42 births from 2012 and 2013, compared with 170 from 2016', 'from 196 to 144 seconds', 'Nineteen recordings from the first half of nine months', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'from 63 to 77 percent'] },
@@ -81,7 +80,7 @@ export const WHERE = {
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
     'Doing both': beside('memory'),
   },
-  'being-recorded': { 'What happens, in Leiden': beside('self') },
+  'being-recorded': { 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 } },
   'two-units': {
     'Seven differences': {
       figure: 'moved', how: 'instead', whole: true, high: 900,
@@ -104,6 +103,7 @@ export const WHERE = {
     'What a family will want to know': { figure: 'to-know', how: 'instead', whole: true, high: 620 },
   },
   'what-it-costs': {
+    'The hours in Leiden': { figure: 'takes', how: 'instead', words: 'All of it in a table', high: 3300, holds: ['eight and a half for the seventeen people who come', '2 to 3 hours for each session, with the first look included', 'Half an hour, with seventeen people on average'] },
     '11 hours': { figure: 'eleven', how: 'instead', whole: true, high: 190, holds: ['eight and a half for the seventeen people who come, and two to three for the chair'] },
   },
   'what-is-recorded': {

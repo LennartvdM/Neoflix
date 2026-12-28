@@ -468,6 +468,12 @@ purpose: four of the children had died, so nobody there walks, hops or waves. "D
 Twelve walks on eleven pages within two hours, and most have the same room with the same people in a row. Each of them is good; together they could become the format that the owner wanted to leave. Hence a paragraph in the figures'
 `BRIEF.md` ("When every page has a walk"): from here on variety and rest rather than more.
 
+### 335. The room, from top to bottom
+
+Merged from the wider site: being-recorded and what-it-costs (bfc8ad8); they were ready before the request for variety came. The best thing in them is the dashed, empty bar for the hours nobody has described.
+The request goes for my own page as well, so I read "Who is in the room?" whole. Two walks stood back to back, and after them came a third crowd of heads (101 of 125) for one fact. Now "What had to be adjusted" stands between the
+walks, as a rest, and it introduces the nine months that the second one speaks of; the 101 is a sentence in that walk. "So the form changed" became "So the sessions changed", since forms are what people fill in, a little further on.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
