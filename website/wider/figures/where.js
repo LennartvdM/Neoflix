@@ -45,8 +45,31 @@ export const WHERE = {
     'From the recording to the session': beside('two'),
     'Ruben looks back': talk(520),
   },
-  'a-session': { 'About what was agreed': talk(330), 'About a bend in the catheter': talk(400), 'About what could be better': talk(230) },
-  'what-is-recorded': { '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 } },
+  'two-units': {
+    'Seven differences': {
+      figure: 'moved', how: 'instead', whole: true, high: 900,
+      holds: ['They noted nineteen relevant differences, of which seven led to a change or a new insight. In the other cases both kept doing what they did.', 'Vienna uses it more often.', 'One of the two took over the other’s. The paper isn’t consistent about which.', 'Leiden has trained its staff in comfort measures, since January 2024.', 'Leiden cuts the cord differently, so that the clamp stays out of the field. Vienna added the draping to its checklist.', 'Vienna trains junior staff in ultrasound, and has made a guideline.', 'Both use ultrasound more often.', 'Leiden is including Vienna’s set-up in its own plans.'],
+    },
+  },
+  'a-session': {
+    top: { figure: 'half-hour', high: 190, holds: ['In Leiden it’s half an hour'] },
+    'About what was agreed': talk(330), 'About a bend in the catheter': talk(400), 'About what could be better': talk(230),
+  },
+  'the-staffs-say': {
+    'Asking three times, as in Leiden': { figure: 'thrice', how: 'instead', whole: true, high: 400, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no'] },
+    'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
+    'If somebody says no': beside('cover'),
+  },
+  'the-familys-say': {
+    'In the United States': { figure: 'nine', how: 'instead', whole: true, high: 130, holds: ['Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.'] },
+    'What a family will want to know': beside('parents'),
+  },
+  'what-it-costs': {
+    '11 hours': { figure: 'eleven', how: 'instead', whole: true, high: 190, holds: ['eight and a half for the seventeen people who come, and two to three for the chair'] },
+  },
+  'what-is-recorded': {
+    'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
+    '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 } },
 };
 
 export const keyOf = (part) => part.name || part.figure || part.who;

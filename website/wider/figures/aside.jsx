@@ -98,4 +98,26 @@ const Two = () => (
   </Scene>
 );
 
-export const SCENES = { explain: Explain, phone: Phone, row: Row, form: Form, behind: Behind, chair: Chair, two: Two };
+/** Somebody would rather not: the camera gets a cap on, and that is all there is to it. */
+const Cover = () => (
+  <Scene>
+    <Shade x={78} /><Shade x={164} w={30} />
+    <path d="M164 118 L146 198 M164 118 L182 198 M164 118 V190" stroke={LINE} strokeWidth="4" strokeLinecap="round" />
+    <rect x="128" y="76" width="62" height="42" rx="8" fill="#b9c8e4" stroke={LINE} strokeWidth="1.8" /><circle cx="140" cy="97" r="13" fill="#5d698a" />
+    <g className="nfg-a-on"><path d="M120 84 h26 q5 0 5 5 v16 q0 5 -5 5 h-26 z" fill={TONES.nurse.cap} stroke={TONES.nurse.line} strokeWidth="1.8" /><Hand x={114} y={102} as="nurse" /></g>
+    <Person x={74} y={FLOOR} k={1.35} as="nurse" look={0.9} hands={[[-22, -14]]} />
+  </Scene>
+);
+
+/** Two parents and their child, who will have questions. The child is well. */
+const Parents = () => (
+  <Scene>
+    <Shade x={110} w={72} />
+    <Person x={76} y={FLOOR} k={1.4} as="other" look={0.8} hands={[[-20, -13]]} /><Person x={146} y={FLOOR} k={1.4} as="guide" look={-0.8} hands={[[21, -13]]} />
+    <g className="nfg-a-up"><path d="M88 176 q-4 -22 18 -24 q34 -2 36 12 q0 14 -26 16 q-22 2 -28 -4 z" fill="#fff" stroke={LINE} strokeWidth="1.8" /><circle cx="99" cy="152" r="13" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M87 148 a13 13 0 0 1 22 -5" fill="#9fdde3" stroke={TONES.nurse.line} strokeWidth="1.4" /></g>
+    <Hand x={92} y={178} as="other" /><Hand x={136} y={174} as="guide" />
+  </Scene>
+);
+
+export const SCENES = {
+  cover: Cover, parents: Parents, explain: Explain, phone: Phone, row: Row, form: Form, behind: Behind, chair: Chair, two: Two };

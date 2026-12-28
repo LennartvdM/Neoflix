@@ -129,6 +129,72 @@
 .nfg-survey dd .yes { background: var(--nurse); }
 .nfg-survey text.quiet { font-size: 14px; fill: var(--soft); }
 
+/* One moment, seen by each. */
+.nfg-views ul { display: grid; gap: 8px; }
+.nfg .nfg-views__head { display: grid; grid-template-columns: 212px minmax(0, 6fr) minmax(0, 7fr); gap: 0 20px; max-width: none; margin-bottom: 6px; padding-right: 18px; }
+.nfg-views__head b { font: 600 12px/1.3 var(--text) !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal) !important; }
+.nfg-views__head b:first-child { grid-column: 2; }
+.nfg-views li { display: grid; grid-template-columns: 212px minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 2px 20px; overflow: hidden; border-radius: 16px; background: #fff; padding-right: 18px; }
+.nfg-views li > svg { grid-row: 1 / 3; overflow: hidden; width: 100%; height: 100%; min-height: 114px; background: #eef3fb; }
+.nfg-views h3 { grid-column: 2 / 4; align-self: end; margin: 10px 0 0; font: 500 18px/1.25 var(--display); }
+.nfg-views p { padding-bottom: 11px; font-size: 14.5px; line-height: 1.42; }
+.nfg-views .but { color: var(--soft); }
+
+/* Two units, and who moved. */
+.nfg .nineteen { align-items: center; flex-wrap: nowrap; gap: 18px; margin-bottom: 14px; font-size: 15px; color: var(--ink); }
+.nfg .nineteen .row { flex: none; display: grid; grid-template-columns: repeat(10, 14px); gap: 4px; }
+.nineteen .row i { width: 14px; height: 14px; border-radius: 4px; background: var(--none); }
+.nineteen .row .yes { background: var(--doctor); }
+.nfg-moved .head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.nfg-moved .head b { display: flex; align-items: center; gap: 8px; font: 500 18px/1.2 var(--display); }
+.nfg-moved .head svg { width: 30px; height: 30px; }
+.nfg-moved li { display: grid; grid-template-columns: minmax(0, 1fr) 74px minmax(0, 1fr); gap: 3px 12px; align-items: center; padding: 9px 0 10px; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-moved li:last-child { padding-bottom: 0; }
+.nfg-moved h3 { grid-column: 1; align-self: end; margin: 0; font: 500 17px/1.3 var(--display); }
+.nfg-moved li p { font-size: 15px; line-height: 1.4; }
+.nfg-moved li p:not(.came) { align-self: stretch; padding: 7px 12px 8px; border-radius: 10px; background: #f3f6fc; }
+.nfg-moved li .moved { background: #dfe5fd !important; }
+.nfg-moved li svg + p { text-align: right; }
+.nfg-moved .came { grid-column: 2 / 4; align-self: end; justify-self: end; max-width: none; text-align: right; font-weight: 500; color: var(--brand); }
+.nfg-hear { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Half an hour, to scale. */
+.nfg-half-hour h2 { font-size: 21px; margin-bottom: 6px; }
+.nfg-half-hour svg { width: 100%; height: auto; }
+.nfg-half-hour text { font: 19px var(--text); fill: var(--ink); } .nfg-half-hour .s { font-size: 17px; fill: var(--soft); }
+
+/* Asked three times: the way goes on, and each time there is a way out. */
+.nfg-thrice ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nfg-thrice li { padding-right: 20px; }
+.nfg-thrice li > svg { width: min(100%, 230px); }
+.nfg-way { position: relative; height: 44px; margin-right: -20px; }
+.nfg-thrice li:last-child .nfg-way { margin-right: 0; }
+.nfg-way i { position: absolute; left: 0; right: 0; top: 4px; height: 8px; background: var(--doctor); }
+.nfg-thrice li:first-child i { border-radius: 4px 0 0 4px; }
+.nfg-thrice li:last-child i { right: 13px; }
+.nfg-thrice li:last-child .nfg-way::after { content: ''; position: absolute; right: 0; top: -2px; border: solid transparent; border-width: 10px 0 10px 15px; border-left-color: var(--doctor); }
+.nfg-way u { position: absolute; left: 26px; top: 12px; width: 26px; height: 32px; border: solid #aebbdb; border-width: 0 0 5px 5px; border-radius: 0 0 0 14px; }
+.nfg-thrice .no { margin: -14px 0 12px 58px; font-size: 15px; line-height: 1.4; }
+.nfg-thrice h3 { font: 500 18px/1.3 var(--display); margin-bottom: 2px; }
+.nfg-thrice p { font-size: 15px; line-height: 1.5; }
+
+/* Nine hospitals; and eleven hours. */
+.nfg-nine { max-width: 760px; }
+.nfg-nine > p { font-size: 16px; line-height: 1.45; margin-bottom: 12px; }
+.nfg-nine > div { display: flex; flex-wrap: wrap; gap: 12px 34px; }
+.nfg-nine > div span > span, .nfg-eleven > div span > span { display: flex; flex-wrap: wrap; gap: 4px; }
+.nfg-nine i { width: 30px; height: 30px; border-radius: 7px; background: var(--none); }
+.nfg-nine .yes { background: var(--doctor); }
+.nfg-nine .out { background: linear-gradient(135deg, var(--doctor) 50%, var(--none) 50%); }
+.nfg-nine small, .nfg-eleven small { display: block; margin-top: 5px; font-size: 14px; line-height: 1.4; }
+.nfg-eleven { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); }
+.nfg .nfg-eleven > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.nfg-eleven i { width: 22px; height: 22px; border-radius: 5px; }
+.nfg-eleven .doctor { background: var(--doctor); } .nfg-eleven .nurse { background: var(--nurse); }
+.nfg-eleven .maybe { background: repeating-linear-gradient(135deg, var(--nurse) 0 2px, #e4f2f3 2px 6px); }
+.nfg .nfg-eleven .nfg-key { margin: 0; } .nfg-eleven .nfg-key i { width: 11px; height: 11px; border-radius: 3px; background: var(--other); }
+.nfg-discomfort text { font: 600 14px var(--text); fill: var(--brand); } .nfg-discomfort .s { font-weight: 400; fill: var(--soft); }
+
 /* Beside a list that leaves room: a small scene (aside.jsx). Without that room it isn't there. */
 .nfg-beside { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: 0 20px; align-items: center; }
 .nfg-beside > section { min-width: 0; }
@@ -153,10 +219,18 @@
 .nfg-talk > .trv-pg__small { margin-top: 12px; }
 
 @container (max-width: 560px) {
-  .nfg-ba dl > div, .nfg-long dl > div, .nfg-survey dl > div, .nfg-steps3 ol, .nfg-ba ul { grid-template-columns: minmax(0, 1fr); }
+  .nfg-ba dl > div, .nfg-long dl > div, .nfg-survey dl > div, .nfg-steps3 ol, .nfg-ba ul, .nfg-thrice ol, .nfg-eleven { grid-template-columns: minmax(0, 1fr); }
   .nfg-long dt { grid-row: auto; } .nfg-long .who { grid-column: 1; }
   .nfg .nfg-axis { margin-left: 0; }
   .nfg-survey > svg { display: none; }
+  .nfg .nfg-views__head { display: none; }
+  .nfg .nineteen { flex-wrap: wrap; }
+  .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
+  .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
+  .nfg-half-hour svg { min-width: 560px; } .nfg-half-hour .nfg-card { overflow-x: auto; }
+  .nfg-views li { grid-template-columns: minmax(0, 1fr); padding: 0 0 6px; }
+  .nfg-views li > :is(h3, p) { grid-column: 1; margin-inline: 16px; padding-bottom: 4px; }
+  .nfg-views li > svg { grid-row: auto; height: auto; }
   .nfg-rows > div, .nfg-of, .nfg-bars dl > div { grid-template-columns: minmax(0, 1fr); }
   .nfg .nfg-card { padding: 16px; }
   .nfg-heads__row svg { width: 23px; height: 23px; }
@@ -167,7 +241,9 @@
   .nfg-talk dl > .right { grid-template-columns: minmax(0, max-content) 52px; }
   .nfg-talk dt { white-space: normal; }
   .nfg-talk dt svg { width: 42px; }
-  .nfg .nfg-ends { margin: 7px 88px 0 0; }
+  .nfg .nfg-ends { display: flex; justify-content: space-between; height: auto; margin: 7px 0 0; }
+  .nfg-ends span { position: static; }
+  .nfg-axis span:nth-last-child(2) { display: none; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .nfg :is(.nfg-heads__row svg, .nfg-squares i, .nfg-of div > svg) { transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.25s; transition-delay: calc(var(--n) * var(--each, 28ms)); }
@@ -176,6 +252,18 @@
   .nfg:not(.in) :is(.nfg-heads__row svg, .nfg-squares i, .nfg-of div > svg) { transform: translateY(8px) scale(0.6); opacity: 0; }
   /* (a small scene: one thing in it moves, once) */
   .nfg-beside g[class] { transition: transform 0.9s 0.35s cubic-bezier(0.3, 1.35, 0.5, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+  .nfg-views g[class] { transition: transform 0.8s 0.5s cubic-bezier(0.3, 1.35, 0.5, 1); }
+  .nfg-half-hour .film { transition: opacity 0.4s, transform 0.5s cubic-bezier(0.3, 1.35, 0.5, 1); transition-delay: calc(var(--n) * 0.22s + 0.2s); }
+  .nfg:not(.in) .film { opacity: 0; transform: translateY(-8px); }
+  .nfg-a-draw { stroke-dasharray: 1; transition: stroke-dashoffset 1.8s 0.3s linear; }
+  .nfg:not(.in) .nfg-a-draw { stroke-dashoffset: 1; }
+  .nfg:not(.in) .nfg-a-drop { transform: translateY(-46px); }
+  .nfg:not(.in) .nfg-a-look { transform: translate(-90px, 24px); }
+  .nfg-a-back { transition: transform 1s 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+  .nfg:not(.in) .nfg-a-back { transform: translateX(44px); }
+  .nfg:not(.in) .nfg-a-on { transform: translate(-22px, 20px); }
+  .nfg-way i { transition: clip-path 0.5s linear; transition-delay: calc(var(--n) * 0.45s + 0.2s); clip-path: inset(0); }
+  .nfg:not(.in) .nfg-way i { clip-path: inset(0 100% 0 0); }
   .nfg:not(.in) .nfg-a-up { transform: translateY(26px); }
   .nfg:not(.in) .nfg-a-near { transform: translate(-30px, 12px) scale(0.5); }
   .nfg:not(.in) .nfg-a-lean { transform: rotate(-7deg); }

@@ -400,7 +400,7 @@ function Place({ slug, does, floats, goes, host, on }) {
         {floats ? <Loose does={does} goes={goes} host={host}>{outline ? <Outline outline={outline} side /> : aside}</Loose> : <aside className="trv-pg__aside">{aside}</aside>}
         {outline && !floats ? <Outline outline={outline} /> : null}
         <div className="trv-pg__main">
-          <Figure {...figureAt(slug, 'top')} />
+          <Figure {...figureAt(slug, 'top')} line={(text_) => <Line text={text_} does={does} />} />
           {home.q != null ? <Units q={home.q} does={does} /> : null}
           {moments ? <Moments moments={moments} /> : null}
           <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} />)}</Drawings>

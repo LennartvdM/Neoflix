@@ -7,13 +7,26 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- Is your team all right with it? and Is the family all right with it?: seven and six windows without anything. Consent as a path with places where it can stop.
-- What the cameras see: the equipment table is the longest on the site.
-- Can two units watch together?: nineteen differences, seven that changed something.
+- How do you keep it going?: no picture at all yet, five windows of lists.
+- Who sees it first?: two tables under each other at the end.
+- What do you record?: from On the day down there are five windows of text.
+- What else can you use it for?, For a head of department, What if a mistake is on it?, How the four compare.
 
 ## For the owner
 
 ## Rounds
+
+### 5 · Asked, seen, and moved (2026-12-28)
+
+Expected: that a path with ways out says "you can still say no" better than three paragraphs that each say it.
+
+- **Asking three times**: one line through three questions, and at each a way out. *Kept, in place of the steps.*
+- **The equipment**: one moment as each of the six sees it. *Kept, in place of the table.* As cards in two columns the page got 600 px longer than it was; as rows, with the picture at the
+  side, it is still about 250 px longer than with the table. The next thing on that page has to win that back.
+- **Seven differences** between Leiden and Vienna: an arrow to who changed something, a dotted line where the paper isn't clear. *Kept, in place of the table.* It says who moved, not who is right.
+- **Half an hour**, to scale, at the top of What does a session look like? *Kept, on trial*: where the fragments fall is an example, and it says so.
+- **11 hours** as half hours, **nine hospitals** as nine squares, discomfort from 3 to 2 on its scale, a cap on the camera, two parents with their child. *Kept.*
+
 
 ### 4 · Beside the lists (2026-12-28)
 
