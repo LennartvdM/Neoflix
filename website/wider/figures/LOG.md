@@ -8,8 +8,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round, the-staffs-say first.
-- On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
+- All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say. Next: the-familys-say.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
 ## For the owner
@@ -54,6 +53,14 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 23 · Is your team all right with it?, whole (2026-12-28)
+
+- **What people were hesitant about is a walk, and it comes first** (`worries.jsx`): one worries before one is asked. Four worries, each there first, and then what became of it: the nurse who stands behind the camera, the only
+  place it can't see, is at the bed again at "they forgot about it"; the consultant stands in front of the trainee. The table is folded beneath it.
+- **A picture can have a before and an after within one stop.** It stays as the text last left it, so a worry that is over doesn't come back by itself.
+- What people asked in Toronto: each question now leads to where we answer it.
+- Left as they were: if somebody says no, and the trauma team. They say one thing each, and not one that is said elsewhere on the page.
 
 ### 22 · Half an hour, as a walk (2026-12-28)
 

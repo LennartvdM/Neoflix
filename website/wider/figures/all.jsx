@@ -28,6 +28,7 @@ import { Moved } from './two';
 import { Uses } from './uses';
 import { Views } from './views';
 import { WatchedTogether } from './watched';
+import { WhatWorried } from './worries';
 
 // One on a line: three sessions add to this.
 export default {
@@ -75,4 +76,5 @@ export default {
   ways: Ways,
   'who-comes': WhoComes,
   'who-sees': WhoSees,
+  worries: WhatWorried,
 };

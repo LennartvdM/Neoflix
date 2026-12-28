@@ -493,6 +493,25 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'the-staffs-say': [
     {
+      kind: 'table', name: 'What people were hesitant about',
+      tells: [
+        { at: 'A camera in the room', text: 'Some of the staff in Leiden {nervous: were nervous} about having a camera on them. All of them said that {forgot: they forgot about it} once the work began.' },
+        { at: 'A session you’ve never been to', text: 'If you’ve never been to a session, it’s hard to know what you’re agreeing to. {nurses: Nurses} in particular trusted it more after they had {sat: sat in on a few}, before they were recorded themselves.' },
+        { at: 'Somebody who is still learning', text: '{consultant: The consultants} were somewhat hesitant to record trainees. {trainee: The trainees themselves} saw it as one more chance to learn.' },
+        { at: 'That it has to be perfect', text: 'Some were concerned that {perfect: everything had to be perfect}. That’s something to keep an eye on. At each session {chair: the chair says} that it’s for learning, and not an assessment.' },
+        { at: 'And your own colleagues', text: 'They may have the same concerns, or other ones. {ask: Ask about it} before there’s a camera, so that there’s time to do something with what they say.\n\nAs long as you don’t have sessions of your own to sit in on, you could let them {see: see what one is like}. There’s [one here](/questions/a-session), from beginning to end.' },
+      ],
+      heads: ['', 'Who mentioned it', 'What became of it'],
+      rows: [
+        ['Having a camera on you', 'Some of the staff', 'They forgot about it once they were working.'],
+        ['Not knowing what a session is like', 'Some of the staff', 'Trust grew once they had sat in on a few, among nurses in particular.'],
+        ['Recording a trainee', 'Consultants', 'The trainees saw it as one more chance to learn.'],
+        ['That it has to be perfect', 'Some of the staff', 'Something to keep an eye on. The chair says at each session that it’s for learning, and not an assessment.'],
+      ],
+      note: 'From interviews with 28 people in one unit, by a researcher from the team itself.',
+      from: ['Paper 2', 'Paper 4'],
+    },
+    {
       kind: 'steps', name: 'Asking three times, as in Leiden',
       tells: [
         { at: 'Before you record', text: 'Before anything starts, {asks: somebody asks}. You say briefly what it’s for, and that it’s voluntary. In an emergency that may be one sentence, as long as {team: the whole team} has heard it.' },
@@ -520,26 +539,14 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 5.3'],
     },
     {
-      kind: 'table', name: 'What people were hesitant about',
-      heads: ['', 'Who mentioned it', 'What became of it'],
-      rows: [
-        ['Having a camera on you', 'Some of the staff', 'They forgot about it once they were working.'],
-        ['Not knowing what a session is like', 'Some of the staff', 'Trust grew once they had sat in on a few, among nurses in particular.'],
-        ['Recording a trainee', 'Consultants', 'The trainees saw it as one more chance to learn.'],
-        ['That it has to be perfect', 'Some of the staff', 'Something to keep an eye on. The chair says at each session that it’s for learning, and not an assessment.'],
-      ],
-      note: 'From interviews with 28 people in one unit, by a researcher from the team itself.',
-      from: ['Paper 2', 'Paper 4'],
-    },
-    {
       kind: 'history', name: 'In a team that was new to it',
       text: 'A trauma centre in the United States asked its staff what they thought of being recorded, before they began and a year later. On a scale from 1 to 5, their discomfort went from 3 to 2.\n\nThey hadn’t begun overnight. For five years it had been discussed with nurses, doctors in training, senior staff and management, in meetings large and small, to find out what people were worried about.\n\nMostly doctors answered, and hardly any nurses the first time, so it says less about them.',
       from: ['Murray 2025'],
     },
     {
       kind: 'list', name: 'What people asked in Toronto',
-      lines: ['What does it mean for my own privacy?', 'How can we film vulnerable patients who haven’t agreed to it?', 'What are the recordings going to be used for?', 'How does it actually work? Hardly anybody knew, although there had been several presentations.'],
-      note: 'Put as questions by us, after interviews with 35 people at a trauma centre in Toronto, just before it began there. They supported the idea, but there was unease about it as well. We have only read the summary.',
+      lines: ['[What does it mean for my own privacy?](/questions/being-recorded)', '[How can we film vulnerable patients who haven’t agreed to it?](/questions/the-familys-say)', '[What are the recordings going to be used for?](/sheets/agreement)', '[How does it actually work?](/questions/a-session) Hardly anybody knew, although there had been several presentations.'],
+      note: 'Put as questions by us, after interviews with 35 people at a trauma centre in Toronto, just before it began there. They supported the idea, but there was unease about it as well. We have only read the summary. The links lead to what we have on each.',
       from: ['Dainty 2021'],
     },
   ],
