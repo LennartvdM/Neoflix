@@ -130,5 +130,9 @@ What follows from it:
 - What isn't known is grey, or fades towards the edge, and the text says so.
 - For who only looks something up: the table stays, folded under it, and "On this page" leads there.
 
+Since 2026-12-28 (passed on by the story's session): the owner wants pictures to **take turns, left and right** of the text (`LEFT` in Page.jsx), so a new one has to work both ways, or gets `right: true` in `where.js`. On footage
+the people are **a cast as in Leiden**: mostly white, a few not, and never the one who is made fun of (`real('colleagueSkin')` is the one black colleague). **Parts keep their names**: the film will lead to them. The blur
+behind the words of a walk is judged per picture, the busier the more; that and the scroll-snap are the story's session's.
+
 The pattern is `Walk.jsx`; the first is **Who comes, and how often** on Who is in the room? (`comes.jsx`, its words are `tells` in `wider/content/more.js`). Not everything has to be a walk: a scene that riffs on one sentence is as good. A page
 gets one or two walks, for what matters most on it.
