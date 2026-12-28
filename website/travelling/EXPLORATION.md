@@ -278,6 +278,28 @@ come in the small film: they were a blot at its edge. What hangs from a ceiling 
 
 **A scene that changes** what stands where: measure it again, and put the box in `AIM`.
 
+### 309. The column comes loose, the text goes first, and the rides are shorter (2026-12-28)
+
+**The owner:** "scrolling down the text should let the sidebar dislodge and scroll into the top so it gives the user some ground … And then top scene readjusts smoothly and with some inertia, to the left to make way for it";
+"anything navigation that should stay accessible regardless of where you scroll on the text"; "the skip animations got a bit slow, should be bezier curved more"; and, a little later: "horizontal text panel
+transitions shouldn't be at a delay … the text comes first and because the text arrives fast the user gets better context for the animation that plays above … the animation remains unchanged".
+
+**The column** (`Loose`, `Page.jsx`). "On this page" stands beside the text, comes loose on the first px, goes up with the text exactly (a scroll timeline where the browser has one), over the edge of the paper, and stays at the top of
+the strip. It says which part one is at; where it has to be shorter than its list it shows the ones round that, and opens when pointed at. First everything was in it, "What we don't know" and the sources as well: in the strip that
+was half a sentence of grey, and the list was cut off for it. **Dropped:** those stand under the answer now, two beside each other. Where there is no such column (a phone, the film as a column) a button "On this page" is in the bar as
+soon as the row of parts has gone by.
+
+**The scene makes way** (`yields`, `stage.js`): a second frame for the strip without its last 300 px, and a spring between the two that goes a sixth too far first.
+
+**The text goes first.** It waited 900 ms until one stood still; that timer is gone, and so is what the page needed to wait (`laid`). The swipe is 0.45 s instead of 0.6. The scene above goes as it did.
+
+**The rides.** 1.9 s instead of 2.8 (with a wheelchair race 2.7 instead of 3.7), on cubic-bezier(0.7, 0, 0.12, 1): slowly off, very fast, a long landing. Drawn picture by picture something older came out: in the first tenth of a
+second the doctor and the recording were gone from the room one was still looking at, and from the first places a huge empty frame came by, because there is one doctor and one recording and the next room had them already. Now the
+room one leaves stays whole until it is out of the window (`rides` and `arrives`, `stage.js`). **Kept.** Out of the first-person corridor and the view from above it still goes the old way: there the picture is the room.
+
+**Checked:** `travelling-pages.mjs` also looks whether the column goes along px for px, stays in the strip and names one part, whether the button is there on a phone, and whether the next text is there within 0.7 s.
+Merged as well: the wider session's round on "Does it work?" with four studies.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

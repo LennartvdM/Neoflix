@@ -29,7 +29,22 @@ export const ROLE = { doctor: INK.iris, nurse: '#74bcc6', family: INK.porcelain,
 // ── time ─────────────────────────────────────────────────────────────
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const mix = (a, b, k) => a + (b - a) * k;
+/** The curve of CSS's cubic-bezier(x1, y1, x2, y2). */
+const bezier = (x1, y1, x2, y2) => {
+  const on = (a, b, s) => 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3;
+  return (k) => {
+    let [lo, hi] = [0, 1];
+    for (let i = 0; i < 24; i += 1) {
+      const s = (lo + hi) / 2;
+      if (on(x1, x2, s) < k) lo = s;
+      else hi = s;
+    }
+    return on(y1, y2, (lo + hi) / 2);
+  };
+};
 export const ease = {
+  /** A ride: slowly off, very fast, and a long time landing. */
+  ride: bezier(0.7, 0, 0.12, 1),
   io: (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2),
   out: (k) => 1 - (1 - (k - 0.14 * (1 - Math.exp(-k / 0.14))) / 0.86011) ** 3, // quick, but nobody is at full speed at once
   in: (k) => k * k * k,

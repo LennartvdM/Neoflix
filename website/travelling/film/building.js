@@ -63,9 +63,10 @@ const strides = (k, secs) => {
 /** One thing that moves along one axis, and can be sent elsewhere under way without a jolt. */
 function traveller(at = 0) {
   let [from, to, t0, secs, v0] = [at, at, 0, 1, 0];
+  let rides = false; // not on foot
   const where = (t) => {
     const k = clamp((t - t0) / secs);
-    return from + (to - from) * strides(cruise(k), secs) + v0 * secs * k * (1 - k) ** 2;
+    return from + (to - from) * (rides ? ease.ride(k) : strides(cruise(k), secs)) + v0 * secs * k * (1 - k) ** 2;
   };
   return {
     where,
@@ -78,10 +79,11 @@ function traveller(at = 0) {
     put(x) {
       [from, to, v0] = [x, x, 0];
     },
-    send(x, t, s, wait = 0) {
+    send(x, t, s, wait = 0, ride = false) {
       const v = (where(t) - where(t - 0.01)) / 0.01;
       // Someone may have to pick something up first; not if we are under way.
       [from, to, t0, secs, v0] = [where(t), x, t + (Math.abs(v) < 0.01 ? wait : 0), s, v];
+      rides = ride;
     },
   };
 }
@@ -167,7 +169,7 @@ function along(seg, floor) {
 }
 /** From where to where they race, from the place one leaves; and how: flat out, and rolling on when it is over. (`secs`: about as long as the ride, stage.js `SKIP`.) */
 const RACERS = [{ z: -4.7, from: 10.2, to: 18.6 }, { z: -3.2, from: 6.9, to: 21.8 }];
-const RACES = { secs: 4 };
+const RACES = { secs: 2.9 };
 function races({ t, way, from, to }, clock) {
   const k = clamp((clock - t) / RACES.secs);
   const x = mix(from, to, 1 - (1 - k) ** 1.7);
@@ -429,7 +431,7 @@ export function makeBuilding() {
       unit = u;
       was = u;
     },
-    go(name_, t, seconds, wait, long = LONG, on = false, race = false) {
+    go(name_, t, seconds, wait, long = LONG, on = false, race = false, ride = false) {
       const name = roomOf(name_);
       if (!target) return api.put(name, unit);
       const [i, j] = [ORDER.indexOf(target.name), ORDER.indexOf(name)];
@@ -452,7 +454,7 @@ export function makeBuilding() {
         segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), names, passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, last: (way > 0 ? name : target.name) === ORDER.at(-1), race: race && { t, way }, things: {} });
         target = add(name, to);
       }
-      x.send(target.x, t, seconds, wait);
+      x.send(target.x, t, seconds, wait, ride);
       return undefined;
     },
     lift(u, t, seconds) {

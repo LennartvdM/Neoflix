@@ -45,10 +45,11 @@ export const BACK = 2.4;
  * By a link one skips: any place to any other (the owner, 2026-12-27: "that's a lot of transitions. Though they don't need to be intricate, they only
  * need to not be jarring"). So it is one transition for all of them: a quick ride through the corridor, on or back, and the scene is at its moment of
  * arriving when one gets there. (It was the whole walk there in under a second: everybody raced.) So many seconds; and once in so many of these
+ * (The owner, 2026-12-28: "the skip animations got a bit slow, should be bezier curved more": it was 2.8 s at an even pace; now `ease.ride`.)
  * rides somebody else is in a hurry as well (`RACE`, building.js: "if there's an opportunity for an occasional gag").
  */
-export const SKIP = 2.8;
-const RACE = { every: 3, secs: 3.7 };
+export const SKIP = 1.9;
+const RACE = { every: 3, secs: 2.7 };
 /** Is the ride after `n` others one of those? */
 const raced = (n) => n % RACE.every === RACE.every - 2;
 
@@ -67,11 +68,13 @@ const OPENS = { eases: 2.4, by: 8, to: 0.52, grows: 1.32 };
  * has a weight and hangs in a spring: `stiff` (rad/s), and `rests`: under 1 it goes a little too far first (0.55: an eighth).
  */
 export const LEAN = { near: 1.05, side: 0.045, most: 2.2, stiff: 9, rests: 0.55 };
+/** Something comes to stand in the strip beside the scene, and the scene makes way (`yields`): the whole of it, so it is heavier, and goes a sixth too far first. */
+const YIELDS = { stiff: 5.5, rests: 0.5 };
 /** `it` { at, goes } on its way to `to` in that spring, `dt` seconds on. In small steps: a slow machine has the same spring. */
-function springs(it, to, dt) {
+function springs(it, to, dt, { stiff, rests } = LEAN) {
   const many = Math.ceil(dt * 120);
   for (let i = 0; i < many; i += 1) {
-    it.goes += ((to - it.at) * LEAN.stiff ** 2 - 2 * LEAN.rests * LEAN.stiff * it.goes) * (dt / many);
+    it.goes += ((to - it.at) * stiff ** 2 - 2 * rests * stiff * it.goes) * (dt / many);
     it.at += it.goes * (dt / many);
   }
 }
@@ -179,9 +182,11 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const notice = makeNotice(camera);
   let skipped = 0; // how many times by a link
   const lean = { to: null, k: 0, x: 0, y: 0, in: [0, 1, 2].map(() => ({ at: 0, goes: 0 })) }; // where the pointer is, and how far the picture has leaned
+  const way = { to: 0, at: 0, goes: 0, frame: null }; // how far the picture has made way, and for where
   let drew = null;
   let shaded = 9; // how many frames ago the shadows were drawn (`thrift`)
   let filmed = true; // and whether there was a picture in the picture to be drawn in the last one
+  let rides = null; // on the way by a link, and the room one leaves still in the window: { name, unit, secs, from }
   let caught = null; // what `shown` was when the visitor moved on
   let dove = null; // on the way into someone's eyes: where the picture is, for whoever holds the camera next
   let frame = { x: 0, y: 0, h: 1 };
@@ -195,6 +200,28 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const told = { now: -1 };
   let asked = null; // of the machine: see `done`
   let bare = null; // what of the window is to be seen
+  /** Somebody else is on from now: scene `name`, at second `t`. The one that was stays behind. */
+  const changes = (name, unit, t, at, secs, from = t) => {
+    // Whoever holds the camera goes on from where the picture is: halfway to somewhere it jumped to the next, halfway into someone's eyes it jumped back.
+    if (now) {
+      by.leaves(dove ?? undefined);
+      leaving = [...leaving.filter((s) => s.name !== name), { ...now, left: t, short: building.away(now.name) ?? 0 }];
+      caught = { hero: { ...shown.hero }, cam: { ...shown.cam } };
+      // Put away for good (kept.js, in its drawer): it stays there, and what is brought to the next place comes with who brings it.
+      if (at === 'start' && built[now.name].put?.()) Object.assign(caught.hero, HOME, { x: -9.5, z: -2.5 });
+    }
+    const s = on(name);
+    if (lately.push(name) > 3) lately.shift();
+    const end = at === 'end';
+    if (!end) s.sets?.(unit);
+    if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
+    now = { name, unit, came: now?.name ?? null, prev: null, from, handed: t, skips: secs, start: end || secs || at === 'here' ? from - s.journey : t, since: end ? t - 60 : secs ? from : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
+  };
+  const arrives = (t) => {
+    const { name, unit, secs, from } = rides;
+    rides = null;
+    changes(name, unit, t, 'skip', secs, from);
+  };
   const api = {
     renderer,
     world: () => scene, // (for scripts/travelling-memory.mjs)
@@ -221,6 +248,13 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       Object.assign(frame, at);
     },
     /** The pointer is there over the picture: [x, y] in units of the room from its middle, y down; null: nowhere. */
+    /** The picture makes way: `k` (0..1) of the way to where `at` has it ({ x, y, tall }, as in `size`). */
+    yields(k, at) {
+      way.to = at ? k : 0;
+      if (at) way.frame = at;
+    },
+    /** And is still under way. */
+    yielding: () => way.at !== way.to,
     leans(to) {
       lean.to = to ?? null;
     },
@@ -369,6 +403,12 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
      * arrived. 'here': the visit opens on it, at the moment of arriving. 'skip': there by a link, from anywhere (`SKIP`).
      */
     go(name, unit, t, at = 'start') {
+      if (rides?.name === name) {
+        if (rides.unit !== unit) building.lift(unit, t, TURN);
+        rides.unit = unit;
+        return;
+      }
+      if (rides) arrives(t);
       if (now?.name === name) {
         now.next = null;
         if (now.unit === unit) return;
@@ -380,33 +420,27 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         else now = { ...now, prev: now.unit, prevSince: now.since, unit, since: t };
         return;
       }
-      // Whoever holds the camera goes on from where the picture is: halfway to somewhere it jumped to the next, halfway into someone's eyes it jumped back.
-      if (now) by.leaves(dove ?? undefined);
-      if (now) {
-        leaving = [...leaving.filter((s) => s.name !== name), { ...now, left: t, short: building.away(now.name) ?? 0 }];
-        caught = { hero: { ...shown.hero }, cam: { ...shown.cam } };
-        // Put away for good (kept.js, in its drawer): it stays there, and what is brought to the next place comes with who brings it.
-        if (at === 'start' && built[now.name].put?.()) Object.assign(caught.hero, HOME, { x: -9.5, z: -2.5 });
-      }
-      const s = on(name);
-      if (lately.push(name) > 3) lately.shift();
       const end = at === 'end';
       const skips = at === 'skip' && !!now;
       const race = skips && raced(skipped);
-      const secs = race ? RACE.secs : SKIP;
+      const secs = skips ? (race ? RACE.secs : SKIP) : 0;
       if (skips) skipped += 1;
-      if (!end) s.sets?.(unit);
-      if (at === 'start') s.ready?.(t); // how long its journey is may depend on where we are
-      if (now) {
+      const was = now?.name;
+      // By a link: the room one leaves stays as it is, with who is in it, for as long as it is in the window; only then somebody else is on (`arrives`).
+      // (He is the same doctor everywhere, and it the same recording: they were gone from here in the first tenth of a second.)
+      const stays = skips && !renderer.covered && roomOf(was) !== roomOf(name);
+      if (stays) rides = { name, unit, secs, from: t };
+      else changes(name, unit, t, at, secs);
+      if (was) {
         building.lift(unit, t, TURN);
         // How far they are apart is said by the one that comes after; so it is as far back as it was there.
-        const { near } = at !== 'start' && building.before(name) ? on(roomOf(now.name)) : s;
-        building.go(name, t, skips ? secs * 0.92 : end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end || skips ? 0 : s.waits, skips ? undefined : near, at === 'start', race);
+        const s = on(name);
+        const { near } = at !== 'start' && building.before(name) ? on(roomOf(was)) : s;
+        building.go(name, t, skips ? secs * 0.92 : end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end || skips ? 0 : s.waits, skips ? undefined : near, at === 'start', race, skips);
       } else {
         building.put(name, unit);
         after.cuts();
       }
-      now = { name, unit, came: now?.name ?? null, prev: null, from: t, skips: skips ? secs : 0, start: end || skips || at === 'here' ? t - s.journey : t, since: end ? t - 60 : skips ? t : at === 'here' ? t - s.journey * 0.4 : t + s.journey * 0.6 };
     },
     /** Where the scene that is on has got to, to go on from there another time (`resumes`); null while anybody is on the way. */
     leaves(t) {
@@ -448,7 +482,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     },
     /** Whether they are where they were going (and not on the way there, or between two units). */
     arrived(t) {
-      if (!now || now.next != null) return false;
+      if (!now || rides || now.next != null) return false;
       const { name, prev, unit, since, start, from } = now;
       return t >= (prev != null ? since + turnOf(name, prev, unit) : Math.max(start + on(name).journey, start < from ? from + (now.skips || BACK) : 0));
     },
@@ -457,6 +491,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       leaving.forEach((s) => there(on(s.name), false));
       if (now && now.name !== name) there(on(now.name), false);
       const s = on(name);
+      rides = null;
       const t = (typeof s.still === 'function' ? s.still(unit) : s.still) ?? s.journey + 2; // (in a unit there is another moment that tells it)
       leaving = [];
       caught = null;
@@ -476,24 +511,33 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       if (now.next != null && t - now.since >= turnOf(now.name, now.prev, now.unit)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
       const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
       building.draw(t);
+      if (rides) {
+        const [was, will] = [building.away(now.name), building.away(rides.name)];
+        // Out of the window, or past the middle, where it goes fastest: this one is on.
+        if (was == null || will == null || !(inSight(was) || inSight(shown.hero.x)) || Math.abs(was) > Math.abs(will)) {
+          arrives(t);
+          return api.draw(t);
+        }
+      }
       there(s, true);
       // Back to it: who stands there comes along with the room, as they had left with it.
       const far = building.away(now.name) ?? 0;
-      const rides = (s.rides || now.skips) && t - now.start > t - now.from + 0.5;
-      s.group.position.x = rides ? far : 0;
+      const back = !rides && (s.rides || now.skips) && t - now.start > t - now.from + 0.5;
+      s.group.position.x = back || rides ? far : 0;
       told.now = -1;
       told.at = null;
       told.opens = null;
       // (What a scene gets, it gets as well while it is being left: whatever is missing there stops the film.)
       const trails = (secs) => building.where(t - secs) - building.where(t);
-      s.update({ tells: told, high: frame.h > frame.w, t: t - now.start, entered: t - (rides ? now.start : now.from), backs: rides ? t - now.from : 99, came: now.came, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: rides ? 0 : far, trails, ...state });
-      const k = caught ? ease.io(clamp((t - now.from) / HANDOVER)) : 1;
-      for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 ? mix(caught[part][f], state[part][f], k) : state[part][f];
+      s.update({ tells: told, high: frame.h > frame.w, t: t - now.start, entered: t - (back ? now.start : now.from), backs: back ? t - now.from : 99, came: now.came, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: back || rides ? 0 : far, trails, ...state });
+      if (rides) state.hero.x += far;
+      const k = caught ? ease.io(clamp((t - now.handed) / (now.skips ? now.skips * 0.45 : HANDOVER))) : 1;
+      for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 && !(now.skips && part === 'hero') ? mix(caught[part][f], state[part][f], k) : state[part][f];
       // Going back nobody brings it: it goes round the back of who is left, and of who comes by, by itself.
-      if (rides && SCENES.questions.includes(now.name)) clears(shown.hero, t - now.from, { z: -1.95, ...outOf(now.came), when: RETURNS });
+      if (back && SCENES.questions.includes(now.name)) clears(shown.hero, t - now.from, { z: -1.95, ...outOf(now.came), when: RETURNS });
       // Who brings nothing along (`alone`): the hero stays in the room it was in, for as long as that is in the window.
       const last = leaving[leaving.length - 1];
-      if (s.alone && last && caught && (s.alone !== 'back' || t - now.start > t - now.from + 0.5)) {
+      if (!rides && s.alone && last && caught && (s.alone !== 'back' || t - now.start > t - now.from + 0.5)) {
         const x = building.away(last.name);
         // (Or, if they never got there, on the way to it: it is about where it stands, and not about that room.)
         const at = x == null ? null : caught.hero.x + x - last.short;
@@ -520,8 +564,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       // On the way, in a window higher than wide.
       const up = frame.h > frame.w ? ease.io(clamp(Math.abs(building.away(now.name) ?? 0) / OPENS.by)) : 0;
       opens = mix(up, opens, drew == null ? 0 : Math.exp(-OPENS.eases * Math.max(0, t - drew)));
+      const dt = drew == null || t < drew ? 0 : Math.min(t - drew, 0.1);
       {
-        const dt = drew == null || t < drew ? 0 : Math.min(t - drew, 0.1);
         const [k, ...xy] = lean.in;
         const [still, to] = [!k.at && !k.goes, lean.to?.map((v) => clamp(v, -LEAN.most, LEAN.most))];
         if (to || !still) springs(k, to ? 1 : 0, dt);
@@ -531,7 +575,12 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       }
       if (t - drew > 0.2) shaded = 9; // (taken up at another moment: with the shadows of that one)
       drew = t;
-      const seen = { ...frame, y: mix(frame.y, frame.h * OPENS.to, opens), tall: frame.tall * mix(1, OPENS.grows, opens) };
+      if (way.at !== way.to || way.goes) {
+        springs(way, way.to, dt, YIELDS);
+        if (Math.abs(way.at - way.to) < 0.002 && Math.abs(way.goes) < 0.02) Object.assign(way, { at: way.to, goes: 0 });
+      }
+      const base = way.at && way.frame ? { ...frame, x: mix(frame.x, way.frame.x, way.at), y: mix(frame.y, way.frame.y, way.at), tall: mix(frame.tall, way.frame.tall, way.at) } : frame;
+      const seen = { ...base, y: mix(base.y, frame.h * OPENS.to, opens), tall: base.tall * mix(1, OPENS.grows, opens) };
       if (lean.k) {
         // Larger about the pointer: what is under it stays there.
         const more = (LEAN.near - 1) * lean.k;

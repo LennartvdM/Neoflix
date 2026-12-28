@@ -212,6 +212,7 @@ export const AIM = {
   shown: [[-2.9, -1.5, 3.8, 1.8], [-1.9, -2, 3, 2.6], [-3.5, -1.1, 2.9, 1.7], [-3.3, -1.8, 2.8, 2.4]],
   changed: [[-3.7, -1.8, 3.9, 1.9], [-3.3, -1.4, 3.3, 1.2], [-3.5, -1.8, 3.5, 2], [-4.9, -1.7, 2.9, 2.1]],
 };
+const ASIDE = 300;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const aimOf = (scene, unit) => {
   const aim = AIM[scene] || [-4.3, -2.7, 4.3, 2.7];
@@ -222,17 +223,17 @@ const aimOf = (scene, unit) => {
  * A window that lies low (a phone on its side) has only room beside.
  * It is small there: the text is what one is reading, and the film says where in the story that is (the owner, 2026-12-27: "the story has to be smaller and its strook
  * has to take up less space, it's mainly cosmetic and a bookmark/index").
- * `laid`: the scene the page is laid out for, if the film has gone on already: the strip stays as it is, and the camera aims in it.
+ * `yields`: the column beside the text has come up into the strip (Page.jsx, `Loose`), and has the last `ASIDE` px of it.
  */
-export function besidePage(scene, unit, W, H, laid = scene) {
+export function besidePage(scene, unit, W, H, yields = false) {
   const low = H < 480 && W > H * 1.4;
-  const side = low || (COLUMN.includes(laid) && W >= 820) ? Math.round(clamp(W * 0.21, 190, 290)) : 0;
+  const side = low || (COLUMN.includes(scene) && W >= 820) ? Math.round(clamp(W * 0.21, 190, 290)) : 0;
   const band = side ? 0 : Math.round(clamp(H * 0.21, 124, 190));
   // What is free there, [left, top, right, foot]: between the words and the marks, or beside the words and the way on (page.css).
   const edge = Math.max(20, W / 2 - 560);
   const free = side
     ? [W - side + 8, low ? 96 : 150, W - 8, H - (low ? 72 : 118)]
-    : W > 620 ? [edge + Math.min(W * 0.38, 360) + 8, 10, W - edge - 172, band - 11] : [W * 0.47, 9, W - 9, band - 10];
+    : W > 620 ? [edge + Math.min(W * 0.38, 360) + 8, 10, W - edge - (yields ? ASIDE : 172), band - 11] : [W * 0.47, 9, W - 9, band - 10];
   const [left, top, right, foot] = aimOf(scene, unit);
   const one = Math.min((free[2] - free[0]) / (right - left), (free[3] - free[1]) / (foot - top)); // px of a unit of the room
   return {

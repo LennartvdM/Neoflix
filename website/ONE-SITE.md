@@ -18,7 +18,7 @@ otherwise. Rounds are logged in `travelling/EXPLORATION.md` (from 284) and `wide
   story, with under every place what there is to read.
 - **"Seamlessly":** a page comes up *under the film*, or beside it where the scene wants height. The film and its sentence
   stay in the window, always: the text has its own scroll and fades where there is more. Scrolling over the film walks on in
-  the story, and the text follows a moment later; by a link the film rides to where the page is at home (round 303).
+  the story, and the text goes along at once, before the scene is there (round 309); by a link the film rides to where the page is at home (round 303).
   Shutting the page, one is where one was.
 - **"Meagre, substance wise":** a page is an answer first (short, as it is) and then *material*, not more prose: the four
   units side by side, a table to compare, steps, numbers with their source, a passage as it stands, a moment of the real

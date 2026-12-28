@@ -196,8 +196,6 @@ const isList = () => isTouch() && window.innerWidth < 932 && !has3D();
 
 /** How far a finger goes before it is a step, in px. */
 const SWIPE = 36;
-/** With a page open: so long (ms) after the last step in the story its text follows. */
-const FOLLOW = 900;
 const ZOOMED = 1.02; // from here on the page counts as enlarged
 
 /** The stage takes the window's shape (`shapeStage`) and is scaled to it as one piece. */
@@ -1381,7 +1379,6 @@ export default function Travelling() {
   // Back shuts it; going from page to page adds no stops, and the film walks to where each page is at home.
   const [reading, setReading] = useState(() => readAt(window.location));
   const [anchor, setAnchor] = useState(null);
-  const [laid, setLaid] = useState(null); // the scene the page is laid out for, while the film has gone on already and the text has not (else: null)
   const [way, setWay] = useState(0); // which way one walked to it: on (1), back (-1), or neither
   const readRef = useRef(reading);
   readRef.current = reading;
@@ -1402,8 +1399,7 @@ export default function Travelling() {
   };
   /** Open a page, or go on to another. From a place's own door (`here`) the film stays where it is: shutting the page, one is where one was. */
   const read = (slug, to = null, here = false, walked = 0) => {
-    clearTimeout(followRef.current);
-    setLaid(null);
+    walkedRef.current = 0;
     const { history, location } = window;
     try {
       const url = new URL(location.href);
@@ -1426,20 +1422,20 @@ export default function Travelling() {
     if (slug !== CONTENTS_PAGE && !here) moveTo(homeOf(slug));
   };
   /**
-   * With a page open the story goes on as well (the owner, 2026-12-27): a step over the film is a step in it, and the text comes after it, once one has
-   * stood still for `FOLLOW` ms. So whoever walks on three places sees three places go by, and one text.
+   * With a page open the story goes on as well (the owner, 2026-12-27): a step over the film is a step in it, and the text goes with it at once: "the
+   * text comes first and because the text arrives fast the user gets better context for the animation that plays above" (the owner, 2026-12-28; before
+   * that it waited until one stood still). `walkedRef`: which way somebody has just walked, until the text has gone along.
    */
-  const followRef = useRef(0);
-  const follows = (d) => {
-    clearTimeout(followRef.current);
-    followRef.current = setTimeout(() => {
-      setLaid(null);
-      const { s: at, q: asks } = stateRef.current;
-      // (At the wall of questions the text is the contents, at the eight.)
-      const [slug, to] = at === FORK ? [CONTENTS_PAGE, `place-${STORY[FORK].id}`] : [pageUnder(at != null ? { s: at } : { q: asks }), null];
-      if (readRef.current && slug && (slug !== readRef.current || to)) read(slug, to, true, d);
-    }, FOLLOW);
-  };
+  const walkedRef = useRef(0);
+  useLayoutEffect(() => {
+    const d = walkedRef.current;
+    if (!d || !readRef.current) return;
+    const { s: at, q: asks } = stateRef.current;
+    // (At the wall of questions the text is the contents, at the eight.)
+    const [slug, to] = at === FORK ? [CONTENTS_PAGE, `place-${STORY[FORK].id}`] : [pageUnder(at != null ? { s: at } : { q: asks }), null];
+    if (slug && (slug !== readRef.current || to)) read(slug, to, true, d);
+    walkedRef.current = 0;
+  }, [state.s, state.q]);
   /** To a place of the story by its mark (Page.jsx, `Marks`): the film rides there, and the text is the one under that place. */
   const toMark = ({ s: at, q: asks, slug }, d) => {
     if (slug) return void read(slug, null, false, d);
@@ -1455,16 +1451,12 @@ export default function Travelling() {
       if (own[n]) return void read(own[n], null, true, d);
       if (d > 0) return;
     }
-    const { s: at, q: asks } = stateRef.current;
-    setLaid((was) => was ?? sceneOf(at, asks));
+    walkedRef.current = d;
     step1(axis, d, true);
-    follows(d);
   };
-  useEffect(() => () => clearTimeout(followRef.current), []);
   /** Back to the film: where it is, or at `to`. */
   const shut = (to) => {
-    clearTimeout(followRef.current);
-    setLaid(null);
+    walkedRef.current = 0;
     const { history, location } = window;
     moveTo(to);
     try {
@@ -1482,8 +1474,7 @@ export default function Travelling() {
   useEffect(() => {
     const onPop = () => {
       const slug = readAt(window.location);
-      clearTimeout(followRef.current);
-      setLaid(null);
+      walkedRef.current = 0;
       setReading(slug);
       setAnchor(null);
       setWay(0);
@@ -1700,11 +1691,16 @@ export default function Travelling() {
   // While a page is open the picture stands above it or beside it (captions.js, `besidePage`), with the place's own words, where there is room. The film
   // is as large as the window all the while: it is its frame that glides there, so the camera goes from the band to the column and back by itself.
   const scene = sceneOf(s, q);
-  const beside = reading && !flow && !noFilm ? besidePage(scene, onStory ? 0 : u, window.innerWidth, window.innerHeight, laid ?? scene) : null;
+  const beside = reading && !flow && !noFilm ? besidePage(scene, onStory ? 0 : u, window.innerWidth, window.innerHeight) : null;
   // (And all over it: the stage has a margin round it otherwise, and that would be an edge in the picture.)
   const shownAt = beside ? Math.max(window.innerWidth / stageW, window.innerHeight / stageH) : scale;
   const inStage = (at, of, all) => (at - (all - of * shownAt) / 2) / shownAt;
-  const frame = beside ? { x: Math.round(inStage(beside.film.x, stageW, window.innerWidth)), y: Math.round(inStage(beside.film.y, stageH, window.innerHeight)), tall: Math.round(beside.film.tall / shownAt) } : picture;
+  const framed = ({ film }) => ({ x: Math.round(inStage(film.x, stageW, window.innerWidth)), y: Math.round(inStage(film.y, stageH, window.innerHeight)), tall: Math.round(film.tall / shownAt) });
+  const frame = beside ? framed(beside) : picture;
+  // And where it goes when the column beside the text comes up into the strip (`onAside`; stage.js, `yields`).
+  const yielding = beside?.band ? besidePage(scene, onStory ? 0 : u, window.innerWidth, window.innerHeight, true) : null;
+  flightRef.current.yields = yielding && framed(yielding);
+  const onAside = (k) => { flightRef.current.aside = k; };
   // What of the film the page leaves free, in px of the stage: no more is drawn (film/Film.jsx). (30: beside the paper's round corners one sees it as well.)
   flightRef.current.bare = beside && (beside.band || beside.side) ? (() => {
     const { innerWidth: W, innerHeight: H } = window;
@@ -1712,10 +1708,11 @@ export default function Travelling() {
     return { x, y, w: inStage(W, stageW, W) - x, h: inStage(beside.side ? H : beside.band + 30, stageH, H) - y };
   })() : null;
   const besideRef = useRef(null);
-  besideRef.current = beside;
+  besideRef.current = { film: beside?.film, yielding: yielding?.film };
   /** Where the pointer is over the film there, in units of the room from its middle: the picture leans in (stage.js, `leans`). */
   const onLean = (px, py) => {
-    const at = besideRef.current?.film;
+    const { film, yielding: aside } = besideRef.current;
+    const at = flightRef.current.aside > 0.5 && aside ? aside : film;
     flightRef.current.lean = px == null || !at ? null : [((px - at.x) * 5.6) / at.tall, ((py - at.y) * 5.6) / at.tall];
   };
   // Where the pointer is on the film, wherever that is: over the words or a button it is on those. Who is there notices (film/notice.js); and what
@@ -1917,7 +1914,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
+          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onAside, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
         </Suspense>
       ) : null}
     </div>

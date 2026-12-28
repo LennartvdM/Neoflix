@@ -54,7 +54,7 @@
 .trv-pg.beside .trv-pg__band em { left: 28px; right: auto; bottom: 76px; }
 .trv-pg.beside .trv-pg__marks { left: 23px; right: 0; bottom: 18px; }
 .trv-pg.beside .trv-pg__marks button { width: 10.5px; }
-.trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; overflow: hidden; border-radius: 20px 20px 0 0; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); }
+.trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; clip-path: inset(-100vh 0 0 0); border-radius: 20px 20px 0 0; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); }
 
 .trv-pg.beside .trv-pg__sheet-of-paper { border-radius: 0 20px 20px 0; }
 
@@ -67,9 +67,9 @@
 .trv-pg__leaf::before { top: 0; height: 34px; background: linear-gradient(#f6f9fe, rgba(246, 249, 254, 0)); }
 .trv-pg__leaf::after { bottom: 0; height: clamp(64px, 14vh, 110px); background: linear-gradient(0deg, #eaf0f9 8%, rgba(234, 240, 249, 0)); }
 .trv-pg__leaf.above::before, .trv-pg__leaf.below::after { opacity: 1; }
-/* Walked on in the story: the text follows, to the side. */
-.trv-pg__leaf.comes { animation: trv-pg-comes 0.6s cubic-bezier(0.25, 0.7, 0.2, 1) both; }
-.trv-pg__leaf.goes { animation: trv-pg-goes 0.6s cubic-bezier(0.25, 0.7, 0.2, 1) both; }
+/* Walked on in the story: the text goes along at once, to the side. */
+.trv-pg__leaf.comes { animation: trv-pg-comes 0.45s cubic-bezier(0.2, 0.85, 0.2, 1) both; }
+.trv-pg__leaf.goes { animation: trv-pg-goes 0.45s cubic-bezier(0.2, 0.85, 0.2, 1) both; }
 @keyframes trv-pg-comes { from { transform: translateX(calc(var(--way) * 100%)); } }
 @keyframes trv-pg-goes { to { transform: translateX(calc(var(--way) * -100%)); } }
 
@@ -78,6 +78,13 @@
 .trv-pg__crumb > a:hover, .trv-pg__crumb > button:hover { color: var(--accent); text-decoration: underline; }
 .trv-pg__crumb > span { color: var(--ink-mute); }
 .trv-pg__crumb > b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* (The column of the text goes by here, up into the strip: what stands in its way makes way.) */
+.trv-pg__crumb { pointer-events: none; }
+.trv-pg__crumb > * { pointer-events: auto; }
+.trv-pg__crumb > .trv-pg__film { transition: margin-right 0.55s cubic-bezier(0.3, 1.45, 0.5, 1); }
+.trv-pg[data-docks] .trv-pg__crumb > .trv-pg__film { margin-right: 288px; }
+.trv-pg__band em { transition: opacity 0.3s; }
+.trv-pg[data-docks] .trv-pg__band em { opacity: 0; }
 .trv-pg__crumb > .trv-pg__film { margin-left: auto; flex: none; padding: 9px 14px; border-radius: 999px; background: var(--night); color: #fff; font-weight: 600; font-size: 14px; }
 .trv-pg__crumb > .trv-pg__film:hover { background: var(--brand); color: #fff; text-decoration: none; }
 
@@ -106,15 +113,47 @@
 .trv-pg__here + .trv-pg__main { margin-top: clamp(22px, 3vw, 34px); }
 .trv-pg__main > :is(.trv-pg__history, .trv-pg__passage, .trv-pg__number, .trv-pg__said-there, .trv-pg__steps, .trv-pg__list, .trv-pg__text) { max-width: 760px; }
 .trv-pg__answer p + p { margin-top: 0.85em; }
-.trv-pg__read > aside { align-self: start; font-size: 15px; line-height: 1.5; }
-.trv-pg__read > aside h2 { font: 600 14px/1.3 var(--text); letter-spacing: 0; margin: 0 0 6px; }
-.trv-pg__read > aside > * + h2 { margin-top: 22px; }
-.trv-pg__read > aside li + li { margin-top: 6px; }
-.trv-pg__read > aside .trv-pg__small { margin-top: 12px; }
-.trv-pg__read > aside details { margin-top: 22px; border-top: 1px solid rgba(28, 28, 110, 0.14); padding-top: 12px; }
-.trv-pg__read > aside summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); }
-.trv-pg__read > aside summary i { font-style: normal; font-weight: 500; color: var(--ink-mute); margin-left: 4px; }
-.trv-pg__read > aside details ul { margin-top: 10px; font-size: 14px; }
+.trv-pg__aside { align-self: start; font-size: 15px; line-height: 1.5; }
+/* It comes loose (Page.jsx, `Loose`): a sheet of its own, that goes up with the text and stays in the strip of film. */
+.trv-pg__gap { align-self: start; }
+.trv-pg__aside.floats { position: absolute; top: 0; z-index: 4; }
+.trv-pg__aside.floats::before { content: ''; position: absolute; inset: -12px -16px -10px; border-radius: 16px; background: #fbfcff; box-shadow: 0 10px 30px rgba(20, 20, 90, 0.16); opacity: 0; transition: opacity 0.3s; }
+.trv-pg__aside.floats.loose::before { opacity: 1; }
+.trv-pg__aside.floats > div { position: relative; margin: 0 -10px; padding: 0 10px; overflow: hidden; transition: height 0.12s; }
+.trv-pg__aside.floats > div > div { transition: transform 0.25s; }
+.trv-pg__aside.floats:hover > div { transition: height 0.28s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.trv-pg__aside.floats.folded > div { -webkit-mask: linear-gradient(#000 calc(100% - 30px), transparent); mask: linear-gradient(#000 calc(100% - 30px), transparent); }
+.trv-pg__aside.floats.folded.on > div { -webkit-mask: linear-gradient(transparent, #000 26px calc(100% - 30px), transparent); mask: linear-gradient(transparent, #000 26px calc(100% - 30px), transparent); }
+.trv-pg__parts ol { display: grid; gap: 1px; margin: 0 -10px; }
+.trv-pg__parts a { display: block; padding: 4px 10px 5px; border-radius: 9px; font-size: 14px; line-height: 1.35; text-decoration: none; color: var(--accent); }
+.trv-pg__parts a:hover { background: rgba(79, 99, 220, 0.1); }
+.trv-pg__parts a[aria-current] { background: var(--brand); color: #fff; }
+.trv-pg__parts a span { display: none; }
+.trv-pg__aside .trv-pg__parts li + li { margin: 0; }
+/* And the same in the bar, for where there is no such column. */
+.trv-pg__drops { margin-left: auto; flex: none; }
+.trv-pg__drops > button { border: 0; padding: 8px 13px 9px; border-radius: 999px; background: #fff; color: var(--brand); font-weight: 600; font-size: 14px; }
+.trv-pg__drops > button::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+.trv-pg__drops .trv-pg__parts { position: absolute; right: max(16px, calc(50% - 560px)); top: calc(100% - 2px); z-index: 6; width: min(300px, 84vw); max-height: 60vh; overflow-y: auto; padding: 12px 16px 14px; border-radius: 16px; background: #fbfcff; box-shadow: 0 12px 36px rgba(20, 20, 90, 0.22); }
+.trv-pg__drops .trv-pg__parts h2 { display: none; }
+.trv-pg__drops .trv-pg__parts a { padding: 8px 10px 9px; font-size: 15px; }
+.trv-pg__drops + .trv-pg__film { margin-left: 0 !important; }
+.trv-pg__aside h2 { font: 600 14px/1.3 var(--text); letter-spacing: 0; margin: 0 0 6px; }
+.trv-pg__aside div + div > h2 { margin-top: 22px; }
+.trv-pg__notes { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 14px 32px; max-width: 64ch; margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(49, 46, 129, 0.14); font-size: 15px; line-height: 1.5; }
+.trv-pg__notes h2 { font: 600 14px/1.3 var(--text); letter-spacing: 0; margin: 0 0 6px; }
+.trv-pg__notes li + li { margin-top: 6px; }
+.trv-pg__notes .trv-pg__small { margin-top: 10px !important; }
+.trv-pg__notes details { margin-top: 12px; font-size: 14px; }
+.trv-pg__notes summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+.trv-pg__notes summary i { font-style: normal; font-weight: 500; color: var(--ink-mute); margin-left: 4px; }
+.trv-pg__notes details ul { margin-top: 8px; }
+.trv-pg__aside li + li { margin-top: 6px; }
+.trv-pg__aside .trv-pg__small { margin-top: 12px; }
+.trv-pg__aside details { margin-top: 22px; border-top: 1px solid rgba(28, 28, 110, 0.14); padding-top: 12px; }
+.trv-pg__aside summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); }
+.trv-pg__aside summary i { font-style: normal; font-weight: 500; color: var(--ink-mute); margin-left: 4px; }
+.trv-pg__aside details ul { margin-top: 10px; font-size: 14px; }
 
 /* The four units side by side. */
 .trv-pg__units > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -287,7 +326,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 
 @container (max-width: 820px) {
   .trv-pg__read { grid-template-columns: minmax(0, 1fr); }
-  .trv-pg__read > aside { margin-top: 26px; padding: 18px 20px 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.6); }
+  .trv-pg__aside { margin-top: 26px; padding: 18px 20px 20px; border-radius: 16px; background: rgba(255, 255, 255, 0.6); }
   .trv-pg__units > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* (A strip is low: what it says stands high in it, and the way on under that.) */
@@ -346,7 +385,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__sheet-of-paper { display: block; position: static; overflow: visible; box-shadow: none; background: #fff; }
   .trv-pg__sheet > header button { display: none; }
   .trv-pg__read { display: block; }
-  .trv-pg__read > aside details { display: none; }
+  .trv-pg__aside details { display: none; }
   .trv-pg__printed { display: block; margin: 0 0 14px; font: 500 12px/1.3 var(--text); letter-spacing: 0.04em; color: var(--soft); }
   /* On paper nothing scrolls: a wide table takes the sheet's width, whole. */
   .trv-pg__table > div { overflow: visible; }
@@ -357,7 +396,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   /* Nothing is cut in two by the edge of a sheet, and a heading stays with what it is the heading of. */
   .trv-pg h2, .trv-pg h3, .trv-pg__sheet > header { break-after: avoid; }
   .trv-pg__units article, .trv-pg__table tr, .trv-pg__steps li, .trv-pg__list li, .trv-pg__number, .trv-pg__passage, .trv-pg__draw, .trv-pg__drawn, .trv-pg__clips figure,
-  .trv-pg__moments li, .trv-pg__said-there, .trv-pg__history, .trv-pg__text, .trv-pg__sheet > div > div, .trv-pg__read > aside { break-inside: avoid; }
+  .trv-pg__moments li, .trv-pg__said-there, .trv-pg__history, .trv-pg__text, .trv-pg__sheet > div > div, .trv-pg__aside { break-inside: avoid; }
   .trv-pg__clips video::-webkit-media-controls { display: none !important; }
   /* (one thing of the page by itself: Page.jsx, printOnly) */
   .trv-pg[data-prints] .trv-pg__read > :not(.trv-pg__main), .trv-pg[data-prints] .trv-pg__main > :not(.prints) { display: none; }
