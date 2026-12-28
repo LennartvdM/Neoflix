@@ -15,6 +15,7 @@
  *   const notice = makeNotice(camera)
  *   notice.off()                    before the scene puts everybody where they are
  *   notice.on(group, point, t, view, more)      after it, and after the camera; `more`: things that aren't in `group`: `point` [x, y] in pixels of the canvas; null: nobody; `view` { w, h, tall } of the picture
+ *   (`led`, last: a thing that leads somewhere is pointed at, or has the keyboard's focus: pointing.js. Then that is what is meant, and nobody else.)
  */
 import * as THREE from 'three';
 import { HEAD, clamp, ease } from './kit.js';
@@ -25,7 +26,7 @@ const REACH = 1.25; // how much larger than their head what one has to hit is
 const SOON = { up: 5.5, down: 2.6, wait: 0.35 }; // a second: how quickly they look, and look away again; and how much later the ones beside them do
 const POP = { secs: 0.42, up: 0.085 }; // their head comes up a little first
 
-/** What a push does to it: `roll` and `nod` (radians, about its foot: `foot` under its own middle), `puff` (so much larger), `turns` (that many times round, in `secs`). */
+/** What a push does to it: `roll` and `nod` (radians, about its foot: `foot` under its own middle), `puff` (so much larger), `yaw` (round its own axis). */
 const GIVES = {
   flutters: { roll: 0.2, nod: 0.35 }, // paper on a wall
   puffs: { puff: 0.07 }, // a thought
@@ -36,13 +37,11 @@ const GIVES = {
   stands: { roll: 0.014, nod: 0.012 }, // a cabinet
   hums: { puff: 0.018, roll: 0.012 }, // a machine
   peeks: { secs: 1.3 }, // a blind (it does it itself: `does`; and it `covers` what is behind it, blind.js)
-  spins: { turns: 1, secs: 2.4 }, // a globe
+  spins: { yaw: 0.8, stiff: 7 }, // a globe: a little way on, and back (it was once round; the owner asked for faint)
 };
 const PUSH = { stiff: 15, rests: 0.22, secs: 1.6 }; // rad/s; how soon it is spent (1: at once); and by then it is still
 /** How far out it is, `s` seconds after the push: -1..1. */
 const pushed = (s, stiff = PUSH.stiff) => (s < 0 || s > PUSH.secs ? 0 : Math.exp(-PUSH.rests * PUSH.stiff * s) * Math.sin(stiff * s) * (1 - s / PUSH.secs));
-/** Once round, and a little too far. */
-const round = (k) => 1 + 1.9 * (k - 1) ** 3 + 0.9 * (k - 1) ** 2;
 export function gives(o, how, { foot = 0 } = {}) {
   o.userData.gives = { ...GIVES[how], foot };
   return o;
@@ -94,9 +93,12 @@ export function makeNotice(camera) {
     return out;
   };
   /** Of what the pointer is on, the smallest is meant; and it gets its push as the pointer comes on it. */
-  const touches = (point, t, view) => {
+  const touches = (point, t, view, led) => {
     let [on, least, side] = [null, Infinity, 1];
-    if (point) {
+    if (led) {
+      const b = where(led, view);
+      if (b) [on, side] = [led, point && point[0] < (b[0] + b[2]) / 2 ? -1 : 1];
+    } else if (point) {
       for (const o of things) {
         const { covers } = o.userData.gives;
         if (!seen(o) || covers?.() === false) continue;
@@ -109,7 +111,7 @@ export function makeNotice(camera) {
     if (on && on !== touched && !pushes.has(on)) pushes.set(on, { since: t, side });
     touched = on;
     for (const [o, { since, side: way }] of pushes) {
-      const { roll = 0, nod = 0, puff = 0, turns = 0, secs = PUSH.secs, stiff, foot, does } = o.userData.gives;
+      const { roll = 0, nod = 0, puff = 0, yaw = 0, secs = PUSH.secs, stiff, foot, does } = o.userData.gives;
       if (t < since || t - since > secs) {
         pushes.delete(o);
         continue;
@@ -122,7 +124,7 @@ export function makeNotice(camera) {
       o.position.y += foot * (1 - Math.cos(roll * k)) * o.scale.y;
       o.rotation.z += roll * way * k;
       o.rotation.x -= nod * k;
-      if (turns) o.rotation.y += Math.PI * 2 * turns * way * round((t - since) / secs);
+      o.rotation.y += yaw * way * k;
       o.scale.multiplyScalar(1 + puff * k);
     }
   };
@@ -160,10 +162,10 @@ export function makeNotice(camera) {
         o.scale.copy(s);
       }
     },
-    on(group, point, t, view, more = []) {
+    on(group, point, t, view, more = [], led = null) {
       const step = was == null ? 0 : clamp(t - was, 0, 0.1);
       was = t;
-      if (!point && !known.size && !pushes.size && !boards.some((o) => o.userData.writes.busy()) && !crowds.some((o) => o.userData.audience.busy())) {
+      if (!point && !led && !known.size && !pushes.size && !boards.some((o) => o.userData.writes.busy()) && !crowds.some((o) => o.userData.audience.busy())) {
         who = touched = null;
         return;
       }
@@ -210,10 +212,11 @@ export function makeNotice(camera) {
           if (on && away < close) [hit, close, inCrowd] = [one, away, null];
         }
       }
+      if (led) [hit, inCrowd] = [null, null];
       for (const o of crowds) o.userData.audience.points(inCrowd?.o === o ? inCrowd.n : null, t);
       if (hit !== who) [who, whoSince] = [hit, t];
-      touches(point && !hit && !inCrowd ? point : null, t, view);
-      const pen = writing(point && !hit && !inCrowd && !touched ? point : null, t, view);
+      touches(point && !hit && !inCrowd ? point : null, t, view, led);
+      const pen = writing(point && !hit && !inCrowd && !touched && !led ? point : null, t, view);
       if (who && !known.has(who)) known.set(who, { k: 0, beside: false, since: t });
       // (Of a thing that is touched: its middle.)
       const meant = touched ?? pen?.o ?? null;

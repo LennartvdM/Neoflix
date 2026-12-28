@@ -178,6 +178,11 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   flightRef.current.opens = (name) => stageRef.current?.opens(name) ?? null;
   flightRef.current.picks = (name, n) => !still && stageRef.current?.picks(name, n);
   flightRef.current.holds = (name) => !still && !!stageRef.current?.holds(name);
+  // What leads to a part of the text (Leads.jsx): which of `names` is there, where it is, and that it is pointed at.
+  flightRef.current.leadAt = (names, point, slack = 0) => (open && shown && stageRef.current?.leadAt(names, point, slack, timeRef.current)) || null;
+  flightRef.current.leadBox = (name) => (open && shown && stageRef.current?.leadBox(name, timeRef.current)) || null;
+  flightRef.current.leadCrowd = () => (open && shown && stageRef.current?.leadCrowd(timeRef.current)) || [];
+  flightRef.current.leads = (name) => stageRef.current?.leads(name);
   flightRef.current.open = open && shown; // whether there is a film to be seen at all
   flightRef.current.where = (...point) => {
     const p = stageRef.current?.where(...point);

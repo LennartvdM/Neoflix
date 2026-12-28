@@ -6,6 +6,7 @@ import { setStill, useStill } from '../lib/stillness';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import Film from './film/Film.jsx';
 import WordsIn from './Words.jsx';
+import Leads from './Leads.jsx';
 import { arrange, besidePage } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
@@ -1444,6 +1445,8 @@ export default function Travelling() {
     if (at === FORK) read(CONTENTS_PAGE, `place-${STORY[FORK].id}`, true, d);
     else read(pageUnder({ s: at, q: asks }) ?? CONTENTS_PAGE, null, true, d);
   };
+  /** From a thing in the picture (leads.js) to its part of the text. The film stays where it is, and Back is where one was. */
+  const follow = ({ page, part, sheet }) => read(page, sheet ? `sheet-${sheet}` : { part }, true);
   const walk = (axis, d) => {
     // The last place has a few pages: those first, one after another.
     if (stateRef.current.s === CLOSING) {
@@ -1829,6 +1832,7 @@ export default function Travelling() {
           ) : null}
           {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
           {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug) => read(slug, null, true)} />}
+          {flow || noFilm ? null : <Leads scene={scene} unit={onStory ? 0 : u} live={filmed && lit && !reading} flightRef={flightRef} tells onLead={follow} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
@@ -1916,7 +1920,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onUnit: moveTo, onAside, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
+          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onUnit: moveTo, onAside, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow }} leads={filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null} />
         </Suspense>
       ) : null}
     </div>

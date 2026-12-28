@@ -27,6 +27,7 @@
  * and it is told again, but not on the beat (`reel` in life.js).
  */
 import * as THREE from 'three';
+import { leads } from '../pointing.js';
 import { HAIR, HEAD, INK, ROLE, clamp, clay, ease, glow, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3, PALM, asDrawn } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { makeShade } from '../shade.js';
@@ -297,7 +298,7 @@ export default function kept({ scene }) {
   crowd.forEach(({ p }) => group.add(p));
   group.add(guard);
   const vienna = locked(group);
-  const cabinet = gives(new THREE.Group(), 'stands', { foot: -CAB.h / 2 });
+  const cabinet = leads(gives(new THREE.Group(), 'stands', { foot: -CAB.h / 2 }), 'cabinet');
   const white = clay('#f1f5fc');
   const shade = clay(INK.mist);
   const { w, h, d } = CAB;

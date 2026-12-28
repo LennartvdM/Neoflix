@@ -30,6 +30,7 @@ import Figure, { GLANCE, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
+import Leads from './Leads.jsx';
 import { WHEEL, stepper } from './gesture.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
@@ -665,6 +666,7 @@ function Loose({ children, does, goes, host }) {
   );
 }
 
+const SETTLES = 1500; // ms
 const NAME_GOES = 40; // px under the top of the text, where it fades (page.css): there the last line of the page's name is as good as gone
 
 /** One text, with its own scroll. Where there is more of it, above or below, it fades away there. `goes`: it is on its way out, to that side. */
@@ -681,6 +683,7 @@ function Leaf({ slug, anchor, comes, goes, wide, high, on, does }) {
   }, []);
   // The column beside the text comes loose where there is one (page.css: from 820 px), and a strip of film above it to go to. (`had`: who goes keeps what it had.)
   const had = useRef(false);
+  const settles = useRef(null); // the part it was opened at, for as long as things above it may still find their place
   if (!goes) had.current = loosens(high, wide);
   const floats = had.current && !prints && !!host;
   const isContents = slug === CONTENTS_PAGE;
@@ -702,16 +705,28 @@ function Leaf({ slug, anchor, comes, goes, wide, high, on, does }) {
     if (goes) return;
     const el = ref.current;
     const to = anchor ? el.querySelector(`#${anchor}`) : null;
+    settles.current = to && { to, until: performance.now() + SETTLES };
     if (to) bring(to);
     else el.scrollTo({ top: isContents ? kept.top : 0 }); // (the contents: where one was in it)
     looks();
   }, [anchor]);
   // (It gets longer and shorter by itself: pictures that come, what is looked up, what opens.)
   useEffect(() => {
-    const sees = new ResizeObserver(looks);
-    sees.observe(ref.current);
-    sees.observe(ref.current.firstElementChild);
-    return () => sees.disconnect();
+    // (Opened at a part: the column beside the text comes loose only then, and what is above that part gets shorter. So it is brought there again, unless somebody has scrolled.)
+    const el = ref.current;
+    const mine = () => { settles.current = null; };
+    const sees = new ResizeObserver(() => {
+      if (settles.current && performance.now() < settles.current.until) bring(settles.current.to);
+      looks();
+    });
+    sees.observe(el);
+    sees.observe(el.firstElementChild);
+    sees.observe(el.querySelector('.trv-pg__answer') ?? el);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((name) => el.addEventListener(name, mine, { passive: true }));
+    return () => {
+      sees.disconnect();
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((name) => el.removeEventListener(name, mine));
+    };
   }, []);
   return (
     <div ref={setHost} className={`trv-pg__leaf${goes ? ' goes' : comes ? ' comes' : ''}`} style={{ '--way': goes || comes || 0, '--wide': `${wide}px` }} inert={goes ? '' : undefined} aria-hidden={goes ? true : undefined}>
@@ -771,7 +786,7 @@ const outlineFor = (slug, least) => (slug === CONTENTS_PAGE ? [LOOKS_UP, ...IN_C
  * `name`: { tag, h }, the page's own; once it has scrolled away in the text (`named`) it comes up in the place of the film's words, and those duck away until one is
  * back at the top (the owner, 2026-12-28: "the user never loses sight of what page they're on. The movie caption is less important than the header").
  */
-function Band({ said, name, named, is, does, walked }) {
+function Band({ said, name, named, is, does, walked, leads }) {
   const ref = useRef(null);
   const [over, setOver] = useState(null);
   const says = over || said;
@@ -821,6 +836,7 @@ function Band({ said, name, named, is, does, walked }) {
       {says ? <span key={says.h} className={`trv-pg__said${over ? ' over' : ''}${names ? ' ducks' : ''}`} aria-hidden={names || undefined}><i>{says.tag}</i><b>{says.h}</b></span> : null}
       <span className={`trv-pg__said name${names ? '' : ' waits'}`} aria-hidden="true"><i>{last.current.tag}</i><b>{last.current.h}</b></span>
       <em className={walked ? 'gone' : undefined}>{window.matchMedia('(pointer: coarse)').matches ? 'Swipe here to walk on' : 'Scroll here to walk on'}</em>
+      {leads ? <Leads {...leads} live onLead={does.onFollow} /> : null}
       <Marks is={is} onOver={setOver} onPlace={does.onPlace} />
     </div>
   );
@@ -831,10 +847,19 @@ function Band({ said, name, named, is, does, walked }) {
  * of the place the film is at, for beside the picture; `is` { s, q, slug }: which that is. `way`: 1 or -1, on or back, if somebody walked here; else it is the order
  * of the pages that says so. `does`: onRead(slug, anchor), onShut(place?) back to the film (at a place, or where it is), onLeave for a
  * link to elsewhere on this site, onPlace(mark, d) to a place of the story and its text, onWalk(axis, d) a step in the story, onLean(x, y) where the pointer is over the film (null: it isn't), onAside(k)
- * how far the column beside the text has come up into the strip (0..1).
+ * how far the column beside the text has come up into the strip (0..1), onFollow(lead) from a thing in the picture to its part. `leads`: { scene, unit, flightRef }, once the film has
+ * arrived: what there is to follow (Leads.jsx). `anchor`: the part to open at, an id or { part: its name }.
  */
-export default function Page({ slug, anchor, way, band, side, said, is, does }) {
+export default function Page({ slug, anchor: to, way, band, side, said, is, does, leads }) {
   const isContents = slug === CONTENTS_PAGE;
+  const anchor = to?.part ? anchorOf(slug, to.part) : to; // (by its name: who sends one there need not know how many come before it)
+  /** From a thing in the strip of film to its part of the text: if that is on this page, the text goes there and one sees it go. */
+  const follows = (lead) => {
+    const id = lead.sheet ? `sheet-${lead.sheet}` : anchorOf(lead.page, lead.part);
+    const el = lead.page === slug && id && paperRef.current.querySelector(`.trv-pg__leaf:not(.goes) #${id}`);
+    if (el) bring(el, calm() ? 'auto' : 'smooth');
+    else does.onFollow(lead);
+  };
   // The one that is there, and while they change the one that goes.
   const [leaves, setLeaves] = useState({ nr: 0, slug, comes: 0, was: null });
   if (leaves.slug !== slug) {
@@ -896,7 +921,7 @@ export default function Page({ slug, anchor, way, band, side, said, is, does }) 
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
     <div className={`trv-pg${side ? ' beside' : ''}${struts ? ' struts' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px` }}>
-      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} walked={walked} does={{ ...does, onWalk: walks }} /> : null}
+      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} walked={walked} leads={leads} does={{ ...does, onWalk: walks, onFollow: follows }} /> : null}
       <div className="trv-pg__sheet-of-paper" ref={paperRef}>
         <nav className="trv-pg__crumb" aria-label="Where you are">
           <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}>{isContents ? 'Neoflix' : 'Contents'}</a>
