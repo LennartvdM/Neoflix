@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 103 · The other seven on a phone
+
+The rest of the thirteen at 384 wide: nothing cut off, nothing too wide, the walks with their picture on top and the text under it. Nothing to change. The illustration session's drawing of a first session this week is in, and the
+overview has it.
+
 ### 102 · Looked at on a phone
 
 Six of my pages at 384 wide, the owner's phone. **Found:** in every walk an empty screen's width stood above the picture, on the site too: the soft room that goes on behind the text in a wide window was also there where the text
