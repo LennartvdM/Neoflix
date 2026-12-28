@@ -36,7 +36,7 @@ export const THINGS = {
 /** Who walks about in a corridor (passers.js): their own clothes, and what they have with them. */
 export const PASSERS = {
   ...PEOPLE, [INK.slate]: 'iron', '#c5d2ea': 'steel', '#8ea0ee': 'berry', '#c8d3fb': 'straw', '#7f95f2': 'berry', '#5f74cf': 'iron', '#7f93c9': 'shade',
-  ...who('#b7b2f3', 'straw', 'otherSkin'), ...who('#a7b4ea', 'leaf', 'learnerSkin'), ...who('#dcebf6', 'straw', 'nurseSkin'), ...who('#cfe6ee', 'berry', 'familySkin'), ...who('#6e80bd', 'low', 'guideSkin'),
+  ...who('#b7b2f3', 'straw', 'otherSkin'), ...who('#a7b4ea', 'leaf', 'learnerSkin'), ...who('#dcebf6', 'gown', 'otherSkin'), ...who('#cfe6ee', 'berry', 'familySkin'), ...who('#6e80bd', 'low', 'guideSkin'),
   '#eeedfc': 'otherSkin', '#e9eef8': 'familySkin', '#f9fafd': 'white', '#eef3fd': 'paper', '#a9bbdf': 'wood', '#e4ebfb': 'straw', '#b3cbee': 'ceiling', '#e9f7fa': 'daylight', '#c3cdfb': 'straw', '#dfe7fb': 'berry', '#aebcf0': 'wood', '#f7f9fd': 'familySkin', '#b9c8f6': 'towel',
 };
 
@@ -120,6 +120,8 @@ export function develops(root, table, { skip = () => false } = {}) {
  */
 /** How strong each light is in the room of the recording, times what it is for a thought: less from all round, more from one side. So a thing has a dark side, and is really there. */
 export const DEEP = { sky: 0.78, key: 1.36, fill: 0.75, round: 0.8 };
+/** The line round somebody: how light, of what they wear, and how much colour (outline.js has 0.82 and 0.42, for pale clothes: round real ones that shone). */
+const LINED = [0.55, 0.24];
 export function daylit(scene, { sky, key, fill }, { air = 'air', power = { sky: 1, key: 1, fill: 1, round: 1 } } = {}) {
   let was = null;
   const strong = [[sky, power.sky], [key, power.key], ...(fill ? [[fill, power.fill]] : [])];
@@ -141,6 +143,7 @@ export function daylit(scene, { sky, key, fill }, { air = 'air', power = { sky: 
     }
     if (scene.fog) scene.fog.color.copy(scene.background);
     scene.userData.ink = yes ? real('line') : undefined;
+    scene.userData.lined = yes ? LINED : undefined;
   };
 }
 /** What colour somebody in `tone` has: their skin, as it is in there. */

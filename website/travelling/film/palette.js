@@ -22,8 +22,9 @@ export const REAL = {
   learnerSkin: ['#eed3bd', '#dba981', '#c5895a'],
   familySkin: ['#f3dac8', '#e9b592', '#db9468'],
   dark: ['#6d5a5c', '#5b4038', '#4a2d22'],
-  fair: ['#c9b08e', '#c19155', '#b0762f'],
+  fair: ['#a08a76', '#80583c', '#6d4325'],
   grey: ['#c4c0bb', '#b9b0a6', '#aba094'],
+  gown: ['#d3dfe2', '#b9d0d6', '#9fc1ca'], // of who is a patient there
   mask: ['#b4dade', '#a5d0d3', '#8cc4c6'],
   gloves: ['#74bccb', '#4fa6b8', '#2c91a8'],
   glovesThin: ['#e6e6dc', '#e2cdb0', '#dcb68c'], // drawn out: there is an arm in it
