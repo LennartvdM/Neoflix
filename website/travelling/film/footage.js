@@ -35,14 +35,14 @@ export const PEOPLE = {
   '#ffffff': 'white', [INK.mint]: 'straw', [INK.indigo]: 'ink',
 };
 export const THINGS = {
-  '#cfdcf3': 'wall', '#b7c4f6': 'low', '#aebfe2': 'floor', '#d3dff5': 'ceiling', '#f6f9fe': 'white', '#ffffff': 'white', '#f3f6fd': 'deepWood', '#dcebff': 'daylight', '#e6fbf6': 'daylight',
+  '#cfdcf3': 'wall', '#b7c4f6': 'low', '#aebfe2': 'floor', '#aebfe3': 'floorIn', '#d3dff5': 'ceiling', '#f6f9fe': 'white', '#ffffff': 'white', '#f3f6fd': 'deepWood', '#dcebff': 'daylight', '#e6fbf6': 'daylight',
   '#c6d2f6': 'wood', '#aab9f3': 'wood', '#c3d0ee': 'wood', [INK.mist]: 'sheet', [INK.porcelain]: 'white', [INK.sky]: 'steel', [INK.teal]: 'glass', [INK.iris]: 'berry', [INK.mint]: 'sign', [INK.slate]: 'iron', [INK.indigo]: 'ink', '#5f74cf': 'screen', '#7f93c9': 'shade',
 };
 /** Who walks about in a corridor (passers.js): their own clothes, and what they have with them. */
 export const PASSERS = {
   ...PEOPLE, [INK.slate]: 'iron', '#c5d2ea': 'steel', '#8ea0ee': 'berry', '#c8d3fb': 'straw', '#7f95f2': 'berry', '#5f74cf': 'iron', '#7f93c9': 'shade',
   ...who('#b7b2f3', 'straw', 'otherSkin'), ...who('#a7b4ea', 'leaf', 'learnerSkin'), ...who('#dcebf6', 'gown', 'otherSkin'), ...who('#cfe6ee', 'berry', 'familySkin'), ...who('#6e80bd', 'low', 'familySkin'),
-  '#eeedfc': 'otherSkin', '#e9eef8': 'familySkin', '#f9fafd': 'white', '#eef3fd': 'paper', '#a9bbdf': 'wood', '#e4ebfb': 'straw', '#b3cbee': 'ceiling', '#e9f7fa': 'daylight', '#c3cdfb': 'straw', '#dfe7fb': 'berry', '#aebcf0': 'wood', '#f7f9fd': 'familySkin', '#b9c8f6': 'towel',
+  '#eeedfc': 'otherSkin', '#e9eef8': 'towel', '#f9fafd': 'familySkin', '#e7f6f7': 'otherSkin', '#eef3fd': 'paper', '#a9bbdf': 'wood', '#e4ebfb': 'straw', '#b3cbee': 'ceiling', '#e9f7fa': 'daylight', '#c3cdfb': 'straw', '#dfe7fb': 'berry', '#aebcf0': 'wood', '#f7f9fd': 'familySkin', '#b9c8f6': 'towel',
 };
 
 /** The paintings in the corridor (portrait.js): old varnish. */

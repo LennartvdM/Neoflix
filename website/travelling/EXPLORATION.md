@@ -577,6 +577,28 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 351. The sign spinner (2026-12-28)
+
+The owner, of who holds the recording over their head (`onfilm`): "Idle move should be showing off his crazy moves like a roadside sign spinner." The waving, calling and peeping are gone.
+Now there are four tricks (`TRICKS`): round on a fingertip, flat before us; round its upright; up and over, while they turn round themselves; along behind their back. Alone or three in a row,
+with the rhythm in their knees, and every number ends in a pose that stays for a moment, with the recording the right way up. In between it still leans over, and still balances on their head.
+Told to go on halfway, it takes the shortest way back. Looked at frame by frame (`film-strip.mjs`): it goes through nobody's head, except that a corner passes close by one in "behind the back".
+
+### 350. Walks: from stop to stop, and a phone that showed no text (2026-12-28)
+
+"The scrollytells should scroll snap": `wider/figures/beats.js`. The browser's own snapping sprang back at one tick of a wheel; this goes on in the direction one was going. Behind the text what is busy
+is further out of focus (6 px for the window, 3 px for people: with 7 they were stains) and paler. **Found while measuring it on a phone:** the picture that lies behind the text was shown there too, empty, above the real one.
+Together they filled the window and the text went by behind them, unseen. It was live for some rounds. `travelling-pages.mjs` now fails when a picture leaves no room for its text.
+
+### 349. Footage: colours apart, faces, caps, and a door that is a door (2026-12-28)
+
+- Browns **and** desaturated purples; mostly white staff, as in the Netherlands; never a black janitor (`FOOTAGE.md`, 6).
+- "ghoulish" children: one face had no colour of its own, and in the shade every skin turned blue-grey. The shaded side of skin is warmer now (`cel.js`).
+- "an odd layer inside the caps": the cap's own line came through the face, a finger's breadth from its edge; who passes by has it further back now, as the people in the scenes had (`passers.js`). And the check that keeps
+  the second line away looked at a few distances only: dashes. It looks all the way now.
+- The room behind the door showed in the corridor round the corner. It is drawn first, only as far as the opening goes, and the corridor over it (`userData.behind`, `corridors.through`). So it can be as large as it likes.
+- The line is smooth: only along an edge the pixels round it are asked too. Measured on a machine without a graphics card: 377 ms a picture with, 375 without.
+
 ### 348. Pictures take turns, left and right (2026-12-28)
 
 The owner: "vary where the image sits per section, they're all now to the right, but it offers more grounding if about half of them are to the left". The large ones that are read along with take turns through

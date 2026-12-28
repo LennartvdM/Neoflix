@@ -407,6 +407,13 @@
   .nfg-walk .nfg-who.gone { --cap: #a9bbee; --body: #a3b4ea; --line: #8b9fdc; opacity: calc(4 - var(--k)); transform: translate(calc(-78px - var(--k) * 92px), 372px) scale(1.75) !important; }
   .nfg-walk__soft { display: block; position: absolute; inset: 0 auto 0 0; width: 39.5%; background: rgba(246, 249, 255, 0.52); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask: linear-gradient(90deg, #fff 84%, transparent); mask: linear-gradient(90deg, #fff 84%, transparent); pointer-events: none; }
 }
+/* How far out of focus it is behind the text goes by how busy it is there (the owner, 2026-12-28: "judge how 'busy' the background image is and compensate with more (baked) blur"). Measured: rings and a floor are
+   calm, 2 px over all of it is enough. The cross in the window stood right behind a heading, and heads behind the last lines: those are drawn out of focus themselves, so it costs nothing while one scrolls. */
+@container (min-width: 641px) {
+  .nfg-walk__beyond .window { filter: blur(6px); opacity: 0.75; }
+  .nfg-walk .nfg-who.gone { filter: blur(1.6px); transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.9s, filter 0.9s; }
+  .nfg-walk.over .nfg-who.gone { --cap: #c3d0f4; --body: #bccaf2; --line: #aebde9; filter: blur(3px); opacity: calc((4 - var(--k)) * 0.8); } /* (at 7 px they were stains) */
+}
 /* And the other way round, for about half of them (Page.jsx, `LEFT`): the picture left, the text in the right of the room. What stands under the text, and whoever waits there, is mirrored
    about the middle of the drawing (280); the drawing itself isn't, there are words in it. */
 @container (min-width: 641px) {
@@ -516,6 +523,7 @@
   .nfg-walk { display: flex; flex-direction: column-reverse; }
   .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(#f5f9fe calc(100% - 14px), rgba(244, 248, 254, 0)); }
   .nfg-walk__picture > div { position: static; }
+  .nfg-walk__picture > div > .nfg-walk__beyond { display: none; } /* (it lies behind the text beside it, and here there is none: shown all the same it stood under the picture, empty, and the text went by behind it) */
   .nfg-walk__stop { min-height: max(300px, 46vh); }
   :is(.nfg-how-long, .nfg-asked-thrice, .nfg-first-look) .nfg-room .title { font-size: 25px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: 21px; } .nfg-asked-thrice .nfg-asked-mark { translate: 14px 0; }
   .nfg-how-long .kept .where { display: none; } .nfg-how-long .kept .many { translate: 0 8px; }

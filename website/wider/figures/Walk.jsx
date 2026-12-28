@@ -12,9 +12,11 @@
  */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { paragraphs } from '../content/places.js';
+import { beats } from './beats.js';
 
 const bits = (text) => text.split(/(\{[\w-]+: [^}]+\})/).filter(Boolean).map((bit) => { const m = bit.match(/^\{([\w-]+): ([^}]+)\}$/); return m ? { is: m[1], words: m[2] } : bit; });
 const named = (text) => bits(text).filter((b) => b.is).map((b) => b.is);
+const [HANGS, WAIT] = [46, 0.62]; // px: how far under the top of the text the picture stays (figures.css); and from where on in it, of its height, somebody waits behind the text
 const [ARRIVE, EACH] = [2100, 1900]; // ms: until those in the picture stand where they go, and how long each is pointed at
 
 /**
@@ -62,6 +64,39 @@ export default function Walk({ stops, line, Picture }) {
     all.forEach((el) => looks.observe(el));
     return () => looks.disconnect();
   }, []);
+  // From stop to stop (beats.js). Each comes to rest with its heading a little under the top of the picture, on a phone right under the picture; the first with the name of the part above it.
+  useEffect(() => {
+    const el = ref.current;
+    const root = el.closest('.trv-pg__scroll');
+    if (!root) return undefined;
+    return beats(root, {
+      rests: () => {
+        const top = root.getBoundingClientRect().top - root.scrollTop;
+        const picture = el.querySelector('.nfg-walk__picture');
+        const low = el.getBoundingClientRect().width <= 640;
+        const [above, high] = [low ? picture.offsetHeight + 6 : HANGS + 20, root.clientHeight];
+        const name = el.closest('.nfg-part')?.querySelector('h2');
+        return [...el.querySelectorAll('.nfg-walk__stop')].map((stop, n) => {
+          const box = stop.getBoundingClientRect();
+          const text = stop.lastElementChild.getBoundingClientRect().bottom - box.top;
+          const y = n || !name ? box.top - top - above : Math.min(box.top - top - above, name.getBoundingClientRect().top - top - 34);
+          return { y, long: Math.max(0, box.top - top + text + 26 - high - y) };
+        });
+      },
+    });
+  }, []);
+  // Where the text runs on over who waits behind it, they are further out of focus (figures.css, `.over`).
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const looks = () => {
+      const picture = el.querySelector('.nfg-walk__picture > div').offsetHeight;
+      el.querySelectorAll('.nfg-walk__stop').forEach((stop, n) => { if (n === at) el.classList.toggle('over', stop.lastElementChild.offsetTop + stop.lastElementChild.offsetHeight + 20 > picture * WAIT); });
+    };
+    looks();
+    const sizes = new ResizeObserver(looks);
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, [at]);
   useEffect(() => {
     setOwn(null);
     if (!seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;

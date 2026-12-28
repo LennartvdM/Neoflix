@@ -29,8 +29,12 @@ const inWindow = async (name, viewport, phone) => {
     const got = await page.evaluate(() => {
       const el = document.querySelector('.trv-pg');
       const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div, .nfg-walk__picture > div') && x.getBoundingClientRect().right > window.innerWidth + 1).map((x) => x.className || x.tagName);
-      return { named: document.title, title: el.querySelector('h1').textContent, wide: [...new Set(wide)].slice(0, 4), small: [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => x.childElementCount === 0 && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 12).length };
+      // On a phone the picture of a walk stays in view while its text goes by under it: so there has to be room under it.
+      const scroller = el.querySelector('.trv-pg__scroll');
+      const covers = [...el.querySelectorAll('.nfg-walk__picture')].filter((x) => getComputedStyle(x).position === 'sticky' && x.offsetHeight > 0.7 * scroller.clientHeight).map((x) => `${x.offsetHeight} of ${scroller.clientHeight}`);
+      return { covers, named: document.title, title: el.querySelector('h1').textContent, wide: [...new Set(wide)].slice(0, 4), small: [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => x.childElementCount === 0 && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 12).length };
     });
+    if (got.covers.length) fault(slug, `the picture of a walk covers its text (${got.covers.join('; ')} px)`);
     if (slug !== CONTENTS_PAGE && got.title !== PLACES[slug].title) fault(slug, `is called "${got.title}"`);
     if (slug !== CONTENTS_PAGE && !got.named.startsWith(PLACES[slug].title)) fault(slug, `the window is called "${got.named}"`);
     if (got.wide.length) fault(slug, `wider than the window: ${got.wide.join(', ')}`);
