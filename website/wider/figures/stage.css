@@ -18,3 +18,9 @@
 .nfg-stage .thing[data-is='rest'] .dots circle { fill: #c3cfe8; }
 .nfg-stage .thing.lit .dots circle { fill: #5f76e6; }
 .nfg-stage .nfg-who.office, .nfg-who.parent { --cap: #b4c2e2; --body: #c9d5ec; --line: #8292bd; }
+.nfg-stage .dots.pale circle, .nfg-stage .thing.lit .dots.pale circle { fill: #e3e9f6; }
+.nfg-stage .long { fill: #8fa1f4; transition: fill 0.4s; }
+.nfg-stage .pale .long { fill: #c3cfe8; }
+.nfg-stage .thing.lit .long { fill: #3f57cf; }
+.nfg-stage .thing[data-is='change'] .dots circle { fill: #7cc7cd; }
+.nfg-stage .thing.lit[data-is='change'] .dots circle { fill: #1f9298; }

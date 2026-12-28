@@ -6,6 +6,7 @@ import { Comes } from './comes';
 import { Compare } from './compare';
 import { Discomfort, Nine } from './consent';
 import { Attempt, Cords, Pemba, Stopped } from './counts';
+import { Decides } from './decides';
 import { Filled } from './forms';
 import { Decide, Fields, Glance, Mark, RanInto } from './glance';
 import { HalfHour, Hours } from './hours';
@@ -24,6 +25,7 @@ import { Grew, Kept } from './time';
 import { Moved } from './two';
 import { Uses } from './uses';
 import { Views } from './views';
+import { Works } from './works';
 
 // One on a line: three sessions add to this.
 export default {
@@ -37,6 +39,7 @@ export default {
   compare: Compare,
   cords: Cords,
   decide: Decide,
+  decides: Decides,
   discomfort: Discomfort,
   eleven: Hours,
   fields: Fields,
@@ -68,4 +71,5 @@ export default {
   ways: Ways,
   'who-comes': WhoComes,
   'who-sees': WhoSees,
+  works: Works,
 };

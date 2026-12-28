@@ -336,6 +336,25 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'does-it-work': [
     {
+      kind: 'list', name: 'What we know so far',
+      tells: [
+        { at: 'Leiden counted', text: 'Before weekly review began in Leiden, and again when it had been going on for a while, recordings of births were held against the guideline with a checklist. What was done followed the guideline in {before: 63 percent} before, and in {after: 77 percent} afterwards.\n\nWhat was written down in the file was more often correct as well, 65 percent instead of 39.' },
+        { at: 'What is weak about it', text: 'These are the births in that study, a dot for each. There were {few: 42 from before}, from 2012 and 2013, and {many: 170 from after}, in 2016. In between, the recording equipment had changed, and whoever scored them knew which period they came from.\n\nIt was mostly doctors who attended in those days. So it’s an indication, and not yet proof for the sessions they hold now, with nurses as well.' },
+        { at: 'Norway looked at the babies', text: 'In two hospitals in Norway, newborns who needed help with breathing did it well by themselves after {sooner: 144 seconds, instead of 196}. But no fewer of {care: them} went to intensive care.\n\nShort skills training was introduced at the same time, and there was far more of that than there was review. Which of the two did it can’t be said.' },
+        { at: 'It doesn’t always help', text: 'Another study compared nineteen recordings {first: from the first half} of nine months of weekly review with nineteen {second: from the second half}. The teamwork had improved somewhat, though only one point clearly.\n\nThe guideline was followed hardly any better, and for intubation the score even went down.' },
+        { at: 'Among adults', text: 'In an emergency department in the United States, circulation returned in {is: 41 percent} of the patients with a cardiac arrest, compared with {was: 26 percent} before.\n\nThere too more had changed than the review: the compressions were done by a machine, and a nurse led the resuscitation. How many survived went from 3 to 7 percent, a difference small enough to be chance.' },
+        { at: 'What isn’t known', text: '{open: Whether babies do better} because their caregivers look back at recordings hasn’t been shown. Most studies looked at what the staff did, and not at how the babies fared afterwards.\n\nLeiden is planning to look into it.' },
+        { at: 'On your own ward', text: 'You can’t prove it on your own ward, but you can see whether anything moves. Choose one thing that you can count on a recording, such as how long it takes until ventilation starts. {now: Count it now}, on a few recordings, and {later: again after some months}.\n\nAsk your colleagues [what they think of it](/sheets/afterwards) as well, before you begin and later on. Otherwise there’s nothing to compare it with.' },
+      ],
+      lines: [
+        'Guidelines are followed better in most studies, but not in all.',
+        'Often something else was introduced at the same time, such as training.',
+        'Whether babies do better hasn’t been shown.',
+      ],
+      note: 'All the studies we know of are in the next part, with what to bear in mind. The suggestion for your own ward is ours, after what the toolbox advises.',
+      from: ['Root 2019', 'Skåre 2018', 'Nadler 2011', 'Rolston 2020', 'Paper 4', 'Toolbox 17'],
+    },
+    {
       kind: 'table', name: 'What the studies found',
       heads: ['', 'What improved', 'To bear in mind'],
       rows: [
@@ -910,6 +929,25 @@ So the form changed along the way. They added a closing round, in which the chai
     },
   ],
   'to-decide': [
+    {
+      kind: 'list', name: 'If they come to you',
+      tells: [
+        { at: 'What they ask', text: '{they: A few of your colleagues} would like to record one procedure, and look back at it together. {plan: What they need} for a trial is small: some volunteers, a phone or a camera that belongs to the ward, and half an hour now and then.\n\nYou don’t have to decide about more than the trial.' },
+        { at: 'What it takes', text: 'Mostly time. In Leiden {everybody: seventeen people} come to a session on average, for half an hour each. {chair: Whoever chairs} needs two to three hours to prepare it.\n\nThat makes at least eleven hours of staff time for one session, and following up what comes out of it is extra. [What it takes](/questions/what-it-costs) has the rest, and what we don’t know.' },
+        { at: 'What you get for it', text: 'In nine months Leiden noted 120 points. {tips: Most of them} were differences between colleagues that could be passed on as tips. {change: Ten} led to a change in a protocol or a piece of equipment, and {rest: the others} to training or a question for an expert.\n\nGuidelines are followed better in most studies. Whether patients do better [hasn’t been shown](/questions/does-it-work).' },
+        { at: 'What only you can promise', text: 'That recordings {paper: will never be used to assess anybody}. Your colleagues can’t promise that themselves. There’s [an agreement](/sheets/agreement) that you can adapt.\n\nWithout it we wouldn’t start. We’d also be careful in a team where there’s an open conflict.' },
+        { at: 'What is easier for you', text: 'In an American survey, nine units that wanted to begin were asked what held them back. Eight mentioned support from {legal: the legal department}, and seven the hospital’s own administration.\n\nSo it may help your colleagues a good deal if you call legal and privacy yourself, and {it: IT} for a safe way from the camera to the server.' },
+        { at: 'What they need from you after that', text: '{time: Half an hour in the roster} at which both doctors and nurses can come, and hours for whoever chairs. It’s probably hard to keep going if people do it on top of everything else.\n\nAnd {say: a few words from you} to the staff about what it’s for, in more than one meeting. If somebody would rather not take part, that’s fine too, and it helps if you’re the one who says so.' },
+        { at: 'And then you look again', text: 'Agree beforehand {again: when you’ll look at it together}, and what would be a reason to stop: if a recording has been used for something else, for instance, or if nobody volunteers any more.\n\n[The proposal](/sheets/proposal) that {they: your colleagues} may bring has room for all of this. If they haven’t got one, you could give it to them.' },
+      ],
+      lines: [
+        'You’re asked for a trial with one procedure, and not for more than that.',
+        'It takes at least eleven hours of staff time for each session, at the size of Leiden’s.',
+        'What only you can promise is that recordings aren’t used to assess anybody.',
+        'Agree beforehand when you’ll look at it again.',
+      ],
+      from: ['Paper 4', 'Paper 3', 'Toolbox 2.3', 'Quick-start', 'Hill 2026'],
+    },
     {
       kind: 'table', name: 'What there is to decide',
       heads: ['', 'What it comes down to', 'More about it'],
