@@ -276,6 +276,18 @@
 .nfg-ways i + span { display: block; overflow: hidden; }
 .nfg-ways i.yes { background: var(--doctor); } .nfg-ways i.some { background: linear-gradient(90deg, var(--doctor) 50%, transparent 50%); } .nfg-ways i.no { box-shadow: inset 0 0 0 2px #c3cfe8; }
 
+/* Two ways of looking. */
+.nfg-looking .nfg-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; padding-top: 10px; }
+.nfg-looking svg { width: min(100%, 360px); }
+.nfg-looking h3 { font: 500 18px/1.25 var(--display); margin: 2px 0 8px; }
+.nfg-looking dl { display: grid; gap: 6px; } .nfg-looking dt { font-size: 13.5px; line-height: 1.35; color: var(--soft); } .nfg-looking dd { font-size: 15px; line-height: 1.4; }
+
+/* When there is less room. */
+.nfg-less-room .nfg-card { padding-block: 6px; }
+.nfg-less-room dl > div { display: grid; grid-template-columns: 76px minmax(0, 5fr) minmax(0, 8fr); gap: 4px 20px; align-items: center; padding: 6px 0; }
+.nfg-less-room dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-less-room svg { width: 76px; } .nfg-less-room dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } .nfg-less-room dd { font-size: 15px; line-height: 1.4; }
+
 /* Steps with a picture where the number stood. */
 :is(.nfg-day, .nfg-melbourne) ol { border-radius: 16px; background: #fff; padding: 5px 18px 5px 14px; }
 :is(.nfg-day, .nfg-melbourne) li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; padding: 9px 0; }
@@ -337,6 +349,7 @@
   .nfg-who-sees dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-who-sees dt { grid-row: auto; }
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
   .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead svg { width: 28px; } .nfg-uses thead .who { display: none; } .nfg-uses tbody th { font-size: 14px; } .nfg-uses tbody .who { grid-column: 1 / -1; padding: 0 0 9px; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
+  .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } .nfg-less-room dl > div { grid-template-columns: 60px minmax(0, 1fr); } .nfg-less-room dl > div > svg { width: 60px; } .nfg-less-room dd { grid-column: 2; }
   .nfg-asks .nfg-card { grid-template-columns: minmax(0, 1fr); gap: 8px; } .nfg-asks dl { gap: 14px; } .nfg-asks dl > div, .nfg-need dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-asks .nfg-card > svg { justify-self: start; width: 48px; }
   .nfg-need .nfg-key { display: none; } .nfg-need .there::before { content: 'In Leiden'; display: block; font-weight: 600; color: var(--teal); }
   .nfg-ways :is(table, tbody, tr, th, td) { display: block; } .nfg-ways thead { display: none; } .nfg-ways tbody tr > * { border: 0; padding: 3px 0; } .nfg-ways tbody tr { padding: 10px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-ways tbody td::before { content: attr(data-head); display: block; font-weight: 600; color: var(--teal); }

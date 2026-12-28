@@ -9,12 +9,19 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 - What do you record? is still 145 px longer than before the figures. "In use" and the two small histories at the end are what is left.
 - Make the pages shorter again: together they are a few percent longer than before the figures.
-- How do you keep it going?: five lists and a table in a row with nothing between them.
-- What if a mistake is on it?: Two ways of looking, seen from the same moment.
+- What there is to decide (For a head of department) and What Leiden ran into (How do we start?): the last two long tables that are only words.
+- Look again at what was kept on trial: 58 sessions, Who you need, the marks on the sheets.
 
 ## For the owner
 
 ## Rounds
+
+### 13 · Two ways of looking, and when there's less room (2026-12-28)
+
+- **Two ways of looking** (What if a mistake is on it?): the same row of dots twice, once with the eye on the one that is off, once on all of them. *Kept, in place of the table*, 110 px higher than it was. The first
+  figure that shows an idea instead of a count, and the one I would show first to somebody who asks what this is about.
+- **When there's less room for it**: six rows with a few squares each: one session skipped, five minutes in a longer meeting, two finished of a pile. *Kept, in place of the table*, at the same height.
+
 
 ### 12 · Four tables that were still only words (2026-12-28)
 

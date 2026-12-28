@@ -56,6 +56,7 @@ export const WHERE = {
   },
   'to-keep-going': {
     '58 sessions': { figure: 'sessions', how: 'instead', whole: true, high: 190, holds: ['with 113 recordings of nine different procedures'] },
+    'When there’s less room for it': { figure: 'less-room', how: 'instead', whole: true, high: 330, holds: ['Skip a session, rather than the first look', 'Show five minutes of one recording in a meeting you already have.', 'Six sessions a year is also a rhythm.', 'Stop collecting new ones for a while, and finish two.'] },
     'What helps, according to Leiden': beside('chair'),
     'Once in a while, together': beside('few'),
     'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
@@ -67,7 +68,10 @@ export const WHERE = {
     'Before any other use': beside('blur'),
     'Coaching in Melbourne': beside('two'),
   },
-  'a-mistake': { 'What to watch for': beside('glass') },
+  'a-mistake': {
+    'Two ways of looking': { figure: 'looking', how: 'instead', whole: true, high: 390 },
+    'What to watch for': beside('glass'),
+  },
   'to-decide': { 'What has to come from you': beside('told') },
   'we-debrief': {
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
