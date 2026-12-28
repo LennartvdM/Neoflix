@@ -1,0 +1,64 @@
+/* How a section of a page is laid out, whatever is in it (SECTIONS.md; the owner, 2026-12-28: "try to solve this holistically, with the anticipation that a CMS will hydrate new sections one day").
+   Four rules, and no section has a width, a breakpoint or a column of its own beside them:
+   1  A section goes by the room its own frame has (`.trv-pg__part`), never by the window: beside a film, in a side panel or on a phone it is the same section, with less room.
+   2  There are two widths. What one reads is as wide as a line may be (`--measure`); what one looks at (a table, a card of figures, a row of cards) is as wide as the page. So everything ends
+      at one of two edges.
+   3  Cards that belong together fill their row, however many there are: four are four, two and two or one by one, and never three and one.
+   4  Long or short, one line or ten: nothing has a height, and a long word breaks. scripts/travelling-layout.mjs fills every page with texts that are far too short and far too long, to hold it to that. */
+.trv-pg { --measure: 660px; --apart: clamp(52px, 8cqi, 88px); overflow-wrap: break-word; }
+.trv-pg__leaf { --apart: clamp(52px, 8cqi, 88px); }
+.trv-pg__part { container: part / inline-size; }
+.trv-pg__part:empty { display: none; }
+
+/* 2: what one reads. */
+.trv-pg__part > :is(.trv-pg__text, .trv-pg__history, .trv-pg__passage, .trv-pg__number, .trv-pg__said-there, .trv-pg__list, .trv-pg__steps:not(.panels)) { max-width: var(--measure); }
+/* With something to look at beside it: that is there where both have room, and else above it (a drawing), or not at all (a scene that only keeps one company). */
+.trv-pg__drawn { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(200px, 300px); gap: 14px clamp(24px, 4cqi, 44px); align-items: center; }
+.trv-pg__drawn.left { grid-template-columns: minmax(200px, 300px) minmax(0, var(--measure)); }
+.nfg-beside { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(200px, 1fr); gap: 0 clamp(24px, 4cqi, 44px); align-items: center; }
+.nfg-beside.left { grid-template-columns: minmax(200px, 1fr) minmax(0, var(--measure)); }
+
+/* 3: rows of cards. `--least` is how narrow one may be, `--gap` what is between them. */
+:is(.trv-pg__units, .trv-pg__clips) > div, .trv-pg__moments, .trv-pg__steps.panels ol { --gap: 14px; display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--least)), 1fr)); }
+.trv-pg__units > div { --least: 205px; }
+.trv-pg__clips > div { --least: 180px; }
+.trv-pg__moments { --least: 200px; }
+.trv-pg__steps.panels ol { --least: 236px; }
+/* (Four: all in a row if there is room for that, else half the width each, else one by one.) */
+:is(.trv-pg__units, .trv-pg__clips) > div:has(> :nth-child(4):last-child), :is(.trv-pg__moments, .trv-pg__steps.panels ol):has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--least), min(50% - var(--gap), (100% - 4 * var(--least) - 3 * var(--gap)) * -999))), 1fr));
+}
+/* (Three: a row, or one by one.) */
+.trv-pg__clips > div:has(> :nth-child(3):last-child), :is(.trv-pg__moments, .trv-pg__steps.panels ol):has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--least), (100% - 3 * var(--least) - 2 * var(--gap)) * -999)), 1fr));
+}
+/* (Five: two and three.) */
+@container part (min-width: 541px) {
+  .trv-pg__moments:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .trv-pg__moments:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .trv-pg__moments:has(> :nth-child(5):last-child) > :nth-child(-n + 2) { grid-column: span 3; }
+}
+/* Cards of different lengths are not a grid but columns, that fill up evenly: a short one beside a long one leaves no hole. Read down, as on paper. */
+.trv-pg__tools > div { columns: 3 250px; column-gap: 12px; }
+.trv-pg__tools > div > div { break-inside: avoid; margin-bottom: 12px; }
+.trv-pg__sheet > div { columns: 2 280px; column-gap: 48px; }
+.trv-pg__sheet > div > div { break-inside: avoid; padding-bottom: 30px; }
+
+/* 4: in a narrow column a word may break anywhere rather than push its column open. */
+.trv-pg__part :is(td, th, dt, dd, h3, button, figcaption) { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 15 5 5; }
+.trv-pg__table table { table-layout: fixed; }
+.trv-pg__table thead th:first-child { width: 31%; }
+.trv-pg__table thead:has(th:nth-child(4)) th:first-child { width: 22%; }
+
+/* (A white card that would stop just short of the page's edge goes on to it; the lines in it stay as long as they may be.) */
+@container part (max-width: 820px) {
+  .trv-pg__part > :is(.trv-pg__history, .trv-pg__number, .trv-pg__said-there, .trv-pg__steps) { max-width: none; }
+}
+@container part (max-width: 760px) {
+  .nfg-beside, .nfg-beside.left { grid-template-columns: minmax(0, var(--measure)); }
+  .nfg-beside > .nfg { display: none; }
+}
+@container part (max-width: 540px) {
+  .trv-pg__drawn, .trv-pg__drawn.left { grid-template-columns: minmax(0, 1fr); }
+  .trv-pg__drawn > .trv-pg__draw { order: -1; }
+}

@@ -28,10 +28,11 @@ const inWindow = async (name, viewport, phone) => {
     await page.waitForTimeout(300);
     const got = await page.evaluate(() => {
       const el = document.querySelector('.trv-pg');
-      const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div, .nfg-walk__picture > div') && x.getBoundingClientRect().right > window.innerWidth + 1).map((x) => `${x.tagName.toLowerCase()}.${x.getAttribute('class') || ''} in ${x.closest('svg')?.parentElement.className || x.parentElement.className}`);
+      const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div, .nfg-walk__picture > div, .nfg-walk__probe') && x.getBoundingClientRect().right > window.innerWidth + (x.closest('svg') ? 12 : 1)).map((x) => `${x.tagName.toLowerCase()}.${x.getAttribute('class') || ''} in ${(x.closest('.nfg') || x.parentElement).getAttribute('class')}, ${Math.round(x.getBoundingClientRect().right)} px`);
+      // (Somebody who comes into a drawing takes the first step from just outside it: that is within 12 px.)
       // On a phone the picture of a walk stays in view while its text goes by under it: so there has to be room under it.
       const scroller = el.querySelector('.trv-pg__scroll');
-      const covers = [...el.querySelectorAll('.nfg-walk__picture')].filter((x) => getComputedStyle(x).position === 'sticky' && x.offsetHeight > 0.7 * scroller.clientHeight).map((x) => `${x.offsetHeight} of ${scroller.clientHeight}`);
+      const covers = [...el.querySelectorAll('.nfg-walk[data-lies="flow"] .nfg-walk__picture')].filter((x) => getComputedStyle(x).position === 'sticky' && x.offsetHeight > 0.7 * scroller.clientHeight).map((x) => `${x.offsetHeight} of ${scroller.clientHeight}`);
       return { covers, named: document.title, title: el.querySelector('h1').textContent, wide: [...new Set(wide)].slice(0, 4), small: [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => x.childElementCount === 0 && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 12).length };
     });
     if (got.covers.length) fault(slug, `the picture of a walk covers its text (${got.covers.join('; ')} px)`);

@@ -577,6 +577,30 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 364. One set of rules for every section (2026-12-28)
+
+**The owner:** "The layout problem exists all over the site so try to solve this hollistically, with the anticipation that a CMS will hydrate new sections one day."
+
+**Seen:** every page whole at 836 by 975. Sections went by the window, or by the page, and not by the room they had themselves (in the narrow column two figures of a chart lay over each other). Text
+ended at three or four different edges. Rows of cards left holes: four and one, three and one.
+
+**Built:** a frame round every section, `layout.css` with four rules, `SECTIONS.md` with what a CMS would send. `travelling-layout.mjs` opens every page in seven widths, with its own texts, with two
+words everywhere and with more than twice as much: 273 faults with the long ones at first, now none in 462 looks. Figures that fell to their phone form in the column have one in between.
+
+**Kept.** Two things came out on the way. The site hid every scroll bar and the preview didn't (index.css isn't in it), so the owner looked at the browser's own; it is the same thin line in both now.
+And a scrollytell measured all its stops before the page was painted: walking on to a page took 1.1 s in the profile, now 0.55; it measures the rest when there is nothing else to do.
+
+### 363. A scrollytell is one still panel (2026-12-28)
+
+**The owner:** "Different breakpoint. it's all terrible", with does-it-work at 1160 and at about 830 wide, and "design a more minimal scroll bar. this one is ugly".
+
+**Why:** the stylesheet and the script each decided the layout, by different widths, and the text went by on its own beside a picture that stood still. My checks only looked where both were at rest.
+
+**Built:** `lays()` in `Walk.jsx` alone decides: beside each other, or the picture above its words, or (phone) going by. Words and picture share one panel that stands still; scrolling changes what is in
+it. The panel is as high as the longest text needs, and the picture is framed to what there is to see. The bar is a line of four pixels without a track.
+
+**Kept.**
+
 ### 362. Coming in, in one's own place (2026-12-28)
 
 **Expected:** the new panels were looked at in rest only; the way from

@@ -32,6 +32,7 @@ import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
 import Leads from './Leads.jsx';
 import { WHEEL, stepper } from './gesture.js';
+import './layout.css';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
@@ -380,6 +381,12 @@ const Seen = ({ slug }) => <img src={pictureOf(slug)} alt="" loading="lazy" widt
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
 
+/**
+ * The frame of every section of a page, whatever is in it: what is inside goes by the room this frame has, never by the window (layout.css, SECTIONS.md). A new section, out of a CMS one
+ * day, is laid out by being in it.
+ */
+const Section = ({ kind, children }) => <div className="trv-pg__part" data-kind={kind}>{children}</div>;
+
 function Place({ slug, does, floats, goes, host, on }) {
   const { title, text, open, from, sheets, moments } = PLACES[slug];
   const more = MORE[slug];
@@ -424,11 +431,11 @@ function Place({ slug, does, floats, goes, host, on }) {
         {floats ? <Loose does={does} goes={goes} host={host}>{outline ? <Outline outline={outline} side /> : aside}</Loose> : <aside className="trv-pg__aside">{aside}</aside>}
         {outline && !floats ? <Outline outline={outline} /> : null}
         <div className="trv-pg__main">
-          <Figure {...figureAt(slug, 'top')} line={(text_) => <Line text={text_} does={does} />} />
-          {home.q != null ? <Units q={home.q} does={does} /> : null}
-          {moments ? <Moments moments={moments} /> : null}
-          <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} />)}</Drawings>
-          {sheets?.map((id) => <Sheet key={id} id={id} does={does} />)}
+          {figureAt(slug, 'top') ? <Section kind="figure"><Figure {...figureAt(slug, 'top')} line={(text_) => <Line text={text_} does={does} />} /></Section> : null}
+          {home.q != null ? <Section kind="units"><Units q={home.q} does={does} /></Section> : null}
+          {moments ? <Section kind="moments"><Moments moments={moments} /></Section> : null}
+          <Drawings more={more}>{more?.map((part, n) => <Section key={`${part.kind}${n}`} kind={part.kind}><More part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} /></Section>)}</Drawings>
+          {sheets?.map((id) => <Section key={id} kind="sheet"><Sheet id={id} does={does} /></Section>)}
         </div>
       </article>
       <nav className="trv-pg__on" aria-label="On from here">
@@ -528,7 +535,7 @@ function Contents({ does }) {
     <article className="trv-pg__contents">
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
       <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
-      <Lookup does={does} />
+      <Section kind="lookup"><Lookup does={does} /></Section>
       <Outline outline={IN_CONTENTS} />
       <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures</h2>
       <ol className="trv-pg__story">
@@ -548,7 +555,7 @@ function Contents({ does }) {
           </li>
         ))}
       </ol>
-      <Tools does={does} />
+      <Section kind="tools"><Tools does={does} /></Section>
       <footer><p>{WELCOME.who}</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p></footer>
     </article>
   );

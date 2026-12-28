@@ -61,6 +61,9 @@ function usePaper() {
   return paper;
 }
 
+// What there is to see at each stop of a picture, once measured.
+const SEEN = new Map();
+
 export default function Walk({ stops, line, Picture }) {
   const ref = useRef(null);
   const [at, setAt] = useState(0);
@@ -147,11 +150,18 @@ export default function Walk({ stops, line, Picture }) {
     return () => sizes.disconnect();
   }, []);
   // What there is to see at each stop: every one of them is drawn once, out of sight and at rest, and measured (frame.js). Before anything is painted.
-  const [edges, setEdges] = useState([]);
-  const probe = panel && edges.length < stops.length ? edges.length : -1;
+  // The one in view at once, before anything is painted; the others one by one when there is nothing else to do: all of them at once held the page up for half a second (the-room has fourteen).
+  if (!SEEN.has(Picture)) SEEN.set(Picture, {});
+  const edges = SEEN.get(Picture);
+  const [probe, setProbe] = useState(-1);
+  const missing = panel ? (edges[at] ? stops.findIndex((_, k) => !edges[k]) : at) : -1;
   useLayoutEffect(() => {
-    if (probe >= 0) setEdges((all) => [...all, shows(ref.current.querySelector('.nfg-walk__probe svg')) || [0, 0, 1, 0.7]]);
-  }, [probe]);
+    if (probe >= 0) { edges[probe] = shows(ref.current.querySelector('.nfg-walk__probe svg')) || [0, 0, 1, 0.7]; setProbe(-1); return undefined; }
+    if (missing < 0) return undefined;
+    if (missing === at) { setProbe(at); return undefined; }
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(() => setProbe(missing), { timeout: 4000 }) : window.setTimeout(() => setProbe(missing), 600);
+    return () => (window.cancelIdleCallback || window.clearTimeout)(idle);
+  }, [probe, missing, at]);
   /** The picture's own part of the panel. */
   const box = () => {
     const { lies, wide, high, above } = panel;

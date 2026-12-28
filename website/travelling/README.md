@@ -644,3 +644,6 @@ and Nurse Jeroen (chapter 5). None of them happened.
 site of the interface, for the shared preview: all files in that folder go along (its
 last line lists them). It is built from this source each time; never edit the output.
 (It was one HTML file, and showed nothing until all 3.3 MB of it was there.)
+
+**How a section of a page is laid out** is decided in one place, `layout.css`, and described in `SECTIONS.md`: by the room its own frame has, and for as much or as little text as it is given.
+`node scripts/travelling-layout.mjs` (with `dist/` served) tries that.
