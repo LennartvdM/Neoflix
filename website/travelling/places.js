@@ -301,7 +301,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Toolbox 10.1", "Seven questions to ask"], ["Paper 4", "The guideline"]],
-    edge: "What Melbourne’s coaching study found.",
+    edge: "Whether people do anything differently after coaching.",
     pages: ["c10", "c10.1", "u-P", "u-M"],
   },
   {
