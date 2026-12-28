@@ -770,7 +770,7 @@ function professions() {
  * always a next one. (Their own page: a film of highlights in the course, 16 days, an estimated 380 people.)
  */
 const DOLL = { x: 0.5, y: 0.39, z: 0.95, s: 1.0 };
-const HEAD = [DOLL.x - 0.34 * DOLL.s, DOLL.y + 0.04 + 0.3 * DOLL.s, DOLL.z]; // where the mask belongs
+const HEAD = [DOLL.x - 0.29 * DOLL.s, DOLL.y + 0.04 + 0.38 * DOLL.s, DOLL.z]; // where the mask belongs
 const REST = [DOLL.x + 0.02, DOLL.y + 0.03, DOLL.z + 0.27]; // and where it lies
 const STEP = 10.4; // seconds: then everybody is one place further
 const AHEAD = 2.7; // the story begins with somebody at the table

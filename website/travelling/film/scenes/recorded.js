@@ -163,7 +163,7 @@ const BRING = [
 
 // ── who is there ─────────────────────────────────────────────────────
 const PEOPLE = [
-  { at: [-0.94, -1.42], turn: 0.28, tone: ROLE.doctor, lean: 0.5 }, // at the head
+  { at: [-1.03, -1.42], turn: 0.28, tone: ROLE.doctor, lean: 0.5 }, // at the head
   { at: [0.92, -1.52], turn: -0.28, tone: ROLE.nurse, lean: 0.5 }, // across from them
   { at: [-3.0, -1.0], turn: -1.57, tone: ROLE.nurse, lean: 0.15 }, // at the counter
   { at: [2.65, -0.62], turn: 0.05, tone: ROLE.doctor, lean: 0.05 }, // at the trolley
@@ -190,7 +190,7 @@ const from_ = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), y, s
 const COUNTER = { x: -3.98, y: 0.68, z: -1.0 };
 const TRAY = [COUNTER.x + 0.2, COUNTER.y + 0.05, COUNTER.z + 0.05];
 /** Where the child's face is, and where each lays their hands (left, right). */
-const FACE = [-0.34, 1.17, -0.14];
+const FACE = [-0.32, 1.23, -0.13]; // (on the child as it is since 2026-12-28, its head is larger)
 const TOUCH = [
   [[-0.72, 1.42, -0.3], [-0.24, 1.3, -0.3]], // round the balloon, and the cup on the face
   [[0.42, 1.18, -0.36], [0.1, 1.24, -0.16]],

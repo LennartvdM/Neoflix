@@ -436,27 +436,90 @@ export function person({ tone = ROLE.other, size = 1, hair: locks = null, bun = 
   return g.look().hands();
 }
 
-/** A small child, wrapped, on its back along x, head to the left. `.breathe(k)`. */
+/** How wide the cloth round a child is, from its shoulders (0) to its feet (1). */
+const CLOTH = [[0, 0], [0.012, 0.09], [0.09, 0.178], [0.27, 0.218], [0.5, 0.21], [0.72, 0.182], [0.88, 0.15], [0.965, 0.1], [0.993, 0.045], [1, 0]];
+const LONG = 0.7;
+/** A point of that cloth: `u` along it, `v` round it, `out` further out. It lies a little flat on what is under it. */
+const cloth = (() => {
+  const line = new THREE.CatmullRomCurve3(CLOTH.map(([x, y]) => new THREE.Vector3(x, y, 0))).getPoints(400);
+  const wide = (x) => {
+    const n = line.findIndex((q) => q.x >= x);
+    if (n < 1) return 0;
+    const [a, b] = [line[n - 1], line[n]];
+    return Math.max(a.y + ((b.y - a.y) * (x - a.x)) / Math.max(b.x - a.x, 1e-6), 0);
+  };
+  return (u, v, out = 0) => {
+    const x = (1 - Math.cos(u * Math.PI)) / 2; // (closer together at both ends, where it is round)
+    const r = wide(x) + out * Math.min(1, wide(x) * 14);
+    const y = Math.sin(v * Math.PI * 2) * r;
+    return [x * LONG, y < 0 ? y * 0.82 : y, Math.cos(v * Math.PI * 2) * r * 1.06];
+  };
+})();
+/** Where the one side comes to lie over the other: from a shoulder, across, to the feet. */
+const folds = (u) => 0.06 + 0.36 * Math.max(0, 1 - u * 1.12);
+function clothGeometry(from, to, out, [nu, nv] = [40, 44]) {
+  const [at, index] = [[], []];
+  for (let i = 0; i <= nu; i += 1) for (let j = 0; j <= nv; j += 1) at.push(...cloth(i / nu, mix(from(i / nu), to, j / nv), out));
+  for (let i = 0; i < nu; i += 1) {
+    for (let j = 0; j < nv; j += 1) {
+      const a = i * (nv + 1) + j;
+      index.push(a, a + nv + 1, a + 1, a + 1, a + nv + 1, a + nv + 2);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+  g.setIndex(index);
+  g.computeVertexNormals();
+  return g;
+}
+
+/**
+ * A small child on its back along x, head to the left. `.breathe(k)`.
+ * Until 2026-12-28 it was a pill with a ball before it; the owner: "it feels like a weird sausage compared to the rest". Out of four
+ * the owner took "the swaddled one": a head as large as theirs are, a hat with a knot, and wrapped, the one side of the cloth over the other.
+ * No face and no hands: "very abstract, and abstract lowers the stakes".
+ */
 export function infant({ size = 1 } = {}) {
   const g = new THREE.Group();
-  const wrap = pill(0.2, 0.42, clay(INK.porcelain));
-  wrap.rotation.z = Math.PI / 2;
-  wrap.scale.set(1, 1, 0.92);
-  wrap.position.set(0.16, 0.2, 0);
-  const head = ball(0.18, clay('#ffffff'));
-  head.position.set(-0.34, 0.21, 0);
-  const cap = mesh(new THREE.SphereGeometry(0.187, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.42), clay(INK.mint));
-  cap.position.copy(head.position);
-  cap.rotation.z = Math.PI / 2;
+  const [stuff, skin, wool] = [clay(INK.porcelain), clay('#ffffff'), clay(INK.mint)];
+  const wrap = new THREE.Group();
+  wrap.material = stuff; // (what it is wrapped in can be another colour: cot.js, headcam.js, shown.js)
+  const under = mesh(shape('cloth', () => clothGeometry(() => 0, 1, 0)), stuff);
+  const over = mesh(shape('cloth over', () => clothGeometry(folds, 0.8, 0.022)), stuff);
+  const seam = mesh(shape('cloth seam', () => new THREE.TubeGeometry(
+    new THREE.CatmullRomCurve3(Array.from({ length: 24 }, (_, i) => { const u = 0.05 + (i / 23) * 0.9; return v3(...cloth(u, folds(u), 0.024)); })), 60, 0.017, 10
+  )), wool);
+  wrap.add(under, over, seam);
+  wrap.position.set(-0.16, 0.19, 0);
+
+  // Its head, as everybody's: the crown up, the front along +z. And then lying: the crown to the left, the front up.
+  const R = 0.25;
+  const lies = new THREE.Group();
+  lies.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(v3(0, 0, -1), v3(-1, 0, 0), v3(0, 1, 0)));
+  lies.position.set(-0.31, R, 0);
+  const head = ball(R, skin);
+  const cap = new THREE.Group(); // a little hat with its edge turned up, higher before than behind
+  const dome = mesh(shape('hat', () => new THREE.SphereGeometry(R * 1.05, 40, 24, 0, Math.PI * 2, 0, Math.PI * 0.46)), wool);
+  const edge = mesh(shape('hat edge', () => new THREE.TorusGeometry(R * 1.035, R * 0.085, 14, 48)), wool);
+  edge.rotation.x = Math.PI / 2;
+  edge.position.y = R * 0.13;
+  edge.scale.z = 1.25;
+  const knot = ball(R * 0.2, wool);
+  knot.position.y = R * 1.13;
+  knot.scale.y = 0.85;
+  cap.add(dome, edge, knot);
+  cap.rotation.x = -0.52;
+  lies.add(head, cap);
+
   const heart = ball(0.13, glow(INK.mint, 0.9));
-  heart.position.set(0.02, 0.3, 0);
-  [wrap, head].forEach((o) => lined(o, cap.material)); // the colour of its cap, as everybody (outline.js)
-  lined(cap, cap.material, ON.cap);
-  g.add(wrap, head, cap, heart);
+  heart.position.set(0.1, 0.33, 0);
+  [under, over, head].forEach((o) => lined(o, wool)); // the colour of its hat, as everybody (outline.js)
+  [dome, edge, knot].forEach((o) => lined(o, wool, ON.cap));
+  g.add(wrap, lies, heart);
   g.scale.setScalar(size);
   g.parts = { wrap, head, cap, heart };
   g.breathe = (k) => {
-    wrap.scale.set(1 + 0.07 * k, 1, 0.92 + 0.08 * k);
+    wrap.scale.set(1, 1 + 0.07 * k, 1 + 0.05 * k);
     heart.scale.setScalar(0.75 + 0.35 * k);
     heart.material.emissiveIntensity = 0.35 + 0.7 * k;
     return g;
