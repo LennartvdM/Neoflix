@@ -3,10 +3,10 @@
  * one of their own, asked for as soon as a page is. Until they are here a figure's place is kept, so that nothing one reads jumps.
  */
 import React, { useEffect, useReducer, useRef, useState } from 'react';
-import { GLANCE, figureAt } from './where.js';
+import { GLANCE, figureAt, sheetMark } from './where.js';
 import './figures.css';
 
-export { GLANCE, figureAt };
+export { GLANCE, figureAt, sheetMark };
 let drawn = null;
 const coming = import('./all.jsx').then((all) => { drawn = all.default; });
 

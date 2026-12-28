@@ -52,7 +52,7 @@ export const GLANCES = {
     <><Ask x={17} /><On x={43} /><Paper x={70} tick /></>,
   ],
   'the-familys-say': [
-    <><Screen x={29}><g transform="translate(0 4)"><Head x={-9} y={0} k={0.32} as="other" /><Head x={9} y={0} k={0.32} as="guide" /></g></Screen><On x={68} /><Ask x={94} /></>,
+    <><Screen x={29}><g transform="translate(0 4)"><Head x={-9} y={0} k={0.32} as="parent" /><Head x={9} y={0} k={0.32} as="partner" /></g></Screen><On x={68} /><Ask x={94} /></>,
     <Paper x={16} />,
     <><path d="M6 42 V8 H34 V42 M2 42 H40" {...line} stroke={L} strokeWidth="2" /><circle cx="28" cy="26" r="1.8" fill={L} /><On x={54} /><Paper x={82} tick /></>,
     <><Paper x={16} tick /></>,
@@ -64,10 +64,10 @@ export const GLANCES = {
     <Kept share={1} />,
   ],
   'the-family-sees-it': [
-    <><Heads of={['other', 'guide']} gap={21} /><On x={58} /><Screen x={95} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
-    <><Heads of={['other', 'guide', 'nurse']} gap={21} /><Screen x={101} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
-    <><Heads of={['other', 'guide']} gap={21} /><Screen x={92} y={24} off /></>,
-    <><Heads of={['other', 'guide']} gap={21} /><Screen x={92} y={24} off /></>,
+    <><Heads of={['parent', 'partner']} gap={21} /><On x={58} /><Screen x={95} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
+    <><Heads of={['parent', 'partner', 'nurse']} gap={21} /><Screen x={101} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
+    <><Heads of={['parent', 'partner']} gap={21} /><Screen x={92} y={24} off /></>,
+    <><Heads of={['parent', 'partner']} gap={21} /><Screen x={92} y={24} off /></>,
   ],
   'what-changed': [
     <><rect x="3" y="18" width="32" height="22" rx="4" fill="#74bcc6" stroke={TEAL} strokeWidth="1.7" /><path d="M12 18 v-8 a3 3 0 0 1 6 0 v-2 a3 3 0 0 1 6 0 v10" fill="#fff" stroke={L} strokeWidth="1.5" /><Ask x={59} says="told" /><path d="M94 12 v24 M106 12 v24" {...line} stroke={BLUE} strokeWidth="6" /></>,
@@ -80,6 +80,36 @@ export function Glance({ part }) {
   const it = GLANCES[part.slug]?.[part.u];
   return it ? <svg viewBox="0 0 120 46" aria-hidden="true">{it}</svg> : <span />;
 }
+
+/** The sheets, part by part: 84 by 46. */
+export const MARKS = {
+  overview: [
+    <><Ask x={18} /><Cam x={62} /></>,
+    <><Heads of={['doctor', 'guide']} gap={19} x={12} /><Laptop x={62} /></>,
+    <><Screen x={42} y={17} /><Heads x={20} y={38} of={['doctor', 'nurse', 'doctor']} gap={22} /></>,
+    <><Paper x={20} tick /><path d="M74 25 a13 13 0 1 1 -5 -10 m0 -7 v8 h-8" {...line} stroke={BLUE} strokeWidth="2.4" /></>,
+  ],
+  proposal: [
+    <><Cam x={16} /><Heads x={46} gap={22} of={['doctor', 'nurse']} /></>,
+    <><Ask x={18} /><On x={44} /><Heads x={70} of={['nurse']} /></>,
+    <><circle cx="60" cy="24" r="17" fill="#fff" stroke={L} strokeWidth="2" /><path d="M60 24 V13 M60 24 h8" {...line} stroke={BLUE} strokeWidth="2.6" /></>,
+    <><Paper x={60} /><path d="M70 40 l10 -12" {...line} stroke={BLUE} strokeWidth="4" /></>,
+    <><Laptop x={26} /><Lock x={68} /></>,
+  ],
+  chair: [
+    <><Heads of={['guide', 'doctor']} gap={19} x={12} /><Laptop x={62} /></>,
+    <><Head x={24} y={27} k={0.5} as="guide" look={0.7} /><Ask x={58} y={20} says="told" /></>,
+    <><Ask x={26} /><Ask x={62} y={20} says="told" /></>,
+    <><circle cx="60" cy="24" r="17" fill="#fff" stroke={L} strokeWidth="2" /><path d="M60 24 V7 A17 17 0 0 0 45.3 15.5 Z" fill="#8fd3d8" /><path d="M60 24 V10" {...line} stroke={TEAL} strokeWidth="2.6" /></>,
+  ],
+  'first-look': [
+    <><Screen x={52}><path d="M-5 -8 L9 0 L-5 8 Z" fill={BLUE} /></Screen></>,
+    <><Screen x={50} off><Head x={34} y={2} k={0.42} as="nurse" look={-0.7} /></Screen></>,
+    <><Head x={24} y={27} k={0.5} as="doctor" look={0.7} /><Ask x={58} y={20} /></>,
+    <><Ask x={26} /><Ask x={62} says="yes" /></>,
+  ],
+};
+export const Mark = ({ part }) => <svg viewBox="0 0 84 46" aria-hidden="true">{MARKS[part.sheet]?.[part.n]}</svg>;
 
 const Icon = ({ children }) => <svg viewBox="0 0 90 64" aria-hidden="true">{children}</svg>;
 const FIELDS = {
@@ -94,3 +124,28 @@ const FIELDS = {
 export function Fields({ part, line: say }) {
   return <ul>{part.rows.map(([field, what, study]) => <li key={field}>{FIELDS[field]}<div><h3>{field}</h3><p>{say(what)} <small>({study})</small></p></div></li>)}</ul>;
 }
+
+/** Rows with something small in front: what it is about, and what one does. */
+const Rows = ({ part, say, pictures }) => (
+  <div className="nfg-card"><dl>{part.rows.map(([what, does, more]) => <div key={what}><svg viewBox="0 0 84 46" aria-hidden="true">{pictures[what]}</svg><dt>{what}</dt><dd>{say(does)}</dd>{more ? <dd className="more">{say(more)}</dd> : null}</div>)}</dl></div>
+);
+const Clock = ({ x, y = 24 }) => <><circle cx={x} cy={y} r="16" fill="#fff" stroke={L} strokeWidth="2" /><path d={`M${x} ${y} v-10 M${x} ${y} h8`} {...line} stroke={BLUE} strokeWidth="2.6" /></>;
+const DECIDE = {
+  Assessment: <><Paper x={18} /><path d="M46 14 l20 20 M66 14 l-20 20" {...line} stroke={L} strokeWidth="3" /></>,
+  Time: <><Clock x={20} /><Heads x={52} gap={20} of={['doctor', 'nurse']} /></>,
+  'Patients and families': <><Heads x={14} gap={20} of={['parent', 'partner']} /><Ask x={64} /></>,
+  Storage: <><Laptop x={25} /><Lock x={66} /></>,
+  'An incident': <><Screen x={29}><path d="M-5 -8 L9 0 L-5 8 Z" fill={BLUE} /></Screen><Ask x={71} /></>,
+  'Follow-up': <><Paper x={18} tick /><On x={42} /><Head x={66} y={25} k={0.46} as="nurse" /></>,
+};
+const RAN = {
+  'People forgot to record': <><Cam x={18} /><Ask x={56} says="told" /></>,
+  'It wasn’t clear what would happen to a recording': <><Cam x={18} /><On x={43} /><Ask x={66} /></>,
+  'Some people were nervous about being recorded': <><Heads x={12} gap={19} of={['nurse', 'doctor', 'nurse']} /></>,
+  'You couldn’t hear what was said': <g transform="translate(24 24)" {...line} stroke="#6c7aa8" strokeWidth="2.4"><rect x="-6" y="-18" width="12" height="20" rx="6" fill="#dbe4f6" /><path d="M-12 -4 a12 11 0 0 0 24 0 M0 8 v8" /><path d="M22 -12 q6 8 0 16 M30 -17 q10 13 0 26" stroke={BLUE} /></g>,
+  'It’s a lot of work for one chair': <><Clock x={20} /><Heads x={50} gap={19} of={['doctor', 'nurse']} /></>,
+  'Not everybody can come': <><Head x={16} y={25} k={0.46} as="doctor" look={0.7} /><Laptop x={54} /></>,
+  'What comes out of it has to reach everybody': <><Paper x={18} /><On x={42} /><Heads x={62} gap={16} of={['nurse', 'doctor']} /></>,
+};
+export const Decide = ({ part, line: say }) => <Rows part={part} say={say} pictures={DECIDE} />;
+export const RanInto = ({ part, line: say }) => <Rows part={part} say={say} pictures={RAN} />;

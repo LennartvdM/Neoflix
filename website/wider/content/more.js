@@ -133,6 +133,14 @@ export const MORE = {
     },
     {
       kind: 'table', name: 'What people said afterwards',
+      tells: [
+        { at: 'Everybody who came', text: 'In those nine months there were eighteen sessions in Leiden. {all: Each head} is one time that somebody came, 297 altogether. Afterwards they were asked how it had been.' },
+        { at: 'The ones who filled in a form', text: 'They could do that without their name, and time was taken for it. Even so, {none: about four in ten} left without filling one in, and what they thought isn’t known.\n\nThat leaves {forms: 179 forms}: 72 by medical staff, 104 by nurses, and three by students or researchers.' },
+        { at: 'Did it feel safe?', text: 'Nearly everybody who filled one in had {safe: felt safe enough to voice their opinion}: 173 of the 179. {not: Six} hadn’t, or weren’t sure. That’s few, but it’s good to know that they were there.' },
+        { at: 'Was there room to speak?', text: '169 thought that they’d had {speak: enough opportunity to speak}, and 170 that {rules: the rules for feedback} had been used sufficiently.' },
+        { at: 'And does it make care better?', text: '{better: 161 thought so}. {not: Eighteen} didn’t, or weren’t sure, which makes it the question with the most doubt. It’s also only what they expected: whether patients are better off is [another matter](/questions/does-it-work).' },
+        { at: 'And on your own ward', text: 'Take {moment: a moment for it} while everybody is still in the room. Leiden {code: shows a QR code} at the end, and lets people fill it in there and then.\n\nIf somebody gives a low score for safety, bring it up with the group before the next session. [The questions](/sheets/afterwards) are further down this page, to print.' },
+      ],
       heads: ['After a session in Leiden', 'Agreed, or agreed strongly'],
       rows: [
         ['I felt safe enough to voice my opinion', '173 of 179'],

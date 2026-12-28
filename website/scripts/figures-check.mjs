@@ -6,7 +6,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
-import { WHERE, keyOf } from '../wider/figures/where.js';
+import { SHEETS } from '../wider/content/sheets.js';
+import { MARKED, WHERE, keyOf } from '../wider/figures/where.js';
 
 const wrong = [];
 let count = 0;
@@ -26,6 +27,7 @@ for (const [slug, at] of Object.entries(WHERE)) {
     for (const words of it.holds || []) if (!says.some((text) => text.includes(words))) no(`the page no longer says “${words}”, and the figure is drawn after it`);
   }
 }
+for (const [sheet, n] of Object.entries(MARKED)) if (SHEETS[sheet]?.parts.length !== n) wrong.push(`the sheet ${sheet} has ${SHEETS[sheet]?.parts.length ?? 'no'} parts, and marks for ${n} (where.js, MARKED; glance.jsx, MARKS)`);
 /** Red well over blue, or nearly black. */
 for (const file of readdirSync(here).filter((f) => /\.(css|jsx?)$/.test(f))) {
   for (const [hex] of readFileSync(new URL(file, here), 'utf8').matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {
