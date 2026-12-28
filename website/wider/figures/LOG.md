@@ -55,11 +55,17 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 30 · On the day, through the camera (2026-12-28)
+
+- **What do you record?: one looks through the camera all the way** (`onday.jsx`), and again not a word is changed. Somebody's head is right in front of it until the text says to check that; at "nobody pressed the button in time"
+  there is hardly anything to see and the recording begins late; whoever comes running comes into the picture; and at the end the camera is a phone on a stand.
+- What is hidden still has a place, and `travelling-pages.mjs` measures that. Something that leaves the picture leaves on the left, on the side of the text, where it belongs anyway.
+
 ### 29 · Who sees it first?, with the recording as what one looks at (2026-12-28)
 
 - **The walk there is drawn again, with not a word changed** (`first.jsx`). It was the row of people in the room once more; now it is one recording, large, with three who have their backs to us. It is off as long as one tells
   what one remembers (and each remembers something else), it gets small when the text is about the room round it, it falls apart into pieces of which the first and the last go, and it isn't there any more when one says no.
-- Learned: ask what the text is about, and make that the large thing. In five of the six walks that wasn't the people. On the day (the camera) and How long do you keep it? (time) could go the same way.
+- Learned: ask what the text is about, and make that the large thing. In five of the six walks that wasn't the people. On the day (the camera) could go the same way. How long do you keep it? has it already: there it is time.
 
 ### 28 · Read from top to bottom (2026-12-28)
 
