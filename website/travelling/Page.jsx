@@ -26,6 +26,7 @@ import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/c
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
+import Figure, { figureAt } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
@@ -179,22 +180,43 @@ function Drawings({ more, children }) {
 }
 
 /** What a place has more than its answer. Every kind is material, not more prose: something to compare, to do, to check. */
-function More({ part, id, does, count = 0 }) {
+function More({ part, id, does, slug, count = 0 }) {
+  // A figure of the illustration session's (wider/figures/where.js): before or after the part, or in its place, with the part's own words folded under it.
+  const figure = figureAt(slug, part);
+  if (figure?.how === 'instead') {
+    const { name, note, from, ...rest } = part;
+    return (
+      <section className="nfg-part">
+        {name ? <h2 id={id}>{name}</h2> : null}
+        <Figure {...figure} part={part} line={(text) => <Line text={text} does={does} />} />
+        {figure.whole ? null : <details className="nfg-words"><summary>{figure.words}</summary><Part part={{ ...rest, label: name, draw: null }} does={does} count={count} /></details>}
+        {figure.foot === false ? null : <Foot note={note} from={from} does={does} />}
+      </section>
+    );
+  }
+  if (figure) return <>{figure.how === 'before' ? <Figure {...figure} part={part} /> : null}<Told part={part} id={id} does={does} count={count} />{figure.how === 'after' ? <Figure {...figure} part={part} /> : null}</>;
+  return <Told part={part} id={id} does={does} count={count} />;
+}
+function Told({ part, id, does, count }) {
   // (A drawing stands beside a few lines, and between the name and the body of a table or a list.)
   if (!part.draw || !BESIDE.includes(part.kind)) return <Part part={part} id={id} does={does} count={count} />;
   return <div className={`trv-pg__drawn ${part.kind}`}><Part part={{ ...part, draw: null }} id={id} does={does} count={count} /><Drawing draw={part.draw} /></div>;
+}
+/** Under a part: what to bear in mind, and where it is from. */
+function Foot({ note, from, does }) {
+  return note || from ? <p className="trv-pg__small">{note ? <><Line text={note} does={does} />{' '}</> : null}{from ? <span className="trv-pg__from">From: <Froms names={from} does={does} />.</span> : null}</p> : null;
 }
 const BESIDE = ['history', 'text', 'passage', 'dialogue'];
 function Part({ part, id, does, count }) {
   const asks = useContext(Playing).q != null;
   const { kind, name, note } = part;
   const head = <>{name ? <h2 id={id}>{name}</h2> : null}{part.draw ? <Drawing draw={part.draw} /> : null}</>;
-  const foot = note || part.from ? <p className="trv-pg__small">{note ? <><Line text={note} does={does} />{' '}</> : null}{part.from ? <span className="trv-pg__from">From: <Froms names={part.from} does={does} />.</span> : null}</p> : null;
+  const foot = <Foot note={note} from={part.from} does={does} />;
   if (kind === 'table') {
     return (
       <section className="trv-pg__table">
         {head}
-        <div role="region" aria-label={name} tabIndex={0}>
+        <div role="region" aria-label={name || part.label} tabIndex={0}>
           <table>
             <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h}</th>)}</tr></thead>
             <tbody>{part.rows.map((row) => <tr key={row[0]}>{row.map((cell, n) => (n ? <td key={part.heads[n]} data-head={part.heads[n]}><Line text={cell} does={does} /></td> : <th key="0" scope="row">{asks && unitOf(cell) >= 0 ? <UnitName u={unitOf(cell)} does={does}>{cell}</UnitName> : cell}</th>))}</tr>)}</tbody>
@@ -377,9 +399,10 @@ function Place({ slug, does, floats, goes, host, on }) {
         {floats ? <Loose does={does} goes={goes} host={host}>{outline ? <Outline outline={outline} side /> : aside}</Loose> : <aside className="trv-pg__aside">{aside}</aside>}
         {outline && !floats ? <Outline outline={outline} /> : null}
         <div className="trv-pg__main">
+          <Figure {...figureAt(slug, 'top')} />
           {home.q != null ? <Units q={home.q} does={does} /> : null}
           {moments ? <Moments moments={moments} /> : null}
-          <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} id={partId(n)} does={does} count={countBefore(more, n)} />)}</Drawings>
+          <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} />)}</Drawings>
           {sheets?.map((id) => <Sheet key={id} id={id} does={does} />)}
         </div>
       </article>

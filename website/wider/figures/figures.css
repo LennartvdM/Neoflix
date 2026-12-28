@@ -1,0 +1,106 @@
+/* The figures on the pages (wider/figures/). Every class starts with nfg. Ink, paper and letters are the page's (travelling.css).
+   They stand finished; only in a window where movement is all right do they begin a little earlier, once (`.in`: seen, Figure.jsx). */
+.nfg { --doctor: #5f76e6; --nurse: #1f9298; --other: #aebbdb; --none: #dfe6f4; min-width: 0; }
+.nfg svg { display: block; overflow: visible; }
+.nfg .nfg-card { border-radius: 16px; background: #fff; padding: 18px 20px; }
+.nfg :where(i, em) { font-style: normal; }
+.nfg b { font-weight: 600; color: var(--brand); }
+.trv-pg__main > .nfg-part > .trv-pg__small { margin-top: 10px; }
+.nfg-words { margin-top: 10px; font-size: 15px; }
+.nfg-words > summary { width: max-content; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); padding: 4px 0; }
+.nfg-words > summary:hover { color: var(--accent); }
+.nfg-words > section { margin-top: 8px; }
+
+/* What the marks are. */
+.nfg .nfg-key { display: flex; flex-wrap: wrap; gap: 4px 20px; max-width: none; margin-bottom: 12px; font-size: 14px; line-height: 1.4; color: var(--soft); }
+.nfg-key > span { display: inline-flex; align-items: center; gap: 7px; }
+.nfg-key svg { width: 16px; height: 16px; }
+.nfg-key i { width: 11px; height: 11px; border-radius: 3px; background: var(--c, #aebbdb); }
+
+/* Rows: a name, and the picture beside it. */
+.nfg-rows > div { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 6px 20px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-rows > div:last-child { padding-bottom: 0; }
+.nfg-rows dt { font: 500 17px/1.25 var(--display); color: var(--brand); }
+.nfg-rows dt small { display: block; margin-top: 3px; font: 14px/1.4 var(--text); color: var(--soft); }
+.nfg-rows dd > em { font-size: 15px; color: var(--ink); }
+.nfg-heads { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.nfg-heads small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--ink); }
+.nfg-heads__row { display: flex; flex-wrap: wrap; gap: 2px; }
+.nfg-heads__row svg { width: 27px; height: 27px; }
+.nfg-squares { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 11px); grid-auto-columns: 11px; gap: 3px; min-height: 25px; }
+.nfg-squares i, .nfg-key .nfg-square { border-radius: 3px; background: var(--other); }
+.nfg-squares .doctor { background: var(--doctor); }
+.nfg-squares .nurse { background: var(--nurse); }
+.nfg-squares .mixed { background: linear-gradient(135deg, var(--doctor) 50%, var(--nurse) 50%); }
+
+.nfg-others { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 20px; margin-top: 10px !important; padding-top: 12px !important; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-others dt { font: 500 17px/1.25 var(--display); color: var(--brand); }
+.nfg-others dd { margin-top: 2px; font-size: 15px; line-height: 1.45; }
+
+/* A row of bars that are all as long: everybody. */
+.nfg-bars dl { display: grid; gap: 9px; }
+.nfg-bars dl > div { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 4px 18px; align-items: center; }
+.nfg-bars dt { font-size: 16px; line-height: 1.35; }
+.nfg-bars dd { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 14px; align-items: center; }
+.nfg-bars dd > b { white-space: nowrap; font-size: 15px; }
+.nfg-bar { display: flex; gap: 2px; height: 14px; }
+.nfg-bar i { flex: none; width: calc(var(--w) * 100% - 2px); }
+.nfg-bar i:last-child { border-radius: 0 4px 4px 0; }
+.nfg-bars .agreed { background: var(--doctor); }
+.nfg-bars .not { background: #8b9ac2; }
+.nfg-bars .none { background: var(--none); }
+.nfg .nfg-ends { position: relative; max-width: none; height: 20px; margin: 7px 106px 0 348px; font-size: 14px; line-height: 1.4; color: var(--soft); }
+.nfg-ends span { position: absolute; left: 0; white-space: nowrap; }
+.nfg-ends span + span { left: auto !important; right: 0; }
+
+/* So many of so many. */
+.nfg-of { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px 26px; align-items: center; }
+.nfg-of p { font-size: 16px; line-height: 1.45; }
+.nfg-of p b { display: block; font: 500 38px/1.1 var(--display); letter-spacing: -0.02em; margin-bottom: 4px; }
+.nfg-of > div { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 2px; }
+.nfg-of svg { width: 100%; }
+
+/* What was said, by who said it. */
+.nfg-talk { max-width: 800px; }
+.nfg-talk dl { display: grid; gap: 7px; }
+.nfg-talk dl > div { display: grid; grid-template-columns: 86px minmax(0, max-content); gap: 0 12px; align-items: end; margin-right: 9%; }
+.nfg-talk dl > .right { grid-template-columns: minmax(0, max-content) 86px; justify-content: end; margin: 0 0 0 16%; }
+.nfg-talk dl > .right dt { order: 2; }
+.nfg-talk dt { white-space: nowrap; font: 600 12px/1.3 var(--text); color: var(--soft); text-align: center; }
+.nfg-talk dt svg { width: 48px; margin: 0 auto 2px; }
+.nfg-talk .again dt { visibility: hidden; height: 0; }
+.nfg-talk .again { margin-top: -4px; }
+.nfg-talk dd { position: relative; align-self: center; padding: 11px 16px 12px; border-radius: 18px; background: #fff; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.nfg-talk dl > div:not(.again) dd::before { content: ''; position: absolute; bottom: 20px; left: -7px; width: 16px; height: 16px; border-radius: 0 0 0 4px; background: inherit; rotate: 45deg; }
+.nfg-talk dl > .right:not(.again) dd::before { left: auto; right: -7px; }
+.nfg-talk .right dd { background: #e4eafd; }
+.nfg-talk .chair dd { background: var(--brand); color: #fff; }
+.nfg-talk > .trv-pg__small { margin-top: 12px; }
+
+@container (max-width: 560px) {
+  .nfg-rows > div, .nfg-of, .nfg-bars dl > div { grid-template-columns: minmax(0, 1fr); }
+  .nfg .nfg-card { padding: 16px; }
+  .nfg-heads__row svg { width: 23px; height: 23px; }
+  .nfg-squares { grid-auto-columns: 9px; grid-template-rows: repeat(3, 9px); }
+  .nfg-of > div { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+  .nfg-bars dd { grid-template-columns: minmax(0, 1fr) 80px; gap: 8px; }
+  .nfg-talk dl > div, .nfg-talk dl > .right { margin-inline: 0; grid-template-columns: 52px minmax(0, max-content); gap: 0 10px; }
+  .nfg-talk dl > .right { grid-template-columns: minmax(0, max-content) 52px; }
+  .nfg-talk dt { white-space: normal; }
+  .nfg-talk dt svg { width: 42px; }
+  .nfg .nfg-ends { margin: 7px 88px 0 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .nfg :is(.nfg-heads__row svg, .nfg-squares i, .nfg-of div > svg) { transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.25s; transition-delay: calc(var(--n) * var(--each, 28ms)); }
+  .nfg-of { --each: 7ms; }
+  .nfg-squares { --each: 14ms; }
+  .nfg:not(.in) :is(.nfg-heads__row svg, .nfg-squares i, .nfg-of div > svg) { transform: translateY(8px) scale(0.6); opacity: 0; }
+  .nfg-bar { transition: clip-path 0.9s cubic-bezier(0.3, 0.8, 0.2, 1); clip-path: inset(0); }
+  .nfg:not(.in) .nfg-bar { clip-path: inset(0 100% 0 0); }
+}
+@media print {
+  .nfg .nfg-card { padding: 10px 0; break-inside: avoid; }
+  .nfg *, .nfg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .nfg-words { display: none; }
+  .nfg-talk dl > div { break-inside: avoid; }
+}
