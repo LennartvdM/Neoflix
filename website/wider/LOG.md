@@ -34,7 +34,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ### 74 · Finding what was added
 
 Looked up the studies of the last rounds in a visitor's words. *Proof*, *barriers*, *Monash* and *low resource* found nothing; they do now. *Camera* led first to "The camera itself", which is
-about people working differently because they know they're recorded: it's called that now. And "If somebody says no" stands straight after asking, before the studies. **Kept.**
+about people working differently because they know they're recorded: it's called that now. *Which camera do we need?*, one of the four questions under the empty field, went there too, and leads to "What do you record?" now. And "If somebody says no" stands straight after asking, before the studies. **Kept.**
 
 ### 73 · A hospital that isn't academic
 

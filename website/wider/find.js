@@ -18,7 +18,7 @@ const ALSO = [
 ];
 /** What a page is about, where its title and its text don't say so in the words somebody would type. */
 const ABOUT = {
-  'we-debrief': 'debriefing', 'being-recorded': 'nervous camera refuse filmed colleagues', 'a-mistake': 'legal court incident error complication lawyer', 'does-it-work': 'evidence effect results outcomes research',
+  'we-debrief': 'debriefing', 'being-recorded': 'nervous refuse filmed colleagues', 'a-mistake': 'legal court incident error complication lawyer', 'does-it-work': 'evidence effect results outcomes research',
   'what-it-costs': 'cost price money time hours budget', 'a-session': 'meeting film example', 'two-units': 'vienna network multicentre', elsewhere: 'surgery trauma adults other specialties',
   'like-ours': 'leiden vienna philadelphia melbourne compare tanzania africa low resource', 'what-is-recorded': 'camera equipment gopro glasses phone sound microphone settings', 'the-first-look': 'preview', 'the-room': 'safe safety feedback rules nurses doctors chair psychological',
   'the-staffs-say': 'consent staff permission refuse filmed colleagues', 'the-familys-say': 'consent parents family patients permission privacy refuse', 'kept-for': 'store storage delete keep access server usb watches video', 'the-family-sees-it': 'parents watch copy',
