@@ -21,6 +21,7 @@ Expected: that a page beside the film, which has no free strip, can have its pic
 
 - **On the day** and **How it goes in Melbourne**. *Kept*: the same height, and the longest stretch on both pages is gone. Somebody can now find the step about the server without reading.
 - Can the family see it too?: two parents and somebody of the team, before a recording of hands. *Kept*, and nothing in it moves: four of these children had died.
+- **Half an hour** was one drawing that scrolled sideways on a phone; the check caught it. Now it is built from boxes and fits any width. A drawing with letters in it does not shrink.
 - All figures on one sheet for the owner: `scripts/figures-sheet.mjs`, artifact 32abe60d-f4a4-4bea-847a-36083478fde3 (the only one; republish it there).
 
 

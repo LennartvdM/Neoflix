@@ -160,8 +160,16 @@
 
 /* Half an hour, to scale. */
 .nfg-half-hour h2 { font-size: 21px; margin-bottom: 6px; }
-.nfg-half-hour svg { width: 100%; height: auto; }
-.nfg-half-hour text { font: 19px var(--text); fill: var(--ink); } .nfg-half-hour .s { font-size: 17px; fill: var(--soft); }
+.nfg-half-hour p { max-width: none; }
+.nfg-half-hour .over { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 5px; padding-left: 10%; font-size: 15px; line-height: 1.35; }
+.nfg-half-hour .bar { position: relative; height: 34px; border-radius: 9px; background: #e4eafd; overflow: hidden; }
+.nfg-half-hour .bar i { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; }
+.nfg-half-hour .film { border-radius: 6px; background: var(--doctor); }
+.nfg-half-hour .film svg { width: 12px; }
+.nfg-half-hour .sum { background: #8fd3d8; }
+.nfg-half-hour .under { position: relative; height: 24px; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--soft); }
+.nfg-half-hour .under span { position: absolute; translate: -50%; white-space: nowrap; }
+.nfg-half-hour .under span:first-child { translate: 0; } .nfg-half-hour .under span:last-child { translate: -100%; }
 
 /* Asked three times: the way goes on, and each time there is a way out. */
 .nfg-thrice ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -257,7 +265,8 @@
   .nfg .nineteen { flex-wrap: wrap; }
   .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
-  .nfg-half-hour svg { min-width: 560px; } .nfg-half-hour .nfg-card { overflow-x: auto; }
+  .nfg-half-hour .over { padding-left: 0; font-size: 14px; }
+  .nfg-half-hour .under span:nth-child(6) { display: none; }
   :is(.nfg-day, .nfg-melbourne) li { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: start; } :is(.nfg-day, .nfg-melbourne) li > svg { width: 72px; }
   .nfg-who-sees dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-who-sees dt { grid-row: auto; }
   .nfg-views li { grid-template-columns: minmax(0, 1fr); padding: 0 0 6px; }
