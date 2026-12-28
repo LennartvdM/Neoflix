@@ -140,9 +140,16 @@ export const MORE = {
       from: ['Paper 4', 'Paper 6', 'units'],
     },
     {
+      kind: 'history', name: 'What had to be adjusted',
+      text: `In nine months the study group in Leiden wrote down 68 points about how the sessions themselves were going, more than half of them in the first three months. About a third were about safety, and a quarter about logistics.
+
+So the sessions changed along the way. They added a closing round, in which the chair repeats what was learned and people agree on what follows from it. The chairing went round among doctors and nurses who had been trained for it, partly to share out the two to three hours of preparation. A newsletter was started for those who couldn’t be there.`,
+      from: ['Paper 4'],
+    },
+    {
       kind: 'table', name: 'What people said afterwards',
       tells: [
-        { at: 'Everybody who came', text: 'In those nine months there were eighteen sessions in Leiden. {all: Each head} is one time that somebody came, 297 altogether. Afterwards they were asked how it had been.' },
+        { at: 'Everybody who came', text: 'In those nine months there were eighteen sessions in Leiden. {all: Each head} is one time that somebody came, 297 altogether.\n\nOf the 125 people who worked on the unit, 101 had been to at least one. Afterwards they were asked how it had been.' },
         { at: 'The ones who filled in a form', text: 'They could do that without their name, and time was taken for it. Even so, {none: about four in ten} left without filling one in, and what they thought isn’t known.\n\nThat leaves {forms: 179 forms}: 72 by medical staff, 104 by nurses, and three by students or researchers.' },
         { at: 'Did it feel safe?', text: 'Nearly everybody who filled one in had {safe: felt safe enough to voice their opinion}: 173 of the 179. {not: Six} hadn’t, or weren’t sure. That’s few, but it’s good to know that they were there.' },
         { at: 'Was there room to speak?', text: '169 thought that they’d had {speak: enough opportunity to speak}, and 170 that {rules: the rules for feedback} had been used sufficiently.' },
@@ -160,21 +167,9 @@ export const MORE = {
       from: ['Paper 4'],
     },
     {
-      kind: 'history', name: 'What had to be adjusted',
-      text: `In nine months the study group in Leiden wrote down 68 points about how the sessions themselves were going, more than half of them in the first three months. About a third were about safety, and a quarter about logistics.
-
-So the form changed along the way. They added a closing round, in which the chair repeats what was learned and people agree on what follows from it. The chairing went round among doctors and nurses who had been trained for it, partly to share out the two to three hours of preparation. A newsletter was started for those who couldn’t be there.`,
-      from: ['Paper 4'],
-    },
-    {
       kind: 'passage',
       text: 'Everyone in the room and on the video is smart, well-trained, trying their best, wants to improve, and everything in the session is confidential.',
       who: 'What everybody signs for in Melbourne', from: ['units'],
-    },
-    {
-      kind: 'number', figure: '101 of 125',
-      what: 'people working on the unit in Leiden had been to at least one session after nine months.',
-      from: ['Paper 4'],
     },
     {
       kind: 'history', name: 'What staff in Melbourne said',

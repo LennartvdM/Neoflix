@@ -24,7 +24,6 @@ export const WHERE = {
     'What had to be adjusted': beside('chair'),
     'What staff in Melbourne said': beside('behind'),
     'What people said afterwards': { figure: 'filled', how: 'instead', words: 'All of it in a table', high: 2700, holds: ['There were 297 attendances'] },
-    '101 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 },
   },
   'does-it-work': {
     'What we know so far': { figure: 'works', how: 'instead', words: 'In short', high: 3300, holds: ['42 births from 2012 and 2013, compared with 170 from 2016', 'from 196 to 144 seconds', 'Nineteen recordings from the first half of nine months', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'from 63 to 77 percent'] },
