@@ -44,7 +44,7 @@ This has no end point and nobody checks in on it. The owner gives a steer now an
 
 ## What holds (the owner's words and decisions, and what we learned)
 
-- **The look is the film's**: pale blue-grey ground, indigo and teal, soft outlines in a figure's own colour, white cards. **No warm colours, no black.** The characters have big round heads
+- **The look is the film's**: pale blue-grey ground, indigo and teal, soft outlines in a figure's own colour, white cards. **No warm colours except on footage (`film` on `Person`, `Head`, `Child`, `Bed`; `Recorded`; `real()` from `travelling/film/palette.js`), no black.** The characters have big round heads
   (cap, mask), **no faces**, small bodies, loose round hands. Leaning towards Work Chronicles without taking its style. Nothing cute for its own sake: "corporate whimsy", tasteful.
 - **For medical colleagues** with little time and some hesitation ("They're Roby or Dana from the pitt"). No startup bravado, no exclamation, no icons-in-circles slide deck. No brains, light
   bulbs, gears or other "cerebral" symbols. A caption is one plain line; the humour is in the picture, never in the caption.
@@ -129,6 +129,10 @@ What follows from it:
 - **It ends with the reader's own ward**: something one can do, that takes little, with where it comes from.
 - What isn't known is grey, or fades towards the edge, and the text says so.
 - For who only looks something up: the table stays, folded under it, and "On this page" leads there.
+
+Since 2026-12-28 (passed on by the story's session): the owner wants pictures to **take turns, left and right** of the text (`LEFT` in Page.jsx), so a new one has to work both ways, or gets `right: true` in `where.js`. On footage
+the people are **a cast as in Leiden**: mostly white, a few not, and never the one who is made fun of (`real('colleagueSkin')` is the one black colleague). **Parts keep their names**: the film will lead to them. The blur
+behind the words of a walk is judged per picture, the busier the more; that and the scroll-snap are the story's session's.
 
 The pattern is `Walk.jsx`; the first is **Who comes, and how often** on Who is in the room? (`comes.jsx`, its words are `tells` in `wider/content/more.js`). Not everything has to be a walk: a scene that riffs on one sentence is as good. A page
 gets one or two walks, for what matters most on it.

@@ -6,6 +6,8 @@ import { Begins } from './begins';
 import { Comes } from './comes';
 import { Compare } from './compare';
 import { CanSee } from './cansee';
+import { Settings } from './settings';
+import { ThisWeek } from './thisweek';
 import { Missed, Sound } from './gaps';
 import { Discomfort, Nine } from './consent';
 import { Attempt, Cords, Pemba, Stopped } from './counts';
@@ -85,6 +87,7 @@ export default {
   'ran-into': RanInto,
   road: Road,
   recorded: Recorded,
+  settings: Settings,
   sound: Sound,
   shared: Shared,
   speaks: Speaks,
@@ -95,6 +98,7 @@ export default {
   teach: Teach,
   'to-know': ToKnow,
   uses: Uses,
+  'this-week': ThisWeek,
   views: Views,
   watched: WatchedTogether,
   ways: Ways,

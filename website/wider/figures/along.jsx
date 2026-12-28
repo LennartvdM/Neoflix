@@ -9,6 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LINKS, paragraphs } from '../content/places.js';
 import { Person } from './people';
 import { Folk, Says, Screen, Sheet } from './props';
+import { edge, real } from '../../travelling/film/palette.js';
 
 const [W, H, FRONT, BACK] = [620, 206, 194, 142];
 const clock = (at) => `${Math.floor(at / 60)}:${String(at % 60).padStart(2, '0')}`;
@@ -21,7 +22,7 @@ const SCENES = [
   { back: <g transform="translate(310 52) scale(2)"><Screen x={0} y={0} /></g>, turned: ['chair', 'doctor', 'nurse', 'nurse', 'doctor', 'nurse', 'other'] },
   { people: [...behind(560), p('other', 96, FRONT, 520, 'says'), p('doctor', 524, FRONT, 96, 'says')] },
   // One thing large: the bend in the catheter they are talking about.
-  { back: <g><rect x="196" y="6" width="228" height="142" rx="12" className="screen" /><path d="M196 40 C262 40 268 44 300 62 C330 79 322 108 352 118" className="tube" /><path d="M352 118 C372 124 396 122 424 122" className="tube thin" /><circle cx="318" cy="84" r="30" className="ring" /></g>, people: [p('chair', 60, FRONT, 300, 'says'), p('other', 146, FRONT, 520, 'says'), p('doctor', 540, FRONT, 146, 'says')] },
+  { back: <g><rect x="196" y="6" width="228" height="142" rx="12" className="screen" style={{ fill: real('wall') }} /><path d="M196 40 C262 40 268 44 300 62 C330 79 322 108 352 118" className="tube" style={{ stroke: edge('nurse', 0.8) }} /><path d="M352 118 C372 124 396 122 424 122" className="tube thin" style={{ stroke: edge('nurse', 0.8) }} /><circle cx="318" cy="84" r="30" className="ring" /></g>, people: [p('chair', 60, FRONT, 300, 'says'), p('other', 146, FRONT, 520, 'says'), p('doctor', 540, FRONT, 146, 'says')] },
   { people: [...behind(96), p('nurse', 96, FRONT, 520, 'says'), p('doctor', 524, FRONT, 96, 'says')] },
   { people: [p('nurse', 136, FRONT, 480, 'one'), p('chair', 292, FRONT, 136, 'says'), p('doctor', 470, FRONT, 292), p('nurse', 400, BACK, 136), p('other', 548, BACK, 136)], says: [[136, 'told'], [292, 'ask']] },
   { back: <Sheet x={196} y={76} />, people: [p('chair', 104, FRONT, 330, 'says'), p('nurse', 330, FRONT, 104, 'takes'), p('doctor', 404, FRONT, 104), p('nurse', 478, BACK + 20, 620), p('doctor', 552, FRONT, 700)], says: [[330, 'yes']] },

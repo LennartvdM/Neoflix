@@ -55,6 +55,30 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 47 · Who stands with it (2026-12-28)
+
+- "How the units arrange it" was one of the first figures: heads of 27 pixels in a table. Now each unit has its recording, and whoever sees it first stands with it; whoever comes after stands further back and slightly out of focus
+  (`sees.jsx`, drawn anew). Where a unit says nothing about the order, both are in focus.
+
+### 46 · Footage has its colours (2026-12-28)
+
+- The owner wants footage in warm, real colours and all the rest pale; the footage session did the screens, and I did what I had drawn on one by hand: the head in front of the camera, the mother behind the squares
+  (parents have their film colours in `people.jsx` now), the bend in the catheter. The six pictures of The equipment are what six cameras see, so they are footage from edge to edge. The monitor is a chart and stays blue.
+- White balance can be shown now: too blue, right, too dark (`settings.jsx`).
+- Pictures take turns left and right of the text (the owner). What stands under the text goes along, mirrored; looked at for every walk of mine.
+
+### 45 · What can wait is out of focus (2026-12-28)
+
+- "If your first one is this week" was a table of what has to be there and what can wait. It is one room now, as a camera sees it (`thisweek.jsx`): what has to be there is in focus, what can wait stands there as well, slightly out of it.
+  At one half of a row its things come into focus and the rest steps back, and the picture stays in the window as long as the rows do. The rows are as they were.
+
+### 44 · The last two lists (2026-12-28)
+
+- Thirteen sentences on the question pages were corrected against their sources (the story's session); my figures follow, nothing in them had to change besides what was done there.
+- The settings of the camera were five lines, and each is about what one sees: 720 in 1080, the same movement at thirty and at sixty, a frame that is locked, too light and too dark, a microphone on somebody (`settings.jsx`). The first two are to scale.
+- Beside What people asked in Toronto: a presentation, and three who have a question all the same.
+- Next, when the footage session's colours are here (d97e523): `film` for the head in `gaps.jsx`, the mother in `Known`, and `settings.jsx`; white balance can then really be shown.
+
 ### 43 · What parents see (2026-12-28)
 
 - After its walk, Can the family see it too? had a list and a small table. The table is about two kinds of recording that differ in what is on them, so now one sees the two, with its questions and answers under them (`cansee.jsx`).

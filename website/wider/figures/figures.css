@@ -273,15 +273,6 @@
 .nfg-melbourne b i { margin-right: 9px; color: var(--accent); }
 
 /* Who sees it, and after whom. */
-.nfg-who-sees dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 9px 26px; padding: 22px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-who-sees dl > div:first-child { padding-top: 0; border-top: 0; } .nfg-who-sees dl > div:last-child { padding-bottom: 0; }
-.nfg-who-sees dt { grid-row: 1 / 3; font: 500 17px/1.25 var(--display); color: var(--brand); }
-.nfg-who-sees .see { display: flex; gap: 6px 22px; align-items: flex-start; }
-.nfg-who-sees .see > span > span { display: flex; gap: 2px; } .nfg-who-sees .see > span svg { width: 27px; height: 27px; }
-.nfg-who-sees .on { width: 26px; margin-top: 4px; }
-.nfg-who-sees small { display: block; margin-top: 3px; font-size: 15px; line-height: 1.35; color: var(--ink); }
-.nfg-who-sees .asked { font-size: 14px; line-height: 1.45; color: var(--soft); } .nfg-who-sees .asked b { color: var(--soft); }
-.nfg-who-sees .asked b::after { content: ':'; }
 
 
 /* Beside a list that leaves room: a small scene (aside.jsx). Without that room it isn't there. */
@@ -320,7 +311,6 @@
   .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
   .nfg-melbourne li { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: start; } .nfg-melbourne li > svg { width: 72px; }
-  .nfg-who-sees dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-who-sees .see { flex-wrap: wrap; } .nfg-who-sees dt { grid-row: auto; }
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
   .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead svg { width: 28px; } .nfg-uses thead .who { display: none; } .nfg-uses tbody th { font-size: 14px; } .nfg-uses tbody .who { grid-column: 1 / -1; padding: 0 0 9px; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
   .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { grid-template-columns: 60px minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div > svg { width: 60px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { grid-column: 2; }
@@ -692,3 +682,31 @@
 .nfg-both h3 { margin-top: 20px; font: 500 18px/1.3 var(--display); color: var(--brand); }
 .nfg-both dl { display: grid; gap: 14px; margin: 14px 0 0; align-content: start; } .nfg-both dt { font-size: 14px; color: var(--soft); } .nfg-both dd { margin: 3px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink); }
 @container (max-width: 640px) { .nfg-both { display: block; } .nfg-both section { display: block; } .nfg-both section + section { margin-top: 40px; } }
+
+/* How to set the camera (settings.jsx). */
+.nfg .nfg-set-so { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 40px 34px; } .nfg .nfg-set-so li { padding: 0; break-inside: avoid; } .nfg .nfg-set-so li::before { content: none; }
+.nfg-set-so svg { display: block; width: 100%; max-width: 190px; height: auto; } .nfg-set-so p { margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.nfg-set-so text { font: 500 12px var(--text); fill: var(--soft); }
+.nfg-set-so .glass { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .less { fill: #fff; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .edge { fill: none; stroke: #8b9ac2; stroke-width: 1.8; }
+.nfg-set-so .corners { fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; } .nfg-set-so .lock { fill: var(--brand); } .nfg-set-so .shackle { fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; }
+@container (max-width: 640px) { .nfg .nfg-set-so { grid-template-columns: minmax(0, 1fr); gap: 26px; } .nfg-set-so li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; } .nfg-set-so p { margin-top: 0; } }
+
+/* A first session this week (thisweek.jsx): in focus is what has to be there. */
+.nfg-week { border-radius: 16px; background: #fff; overflow: clip; } .nfg-week > svg { display: block; width: 100%; height: auto; position: sticky; top: -6px; z-index: 1; background: #fff; } .nfg-week .ground { fill: #eef3fc; }
+.nfg-week > svg > g { transition: opacity 0.6s, filter 0.6s; } .nfg-week .far { opacity: 0.5; filter: blur(1.5px); }
+.nfg-week .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-week .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-week .half { fill: #cfd8fb; } .nfg-week .seal { fill: #8fa1f4; }
+.nfg-week .ink { fill: none; stroke: var(--doctor); stroke-width: 3.4; stroke-linecap: round; } .nfg-week .written { fill: none; stroke: #b9c8e4; stroke-width: 3; stroke-linecap: round; } .nfg-week .yes { fill: none; stroke: var(--nurse); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.nfg-week table { width: 100%; border-collapse: collapse; } .nfg-week :is(th, td) { padding: 17px 20px; text-align: left; vertical-align: top; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-week thead th { font: 600 12px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); } .nfg-week tbody th { width: 128px; font: 500 17px/1.25 var(--display); color: var(--brand); }
+.nfg-week td { width: 45%; font-size: 15.5px; line-height: 1.6; color: var(--ink); transition: background 0.4s; } .nfg-week td + td { width: auto; color: var(--soft); } .nfg-week td.on { background: rgba(95, 118, 230, 0.07); }
+@container (max-width: 640px) { .nfg-week :is(table, tbody, tr, th, td) { display: block; width: auto; } .nfg-week thead { display: none; } .nfg-week tr { padding: 18px 16px; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-week :is(tbody th, td, td + td) { width: auto; padding: 0; border: 0; } .nfg-week td { margin-top: 10px; } .nfg-week td::before { content: attr(data-head); display: block; font: 600 12px/1.6 var(--text); color: var(--teal); } }
+@media print { .nfg-week > svg { position: static; } }
+@media (prefers-reduced-motion: reduce) { .nfg-week > svg > g, .nfg-week td { transition: none; } }
+
+/* Who sees it first, unit by unit (sees.jsx). */
+.nfg .nfg-near-it { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; } .nfg .nfg-near-it li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 0 34px; align-items: center; padding: 0; border-radius: 16px; background: #fff; overflow: hidden; break-inside: avoid; } .nfg .nfg-near-it li::before { content: none; }
+.nfg-near-it svg { display: block; width: 100%; height: auto; align-self: end; } .nfg-near-it li > svg { -webkit-mask: linear-gradient(90deg, black 90%, transparent); mask: linear-gradient(90deg, black 90%, transparent); } .nfg-near-it .ground { fill: #eef3fc; } .nfg-near-it .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-near-it .foot { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.6; stroke-linejoin: round; }
+.nfg-near-it .after { opacity: 0.6; filter: blur(1.3px); }
+.nfg-near-it div { padding: 20px 24px 20px 0; } .nfg-near-it h3 { font: 500 18px/1.25 var(--display); color: var(--brand); } .nfg-near-it p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--ink); } .nfg-near-it p b { font-weight: 600; color: var(--brand); }
+.nfg-near-it .asked { font-size: 14px; color: var(--soft); } .nfg-near-it .asked span { font-weight: 600; } .nfg-near-it .asked span::after { content: ':'; }
+@container (max-width: 640px) { .nfg .nfg-near-it li { grid-template-columns: minmax(0, 1fr); } .nfg-near-it div { padding: 16px 18px 20px; } }

@@ -53,7 +53,7 @@ export const WHERE = {
     'From the recording to the session': { figure: 'first-look', how: 'instead', words: 'The five steps in short', high: 2800, holds: ['About fifteen minutes altogether, for a session of half an hour.'] },
     'Ruben looks back': talk(520),
     'Three more questions, and why': { figure: 'asks', how: 'instead', whole: true, high: 260 },
-    'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 560, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
+    'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 860, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
   },
   'the-family-sees-it': {
     'To agree on before you offer it': { ...beside('known'), holds: ['That anonymising isn’t watertight: somebody may still be recognised.'] },
@@ -101,6 +101,7 @@ export const WHERE = {
   },
   'a-session': {
     'Half an hour, from beginning to end': { figure: 'along', how: 'instead', words: 'The five moments in short', high: 5200 },
+    'If your first one is this week': { figure: 'this-week', how: 'instead', whole: true, high: 860, holds: ['A second camera, editing, better sound', 'Joining online', 'A complete guideline', 'Somebody who writes down what came out'] },
     'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 620 },
   },
   'the-staffs-say': {
@@ -109,6 +110,7 @@ export const WHERE = {
     'Asking three times, as in Leiden': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no.'] },
     'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
     'If somebody says no': beside('cover'),
+    'What people asked in Toronto': { ...beside('presented'), holds: ['Hardly anybody knew, although there had been several presentations.'] },
   },
   'the-familys-say': {
     'What the units ask': { figure: 'family-asked', how: 'instead', right: true, words: 'What is asked, in a table', high: 2300 },
@@ -125,6 +127,7 @@ export const WHERE = {
     },
     'On the day': { figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
+    Settings: { figure: 'settings', how: 'instead', whole: true, high: 420, holds: ['1080p if your storage allows it, and at least 720p.', 'Thirty frames a second, or sixty if you want to look closely at quick movements.'] },
     'What gets missed': { figure: 'missed', how: 'instead', whole: true, high: 420 },
     'The sound in Leiden': { figure: 'sound', how: 'instead', whole: true, high: 330 },
   },
