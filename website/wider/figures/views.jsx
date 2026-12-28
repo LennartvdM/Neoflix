@@ -3,6 +3,7 @@
  * isn't is the difference between them, so the pictures are of that and of nothing else.
  */
 import React from 'react';
+import { Child } from './child';
 import { Head, TONES } from './people';
 
 const L = '#8b9ac2';
@@ -14,7 +15,7 @@ const Above = ({ x, y, as, turn }) => (
     <circle cx="-12" cy="-22" r="5" {...HAND} stroke={TONES[as].line} /><circle cx="12" cy="-22" r="5" {...HAND} stroke={TONES[as].line} />
   </g>
 );
-const Baby = ({ x, y, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}><ellipse cx="14" rx="27" ry="13" fill="#fff" stroke={L} strokeWidth="1.8" /><circle cx="-21" r="11" fill="#fff" stroke={L} strokeWidth="1.8" /></g>;
+const Baby = ({ x, y, k = 1 }) => <Child x={x + 3} y={y} k={k * 1.18} />;
 /** From the side: somebody behind the bed. */
 const Behind = ({ x, y, k = 1, as, look }) => <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-22 44 q0 -26 22 -26 q22 0 22 26 z" fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head as={as} look={look} /></g>;
 const Bed = ({ x, y, w }) => <rect x={x - w / 2} y={y} width={w} height="9" rx="4.5" fill="#cfd9ee" stroke={L} strokeWidth="1.6" />;

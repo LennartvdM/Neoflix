@@ -6,7 +6,7 @@
 import React, { useId } from 'react';
 import { Person } from './people';
 import Walk from './Walk';
-import { Bed, Folk, Recording, Room, Says, Set } from './props';
+import { Bed, Folk, Near, Others, Rack, Recording, Room, Says, Set } from './props';
 
 const [FRONT, BACK] = [314, 262];
 const at = (as, is, x, y, look) => ({ as, is, x, y, look });
@@ -21,7 +21,6 @@ const STOPS = [
   { title: 'Your ward', frame: [236, 62, 88, 156], phone: true, people: [at('nurse', 'who', 130, FRONT, 280), at('parent', 'it', 430, FRONT, 280)] },
 ];
 const THINGS = ['camera', 'front', 'sound', 'start', 'timeout', 'server', 'phone', 'button'];
-const Server = () => <g transform="translate(440 206)"><rect x="-56" y="-108" width="112" height="196" rx="12" className="box" />{[-84, -52, -20].map((y) => <g key={y}><rect x="-42" y={y} width="84" height="22" rx="5" className="paper" /><circle cx="28" cy={y + 11} r="3.4" className="light" /></g>)}<path d="M-11 44 v-10 a11 11 0 0 1 22 0 v10" className="lock" /><rect x="-17" y="42" width="34" height="27" rx="5" className="locked" /></g>;
 
 function Day({ at: n, lit }) {
   const clip = useId();
@@ -36,6 +35,9 @@ function Day({ at: n, lit }) {
   const folk = [0, 1, 2, 3].map((k) => <Folk key={k} k={k} p={people[k]} at={n} lit={lit} things={THINGS} />);
   return (
     <Room title={now.title}>
+      {/* In the room itself, on this side of the camera. */}
+      <Near on={n === 1}><Others them={[['nurse', -236, 470, 2.6], ['doctor', -96, 500, 2.9]]} /></Near>
+      <Near on={n === 4}><g opacity="0.5"><Rack x={-276} y={236} k={1.5} /><Rack x={-94} y={236} k={1.5} /></g></Near>
       <clipPath id={clip}><rect x="40" y="62" width="480" height="264" rx="12" /></clipPath>
       <Set on={now.phone}><path d="M280 214 L256 330 M280 214 L304 330 M280 214 V318" className="leg" /></Set>
       <g data-is={now.phone ? 'phone' : 'camera'} className={`nfg-has nfg-sees${lit === 'camera' || lit === 'phone' ? ' lit' : ''}`}>
@@ -54,7 +56,7 @@ function Day({ at: n, lit }) {
         <g className={`nfg-runs${now.runs && !late ? ' on' : ''}`}><circle cx="62" cy="84" r="7" /><path d="M78 84 h34" /></g>
         <g data-is="sound" className={`nfg-level${lit === 'sound' ? ' lit' : ''}`}>{[9, 16, 24, 14, 20].map((h, k) => <rect key={k} x={458 + k * 10} y={96 - h} width="6" height={h} rx="3" style={{ '--n': k }} />)}</g>
       </Set>
-      <Set on={now.server} is="server" lit={lit}><Server /></Set>
+      <Set on={now.server} is="server" lit={lit}><Rack x={440} y={206} locked /></Set>
       <Set on={now.phone} is="phone" lit={lit}><path d="M272 138 v-8 a8 8 0 0 1 16 0 v8" className="lock" /><rect x="267" y="137" width="26" height="21" rx="4" className="locked" /></Set>
       <Recording x={taken ? 440 : 126} y={taken ? 168 : 176} k={0.9} on={n === 4} />
       {[0, 1, 2].map((k) => <Says key={k} x={people[k]?.x ?? 0} y={people[k]?.y ?? FRONT} says={says(k)} />)}

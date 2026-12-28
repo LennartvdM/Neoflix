@@ -1,7 +1,9 @@
 /** time.jsx — figures with time in them: how long a recording is kept, and how it grew in Leiden. */
 import React from 'react';
+import { Child } from './child';
 import { bare } from '../content/places.js';
-import { CAP, Dot } from './people';
+import { Dot } from './people';
+import { onHead } from './shape';
 
 /** In days, where a number is given at all. One scale, from 0: that is the point of it. */
 export const KEPT = { 'Philadelphia, University hospital': 28, 'Philadelphia, Children’s Hospital': 45, Melbourne: 7 * 365.25 };
@@ -36,12 +38,12 @@ const Screen = ({ whole }) => (
     {whole ? (
       <>
         <rect x="26" y="40" width="40" height="5" rx="2.5" fill="#b9c8e4" />
-        <ellipse cx="46" cy="36.5" rx="12" ry="4.5" fill="#fff" stroke="#8b9ac2" strokeWidth="1.3" /><circle cx="33" cy="35.5" r="4.5" fill="#fff" stroke="#8b9ac2" strokeWidth="1.3" />
-        {[['#8296f0', '#5f76e6', 17, 28], ['#86d3d9', '#1f9298', 46, 18], ['#8296f0', '#5f76e6', 75, 28]].map(([f, l, x, y]) => <g key={x}><path d={`M${x - 6} ${y + 20} q0 -12 6 -12 q6 0 6 12 z`} fill={f} stroke={l} strokeWidth="1.2" /><circle cx={x} cy={y} r="8" fill="#fbfcff" stroke={l} strokeWidth="1.2" /><path d={CAP} transform={`translate(${x} ${y}) scale(0.35)`} fill={f} stroke={l} strokeWidth="3.4" strokeLinejoin="round" /></g>)}
+        <Child x={45} y={35.5} k={0.44} />
+        {[['#8296f0', '#5f76e6', 17, 28], ['#86d3d9', '#1f9298', 46, 18], ['#8296f0', '#5f76e6', 75, 28]].map(([f, l, x, y]) => <g key={x}><path d={`M${x - 6} ${y + 20} q0 -12 6 -12 q6 0 6 12 z`} fill={f} stroke={l} strokeWidth="1.2" /><circle cx={x} cy={y} r="8" fill="#fbfcff" stroke={l} strokeWidth="1.2" /><path d={onHead('cap', x === 46 ? -0.3 : 0.4)} transform={`translate(${x} ${y}) scale(0.332)`} fill={f} stroke={l} strokeWidth="3.4" strokeLinejoin="round" /></g>)}
       </>
     ) : (
       <>
-        <ellipse cx="50" cy="33" rx="23" ry="10" fill="#fff" stroke="#8b9ac2" strokeWidth="1.5" /><circle cx="24" cy="31" r="9" fill="#fff" stroke="#8b9ac2" strokeWidth="1.5" />
+        <Child x={45} y={32} k={0.95} />
         {[[40, 17, '#5f76e6'], [63, 19, '#5f76e6'], [52, 48, '#1f9298']].map(([x, y, l]) => <circle key={x} cx={x} cy={y} r="6.5" fill="#fbfcff" stroke={l} strokeWidth="1.8" />)}
       </>
     )}

@@ -55,6 +55,49 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 41 · What stands under the text (2026-12-28)
+
+- The story's session made the frame in which the words stand in the picture, out of focus there. Under every text was the same window; now it can be what the text is at (`Near` in `props.jsx`, left of 0): the colleagues who don't
+  see the recording yet, large and from behind, who lean into focus at "the others"; two more in the room who hear that the camera is on; the server of the hospital, twice, because it is the same one.
+- Where a text comes down to the foot of the picture nobody stands under it: large heads behind a link made it hard to read. The servers are at half strength for the same reason.
+- The picture's own title is gone beside a text: it said the heading next to it once more. Above a text, on a phone, it is still there.
+
+### 40 · An ear (2026-12-28)
+
+- The owner: "Maybe a small round ident in the headpiece for the characters that have hair, to suggest ears and differentiate them from caps which also separates them from medical personnel". It is a bite out of the hairline in
+  `shape.js` (`ear`), on the head and not on the drawing, so it turns along. Seen from the front or from behind it became a splinter at the edge: only the ear that is turned to us is there, and hair is never seen from straight ahead.
+
+### 39 · Out of the card, a little (2026-12-28)
+
+- The owner: "assets are allowed to slightly protrude from the white squares. If tasteful, slight playfulness and such. But don't overdo it". Four places: who has never been to a session is half outside it, and then sits in it; who hides behind
+  the camera nearly hides out of the picture; the parents look over the edge of the card with their questions; the chair who asks stands half out of the card.
+- The walks wait for the new frame (the story's session is making picture and text overlap there).
+
+### 38 · The film's own picture on the screens (2026-12-28)
+
+- After the people, what they look at. On every screen there were two tubes and a pill, and on every bed a white blob; the picture everybody knows from the film is two mint gloves on blue sleeves from the corners, a child in its
+  cloth with a little hat, the colleague across, and the line of the monitor. `child.jsx` draws both, with the child's measurements from `infant` in `kit.js`. One is on every screen, bed and small card now, also in `stage.jsx` and `comes.jsx`.
+- It can still be read as small as a stamp (five in a row at Which part to show). For the parents (`watched.jsx`) only the child and the hands.
+
+### 37 · One cast (2026-12-28)
+
+- The owner: "The 2D figures lack the charm of the film … when humans see two different character ontologies there's a small dissonance". Measured against the film's model, the sizes were within a few percent; what was
+  different was everything one recognises somebody by: a flat swimming cap on a white ball instead of a cap that is tipped back, a bell instead of a dome, hands stuck to it, no light.
+- **`shape.js` has the film's measurements and projects them.** The outline of the cap is worked out per turn of the head, always with as many points, so in a walk one shape goes over into the other as they turn. Parents are in white
+  with hair, as in the film. All figures on all pages changed at once, because everybody came from `people.jsx` already.
+- The sheet with all figures left out `stage.css`, so some things on it were black. On the pages they never were.
+
+### 36 · Slightly out of focus (2026-12-28)
+
+- The owner, on round 34: "That's too blurred, you can still use the original element but it should sit slightly out of focus so it's not obtrusive. The whole site is about handling medical footage so camera effects are
+  appropriate, only subtly". Behind the words the lines are there again, at 1.7 instead of 9; the marker has its shape back, at 1.5 instead of 4 and a little paler.
+- **A camera shifts its focus**: whoever the text isn't about went pale (0.38), and is out of focus now by about a pixel and stays better visible (0.6). In every walk that uses `.nfg-who`.
+
+### 35 · The white, on everybody's pages (2026-12-28)
+
+- The other fourteen pages looked at whole after round 33. The comic panels, the dark number card and the tables with small drawings had stayed tight and have their room now.
+- A side effect mended: with the wider margin the drawings beside a text were squeezed until their letters couldn't be read. They are never narrower than 216 px.
+
 ### 34 · Out of focus behind words, and a softer marker (2026-12-28)
 
 - The owner, on the rings: "Use a (baked?) background blur for where the image and text overlap". `Soft.jsx`: what is drawn goes out of focus behind the words that stand over it. It is part of the drawing (two copies and a

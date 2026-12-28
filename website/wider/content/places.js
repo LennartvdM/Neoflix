@@ -68,14 +68,13 @@ export const PLACES = {
     title: 'For a head of department',
     text: `What you’ll probably be asked for is a small trial: one procedure, a few volunteers, a phone or camera that belongs to the ward, and half an hour when both doctors and nurses are able to come.
 
-At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. It’s probably hard to keep going if people do it on top of everything else. In trauma centres in the United States, [staff and support were more of a problem](/questions/to-keep-going) than legal worries.
+What it brings is mostly practical, such as differences between colleagues that can be passed on as tips. The [evidence for guideline adherence](/questions/does-it-work) is reasonable, while the effect on patients is still an open question.
 
-What it brings is mostly practical. In Leiden they noted 120 points in nine months. Most were differences between colleagues that could be passed on as tips, and ten led to a change in a protocol or a piece of equipment. The [evidence for guideline adherence](/questions/does-it-work) is reasonable, while the effect on patients is still an open question.
+At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. In trauma centres in the United States, [staff and support were more of a problem](/questions/to-keep-going) than legal worries.
 
-The most important thing you can do beforehand is to agree that recordings will never be used to assess staff. Without that we wouldn’t start, and we’d also be careful in a team where there’s an open conflict. The legal and privacy side needs some time too.`,
+The most important thing you can do beforehand is to agree that recordings will never be used to assess staff.`,
     open: 'What makes a neonatal unit stop, since the four on these pages all kept going.',
     from: ['Paper 3', 'Paper 4', 'Ellis 1999', 'Toolbox 2.3', 'Toolbox 3.2'],
-    sheets: ['proposal'],
   },
   'a-session': {
     title: 'What does a session look like?',
@@ -107,9 +106,7 @@ A recording leaves things out as well. You can’t tell from a recording how ful
     title: 'Does it work?',
     text: `For guideline adherence there’s reasonable evidence, while the effect on patients is still an open question.
 
-After weekly review had begun in Leiden, adherence at resuscitations was 77 percent, compared with 63 before, and what was written down afterwards was more often correct. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Most teams elsewhere saw improvement as well, particularly where review was combined with training. Not all did, though, and because something else was often introduced at the same time, it’s difficult to say what made the difference.
-
-That also goes for the two studies of resuscitation that looked at how patients did. Newborns in Norway were breathing well by themselves sooner, though no fewer of them went to intensive care. In adults with a cardiac arrest, circulation returned more often, although survival didn’t clearly improve. The group in Leiden is planning to look into this.
+Most teams that measured it saw improvement, particularly where review was combined with training. Not all did, though, and because something else was often introduced at the same time, it’s difficult to say what made the difference. Only a few studies looked at how the patients did.
 
 The people who attend are mostly positive about it. In Leiden nearly all of the questionnaires were, although about four in ten were never filled in.`,
     open: 'Patient outcomes, and how long the changes last in neonatal care.',
@@ -117,11 +114,9 @@ The people who attend are mostly positive about it. In Leiden nearly all of the 
   },
   'what-it-costs': {
     title: 'What does it take?',
-    text: `Mostly time, and most of that falls to the chair, who needs two to three hours to prepare a session and go through the recording with the people in it. In Leiden five doctors and nurses have been trained for this, so that it rotates. For everybody else it’s half an hour every other week, and they try not to run over, because people have to fit it around their shift.
+    text: `Mostly time. In Leiden one session takes about eleven hours of staff time, most of it from the seventeen people who come for half an hour. The largest share for one person is the chair’s. Following up on what comes out of it is extra, and that’s easy to underestimate.
 
-The follow-up is easy to underestimate. During the study a small group met every two weeks to go through what had come up, with a researcher who had observed the sessions, and it’s difficult to say how well that would run without one.
-
-For equipment you can start with a phone that belongs to the ward. The more expensive things can wait.`,
+For equipment you can start with a phone that belongs to the ward.`,
     open: 'What it costs in money, whether the chair’s hours are paid time, and who covers the beds during a session.',
     from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'units'],
   },
@@ -129,23 +124,19 @@ For equipment you can start with a phone that belongs to the ward. The more expe
     title: 'What if a mistake is on it?',
     text: `An incident still has to be reported in the usual way, whether or not there is a recording. Leiden has been reviewing recordings since 2014 without any medicolegal problems, and as far as we know no other neonatal intensive care unit has reported any either.
 
-That doesn’t settle the legal side entirely. In some countries recordings for quality improvement have some protection by law, but that differs, and it isn’t clear whether they could be used as evidence in court. Until your legal department has said otherwise, you’d better assume that a recording can be asked for. It’s something to ask before the first recording.
+That doesn’t settle the legal side entirely. In some countries recordings for quality improvement have some protection by law, but that differs, and it isn’t clear whether they could be used as evidence in court. It’s something to ask before the first recording.
 
-In practice error is a smaller part of it than you might expect. Of the 120 points that Leiden noted in nine months, 84 were about colleagues doing the same thing in different ways.`,
+In practice, error is a smaller part of it than you might expect. Mostly it’s about colleagues who do the same thing in different ways.`,
     open: 'Whether a recording can be used in court where you work, and how it went when there really was a serious incident on one.',
     from: ['den Boer 2018', 'Toolbox 3.2', 'Paper 4', 'FAQ', 'Toolbox 1.1'],
   },
   'being-recorded': {
     title: 'Being recorded yourself',
-    text: `In Leiden, a recording in which you can be recognised isn’t made or shown without you agreeing to it. You can still say no when you’ve seen it, and then it isn’t used, even when the others in it have no objection.
+    text: `In Leiden, a recording in which you can be recognised isn’t made or shown without you agreeing to it. You’re asked beforehand, and again when you’ve seen it. Below we go through it from the first question until it’s deleted.
 
-Several of the staff there had been nervous beforehand, but in the interviews all of them said that they forgot about the camera once they were working. During the session they were mainly there to explain what the camera hadn’t caught. What they took away from it was often something practical, such as a habit they hadn’t been aware of, or a colleague asking about a technique they used.
+People there saw things they did without being aware of it, and some took away a tip that they could use straight away.
 
-Nurses in particular said that it helped to have attended a few sessions before being recorded themselves. If there aren’t any where you work yet, [the film](/questions/a-session) gives an idea.
-
-It’s different for recordings that only show hands. In Leiden those are made at nearly every stabilisation at birth and become part of the medical record. Staff know about them and can object, but they aren’t asked each time.
-
-Wherever you work, it’s reasonable to want it on paper that recordings aren’t used to assess you. There’s [an agreement](/sheets/agreement) you could ask for.`,
+If you’ve never been to a session, and there aren’t any where you work yet, [the film](/questions/a-session) shows what one is like.`,
     open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves.',
     from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'units'],
   },
@@ -231,7 +222,7 @@ Not everything held the first time. Twenty-five points came back on a later reco
 
 In [Leiden](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands), doctors and nurses review their daily work together, with recordings in which people can be seen and heard. Because of that a lot of attention goes into consent and preparation. Most of the studies on this site come from there, so it’s also the easiest one to read up on.
 
-[Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals. Both have cameras in their resuscitation rooms, include it in the consent on admission, and delete recordings after a fixed number of days, so more of it has been arranged by the hospital itself.
+[Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals. Both have cameras in their resuscitation rooms, include it in the consent on admission, and delete recordings after a fixed number of days.
 
 [Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) records the widest range of procedures, from respiratory support to lumbar punctures and surgery, partly with eye-tracking glasses.
 
@@ -241,9 +232,7 @@ If you’d like to ask one of them, there’s a contact on each of their pages.`
   },
   'how-to-begin': {
     title: 'How do we start?',
-    text: `It’s easiest with a few people from different professions who don’t mind being recorded first. Take a routine procedure and a phone that belongs to the ward, and watch it afterwards with the people who were there, preferably starting with what went well.
-
-Before that, the rest of the team will want to know what it’s for, who gets to see it and [how long it’s kept](/questions/kept-for), and you’ll probably have to explain it more than once. Management, legal and IT need to be involved early on. There’s [a proposal](/sheets/proposal) that you can adapt, and it’s useful to ask IT how a recording gets from the phone to a protected folder, so that it doesn’t stay on the phone.
+    text: `It’s easiest with a few people from different professions who don’t mind being recorded first. Take a routine procedure and a phone that belongs to the ward, and watch it afterwards with the people who were there. Management, legal and IT need to be involved early on.
 
 Below we go through it one step at a time. You don’t have to call it Neoflix, by the way. Leiden picked that name because it sounded positive.`,
     open: 'What to do if you’re the only one who wants it.',
@@ -256,9 +245,9 @@ Below we go through it one step at a time. You don’t have to call it Neoflix, 
 
 There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
 
-It has also grown gradually, from three procedures to nine in about two years. The advice from there is to let colleagues set the pace, because once it feels imposed they’re less likely to come up with ideas of their own.
+It has also grown. Their study covered three kinds of procedure, and by around 2023 they had recorded nine. The advice from there is to let colleagues set the pace, because once it feels imposed they’re less likely to come up with ideas of their own.
 
-What needs attention again after a while is whether people still feel safe. According to one of the consultants in Leiden that even matters more once everybody is used to it, and there are always new colleagues who weren’t there at the beginning.`,
+What needs attention again after a while is whether people still feel safe. According to one of the consultants in Leiden that matters more the longer you do it, because people start paying less attention to it.`,
     open: 'What makes a neonatal unit stop, and how it goes in Leiden without a researcher who organises it.',
     from: ['FAQ', 'Paper 2', 'Paper 4', 'Ellis 1999', 'Toolbox 17'],
   },
