@@ -6,7 +6,6 @@ import { Comes } from './comes';
 import { Compare } from './compare';
 import { Discomfort, Nine } from './consent';
 import { Attempt, Cords, Pemba, Stopped } from './counts';
-import { Decides } from './decides';
 import { Asked } from './family';
 import { FirstLook } from './first';
 import { Filled } from './forms';
