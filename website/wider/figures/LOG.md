@@ -7,14 +7,26 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- How do you keep it going?: no picture at all yet, five windows of lists.
-- Who sees it first?: two tables under each other at the end.
-- What do you record?: from On the day down there are five windows of text.
-- What else can you use it for?, For a head of department, What if a mistake is on it?, How the four compare.
+- What do you record? from On the day down: five windows of text, and in a column beside the film there is no free strip.
+- Can the family see it too?: no picture at all. The 31 children, twenty occasions, 25 parents. With care: four of the children had died.
+- How the four compare: the table of seven rows by four units.
+- The top of nearly every page: the answer, then four cards of text, before there is anything to see.
 
 ## For the owner
 
 ## Rounds
+
+### 6 · The lighter pages (2026-12-28)
+
+Expected: that the smaller pages need no more than the free strip.
+
+- Six more scenes: blurring a face that isn't there, the magnifying glass, two memories of when it was, oneself on a screen, the head of department saying it in person, two people and four
+  chairs. *Kept.* The blurring is the best joke so far, because it is exactly what the text asks for.
+- Counts in the strip: 139 mothers on Pemba, 65 seconds against 30, 93 percent of the time closed, one in ten that stopped. *Kept.*
+- **How the units arrange it**: who sees a recording, and after whom. *Kept, in place of the table.* Vienna names two groups without an order, so there is no arrow. It says that the heads don't count.
+
+The longest stretch without anything to look at went from 13 windows to 5 in six rounds; the pages together are about as long as they were.
+
 
 ### 5 · Asked, seen, and moved (2026-12-28)
 

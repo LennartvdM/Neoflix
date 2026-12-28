@@ -44,7 +44,26 @@ export const WHERE = {
   'the-first-look': {
     'From the recording to the session': beside('two'),
     'Ruben looks back': talk(520),
+    'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 560, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
   },
+  'like-ours': {
+    'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
+  },
+  'to-keep-going': {
+    'What helps, according to Leiden': beside('chair'),
+    'Once in a while, together': beside('few'),
+    'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
+  },
+  'other-uses': {
+    'From a recording to a study': { ...beside('cords'), holds: ['In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation.'] },
+    'Something they hadn’t known': { ...beside('attempt'), holds: ['An attempt took 65 seconds on average, while the guideline there says 30.'] },
+    'Before any other use': beside('blur'),
+    'Coaching in Melbourne': beside('two'),
+  },
+  'a-mistake': { 'What to watch for': beside('glass') },
+  'to-decide': { 'What has to come from you': beside('told') },
+  'we-debrief': { 'Doing both': beside('memory') },
+  'being-recorded': { 'What happens, in Leiden': beside('self') },
   'two-units': {
     'Seven differences': {
       figure: 'moved', how: 'instead', whole: true, high: 900,

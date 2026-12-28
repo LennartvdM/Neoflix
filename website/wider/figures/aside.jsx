@@ -119,5 +119,64 @@ const Parents = () => (
   </Scene>
 );
 
+/** Faces are blurred before it goes anywhere else. Here that is soon done. */
+const Blur = () => (
+  <Scene>
+    <Shade x={74} /><Shade x={160} />
+    <Person x={160} y={FLOOR} k={1.4} as="doctor" look={0} />
+    <g className="nfg-a-pass">{[0, 1, 2, 3].flatMap((c) => [0, 1, 2].map((r) => <rect key={`${c}${r}`} x={132 + c * 14} y={118 + r * 14} width="14.4" height="14.4" fill={['#dbe4f6', '#f2f6fd', '#c3cfe8', '#e6edf9'][(c * 3 + r * 2 + ((c * r) % 3)) % 4]} />))}</g>
+    <Hand x={126} y={146} as="nurse" /><Person x={74} y={FLOOR} k={1.3} as="nurse" look={0.9} hands={[[-22, -14]]} />
+  </Scene>
+);
+
+/** Commenting on every small thing somebody does. */
+const Glass = () => (
+  <Scene>
+    <Shade x={64} /><Shade x={166} />
+    <Person x={166} y={FLOOR} k={1.35} as="doctor" look={-0.5} hands={[[-20, -22], [21, -13]]} />
+    <g className="nfg-a-lean"><path d="M104 146 L88 164" stroke={LINE} strokeWidth="7" strokeLinecap="round" /><circle cx="118" cy="130" r="22" fill="#eaf4fb" fillOpacity="0.85" stroke={LINE} strokeWidth="5" /><Hand x={138 - 20} y={132} as="doctor" r={12} /><Person x={64} y={FLOOR} k={1.35} as="guide" look={1} hands={[[-22, -14]]} /><Hand x={90} y={162} as="guide" /></g>
+  </Scene>
+);
+
+/** What each of two remembers of the same moment. */
+const Memory = () => (
+  <Scene>
+    <Shade x={62} /><Shade x={160} />
+    <Person x={62} y={FLOOR} k={1.3} as="doctor" look={0.7} /><Person x={160} y={FLOOR} k={1.3} as="nurse" look={-0.7} />
+    <g className="nfg-a-up">{[[62, 'doctor'], [160, 'nurse']].map(([x, as]) => <g key={x}><rect x={x - 40} y="24" width="80" height="54" rx="20" fill="#fff" stroke={TONES[as].line} strokeWidth="1.8" /><circle cx={x + (x < 100 ? 10 : -10)} cy="87" r="4.5" fill="#fff" stroke={TONES[as].line} strokeWidth="1.6" /></g>)}
+      <circle cx="62" cy="51" r="17" fill="#eef3fb" stroke={LINE} strokeWidth="1.8" /><path d="M62 40 V51 H70" fill="none" stroke={TONES.doctor.line} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="160" cy="51" r="17" fill="#eef3fb" stroke={LINE} strokeWidth="1.8" /><path d="M160 40 V51 L151 59" fill="none" stroke={TONES.nurse.line} strokeWidth="3" strokeLinecap="round" />
+    </g>
+  </Scene>
+);
+
+/** Seeing oneself at work: the hand goes up on both sides of the glass. */
+const Self = () => (
+  <Scene>
+    <Shade x={62} />
+    <rect x="112" y="66" width="98" height="76" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M161 142 V196 M136 198 H186" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
+    <svg x="117" y="71" width="88" height="66" viewBox="0 0 88 66"><rect width="88" height="66" rx="5" fill="#e9effb" /><Person x={46} y={76} k={0.95} as="nurse" look={-0.7} hands={[[21, -13], [-30, -42]]} /></svg>
+    <Person x={60} y={FLOOR} k={1.35} as="nurse" look={0.8} hands={[[-22, -14]]} /><g className="nfg-a-up"><Hand x={98} y={136} as="nurse" /></g>
+  </Scene>
+);
+
+/** The one in charge says it themselves, and they listen. */
+const Told = () => (
+  <Scene>
+    <Shade x={42} /><Shade x={118} w={26} /><Shade x={158} w={26} /><Shade x={196} w={22} />
+    <Person x={196} y={FLOOR - 6} k={0.95} as="nurse" look={-0.9} hands={[]} /><Person x={158} y={FLOOR - 3} k={1.02} as="doctor" look={-0.9} hands={[]} /><Person x={118} y={FLOOR} k={1.08} as="nurse" look={-0.9} />
+    <Person x={42} y={FLOOR} k={1.4} as="guide" look={0.9} hands={[[-22, -14]]} /><g className="nfg-a-up"><Hand x={78} y={150} as="guide" /></g>
+  </Scene>
+);
+
+/** Two chairs too many this time, and it goes on. */
+const Few = () => (
+  <Scene>
+    <Shade x={110} w={90} />
+    {[36, 86, 136, 186].map((x, n) => <g key={x}><path d={`M${x - 15} 198 V168 M${x + 15} 198 V168`} stroke={LINE} strokeWidth="5" strokeLinecap="round" /><rect x={x - 19} y="126" width="38" height="34" rx="8" fill="#dde6f3" stroke={LINE} strokeWidth="1.8" /><rect x={x - 20} y="160" width="40" height="9" rx="4.5" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" />{n === 1 ? <Person x={x} y={172} k={1.1} as="nurse" look={0.8} /> : n === 2 ? <g className="nfg-a-pass"><Person x={x} y={172} k={1.1} as="doctor" look={-0.8} /></g> : null}</g>)}
+  </Scene>
+);
+
 export const SCENES = {
+  blur: Blur, glass: Glass, memory: Memory, self: Self, told: Told, few: Few,
   cover: Cover, parents: Parents, explain: Explain, phone: Phone, row: Row, form: Form, behind: Behind, chair: Chair, two: Two };
