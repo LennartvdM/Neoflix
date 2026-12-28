@@ -390,6 +390,11 @@ against words and buttons, not against the picture. That takes looking.
 Merged 2d96a7a from the wider site's session: a fresh reader held the newest parts against their sources. Three things we had wrong are right now (Pemba recorded for four weeks; twelve of its mothers had not answered, which is not the same as uncomfortable; trauma centres that stopped had named problems, not reasons), and "Does it work?" has one table of studies, newborns first. Joining two tables left that page with three parts, and "On this page" came from four on: so it went, a round after it had come (321). Beside the
 film it comes from three now: the page is some 3,500 px long, and there the button is the only way to what is under the first screen.
 
+### 325. Clear of the signposts (2026-12-28)
+
+The other twenty answers side by side in the owner's window. Most stand well. The parents in Vienna ("The family sees it") sat behind "Same question", and so did the birthday in Melbourne ("Keeping it"). Rather than go on looking by eye I held the measured box of every scene (`AIM`, made for the small film) against the signposts, in two windows: that found the same two and one more, the pair that watches by themselves in Philadelphia ("Who sees it first?"). **Built:** Vienna stands higher; in Melbourne and
+Philadelphia the words went from over the picture to beside it, where whoever brought the recording goes off, as with the other units. In Melbourne's room the last line of the sources ran into the chairs and is on two lines now. **Kept**, and the sweep does this sum from now on for the wide windows. What a measurement was made for is not all it is good for.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

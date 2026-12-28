@@ -67,9 +67,9 @@ const ANSWERS = {
   // One room for all four; only its cameras are others. So nothing moves aside.
   // (Philadelphia's goes down into its lens at once, past where the words are: they wait for it.)
   recorded: [0, 1, 2, 3].map((unit) => ({ ...LEFT, film: [0.63, 0.51, 0.79], ...(unit === 2 ? after(0.4) : null) })),
-  firstlook: [{ ...LEFT, ...after(0.2) }, RIGHT, OVER, { ...LEFT, ...after(0.2) }],
+  firstlook: [{ ...LEFT, ...after(0.2) }, RIGHT, { ...LEFT, ...after(0.2) }, { ...LEFT, ...after(0.2) }],
   // In Vienna they fill the room from wall to wall; over their heads it is free.
-  room: [{ ...LEFT, film: [0.645, 0.515, 0.765] }, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, film: [0.635, 0.54, 0.79], on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
+  room: [{ ...LEFT, film: [0.645, 0.515, 0.765] }, { ...LEFT, words: [0.05, 0.18, 0.29, 'top'] }, RIGHT, { ...LEFT, words: [0.05, 0.5, 0.245, 'middle'], film: [0.635, 0.54, 0.79], on: [[-2.6, 3.6, -0.9], [2.6, 3.6, -0.9]], stalk: [14, 14] }],
   staff: [{ ...LEFT, film: [0.635, 0.54, 0.76], on: [-2.08, -1.05, -0.02].map((x) => [x, 3.02, -0.6]), stalk: [8, 8, 8] }, LEFT, RIGHT, { ...LEFT, on: [[1.1, 2.75, 0.3], [2.85, 2.75, 0.5]], stalk: [10, 10] }], // over the three ticks; over who says it, and who signs
   // The cot stands at the right: a smaller picture, further to the left.
   family: [COT, COT, { ...LEFT, film: [0.61, 0.52, 0.73] }, COT],
@@ -79,10 +79,10 @@ const ANSWERS = {
     { ...RIGHT, on: [[-2.05, 2.75, 0], [2.85, 3.46, -0.55]], stalk: [18, 10] },
     { ...LEFT, ...after(0.55) },
     { ...LEFT, ...after(0.55), film: [0.645, 0.56, 0.76], on: [[-2.4, 2.66, 0], [1.28, 3.35, 0]], stalk: [62, 10] },
-    OVER,
+    { ...LEFT, ...after(0.55) },
   ],
   // Beside the parents, whose answer it is; and in Melbourne under the picture that is turned away from them.
-  shown: [{ ...RIGHT, film: [0.33, 0.5, 0.77] }, { ...LEFT, ...after(0.9) }, RIGHT, RIGHT],
+  shown: [{ ...RIGHT, film: [0.33, 0.5, 0.77] }, { ...LEFT, ...after(0.9), film: [0.635, 0.43, 0.74] }, RIGHT, RIGHT], // (Vienna's parents sit nearest of all: higher, or they sit behind the signposts)
   // Leiden's three things take the whole floor, each with its own words before it (and those stay clear of the signposts).
   changed: [
     { ...after(-0.05), film: [0.5, 0.41, 0.8, 0.3], words: [0.05, 0.162, 0.32, 'top'], foot: [0.63, 0.162, 0.33], on: [-2.3, 0, 2.3].map((x) => [x * 0.95, 0, 2.2]) },
