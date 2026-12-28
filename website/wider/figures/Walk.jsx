@@ -28,7 +28,9 @@ export default function Walk({ stops, line, Picture }) {
   useEffect(() => {
     const all = [...ref.current.querySelectorAll('.nfg-walk__stop')];
     const root = ref.current.closest('.trv-pg__scroll');
-    const looks = new IntersectionObserver((them) => them.forEach((it) => { if (it.isIntersecting) { setAt(all.indexOf(it.target)); setSeen(true); } }), { root, rootMargin: '-58% 0px -41% 0px' });
+    // (On a phone the picture is above the text and covers the upper part of it: there one reads lower down.)
+    const low = ref.current.getBoundingClientRect().width <= 640;
+    const looks = new IntersectionObserver((them) => them.forEach((it) => { if (it.isIntersecting) { setAt(all.indexOf(it.target)); setSeen(true); } }), { root, rootMargin: low ? '-78% 0px -21% 0px' : '-58% 0px -41% 0px' });
     all.forEach((el) => looks.observe(el));
     return () => looks.disconnect();
   }, []);

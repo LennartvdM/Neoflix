@@ -41,7 +41,7 @@ export const WHERE = {
     'What holds other units back': { figure: 'holds-back', how: 'instead', whole: true, high: 440, holds: ['Of the 95 who were asked, 52 answered. Eight use video review, and these are the nine who would like to but can’t.', 'Of the 44 that don’t'] },
   },
   'kept-for': {
-    'How long, where, and for whom': { figure: 'kept', how: 'instead', whole: true, high: 440, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
+    'How long, where, and for whom': { figure: 'how-long', how: 'instead', words: 'All of it in a table, with where it’s kept and who can open it', high: 2800, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
   },
   'the-first-look': {
     'From the recording to the session': beside('two'),
@@ -93,7 +93,7 @@ export const WHERE = {
     'About what was agreed': talk(330), 'About a bend in the catheter': talk(400), 'About what could be better': talk(230),
   },
   'the-staffs-say': {
-    'Asking three times, as in Leiden': { figure: 'thrice', how: 'instead', whole: true, high: 400, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no'] },
+    'Asking three times, as in Leiden': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no.'] },
     'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
     'If somebody says no': beside('cover'),
   },
@@ -102,6 +102,7 @@ export const WHERE = {
     'What a family will want to know': beside('parents'),
   },
   'what-it-costs': {
+    'The hours in Leiden': { figure: 'takes', how: 'instead', words: 'All of it in a table', high: 3300, holds: ['eight and a half for the seventeen people who come', '2 to 3 hours for each session, with the first look included', 'Half an hour, with seventeen people on average'] },
     '11 hours': { figure: 'eleven', how: 'instead', whole: true, high: 190, holds: ['eight and a half for the seventeen people who come, and two to three for the chair'] },
   },
   'what-is-recorded': {
@@ -109,7 +110,7 @@ export const WHERE = {
       figure: 'uses', how: 'instead', words: 'With what exactly, unit by unit', high: 430,
       holds: ['A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Fixed cameras, among them a GoPro, and glasses', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'so that the monitor is in the picture as well', 'the staff by their voices; of them you see hands and arms'],
     },
-    'On the day': { figure: 'day', how: 'instead', whole: true, high: 520 },
+    'On the day': { figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
     '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 } },
 };

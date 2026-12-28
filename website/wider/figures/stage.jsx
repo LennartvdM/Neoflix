@@ -10,7 +10,7 @@
  * `you` has a word above the head: that is the reader, and we don't know what they are.
  */
 import React from 'react';
-import { CAP, HAIR, capTurn } from './people';
+import { Body } from './people';
 import './stage.css';
 
 const W = 560;
@@ -24,16 +24,9 @@ function Somebody({ name, as, p, at, lit, points, k }) {
   return (
     <g className={`nfg-who ${as}${p ? '' : ' gone'}${points && p && !said ? ' dim' : ''}${said ? ' lit' : ''}`} data-is={words(is)[0] || undefined} style={{ transform: `translate(${x}px, ${FEET[row]}px)`, '--k': k, '--from': k % 5 }}>
       <g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
-        <path d="M-10 -34 C-15 -28 -18 -14 -18 -5 Q-18 0 -12 0 H12 Q18 0 18 -5 C18 -14 15 -28 10 -34 Z" className="body" />
-        {/* (Who doesn't work on the ward has hair: BRIEF.md, “Heads”.) */}
-        <circle cy="-51" r="23" className="face" />
-        <g transform="translate(0 -51)">{as === 'office'
-          ? <path d={HAIR} transform={`scale(${eyes > 0 ? 1 : -1} 1)`} className="cap" />
-          : <path d={CAP} className="cap" style={{ transform: `rotate(${capTurn(eyes)}deg)` }} />}</g>
-        <path d="M-15 -64 A20 20 0 0 1 3 -70.5" className="shine" />
-        <circle cx="-21" cy="-13" r="5.6" className="hand" /><circle cx="21" cy="-13" r="5.6" className="hand right" />
+        <Body look={eyes} hair={as === 'office'} />
       </g></g>
-      {name === 'you' ? <text y="-86" textAnchor="middle" className="nfg-you">you</text> : null}
+      {name === 'you' ? <text y={row === 'front' ? 18 : -86} textAnchor="middle" className="nfg-you">you</text> : null}
     </g>
   );
 }

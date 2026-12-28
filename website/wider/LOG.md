@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 86 · What does it take, hour by hour
+
+A walk (`figures/takes.jsx`, seven stops) with the hours as bars on one scale, so that the chair's two to three can be seen beside the eight and a half of everybody together. What isn't described is a dashed bar.
+**Kept.** New for the reader: what it comes to with six people instead of seventeen (five to six hours), for whoever thinks that Leiden is too big an example. In the first picture of the equipment "you" stood in
+front of the camera, which is what the page advises against.
+
+
 ### 85 · Being recorded yourself
 
 A walk (`figures/recorded.jsx`, seven stops) from the first question until the recording is gone, with "you" in the picture. **Kept.** At every point where one can say no, the text says so. That it can be

@@ -7,9 +7,10 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- Wait for nothing, but add no new `instead`: the pattern comes from the story's session, with Who is in the room? as its example.
-- Then the list under "Together", from the top.
-- Until then: make the parts of a figure addressable (one name per row, dot or person), so that a sentence can point at them.
+- Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
+- One page a round, whole and calm. Next: Who sees it first?, then the two about the family.
+- On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
+- `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
 ## For the owner
 
@@ -53,6 +54,51 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 18 · How long it is kept, as a walk (2026-12-28)
+
+Expected: that the scale is the story. As one chart with everything in it, 28 days was a sliver from the start and one wondered why.
+
+- **Six stops**: Leiden until it has been used, and the hands in the child's record, where a copy goes to the parents; Philadelphia on a line of two months, where 28 and 45 days are two bars one can compare; then Melbourne, and
+  the line becomes seven years, with the two others still there; Vienna, which doesn't say, with an empty outline. *Kept.* The foot of the picture says how much time the whole width is, each time.
+- The table with where it is kept and who can open it is folded under it, whole again.
+- The older chart (`kept` in time.jsx) isn't used any more; it stays until the pattern has settled.
+- `stage.jsx` is `props.jsx` now: the wider site's session made a `stage.jsx` of its own at the same time.
+
+
+### 17 · On the day, as a walk (2026-12-28)
+
+- **One procedure in six stops** on What do you record?: somebody stands right in front of the camera until the text says so; one sentence before one begins; the recording grows along the foot of the picture, and at "nobody
+  pressed the button in time" only its end is left; then it goes to the server, under a lock. *Kept.* The ward's phone and somebody from IT are the last stop.
+- Two sentences of mine went out again before anybody saw them: "much of what you'd want to talk about happens before the procedure" and "what you want to see later is often how people came to help". They sound true and
+  no source says them. In their place what Philadelphia tells about the missing beginning, and what the toolbox says about the response being on it. Writing the text myself, this is what to watch.
+- It works in the narrow column beside the film too: 300 px of text and 430 of picture.
+
+
+### 16 · Asked three times, as a walk (2026-12-28)
+
+After the pattern of the story's session (`Walk.jsx`): the text goes by, the picture stays, one thing at a time, and it ends on the reader's own ward.
+
+- **Six stops, the same three colleagues all along.** One asks; one would rather not, and the camera gets its cap; the chair asks again; and at "Somebody who agreed earlier can still say no" the recording leaves over the edge of
+  the card, to where the text is. *Kept.* At the foot a count of the three questions and what was said. The steps in short are folded under it, for who looks something up.
+- **Round 15 is out** (`along.jsx`): there everything moved with every line one read. Here something happens once per stop and then it is quiet, and that is what overwhelmed people need. Its one good thing, the recording that
+  leaves, came along.
+- The words are new (`tells`, in more.js), and every fact in them stood on this page or on How do we start? already.
+- `figures-check.mjs` now reads the `tells` too: links, braces, names of stops.
+
+
+### 15 · Read along: asked three times (2026-12-28)
+
+The first try at the owner's new direction, while the story's session makes Who is in the room? Another page, another means, so that there are two to compare.
+
+- **The steps are back as text**, large, and a recording comes along beside them at the height one is reading. Whoever is asked has a question until it has passed, and then a yes. *Kept.* The one-line path with its three
+  labels of mine ("It isn't recorded") is gone: the text says it better, in the page's own words.
+- **The words are the doors.** "If somebody in the team would rather not, you don't record" is coloured, and under the pointer, with the keyboard or with a finger the recording leaves right there, over the edge of the card,
+  and the row of people at the end goes pale. Three sentences that said the same thing now do it.
+- What it taught: tied to the reading line it needs no instruction, and it is still a page. It only works because the text runs down; side by side it couldn't. The coloured words have to be real words in the line, not
+  a button that pushes the line apart.
+- 170 px higher than the path was. With reduced motion and on paper the recording has arrived.
+
 
 ### 14 · Two more tables, two corrections, and one figure out (2026-12-28)
 

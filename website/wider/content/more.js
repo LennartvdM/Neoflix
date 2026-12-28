@@ -58,6 +58,14 @@ export const MORE = {
     },
     {
       kind: 'steps', name: 'On the day',
+      tells: [
+        { at: 'Before the procedure', text: 'If {camera: the camera} is in place beforehand, it only has to be switched on. Check that {front: nobody will be standing in front of it}, and listen to {sound: a few seconds of sound}.' },
+        { at: 'Say that it’s on', text: '{says: One sentence} before you begin is enough, as long as {team: everybody in the room} has heard it.' },
+        { at: 'Start early', text: '{start: The preparation} and {timeout: the time-out} are part of it. At one of the hospitals in Philadelphia the beginning is sometimes missing, because {button: nobody pressed the button in time}.' },
+        { at: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. Then how {comes: everybody responded} is on it as well.\n\nA complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake).' },
+        { at: 'Take it off the device', text: 'In Leiden this is the first thing that happens after a recording: {takes: somebody takes it off}, and it goes to {server: a protected server}. [How long it’s kept](/questions/kept-for) there differs a lot between the units.' },
+        { at: 'And on your own ward', text: 'You can begin with {phone: a phone that belongs to the ward}, on a stand. Have {it: somebody from IT} set it up, so that it’s locked and nothing goes to the cloud.\n\nAnd agree on {who: who takes the recording off it}, so that it never stays there.' },
+      ],
       steps: [
         { title: 'Prepare what you can', text: 'Put the camera in place before the procedure, so that it only has to be switched on. Check that nobody will be standing in front of it, and listen to a few seconds of sound.' },
         { title: 'Say that it’s on', text: 'One sentence before you begin is enough, as long as everybody in the room has heard it.' },
@@ -65,7 +73,7 @@ export const MORE = {
         { title: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. A complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake).' },
         { title: 'Take it off the device', text: 'In Leiden this is the first thing that happens after a recording, and then it’s stored on a protected server. Agree with IT on how. [How long it’s kept](/questions/kept-for) after that differs a lot between the units.' },
       ],
-      from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9', 'Paper 4'],
+      from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9', 'Paper 4', 'units', 'Quick-start'],
     },
     {
       kind: 'list', name: 'Settings',
@@ -391,6 +399,15 @@ So the form changed along the way. They added a closing round, in which the chai
   'what-it-costs': [
     {
       kind: 'table', name: 'The hours in Leiden',
+      tells: [
+        { at: 'Whoever chairs', text: '{chair: The chair} needs {hours: two to three hours} for each session. That’s to watch the recording with {them: the people who are in it}, choose the fragments, and think about how to begin.\n\nIn Leiden five doctors and nurses have been trained for it, and they take turns, so it isn’t the same person every time.' },
+        { at: 'Everybody else', text: 'For {team: the others} it’s {half: half an hour}, every other week. On average there are seventeen of them.\n\nThey try not to run over, because people have to fit it in around their shift.' },
+        { at: 'Added up', text: 'Seventeen times half an hour is {together: eight and a half hours}, and with {alone: the chair’s two to three} it comes to about eleven for one session. The sum is ours.\n\nIt’s the least it takes. What we don’t know the hours of isn’t in it.' },
+        { at: 'What comes after', text: 'Somebody has to do something with what came up. In Leiden {group: a small group} met every two weeks to go through it. How long that took {unknown: isn’t described}.\n\nThey also had {researcher: a researcher}, who observed the sessions and worked out what came of them. How well it would run without one is difficult to say.' },
+        { at: 'The equipment', text: 'You can start with {phone: a phone that belongs to the ward}, on a stand. The more expensive things can wait until you know that you’ll go on.\n\n[What the four units use](/questions/what-is-recorded) is on another page, and further down here is what to put in a budget.' },
+        { at: 'What we can’t tell you', text: 'Whether the chair’s hours are paid time, what it costs in money, and who looks after {beds: the beds} during that half hour. It isn’t written down anywhere we’ve looked.\n\nYou’ll probably be asked, so it’s good to have thought about {covers: who stays on the ward}.' },
+        { at: 'On your own ward', text: 'It can be smaller. With {few: six people} a session is {three: three hours} together, and two to three for whoever chairs. That makes five to six, and for a trial you only need a few of those.\n\nThe hours after the session come on top of it here as well. Agree beforehand on who does that.' },
+      ],
       heads: ['', 'How much', 'What isn’t known'],
       rows: [
         ['The chair', '2 to 3 hours for each session, with the first look included', 'Whether this is paid time'],
@@ -497,12 +514,20 @@ So the form changed along the way. They added a closing round, in which the chai
   'the-staffs-say': [
     {
       kind: 'steps', name: 'Asking three times, as in Leiden',
+      tells: [
+        { at: 'Before you record', text: 'Before anything starts, {asks: somebody asks}. You say briefly what it’s for, and that it’s voluntary. In an emergency that may be one sentence, as long as {team: the whole team} has heard it.' },
+        { at: 'If somebody would rather not', text: 'It can happen that {one: one of them} would rather not be recorded. {camera: Then you don’t record.} It has no consequences for whoever said so, and the procedure goes on as it would have.' },
+        { at: 'Afterwards', text: 'If there is a recording, the people in it look at it together with {chair: the chair}, [before anybody else does](/questions/the-first-look). Then {them: they say} whether it can be used.' },
+        { at: 'Before a session', text: 'And {chair: the chair asks} once more, because now it’s about showing it to everybody. {late: Somebody who agreed earlier can still say no}, and then it isn’t shown.' },
+        { at: 'The session itself', text: 'By the time {others: their colleagues} see it, {them: the people in the recording} have been asked three times. They’re invited as well, since they can tell the others what isn’t in the picture.' },
+        { at: 'And on your own ward', text: 'Asking takes no equipment, so you can begin with it. What helps is {paper: an agreement on paper} that recordings won’t be used to assess anybody. There’s [one you can adapt](/sheets/agreement).\n\nAnd it’s easiest to start with {first: somebody who doesn’t mind going first}.' },
+      ],
       steps: [
         { title: 'Before you record', text: 'Say briefly what it’s for, and that it’s voluntary. In an emergency that may be one sentence. If somebody in the team would rather not, you don’t record.' },
         { title: 'Afterwards', text: 'The people in the recording look at it [with the chair](/questions/the-first-look), and say whether it can be used.' },
         { title: 'Before a session', text: 'Ask again, because it’s then about showing it to everybody. Somebody who agreed earlier can still say no.' },
       ],
-      from: ['Toolbox 5.1', 'Toolbox 2.3', 'units'],
+      from: ['Toolbox 5.1', 'Toolbox 2.3', 'units', 'Quick-start'],
     },
     {
       kind: 'list', name: 'If somebody says no',
@@ -579,6 +604,14 @@ So the form changed along the way. They added a closing round, in which the chai
   'kept-for': [
     {
       kind: 'table', name: 'How long, where, and for whom',
+      tells: [
+        { at: 'Leiden, if you can recognise people', text: 'Here a recording is kept until {used: it has been used}, and then {gone: it’s deleted}. During the study that meant at the end of the project. Until then it’s on a protected server in the hospital, and named members of the team can open it.' },
+        { at: 'Leiden, only the hands', text: 'When only the baby and the hands are in the picture, it’s different. Then the recording is part of {record: the medical record}, and stays in it. {parents: The parents} can ask for a copy.' },
+        { at: 'Philadelphia', text: 'Both hospitals delete a recording after a fixed number of days. At the University hospital it’s {days28: 28 days}, and at the Children’s Hospital {days45: 45 days}. Keeping one longer is possible, {consent: with consent}.' },
+        { at: 'Melbourne', text: 'In Melbourne it’s {years: seven years}, because of the rules in Victoria. {small: The 28 and the 45 days} are still there, at the same scale.' },
+        { at: 'Vienna', text: 'Vienna keeps recordings on a computer with a password, without names, and {team: the study team} can open it. {unknown: How long} isn’t described, so we don’t know.' },
+        { at: 'And on your own ward', text: 'What is right for you depends on your hospital and your country, and it’s good to have decided before the first recording. It comes down to two things: {when: when it’s deleted}, and {who: who does that}.\n\nAnd then tell {staff: your colleagues}, since they’ll probably want to know as well.' },
+      ],
       heads: ['', 'How long', 'Where', 'Who can open it'],
       rows: [
         ['Leiden, people recognisable', 'Until it has been used. During the study that meant until the end of the project.', 'A protected server in the hospital', 'Named members of the team'],
@@ -588,7 +621,7 @@ So the form changed along the way. They added a closing round, in which the chai
         ['Philadelphia, Children’s Hospital', '45 days, longer with consent', 'A secure server with a login', 'Those with permission from the audiovisual committee'],
         ['Melbourne', 'Seven years, because of the rules in Victoria', 'A secure location with a password', 'Not described'],
       ],
-      from: ['units', 'Paper 4'],
+      from: ['units', 'Paper 4', 'Toolbox 3.2'],
     },
     {
       kind: 'list', name: 'To arrange with IT',

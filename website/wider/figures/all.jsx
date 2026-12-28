@@ -1,28 +1,79 @@
 /** all.jsx — the figures themselves, in one chunk of their own (Figure.jsx asks for it). A figure gets the part it stands for, and reads its numbers there. */
 import { SCENES } from './aside';
-import { Talk } from './talk';
-import { Afterwards, OfThem, WhoComes } from './room';
-import { WhoSees } from './sees';
-import { Studies } from './studies';
+import { AskedThrice } from './asked';
 import { Begins } from './begins';
 import { Comes } from './comes';
-import { Mistake } from './mistake';
-import { Works } from './works';
-import { Decides } from './decides';
-import { Recorded } from './recorded';
-import { Filled } from './forms';
 import { Compare } from './compare';
+import { Discomfort, Nine } from './consent';
+import { Takes } from './takes';
+import { Decides } from './decides';
 import { Attempt, Cords, Pemba, Stopped } from './counts';
-import { Discomfort, Nine, Thrice } from './consent';
+import { Filled } from './forms';
 import { Decide, Fields, Glance, Mark, RanInto } from './glance';
 import { HalfHour, Hours } from './hours';
-import { Day, Melbourne } from './steps';
+import { HowLong } from './keeps';
 import { LessRoom, Looking } from './looking';
+import { Mistake } from './mistake';
+import { OnTheDay } from './onday';
+import { Recorded } from './recorded';
+import { Afterwards, OfThem, WhoComes } from './room';
+import { WhoSees } from './sees';
+import { Melbourne } from './steps';
+import { Studies } from './studies';
 import { HoldsBack } from './survey';
 import { Asks, Need, Teach, Ways } from './tables';
+import { Talk } from './talk';
 import { Grew, Kept } from './time';
 import { Moved } from './two';
 import { Uses } from './uses';
 import { Views } from './views';
+import { Works } from './works';
 
-export default { ...SCENES, talk: Talk, 'who-comes': WhoComes, comes: Comes, begins: Begins, mistake: Mistake, works: Works, decides: Decides, recorded: Recorded, filled: Filled, afterwards: Afterwards, 'of-them': OfThem, studies: Studies, 'holds-back': HoldsBack, grew: Grew, kept: Kept, thrice: Thrice, nine: Nine, discomfort: Discomfort, eleven: Hours, views: Views, moved: Moved, 'half-hour': HalfHour, attempt: Attempt, cords: Cords, pemba: Pemba, stopped: Stopped, 'who-sees': WhoSees, uses: Uses, glance: Glance, decide: Decide, 'ran-into': RanInto, looking: Looking, 'less-room': LessRoom, asks: Asks, need: Need, teach: Teach, ways: Ways, mark: Mark, fields: Fields, compare: Compare, day: Day, melbourne: Melbourne };
+// One on a line: three sessions add to this.
+export default {
+  ...SCENES,
+  afterwards: Afterwards,
+  'asked-thrice': AskedThrice,
+  asks: Asks,
+  attempt: Attempt,
+  begins: Begins,
+  comes: Comes,
+  compare: Compare,
+  cords: Cords,
+  decide: Decide,
+  decides: Decides,
+  discomfort: Discomfort,
+  eleven: Hours,
+  fields: Fields,
+  filled: Filled,
+  glance: Glance,
+  grew: Grew,
+  'half-hour': HalfHour,
+  'holds-back': HoldsBack,
+  'how-long': HowLong,
+  kept: Kept,
+  'less-room': LessRoom,
+  looking: Looking,
+  mark: Mark,
+  melbourne: Melbourne,
+  mistake: Mistake,
+  moved: Moved,
+  need: Need,
+  nine: Nine,
+  'of-them': OfThem,
+  'on-the-day': OnTheDay,
+  pemba: Pemba,
+  'ran-into': RanInto,
+  recorded: Recorded,
+  stopped: Stopped,
+  studies: Studies,
+  takes: Takes,
+  talk: Talk,
+  teach: Teach,
+  uses: Uses,
+  views: Views,
+  ways: Ways,
+  'who-comes': WhoComes,
+  'who-sees': WhoSees,
+  works: Works,
+};
