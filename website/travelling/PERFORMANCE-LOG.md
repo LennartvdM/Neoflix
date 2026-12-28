@@ -11,6 +11,21 @@ say much about filling in, too little about triangles, and nothing about how a p
 - Beside a page the small film is drawn 20 times a second on a phone while one reads. Is that calm, or choppy? (round 23)
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 26 · 297 heads (2026-12-28)
+
+**From the story's session:** "What people said afterwards" on `the-room` moves 297 heads in one drawing: does it stutter on a slow phone? (Processor four times slower, the film's own drawing left out, 2.6 s from each stop; two runs.)
+
+| pictures a second | |
+| --- | --- |
+| reading, the heads out of sight | 60 |
+| the first and the last stop | 57, 55 |
+| from all to 179 forms; safe enough to speak | 28, 20; 23, 20 (longest standstill 133 to 267 ms) |
+| the two after that | 41 to 48 |
+
+It is coarser for the two seconds in which they all change places, and smooth but for that. Nobody is scrolling or steering then. **Left as it is.**
+
+**Tried:** without the change of colour (25 and 20 a second), all at the same time and not row by row (20 and 21): no difference to speak of. It is that many shapes painted anew. If it has to be better: draw them on a canvas; but then one can't point at them as now.
+
 ## 25 · The illustrations have come (2026-12-28)
 
 **Expected:** figures on the pages (15 kB of code, all drawn) cost next to nothing. **Seen:** who arrives on a page had its text a quarter of a second later. Not by their weight: the page's chunk has a style sheet of its own now, and that was only asked for
