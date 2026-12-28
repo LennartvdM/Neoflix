@@ -114,7 +114,7 @@ The people who attend are mostly positive about it. In Leiden nearly all of the 
   },
   'what-it-costs': {
     title: 'What does it take?',
-    text: `Mostly time. In Leiden one session takes at least eleven hours of staff time, most of it from the seventeen people who come for half an hour. The largest share for one person is the chair’s. Following up on what comes out of it is extra, and that’s easy to underestimate.
+    text: `Mostly time. In Leiden one session takes about eleven hours of staff time, most of it from the seventeen people who come for half an hour. The largest share for one person is the chair’s. Following up on what comes out of it is extra, and that’s easy to underestimate.
 
 For equipment you can start with a phone that belongs to the ward.`,
     open: 'What it costs in money, whether the chair’s hours are paid time, and who covers the beds during a session.',
@@ -134,7 +134,7 @@ In practice, error is a smaller part of it than you might expect. Mostly it’s 
     title: 'Being recorded yourself',
     text: `In Leiden, a recording in which you can be recognised isn’t made or shown without you agreeing to it. You’re asked beforehand, and again when you’ve seen it. Below we go through it from the first question until it’s deleted.
 
-What people there took away from it was often something practical, such as a habit they hadn’t been aware of, or a colleague asking about a technique they used.
+People there saw things they did without being aware of it, and some took away a tip that they could use straight away.
 
 If you’ve never been to a session, and there aren’t any where you work yet, [the film](/questions/a-session) shows what one is like.`,
     open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves.',
@@ -222,7 +222,7 @@ Not everything held the first time. Twenty-five points came back on a later reco
 
 In [Leiden](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands), doctors and nurses review their daily work together, with recordings in which people can be seen and heard. Because of that a lot of attention goes into consent and preparation. Most of the studies on this site come from there, so it’s also the easiest one to read up on.
 
-[Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals. Both have cameras in their resuscitation rooms, include it in the consent on admission, and delete recordings after a fixed number of days, so more of it has been arranged by the hospital itself.
+[Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals. Both have cameras in their resuscitation rooms, include it in the consent on admission, and delete recordings after a fixed number of days.
 
 [Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) records the widest range of procedures, from respiratory support to lumbar punctures and surgery, partly with eye-tracking glasses.
 
@@ -245,9 +245,9 @@ Below we go through it one step at a time. You don’t have to call it Neoflix, 
 
 There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
 
-It has also grown gradually, from three procedures to nine in about two years. The advice from there is to let colleagues set the pace, because once it feels imposed they’re less likely to come up with ideas of their own.
+It has also grown. Their study covered three kinds of procedure, and by around 2023 they had recorded nine. The advice from there is to let colleagues set the pace, because once it feels imposed they’re less likely to come up with ideas of their own.
 
-What needs attention again after a while is whether people still feel safe. According to one of the consultants in Leiden that even matters more once everybody is used to it, and there are always new colleagues who weren’t there at the beginning.`,
+What needs attention again after a while is whether people still feel safe. According to one of the consultants in Leiden that matters more the longer you do it, because people start paying less attention to it.`,
     open: 'What makes a neonatal unit stop, and how it goes in Leiden without a researcher who organises it.',
     from: ['FAQ', 'Paper 2', 'Paper 4', 'Ellis 1999', 'Toolbox 17'],
   },

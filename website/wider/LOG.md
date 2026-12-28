@@ -30,6 +30,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 95 · What I had retold, held against the sources
+
+Somebody who hadn't written it compared the pages with the papers. **Found:** thirteen things, none in a clinical fact or a study's result, all of them small additions while telling: a reason ("spends the most time with a baby",
+where the paper says "knows the baby best"), an "often" where it says "some", a cause between two things that only stood in one list, a "gradually". Each was looked up again before it was changed. **All corrected**, on the pages, in
+the proposal for management and in the texts of the living drawings.
+
+- "At least eleven hours" is "about eleven": eight and a half and two to three is ten and a half to eleven and a half.
+- Four suggestions of our own now say that they are.
+- With question 6 for Veerle now: Paper 2 speaks of double consent, Leiden's own page of triple. The pages follow Leiden's page, and tell the two moments that both agree on.
+
 ### 94 · All thirteen read as one text
 
 Read every word of the thirteen, in order. **Found:** the six pages with a walk said the same thing twice, the answer at the top and the walk under it, often in the same sentence, and now and then a list a third time. The

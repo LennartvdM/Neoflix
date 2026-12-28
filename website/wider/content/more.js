@@ -398,7 +398,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       tells: [
         { at: 'Whoever chairs', text: '{chair: The chair} needs {hours: two to three hours} for each session. That’s to watch the recording with {them: the people who are in it}, choose the fragments, and think about how to begin.\n\nIn Leiden five doctors and nurses have been trained for it, and they take turns, so it isn’t the same person every time.' },
         { at: 'Everybody else', text: 'For {team: the others} it’s {half: half an hour}, every other week. On average there are seventeen of them.\n\nThey try not to run over, because people have to fit it in around their shift.' },
-        { at: 'Added up', text: 'Seventeen times half an hour is {together: eight and a half hours}, and with {alone: the chair’s two to three} it comes to about eleven for one session. The sum is ours.\n\nIt’s the least it takes. What we don’t know the hours of isn’t in it.' },
+        { at: 'Added up', text: 'Seventeen times half an hour is {together: eight and a half hours}, and with {alone: the chair’s two to three} it comes to about eleven for one session. The sum is ours.\n\nIt will be more in practice, because what we don’t know the hours of isn’t in it.' },
         { at: 'What comes after', text: 'Somebody has to do something with what came up. In Leiden {group: a small group} met every two weeks to go through it. How long that took {unknown: isn’t described}.\n\nThey also had {researcher: a researcher}, who observed the sessions and worked out what came of them. How well it would run without one is difficult to say.' },
         { at: 'The equipment', text: 'You can start with {phone: a phone that belongs to the ward}, on a stand. The more expensive things can wait until you know that you’ll go on.\n\n[What the four units use](/questions/what-is-recorded) is on another page, and further down here is what to put in a budget.' },
         { at: 'What we can’t tell you', text: 'Whether the chair’s hours are paid time, what it costs in money, and who looks after {beds: the beds} during that half hour. It isn’t written down anywhere we’ve looked.\n\nYou’ll probably be asked, so it’s good to have thought about {covers: who stays on the ward}.' },
@@ -448,7 +448,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'table', name: 'Where the 120 points went', draw: 'changed/stacks',
       heads: ['', 'What they did with it', 'For example'],
       rows: [
-        ['84 were variation', 'Passed on as a tip, in the session, by email, in the newsletter or on a poster. What works best depends on the child and the situation, so it didn’t become a rule.', 'Putting on a tourniquet, thermal care, calling out a desaturation'],
+        ['84 were variation', 'Passed on as a tip, in the session, by email, in the newsletter or on a poster. What works best depends on the child and the situation, so it didn’t become a rule.', 'Putting on a tourniquet, thermal care, how to call out the saturation'],
         ['20 were something to practise', 'Training, or something made for it', 'A short film about the commands during intubation'],
         ['10 were a protocol or a piece of equipment', 'Discussed at a larger staff meeting first, since only part of the team is at any session', 'Where the sterile gloves are laid out'],
         ['6 were a question', 'Taken to an expert, another unit, or the research team', 'Who you call when a baby can be neither ventilated nor intubated, which they asked other units, and how to apply hand alcohol, which an infection prevention expert could tell them'],
@@ -473,7 +473,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         { title: 'Good examples went into the training', text: 'There were recordings on which it did go well. Some of those were made into a film for the newborn life support course, which all the staff follow.' },
         { title: 'More came up', text: 'Later sessions showed that it helps to have settled a few things before you begin: who does what, for instance, and whether everything is there.' },
         { title: 'A checklist was drafted', text: 'For a moment of stopping together, just before a procedure. Doctors and nurses both commented on it.' },
-        { title: 'They tried it on camera', text: 'They recorded a procedure with the checklist, looked at that in a session as well, and adjusted the list before it came into use. Altogether it took up to six months.' },
+        { title: 'They tried it on camera', text: 'They tried out the checklist and recorded that, looked at it in a session as well, and adjusted the list before it came into use. Introducing the checklist took up to six months.' },
       ],
       from: ['Paper 3', 'Toolbox 13.4'],
     },
@@ -484,7 +484,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'history', name: 'How much sedation is needed',
-      text: 'It came up in a session that nobody spends as much time with a baby as the nurse does, so that the nurse might be the first to say whether it needs more. Everybody was told, and on later recordings nurses spoke up sooner about a baby’s comfort.',
+      text: 'It came up in the sessions that the nurse knows the baby best, and could take the lead in saying how much sedation it needs. Everybody was told, and on later recordings nurses were more assertive about how comfortable a baby was.',
       from: ['Paper 3', 'Toolbox 13.3'],
     },
     {
@@ -504,7 +504,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'On your own ward',
-      text: 'You don’t need 120 points. After a session, take one that somebody would like to do something about, and write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again.\n\nThat last one is easily forgotten, and it’s how Leiden found out about the gloves.',
+      text: 'You don’t need 120 points. After a session, take one that somebody would like to do something about, and write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again.\n\nThat last one is easily forgotten, and it’s how Leiden found out about the gloves. The advice is ours.',
       from: ['Paper 3', 'Toolbox 13'],
     },
   ],
@@ -722,7 +722,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'steps', name: 'How they went about it',
       steps: [
         { title: 'Choose a procedure', text: 'One that both units do often, such as an intubation. Each session was about one procedure.' },
-        { title: 'Find a recording on each side', text: 'As alike as possible, so that what differs is the way of working and not the baby. The people in it were asked again, for this use, and could say no without any consequence.' },
+        { title: 'Find a recording on each side', text: 'As alike as possible, so that what differs is the way of working and not the baby. The people in it were asked again, for this use, and could say no without any consequence. The parents had given consent as well, in Leiden also for this use.' },
         { title: 'Make a checklist from both guidelines', text: 'They laid their guidelines side by side, and made one list of it: the baby and the reason for the procedure, the equipment, medication and comfort, the steps, how the result is checked. Everybody got it beforehand.' },
         { title: 'Take out what identifies somebody', text: 'The patient’s data went out of the picture. And they shared the screen, not the file, so that a recording never left its own hospital.' },
         { title: 'Watch both, with a chair from each unit', text: 'Each unit introduced its own case. They spoke English, and since the people on a recording speak their own language, somebody explained what was being said. What they noticed went onto the list.' },
@@ -771,7 +771,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'On your own ward',
-      text: 'It can begin without a recording. Ask somebody you know at another hospital for their guideline on one procedure, and lay it beside yours. What you notice then is already something to talk about, and it needs no consent and no equipment.\n\nIn Leiden and Vienna some of them knew each other already, and both units had been reviewing their own recordings for years. The authors say themselves that it may go differently for units that are new to it.',
+      text: 'It can begin without a recording. Ask somebody you know at another hospital for their guideline on one procedure, and lay it beside yours. What you notice then is already something to talk about, and it needs no consent and no equipment.\n\nIn Leiden and Vienna some of them knew each other already, and both units had been reviewing their own recordings for years. The authors say themselves that it may go differently for units that are new to it. Beginning with the guidelines alone is our own suggestion.',
       from: ['Paper 6'],
     },
   ],
@@ -902,7 +902,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       rows: [
         ['You’re starting on your own, with hardly any time or equipment', '[Melbourne](/questions/what-is-recorded). One camera with a wide lens on the resuscitator, held by magnets, which has the monitor in view as well.', 'The camera overheats. And of the 108 recordings, 37 have been formally reviewed.'],
         ['You’d like doctors and nurses to look back together', '[Leiden](/questions/the-room). Half an hour every other week, with everybody asked three times.', 'Because it’s voluntary, not everything is recorded. And [the preparation takes hours](/questions/what-it-costs).'],
-        ['Your hospital wants to arrange it for everybody at once', '[Philadelphia](/questions/the-familys-say). It’s part of the consent on admission, with a way to opt out, and recordings are deleted after 28 or 45 days.', 'Somebody forgets to press the button, and then the beginning is missing. And reviewing takes a lot of time there too.'],
+        ['Your hospital wants to arrange it for everybody at once', '[Philadelphia](/questions/the-familys-say). It’s part of the consent on admission, with a way to opt out, and recordings are deleted after 28 or 45 days.', 'Now and then, at one of the two hospitals, the beginning is missing or somebody forgets to press the button. And reviewing takes a lot of time there too.'],
         ['You’re thinking of procedures on the unit, not only of births', '[Vienna](/questions/what-is-recorded). From lines and lumbar punctures to surgery, partly with eye-tracking glasses.', 'Getting approval for privacy, and arranging the consent.'],
       ],
       note: 'The division is ours. You can also take the camera from one and the consent from another, as long as your own hospital agrees to it.',
@@ -918,7 +918,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Staff', 'Asked three times', 'Asked verbally', 'Informed, at one of the two hospitals', 'Asked before recording and before review'],
         ['Parents', 'Asked if family can be seen', 'Can opt out', 'Consent on admission, can opt out', 'A waiver'],
         ['How long it’s kept', 'Until it has been used', 'Not described', '28 or 45 days', 'Seven years'],
-        ['What they find difficult', 'Not everything is recorded, because it’s voluntary', 'Privacy approval and consent', 'The beginning is missing if nobody presses the button in time', 'The camera overheats'],
+        ['What they find difficult', 'Not everything is recorded, because it’s voluntary', 'Privacy approval and consent', 'Sometimes the beginning is missing, at one of the two', 'The camera overheats'],
       ],
       note: 'In short, so without the exceptions. Those are on the pages about [the cameras](/questions/what-is-recorded), [the staff](/questions/the-staffs-say), [the family](/questions/the-familys-say) and [how long it’s kept](/questions/kept-for).',
       from: ['units', 'Paper 6'],
@@ -987,7 +987,7 @@ So the sessions changed along the way. They added a closing round, in which the 
   elsewhere: [
     {
       kind: 'history', name: 'An open ward in Sydney',
-      text: 'An intensive care unit in Sydney had been built as one open space. That was safe in one way, because you could always find each other, and less so in another, because anybody could be interrupted at any moment.\n\nThe staff looked at recordings of their own work, in four group discussions. It turned out that they were already solving part of it themselves, with a curtain, some tape or a sign, and sometimes simply by where they stood. Afterwards they used the same approach for other places on the ward that gave trouble.\n\nIt was a study of how people work. It didn’t count whether there were fewer interruptions afterwards.',
+      text: 'An intensive care unit in Sydney had been built as one open space. That was safe in one way, because you could always find each other, and less so in another, because anybody could be interrupted at any moment.\n\nResearchers interviewed the staff, watched them at work for five weeks, and looked at recordings with them in four group discussions. It turned out that they were already solving part of it themselves, with a curtain, some tape or a sign, and sometimes simply by where they stood. Afterwards they used the same approach for other places on the ward that gave trouble.\n\nIt was a study of how people work. It didn’t count whether there were fewer interruptions afterwards.',
       note: 'We have only read the summary.',
       from: ['Hor 2014'],
     },
@@ -1027,7 +1027,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'list', name: 'If they come to you',
       tells: [
         { at: 'What they ask', text: '{they: A few of your colleagues} would like to record one procedure, and look back at it together. {plan: What they need} for a trial is small: some volunteers, a phone or a camera that belongs to the ward, and half an hour now and then.\n\nYou don’t have to decide about more than the trial.' },
-        { at: 'What it takes', text: 'Mostly time. In Leiden {everybody: seventeen people} come to a session on average, for half an hour each. {chair: Whoever chairs} needs two to three hours to prepare it.\n\nThat makes at least eleven hours of staff time for one session, and following up what comes out of it is extra. [What it takes](/questions/what-it-costs) has the rest, and what we don’t know.' },
+        { at: 'What it takes', text: 'Mostly time. In Leiden {everybody: seventeen people} come to a session on average, for half an hour each. {chair: Whoever chairs} needs two to three hours to prepare it.\n\nThat makes about eleven hours of staff time for one session, by our own sum, and following up what comes out of it is extra. [What it takes](/questions/what-it-costs) has the rest, and what we don’t know.' },
         { at: 'What you get for it', text: 'In nine months Leiden noted 120 points. {tips: Most of them} were differences between colleagues that could be passed on as tips. {change: Ten} led to a change in a protocol or a piece of equipment, and {rest: the others} to training or a question for an expert.\n\nGuidelines are followed better in most studies. Whether patients do better [hasn’t been shown](/questions/does-it-work).' },
         { at: 'What only you can promise', text: 'That recordings {paper: will never be used to assess anybody}. Your colleagues can’t promise that themselves. There’s [an agreement](/sheets/agreement) that you can adapt.\n\nWithout it we wouldn’t start. We’d also be careful in a team where there’s an open conflict.' },
         { at: 'What is easier for you', text: 'In an American survey, nine units that wanted to begin were asked what held them back. Eight mentioned support from {legal: the legal department}, and seven the hospital’s own administration.\n\nSo it may help your colleagues a good deal if you call legal and privacy yourself, and {it: IT} for a safe way from the camera to the server.' },
@@ -1036,10 +1036,11 @@ So the sessions changed along the way. They added a closing round, in which the 
       ],
       lines: [
         'You’re asked for a trial with one procedure, and not for more than that.',
-        'It takes at least eleven hours of staff time for each session, at the size of Leiden’s.',
+        'It takes about eleven hours of staff time for each session, at the size of Leiden’s.',
         'What only you can promise is that recordings aren’t used to assess anybody.',
         'Agree beforehand when you’ll look at it again.',
       ],
+      note: 'That you call legal and privacy yourself, and the reasons to stop, are our own suggestions.',
       from: ['Paper 4', 'Paper 3', 'Toolbox 2.3', 'Quick-start', 'Hill 2026'],
     },
     {
@@ -1047,7 +1048,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       heads: ['', 'What it comes down to', 'More about it'],
       rows: [
         ['Assessment', 'Recordings aren’t used to assess anybody, and that is on paper before the first one.', '[Is your team all right with it?](/questions/the-staffs-say)'],
-        ['Time', 'At least eleven hours of staff time for a session, and more for the follow-up, at an hour when doctors and nurses can both come', '[What does it take?](/questions/what-it-costs)'],
+        ['Time', 'About eleven hours of staff time for a session, and more for the follow-up, at an hour when doctors and nurses can both come', '[What does it take?](/questions/what-it-costs)'],
         ['Patients and families', 'Consent, an opt-out or a waiver, together with your privacy officer', '[Is the family all right with it?](/questions/the-familys-say)'],
         ['Storage', 'Where, for how long, and who can open it', '[How long do you keep it?](/questions/kept-for)'],
         ['An incident', 'Whether a recording has to be kept, together with your legal department', '[What if a mistake is on it?](/questions/a-mistake)'],
@@ -1113,7 +1114,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         'What came out of the sessions, and what has been done with it?',
         'What else would colleagues like to see recorded? In Leiden they mentioned chest drains and lumbar punctures, in the interviews.',
         'Would it help to put the camera somewhere else?',
-        'Is there somebody whose side we never see? In Leiden people missed the nurse’s point of view, and what parents think.',
+        'Is there somebody whose side we never see? In Leiden people suggested recording from the nurse’s side, and using what parents think.',
       ],
       note: 'You don’t have to go through all of them at once. One of these at the end of a session is a beginning, and that’s our own suggestion.',
       from: ['Toolbox 17', 'Paper 2'],
