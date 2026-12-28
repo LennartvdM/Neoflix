@@ -86,6 +86,7 @@ export const WHERE = {
     'Doing both': beside('memory'),
   },
   'being-recorded': { 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 } },
+  'what-changed': { 'How much sedation is needed': { ...beside('speaks'), holds: ['the nurse knows the baby best'] } },
   'two-units': {
     'How they went about it': { ...beside('shared'), holds: ['they shared the screen, not the file'] },
     'What a guideline doesn’t show': beside('beyond'),
