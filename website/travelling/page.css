@@ -453,23 +453,25 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   /* (one thing of the page by itself: Page.jsx, printOnly) */
   .trv-pg[data-prints] .trv-pg__read > :not(.trv-pg__main), .trv-pg[data-prints] .trv-pg__main > :not(.prints) { display: none; }
   .trv-pg[data-prints] .trv-pg__read > .trv-pg__printed { display: block; }
-  /* A sheet by itself is one sheet of paper: also the longest of them (as wider.css does for the sheet at its own address). A box that hides what
-     overflows is moved whole to the next sheet of paper and cut there, so on paper it does not. */
-  .trv-pg[data-prints] .trv-pg__sheet { overflow: visible; box-shadow: none; border-radius: 0; }
-  /* (and nothing of the page's own air round it: that was what sent the longest one to a second sheet of paper) */
+  /* What there is to take along, on paper: tighter than on a screen, and everything goes by one size, `--pt`. In the page that is 10 pt; by itself it is as large as still fits one sheet of paper
+     (`PAPER`, Page.jsx: measured, scripts/travelling-pages.mjs holds it to that), as wider.css does for the sheet at its own address. A box that hides what overflows is moved whole to the next
+     sheet of paper and cut there, so on paper it does not. */
+  .trv-pg__sheet { --pt: 10pt; overflow: visible; box-shadow: none; border-radius: 0; }
+  .trv-pg[data-prints] .trv-pg__sheet { --pt: var(--alone, 10pt); }
+  .trv-pg__sheet > header { padding: 12px 16px 10px; border-radius: 10px; }
+  .trv-pg__sheet > header h2 { font-size: calc(var(--pt) * 2); }
+  .trv-pg__sheet > header p { font-size: var(--pt); line-height: 1.4; }
+  /* (two columns that fill up evenly, not rows of a grid: a short part beside a long one leaves no hole) */
+  .trv-pg__sheet > div, .trv-pg__sheet > div:has(> div:nth-child(4)) { display: block; columns: 2; column-gap: 26px; padding: 12px 16px 8px; font-size: var(--pt); line-height: 1.4; }
+  .trv-pg__sheet > div > div, .trv-pg__sheet > div:has(> div:nth-child(4)) > div { margin-bottom: calc(var(--pt) * 0.9); padding-bottom: 0; }
+  .trv-pg__sheet h3 { font-size: calc(var(--pt) * 1.15); margin-bottom: calc(var(--pt) * 0.22); }
+  .trv-pg__sheet li + li { margin-top: calc(var(--pt) * 0.22); }
+  .trv-pg__sheet dl > div + div { margin-top: calc(var(--pt) * 0.3); }
+  .trv-pg__sheet dd { font-size: calc(var(--pt) * 0.95); }
+  .trv-pg__sheet > .trv-pg__small { padding: 4px 16px 0; font-size: calc(var(--pt) * 0.9); }
+  /* (and by itself nothing of the page's own air round it: that was what sent the longest one to a second sheet of paper) */
   .trv-pg[data-prints] .trv-pg__sheet-of-paper { min-height: 0; padding-bottom: 0; }
   .trv-pg[data-prints] .trv-pg__read { padding-block: 0; }
   .trv-pg[data-prints] .trv-pg__main { margin-top: 0; }
-  .trv-pg[data-prints] .trv-pg__sheet > header { padding: 12px 16px 10px; border-radius: 10px; }
-  .trv-pg[data-prints] .trv-pg__sheet > header h2 { font-size: 20pt; }
-  .trv-pg[data-prints] .trv-pg__sheet > header p { font-size: 10pt; line-height: 1.4; }
-  /* (two columns that fill up evenly, not rows of a grid: a short part beside a long one leaves no hole) */
-  .trv-pg[data-prints] .trv-pg__sheet > div { display: block; columns: 2; column-gap: 26px; padding: 12px 16px 8px; font-size: 10pt; line-height: 1.4; }
-  .trv-pg[data-prints] .trv-pg__sheet > div > div { margin-bottom: 12px; }
-  .trv-pg[data-prints] .trv-pg__sheet h3 { font-size: 11.5pt; margin-bottom: 3px; }
-  .trv-pg[data-prints] .trv-pg__sheet li + li { margin-top: 3px; }
-  .trv-pg[data-prints] .trv-pg__sheet dl > div + div { margin-top: 4px; }
-  .trv-pg[data-prints] .trv-pg__sheet dd { font-size: 9.5pt; }
-  .trv-pg[data-prints] .trv-pg__sheet > .trv-pg__small { padding: 4px 16px 0; font-size: 9pt; }
   .trv-pg[data-prints] .trv-pg__printed { margin-bottom: 8px; }
 }

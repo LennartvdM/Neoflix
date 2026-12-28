@@ -389,6 +389,7 @@
    other way round, and the picture travels there. What waits under the text is mirrored about the middle of the drawing (280); the drawing itself isn't, there are words in it. */
 @property --shows-l { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --shows-r { syntax: '<number>'; inherits: false; initial-value: 1; }
+@media screen {
 @container (min-width: 641px) {
   .nfg-walk { --part: 63%; --goes: 0.58s cubic-bezier(0.5, 0, 0.12, 1); grid-template-columns: minmax(0, 1fr); gap: 0; }
   .nfg-walk > * { grid-row: 1; grid-column: 1; }
@@ -435,6 +436,7 @@
   .nfg-walk.left .nfg-who.gone { transform: translate(calc(638px + var(--k) * 92px), 372px) scale(-1.75, 1.75) !important; }
   .nfg-walk.turns :is(.nfg-who.gone, .nfg-near) { opacity: 0; transition: opacity 0.16s, transform 0s 0.18s; }
 }
+} /* (screen) */
 @media (prefers-reduced-motion: reduce) { .nfg-walk__picture > div, .nfg-walk__picture > div > svg, .nfg-walk__soft, .trv-pg__scroll .nfg-walk__stop, .trv-pg__scroll .nfg-walk__stop.on { transition: none; } }
 .nfg-walk__beyond .window rect { fill: #d6e4fb; } .nfg-walk__beyond .window path { fill: none; stroke: #fff; stroke-width: 9; }
 .nfg-room .card { fill: #fff; }
@@ -546,7 +548,12 @@
 @keyframes nfg-walks-b { 0%, 25%, 50%, 75%, 100% { transform: none; } 12%, 62% { transform: translateY(-5px) rotate(3deg); } 37%, 87% { transform: translateY(-5px) rotate(-3deg); } }
 @keyframes nfg-hops { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.05, 0.94); } 55% { transform: translateY(-8px) scale(0.98, 1.03); } 85% { transform: scale(1.03, 0.97); } }
 @keyframes nfg-waves { 0%, 100% { transform: none; } 30%, 70% { transform: translate(2px, -20px); } 50% { transform: translate(6px, -18px); } }
-@media print { .nfg-walk { display: block; } .nfg-walk__picture { display: none; } .nfg-walk__stop { min-height: 0; padding-bottom: 14px; break-inside: avoid; } .nfg-says { text-decoration: none; } }
+/* On paper nothing goes by: every stop has the picture beside it, as it is at that stop (Walk.jsx, `paper`). */
+@media print {
+  .nfg-walk { display: block; } .nfg-walk__picture { display: none; } .nfg-says { text-decoration: none; }
+  .nfg-walk__stop { min-height: 0; padding-bottom: 26px; break-inside: avoid; display: flow-root; } .nfg-walk__stop h3 { font-size: 18px; margin-bottom: 8px; } .nfg-walk__stop p { font-size: 14.5px; line-height: 1.55; } .nfg-walk__stop p + p { margin-top: 9px; }
+  .nfg-walk__still { float: right; width: 47%; } .nfg-walk__still ~ * { margin-right: calc(47% + 28px); } .nfg-walk__still svg { display: block; width: 100%; height: auto; } .nfg-walk__still * { transition: none !important; animation: none !important; }
+}
 
 /* What people said afterwards, a head for every time somebody came (forms.jsx). */
 .nfg-one { --cap: #b4c0ea; --line: #7f8ec9; transition: transform 1.8s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--n) * 30ms), opacity 0.6s; }

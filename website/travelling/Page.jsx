@@ -311,11 +311,13 @@ function printOnly(el) {
   window.print();
 }
 
+/** How large each is printed by itself, in points: as large as fits one sheet of paper, A4 or Letter, with half a point to spare (page.css, `--pt`). Most are 13; these have more on them. */
+const PAPER = { overview: 12, agreement: 12, parents: 12.5, proposal: 9.5 };
 /** What somebody takes along, in full on the page it belongs to, and printed by itself. */
 function Sheet({ id, does }) {
   const { title, use, parts, note, ticks } = SHEETS[id];
   return (
-    <section className="trv-pg__sheet" id={`sheet-${id}`}>
+    <section className="trv-pg__sheet" id={`sheet-${id}`} style={{ '--alone': `${PAPER[id] ?? 13}pt` }}>
       <header>
         <span>To take along</span>
         <h2>{title}</h2>

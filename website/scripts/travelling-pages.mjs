@@ -299,12 +299,25 @@ const onPaper = async () => {
     if (got.wide) faults.push(`paper: ${slug}: ${got.wide} table(s) wider than the sheet`);
     if (!got.from || !got.from.includes(`/questions/${slug}`)) faults.push(`paper: ${slug}: the sheet doesn't say where it is from`);
     if (got.bar) faults.push(`paper: ${slug}: the bar prints`);
+    // A scrollytell has on paper, at every stop, its picture beside the text (Walk.jsx, `paper`): it once printed as a strip of text without any, and an empty sheet after it.
+    const tells = await page.evaluate(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+      const all = [...document.querySelectorAll('.nfg-walk__stop')].map((stop) => {
+        const [text, still, whole] = [stop.querySelector('p'), stop.querySelector('.nfg-walk__still svg'), stop].map((el) => el?.getBoundingClientRect());
+        return { name: stop.querySelector('h3').textContent, pictured: still?.height > 60, wide: text.width / whole.width, empty: whole.height - Math.max(still?.height || 0, stop.lastElementChild.getBoundingClientRect().bottom - whole.top) };
+      });
+      window.dispatchEvent(new Event('afterprint'));
+      return all;
+    });
+    for (const { name, pictured, wide, empty } of tells) if (!pictured || wide < 0.4 || empty > 60) faults.push(`paper: ${slug}: the stop "${name}" has ${pictured ? 'its picture' : 'no picture'}, text over ${Math.round(wide * 100)}% of the sheet and ${Math.round(empty)} px of nothing under it`);
     // Each thing to take along, printed by itself ("Print this", Page.jsx printOnly): one sheet of paper, also the longest.
     for (const id of await page.$$eval('.trv-pg__sheet', (all) => all.map((one) => one.id))) {
       await page.evaluate((id) => { document.getElementById(id).classList.add('prints'); document.querySelector('.trv-pg').dataset.prints = ''; }, id);
-      const paper = await page.pdf({ format: 'A4', margin: { top: '14mm', bottom: '14mm', left: '14mm', right: '14mm' } });
-      const sheets = (paper.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-      if (sheets !== 1) faults.push(`paper: ${slug}: "${id}" by itself takes ${sheets} sheets of paper`);
+      for (const format of ['A4', 'Letter']) {
+        const paper = await page.pdf({ format, margin: { top: '14mm', bottom: '14mm', left: '14mm', right: '14mm' } });
+        const sheets = (paper.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+        if (sheets !== 1) faults.push(`paper: ${slug}: "${id}" by itself takes ${sheets} sheets of ${format} (its size: PAPER, Page.jsx)`);
+      }
       await page.evaluate((id) => { document.getElementById(id).classList.remove('prints'); delete document.querySelector('.trv-pg').dataset.prints; }, id);
     }
   }

@@ -13,6 +13,7 @@
  * On arriving at a stop its words are gone through once, one after the other, so that one sees what belongs to what.
  */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { paragraphs } from '../content/places.js';
 import { beats } from './beats.js';
 
@@ -51,6 +52,18 @@ const Beyond = () => (
   </svg>
 );
 
+/** Is it being printed? Then the page has to be whole at once: the browser takes it as it is when this event is over. */
+function usePaper() {
+  const [paper, setPaper] = useState(false);
+  useEffect(() => {
+    const [on, off] = [true, false].map((yes) => () => flushSync(() => setPaper(yes)));
+    window.addEventListener('beforeprint', on);
+    window.addEventListener('afterprint', off);
+    return () => { window.removeEventListener('beforeprint', on); window.removeEventListener('afterprint', off); };
+  }, []);
+  return paper;
+}
+
 export default function Walk({ stops, line, Picture }) {
   const ref = useRef(null);
   const [at, setAt] = useState(0);
@@ -58,6 +71,7 @@ export default function Walk({ stops, line, Picture }) {
   const [own, setOwn] = useState(null); // what the reader points at
   const [seen, setSeen] = useState(false);
   const lit = own || led;
+  const paper = usePaper(); // then every stop has the picture beside it, as it is there
   const [first, setFirst] = useState(false); // on which side the picture begins: left? (Page.jsx, `LEFT`)
   const [turns, setTurns] = useState(false); // it is on its way to the other
   const now = useRef(0);
@@ -149,6 +163,7 @@ export default function Walk({ stops, line, Picture }) {
         {stops.map((stop, n) => (
           <div key={stop.at} className={`nfg-walk__stop${left(n) ? ' left' : ''}${n === at ? ' on' : ''}`}>
             <Marker names={named(stop.text)} lit={n === at ? lit : null} />
+            {paper ? <div className="nfg-walk__still"><Picture at={n} lit={null} /></div> : null}
             <h3>{stop.at}</h3>
             {paragraphs(stop.text).map((p) => (
               <p key={p}>{bits(p).map((b, k) => (b.is
