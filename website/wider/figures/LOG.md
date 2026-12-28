@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 46 · Footage has its colours (2026-12-28)
+
+- The owner wants footage in warm, real colours and all the rest pale; the footage session did the screens, and I did what I had drawn on one by hand: the head in front of the camera, the mother behind the squares
+  (parents have their film colours in `people.jsx` now), the bend in the catheter. The six pictures of The equipment are what six cameras see, so they are footage from edge to edge. The monitor is a chart and stays blue.
+- White balance can be shown now: too blue, right, too dark (`settings.jsx`).
+- Pictures take turns left and right of the text (the owner). What stands under the text goes along, mirrored; looked at for every walk of mine.
+
 ### 45 · What can wait is out of focus (2026-12-28)
 
 - "If your first one is this week" was a table of what has to be there and what can wait. It is one room now, as a camera sees it (`thisweek.jsx`): what has to be there is in focus, what can wait stands there as well, slightly out of it.

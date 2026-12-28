@@ -17,7 +17,8 @@ export const TONES = {
   nobody: { cap: '#e9eef8', body: '#e9eef8', line: '#b9c5de', skin: '#fdfdff' },
 };
 /** The same people on film: their real colours (travelling/film/palette.js). */
-const FILMED = Object.fromEntries(['doctor', 'nurse', 'other', 'guide'].map((as) => [as, { cap: real(as), body: real(as), line: edge(as), skin: real(`${as}Skin`) }]));
+export const FILMED = Object.fromEntries(['doctor', 'nurse', 'other', 'guide'].map((as) => [as, { cap: real(as), body: real(as), line: edge(as), skin: real(`${as}Skin`) }]));
+for (const [as, hair, more] of [['parent', 'fair'], ['partner', 'dark', { bun: true }]]) FILMED[as] = { cap: real(hair), body: real('family'), line: edge(hair), skin: real('familySkin'), hair: true, ...more };
 /** The same for what the CSS colours (`.nfg-filmed`, figures.css): on the group that is seen through a camera. */
 export const filmed = { '--rec': real('rec'), '--wall': real('wall'), '--floor': real('floorLit'), '--sheet': real('sheet'), '--steel': real('steel'), '--iron': real('iron'), ...Object.fromEntries(Object.entries(FILMED).flatMap(([as, t]) => [[`--${as}`, t.body], [`--${as}-line`, t.line], [`--${as}-skin`, t.skin]])) };
 const LINE = 1.4;
