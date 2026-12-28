@@ -30,6 +30,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 97 · Six small scenes beside the stories
+
+With words and drawings in one overview it showed at once: "Outside neonatology" and "Can two units watch together?" were long white cards with an empty third of the page beside them. **Kept:** six scenes in `figures/sides.jsx`, in the
+illustration session's way (`beside`): a curtain in an open ward, somebody who plays the colleague on the floor and waves, two who come out much the same, two with their guidelines down for a moment, two hospitals at one picture, and
+somebody who sees only what is in hand. They cost no height, and say nothing the text doesn't.
+
+- Also merged: the room that goes on under the text (the story's session), and whoever sticks out of a card (the illustration session).
+
 ### 96 · The overview is the pages themselves
 
 The owner: "The overview needs the illustrations to be able to judge the content, it's out of date". The overview was set apart from the site (`wider-content.mjs`), words only, with storyboards from three days ago in place of the

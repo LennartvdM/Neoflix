@@ -21,6 +21,7 @@ import { Road } from './road';
 import { Recorded } from './recorded';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
+import { Acted, Alike, Beyond, Curtain, Narrow, Shared } from './sides';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
@@ -39,15 +40,19 @@ import { Works } from './works';
 // One on a line: three sessions add to this.
 export default {
   ...SCENES,
+  acted: Acted,
   afterwards: Afterwards,
+  alike: Alike,
   along: Along,
   'asked-thrice': AskedThrice,
   asks: Asks,
   attempt: Attempt,
   begins: Begins,
+  beyond: Beyond,
   comes: Comes,
   compare: Compare,
   cords: Cords,
+  curtain: Curtain,
   decide: Decide,
   decides: Decides,
   discomfort: Discomfort,
@@ -67,6 +72,7 @@ export default {
   melbourne: Melbourne,
   mistake: Mistake,
   moved: Moved,
+  narrow: Narrow,
   need: Need,
   nine: Nine,
   'of-them': OfThem,
@@ -75,6 +81,7 @@ export default {
   'ran-into': RanInto,
   road: Road,
   recorded: Recorded,
+  shared: Shared,
   stopped: Stopped,
   studies: Studies,
   takes: Takes,

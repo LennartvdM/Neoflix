@@ -6,13 +6,13 @@ import React from 'react';
 import { Child } from './child';
 import { Head, Person, TONES } from './people';
 
-const LINE = '#8b9ac2';
-const FLOOR = 200;
-const Scene = ({ children, high = 212 }) => <svg viewBox={`0 ${212 - high} 220 ${high}`} aria-hidden="true">{children}</svg>;
-const Shade = ({ x, w = 34 }) => <ellipse cx={x} cy={FLOOR + 1} rx={w} ry="5" fill="#2a3a72" opacity="0.1" />;
-const Hand = ({ x, y, as, r = 7 }) => <circle cx={x} cy={y} r={r} fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.8" />;
+export const LINE = '#8b9ac2';
+export const FLOOR = 200;
+export const Scene = ({ children, high = 212 }) => <svg viewBox={`0 ${212 - high} 220 ${high}`} aria-hidden="true">{children}</svg>;
+export const Shade = ({ x, w = 34 }) => <ellipse cx={x} cy={FLOOR + 1} rx={w} ry="5" fill="#2a3a72" opacity="0.1" />;
+export const Hand = ({ x, y, as, r = 7 }) => <circle cx={x} cy={y} r={r} fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.8" />;
 /** A sheet of paper with lines on it, round (x, y). */
-const Sheet = ({ x, y, w = 34, h = 44, turn = 0, lines = 4 }) => (
+export const Sheet = ({ x, y, w = 34, h = 44, turn = 0, lines = 4 }) => (
   <g transform={`translate(${x} ${y}) rotate(${turn})`}>
     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx="3.5" fill="#fff" stroke={LINE} strokeWidth="1.6" />
     {Array.from({ length: lines }, (_, n) => <path key={n} d={`M${-w / 2 + 6} ${-h / 2 + 10 + n * 8} h${(w - 12) * (n % 3 === 2 ? 0.6 : 1)}`} stroke="#b9c8e4" strokeWidth="2.6" strokeLinecap="round" />)}

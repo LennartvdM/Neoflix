@@ -14,7 +14,12 @@ const talk = (high) => ({ figure: 'talk', how: 'instead', whole: true, foot: fal
 const beside = (figure) => ({ figure, how: 'beside', high: 200 });
 
 export const WHERE = {
-  elsewhere: { 'Where else it has been done': { figure: 'fields', how: 'instead', whole: true, high: 330 } },
+  elsewhere: {
+    'An open ward in Sydney': { ...beside('curtain'), holds: ['with a curtain, some tape or a sign'] },
+    'A protocol that was acted out first': { ...beside('acted'), holds: ['six times in all'] },
+    'Where it made little difference': { ...beside('alike'), holds: ['there was no clear difference between them'] },
+    'Where else it has been done': { figure: 'fields', how: 'instead', whole: true, high: 330 },
+  },
   'the-room': {
     'When somebody is worried': talk(560),
     'Who comes, and how often': {
@@ -76,11 +81,14 @@ export const WHERE = {
     'What there is to decide': { figure: 'decide', how: 'instead', whole: true, high: 400 },
   },
   'we-debrief': {
+    'What people remember afterwards': { ...beside('narrow'), holds: ['they sometimes see little more than their own task'] },
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
     'Doing both': beside('memory'),
   },
   'being-recorded': { 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 } },
   'two-units': {
+    'How they went about it': { ...beside('shared'), holds: ['they shared the screen, not the file'] },
+    'What a guideline doesn’t show': beside('beyond'),
     'Seven differences': {
       figure: 'moved', how: 'instead', whole: true, high: 900,
       holds: ['They noted nineteen relevant differences, of which seven led to a change or a new insight. In the other cases both kept doing what they did.', 'Vienna uses it more often.', 'One of the two took over the other’s. The paper isn’t consistent about which.', 'Leiden has trained its staff in comfort measures, since January 2024.', 'Leiden cuts the cord differently, so that the clamp stays out of the field. Vienna added the draping to its checklist.', 'Vienna trains junior staff in ultrasound, and has made a guideline.', 'Both use ultrasound more often.', 'Leiden is including Vienna’s set-up in its own plans.'],
