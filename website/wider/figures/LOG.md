@@ -1,0 +1,113 @@
+# Illustration: the log
+
+Newest first. What was tried, kept or dropped, and what it taught.
+
+`node scripts/figures-look.mjs <folder> [page ...]` says where the reading is heaviest and photographs a page whole. `where.js` says which figure
+stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a figure is drawn after are no longer on the page.
+
+## Next
+
+- What do you record? is still 145 px longer than before the figures. "In use" and the two small histories at the end are what is left.
+- The two sheets at the end of How do we start?: four windows, and they are to print. A mark per part, perhaps.
+
+## For the owner
+
+## Rounds
+
+### 10 · Something to see near the top (2026-12-28)
+
+Expected: that the four unit cards can be compared without reading them.
+
+- **A small picture at the foot of each unit's card**, on the pages of the eight questions (`glance.jsx`, 31 of them; Vienna's first look has no answer yet, so no picture). *Kept.* Three questions, a yes, a
+  notice, a signature: the row under Is your team all right with it? says it before the words do. They cost 70 px a page (140 beside the film, where the cards stand two and two). At the foot and not at the top,
+  because there most cards had room left.
+- **Outside neonatology**: six fields as six small cards. *Kept, in place of the table*, and the page is 64 px shorter. Every page has something to look at now.
+
+
+### 9 · What the units use, side by side, and two corrections (2026-12-28)
+
+- After a message from the wider site's session: **What the studies found** says that Leiden compared 42 births with 170, and that Nadler compared two halves of the same nine months, not before with after.
+- **What the units use**: five things across, a mark where a unit says so. *Kept*, the models folded under it. The first version had who can be recognised on a line of its own and won only 45 px;
+  as a last column it wins about 100.
+- **How the four compare**, side by side: the table's own words, with questions, heads, cameras and a bar above them where there is something to count. *Kept.* Three questions, one, a notice, two: that
+  row says more than the others together. Where a unit has "several" cameras the picture is a stack, not one camera.
+
+
+### 8 · 58 sessions (2026-12-28)
+
+- A square for each session and a small screen for each of the 113 recordings. *Kept, on trial*: it shows that one looks at two in a session, roughly, but it is the third figure of this kind.
+  The next number should be tried in another way.
+
+### 7 · Steps with a picture where the number stood (2026-12-28)
+
+Expected: that a page beside the film, which has no free strip, can have its pictures in the 58 px the number took.
+
+- **On the day** and **How it goes in Melbourne**. *Kept*: the same height, and the longest stretch on both pages is gone. Somebody can now find the step about the server without reading.
+- Can the family see it too?: two parents and somebody of the team, before a recording of hands. *Kept*, and nothing in it moves: four of these children had died.
+- **Half an hour** was one drawing that scrolled sideways on a phone; the check caught it. Now it is built from boxes and fits any width. A drawing with letters in it does not shrink.
+- All figures on one sheet for the owner: `scripts/figures-sheet.mjs`, artifact 32abe60d-f4a4-4bea-847a-36083478fde3 (the only one; republish it there).
+
+
+### 6 · The lighter pages (2026-12-28)
+
+Expected: that the smaller pages need no more than the free strip.
+
+- Six more scenes: blurring a face that isn't there, the magnifying glass, two memories of when it was, oneself on a screen, the head of department saying it in person, two people and four
+  chairs. *Kept.* The blurring is the best joke so far, because it is exactly what the text asks for.
+- Counts in the strip: 139 mothers on Pemba, 65 seconds against 30, 93 percent of the time closed, one in ten that stopped. *Kept.*
+- **How the units arrange it**: who sees a recording, and after whom. *Kept, in place of the table.* Vienna names two groups without an order, so there is no arrow. It says that the heads don't count.
+
+The longest stretch without anything to look at went from 13 windows to 5 in six rounds; the pages together are about as long as they were.
+
+
+### 5 · Asked, seen, and moved (2026-12-28)
+
+Expected: that a path with ways out says "you can still say no" better than three paragraphs that each say it.
+
+- **Asking three times**: one line through three questions, and at each a way out. *Kept, in place of the steps.*
+- **The equipment**: one moment as each of the six sees it. *Kept, in place of the table.* As cards in two columns the page got 600 px longer than it was; as rows, with the picture at the
+  side, it is still about 250 px longer than with the table. The next thing on that page has to win that back.
+- **Seven differences** between Leiden and Vienna: an arrow to who changed something, a dotted line where the paper isn't clear. *Kept, in place of the table.* It says who moved, not who is right.
+- **Half an hour**, to scale, at the top of What does a session look like? *Kept, on trial*: where the fragments fall is an example, and it says so.
+- **11 hours** as half hours, **nine hospitals** as nine squares, discomfort from 3 to 2 on its scale, a cap on the camera, two parents with their child. *Kept.*
+
+
+### 4 · Beside the lists (2026-12-28)
+
+Expected: that the free strip at the right of every list and small history (220 px at 1026) can carry something light without a page getting any longer.
+
+- Seven scenes in `aside.jsx`: explaining it again, whoever sets up the phone filling its picture, the last row of a session, a form on a colleague's back, the chair that goes
+  round, the two at a laptop, and somebody who'd rather stay behind a colleague for now. *Kept.* They cost no height, and where there is no such strip (a page beside the film, a phone,
+  paper) they aren't there. Flat people work at this size if they do one thing only.
+- How do we start? went from 13 windows without a picture to 4 (what is left are the two sheets, and those are to print).
+
+### 3 · Does it work, how long, and what holds others back (2026-12-28)
+
+Expected: that the message of Does it work? (how people work: yes; how patients do: open) can be seen in how the figure is divided.
+
+- **What the studies found**: nine rows of prose became before and after on one scale, in two groups. *Kept*, the table folded under it; the page is 400 px shorter. The years had to go: they are
+  the year of the paper, and "Births in Leiden, 2019" said something untrue. The five studies without a percentage first came straight from the column "what improved", which left out that for Nadler
+  the intubation score went down; now each says in one breath what speaks against it.
+- **How long, where, and for whom**: seven years as the whole width, so that 28 days is what it is. *Kept, in place of the table.* The first version had an empty track for the
+  units that give no time, and that read as "zero"; they have words only.
+- **What holds other units back**: 95, 52, 44, 9 as a flow, in the proportions they have. *Kept.* The nine were nurses' heads at first; a training programme isn't a nurse.
+- **How it grew in Leiden**: what the camera saw and who looked at it. *Kept, in place of the table.*
+
+### 2 · The room (2026-12-28)
+
+Expected: that the one nurse of 2018 is seen before a word is read.
+
+- **Who comes, and how often**: heads for people, squares for sessions. *Kept.* The two years in Leiden stand right under each other, and that is the whole
+  story. The table is folded under it. People and sessions had to look different: with heads for both, Melbourne looked like the best attended of all.
+- **What people said afterwards**: each bar is as long as everybody who came (297), not the 179 forms. *Kept.* With 179 as the whole, four bars were nearly full
+  and said "all fine"; now the four in ten who left without a word are the first thing one sees. The rest of the forms was navy at first and looked like an accusation.
+- **101 of 125**, and **80 of 125** on What do you record?: a head each, in place of the dark block.
+- **What was said in the film**, five times on three pages: by the people who say it, with their hands. *Kept, a little higher than it was.* It is the one place where people
+  already speak; as rows with a name in capitals it read like minutes. The chair is the only dark one: one sees who steps in.
+
+### 1 · Measuring, and the door (2026-12-28)
+
+At 1026 by 712, the longest stretch without anything to look at, in windows of text: How do we start? 13, Who is in the room? 10, Who sees it first? 8, Is your team all right
+with it? 7, Does it work? 7. Only What changed because of it? has pictures all the way.
+
+The door in `travelling/Page.jsx` is one line at a part (`figureAt`): before it, after it, or in its place with its own words folded under it. The figures are in a chunk of their own.

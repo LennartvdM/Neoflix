@@ -9,9 +9,12 @@
  * And things that give when they are touched: `gives(o, how)`, said where they are made, and then in every scene they stand in. One push as the pointer
  * comes on, short and stiff, and it settles; and whoever stands near looks what that was (the owner, the same day, of the camera: "a faint respond, with a bit of inertia and overshoot").
  *
+ * Who sits in an audience (`crowd`, seat.js) raises a hand.
+ * And on a whiteboard (`writable`, writes.js) one writes; whoever stands near follows the pen.
+ *
  *   const notice = makeNotice(camera)
  *   notice.off()                    before the scene puts everybody where they are
- *   notice.on(group, point, t, view)      after it, and after the camera: `point` [x, y] in pixels of the canvas; null: nobody; `view` { w, h, tall } of the picture
+ *   notice.on(group, point, t, view, more)      after it, and after the camera; `more`: things that aren't in `group`: `point` [x, y] in pixels of the canvas; null: nobody; `view` { w, h, tall } of the picture
  */
 import * as THREE from 'three';
 import { HEAD, clamp, ease } from './kit.js';
@@ -28,12 +31,16 @@ const GIVES = {
   puffs: { puff: 0.07 }, // a thought
   rocks: { roll: 0.05, nod: 0.03 }, // what stands on a foot
   sways: { roll: 0.09 }, // what grows
+  hangs: { roll: 0.04, nod: 0.04 }, // the recording: as if one had touched its corner
+  rattles: { roll: 0.32, stiff: 24 }, // a lock, that stays shut
+  stands: { roll: 0.014, nod: 0.012 }, // a cabinet
   hums: { puff: 0.018, roll: 0.012 }, // a machine
+  peeks: { secs: 1.3 }, // a blind (it does it itself: `does`; and it `covers` what is behind it, blind.js)
   spins: { turns: 1, secs: 2.4 }, // a globe
 };
 const PUSH = { stiff: 15, rests: 0.22, secs: 1.6 }; // rad/s; how soon it is spent (1: at once); and by then it is still
 /** How far out it is, `s` seconds after the push: -1..1. */
-const pushed = (s) => (s < 0 || s > PUSH.secs ? 0 : Math.exp(-PUSH.rests * PUSH.stiff * s) * Math.sin(PUSH.stiff * s) * (1 - s / PUSH.secs));
+const pushed = (s, stiff = PUSH.stiff) => (s < 0 || s > PUSH.secs ? 0 : Math.exp(-PUSH.rests * PUSH.stiff * s) * Math.sin(stiff * s) * (1 - s / PUSH.secs));
 /** Once round, and a little too far. */
 const round = (k) => 1 + 1.9 * (k - 1) ** 3 + 0.9 * (k - 1) ** 2;
 export function gives(o, how, { foot = 0 } = {}) {
@@ -50,6 +57,8 @@ export function makeNotice(camera) {
   const moved = []; // the same of things
   const pushes = new Map(); // what was touched: { since, side }
   let [things, touched, thing, thingSince] = [[], null, null, 0];
+  let [boards, crowds] = [[], []];
+  const [ray, face, flat] = [new THREE.Raycaster(), new THREE.Plane(), new THREE.Vector2()];
   const [box, part, corner, back] = [new THREE.Box3(), new THREE.Box3(), new THREE.Vector3(), new THREE.Matrix4()];
   let [who, whoSince, was] = [null, 0, null];
   const [at, to, mid] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
@@ -89,22 +98,24 @@ export function makeNotice(camera) {
     let [on, least, side] = [null, Infinity, 1];
     if (point) {
       for (const o of things) {
-        if (!seen(o)) continue;
+        const { covers } = o.userData.gives;
+        if (!seen(o) || covers?.() === false) continue;
         const b = where(o, view);
         if (!b || point[0] < b[0] || point[0] > b[2] || point[1] < b[1] || point[1] > b[3]) continue;
-        const size = (b[2] - b[0]) * (b[3] - b[1]);
+        const size = (b[2] - b[0]) * (b[3] - b[1]) * (covers ? 0.5 : 1); // (as large as what it covers, and before it)
         if (size < least) [on, least, side] = [o, size, point[0] < (b[0] + b[2]) / 2 ? -1 : 1];
       }
     }
     if (on && on !== touched && !pushes.has(on)) pushes.set(on, { since: t, side });
     touched = on;
     for (const [o, { since, side: way }] of pushes) {
-      const { roll = 0, nod = 0, puff = 0, turns = 0, secs = PUSH.secs, foot } = o.userData.gives;
+      const { roll = 0, nod = 0, puff = 0, turns = 0, secs = PUSH.secs, stiff, foot, does } = o.userData.gives;
       if (t < since || t - since > secs) {
         pushes.delete(o);
         continue;
       }
-      const k = pushed(t - since);
+      does?.((t - since) / secs); // (what draws itself anew every time, of which nothing need be taken off)
+      const k = pushed(t - since, stiff);
       moved.push({ o, p: o.position.clone(), r: o.rotation.clone(), s: o.scale.clone() });
       // Its foot stays where it is.
       o.position.x += foot * Math.sin(roll * way * k) * o.scale.y;
@@ -114,6 +125,25 @@ export function makeNotice(camera) {
       if (turns) o.rotation.y += Math.PI * 2 * turns * way * round((t - since) / secs);
       o.scale.multiplyScalar(1 + puff * k);
     }
+  };
+  /** The board the pointer is on, if any, writes; gives where that is, in the room. */
+  const writing = (point, t, view) => {
+    let [on, close, spot] = [null, Infinity, null];
+    if (point) {
+      ray.setFromCamera(flat.set((point[0] / view.w) * 2 - 1, 1 - (point[1] / view.h) * 2), camera);
+      for (const o of boards) {
+        if (o.userData.writes.full || !seen(o)) continue;
+        o.updateWorldMatrix(true, false);
+        const { w, h, z } = o.userData.writes;
+        face.set(corner.set(0, 0, 1), -z).applyMatrix4(o.matrixWorld);
+        if (!ray.ray.intersectPlane(face, mid)) continue;
+        const away = mid.distanceTo(camera.position);
+        const here = o.worldToLocal(mid.clone());
+        if (Math.abs(here.x) < w && Math.abs(here.y) < h && away < close) [on, close, spot] = [o, away, here];
+      }
+    }
+    for (const o of boards) if (o === on || o.userData.writes.busy()) o.userData.writes.goes(o === on ? spot : null, t);
+    return on && { o: on, at: on.localToWorld(spot.clone()) };
   };
   return {
     off() {
@@ -130,27 +160,41 @@ export function makeNotice(camera) {
         o.scale.copy(s);
       }
     },
-    on(group, point, t, view) {
+    on(group, point, t, view, more = []) {
       const step = was == null ? 0 : clamp(t - was, 0, 0.1);
       was = t;
-      if (!point && !known.size && !pushes.size) {
+      if (!point && !known.size && !pushes.size && !boards.some((o) => o.userData.writes.busy()) && !crowds.some((o) => o.userData.audience.busy())) {
         who = touched = null;
         return;
       }
       if (group !== foundIn || t - foundAt > 1 || t < foundAt) {
         found = [];
-        things = [];
+        things = [...more];
+        boards = [];
+        crowds = [];
         group.traverse((o) => {
           if (o.name === 'person' && o.parts?.upper) found.push(o);
           if (o.userData.gives) things.push(o);
+          if (o.userData.writes) boards.push(o);
+          if (o.userData.audience) crowds.push(o);
         });
         for (const o of pushes.keys()) if (!things.includes(o)) pushes.delete(o);
         [foundIn, foundAt] = [group, t];
         for (const one of known.keys()) if (!found.includes(one)) known.delete(one);
       }
       // Under the pointer: whoever's head or body it is on, the nearest one first.
-      let [hit, close] = [null, Infinity];
+      let [hit, close, inCrowd] = [null, Infinity, null];
       if (point) {
+        for (const o of crowds) {
+          if (!seen(o)) continue;
+          for (const h of o.userData.audience.heads()) {
+            at.set(h.x, h.y, h.z).applyMatrix4(o.matrixWorld);
+            const away = at.distanceTo(camera.position);
+            const r = (h.r * REACH * view.tall) / (2 * Math.tan((camera.fov * Math.PI) / 360) * away);
+            at.project(camera);
+            if (away < close && Math.hypot(point[0] - ((at.x + 1) / 2) * view.w, point[1] - ((1 - at.y) / 2) * view.h) < r) [inCrowd, close] = [{ o, n: h.n }, away];
+          }
+        }
         for (const one of found) {
           if (!seen(one)) continue;
           one.updateWorldMatrix(true, true);
@@ -163,16 +207,19 @@ export function makeNotice(camera) {
           at.project(camera);
           const [x, y] = [(point[0] - ((at.x + 1) / 2) * view.w) / unit, (((1 - at.y) / 2) * view.h - point[1]) / unit];
           const on = Math.hypot(x, y) < r || (Math.abs(x) < r * 0.75 && y < 0 && y > -HEAD.y * size);
-          if (on && away < close) [hit, close] = [one, away];
+          if (on && away < close) [hit, close, inCrowd] = [one, away, null];
         }
       }
+      for (const o of crowds) o.userData.audience.points(inCrowd?.o === o ? inCrowd.n : null, t);
       if (hit !== who) [who, whoSince] = [hit, t];
-      touches(point && !hit ? point : null, t, view);
+      touches(point && !hit && !inCrowd ? point : null, t, view);
+      const pen = writing(point && !hit && !inCrowd && !touched ? point : null, t, view);
       if (who && !known.has(who)) known.set(who, { k: 0, beside: false, since: t });
       // (Of a thing that is touched: its middle.)
-      if (touched !== thing) [thing, thingSince] = [touched, t];
+      const meant = touched ?? pen?.o ?? null;
+      if (meant !== thing) [thing, thingSince] = [meant, t];
       const [what, since] = who ? [who, whoSince] : [thing, thingSince];
-      const goal = who ? who.parts.head.getWorldPosition(new THREE.Vector3()) : thing ? new THREE.Vector3(...thing.userData.middle).applyMatrix4(thing.matrixWorld) : null;
+      const goal = who ? who.parts.head.getWorldPosition(new THREE.Vector3()) : pen ? pen.at : thing ? new THREE.Vector3(...thing.userData.middle).applyMatrix4(thing.matrixWorld) : null;
       if (goal && t - since > SOON.wait) {
         const away = (one) => { one.getWorldPosition(mid); return Math.hypot(mid.x - goal.x, mid.z - goal.z); };
         found.filter((one) => one !== who && seen(one) && away(one) < NEAR).sort((a, b) => away(a) - away(b)).slice(0, who ? 3 : 2).forEach((one) => !known.has(one) && known.set(one, { k: 0, beside: true, since: t }));

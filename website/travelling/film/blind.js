@@ -6,13 +6,17 @@
  * is rolled away on the way out. While it was its scene's, it stayed hanging in the
  * room that was left (2026-12-23).
  *
- *   blind.on(hero)   `shade` how far it is there, `blind` how far it is down,
+ *   blind.on(hero)   `shade` how far it is there, `blind` how far it is down, `locked`: and stays,
  *                    `plates` how far those are there, `yes0`…`yes2` their ticks
  */
 import * as THREE from 'three';
-import { INK, clamp, clay, grow, mesh, mix } from './kit.js';
+import { INK, clamp, clay, ease, grow, mesh, mix, seg } from './kit.js';
 import { pill } from './light.js';
 import { BOX } from './hero.js';
+import { gives } from './notice.js';
+
+const PEEK = 0.3; // so much of it
+const falls = (k) => (k < 0.62 ? (k / 0.62) ** 2 : 1 - 0.16 * Math.sin((Math.PI * (k - 0.62)) / 0.38));
 
 export const bar = (r, long, stuff, x, y, turn) => {
   const o = pill(r, long, stuff);
@@ -72,20 +76,33 @@ export function makeBlind() {
     g.position.set(box.x, box.y, box.z);
     g.rotation.set(0, box.ry, 0);
     g.scale.setScalar(box.s);
-    const z = BOX.d / 2 + 0.07;
     roll.position.set(0, BOX.h / 2 + mix(-0.12, 0.06, there), BOX.d / 2 + mix(-0.12, 0.03, there));
-    const long = Math.max(clamp(k) * h, 0.03);
+    down = clamp(k);
+    held = box.locked ?? 0;
+    hangs(down);
+    hem.visible = cloth.visible = there > 0.9;
+    folds.forEach((o) => (o.visible &&= there > 0.9));
+    return all;
+  };
+  let [down, held] = [0, 0];
+  /** So far down. */
+  const hangs = (k) => {
+    const long = Math.max(k * h, 0.03);
+    const z = BOX.d / 2 + 0.07;
     cloth.scale.y = long;
     cloth.position.set(0, BOX.h / 2 - long / 2, z);
     hem.position.set(0, BOX.h / 2 - long, z + 0.01);
-    hem.visible = cloth.visible = there > 0.9;
     // It comes off the roll: the folds come down with it.
     folds.forEach((o, i) => {
       const y = long - ((i + 1) * h) / 7;
-      o.visible = y > 0.02 && there > 0.9;
+      o.visible = y > 0.02;
       o.position.set(0, BOX.h / 2 - y, z + 0.018);
     });
-    return all;
   };
+  // Somebody touches it: up it goes a little way, and down again. One doesn't get to see it like that (and with a lock on it, it hardly moves).
+  const { gives: how } = gives(g, 'peeks').userData;
+  how.covers = () => down > 0.6;
+  how.does = (u) => how.covers() && hangs(down - mix(PEEK, 0.02, held) * (u < 0.55 ? ease.out(seg(u, 0, 0.3)) : 1 - falls(seg(u, 0.55, 1))));
+  all.touch = g; // what of it is touched (stage.js)
   return all;
 }

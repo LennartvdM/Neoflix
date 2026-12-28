@@ -114,7 +114,7 @@ export const MORE = {
         ['Leiden, in 2022', 'Seven medical staff, eight nurses, and a student or researcher, on average. The people in the recording are invited as well.', 'Every other week, for half an hour'],
         ['Vienna', 'Staff from more than one discipline', 'Part of the weekly routine'],
         ['Philadelphia, University hospital', 'The whole unit, led by the fellows. Staff can also watch recordings on their own.', 'Six times a year'],
-        ['Melbourne', 'Mostly junior doctors (37 sessions), nurses separately (9), mixed groups (8), and one-to-one coaching (10)', '64 sessions in about four and a half years'],
+        ['Melbourne', 'Mostly junior doctors (37 sessions), nurses separately (9), mixed groups (8), and one-to-one coaching (10)', '64 sessions in about four and a half years, up to January 2024'],
         ['Leiden and Vienna together', 'Eleven people from Leiden and five from Vienna on average, online', 'Five sessions in fifteen months, each 30 to 60 minutes'],
       ],
       note: 'The Children’s Hospital in Philadelphia doesn’t describe its sessions separately. On the page the two hospitals share, the multidisciplinary ones are said to be very well attended.',
@@ -151,13 +151,13 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'history', name: 'What staff in Melbourne said',
-      text: 'In Melbourne eleven doctors and eleven nurses were interviewed about the sessions there. All of them found them useful. Several said that they get to see too few resuscitations to feel competent, and that this way they see more of them.\n\nSome were afraid of being judged by their colleagues, junior nurses in particular, and hesitated to be recorded or to say something in the group. Some nurses suggested that a nurse could lead as well, since the sessions were all led by a doctor.\n\nThose who didn’t care for it may not have responded to the invitation, and the consultant who runs the sessions was one of the researchers, though not one of the interviewers.',
+      text: 'In Melbourne eleven doctors and eleven nurses were interviewed about the sessions there. All of them found them useful. Several said that they get to see too few resuscitations to feel competent, and that this way they see more of them.\n\nSome were afraid of being judged by their colleagues, junior nurses in particular, and hesitated to be recorded or to say something in the group. Some nurses suggested that a nurse could lead as well, since the sessions were all led by a doctor.\n\nHalf of them had been to a single session, and none of the nurses had gone through a recording of their own. Those who didn’t care for it may not have responded. And since the consultant who runs the sessions was one of the researchers, people may have been milder than they would otherwise be, although somebody else did the interviews.',
       from: ['Weimar 2025'],
     },
   ],
   'the-first-look': [
     {
-      kind: 'dialogue', name: 'Ruben looks back with a colleague', at: 57,
+      kind: 'dialogue', name: 'Ruben looks back', at: 57,
       lines: [
         { who: 'Colleague', text: 'I’m curious. What do you remember about the procedure?' },
         { who: 'Ruben', text: 'I found it difficult to get the catheter right. I could see everything clearly, however actually inserting the catheter was tough.' },
@@ -287,7 +287,12 @@ So the form changed along the way. They added a closing round, in which the chai
         ['Support from the staff', '4 of 9'],
         ['Support from their own leadership', '1 of 9'],
       ],
-      note: 'From a survey among neonatal training programmes in the United States, in 2024 and 2025. Of the 52 that answered, eight used video review. These are the nine that would like to, and can’t. Four of the eight that do work in a hospital where it was done elsewhere as well, in the trauma bay for instance, so it may be worth asking around.',
+      note: 'From a survey in 2024 and 2025 among the heads of neonatal training programmes in the United States. Of the 95 who were asked, 52 answered. Eight use video review, and these are the nine who would like to but can’t.',
+      from: ['Hill 2026'],
+    },
+    {
+      kind: 'text', name: 'Ask the trauma bay',
+      text: 'Four of the eight programmes that do use it, have it elsewhere in the hospital too, in the trauma bay for instance. Of the 44 that don’t, only three do. If there is a department in your hospital that records, they may already have been through this with the legal department.',
       from: ['Hill 2026'],
     },
   ],
@@ -297,25 +302,17 @@ So the form changed along the way. They added a closing round, in which the chai
       heads: ['', 'What improved', 'To bear in mind'],
       rows: [
         ['Births in Leiden (Root, 2019)', 'Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', '42 births from 2012 and 2013, compared with 170 from 2016. The recording equipment had changed in between, and whoever scored the recordings knew which period they were from. It was mostly doctors who attended.'],
-        ['Newborns (Skåre, 2018)', 'The time to effective spontaneous breathing, and following the guideline', 'Skills training was introduced together with the review, so it can’t be said which of the two did it.'],
-        ['Resuscitation of newborns (Nadler, 2011)', 'Teamwork at the resuscitations that followed', 'The review doesn’t give figures.'],
-        ['Trauma care (Scherer, 2003)', 'Following the guideline, and more so than after feedback without a recording', 'Trauma teams, so another kind of care.'],
-        ['Endoscopy (Raphael, 2019)', 'Doing the time-out before a procedure, still so after two years', 'One specific habit, and the recordings were audited from a distance, which is something else than colleagues looking back together.'],
-        ['Cardiac arrest in the emergency department (Brooks, 2021)', 'Quality measures of the resuscitation', 'An association, in patients who aren’t newborns.'],
+        ['Newborns in two hospitals in Norway (Skåre, 2018)', 'The time to effective spontaneous breathing, from 196 to 144 seconds, and following the guideline, from 77 to 89 percent', 'Skills training was introduced at the same time, with far more training sessions (297) than reviews (52), so it can’t be said which of the two did it. The score for the guideline is from one of the two hospitals. There was no clear difference in how soon the heart rate came up, or in how many babies went to intensive care.'],
+        ['Resuscitation of newborns (Nadler, 2011)', 'All the points on teamwork that were scored, though only one of them clearly', 'Nineteen recordings from the first half of nine months of weekly review, compared with nineteen from the second. There were none from before it began. Following the guideline hardly changed, and for intubation the score went down.'],
+        ['Trauma care (Scherer, 2003)', 'Following the guideline, within a month, and through the three months it was followed. Three months of feedback without a recording had changed nothing.', 'The teams with and without a recording weren’t the same ones.'],
+        ['Trauma, in a team that was new to it (Murray, 2025)', 'A year after they had begun, people rated the communication and the leadership higher, and minded being recorded less', 'It’s what they thought of it themselves, and it may not have been the same people who answered both times.'],
+        ['Cardiac arrest in the emergency department (Brooks, 2021)', 'Shorter interruptions for checking the pulse, and more of the time spent on chest compressions', 'It improved in the same period, which doesn’t show that it was because of the review. Whether more of them survived isn’t in the summary.'],
+        ['Cardiac arrest in another emergency department (Rolston, 2020)', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'Mechanical chest compressions and a nurse leading the resuscitation were introduced together with the review. Survival went from 3 to 7 percent, a difference small enough to be chance.'],
+        ['Doctors in training (Robbrecht, 2025)', 'Knowledge, skills or behaviour, in most of eleven studies', 'They looked at a recording of themselves, mostly with a supervisor, so not in a session with the team. Most studies had no group to compare with. Only one looked at patients, and found that anaesthetic blocks worked better.'],
+        ['Endoscopy (Raphael, 2019)', 'Doing the time-out before a procedure, from 70 to 95 percent, still so after nearly two years', 'One specific habit. They also gave somebody the lead and made the checklist shorter, and the recordings were audited from a distance, which is something else than colleagues looking back together.'],
       ],
-      note: 'After the literature review from Leiden, which searched up to October 2021, and the toolbox. Of the studies themselves we have only read the first.',
-      from: ['Paper 1', 'Root 2019', 'Toolbox 1.4'],
-    },
-    {
-      kind: 'table', name: 'What others have found',
-      heads: ['', 'What improved', 'To bear in mind'],
-      rows: [
-        ['Cardiac arrest in an emergency department (Rolston, 2020)', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'Mechanical chest compressions and a nurse leading the resuscitation were introduced together with the review. The differences in survival were small enough to be chance.'],
-        ['Doctors in training (Robbrecht, 2025)', 'Knowledge, skills or behaviour, in most of the eleven studies', 'All of them were done in one hospital or practice, and most had no group to compare with. Only one looked at patients, and found that anaesthetic blocks worked better.'],
-        ['A trauma team that was new to it (Murray, 2025)', 'A year after they had begun, people rated the communication and the leadership higher, and minded being recorded less', 'It’s what they thought of it themselves, and it may not have been the same people who answered both times.'],
-      ],
-      note: 'None of these are about newborns. Of the first we have only read the summary.',
-      from: ['Rolston 2020', 'Robbrecht 2025', 'Murray 2025'],
+      note: 'The first three are about newborns. We have read Root, Murray and Robbrecht in full and part of Rolston, and the summaries of the others.',
+      from: ['Paper 1', 'Root 2019', 'Skåre 2018', 'Nadler 2011', 'Scherer 2003', 'Murray 2025', 'Brooks 2021', 'Rolston 2020', 'Robbrecht 2025', 'Raphael 2019'],
     },
     {
       kind: 'list', name: 'What seems to matter',
@@ -332,7 +329,7 @@ So the form changed along the way. They added a closing round, in which the chai
       who: 'The authors in Leiden', from: ['Paper 1'],
     },
     {
-      kind: 'text', name: 'The camera itself',
+      kind: 'text', name: 'Knowing you’re recorded',
       text: 'People may also work differently because they know they’re being recorded. According to the review that is usually a change for the better, but it’s something to bear in mind when before and after are compared.',
       from: ['Paper 1'],
     },
@@ -428,14 +425,9 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 3', 'Toolbox 13.4'],
     },
     {
-      kind: 'history', name: 'Who judges how much sedation is needed',
+      kind: 'history', name: 'How much sedation is needed',
       text: 'It came up in a session that nobody spends as much time with a baby as the nurse does, so that the nurse might be the first to say whether it needs more. Everybody was told, and on later recordings nurses spoke up sooner about a baby’s comfort.',
       from: ['Paper 3', 'Toolbox 13.3'],
-    },
-    {
-      kind: 'history', name: 'What another hospital hadn’t known',
-      text: 'A hospital in the United States went through its recordings of twenty newborns who were intubated in the delivery room. An attempt took 65 seconds on average, while the guideline there says 30. With a video laryngoscope the first attempt succeeded less often than without one, although studies elsewhere find the opposite.\n\nThe numbers are small, and what they did about it hasn’t been reported yet. But there had been little awareness of it before they looked.',
-      from: ['Hill 2025'],
     },
     {
       kind: 'passage',
@@ -464,6 +456,16 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 5.1', 'Toolbox 2.3', 'units'],
     },
     {
+      kind: 'list', name: 'If somebody says no',
+      lines: [
+        'It has no consequences for them.',
+        'You can offer to look at the recording with them alone, or let them look at it themselves, since that can be useful as well.',
+        'Mark the recording as not to be used, or delete it. There’s no need for a list of who refused.',
+      ],
+      note: 'The toolbox does advise writing down a refusal. We’d rather mark the recording than the person.',
+      from: ['Toolbox 5.3'],
+    },
+    {
       kind: 'table', name: 'What people were hesitant about',
       heads: ['', 'Who mentioned it', 'What became of it'],
       rows: [
@@ -481,19 +483,15 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Murray 2025'],
     },
     {
-      kind: 'list', name: 'If somebody says no',
-      lines: [
-        'It has no consequences for them.',
-        'You can offer to look at the recording with them alone, or let them look at it themselves, since that can be useful as well.',
-        'Mark the recording as not to be used, or delete it. There’s no need for a list of who refused.',
-      ],
-      note: 'The toolbox does advise writing down a refusal. We’d rather mark the recording than the person.',
-      from: ['Toolbox 5.3'],
+      kind: 'list', name: 'What people asked in Toronto',
+      lines: ['What does it mean for my own privacy?', 'How can we film vulnerable patients who haven’t agreed to it?', 'What are the recordings going to be used for?', 'How does it actually work? Hardly anybody knew, although there had been several presentations.'],
+      note: 'Put as questions by us, after interviews with 35 people at a trauma centre in Toronto, just before it began there. They supported the idea, but there was unease about it as well. We have only read the summary.',
+      from: ['Dainty 2021'],
     },
   ],
   'the-familys-say': [
     {
-      kind: 'table', name: 'It depends on what is recorded, and what for',
+      kind: 'table', name: 'What the units ask',
       heads: ['', 'What is asked', 'Where'],
       rows: [
         ['Only the baby and the hands', 'Parents aren’t asked separately. It’s part of the medical record, so they can see it.', 'Leiden'],
@@ -525,7 +523,7 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'text', name: 'In the United States',
-      text: 'Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five patients can opt out.',
+      text: 'Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.',
       from: ['Hill 2026'],
     },
   ],
@@ -562,7 +560,7 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'a-mistake': [
     {
-      kind: 'list', name: 'To ask your legal department, before the first recording',
+      kind: 'list', name: 'To ask your legal department',
       lines: [
         'Could a recording be used in court here?',
         'Does it have any protection here if it was made to improve care?',
@@ -572,7 +570,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 3.1', 'Toolbox 3.2'],
     },
     {
-      kind: 'table', name: 'Two ways of looking at a recording',
+      kind: 'table', name: 'Two ways of looking',
       heads: ['', 'Looking for what went wrong', 'Looking at how it usually goes right'],
       rows: [
         ['What you look for', 'Errors, and where people departed from the guideline', 'How people adapt to this child, this team and this situation'],
@@ -593,15 +591,20 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['FAQ'],
     },
     {
-      kind: 'history', name: 'What is known from elsewhere',
-      text: 'For the United States, a review from 2024 found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording. That kind of protection depends on the recording being made as part of quality improvement, and it says nothing about other countries. Much of the other case law on hospital video was about recordings that had been destroyed, which is one more reason to agree beforehand on what is deleted, and when.\n\nIn Melbourne, a recording that shows a serious departure from the usual care, or a death, goes to the director of the unit first, before it’s shown in a session.',
-      note: 'Of the review we have only read the summary.',
-      from: ['Succar 2024', 'Weimar 2025'],
+      kind: 'history', name: 'What courts have said',
+      text: 'For the United States, a review from 2024 found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording. That kind of protection depends on the recording being made as part of quality improvement, and it says nothing about other countries. Much of the other case law on hospital video was about recordings that had been destroyed, which is one more reason to agree beforehand on what is deleted, and when.',
+      note: 'We have only read the summary.',
+      from: ['Succar 2024'],
+    },
+    {
+      kind: 'text', name: 'What Melbourne does first',
+      text: 'If a recording shows a serious departure from the usual care, or something that may be distressing for the team, such as a death, the director of the unit is asked about it before it’s shown in a session.',
+      from: ['Weimar 2025'],
     },
   ],
   'two-units': [
     {
-      kind: 'table', name: 'Seven differences that led to something',
+      kind: 'table', name: 'Seven differences',
       heads: ['', 'Leiden', 'Vienna', 'What changed'],
       rows: [
         ['Checking the position of the tube', 'A CO₂ detector, always', 'A CO₂ detector only when in doubt', 'Vienna uses it more often.'],
@@ -616,7 +619,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 6'],
     },
     {
-      kind: 'table', name: 'And some that stayed as they were',
+      kind: 'table', name: 'And some that stayed',
       heads: ['', 'Leiden', 'Vienna'],
       rows: [
         ['Fixing the tube', 'Sutured', 'Adhesive strips'],
@@ -670,8 +673,8 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'history', name: 'How it was for parents in Leiden',
-      text: 'The researchers were present when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.\n\nMany parents said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and the team more. It mattered when it was done, and how. A copy or a still was something to keep, and a comfort, especially for those whose child had died.',
-      note: 'We have only read the summary of this study.',
+      text: 'The researchers were present when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.\n\nParents said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and the team more. It mattered when it was done, and how. A copy or a still was something to keep, and a comfort, especially for those whose child had died.',
+      note: 'These are parents who had chosen to watch. We have only read the summary of this study, and it doesn’t say whether anybody regretted it.',
       from: ['den Boer 2021'],
     },
   ],
@@ -700,7 +703,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 3.1', 'Paper 2'],
     },
     {
-      kind: 'list', name: 'What colleagues in Leiden got out of it',
+      kind: 'list', name: 'What Leiden got out of it',
       lines: [
         'They saw things they did without realising.',
         'They noticed how they acted towards each other.',
@@ -756,6 +759,11 @@ So the form changed along the way. They added a closing round, in which the chai
       note: 'In short, so without the exceptions. Those are on the pages about [the cameras](/questions/what-is-recorded), [the staff](/questions/the-staffs-say), [the family](/questions/the-familys-say) and [how long it’s kept](/questions/kept-for).',
       from: ['units', 'Paper 6'],
     },
+    {
+      kind: 'history', name: 'With hardly any means',
+      text: 'A district hospital on Pemba, an island of Tanzania, with some 5,000 births a year, tried recording for four weeks in 2019. It had a camera over the resuscitation table that switched itself on when something moved. It ran on power banks, because the electricity wasn’t reliable, and a shield round it showed everybody that only the baby and the hands were in the picture.\n\nOf the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer. Of the 26 staff, 24 were comfortable with it. More than a third of the women couldn’t be asked, because they were in too much pain, came in late or had an emergency.\n\nThis was research. The recordings were scored against the guideline, and the paper doesn’t say whether the staff looked at them together.',
+      from: ['Holm-Hansen 2022'],
+    },
   ],
   'a-session': [
     {
@@ -778,7 +786,7 @@ So the form changed along the way. They added a closing round, in which the chai
       who: 'The chair, opening the session', from: ['film'],
     },
     {
-      kind: 'dialogue', name: 'About what had been agreed beforehand', at: 177,
+      kind: 'dialogue', name: 'About what was agreed', at: 177,
       lines: [
         { who: 'Colleague', text: 'Did you agree on when to say something if the saturations dropped?' },
         { who: 'Ruben', text: 'No, we didn’t set a specific threshold.' },
@@ -797,7 +805,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['film'],
     },
     {
-      kind: 'dialogue', name: 'About something that could be better', at: 309,
+      kind: 'dialogue', name: 'About what could be better', at: 309,
       lines: [
         { who: 'Colleague', text: 'Yeah, while we’re on the subject of communication, I think there could be more clarity about the exact dose.' },
         { who: 'Ruben', text: 'Yeah, that wasn’t very clear, I realize that now.' },
@@ -807,8 +815,9 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'steps', name: 'How it goes in Melbourne', steps: [
-        { title: 'Four to ten people', text: 'Doctors and nurses mostly have their own sessions, one to three times a month, because it’s hard to find a time that suits both.' },
-        { title: 'Everybody signs', text: 'That it stays confidential who was in the recording and what is said, and that everybody in it is capable and wants to do well. The chair says that again at the start.' },
+        { title: 'First with a senior doctor', text: 'Whoever led the resuscitation can go through the recording with that doctor beforehand, and can decide that it isn’t shown to a group.' },
+        { title: 'Then with four to ten people', text: 'Doctors and nurses mostly have their own sessions, one to three times a month, partly because it’s hard to find a time that suits both, and partly to keep the groups small. The people in the recording aren’t always there.' },
+        { title: 'Everybody signs', text: 'That it stays confidential, and [what they assume about each other](/questions/the-room). The chair says that again at the start.' },
         { title: 'The recording is shown once without stopping', text: 'With the baby, the team’s hands, their voices and the monitor’s data. Faces aren’t visible.' },
         { title: 'A pause for first impressions' },
         { title: 'Then again, stopping often', text: 'To talk about the preparation, the communication, the decisions, and how the baby responded.' },
@@ -818,7 +827,7 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   elsewhere: [
     {
-      kind: 'table', name: 'Where it has been done, and what for',
+      kind: 'table', name: 'Where it has been done',
       heads: ['', 'What they used recordings for', 'Study'],
       rows: [
         ['Trauma: the pace', 'To see where time was lost, and set goals for the main steps', 'Taylor'],
@@ -874,7 +883,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['FAQ', 'Toolbox 17', 'Paper 3'],
     },
     {
-      kind: 'list', name: 'To go through together, once in a while',
+      kind: 'list', name: 'Once in a while, together',
       lines: [
         'Do people still say on [the forms](/sheets/afterwards) that they feel safe enough to speak?',
         'What came out of the sessions, and what has been done with it?',
@@ -908,7 +917,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 17', 'Paper 3', 'Paper 4'],
     },
     {
-      kind: 'list', name: 'What staff in Leiden would like to add',
+      kind: 'list', name: 'What staff in Leiden miss',
       lines: ['Chest drains and lumbar punctures.', 'The nurse’s point of view.', 'Teaching.', 'What parents think.'],
       note: 'From the interviews, so some of it may have been done by now.',
       from: ['Paper 2'],
@@ -920,7 +929,7 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'history', name: 'Where it stopped',
-      text: 'In a survey among 221 trauma centres in the United States, published in 1999, one in ten had recorded resuscitations and given it up. Nine out of ten of those had run into problems. A third of them mentioned a lack of support from the staff, and a quarter a lack of people to help run it. Among centres that had never done it, a third expected legal problems.\n\nOf the 52 neonatal training programmes that answered a survey in 2024 and 2025, four had used video review and no longer did. Why they stopped isn’t reported.',
+      text: 'In a survey among 221 trauma centres in the United States, published in 1999, one in ten had recorded resuscitations and given it up. Nine out of ten of those had run into problems. A third of them mentioned a lack of support from the staff, and a quarter a lack of people to help run it. But of the centres that still did it, four in ten mentioned a lack of people too, so that alone doesn’t explain it. Among centres that had never done it, a third expected legal problems.\n\nOf the 52 neonatal training programmes that answered a survey in 2024 and 2025, four had used video review and no longer did. Why they stopped isn’t reported.',
       note: 'Of the first survey we have only read the summary.',
       from: ['Ellis 1999', 'Hill 2026'],
     },
@@ -951,7 +960,12 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 5', 'Toolbox 13.2'],
     },
     {
-      kind: 'list', name: 'Before you use a recording for something else',
+      kind: 'history', name: 'Something they hadn’t known',
+      text: 'A hospital in the United States that cares for babies with serious conditions found before birth, such as a diaphragmatic hernia, went through its recordings of twenty newborns who were intubated in the delivery room. An attempt took 65 seconds on average, while the guideline there says 30. With a video laryngoscope the first attempt succeeded less often than without one, although studies elsewhere find the opposite.\n\nThere had been little awareness of it before they looked. The numbers are small. They’ve started working on it, but the results aren’t in yet.',
+      from: ['Hill 2025'],
+    },
+    {
+      kind: 'list', name: 'Before any other use',
       lines: [
         'Ask the staff and the family for consent for this use, also if they agreed to the first.',
         'For research, go to the ethics committee before you collect anything.',
@@ -961,7 +975,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 15', 'Toolbox 9', 'FAQ'],
     },
     {
-      kind: 'history', name: 'What came of the coaching in Melbourne',
+      kind: 'history', name: 'Coaching in Melbourne',
       text: 'Seven fellows and two nurses went through recordings of their own resuscitations with a coach, in fourteen sessions altogether, and were interviewed about it. They remembered more of what had happened, and got feedback on what they wanted to learn themselves. Not everybody was equally comfortable watching themselves, but all of them found that it was worth it.\n\nIt’s a small study, so far only published as a conference abstract, and it’s about what they thought of it. Whether they did anything differently afterwards wasn’t looked at.',
       from: ['Ni 2025'],
     },

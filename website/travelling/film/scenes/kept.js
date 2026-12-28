@@ -42,6 +42,7 @@ import { makeCalendar } from '../calendar.js';
 import { NEAR, balloon } from './asks.js';
 import { PAD, locked } from './kept-locked.js';
 import { blend, loop, melt, present } from './shown.js';
+import { gives } from '../notice.js';
 
 const JOURNEY = 4.2;
 const LAP = 14;
@@ -286,7 +287,7 @@ export default function kept({ scene }) {
   crowd.forEach(({ p }) => group.add(p));
   group.add(guard);
   const vienna = locked(group);
-  const cabinet = new THREE.Group();
+  const cabinet = gives(new THREE.Group(), 'stands', { foot: -CAB.h / 2 });
   const white = clay('#f1f5fc');
   const shade = clay(INK.mist);
   const { w, h, d } = CAB;
@@ -575,7 +576,7 @@ export default function kept({ scene }) {
       const vie = run(1).p;
       rolls(vienna.pad, PAD, inV, now);
       const shade = (now.left ? 1 - seg(clock - gone, 0, 0.3) : 1) * V;
-      if (!now.left) Object.assign(hero, { shade: V, blind: vienna.at(vie).blind * V });
+      if (!now.left) Object.assign(hero, { shade: V, blind: vienna.at(vie).blind * V, locked: V });
       const [offs, comesV] = [0, 0.14].map((late) => offstage(now, 1, { t0: JOURNEY - 2.2, takes: 2.4, late, after: late })).reduce(([o, c], [off, comes]) => [[...o, off], c || comes], [[], false]);
       vienna.draw(vie, { hero, k: shade, off: offs, comes: comesV, clock, out: now.out });
 

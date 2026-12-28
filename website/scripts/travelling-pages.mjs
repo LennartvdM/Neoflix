@@ -72,7 +72,38 @@ const inWindow = async (name, viewport, phone) => {
   await page.waitForTimeout(600);
   if (await page.$('.trv-pg h1')) fault('the wall', 'Back from the contents does not shut it');
   // The name is that door everywhere: in the way in's bar and in the questions' bar.
-  for (const [where, at, name] of [['a story place', '/travelling/?s=3', '.trv-wayin__brand'], ['a question', '/travelling/?q=the-room&unit=leiden', '.trv-console__brand button']]) {
+  // Where the film stands beside the text, what is on the page can be reached from the first screen.
+  if (!phone) {
+    for (const slug of ['a-session', 'does-it-work']) {
+      await page.goto(`${base}/questions/${slug}/`);
+      if (!(await page.waitForSelector('.trv-pg.beside .trv-pg__drops button', { timeout: 6000 }).catch(() => null))) fault(slug, 'no list of parts in the bar');
+    }
+  }
+  // A place of the story has an address: one lands there, and walking on it goes along.
+  await page.goto(`${base}/travelling/?at=desk`);
+  const lands = await page.waitForFunction(() => document.querySelector('.trv-sr')?.textContent.includes('You see it first')).catch(() => null);
+  if (!lands) fault('?at=desk', `it lands somewhere else: ${await page.evaluate(() => document.querySelector('.trv-sr')?.textContent.slice(0, 60))}`);
+  await page.evaluate(() => document.addEventListener('keydown', (e) => { window.heard = e.defaultPrevented; }));
+  await page.keyboard.press('ArrowDown');
+  await page.waitForFunction(() => window.location.search === '?at=notes', null, { timeout: 5000 }).catch(async () => fault('?at=desk', `one step on the address is ${page.url()} (the key was ${await page.evaluate(() => (window.heard ? 'heard' : 'not heard'))})`));
+  // A part one is brought to stands under what fades at the top of the text, not in it.
+  await page.goto(`${base}/questions/the-room/`);
+  await page.waitForSelector('.trv-pg__here a, .trv-pg__parts a', { state: 'attached' });
+  const under = await page.evaluate(async () => {
+    const a = [...document.querySelectorAll('.trv-pg__here a, .trv-pg__parts a')].find((x) => x.textContent.includes('Who comes'));
+    a.click();
+    await new Promise((done) => setTimeout(done, 1600));
+    const el = document.getElementById(a.getAttribute('href').split('#')[1]);
+    return el.getBoundingClientRect().top - el.closest('.trv-pg__scroll').getBoundingClientRect().top - parseFloat(getComputedStyle(document.querySelector('.trv-pg__leaf'), '::before').height);
+  });
+  if (!(under > -1 && under < 40)) fault('the-room', `a part one goes to lands ${Math.round(under)} px under what fades`);
+  // A unit's name brings that unit on in the film, and the page stays where it was.
+  await page.goto(`${base}/questions/the-room/`);
+  const vienna = page.locator('.trv-pg__units button', { hasText: 'Vienna' });
+  await vienna.click();
+  if (!(await page.waitForSelector('.trv-pg__units button[aria-pressed=true]:has-text("Vienna")', { timeout: 4000 }).catch(() => null))) fault('the-room', 'Vienna doesn\u2019t come on in the film');
+  if (!page.url().includes('/questions/the-room')) fault('the-room', `a unit\u2019s name leads away: ${page.url()}`);
+  for (const [where, at, name] of [['a story place', '/travelling/?at=rounds', '.trv-wayin__brand'], ['a question', '/travelling/?q=the-room&unit=leiden', '.trv-console__brand button']]) {
     await page.goto(base + at);
     await page.click(name, { timeout: 60000 }).catch(() => fault(where, 'the name cannot be pressed'));
     await page.waitForSelector('#trv-lookup', { timeout: 20000 }).catch(() => fault(where, 'the name does not open the contents'));
@@ -182,6 +213,15 @@ const inWindow = async (name, viewport, phone) => {
       if (!page.url().replace(/\/$/, '').endsWith(slug) || now.is[0] !== label || now.out) fault('the marks', `"${label}" leads to ${page.url()}, says "${now.is[0]}", ${now.out} outside`);
     }
   }
+  // Also far down the contents one can look something up: it is in the bar, and brings one to the field.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/questions/`);
+  await page.waitForSelector('.trv-pg h1');
+  await page.evaluate(() => { document.querySelector('.trv-pg__scroll').scrollTop = 2000; });
+  await page.click('.trv-pg__drops > button', { timeout: 5000 }).catch(() => fault('contents', 'nothing to go anywhere with far down'));
+  await page.click('.trv-pg__drops a[href="#look-up"]', { timeout: 3000 }).catch(() => fault('contents', 'no way back to the field'));
+  await page.waitForTimeout(300);
+  if (!(await page.evaluate(() => { const el = document.activeElement; const r = el.getBoundingClientRect(); return el.id === 'trv-lookup' && r.top > 0 && r.bottom < window.innerHeight; }))) fault('contents', 'the way back does not end in the field');
   // Walked on, the text is there first: before the scene above it is.
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(`${base}/questions/the-first-look/`);

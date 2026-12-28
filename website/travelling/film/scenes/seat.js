@@ -9,10 +9,11 @@
  * backwards.
  *
  * `crowd(n)` draws up to n people and n seats in six draw calls, and one for every way to tie a cap (ties.js), in the
- * same shapes and tones as `person` in kit.js.
+ * same shapes and tones as `person` in kit.js. Whoever is pointed at raises a hand and has something to ask, and the ones beside them look (notice.js).
  */
 import * as THREE from 'three';
 import { ON, crowded } from '../outline.js';
+import { SIGNS, balloon } from './asks.js';
 import { TIES } from '../ties.js';
 import { BODY, HEAD, INK, PALM, TRUNK, capGeometry, clamp, clay, mix, rnd, seg, v3 } from '../kit.js';
 
@@ -20,6 +21,8 @@ import { BODY, HEAD, INK, PALM, TRUNK, capGeometry, clamp, clay, mix, rnd, seg, 
 const LIFT = 0.14;
 /** From the top of the body to the middle of the head. */
 const NECK = HEAD.y - BODY.top;
+/** Where a raised hand is, from the middle of their head: clear of it. */
+const HAND = [HEAD.r + 0.16, HEAD.r * 0.75, 0.05];
 /** A little under porcelain, or it burns out in the light from above. */
 const SEAT = '#e6edf7';
 
@@ -95,6 +98,8 @@ export function crowd(n, { fine = false } = {}) {
   const [still, gaze] = [new THREE.Quaternion(), new THREE.Quaternion()];
   const put = (m, i, x, y, z, sx, sy = sx, sz = sx) => m.setMatrixAt(i, part.compose(pos.set(x, y, z), still, size.set(sx, sy, sz)).premultiply(base));
   let [bodies, seats] = [0, 0];
+  let [heads, seen, was] = [[], [], 0]; // where their heads are: as it is made, and as it was drawn
+  const raised = new Map(); // who has a hand up, or looks at who has: how far, 0..1; and which way
   const tied = ties.map(() => 0);
   g.set = (n, who, clock = 0) => {
     const { x = 0, y = 0, z = 0, turn: way = 0, on = 1, size: big = 1, wide = 1, slim = 1, tone = white, sit = 0, seat = sit * on, at = null, lean = 0, look = 0, nod = 0, tip = 0, tall = 1, reach = null, walk = 0 } = who ?? { on: 0, seat: 0 };
@@ -113,6 +118,10 @@ export function crowd(n, { fine = false } = {}) {
   };
   const someone = (n, i, clock, { tie, x, y, z, way, on, big, wide, slim, tone, sit, lean, look, nod, tip, stretch, reach, walk }) => {
     const k = Math.max(on, 0.0001) * big;
+    const mine = raised.get(n);
+    const [hand, turns] = [mine?.up ?? 0, mine?.looks ?? 0];
+    stretch += 0.32 * hand; // (half out of their seat)
+    if (turns) look += clamp(swing(way, mine.to, 1) - way - look, -1.2, 1.2) * turns * 0.75;
     const life = Math.sin(clock * (0.9 + rnd(n) * 0.5) + n * 2.1);
     const step = (1 - sit) * Math.sin(walk * 5.2);
     base.compose(pos.set(x, y + LIFT * sit * big, z), quat.setFromEuler(turn.set(lean * 0.3 - 0.05 * sit, way, step * 0.055, 'YXZ')), size.set(k * slim, k, k * slim));
@@ -123,14 +132,18 @@ export function crowd(n, { fine = false } = {}) {
     // The cap is on the head, and turns with it.
     part.compose(pos.set(Math.sin(look) * 0.05 + tip * 0.07, top - nod * 0.04 - Math.abs(tip) * 0.03, Math.cos(look) * 0.03 + nod * 0.09), gaze.setFromEuler(turn.set(nod * 0.5, look, -tip * 0.42, 'YXZ')), size.set(1, 1, 1)).premultiply(base);
     head.setMatrixAt(i, part);
+    if (on > 0.5) heads.push({ n, x: part.elements[12], y: part.elements[13], z: part.elements[14], r: HEAD.r * k });
     cap.setMatrixAt(i, part);
     const kind = tie ?? (n + Math.floor(n / 6)) % ties.length;
     ties[kind].setMatrixAt(tied[kind], part);
     ties[kind].setColorAt(tied[kind]++, tone);
     [-1, 1].forEach((s, j) => {
       const up = reach?.[j] ?? 0;
+      const asks = j ? hand : 0;
       const low = mix(0.62 * BODY.top * tall + 0.01, 0.2, sit);
-      put(palm, i * 2 + j, s * mix(mix(0.4, 0.17, sit), 0.36, up) * mix(1, wide, 0.8), mix(low, top - 0.05, up) + life * 0.012, mix(mix(0.12, 0.37, sit) + step * s * 0.1, 0.34, up), 1);
+      const [px, py, pz] = [s * mix(mix(0.4, 0.17, sit), 0.36, up) * mix(1, wide, 0.8), mix(low, top - 0.05, up) + life * 0.012, mix(mix(0.12, 0.37, sit) + step * s * 0.1, 0.34, up)];
+      // (Round the head, not through it.)
+      put(palm, i * 2 + j, mix(px, HAND[0], asks) + 0.3 * Math.sin(Math.PI * clamp(asks)), mix(py, top + HAND[1], asks), mix(pz, HAND[2], asks), 1 + 0.25 * asks);
     });
     pale.copy(tone).lerp(white, 0.72);
     body.setColorAt(i, tone);
@@ -139,7 +152,17 @@ export function crowd(n, { fine = false } = {}) {
     palm.setColorAt(i * 2, pale);
     palm.setColorAt(i * 2 + 1, pale);
   };
+  const asks = balloon({ asks: SIGNS.asks });
+  asks.visible = false;
+  g.add(asks);
   g.done = () => {
+    const who = [...raised].find(([, it]) => it.up > 0.03 && it.asks);
+    const h = who && heads.find((one) => one.n === who[0]);
+    asks.visible = !!h;
+    if (h) {
+      asks.draw({ x: 0, z: 0 }, { asks: clamp(who[1].up) }, 0.95);
+      asks.position.set(h.x, h.y + h.r + 0.12, h.z);
+    }
     for (const [m, count] of [[body, bodies], [head, bodies], [cap, bodies], [palm, bodies * 2], [shell, seats], [cushion, seats], ...ties.map((m, k) => [m, tied[k]])]) {
       m.count = count;
       m.visible = count > 0;
@@ -147,8 +170,35 @@ export function crowd(n, { fine = false } = {}) {
       if (m.instanceColor) m.instanceColor.needsUpdate = true;
     }
     bodies = seats = 0;
+    [seen, heads] = [heads, []];
     tied.fill(0);
     return g;
+  };
+  // For notice.js: whose head is where (in `g`), and who is pointed at (`n`; null: nobody).
+  g.userData.audience = {
+    heads: () => seen,
+    busy: () => raised.size > 0,
+    points(n, t) {
+      const step = clamp(t - was, 0, 0.1);
+      was = t;
+      const one = n == null ? null : seen.find((h) => h.n === n);
+      const beside = one ? seen.filter((h) => h !== one).sort((a, b) => Math.hypot(a.x - one.x, a.z - one.z) - Math.hypot(b.x - one.x, b.z - one.z)).slice(0, 3) : [];
+      if (one && !raised.has(n)) raised.set(n, { up: 0, looks: 0, to: 0 });
+      for (const h of beside) {
+        const it = raised.get(h.n) ?? { up: 0, looks: 0, to: 0 };
+        it.to = facing(h.x, h.z, one.x, one.z);
+        raised.set(h.n, it);
+      }
+      for (const [who, it] of raised) {
+        const [up, looks] = [who === n ? 1 : 0, beside.some((h) => h.n === who) ? 1 : 0];
+        // (Up quickly, a little too far; and down again when it is seen that nobody asks.)
+        it.v = (it.v ?? 0) + ((up - it.up) * (up ? 170 : 60) - (it.v ?? 0) * (up ? 17 : 15)) * step;
+        it.up += it.v * step;
+        it.asks = up > 0 || (it.asks && one == null); // (one at a time)
+        it.looks += clamp(looks - it.looks, -2.5 * step, 4 * step);
+        if (!up && !looks && it.up < 0.01 && it.looks < 0.01) raised.delete(who);
+      }
+    },
   };
   /** About where the head of `who` is, for a line that starts or ends there. */
   g.crown = (who, out = v3(), above = 0.3) => out.set(who.x, (who.y ?? 0) + (mix(HEAD.y, LIFT + BODY.top * 0.64 + NECK, who.sit ?? 0) + above + HEAD.r - 0.31) * (who.size ?? 1), who.z);

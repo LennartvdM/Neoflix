@@ -1,0 +1,38 @@
+/**
+ * figures-check.mjs — the figures on the pages (wider/figures/where.js): each stands at a part that exists, and what it is drawn after still stands on that
+ * page, word for word (`holds`). A figure says nothing of its own: if a number changes in wider/content/, this is where one hears that a figure has to follow.
+ * And no warm colours in it, and no black. In build.sh.
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import { MORE } from '../wider/content/more.js';
+import { PLACES } from '../wider/content/places.js';
+import { WHERE, keyOf } from '../wider/figures/where.js';
+
+const wrong = [];
+let count = 0;
+const here = new URL('../wider/figures/', import.meta.url);
+const all = ['all.jsx', 'aside.jsx'].map((f) => readFileSync(new URL(f, here), 'utf8').split(/export (?:default|const SCENES =)/)[1]).join();
+const strings = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []);
+for (const [slug, at] of Object.entries(WHERE)) {
+  if (!PLACES[slug]) { wrong.push(`${slug}: no such page`); continue; }
+  const says = strings([MORE[slug], PLACES[slug]]);
+  for (const [key, it] of Object.entries(at)) {
+    count += 1;
+    const no = (what) => wrong.push(`${slug}, “${key}” (${it.figure}): ${what}`);
+    if (key !== 'top' && !(MORE[slug] || []).some((part) => keyOf(part) === key)) no('there is no such part any more: the figure has nowhere to stand');
+    if (!new RegExp(`['\\s{]${it.figure}['\\s:,]`).test(all)) no('there is no such figure in all.jsx');
+    if (key !== 'top' && !['before', 'after', 'beside', 'instead'].includes(it.how)) no(`how does it stand there: ${it.how}?`);
+    if (it.how === 'instead' && !it.whole && !it.words) no('nothing says what the words under it are called');
+    for (const words of it.holds || []) if (!says.some((text) => text.includes(words))) no(`the page no longer says “${words}”, and the figure is drawn after it`);
+  }
+}
+/** Red well over blue, or nearly black. */
+for (const file of readdirSync(here).filter((f) => /\.(css|jsx?)$/.test(f))) {
+  for (const [hex] of readFileSync(new URL(file, here), 'utf8').matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {
+    const [r, g, b] = (hex.length === 4 ? [...hex.slice(1)].map((c) => c + c) : hex.slice(1).match(/../g)).map((c) => parseInt(c, 16));
+    if (r > b + 6) wrong.push(`${file}: ${hex} is a warm colour`);
+    if (Math.max(r, g, b) < 40) wrong.push(`${file}: ${hex} is as good as black`);
+  }
+}
+if (wrong.length) { console.error(`[figures]\n  ${wrong.join('\n  ')}`); process.exit(1); }
+console.log(`[figures] ${count} on the pages: each has its place, and its words are still there`);

@@ -300,6 +300,126 @@ room one leaves stays whole until it is out of the window (`rides` and `arrives`
 **Checked:** `travelling-pages.mjs` also looks whether the column goes along px for px, stays in the strip and names one part, whether the button is there on a phone, and whether the next text is there within 0.7 s.
 Merged as well: the wider session's round on "Does it work?" with four studies.
 
+### 310. The empty whiteboard can be written on (2026-12-28)
+
+**First a doubt of 309:** the next text is built at the start of a step now; does a slow phone feel that? On a processor six times slower it holds everything up for 90 to 200 ms, half of it layout. It falls in the first moment of a step, when
+nothing moves yet, and the swipe goes on by itself. In parts it would fall where the journey is fastest. **Left as it is**; a real A25 has the last word. The contents' pictures were made again as well: no difference to be seen, so the old ones stay.
+
+**Then the next hover.** At the desk he has nothing to note yet and the board stands empty. Going over it with the pointer now leaves a line of marker, which rubs itself out from its beginning after 2.6 s, and whoever stands near follows the pen
+(`writes.js`, `notice.js`). It was on every board first: over his own drawing and over the board film it is a scribble across what one is to look at. **Kept** where the board is empty, **dropped** elsewhere (`full`).
+
+### 311. Far down the contents there is something to go by as well (2026-12-28)
+
+The column of 309 looked at in 927, 1280 (low) and 1720 wide: it holds. But on the contents, the longest page there is, nothing was left once the field had scrolled away, and that is the page one comes to for navigating. **Built:** the same button "On this page"
+in the bar there: "Look something up" (which ends with the cursor in the field), "The story, in pictures", "What there is to use". **Kept**; `travelling-pages.mjs` goes down 2000 px and has to get back into the field.
+
+The performance session measured the text that goes first on its slow phone: 150 to 180 ms of standstill before a step begins (was 100 to 133), and in three of the five steps that change the page the hitch halfway is gone. It stays.
+
+### 312. Nobody stands in the words of the strip (2026-12-28)
+
+In a window 1720 wide the scene is as large as the strip is high, so there is room left at both sides, and one sees more of the room than was measured (308): whoever waits just outside it, or comes in, stood in the words, and the lines on the wall ran
+through them. **Built:** the spare room goes for 85% to the side of the words (`besidePage`), and behind the words it is hazy (`trv-pg__back`). In "The family sees it" he still comes in past the words, in the haze, and is gone in a moment.
+**Kept**, at 1026 as well.
+
+### 313. A short list is a short card (2026-12-28)
+
+Seen by the wider site's session: with two parts "On this page" was a tall card, mostly empty. The height it may at least have was also what it had. **Mended** (`Loose`, `shut`); and where the card ends above the bar, "Back to the film" goes back to its place.
+Merged: their round with a district hospital in Tanzania and what people in Toronto asked beforehand; the numbers compared with the two summaries: right.
+
+### 314. Overtaken, and then they come by (2026-12-28)
+
+Expected: a second gag for the rides by a link, by turns with the two wheelchairs. **Seen first:** since the rides got their sharper curve (309) the wheelchairs are in the picture for 0.4 s; nobody can see that it is a race. So the gag goes on after the ride:
+one overtakes them halfway, arrives, has forgotten them, and three seconds later they come by behind the scene, in the haze, the one who was behind ahead now (`HURRIES`, `building.js`). And the second: a family on its way to see the baby, the
+children in front, balloon and all. The ride itself is as short as the others now (it was 2.7 s for the race's sake).
+**Measured** (`travelling-clips.mjs`, which takes `scene@s~` for a ride now) in 28 places and units, twice each: the wheels went through who stood along the wall and through each other, so nobody stands there then and they are further apart. Not in the
+office, the theatre, "Who sees it first?" and "The family sees it": there is somebody or something in the way; and not where one wouldn't see them (`HURRY.clear`, `stage.js`). **Kept.**
+
+### 315. The recording gives, and the lock doesn't (2026-12-28)
+
+Expected: the recording is in nearly every scene and the largest thing in it, and it was the one thing that did nothing when it was pointed at. Now it goes askew for a moment, as if one had touched its corner, and whoever stands near looks (`hangs`,
+`notice.js`; it isn't in a scene's group, so the stage hands it over). The same for the calendars, for what somebody says, and for Leiden's cabinet, that is too heavy to do much. And Vienna's lock rattles, and stays shut: the one of these that says what the scene says.
+**Seen** in six scenes; with a thing in front of it (a head, a sheet) that one is meant, as before. **Kept.** Next: a scene that answers with its subject, like the lock, is worth more than another thing that gives.
+
+### 316. A blind one can't look under (2026-12-28)
+
+Expected: the second of those that say what their scene says (315). In "Is your team all right with it?" and "And the family?" the recording is behind a blind until everybody has said yes. **Built:** touch it and it goes up a little way, a strip of the monitor's line shows, and it
+drops again, with one small bounce; whoever stands there looks round at it (`blind.js`, `peeks`). In Vienna, where there is a lock on it, it hardly moves.
+**Seen first:** nothing at all: the recording behind it was as large and took the push. What covers something goes before it now, and what is smaller, as the lock, before both. **Kept.**
+
+### 317. Somebody in the theatre has a question (2026-12-28)
+
+Expected: in "Who is in the room?" (and "Who sees it first?" where there are rows) nobody noticed the pointer: an audience is drawn all at once (`crowd`, `seat.js`) and has nobody in it that `notice.js` knows. **Built:** the audience says where its heads are, and whoever is pointed at raises a hand;
+the three beside them look round. **Seen first:** a hand without an arm, among twenty heads, is a dot on somebody else's cap. So they have something to ask as well, over their head, and a hand beside it. That reads at once, and it says what the scene says: in that room anybody may ask. **Kept.**
+
+### 318. A unit's name brings that unit on above the text (2026-12-28)
+
+I read a long page from top to bottom ("Who is in the room?", 5000 px). It reads well, but below the first screen the text and the film above it had nothing to do with each other any more, and a unit's name on its card shut the page. **Built** (`UnitName`, `Playing` in `Page.jsx`): on the page of one of the eight a unit's name shows that unit in the film, above or beside
+the text, and one stays where one was reading. The one that is on is a full pill, and leads into the film itself. The same names at the head of a table's row do it too (only where the row is about that unit as it is now: "Leiden, in 2018" isn't). So four short answers are four rooms to look into, without leaving the page. **Kept.** `travelling-pages.mjs` clicks one.
+Not done: letting the film go along by itself while one scrolls past a unit. Something moving that one didn't ask for, beside a text one is reading, is a distraction.
+
+### 319. The contents at a glance (2026-12-28)
+
+I read the contents as somebody who looks for something, in the owner's window: every place of the story was a picture with its caption under it and one or two questions beside it, so mostly empty, and what there is to use began some 4500 px down. **Built:** picture, caption beside it, questions beside that. A place is as high as its picture now, the eight questions stand in two columns under theirs,
+and the page went from 5560 to 4090 px with nothing taken out. Also: four drawn steps stand two and two ("The gloves by the sink" was three and one, as if something was missing). **Kept.** On a phone and on paper it is as it was.
+Looked at first and not needed: something for the pointer in six more scenes. The globe turns already; what is left there are people, and they look up.
+
+### 320. The sheets as sheets (2026-12-28)
+
+All seven sheets ("To take along") photographed side by side. Those with four or five parts stood in rows of three, so the last ones were under the first two with half a sheet of nothing beside them. **Built:** from four parts on they run in two columns, read down, as they already did on paper. "The whole of it on one page" went from 911 to 676 px high, the proposal from 1135 to 965; and by luck
+the proposal now has what we want on the left and what is to be filled in on the right. **Kept.** (To photograph a page's part: make the window as tall as the page. Taking the scroller's clipping off instead shows only the background.)
+
+### 321. What is on the page, also beside the film (2026-12-28)
+
+The first screen of all 21 pages side by side, in the owner's window. Seventeen show "On this page" at once; the four with the film beside the text ("Does it work?", "What does a session look like?", "Can two units watch together?", "What do you record?") showed it only as a button, and only after one had scrolled past a row that is under the first screen. The owner asked for the opposite ("anything navigation that should stay accessible
+regardless of where you scroll"). **Built:** there the button is in the bar from the start. **Kept.** Considered: the whole list in the column with the film, which has room above and under the scene. With eight parts in 180 px it is as high as the scene, and the scene is what that column is for.
+
+### 322. Every place of the story has an address (2026-12-28)
+
+I wanted all sixteen scenes side by side in the owner's window and got sixteen times the first one: only the wall and the questions had an address. So whoever reloaded at the desk was back at the beginning, and nobody could send a colleague a link to one scene. **Built:** `/travelling?at=desk`, `?at=notes` and so on, by the name each place has in `places.js`; the address goes along as one walks, with nothing added to the history, so Back
+does what it did. The first place has none: that is `/travelling` itself. **Kept.**
+
+With that the sixteen could be looked at after all, and in the corridor "at your back." stood behind "Read more", in every wide window. The words stand higher there now. The sweep knew: its part `tale` reports it in four windows, but I had been running only `phone` and `desk` since that button came. A check that is not run finds nothing; the three go together from here on.
+
+### 323. A ground under the route (2026-12-28)
+
+After the story the questions, twelve of the 32 side by side in the owner's window. Eleven stand on the pale floor and the route under them reads well. At "What do you record?" the picture goes all the way down, and there "The room", "Your team" and "The family sees it" lay over teal heads and a monitor. **Built:** a fade under the route, in the floor's own colour, so that where there is floor nothing is to be seen of it. **Kept.** The sweep cannot find this one: it measures words
+against words and buttons, not against the picture. That takes looking.
+
+### 324. The wider site's corrections, and three parts are a list too (2026-12-28)
+
+Merged 2d96a7a from the wider site's session: a fresh reader held the newest parts against their sources. Three things we had wrong are right now (Pemba recorded for four weeks; twelve of its mothers had not answered, which is not the same as uncomfortable; trauma centres that stopped had named problems, not reasons), and "Does it work?" has one table of studies, newborns first. Joining two tables left that page with three parts, and "On this page" came from four on: so it went, a round after it had come (321). Beside the
+film it comes from three now: the page is some 3,500 px long, and there the button is the only way to what is under the first screen.
+
+### 325. Clear of the signposts (2026-12-28)
+
+The other twenty answers side by side in the owner's window. Most stand well. The parents in Vienna ("The family sees it") sat behind "Same question", and so did the birthday in Melbourne ("Keeping it"). Rather than go on looking by eye I held the measured box of every scene (`AIM`, made for the small film) against the signposts, in two windows: that found the same two and one more, the pair that watches by themselves in Philadelphia ("Who sees it first?"). **Built:** Vienna stands higher; in Melbourne and
+Philadelphia the words went from over the picture to beside it, where whoever brought the recording goes off, as with the other units. In Melbourne's room the last line of the sources ran into the chairs and is on two lines now. **Kept**, and the sweep does this sum from now on for the wide windows. What a measurement was made for is not all it is good for.
+
+### 326. The balloon gets away (2026-12-28)
+
+The third gag for the rides by a link, and the first that goes on from another: after the two wheelchairs and the family with the balloon there is, the time after that, only the balloon, with the child jumping for it and somebody with flowers running after the child (`loose`, `passers.js`). It is just out of reach, and jumping gives it a push. **Seen** in nine pictures behind the round table; nobody goes through anybody in sixteen scenes and units. **Kept.** They come by for some three seconds, in the haze, one
+ride in three: who is reading misses nothing.
+
+**Found with it:** by a link back to where one had just been, nobody came by, and the turn was gone all the same, so somebody who goes to and fro never saw the next. That way is still laid from before, with who is on it. The turn stays for the next ride now.
+
+### 327. Figures on the pages (2026-12-28)
+
+Merged from the illustration session: 45 figures on 20 of the pages (`wider/figures/`, its own `LOG.md`). **Looked at** on seven pages, whole, at 1026 wide. What was a table is now something one sees before reading: the one nurse among fourteen doctors in 2018, 28 days next to seven years, who moved between Leiden and Vienna. The words are still there, folded under it, and
+the build fails when a figure no longer says what the page says. **Kept.**
+
+It also saw that a step from `?at=desk` now and then did nothing in the check. Twenty-three tries at all moments, thirteen of them on a processor eight times slower, all went. What is left is the one frame between the picture and the listening; the story listens before the first picture now, and the check says whether the key was heard.
+
+### 328. Shorter answers, and three more figures (2026-12-28)
+
+Merged from two sessions at once: the seven longest answers are up to a third shorter (what stands in the table or the figure under it is said there only), and the units side by side, what they use and two years of sessions can be seen. **Looked at** three of those pages, whole; the qualifications are still in the answers. They fit each other: a figure lets the text above it say less. **Kept.**
+
+### 329. A part lands where one can read its name (2026-12-28)
+
+Seen in a photo of the preview: whoever goes to a part by "On this page" or by a link found its heading half faded. The text brought it to 18 px from the top, and what fades there is 34 px high. **Measured** on all pages: 73 of 73 landed in it (two more are too near the end to come up that far). Now 34 px, and all are clear; `travelling-pages.mjs` clicks one. The fade came with the text's own scroll and nobody had
+looked at a page straight after a jump. **Kept.**
+
+Merged with it: a small picture at the foot of each unit's card on the eight questions, by the illustration session.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

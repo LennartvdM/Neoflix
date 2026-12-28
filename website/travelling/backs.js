@@ -10,7 +10,7 @@
  * reload, and after reading a source somewhere else. react-router keeps `idx` there; a stop of ours counts along.
  */
 import { useEffect, useRef } from 'react';
-import { FORK, FORK_ADDRESS, addressOf, placeAt } from './world.js';
+import { FORK, addressOf, placeAt, storyAddress } from './world.js';
 import { readAt } from './site.js';
 
 /** The story, the wall, and what lies behind that. */
@@ -33,9 +33,9 @@ export function useBacks({ s, q, u, step }, flow, { toStory, go }, reads = false
     try {
       const was = history.state?.trv;
       const at = deep(here);
-      // (Who has not moved yet keeps the address they came in by; the slides of the story and the closing one have none of their own.)
-      const own = here.s == null ? addressOf(here.q, here.u) : here.s === FORK ? FORK_ADDRESS : here.s < FORK && placeAt(location.search) ? '' : null;
-      const to = here.step === 0 || own == null ? undefined : location.pathname + own;
+      // (Who has not moved yet keeps the address they came in by. Unless that was a page's, which is shut now: then it is the place under it.)
+      const own = here.s == null ? addressOf(here.q, here.u) : storyAddress(here.s);
+      const to = here.step === 0 && (here.s === 0 || placeAt(location.search)) ? undefined : location.pathname + own;
       const under = was?.under || [];
       if (was && !flow && at > was.at) {
         const { idx } = history.state;

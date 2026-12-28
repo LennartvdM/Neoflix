@@ -15,7 +15,8 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { QUESTIONS, UNITS } from '../travelling/places.js';
-import { CLOSING, FORK, SCENES, DEPTHS, addressOf } from '../travelling/world.js';
+import { CLOSING, FORK, SCENES, DEPTHS, addressOf, shapeStage } from '../travelling/world.js';
+import { AIM, ARRANGED, arrange } from '../travelling/captions.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const DIST = resolve(fileURLToPath(import.meta.url), '../../../dist');
@@ -166,6 +167,28 @@ const windowOf = (page) =>
     const r = document.querySelector('.trv-view').getBoundingClientRect();
     return { top: r.top + 8, bottom: r.bottom - 8, left: r.left, right: r.right };
   });
+/**
+ * What there is to see in a scene stands clear of the signposts: the measured box of it (captions.js, AIM) against theirs. A box is wider at the foot than
+ * what is in it, so a little is allowed. (`recorded` goes down into a lens: there the picture is everywhere.)
+ */
+const UNDER = 52; // (four that are fine come to 48, the three that were not to 69 and more)
+async function clearOfSigns(page, screen, q, u) {
+  const name = ARRANGED.questions[q];
+  if (screen.film === false || screen.touch || screen.width < 900 || name === 'recorded') return [];
+  const signs = await page.evaluate(() => {
+    const stage = document.querySelector('.trv-stage');
+    const at = stage.getBoundingClientRect();
+    const k = at.width / stage.offsetWidth;
+    return [...document.querySelectorAll('.trv-sign')].map((el) => el.getBoundingClientRect()).map((r) => [(r.left - at.left) / k, (r.top - at.top) / k]);
+  });
+  if (!signs.length) return ['there are no signposts'];
+  shapeStage(screen.width, screen.height); // (and read at once: the other windows are measured at the same time)
+  const { film } = arrange(name, u);
+  const [, , right, foot] = AIM[name][u] || AIM[name][0];
+  const [x, y] = [0, 1].map((n) => Math.min(...signs.map((sign) => sign[n])));
+  const deep = Math.round(film.y + (foot * film.tall) / 5.6 - y);
+  return film.x + (right * film.tall) / 5.6 > x && deep > UNDER ? [`the scene stands ${deep} px behind the signposts`] : [];
+}
 const browser = await chromium.launch();
 // The film plays, but nothing is painted: nine pages of 3D drawn in software
 // at once leave no time for the words, which are what is measured here.
@@ -224,6 +247,7 @@ async function visit(n) {
     await page.waitForFunction(said, null, { timeout: 12000 }).catch(() => {});
     const view = await windowOf(page);
     for (const what of await page.evaluate(measure, { ...view, least: screen.least, film: screen.film !== false })) found.push(`${at}: ${what}`);
+    for (const what of await clearOfSigns(page, screen, QUESTIONS.indexOf(question), UNITS.indexOf(unit))) found.push(`${at}: ${what}`);
     visited += 1;
     // Stepped back, once per question: every room, whole and in the window.
     if (unit === UNITS[0] && screen.film !== false) {

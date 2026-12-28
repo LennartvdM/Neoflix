@@ -68,6 +68,7 @@ import {
   inWorld,
   isNeighbour,
   addressOf,
+  storyAddress,
   placeAt,
 } from './world.js';
 import { toldOf } from './told.js';
@@ -1492,7 +1493,7 @@ export default function Travelling() {
     const page = readRef.current;
     // (From a page: the card leads back to that page.)
     if (page) leaveWalk({ state: here, published }, { tag: 'Neoflix', headline: page === CONTENTS_PAGE ? 'Contents' : titleOf(page), to: pageAddress(page) });
-    else leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${addressOf(here.q, here.u)}` });
+    else leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${here.s != null ? storyAddress(here.s) : addressOf(here.q, here.u)}` });
   };
   const go = (nq, nu, way) => {
     headingRef.current = null;
@@ -1583,7 +1584,8 @@ export default function Travelling() {
   // A place has an address, and Back leads out the way one came in: from a question to the wall, from there into the story.
   useBacks({ s, q, u, step }, flow, { toStory, go }, !!reading);
 
-  useEffect(() => {
+  // (Before the first picture is shown, not after it: a key in between went nowhere.)
+  useLayoutEffect(() => {
     const onKey = (event) => {
       if (event.target.closest?.('textarea,input') || event.metaKey || event.ctrlKey || event.altKey) return;
       // "As published" is a page to read: the map under it stays where it is.
@@ -1914,7 +1916,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onAside, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
+          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onUnit: moveTo, onAside, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
         </Suspense>
       ) : null}
     </div>

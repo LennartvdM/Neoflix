@@ -14,7 +14,7 @@
  * has more (wider/content/more.js: a table, steps, a list, a number, a passage, what was said, a small history); what to take along, in full, not behind a
  * click; the old toolbox's pages on it; what nobody knows; where it is from; and on to the next, as the story goes.
  */
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
@@ -26,6 +26,7 @@ import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/c
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
+import Figure, { GLANCE, figureAt } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
@@ -33,7 +34,7 @@ import { WHEEL, stepper } from './gesture.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
-const AIR = 18; // px between the top of the text and a part one was brought to
+const AIR = 34; // px between the top of the text and a part one was brought to: as much as fades there (page.css, .trv-pg__leaf::before)
 /** Brings `el` to the top of the text it is in. */
 const bring = (el, behavior = 'auto') => {
   const all = el.closest('.trv-pg__scroll');
@@ -70,6 +71,23 @@ function Go({ to, does, children, ...rest }) {
 const Line = ({ text, does }) => cut(text).map((bit) => (bit.to ? <Go key={bit.to + bit.words} to={bit.to} does={does}>{bit.words}</Go> : bit));
 const Prose = ({ text, does }) => paragraphs(text).map((p) => <p key={p}><Line text={p} does={does} /></p>);
 
+/**
+ * On the page of one of the eight a unit's name brings that unit on in the film, above or beside the text, and one reads on where one was. (It
+ * used to shut the page.) The one that is on says so, and leads into the film itself. `Playing`: { q, u: the one that is on, has: a film in the window }.
+ */
+const Playing = createContext({});
+function UnitName({ u, does, children = UNITS[u].name }) {
+  const { q, u: on, has } = useContext(Playing);
+  const plays = has && on === u;
+  return (
+    <button type="button" className="trv-pg__unit" aria-pressed={has ? plays : undefined} onClick={() => (has && !plays ? does.onUnit({ q, u }) : does.onShut({ q, u }))} title={has && !plays ? `Show ${UNITS[u].name} in the film` : `To ${UNITS[u].name}’s room in the film`}>
+      {children}
+    </button>
+  );
+}
+/** Which unit a row of a table is about, if it is one. */
+const unitOf = (cell) => UNITS.findIndex(({ name }) => cell === name || cell === `${name}, University hospital`);
+
 /** The four units' short answers to one of the eight: what the story says in their rooms, side by side. */
 function Units({ q, does }) {
   return (
@@ -80,10 +98,11 @@ function Units({ q, does }) {
           const { h, b, open } = answerOf(q, u);
           return (
             <article key={unit.slug} className={open ? 'open' : undefined}>
-              <button type="button" onClick={() => does.onShut({ q, u })} title={`To ${unit.name}’s room in the film`}>{unit.name}</button>
+              <UnitName u={u} does={does} />
               {/* The film's caption opens the answer here as its first sentence, not as a headline over it: on a page, beside plain text, a row of
                   headlines read as a slicker author than the rest (two readers of the wider site's session, 2026-12-27). */}
               <p><b>{h}</b> {b}</p>
+              <Figure {...GLANCE} part={{ slug: QUESTIONS[q].slug, u }} />
             </article>
           );
         })}
@@ -162,24 +181,47 @@ function Drawings({ more, children }) {
 }
 
 /** What a place has more than its answer. Every kind is material, not more prose: something to compare, to do, to check. */
-function More({ part, id, does, count = 0 }) {
+function More({ part, id, does, slug, count = 0 }) {
+  // A figure of the illustration session's (wider/figures/where.js): before, after or beside the part, or in its place, with the part's own words folded under it.
+  const figure = figureAt(slug, part);
+  if (figure?.how === 'instead') {
+    const { name, note, from, ...rest } = part;
+    return (
+      <section className="nfg-part">
+        {name ? <h2 id={id}>{name}</h2> : null}
+        <Figure {...figure} part={part} line={(text) => <Line text={text} does={does} />} />
+        {figure.whole ? null : <details className="nfg-words"><summary>{figure.words}</summary><Part part={{ ...rest, label: name, draw: null }} does={does} count={count} /></details>}
+        {figure.foot === false ? null : <Foot note={note} from={from} does={does} />}
+      </section>
+    );
+  }
+  if (figure?.how === 'beside') return <div className="nfg-beside"><Told part={part} id={id} does={does} count={count} /><Figure {...figure} part={part} /></div>;
+  if (figure) return <>{figure.how === 'before' ? <Figure {...figure} part={part} /> : null}<Told part={part} id={id} does={does} count={count} />{figure.how === 'after' ? <Figure {...figure} part={part} /> : null}</>;
+  return <Told part={part} id={id} does={does} count={count} />;
+}
+function Told({ part, id, does, count }) {
   // (A drawing stands beside a few lines, and between the name and the body of a table or a list.)
   if (!part.draw || !BESIDE.includes(part.kind)) return <Part part={part} id={id} does={does} count={count} />;
   return <div className={`trv-pg__drawn ${part.kind}`}><Part part={{ ...part, draw: null }} id={id} does={does} count={count} /><Drawing draw={part.draw} /></div>;
 }
+/** Under a part: what to bear in mind, and where it is from. */
+function Foot({ note, from, does }) {
+  return note || from ? <p className="trv-pg__small">{note ? <><Line text={note} does={does} />{' '}</> : null}{from ? <span className="trv-pg__from">From: <Froms names={from} does={does} />.</span> : null}</p> : null;
+}
 const BESIDE = ['history', 'text', 'passage', 'dialogue'];
 function Part({ part, id, does, count }) {
+  const asks = useContext(Playing).q != null;
   const { kind, name, note } = part;
   const head = <>{name ? <h2 id={id}>{name}</h2> : null}{part.draw ? <Drawing draw={part.draw} /> : null}</>;
-  const foot = note || part.from ? <p className="trv-pg__small">{note ? <><Line text={note} does={does} />{' '}</> : null}{part.from ? <span className="trv-pg__from">From: <Froms names={part.from} does={does} />.</span> : null}</p> : null;
+  const foot = <Foot note={note} from={part.from} does={does} />;
   if (kind === 'table') {
     return (
       <section className="trv-pg__table">
         {head}
-        <div role="region" aria-label={name} tabIndex={0}>
+        <div role="region" aria-label={name || part.label} tabIndex={0}>
           <table>
             <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h}</th>)}</tr></thead>
-            <tbody>{part.rows.map((row) => <tr key={row[0]}>{row.map((cell, n) => (n ? <td key={part.heads[n]} data-head={part.heads[n]}><Line text={cell} does={does} /></td> : <th key="0" scope="row">{cell}</th>))}</tr>)}</tbody>
+            <tbody>{part.rows.map((row) => <tr key={row[0]}>{row.map((cell, n) => (n ? <td key={part.heads[n]} data-head={part.heads[n]}><Line text={cell} does={does} /></td> : <th key="0" scope="row">{asks && unitOf(cell) >= 0 ? <UnitName u={unitOf(cell)} does={does}>{cell}</UnitName> : cell}</th>))}</tr>)}</tbody>
           </table>
         </div>
         {foot}
@@ -295,6 +337,7 @@ function Outline({ outline, side, onGo }) {
     const el = textIn(event.currentTarget).querySelector(`#${id}`);
     if (el) bring(el, calm() ? 'auto' : 'smooth');
     onGo?.();
+    if (id === LOOKS_UP.id) el?.querySelector('input').focus({ preventScroll: true });
   };
   return (
     <nav className={side ? 'trv-pg__parts' : 'trv-pg__here'} aria-label="On this page">
@@ -314,7 +357,7 @@ const Seen = ({ slug }) => <img src={pictureOf(slug)} alt="" loading="lazy" widt
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
 
-function Place({ slug, does, floats, goes, host }) {
+function Place({ slug, does, floats, goes, host, on }) {
   const { title, text, open, from, sheets, moments } = PLACES[slug];
   const more = MORE[slug];
   const home = homeOf(slug);
@@ -343,8 +386,10 @@ function Place({ slug, does, floats, goes, host }) {
       </div>
     </>
   );
+  const [q, has, u] = [home.q, !!on, on?.q === home.q ? on?.u : null];
+  const playing = useMemo(() => ({ q, u, has }), [q, u, has]);
   return (
-    <>
+    <Playing.Provider value={playing}>
       <article className="trv-pg__read">
         {/* On paper only: where this sheet is from. */}
         <p className="trv-pg__printed">Neoflix · {SITE_URL.replace(/^https?:\/\//, '')}{pageAddress(slug)}</p>
@@ -356,9 +401,10 @@ function Place({ slug, does, floats, goes, host }) {
         {floats ? <Loose does={does} goes={goes} host={host}>{outline ? <Outline outline={outline} side /> : aside}</Loose> : <aside className="trv-pg__aside">{aside}</aside>}
         {outline && !floats ? <Outline outline={outline} /> : null}
         <div className="trv-pg__main">
+          <Figure {...figureAt(slug, 'top')} line={(text_) => <Line text={text_} does={does} />} />
           {home.q != null ? <Units q={home.q} does={does} /> : null}
           {moments ? <Moments moments={moments} /> : null}
-          <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} id={partId(n)} does={does} count={countBefore(more, n)} />)}</Drawings>
+          <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} />)}</Drawings>
           {sheets?.map((id) => <Sheet key={id} id={id} does={does} />)}
         </div>
       </article>
@@ -366,7 +412,7 @@ function Place({ slug, does, floats, goes, host }) {
         {before ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>All of it</span>Contents</a>}
         {next ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next · {placeName(homeOf(next))}</span>{PLACES[next].title}</Go> : <a href="#contents" className="next" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>That was the last</span>Contents</a>}
       </nav>
-    </>
+    </Playing.Provider>
   );
 }
 
@@ -398,7 +444,7 @@ function Lookup({ does }) {
   const words = asked.trim();
   const found = useMemo(() => (words.length >= 2 ? find(words, 8) : null), [words]);
   return (
-    <section className="trv-pg__lookup" role="search">
+    <section className="trv-pg__lookup" role="search" id="look-up">
       <label htmlFor="trv-lookup">Look something up</label>
       <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="A word, or a whole question" autoComplete="off" spellCheck="false" enterKeyHint="search" />
       {words ? null : (
@@ -452,22 +498,24 @@ function Tools({ does }) {
 }
 
 /** All of it: a field to look something up, the story in pictures with the pages under each place, and what there is to use by the moment. */
+const LOOKS_UP = { id: 'look-up', name: 'Look something up' };
+const IN_CONTENTS = [{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }];
 function Contents({ does }) {
   return (
     <article className="trv-pg__contents">
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
       <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
       <Lookup does={does} />
-      <Outline outline={[{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }]} />
+      <Outline outline={IN_CONTENTS} />
       <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures</h2>
       <ol className="trv-pg__story">
         {CONTENTS.map(({ s, pages }) => (
-          <li key={s} id={`place-${STORY[s].id}`}>
+          <li key={s} id={`place-${STORY[s].id}`} className={pages.length > 4 ? 'many' : undefined}>
             <button type="button" className="trv-pg__beat" onClick={() => does.onShut({ s })} title="To this place in the film">
               {/* The place as the film shows it (scripts/travelling-stills.mjs): the contents is the story, in pictures. */}
               <img src={media(`travelling/places/${STORY[s].id}.webp`)} alt="" loading="lazy" width="640" height="412" />
               <span>{STORY[s].tag}</span>
-              {STORY[s].h}
+              <strong>{STORY[s].h}</strong>
             </button>
             <ul>
               {pages.map((slug) => (
@@ -487,9 +535,9 @@ function Contents({ does }) {
  * The column beside the text comes loose as one scrolls, goes up with the text, over the edge of the paper, and stays at the top of the strip of film; and the
  * scene there makes way for it (the owner, 2026-12-28: "scrolling down the text should let the sidebar dislodge and scroll into the top so it gives the user some
  * ground, they scrolled something and at least part of it moved to what they expected. And then top scene readjusts smoothly and with some inertia, to the left
- * to make way for it"; and "anything navigation that should stay accessible regardless of where you scroll on the text"). So what is on the page is the
- * what is in it (what isn't known, and the sources, stand under the
- * answer then). What comes up under it in the text pushes it shut, as far as `LOOSE.shut` allows; pointed at it opens again.
+ * to make way for it"; and "anything navigation that should stay accessible regardless of where you scroll on the text"). So what is in it is
+ * what is on the page (what isn't known, and the sources, stand under the answer then). What comes up under it in the text pushes it shut, as far as the strip
+ * and the bar are high; pointed at it opens again.
  */
 const LOOSE = { top: 12, foot: 10, air: 22, least: 6 };
 function Loose({ children, does, goes, host }) {
@@ -510,13 +558,16 @@ function Loose({ children, does, goes, host }) {
       const y = Math.max(at.dock, at.top - st);
       if (!runs) el.style.transform = `translateY(${y}px)`;
       // What comes up under it pushes it shut.
-      const shut = Math.max(-at.dock - LOOSE.foot, Math.min(at.full, at.next - st - LOOSE.air - y));
+      const shut = Math.min(at.full, Math.max(-at.dock - LOOSE.foot, at.next - st - LOOSE.air - y));
       const folded = shut < at.full - 4;
       folds.style.height = `${openRef.current && folded ? Math.min(at.full, window.innerHeight - 90) : shut}px`;
       el.classList.toggle('loose', st > LOOSE.least);
       el.classList.toggle('folded', folded && !openRef.current);
       if (y < 0) page.dataset.docks = '';
       else delete page.dataset.docks;
+      // (A short one goes through the bar, and is above it then.)
+      if (y < 0 && y + shut > 4 - at.bar) page.dataset.bars = '';
+      else delete page.dataset.bars;
       const k = Math.max(0, Math.min(1, (y + at.bar) / (at.dock + at.bar)));
       if (k !== was) does.onAside((was = k));
       // Which part one is at: the last one that has come to the top third.
@@ -566,6 +617,7 @@ function Loose({ children, does, goes, host }) {
       all.removeEventListener('scroll', place);
       el.removeEventListener('wheel', onWheel);
       delete page.dataset.docks;
+      delete page.dataset.bars;
       does.onAside(0);
     };
   }, [goes, host]);
@@ -584,7 +636,7 @@ function Loose({ children, does, goes, host }) {
 }
 
 /** One text, with its own scroll. Where there is more of it, above or below, it fades away there. `goes`: it is on its way out, to that side. */
-function Leaf({ slug, anchor, comes, goes, wide, high, does }) {
+function Leaf({ slug, anchor, comes, goes, wide, high, on, does }) {
   const ref = useRef(null);
   const [host, setHost] = useState(null);
   const [prints, setPrints] = useState(() => window.matchMedia('print').matches);
@@ -628,7 +680,7 @@ function Leaf({ slug, anchor, comes, goes, wide, high, does }) {
   return (
     <div ref={setHost} className={`trv-pg__leaf${goes ? ' goes' : comes ? ' comes' : ''}`} style={{ '--way': goes || comes || 0, '--wide': `${wide}px` }} inert={goes ? '' : undefined} aria-hidden={goes ? true : undefined}>
       <div className="trv-pg__scroll" ref={ref} onScroll={looks}>
-        <div>{isContents ? <Contents does={does} /> : <Place slug={slug} does={does} floats={floats} goes={!!goes} host={host} />}</div>
+        <div>{isContents ? <Contents does={does} /> : <Place slug={slug} does={does} floats={floats} goes={!!goes} host={host} on={on} />}</div>
       </div>
     </div>
   );
@@ -676,7 +728,7 @@ function Parts({ outline }) {
     </div>
   );
 }
-const outlineFor = (slug) => (slug === CONTENTS_PAGE ? null : outlineOf({ home: homeOf(slug), more: MORE[slug], sheets: PLACES[slug].sheets }));
+const outlineFor = (slug, least) => (slug === CONTENTS_PAGE ? [LOOKS_UP, ...IN_CONTENTS] : outlineOf({ home: homeOf(slug), more: MORE[slug], sheets: PLACES[slug].sheets }, least));
 
 /** What the film's place takes from who is over it: a tick of the wheel or a swipe walks on, a pointer is looked at, a press goes back into it. */
 function Band({ said, is, does, walked }) {
@@ -751,7 +803,8 @@ export default function Page({ slug, anchor, way, band, side, said, is, does }) 
   }, [leaves.nr]);
   const [walked, setWalked] = useState(false);
   const [past, setPast] = useState(false);
-  const parts = past ? outlineFor(slug) : null;
+  // (Beside the film the row of parts is under the first screen, so there the bar has them from the start.)
+  const parts = side ? outlineFor(slug, 3) : past ? outlineFor(slug) : null;
   const walks = (axis, d) => {
     setWalked(true);
     does.onWalk(axis, d);
@@ -812,7 +865,7 @@ export default function Page({ slug, anchor, way, band, side, said, is, does }) 
         </nav>
         <div className="trv-pg__leaves">
           {/* (The one that is there first: so the one that goes is not moved in the document, and stays where it was scrolled to.) */}
-          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} high={side ? 0 : band} does={{ ...does, onPast: setPast }} />)}
+          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} high={side ? 0 : band} on={band || side ? is : null} does={{ ...does, onPast: setPast }} />)}
         </div>
       </div>
     </div>

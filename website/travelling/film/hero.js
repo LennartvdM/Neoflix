@@ -32,7 +32,7 @@ export const HOME = {
   heads: 0, // faces in the picture: two heads bent over the bed
   keep: 1, // the thread: 0 gone behind the hand at once, 1 it stays
   light: 0.5, // light inside: there is no lamp in it any more. It was out nearly everywhere, and every material in the film was made twice for it, with and without (PERFORMANCE-LOG.md, 2)
-  shade: 0, blind: 0, plates: 0, yes0: 0, yes1: 0, yes2: 0, // what can hang on it (blind.js)
+  shade: 0, blind: 0, plates: 0, locked: 0, yes0: 0, yes1: 0, yes2: 0, // what can hang on it (blind.js)
   stand: 0, // what it stands on (stand.js): 0 not there, 1 on the floor
 };
 

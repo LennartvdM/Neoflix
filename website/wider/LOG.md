@@ -15,6 +15,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Asked
 
+- The illustration session (session_0192rgp6iX4nkLrK2MUsuBbg, `wider/figures/`), 2026-12-28: told which numbers are easily drawn wrong; it says which words a figure makes superfluous, and a renamed part is worth a line to it.
 - The story's session, 2026-12-27 (round 62): a place on the contents page for the toolbox (`content/tools.js`) and for looking something up (`find.js`).
 - The story's session, 2026-12-27 (round 58): a place in the order for `to-keep-going` and `other-uses`, and a way to show a clip and offer a file.
 - The story's session, 2026-12-27 (round 54): a place for the drawings of "What changed because of it?" on its page under the film.
@@ -30,6 +31,46 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 77 · Less of a slog
+
+The owner asked for illustration "to make the texts less of a slog" (`figures/BRIEF.md`). That is about the words too. Shortened the seven longest answers by up to a third: what stands in a table right
+below them is said there only. Nothing is gone from a page that wasn't also in a part under it, except the endoscopy unit in the answer of "Does it work?", which has its row. **Kept.**
+"Does it work?" gained most: it told the studies one by one, and now says what they come to, with the table for whoever wants to judge.
+
+### 76 · Read by somebody else, after a night of adding
+
+A reader without our notes went through the twelve pages with new studies, against the sources and as a sceptical nurse and attending. Fourteen points, all taken in. **Kept.** The ones to remember:
+
+- Mistakes: Pemba recorded four weeks, not two months, and twelve of the thirteen "uncomfortable" mothers hadn't answered. Ellis asked about *problems*, not about reasons for stopping, and centres
+  that carried on were short of people more often.
+- Dropped caveats: Nadler had no "before", Skåre's guideline score is from one hospital, half of those interviewed in Melbourne had been to one session.
+- The answer of "Does it work?" said more than its own table. And there were two tables, by how *we* came by the studies; it's one now, newborns first.
+- In the wrong place: a hospital that hadn't changed anything yet stood under "What changed because of it?".
+- **Lesson:** four rounds of adding need one round of somebody else reading.
+
+### 75 · The studies themselves
+
+The table "What the studies found" repeated what the literature review said about five studies. Read their summaries. **Kept:** the figures, and three things that make it soberer: in Norway no fewer
+babies went to intensive care, in Nadler's study only one point on teamwork improved clearly and intubation got a lower score, and in the endoscopy unit more was changed than the recording.
+Our line on "We already debrief" ("worked together better in later ones") was too strong and is corrected. **Lesson:** a review's sentence about a study isn't the study.
+
+### 74 · Finding what was added
+
+Looked up the studies of the last rounds in a visitor's words. *Proof*, *barriers*, *Monash* and *low resource* found nothing; they do now. *Camera* led first to "The camera itself", which is
+about people working differently because they know they're recorded: it's called that now. *Which camera do we need?*, one of the four questions under the empty field, went there too, and leads to "What do you record?" now. And "If somebody says no" stands straight after asking, before the studies. **Kept.**
+
+### 73 · A hospital that isn't academic
+
+Expected: nothing, for "How a small hospital does this". Found a district hospital on Pemba (Holm-Hansen 2022, read in full), and what people in Toronto wanted to know before it began
+(Dainty 2021, summary only). **Kept** both. Pemba isn't small (5,000 births a year), it has hardly any means, so that is what the part is called; and it was research, without sessions, which it says.
+The camera that switches itself on was left behind with the old toolbox because "no unit uses it". Somebody does, then, where there is nobody to press a button.
+Looked for costs as well: nothing with a figure for recording care on a ward.
+
+### 72 · Shorter names for the parts
+
+"On this page" stands beside the text now (the story's session), in a narrow column. Seventeen names were longer than 32 characters; sixteen are shorter. **Kept.** The first try shortened
+the meaning too: "When you have to ask" made a rule of what the units happen to do, and "Seven differences that mattered" claimed more than the paper. In the toolbox they keep a full name (`as`).
 
 ### 71 · Does it work, again
 

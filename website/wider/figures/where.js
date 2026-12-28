@@ -1,0 +1,110 @@
+/**
+ * where.js — which figure stands where. Plain data, node-safe (scripts/figures-check.mjs reads it too).
+ *
+ * By page, and there by the name of a part in wider/content/more.js (a part without a name: its figure or who says it); `top` is above all the parts.
+ *   figure  its name in all.jsx
+ *   how     'before' or 'after' the part; 'beside' it, in what is left free there (it costs no height, and where nothing is free it isn't there); or 'instead': then the part's own words are folded under it (`words`: what that fold is called), and its
+ *           note and its source stay. `whole`: the figure says every word of the part itself, so nothing is folded.
+ *   foot    false: the figure says itself where it is from
+ *   high    about how high it is in the owner's window: the place that is kept until it is here
+ *   holds   the words of the page a figure is drawn after, exactly. If one of them changes on the page, the build says that the figure has to be looked at.
+ */
+const talk = (high) => ({ figure: 'talk', how: 'instead', whole: true, foot: false, high });
+const beside = (figure) => ({ figure, how: 'beside', high: 200 });
+
+export const WHERE = {
+  elsewhere: { 'Where it has been done': { figure: 'fields', how: 'instead', whole: true, high: 330 } },
+  'the-room': {
+    'When somebody is worried': talk(560),
+    'Who comes, and how often': {
+      figure: 'who-comes', how: 'instead', words: 'The same in a table', high: 520,
+      holds: ['Fourteen medical staff and one nurse, on average', 'Three times a month', 'Seven medical staff, eight nurses, and a student or researcher, on average. The people in the recording are invited as well.', 'Every other week, for half an hour', 'Staff from more than one discipline', 'Part of the weekly routine', 'The whole unit, led by the fellows. Staff can also watch recordings on their own.', 'Six times a year', 'Mostly junior doctors (37 sessions), nurses separately (9), mixed groups (8), and one-to-one coaching (10)', '64 sessions in about four and a half years, up to January 2024', 'Eleven people from Leiden and five from Vienna on average, online', 'Five sessions in fifteen months, each 30 to 60 minutes'],
+    },
+    'What had to be adjusted': beside('chair'),
+    'What staff in Melbourne said': beside('behind'),
+    'What people said afterwards': { figure: 'afterwards', how: 'instead', whole: true, high: 260, holds: ['There were 297 attendances'] },
+    '101 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 },
+  },
+  'does-it-work': {
+    'What the studies found': {
+      figure: 'studies', how: 'instead', words: 'The nine studies in full, with what to bear in mind', high: 720,
+      holds: ['Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', 'The recording equipment had changed in between', '42 births from 2012 and 2013, compared with 170 from 2016', 'Nineteen recordings from the first half of nine months of weekly review, compared with nineteen from the second', 'from 196 to 144 seconds, and following the guideline, from 77 to 89 percent', 'Skills training was introduced at the same time', 'The score for the guideline is from one of the two hospitals', 'There was no clear difference in how soon the heart rate came up, or in how many babies went to intensive care', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'were introduced together with the review. Survival went from 3 to 7 percent, a difference small enough to be chance', 'Doing the time-out before a procedure, from 70 to 95 percent', 'One specific habit', 'the recordings were audited from a distance', 'though only one of them clearly', 'Following the guideline hardly changed, and for intubation the score went down', 'Three months of feedback without a recording had changed nothing', 'The teams with and without a recording weren’t the same ones', 'people rated the communication and the leadership higher', 'It’s what they thought of it themselves', 'Shorter interruptions for checking the pulse', 'It improved in the same period, which doesn’t show that it was because of the review', 'in most of eleven studies', 'Most studies had no group to compare with'],
+    },
+  },
+  'how-to-begin': {
+    'Before anything is recorded': beside('explain'),
+    'A first recording': beside('phone'),
+    'A first session': beside('row'),
+    Afterwards: beside('form'),
+    'How it grew in Leiden': { figure: 'grew', how: 'instead', whole: true, high: 230, holds: ['The baby and the hands, at birth', 'Weekly review, mostly with doctors', 'Also the whole room, with sound, and procedures on the unit', 'Neoflix: every other week, with doctors and nurses'] },
+    'What holds other units back': { figure: 'holds-back', how: 'instead', whole: true, high: 440, holds: ['Of the 95 who were asked, 52 answered. Eight use video review, and these are the nine who would like to but can’t.', 'Of the 44 that don’t'] },
+  },
+  'kept-for': {
+    'How long, where, and for whom': { figure: 'kept', how: 'instead', whole: true, high: 440, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
+  },
+  'the-first-look': {
+    'From the recording to the session': beside('two'),
+    'Ruben looks back': talk(520),
+    'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 560, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
+  },
+  'the-family-sees-it': { 'How it was for parents in Leiden': beside('watch') },
+  'like-ours': {
+    'Side by side': { figure: 'compare', how: 'instead', whole: true, high: 640, holds: ['Two fixed cameras, eye-tracking glasses', 'One action camera', 'Asked three times', 'Asked verbally', 'Informed, at one of the two hospitals', 'Asked before recording and before review', '28 or 45 days', 'Seven years', 'Mostly junior doctors, and nurses separately'] },
+    'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
+  },
+  'to-keep-going': {
+    '58 sessions': { figure: 'sessions', how: 'instead', whole: true, high: 190, holds: ['with 113 recordings of nine different procedures'] },
+    'What helps, according to Leiden': beside('chair'),
+    'Once in a while, together': beside('few'),
+    'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
+  },
+  'other-uses': {
+    'From a recording to a study': { ...beside('cords'), holds: ['In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation.'] },
+    'Something they hadn’t known': { ...beside('attempt'), holds: ['An attempt took 65 seconds on average, while the guideline there says 30.'] },
+    'Before any other use': beside('blur'),
+    'Coaching in Melbourne': beside('two'),
+  },
+  'a-mistake': { 'What to watch for': beside('glass') },
+  'to-decide': { 'What has to come from you': beside('told') },
+  'we-debrief': { 'Doing both': beside('memory') },
+  'being-recorded': { 'What happens, in Leiden': beside('self') },
+  'two-units': {
+    'Seven differences': {
+      figure: 'moved', how: 'instead', whole: true, high: 900,
+      holds: ['They noted nineteen relevant differences, of which seven led to a change or a new insight. In the other cases both kept doing what they did.', 'Vienna uses it more often.', 'One of the two took over the other’s. The paper isn’t consistent about which.', 'Leiden has trained its staff in comfort measures, since January 2024.', 'Leiden cuts the cord differently, so that the clamp stays out of the field. Vienna added the draping to its checklist.', 'Vienna trains junior staff in ultrasound, and has made a guideline.', 'Both use ultrasound more often.', 'Leiden is including Vienna’s set-up in its own plans.'],
+    },
+  },
+  'a-session': {
+    top: { figure: 'half-hour', high: 190, holds: ['In Leiden it’s half an hour'] },
+    'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 620 },
+    'About what was agreed': talk(330), 'About a bend in the catheter': talk(400), 'About what could be better': talk(230),
+  },
+  'the-staffs-say': {
+    'Asking three times, as in Leiden': { figure: 'thrice', how: 'instead', whole: true, high: 400, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no'] },
+    'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
+    'If somebody says no': beside('cover'),
+  },
+  'the-familys-say': {
+    'In the United States': { figure: 'nine', how: 'instead', whole: true, high: 130, holds: ['Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.'] },
+    'What a family will want to know': beside('parents'),
+  },
+  'what-it-costs': {
+    '11 hours': { figure: 'eleven', how: 'instead', whole: true, high: 190, holds: ['eight and a half for the seventeen people who come, and two to three for the chair'] },
+  },
+  'what-is-recorded': {
+    'What the units use': {
+      figure: 'uses', how: 'instead', words: 'With what exactly, unit by unit', high: 430,
+      holds: ['A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Fixed cameras, among them a GoPro, and glasses', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'so that the monitor is in the picture as well', 'the staff by their voices; of them you see hands and arms'],
+    },
+    'On the day': { figure: 'day', how: 'instead', whole: true, high: 520 },
+    'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
+    '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 } },
+};
+
+/** At the foot of each unit's card, under one of the eight questions (glance.jsx). */
+export const GLANCE = { figure: 'glance', high: 46 };
+
+export const keyOf = (part) => part.name || part.figure || part.who;
+export function figureAt(slug, part) {
+  return WHERE[slug]?.[part === 'top' ? 'top' : keyOf(part)];
+}
