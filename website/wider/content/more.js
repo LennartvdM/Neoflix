@@ -582,6 +582,25 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'a-mistake': [
     {
+      kind: 'list', name: 'If something goes wrong',
+      tells: [
+        { at: 'Something goes wrong', text: 'Say {you: you} are being recorded, and something goes wrong. For {baby: the baby} you do what you would always do.\n\nAfterwards it’s {report: reported in the usual way}, just as it would be without a recording.' },
+        { at: 'Who looks at it first', text: 'In Leiden {them: the people who were in it} see a recording before anybody else, and if one of them says no it isn’t shown.\n\nIn Melbourne there’s one more step. If a recording shows a serious departure from the usual care, or something that may be distressing for the team, such as a death, {director: the director of the unit} is asked about it before it’s shown in a session.' },
+        { at: 'Can somebody else ask for it?', text: 'Perhaps this is what worries you. {court: Whether a court could ask for it} isn’t clear, and it differs by country. Until your legal department has said otherwise, you’d better assume that it can.\n\nWhat we do know is that Leiden has reviewed recordings since 2014 without any medicolegal problems. And for the United States, a review found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording.' },
+        { at: 'So ask beforehand', text: '{legal: Your legal department} can look into it before anything is recorded. There are {four: four questions}: whether a recording could be used in court, whether it has any protection, whether it has to be kept after an incident, and whether it’s part of the medical record.\n\nThey’re written out further down this page, so that you can send them on.' },
+        { at: 'If it’s shown in a session', text: 'Then {chair: the chair} sees to it that nobody goes looking for somebody to blame. The question is {how: how it could come about}. How busy was it, what could you see from where you stood, who had just left?\n\nAn error is discussed, but as something that happened to people who were trying to do it well.' },
+        { at: 'Mostly it’s about something else', text: 'In nine months Leiden noted 120 points, a dot for each. {most: 84 of them} were about colleagues doing the same thing in different ways, where what works best depends on the child and the situation.\n\n{rest: The other 36} were something to practise, something to change in a protocol or the equipment, or a question for somebody else.' },
+        { at: 'On your own ward', text: 'Three things are good to have on paper before the first recording: that it {not: won’t be used to assess anybody}, {told: who is told} if there has been an incident, and whether the recording then {kept: has to be kept}.\n\nThey’re in [an agreement with the staff](/sheets/agreement) that you can adapt. If you’re the one who has been asked to be recorded, you can ask for it.' },
+      ],
+      lines: [
+        'It’s reported in the usual way, as it would be without a recording.',
+        'In Leiden the people who were in it see it first, and decide whether it’s shown. In Melbourne the director of the unit is asked first when it’s serious, or may be distressing for the team.',
+        'Until your legal department has said otherwise, assume that somebody outside the hospital can ask for it.',
+        'In a session the question is how it could come about, and not who did it.',
+      ],
+      from: ['Paper 4', 'Weimar 2025', 'Toolbox 1.1', 'Toolbox 3.1', 'Succar 2024', 'Paper 3'],
+    },
+    {
       kind: 'list', name: 'To ask your legal department',
       lines: [
         'Could a recording be used in court here?',
@@ -617,11 +636,6 @@ So the form changed along the way. They added a closing round, in which the chai
       text: 'For the United States, a review from 2024 found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording. That kind of protection depends on the recording being made as part of quality improvement, and it says nothing about other countries. Much of the other case law on hospital video was about recordings that had been destroyed, which is one more reason to agree beforehand on what is deleted, and when.',
       note: 'We have only read the summary.',
       from: ['Succar 2024'],
-    },
-    {
-      kind: 'text', name: 'What Melbourne does first',
-      text: 'If a recording shows a serious departure from the usual care, or something that may be distressing for the team, such as a death, the director of the unit is asked about it before it’s shown in a session.',
-      from: ['Weimar 2025'],
     },
   ],
   'two-units': [

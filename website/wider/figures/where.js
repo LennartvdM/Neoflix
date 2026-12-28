@@ -62,7 +62,7 @@ export const WHERE = {
     'Before any other use': beside('blur'),
     'Coaching in Melbourne': beside('two'),
   },
-  'a-mistake': { 'What to watch for': beside('glass') },
+  'a-mistake': { 'If something goes wrong': { figure: 'mistake', how: 'instead', words: 'In short', high: 3300, holds: ['84 were about colleagues doing the same thing in different ways'] }, 'What to watch for': beside('glass') },
   'to-decide': { 'What has to come from you': beside('told') },
   'we-debrief': { 'Doing both': beside('memory') },
   'being-recorded': { 'What happens, in Leiden': beside('self') },
