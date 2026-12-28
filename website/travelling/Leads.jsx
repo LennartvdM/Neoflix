@@ -25,6 +25,7 @@ const AGAIN = 160; // ms: under a pointer that rests, things move as well
 const FINGER = 14; // px round a thing that count under a finger
 const AIR = 12; // px between a thing and its label
 const EDGE = 12; // px to the edge of what the film is seen through
+const WAITS = [[0.62, 0.14], [0.62, 0.74], [0.42, 0.14], [0.42, 0.74], [0.8, 0.14]]; // of what the film is seen through: where a label may stand whose thing is not there yet
 const STILL = 3; // px: less than that it does not go along: a label that trembles can't be read
 const ON_IT = '.trv-shield, .trv-pg__back, .trv-leads a'; // the film itself; whatever else is under the pointer is meant itself
 const WORDS = '.trv-words:not(.gone) :is(.trv-words__at.on > *, .trv-words__label.on), .trv-pg__said:not(.ducks):not(.waits)';
@@ -183,7 +184,7 @@ export default function Leads({ scene, unit, live, flightRef, tells = false, onL
     const el = ref.current?.querySelector(`[data-lead="${on}"]`);
     if (!el) return undefined;
     const parent = ref.current.parentElement;
-    let [raf, side, was] = [0, null, null];
+    let [raf, side, was, here] = [0, null, null, null];
     const [w, h] = [el.offsetWidth, el.offsetHeight];
     const spots = ([l, t, r, f], wide, high) => {
       const [cx, cy] = [(l + r) / 2, (t + f) / 2];
@@ -196,21 +197,24 @@ export default function Leads({ scene, unit, live, flightRef, tells = false, onL
       const see = eyes();
       if (!see) return;
       const seen = flightRef.current.leadBox?.(on);
-      // (By the keyboard one gets to it also while its thing is not there: then it stands at the foot of the picture.)
-      const box = seen ? see.here(seen) : [see.wide / 2, see.high * 0.7, see.wide / 2, see.high * 0.7];
+      // (By the keyboard one gets to it also while its thing is not there: then it waits where the picture is empty, and chooses anew once it is.)
       if (!seen && onRef.current?.by !== 'key') return;
-      const at = spots(box, see.wide, see.high);
+      if (here !== !!seen) [here, side] = [!!seen, null];
+      const at = seen ? spots(see.here(seen), see.wide, see.high) : Object.fromEntries(WAITS.map(([x, y], n) => [`waits${n}`, [see.wide * x - w / 2, see.high * y]]));
       if (!side) {
+        const box = seen && see.here(seen);
         const taken = [...parent.querySelectorAll(WORDS), ...parent.querySelectorAll(BUTTONS)].map((o) => see.rect(o.getBoundingClientRect()));
         const crowd = (flightRef.current.leadCrowd?.() ?? []).map(see.here);
         const bad = ([x, y]) => {
           const its = [x, y, x + w, y + h];
           const out = w * h - shared(its, [EDGE / 2, EDGE / 2, see.wide - EDGE / 2, see.high - EDGE / 2]);
-          return out * 3 + taken.reduce((sum, o) => sum + shared(its, o), 0) * 2 + crowd.reduce((sum, o) => sum + shared(its, o), 0) * 0.5;
+          // (Pushed back over its own thing by the edge is bad as well.)
+          const own = box ? shared(its, box) * 0.6 : 0;
+          return out * 3 + taken.reduce((sum, o) => sum + shared(its, o), 0) * 6 + crowd.reduce((sum, o) => sum + shared(its, o), 0) * 0.5 + own;
         };
         let least = Infinity;
         for (const [name, spot] of Object.entries(at)) {
-          const is = bad(spot) + (name === 'in' ? w * h * 0.08 : shared([spot[0], spot[1], spot[0] + w, spot[1] + h], box) * 0.6); // (pushed back over its own thing by the edge)
+          const is = name === 'in' ? bad(spot) - shared([spot[0], spot[1], spot[0] + w, spot[1] + h], box) * 0.6 + w * h * 0.08 : bad(spot);
           if (is < least - 0.5) [side, least] = [name, is];
         }
         el.dataset.side = side;

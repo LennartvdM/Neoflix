@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { LEADS } from '../travelling/leads.js';
 import { QUESTIONS, STORY } from '../travelling/places.js';
 import { SCENES, addressOf, storyAddress } from '../travelling/world.js';
+import { homeOf, pageAddress, pageUnder } from '../travelling/site.js';
 import { SHEETS } from '../wider/content/sheets.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -22,7 +23,11 @@ const jobs = Object.keys(LEADS).filter((where) => !only || only.includes(where))
   const [scene, unit] = where.split(':');
   const q = SCENES.questions.indexOf(scene);
   const to = q >= 0 ? addressOf(q, Number(unit || 0)) : storyAddress(SCENES.story.indexOf(scene));
-  return LEADS[where].flatMap((lead, n) => ['mouse', 'finger', ...(n ? [] : ['keys'])].map((by) => ({ where, to, lead, by })));
+  // (In the strip of film above or beside the page that belongs there: a press goes to the text, on that page or another.)
+  const here = q >= 0 ? { q } : { s: SCENES.story.indexOf(scene) };
+  const under = !Number(unit || 0) && pageUnder(here);
+  const page = under && JSON.stringify(homeOf(under)) === JSON.stringify(here) ? under : null; // (where the page is at home: opened by its address the film shows that place)
+  return LEADS[where].flatMap((lead, n) => ['mouse', 'finger', ...(n ? [] : ['keys', ...(page ? ['strip'] : [])])].map((by) => ({ where, to: by === 'strip' ? pageAddress(page) : `/travelling/${to}`, lead, by })));
 });
 
 async function tries({ where, to, lead, by, again = 0 }) {
@@ -36,7 +41,7 @@ async function tries({ where, to, lead, by, again = 0 }) {
   await page.addInitScript(() => { for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) window.WebGL2RenderingContext.prototype[name] = () => {}; });
   try {
     await (async () => {
-    await page.goto(`${base}/travelling/${to}`);
+    await page.goto(`${base}${to}${by === 'strip' ? '/' : ''}`);
     const at = page.url();
     const spot = async () => page.evaluate((name) => {
       const box = document.querySelector('.trv-leads')?.whereIs?.(name);
@@ -46,18 +51,20 @@ async function tries({ where, to, lead, by, again = 0 }) {
       const el = document.querySelector('.trv-leads a.on');
       if (!el) return null;
       const r = el.getBoundingClientRect();
-      const words = [...document.querySelectorAll('.trv-words:not(.gone) :is(.trv-words__at.on > *, .trv-words__label.on)')].filter((o) => { const b = o.getBoundingClientRect(); return b.width && Math.min(b.right, r.right) - Math.max(b.left, r.left) > 4 && Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top) > 4; });
+      const words = [...(document.querySelector('.trv-pg') ?? document).querySelectorAll('.trv-pg__said:not(.ducks):not(.waits), .trv-words:not(.gone) :is(.trv-words__at.on > *, .trv-words__label.on)')].filter((o) => { const b = o.getBoundingClientRect(); return b.width && Math.min(b.right, r.right) - Math.max(b.left, r.left) > 4 && Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top) > 4; });
       return { name: el.dataset.lead, out: r.left < 0 || r.top < 0 || r.right > window.innerWidth || r.bottom > window.innerHeight, over: words.map((o) => o.textContent.slice(0, 24)), leading: !!document.querySelector('[data-leading]') };
     });
     const until = Date.now() + 50000;
     const waits = async (what, ms = 50000) => { const end = Math.min(until + 15000, Date.now() + ms); for (;;) { const got = await what(); if (got) return got; if (Date.now() > end) return null; await page.waitForTimeout(150); } };
     let up = null;
     if (by === 'keys') {
-      if (!(await waits(spot))) return void says('it is never there');
+      // (At once, as one does: the thing itself may come later, and its label has to go there.)
+      await page.waitForSelector('.trv-leads a', { state: 'attached', timeout: 50000 });
       up = await waits(async () => { await page.keyboard.press('Tab'); return (await page.evaluate(() => document.activeElement?.dataset?.lead)) === lead.thing && label(); }, 12000);
       if (!up) return void says('Tab does not come to it');
-      await page.waitForTimeout(400);
-      up = await label();
+      if (!(await waits(spot))) return void says('it is never there');
+      await page.waitForTimeout(700);
+      up = (await label()) || up;
       await page.keyboard.press('Enter');
     } else {
       // (It may walk behind somebody meanwhile: so a few spots of it, and again.)
@@ -69,6 +76,8 @@ async function tries({ where, to, lead, by, again = 0 }) {
           if (phone) await page.touchscreen.tap(x, y);
           else await page.mouse.move(x, y);
           await page.waitForTimeout(phone ? 120 : 90);
+          // (It had just shown itself, so this press was the second one: it is on its way there.)
+          if (phone && (await page.$('.trv-pg'))) return { opened: true, over: [] };
           const got = await label();
           if (got?.name === lead.thing) {
             // (Whoever sees the label go doesn't press: in "What do you record?" one goes into the camera just then.)
@@ -79,15 +88,16 @@ async function tries({ where, to, lead, by, again = 0 }) {
             pressed = [x, y];
             return got;
           }
-          if (await page.$('.trv-pg')) return null;
+          if (by !== 'strip' && (await page.$('.trv-pg'))) return null;
         }
         return null;
       });
       if (!up) return void says((await spot()) ? 'pointing at it brings no label' : 'it is never there');
       if (phone) await page.waitForTimeout(450);
-      up = (await label()) || up;
+      if (!up.opened) up = (await label()) || up;
       if (!phone && !up.leading) says('the pointer does not change');
-      if (phone) await page.locator(`.trv-leads a[data-lead="${lead.thing}"]`).tap({ timeout: 4000 }).catch(() => says('its label cannot be pressed'));
+      if (up.opened) up.out = false;
+      else if (phone) await page.locator(`.trv-leads a[data-lead="${lead.thing}"]`).tap({ timeout: 4000 }).catch(() => says('its label cannot be pressed'));
       else {
         const [x, y] = pressed;
         await page.mouse.move(x + 1, y);
@@ -107,6 +117,7 @@ async function tries({ where, to, lead, by, again = 0 }) {
     }, heading), 6000);
     if (!lands) says(`it doesn't land at "${heading}"`);
     if (!page.url().includes(`/questions/${lead.page}`)) says(`the address is ${page.url()}`);
+    if (by === 'strip') return;
     await page.goBack();
     if (!(await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 8000 }).then(() => true, () => null))) says('Back does not shut the page');
     if (page.url().replace(/\/\?/, '?') !== at.replace(/\/\?/, '?')) says(`Back leads to ${page.url()}, not ${at}`);

@@ -70,6 +70,18 @@ film, 2026-12-28.
 
 ## Log
 
+### 4. The keyboard is there before the thing is (2026-12-28)
+
+**Seen by the story's session:** at 1440 x 900, reached by Tab, "The gloves by the sink" stood under the middle group and "The hours it takes" over the doctor. Who uses the keyboard is at the link at once, and the sink comes only when they have walked there. The label waited in the middle of the picture, whoever stood
+there, and later kept the side it had chosen there, over the words. Now it waits where nothing is, and chooses anew when its thing comes. **Learnt:** my check waited until the thing was there before it pressed Tab; nobody does that. It presses at once now.
+
+### 3. Above a page, on a phone, and standing still (2026-12-28)
+
+**Expected:** faults where I had not looked: in the small film above or beside a page, at the questions on a phone, and for who has no motion. **Tried:** all three land where they should; on the page one is reading already the text goes there and one sees it go, on another the film stays. On a phone all labels
+stand inside the picture. One in Melbourne ("What changed?") lay over the line with the unit's name: a label keeps further from words now than from anything else. **Learnt:** a thing that has just shown itself goes at the first press, and that is right: one has seen where to.
+`travelling-clicks.mjs` tries the strip as well from now on. That found at once what I had not: in the strip most things were not there at all, because of round 2 ("not under the panel" leaves out the top of the window, and that is where
+the strip is). My three tries had happened to be the ones that did work. Three good ones say little; all of them say something.
+
 ### 2. The rest of the film (2026-12-28)
 
 **Expected:** that every place has one thing that asks to be read about, and that the list above holds once one sees it. **Built:** 52 things in 42 scenes and units; without any are the corridors, the three rooms and the wall (see the list). Where a label says something else than the heading, that is because
