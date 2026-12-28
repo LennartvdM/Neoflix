@@ -31,6 +31,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 74 · Finding what was added
+
+Looked up the studies of the last rounds in a visitor's words. *Proof*, *barriers*, *Monash* and *low resource* found nothing; they do now. *Camera* led first to "The camera itself", which is
+about people working differently because they know they're recorded: it's called that now. And "If somebody says no" stands straight after asking, before the studies. **Kept.**
+
 ### 73 · A hospital that isn't academic
 
 Expected: nothing, for "How a small hospital does this". Found a district hospital on Pemba (Holm-Hansen 2022, read in full), and what people in Toronto wanted to know before it began

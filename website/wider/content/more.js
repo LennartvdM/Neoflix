@@ -332,7 +332,7 @@ So the form changed along the way. They added a closing round, in which the chai
       who: 'The authors in Leiden', from: ['Paper 1'],
     },
     {
-      kind: 'text', name: 'The camera itself',
+      kind: 'text', name: 'Knowing you’re recorded',
       text: 'People may also work differently because they know they’re being recorded. According to the review that is usually a change for the better, but it’s something to bear in mind when before and after are compared.',
       from: ['Paper 1'],
     },
@@ -464,6 +464,16 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 5.1', 'Toolbox 2.3', 'units'],
     },
     {
+      kind: 'list', name: 'If somebody says no',
+      lines: [
+        'It has no consequences for them.',
+        'You can offer to look at the recording with them alone, or let them look at it themselves, since that can be useful as well.',
+        'Mark the recording as not to be used, or delete it. There’s no need for a list of who refused.',
+      ],
+      note: 'The toolbox does advise writing down a refusal. We’d rather mark the recording than the person.',
+      from: ['Toolbox 5.3'],
+    },
+    {
       kind: 'table', name: 'What people were hesitant about',
       heads: ['', 'Who mentioned it', 'What became of it'],
       rows: [
@@ -485,16 +495,6 @@ So the form changed along the way. They added a closing round, in which the chai
       lines: ['What does it mean for my own privacy?', 'How can we film vulnerable patients who haven’t agreed to it?', 'What are the recordings going to be used for?', 'How does it actually work? Hardly anybody knew, although there had been several presentations.'],
       note: 'Put as questions by us, after interviews with 35 people at a trauma centre in Toronto, just before it began there. They supported the idea, but there was unease about it as well. We have only read the summary.',
       from: ['Dainty 2021'],
-    },
-    {
-      kind: 'list', name: 'If somebody says no',
-      lines: [
-        'It has no consequences for them.',
-        'You can offer to look at the recording with them alone, or let them look at it themselves, since that can be useful as well.',
-        'Mark the recording as not to be used, or delete it. There’s no need for a list of who refused.',
-      ],
-      note: 'The toolbox does advise writing down a refusal. We’d rather mark the recording than the person.',
-      from: ['Toolbox 5.3'],
     },
   ],
   'the-familys-say': [

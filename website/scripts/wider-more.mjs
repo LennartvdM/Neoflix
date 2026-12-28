@@ -60,7 +60,7 @@ for (const { name, of } of TOOLS) for (const { sheet, page, part } of of) if (sh
 for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'], ['GoPro', 'what-is-recorded'], ['what does it cost', 'what-it-costs'], ['psychological safety', 'the-room'], ['GDPR', 'the-familys-say'], ['chair', 'chair'], ['delete', 'kept-for'], ['debriefing', 'we-debrief'], ['evidence', 'does-it-work'], ['parents', 'the-familys-say', 'the-family-sees-it'], ['vocal cords', 'other-uses'], ['usb', 'kept-for'], ['settings', 'what-is-recorded'],
   // As a visitor would ask it, in a whole sentence.
   ['can parents refuse', 'the-familys-say'], ['what if someone makes a mistake on video', 'a-mistake'], ["my colleagues don't want to be filmed", 'the-staffs-say', 'being-recorded'], ['who watches the video', 'kept-for', 'the-room'],
-  ['how long do you keep the videos', 'kept-for'], ['template', 'agreement', 'proposal'], ['mortality', 'does-it-work'], ['residents', 'the-room', 'the-first-look', 'what-it-costs'], ['where do I start', 'how-to-begin']]) {
+  ['how long do you keep the videos', 'kept-for'], ['template', 'agreement', 'proposal'], ['mortality', 'does-it-work'], ['residents', 'the-room', 'the-first-look', 'what-it-costs'], ['where do I start', 'how-to-begin'], ['proof', 'does-it-work'], ['cheap camera', 'what-it-costs', 'what-is-recorded'], ['low resource', 'like-ours'], ['Monash', 'other-uses', 'the-room', 'a-session', 'like-ours']]) {
   const got = find(asked).slice(0, 2).map((x) => x.sheet || x.page);
   if (!where.some((w) => got.includes(w))) wrong.push(`looking up “${asked}” leads to ${got.join(' and ') || 'nothing'}`);
 }
