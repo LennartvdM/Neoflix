@@ -315,6 +315,12 @@ in the bar there: "Look something up" (which ends with the cursor in the field),
 
 The performance session measured the text that goes first on its slow phone: 150 to 180 ms of standstill before a step begins (was 100 to 133), and in three of the five steps that change the page the hitch halfway is gone. It stays.
 
+### 312. Nobody stands in the words of the strip (2026-12-28)
+
+In a window 1720 wide the scene is as large as the strip is high, so there is room left at both sides, and one sees more of the room than was measured (308): whoever waits just outside it, or comes in, stood in the words, and the lines on the wall ran
+through them. **Built:** the spare room goes for 85% to the side of the words (`besidePage`), and behind the words it is hazy (`trv-pg__back`). In "The family sees it" he still comes in past the words, in the haze, and is gone in a moment.
+**Kept**, at 1026 as well.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

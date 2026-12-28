@@ -49,6 +49,10 @@
 @keyframes trv-pg-said { from { opacity: 0; } }
 .trv-pg.beside .trv-pg__band { left: auto; width: var(--side); height: 100%; }
 /* (What hangs from a ceiling does not run through the words.) */
+/* Behind the words it is hazy: a line on the wall, or whoever goes by, doesn't cross them. */
+@media (min-width: 621px) {
+  .trv-pg:not(.beside) .trv-pg__back { --to: calc(max(20px, 50% - 560px) + min(38%, 360px)); background: linear-gradient(90deg, rgba(229, 235, 247, 0.88) calc(var(--to) - 110px), rgba(229, 235, 247, 0) calc(var(--to) + 30px)); }
+}
 .trv-pg.beside .trv-pg__back { background: linear-gradient(#e9f0fa 96px, rgba(233, 240, 250, 0) 190px); }
 .trv-pg.beside .trv-pg__said { left: 28px; right: 24px; top: 30px; translate: none; width: auto; }
 .trv-pg.beside .trv-pg__band em { left: 28px; right: auto; bottom: 76px; }

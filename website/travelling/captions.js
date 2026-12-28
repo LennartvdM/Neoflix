@@ -236,9 +236,11 @@ export function besidePage(scene, unit, W, H, yields = false) {
     : W > 620 ? [edge + Math.min(W * 0.38, 360) + 8, 10, W - edge - (yields ? ASIDE : 172), band - 11] : [W * 0.47, 9, W - 9, band - 10];
   const [left, top, right, foot] = aimOf(scene, unit);
   const one = Math.min((free[2] - free[0]) / (right - left), (free[3] - free[1]) / (foot - top)); // px of a unit of the room
+  // Room to spare beside it: that is mostly on the side of the words. Who comes or waits just outside of what is measured stood in them.
+  const spare = free[2] - free[0] - (right - left) * one;
   return {
     side,
     band,
-    film: { x: (free[0] + free[2] - (left + right) * one) / 2, y: (free[1] + free[3] - (top + foot) * one) / 2, tall: one * 5.6 },
+    film: { x: free[0] + spare * (side ? 0.5 : 0.85) - left * one, y: (free[1] + free[3] - (top + foot) * one) / 2, tall: one * 5.6 },
   };
 }
