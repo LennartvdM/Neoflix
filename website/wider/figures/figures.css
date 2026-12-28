@@ -598,3 +598,6 @@
 @container (max-width: 640px) { .nfg-rings text, .nfg-family-asked .nfg-room .small { font-size: 18px; } .nfg-family-asked .nfg-room .title { font-size: 25px; } }
 /* (Where the window is higher there is more white in it.) */
 @media (min-height: 800px) { .nfg-along__piece { padding-top: 34px; } .nfg-along__piece h3 { margin-bottom: 12px; } .nfg-along__piece dl { gap: 12px; margin-block: 16px 24px; } .nfg-along__piece dl > div { padding: 11px 18px 12px; } }
+/* Behind words in a picture it is out of focus (Soft.jsx). */
+.nfg-soft { transition: opacity 0.6s; }
+@media (prefers-reduced-motion: reduce) { .nfg-soft { transition: none; } }
