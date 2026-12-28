@@ -237,6 +237,17 @@
 .nfg-compare .pic s { width: 2px; height: 22px; margin: 0 5px; background: #aebbdb; }
 .nfg-compare .long { flex: 1; height: 11px; border-radius: 4px; background: #edf1fa; } .nfg-compare .long i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--doctor); }
 
+/* At the foot of the four cards, in a row. */
+.trv-pg__units article:has(.nfg-glance) { grid-template-rows: auto auto 1fr; }
+.nfg-glance { align-self: end; margin-top: 6px; }
+.nfg-glance svg { width: min(100%, 150px); height: auto; aspect-ratio: 120 / 46; }
+
+/* Six fields. */
+.nfg-fields ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.nfg-fields li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 16px; background: #fff; }
+.nfg-fields h3 { font: 500 18px/1.25 var(--display); margin-bottom: 2px; }
+.nfg-fields p { font-size: 15px; line-height: 1.42; } .nfg-fields small { font-size: 14px; color: var(--soft); }
+
 /* Steps with a picture where the number stood. */
 :is(.nfg-day, .nfg-melbourne) ol { border-radius: 16px; background: #fff; padding: 5px 18px 5px 14px; }
 :is(.nfg-day, .nfg-melbourne) li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; padding: 9px 0; }

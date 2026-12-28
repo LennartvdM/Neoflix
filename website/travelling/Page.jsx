@@ -26,7 +26,7 @@ import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/c
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
-import Figure, { figureAt } from '../wider/figures/Figure';
+import Figure, { GLANCE, figureAt } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
@@ -34,7 +34,7 @@ import { WHEEL, stepper } from './gesture.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
-const AIR = 18; // px between the top of the text and a part one was brought to
+const AIR = 34; // px between the top of the text and a part one was brought to: as much as fades there (page.css, .trv-pg__leaf::before)
 /** Brings `el` to the top of the text it is in. */
 const bring = (el, behavior = 'auto') => {
   const all = el.closest('.trv-pg__scroll');
@@ -102,6 +102,7 @@ function Units({ q, does }) {
               {/* The film's caption opens the answer here as its first sentence, not as a headline over it: on a page, beside plain text, a row of
                   headlines read as a slicker author than the rest (two readers of the wider site's session, 2026-12-27). */}
               <p><b>{h}</b> {b}</p>
+              <Figure {...GLANCE} part={{ slug: QUESTIONS[q].slug, u }} />
             </article>
           );
         })}
