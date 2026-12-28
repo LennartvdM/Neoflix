@@ -420,6 +420,17 @@ looked at a page straight after a jump. **Kept.**
 
 Merged with it: a small picture at the foot of each unit's card on the eight questions, by the illustration session.
 
+### 330. Reading along with a picture (2026-12-28)
+
+**The owner**, about the figures: "The illustrations shouldn't cannibalise the text but enrich the text though the text can be rewritten to use the illustrations where appropriate. We're going to handhold the user through everything and the tex and illustrations can overlap and dance and riff and interact." And while it was being built: "We have no quantity constraints. We're building a gentle and pleasant story. Medical professionals are overwhelmed as it is, they're also practically inclined.
+Slow and steady."
+
+That is the opposite of what 328 praised (a figure lets the text say less). **Built** as the example, on Who is in the room?: "Who comes, and how often" is one room that stays while the text goes by (`wider/figures/Walk.jsx`, `comes.jsx`). Fourteen doctors and one nurse; the text says that nurses were invited, and they walk in from where the text is; walls come down in Melbourne; it ends with five people on one's own ward and two things to arrange. The words point at whoever they
+are about, once, one after the other, and pointing at somebody lights up the words.
+
+**Seen** at 1026 and 1440 wide and on a phone, every stop. The first version was too quick and had the next paragraph already in view: now there is one paragraph at a time, a stop more for Leiden, and everybody takes 1.7 s to walk. The table is still there, folded under it, for who only looks something up. **Kept**, as the pattern: `wider/figures/BRIEF.md`, "Text and picture together". From here text and picture of a page come from one hand: the pages are divided between
+the two sessions.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
