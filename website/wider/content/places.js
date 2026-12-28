@@ -97,7 +97,7 @@ The film from Leiden gives a fair impression, although it was made to explain Ne
     title: 'We already debrief',
     text: `A recording mostly adds something where people remember it differently, or didn’t see it because they were busy with something else. The notes often don’t settle that. When they were compared with recordings of the same resuscitations, they turned out to be inaccurate quite often.
 
-With the recording on the screen you can look up when ventilation was started, or who was talking to whom while you were watching the monitor. There’s some evidence that this helps. In one trauma team, guideline adherence improved more after video review than after verbal feedback alone, and in a small study of newborn resuscitations [the teamwork improved somewhat](/questions/does-it-work).
+With the recording on the screen you can look up when ventilation was started, or who was talking to whom while you were watching the monitor. There’s some evidence that this helps. In one trauma centre, guideline adherence improved more after video review than after verbal feedback alone, and in a small study of newborn resuscitations [the teamwork improved somewhat](/questions/does-it-work).
 
 A recording leaves things out as well. You can’t tell from a recording how full the unit was, or what had been agreed in the corridor just before, which is why you’d still want [the people who were there](/questions/the-first-look) in the discussion.`,
     open: 'How much it adds in a unit where debriefing already goes very well.',
