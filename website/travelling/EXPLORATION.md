@@ -512,6 +512,14 @@ The owner (2026-12-28, with a screenshot of the first scene, everybody in it): "
 has come yet: flat, over the picture, and so over whoever stands there. In four ways of coming in (as it is, four times slower, the video three seconds late, from a page) it was only there with nobody in the ring, so how it stayed on isn't
 known. It has no work left either: since the opening is a video they are there within a second or two. Out, and the ring stays white.
 
+### 341. Dashes in the thin line: tried twice, dropped twice
+
+Enlarged three times, the fine line round things (cel.js; not the outline of people) goes in steps where it is nearly level, on a screen with one point to a pixel: the depth it comes from has one value to a pixel. The video of the opening is
+recorded larger and hides it. Tried: the film drawn one and a half times finer on such screens (2.25 times the points, and the steps are still there), and the line weighed with its four neighbours at an edge (hardly to be told apart). At its
+real size one hardly sees it to begin with. Both out. If it ever comes back: a second pass that looks for where a step ends, not more points.
+
+Merged: "Outside neonatology" tells three studies, one of them without a clear difference (45b3c93); what-is-recorded and the-staffs-say open with two paragraphs, and the other 45 of the 125 hadn't recorded a procedure themselves (9bceae9).
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
