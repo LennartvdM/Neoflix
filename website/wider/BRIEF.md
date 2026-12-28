@@ -128,3 +128,8 @@ An attending and a charge nurse with two minutes. The answer first, in their ter
 > Now i want the entire site to seamlessly floe out of this story not as this journey. That's not functional, but the same story, which the other session started on but was quite meagre about, substance wise, finally it merges seamlessly into the toolbox but we may need a new toolbox a well for an integral site that does everything
 
 So: substance under each answer (`content/more.js`), one page fully at a time. The frame is the story's session's; it wires in `pages/Plain.jsx`, `Around.jsx`, `Wider.jsx` and `wider.css`, so leave those alone for now.
+
+## Names of parts are addresses (2026-12-28)
+
+The `name` of a part in `content/more.js` is where `figures/where.js`, `content/tools.js`, `find.js` (`PART_ABOUT`) and soon the film itself lead to: the owner asked for things in the film that one can click, and that lead to the part of
+the text about them (branch `claude/neoflix-clicks`, brief `travelling/film/CLICKS.md`). So don't rename a part without need, and if one is renamed, tell that session and the story's.
