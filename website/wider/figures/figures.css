@@ -443,6 +443,20 @@
 .nfg-who .hand { fill: #fbfcff; stroke: var(--line); stroke-width: 1.6; }
 .nfg-who .shine { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0.28; }
 .nfg-who :is(.body, .cap, .face) { transition: fill 0.7s 0.2s, stroke 0.7s 0.2s, transform 0.6s; }
+/* Watching with the parents (watched.jsx): quiet. */
+.nfg-watched .nfg-who :is(.nfg-who__hops, .nfg-who__walks, .hand) { animation: none !important; } .nfg-watched .nfg-who { transition-duration: 2.4s; }
+.nfg-has .baby { fill: #fff; stroke: #8b9ac2; stroke-width: 1.5; }
+
+/* The family (family.jsx). */
+.nfg-room .small { font-size: 14px; } .nfg-has .tick { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-has .road { fill: none; stroke: #c3cfe8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 10; }
+.nfg-has .edge { opacity: 0; transform: translateX(-34px); transition: opacity 0.4s, transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .edge.on { opacity: 1; transform: none; }
+.far-off text { transition: fill 0.4s; } .far-off.lit text { fill: var(--brand); }
+
+/* The first look (first.jsx). */
+.nfg-has .press { fill: #aebbdb; transition: fill 0.4s; } .nfg-has.lit .press { fill: var(--doctor); }
+.nfg-has .ends { fill: #c3cfe8; transition: opacity 0.6s; } .nfg-has .ends.lit { opacity: 0.12; }
+.nfg-has .piece { fill: #8fa1f4; transition: fill 0.4s; } .nfg-has .piece.lit { fill: #3f57cf; }
+
 /* How long it is kept (keeps.jsx). */
 .nfg-room .where { font: 400 13px var(--text); fill: var(--soft); }
 .nfg-room .kept { opacity: 0; transition: opacity 0.7s 0.5s; } .nfg-room .kept.on { opacity: 1; }
@@ -477,7 +491,7 @@
   .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(#f5f9fe calc(100% - 14px), rgba(244, 248, 254, 0)); }
   .nfg-walk__picture > div { position: static; }
   .nfg-walk__stop { min-height: max(300px, 46vh); }
-  :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .title { font-size: 25px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: 21px; } .nfg-asked-thrice .nfg-asked-mark { translate: 14px 0; }
+  :is(.nfg-how-long, .nfg-asked-thrice, .nfg-first-look) .nfg-room .title { font-size: 25px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: 21px; } .nfg-asked-thrice .nfg-asked-mark { translate: 14px 0; }
   .nfg-how-long .kept .where { display: none; } .nfg-how-long .kept .many { translate: 0 8px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {

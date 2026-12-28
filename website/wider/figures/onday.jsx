@@ -15,7 +15,7 @@ const STOPS = [
   { title: 'The preparation', bed: true, runs: true, people: [at('nurse', 'all', 176, BACK, { look: 280 }), at('doctor', 'all', 280, BACK, { look: 280 }), at('nurse', 'all', 384, BACK, { look: 280 })], tape: [0, 0.5] },
   { title: 'And when it goes differently', bed: true, runs: true, people: [at('nurse', 'comes', 236, BACK, { look: 280 }), at('doctor', 'comes', 300, BACK, { look: 270 }), at('nurse', 'comes', 118, FRONT, { look: 280 })], tape: [0, 1] },
   { title: 'Afterwards', server: true, people: [at('nurse', 'takes', 330, FRONT, { look: 200 })], tape: [0, 1] },
-  { title: 'Your ward', phone: true, people: [at('nurse', 'who', 200, FRONT, { look: 330 }), at('other', 'it', 420, FRONT, { look: 330 })] },
+  { title: 'Your ward', phone: true, people: [at('nurse', 'who', 200, FRONT, { look: 330 }), at('parent', 'it', 420, FRONT, { look: 330 })] },
 ];
 const THINGS = ['camera', 'sound', 'start', 'timeout', 'on', 'server', 'phone', 'button'];
 const Server = () => <g transform="translate(128 214)"><rect x="-56" y="-108" width="112" height="196" rx="12" className="box" />{[-84, -52, -20].map((y) => <g key={y}><rect x="-42" y={y} width="84" height="22" rx="5" className="paper" /><circle cx="28" cy={y + 11} r="3.4" className="light" /></g>)}<path d="M-11 44 v-10 a11 11 0 0 1 22 0 v10" className="lock" /><rect x="-17" y="42" width="34" height="27" rx="5" className="locked" /></g>;

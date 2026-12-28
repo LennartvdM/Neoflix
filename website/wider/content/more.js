@@ -197,6 +197,14 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'steps', name: 'From the recording to the session',
+      tells: [
+        { at: 'Before anybody else', text: '{them: The people in the recording} look at it with {chair: the chair}. {others: The others} see it later, and only if everybody in it agrees.' },
+        { at: 'What do you remember?', text: 'It’s a good question to begin with, {play: before you press play}. In the delivery room, what was written in the file afterwards turned out to differ often from what the recording showed, and {them: people remember} it each in their own way.' },
+        { at: 'What the camera missed', text: 'Then you watch it. The recording doesn’t show {around: what was going on around it}: how busy it was, the time of day, what had happened just before. {them: They can say so}, and the group won’t know it otherwise.' },
+        { at: 'Which part to show', text: 'For a session of half an hour {fifteen: about fifteen minutes} is enough, so that half of the time is left to talk. {cut: The beginning and the end}, where nothing happens, can go.' },
+        { at: 'Whether it can be shown', text: 'This is a separate question from whether it could be recorded, and {them: the answer can be different}. [If one of them says no](/questions/the-staffs-say), it isn’t shown.' },
+        { at: 'And on your own ward', text: 'In Leiden it costs the chair {time: two to three hours} to prepare a session, with this included. You can keep it smaller to begin with: one recording, the people who are in it, and {ask: one question}, for instance what went well.\n\nThere are more of them on [the sheet for a first look](/sheets/first-look).' },
+      ],
       steps: [
         { title: 'Look at it together', text: 'The chair and the people in the recording, before anybody else.' },
         { title: 'Decide what it’s about', text: 'A theme such as communication, or an open discussion. Leiden lets it depend on how intensive the care was.' },
@@ -204,7 +212,7 @@ So the form changed along the way. They added a closing round, in which the chai
         { title: 'Ask whether it can be shown', text: 'This is a separate question from whether it could be recorded, and [the answer can be different](/questions/the-staffs-say).' },
         { title: 'Invite them', text: 'The people in the recording can tell the others what isn’t in the picture.' },
       ],
-      from: ['Paper 4', 'Toolbox 10', 'Toolbox 9', 'Toolbox 11.3'],
+      from: ['Paper 4', 'Paper 1', 'Toolbox 10', 'Toolbox 9', 'Toolbox 11.3'],
     },
     {
       kind: 'table', name: 'What to ask, and why',
@@ -557,6 +565,13 @@ So the form changed along the way. They added a closing round, in which the chai
   'the-familys-say': [
     {
       kind: 'table', name: 'What the units ask',
+      tells: [
+        { at: 'Only the baby and the hands', text: 'In Leiden such a recording is part of {record: the medical record}. {parents: The parents} aren’t asked separately, and they can see it.' },
+        { at: 'If the family is in the picture', text: 'When staff can be recognised, the recording is made only to improve care, and parents aren’t asked beforehand. But if {seen: somebody of the family can be seen}, they’re asked before it’s reviewed.' },
+        { at: 'When there’s no time to ask', text: 'With an emergency you can’t explain it first, so this has been arranged in advance. In Philadelphia it’s part of {admission: the consent on admission}, and parents can opt out. In Vienna they get {form: a form} with which they can say no. Melbourne has {waiver: a waiver} for teaching and quality.' },
+        { at: 'When it goes further', text: 'The rules usually become stricter when a recording goes further. In Philadelphia they ask again if they want to {longer: keep it longer}, and in Melbourne if it’s for {stage: a conference or a publication}. For {ethics: research} it goes to the ethics committee there.' },
+        { at: 'And on your own ward', text: 'This is what the units do, and your own hospital may require something else. {officer: Your privacy officer} will know.\n\nNot asking isn’t the same as not telling: parents should know about it in any case. There are [a few sentences](/sheets/parents) you could use {tell: at the bedside}.' },
+      ],
       heads: ['', 'What is asked', 'Where'],
       rows: [
         ['Only the baby and the hands', 'Parents aren’t asked separately. It’s part of the medical record, so they can see it.', 'Leiden'],
@@ -760,9 +775,16 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'history', name: 'How it was for parents in Leiden',
+      tells: [
+        { at: 'Together', text: 'Researchers in Leiden were present when recordings of 31 children were watched with {them: their parents}, on twenty occasions. Afterwards they interviewed 25 of the parents, thirteen mothers and twelve fathers.' },
+        { at: 'Four of the children', text: 'Four of these children had died. Their parents were among those who watched.' },
+        { at: 'What it gave them', text: '{them: Parents} said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and {team: the team} more.' },
+        { at: 'Something to keep', text: 'A copy or {still: a still} was something to keep, and a comfort, especially for those whose child had died. It mattered when it was done, and how.\n\nThese are parents who had chosen to watch, and we don’t know whether anybody regretted it.' },
+        { at: 'And on your own ward', text: 'Before you offer it, agree on whether parents can watch, or can have {copy: a copy} as well, and on {contact: who they can call} with a question afterwards. [The staff in it](/questions/the-staffs-say) should know that parents may see it.' },
+      ],
       text: 'The researchers were present when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.\n\nParents said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and the team more. It mattered when it was done, and how. A copy or a still was something to keep, and a comfort, especially for those whose child had died.',
       note: 'These are parents who had chosen to watch. We have only read the summary of this study, and it doesn’t say whether anybody regretted it.',
-      from: ['den Boer 2021'],
+      from: ['den Boer 2021', 'FAQ', 'Toolbox 3.1'],
     },
   ],
   'being-recorded': [

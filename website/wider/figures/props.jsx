@@ -3,7 +3,7 @@
  * walk in from the side of the text, and the few things they have. Looks: figures.css, `.nfg-room`, `.nfg-who`, `.nfg-has`.
  */
 import React from 'react';
-import { Body } from './people';
+import { Body, TONES } from './people';
 
 export const W = 560;
 export const BACK = 232; // where feet stand, in the row behind and in the one before it
@@ -23,7 +23,7 @@ export function Folk({ p, k, at, lit, things = [], groups = {} }) {
   return (
     <g className={`nfg-who ${here ? p.as : 'gone'}${dim ? ' dim' : ''}${me ? ' lit' : ''}`} data-is={p?.is} style={{ transform: `translate(${x}px, ${p?.y ?? FRONT}px)`, '--k': k, '--from': k % 6 }}>
       <g style={{ opacity: p?.o ?? 1 }}><g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
-        <Body look={looks} hair={p?.as === 'parent' || p?.as === 'partner'} />
+        <Body look={looks} hair={TONES[p?.as]?.hair} bun={TONES[p?.as]?.bun} />
       </g></g></g>
     </g>
   );
