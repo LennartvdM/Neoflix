@@ -407,8 +407,9 @@
   .nfg-walk__picture > div > svg:not(.nfg-walk__beyond) { position: relative; }
   .nfg-walk .nfg-room > .card { fill: none; }
   .nfg-walk .nfg-room > .floor { x: -700px; width: 1300px; }
-  /* (The heading stands right beside it.) */
-  .nfg-walk .nfg-room :is(.title, .nfg-soft.title) { display: none; }
+  .nfg-walk .nfg-room > .title { text-anchor: end; transform: translateX(520px); }
+  /* (`said`: the heading right beside it says the same. Others say more, "in percent", and stay.) */
+  .nfg-walk .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
   .nfg-peek { display: none; }
   .nfg-near { display: inline; }
   .nfg-walk .nfg-who.gone { --cap: #a9bbee; --body: #a3b4ea; --line: #8b9fdc; opacity: calc(4 - var(--k)); transform: translate(calc(-78px - var(--k) * 92px), 372px) scale(1.75) !important; }
