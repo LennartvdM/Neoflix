@@ -565,7 +565,7 @@
 .nfg-along { --piece: min(630px, 88cqw); position: relative; }
 .nfg-along__frame { position: sticky; top: 46px; overflow: clip; border-radius: 16px; background: #fff; }
 .nfg-along__frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0) 22px calc(100% - 22px), #fff); }
-.nfg-along__strip { position: relative; display: flex; width: max-content; will-change: transform; padding-bottom: 40px; background: linear-gradient(transparent calc(100% - 118px), #eef3fc 0 calc(100% - 40px), transparent 0); }
+.nfg-along__strip { position: relative; display: flex; width: max-content; will-change: transform; padding-bottom: 40px; background: linear-gradient(transparent calc(100% - 142px), #eef3fc 0 calc(100% - 40px), transparent 0); }
 .nfg-along__piece { box-sizing: border-box; width: var(--piece); display: flex; flex-direction: column; padding-top: 26px; }
 .nfg-along__piece > :not(svg) { margin-inline: 40px; }
 .nfg-along__piece.out { background: linear-gradient(#f1f5fd, #e7edf9); }
@@ -583,13 +583,13 @@
 @media print, (prefers-reduced-motion: reduce) {
   .nfg-along__frame { position: static; } .nfg-along__frame::after { display: none; } .nfg-along__frame { background: none; } .nfg-along__strip { display: grid; gap: 12px; width: auto; padding: 0; background: none; } .nfg-along__time { display: none; }
   .nfg-along__piece { width: 100%; max-width: 640px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #fff; }
-  .nfg-along__piece svg { margin-top: 7cqw; background: linear-gradient(transparent 62%, #eef3fc 0); }
+  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(transparent 53%, #eef3fc 0); } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
 }
 /* (On a phone a piece with its words is higher than what one sees of the page: there too one under the other.) */
 @container (max-width: 640px) {
   .nfg-along__frame { position: static; } .nfg-along__frame::after { display: none; } .nfg-along__frame { background: none; } .nfg-along__strip { display: grid; gap: 12px; width: auto; padding: 0; background: none; } .nfg-along__time { display: none; }
   .nfg-along__piece { width: 100%; max-width: 640px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #fff; }
-  .nfg-along__piece svg { margin-top: 7cqw; background: linear-gradient(transparent 62%, #eef3fc 0); }
+  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(transparent 53%, #eef3fc 0); } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
 }
 
 /* What it was, and what became of it (worries.jsx). */
@@ -709,6 +709,7 @@
 @media (prefers-reduced-motion: reduce) { .nfg-week > svg > g, .nfg-week td { transition: none; } }
 
 /* Who sees it first, unit by unit (sees.jsx). */
+.nfg .nfg-near-it li > .asked { grid-column: 1 / -1; max-width: none; margin-top: 0; padding: 14px 28px 20px; }
 .nfg .nfg-near-it { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; } .nfg .nfg-near-it li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 0 34px; align-items: center; padding: 0; border-radius: 16px; background: #fff; overflow: hidden; break-inside: avoid; } .nfg .nfg-near-it li::before { content: none; }
 .nfg-near-it svg { display: block; width: 100%; height: auto; align-self: end; } .nfg-near-it li > svg { -webkit-mask: linear-gradient(90deg, black 90%, transparent); mask: linear-gradient(90deg, black 90%, transparent); } .nfg-near-it .ground { fill: #eef3fc; } .nfg-near-it .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-near-it .foot { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.6; stroke-linejoin: round; }
 .nfg-near-it .after { opacity: 0.6; filter: blur(1.3px); }
