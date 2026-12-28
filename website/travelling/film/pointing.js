@@ -112,8 +112,12 @@ export function makePointing(camera) {
     for (const thing of things) {
       if (thing.o.userData.leads.name !== name) continue;
       const is = seenAt(thing, view);
-      const large = is ? Math.max(0, Math.min(is.box[2], view.w) - Math.max(is.box[0], 0)) * Math.max(0, Math.min(is.box[3], view.h) - Math.max(is.box[1], view.h * PANEL)) : 0; // (what of it is in the window)
-      if (large && thing.o === last) return whole(name, view, { ...is, o: thing.o });
+      if (!is) continue;
+      const [l, t, r, f] = is.box;
+      const seen = Math.max(0, Math.min(r, view.w) - Math.max(l, 0)) * Math.max(0, Math.min(f, view.h) - Math.max(t, view.h * PANEL)); // what of it is in the window, and not under the panel
+      if (seen && thing.o === last) return whole(name, view, { ...is, o: thing.o });
+      // (In the strip above a page all of them are up there: then the largest, or the one the pointer was on.)
+      const large = seen + (r - l) * (f - t) * (thing.o === last ? 1e-3 : 1e-6);
       if (large > much) [on, much] = [{ ...is, o: thing.o }, large];
     }
     return on && whole(name, view, on);

@@ -206,7 +206,7 @@ export default function Leads({ scene, unit, live, flightRef, tells = false, onL
         const bad = ([x, y]) => {
           const its = [x, y, x + w, y + h];
           const out = w * h - shared(its, [EDGE / 2, EDGE / 2, see.wide - EDGE / 2, see.high - EDGE / 2]);
-          return out * 3 + taken.reduce((sum, o) => sum + shared(its, o), 0) * 2 + crowd.reduce((sum, o) => sum + shared(its, o), 0) * 0.5;
+          return out * 3 + taken.reduce((sum, o) => sum + shared(its, o), 0) * 6 + crowd.reduce((sum, o) => sum + shared(its, o), 0) * 0.5;
         };
         let least = Infinity;
         for (const [name, spot] of Object.entries(at)) {
