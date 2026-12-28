@@ -74,13 +74,13 @@ export function Afterwards({ part }) {
   );
 }
 
-/** So many of so many: a head each. */
+/** So many of so many: a head each. In a colour of its own: blue would say that they are all medical staff, and that isn't known. */
 export function OfThem({ part }) {
   const [some, all] = of(part.figure);
   return (
     <div className="nfg-card nfg-of">
       <p><b>{part.figure}</b> {bare(part.what)}</p>
-      <div aria-hidden="true">{Array.from({ length: all }, (_, n) => <Dot key={n} as={n < some ? 'doctor' : 'nobody'} look={((n * 7) % 5) / 3 - 0.7} style={{ '--n': n }} />)}</div>
+      <div aria-hidden="true">{Array.from({ length: all }, (_, n) => <Dot key={n} as={n < some ? 'guide' : 'nobody'} look={((n * 7) % 5) / 3 - 0.7} style={{ '--n': n }} />)}</div>
     </div>
   );
 }
