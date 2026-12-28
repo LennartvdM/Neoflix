@@ -483,7 +483,7 @@ So the form changed along the way. They added a closing round, in which the chai
     {
       kind: 'list', name: 'What people asked in Toronto',
       lines: ['What does it mean for my own privacy?', 'How can we film vulnerable patients who haven’t agreed to it?', 'What are the recordings going to be used for?', 'How does it actually work? Hardly anybody knew, although there had been several presentations.'],
-      note: 'Put as questions by us, after interviews with 35 people at a trauma centre in Toronto, just before it began there. On the whole they were in favour. We have only read the summary.',
+      note: 'Put as questions by us, after interviews with 35 people at a trauma centre in Toronto, just before it began there. They supported the idea, but there was unease about it as well. We have only read the summary.',
       from: ['Dainty 2021'],
     },
     {
