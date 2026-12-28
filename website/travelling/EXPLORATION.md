@@ -577,6 +577,11 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 354. First they just stand there with it (2026-12-28)
+
+The owner on 351: "Sign spinner animation starts too early after coming out of the corridor walk. Should easily require 15 seconds of normal idle". The first trick came after about a second. The calm things from before 351 are back for
+that stretch (`CALM` in `onfilm.js`): a tired arm, a wave, turned to this side and to that. The first number begins 24 seconds after the screen has gone up, and between two of them there are now 2 to 4.5 seconds in place of about one.
+
 ### 353. The threshold of the operating room (2026-12-28)
 
 The owner: "add a simple white threshold because the current floor seam is jittering … or solve the jitter, even better". Solved, so there is no threshold. The room's floor went on under the corridor's at the same height, and the two took turns;
