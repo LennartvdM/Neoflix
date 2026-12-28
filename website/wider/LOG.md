@@ -30,6 +30,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 99 · The one story that still stood bare
+
+What changed because of it, top to bottom with everything in it: the sedation story was the only one without a drawing. **Kept:** the nurse says something about the baby, and the doctor turns round (`Speaks`, `figures/sides.jsx`).
+
+- Practical: `build.sh` reinstalls the packages, so nothing else can be built while it runs. First the build, then the overview.
+
 ### 98 · What a picture counts stands at what is counted
 
 The text of a walk stands in the picture now (the story's session), so heading and picture title were in sight together and said the same. The illustration session took the titles out where the text stands beside the picture; above the

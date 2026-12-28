@@ -77,3 +77,14 @@ export const Narrow = () => (
     <Person x={48} y={FLOOR} k={1.3} as="doctor" look={0.95} hands={[[-22.4, -18.7]]} /><g className="nfg-a-up"><Hand x={90} y={146} as="doctor" /></g>
   </Scene>
 );
+
+/** The nurse, who knows the baby best, says something about it, and the others turn round to listen. */
+export const Speaks = () => (
+  <Scene>
+    <Shade x={48} /><Shade x={118} w={44} /><Shade x={186} />
+    <path d="M36 24 H98 Q108 24 108 34 V58 Q108 68 98 68 H66 L54 82 V68 H36 Q26 68 26 58 V34 Q26 24 36 24 Z" fill="#fff" stroke={TONES.nurse.line} strokeWidth="1.8" strokeLinejoin="round" /><path d="M40 39 H94 M40 52 H78" stroke="#b9c8e4" strokeWidth="4" strokeLinecap="round" />
+    <path d="M82 178 H154 M92 178 V199 M144 178 V199" stroke={LINE} strokeWidth="5" strokeLinecap="round" /><Child x={118} y={163} />
+    <Person x={46} y={FLOOR} k={1.3} as="nurse" look={0.8} hands={[[-22.4, -18.7]]} /><g className="nfg-a-up"><Hand x={84} y={150} as="nurse" /></g>
+    <Person x={186} y={FLOOR} k={1.25} as="doctor" look={-0.9} hands={[[-22.4, -18.7], [22.4, -18.7]]} />
+  </Scene>
+);
