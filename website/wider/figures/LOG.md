@@ -8,8 +8,8 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- One page a round, whole and calm. Next: What does a session look like?, the last of the seven without a walk. Then each of the seven whole, from the answer to the sheet, as one page.
-- On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
+- All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say, the-familys-say, a-session.
+- Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). All seven have been read from top to bottom once (round 28). What is left: the walks themselves at a reader's pace, and the first screen of each page.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
 ## For the owner
@@ -54,6 +54,68 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 29 · Who sees it first?, with the recording as what one looks at (2026-12-28)
+
+- **The walk there is drawn again, with not a word changed** (`first.jsx`). It was the row of people in the room once more; now it is one recording, large, with three who have their backs to us. It is off as long as one tells
+  what one remembers (and each remembers something else), it gets small when the text is about the room round it, it falls apart into pieces of which the first and the last go, and it isn't there any more when one says no.
+- Learned: ask what the text is about, and make that the large thing. In five of the six walks that wasn't the people. On the day (the camera) and How long do you keep it? (time) could go the same way.
+
+### 28 · Read from top to bottom (2026-12-28)
+
+No new figure; seven pages read whole, and what said something twice or stood in the wrong place is gone or moved.
+
+- **Who sees it first?** The walk and the list after it asked the same two questions in nearly the same words. The list has the three others now. Vienna's computer with a password is back in how the units arrange it.
+- **Can the family see it too?** How it was for parents comes first, then what to agree on, then what they can see: first the parents, then the arrangements. The walk's last stop no longer sums up the list right under it.
+- **What do you record?** The settings stand with the equipment, before the day itself. "80 of 125" is about staff and stands on Is your team all right with it?, where the text speaks of the other 45.
+
+### 27 · The road of a recording (2026-12-28)
+
+- **To arrange with IT, on How long do you keep it?** (`road.jsx`): from the camera to the day it is deleted, one line under five places, and what to arrange under each. The part's own five lines, word for word. The backup
+  comes back at the end, dashed as well: that it has to go too is what one forgets.
+- The walk on that page stays: time on one scale is the one thing it can show and a table can't.
+
+### 26 · Two second walks, undone (2026-12-28)
+
+- Rounds 23 and 24 gave two pages a second walk, in the same room as the first. Both have another form now, which says the same and is there at once.
+- **What people were hesitant about: four pairs**, what it was and what became of it, side by side with a sentence under each (`worries.jsx`). In the walk one had to remember the before; here one sees both. `then` in the
+  `tells` is what became of it.
+- **What a family will want to know: their questions, and next to each what to have ready** (`toknow.jsx`). It's something one looks up before going to the bedside, so it shouldn't have to be scrolled through.
+- Learned: a walk is for something that goes on (asking, a day, a session). For a before and an after, or for looking up, it is in the way.
+
+### 25 · Half an hour, as one long picture (2026-12-28)
+
+- **a-session no longer has a walk but one long picture** (`along.jsx`; `halfhour.jsx` is gone): from the door on the left to the door on the right, with the half hour under it. It goes by while one scrolls down, and the words
+  stand in it. The story's session asked for another form, since there were twelve walks with the same row of people.
+- **What was said in the film has its place in it**: the chair's opening and the three conversations stood further down as parts of their own. They are `said` in the `tells` now, word for word, and `wider-more.mjs` checks
+  them against the subtitles as before. That the order within the half hour is ours is said under it.
+- For the recording one looks at the room from behind; for the bend in the catheter there is only the bend. Another scale now and then does more than another scene.
+- On a phone, on paper and with less motion it is cut into its pieces, one under the other: a piece with its words is higher than what one sees of the page on a phone.
+
+### 24 · Is the family all right with it?, whole (2026-12-28)
+
+- **What a family will want to know is a conversation at the bedside** (`toknow.jsx`): five questions the parents ask, and the nurse who came to tell them. They stay at the bed all the way. Each stop says what to have agreed
+  beforehand, and leads to the page that has the rest. The five in a list are folded beneath it.
+- "When there's no time to ask" stood on the page twice, in the walk and as a part. The part is gone; what only it said (the law often allows for exceptions, ask your legal department) is in the walk now.
+- In the United States: the sentence is back above the nine squares, and pointing at one of its numbers leaves only those squares standing.
+- Learned: a thing from `props.jsx` that isn't in a `Set` has no colours, and comes out black. `figures-check` can't see that; a photo does.
+
+### 23 · Is your team all right with it?, whole (2026-12-28)
+
+- **What people were hesitant about is a walk, and it comes first** (`worries.jsx`): one worries before one is asked. Four worries, each there first, and then what became of it: the nurse who stands behind the camera, the only
+  place it can't see, is at the bed again at "they forgot about it"; the consultant stands in front of the trainee. The table is folded beneath it.
+- **A picture can have a before and an after within one stop.** It stays as the text last left it, so a worry that is over doesn't come back by itself.
+- What people asked in Toronto: each question now leads to where we answer it.
+- Left as they were: if somebody says no, and the trauma team. They say one thing each, and not one that is said elsewhere on the page.
+
+### 22 · Half an hour, as a walk (2026-12-28)
+
+- **A new part on What does a session look like?**, first on the page: one room and the same eight people from the first minutes to the last, and the half hour at the foot, which fills as one reads. The three rules are on the wall
+  while the chair says them; when a remark gets personal the chair steps in, and the same colleague says it again as a question, and stays. *Kept.* Its text is after the chair's list, and links to it.
+- The strip of half an hour that stood at the top (round 5) is part of it now, and gone by itself. It says "for instance", because nobody prescribes where the fragments fall.
+- On this page the film beside the text shows the same scene at the same time, a table with people round it, in three dimensions and in two. That wasn't planned, and it's the first time the two feel like one story.
+- With this all seven pages have a walk.
+
 
 ### 21 · How it was for parents, as a quiet walk (2026-12-28)
 

@@ -494,6 +494,12 @@ Things without an outline keep theirs. The opening is a recording, so it has to 
 And of the index: "'back to the film' should sit at the vertical center of the strip", with "comfortable headspace" and space "in between it and the index", and more padding at the sides. The button stands in the middle of the strip, however
 high that is; the card goes on over it to the top of the window; 26 px under it, 28 at the sides. For that room the index hangs a little into the text, as far as it fades there, and shows the part one is in with its neighbours.
 
+### 338. The pages get forms of their own (merged)
+
+From the other two sessions, up to 8fac3ed and 6c018dd. After a stretch in which every page had a walk, most of these have something else: half an hour as one long picture that goes by (What does a session look like?), what people were
+hesitant about as four pairs, a family's questions with what to have ready, the road of a recording until it's deleted, and three pages that are told in text with one drawing. Looked at whole at 1026 wide, and the long picture going by in a
+window and in pieces on a phone (384 x 700). A check that looked after a fixed time failed on a busy machine, here and there; it waits for what it looks at now.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

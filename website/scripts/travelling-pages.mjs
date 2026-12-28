@@ -101,13 +101,17 @@ const inWindow = async (name, viewport, phone) => {
   for (const slug of ['we-debrief', 'does-it-work', 'contents']) {
     await page.goto(`${base}/questions/${slug === 'contents' ? '' : `${slug}/`}`);
     await page.waitForSelector('.trv-pg__band .name', { state: 'attached' });
-    const shows = async (top) => {
+    const says = () => page.evaluate(() => [...document.querySelectorAll('.trv-pg__band .trv-pg__said')].filter((x) => getComputedStyle(x).opacity > 0.9).map((x) => (x.matches('.name') ? x.querySelector('b').textContent : 'film')).join());
+    // (As long as it takes on a busy machine, and not a fixed time.)
+    const shows = async (top, wants) => {
       await page.evaluate((to) => document.querySelector('.trv-pg__scroll').scrollTo({ top: to, behavior: 'instant' }), top);
-      await page.waitForTimeout(900);
-      return page.evaluate(() => [...document.querySelectorAll('.trv-pg__band .trv-pg__said')].filter((x) => getComputedStyle(x).opacity > 0.9).map((x) => (x.matches('.name') ? x.querySelector('b').textContent : 'film')).join());
+      await page.waitForTimeout(200);
+      let got = await says();
+      for (let n = 0; got !== wants && n < 25; n += 1) { await page.waitForTimeout(200); got = await says(); }
+      return got;
     };
     const name = await page.evaluate(() => document.querySelector('.trv-pg h1').textContent);
-    for (const [top, wants] of [[0, 'film'], [500, name], [0, 'film']]) { const got = await shows(top); if (got !== wants) fault(slug, `scrolled to ${top} the film's place says \u201c${got}\u201d, not \u201c${wants}\u201d`); }
+    for (const [top, wants] of [[0, 'film'], [500, name], [0, 'film']]) { const got = await shows(top, wants); if (got !== wants) fault(slug, `scrolled to ${top} the film's place says \u201c${got}\u201d, not \u201c${wants}\u201d`); }
   }
   // A unit's name brings that unit on in the film, and the page stays where it was.
   await page.goto(`${base}/questions/the-room/`);
