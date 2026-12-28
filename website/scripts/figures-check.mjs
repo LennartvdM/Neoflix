@@ -13,10 +13,6 @@ const wrong = [];
 let count = 0;
 const here = new URL('../wider/figures/', import.meta.url);
 const all = ['all.jsx', 'aside.jsx'].map((f) => readFileSync(new URL(f, here), 'utf8').split(/export (?:default|const SCENES =)/)[1]).join();
-// (A merge can drop an import and call it clean; the build says nothing, and then not one figure comes: a09f856.)
-const list = readFileSync(new URL('all.jsx', here), 'utf8');
-const got = new Set([...list.matchAll(/import \{ ([^}]+) \} from/g)].flatMap(([, names]) => names.split(/, */)));
-for (const [, key, name] of list.split('export default')[1].matchAll(/^\s*'?([\w-]+)'?: (\w+),/gm)) if (!got.has(name)) wrong.push(`all.jsx: ${key} is ${name}, which isn't imported: no figure would come at all`);
 const strings = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []);
 for (const [slug, at] of Object.entries(WHERE)) {
   if (!PLACES[slug]) { wrong.push(`${slug}: no such page`); continue; }
@@ -41,6 +37,13 @@ for (const [slug, more] of Object.entries(MORE)) for (const part of more) {
     if (/[{}]/.test(text.replace(/\{[\w-]+: [^}]+\}/g, ''))) no(`“${at}” has a brace that isn't {name: words}`);
     for (const [, kind, id] of text.matchAll(/\]\(\/(questions|sheets)\/([\w-]+)\)/g)) if (!(kind === 'questions' ? PLACES : SHEETS)[id]) no(`“${at}” leads to /${kind}/${id}, which isn't there`);
   }
+}
+/** Everything all.jsx gives has to be imported there, once: if one name is missing, not a single figure comes, on any page, and nobody hears of it (it happened in a merge). */
+{
+  const [before, after] = readFileSync(new URL('all.jsx', here), 'utf8').split('export default');
+  const got = [...before.matchAll(/import \{([^}]+)\}/g)].flatMap(([, names]) => names.split(',').map((n) => n.trim().split(' as ').pop()));
+  for (const [, name] of after.matchAll(/:\s*(\w+)/g)) if (!got.includes(name)) wrong.push(`all.jsx: ${name} is not imported, and then no figure comes at all`);
+  for (const name of new Set(got)) if (got.filter((n) => n === name).length > 1) wrong.push(`all.jsx: ${name} is imported twice`);
 }
 /** Red well over blue, or nearly black. */
 for (const file of readdirSync(here).filter((f) => /\.(css|jsx?)$/.test(f))) {
