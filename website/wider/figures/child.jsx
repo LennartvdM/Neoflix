@@ -8,7 +8,7 @@ import { Head } from './people';
 
 const LINE = '#1f9298';
 /** What is on a screen has its real colours, as in the film (travelling/film/FOOTAGE.md); a child in a room, and what somebody only thinks of, is as pale as all the rest. */
-const PALE = { cloth: '#c4ebee', skin: '#fbfdff', hat: '#8fdbe0', line: LINE, sleeve: '#8296f0', cuff: '#74cdd4', glove: '#97e0e5', sleeves: '#5f76e6', gloves: LINE };
+const PALE = { cloth: '#f6f8fc', skin: '#fbfdff', hat: '#8fdbe0', line: LINE, sleeve: '#8296f0', cuff: '#74cdd4', glove: '#97e0e5', sleeves: '#5f76e6', gloves: LINE };
 const FILM = { cloth: real('towel'), skin: real('baby'), hat: real('hat'), line: edge('hat', 0.6), sleeve: real('doctor'), cuff: edge('gloves', 0.86), glove: real('gloves'), sleeves: edge('doctor'), gloves: edge('gloves') };
 /**
  * On its back, its head to the left, its middle at (x, y) and lying on y + 11.2: 68 long beside somebody of 75. As in the film since 2026-12-28 (the owner: "I like the swaddled one"): a head as large
