@@ -86,6 +86,17 @@ const inWindow = async (name, viewport, phone) => {
   await page.evaluate(() => document.addEventListener('keydown', (e) => { window.heard = e.defaultPrevented; }));
   await page.keyboard.press('ArrowDown');
   await page.waitForFunction(() => window.location.search === '?at=notes', null, { timeout: 5000 }).catch(async () => fault('?at=desk', `one step on the address is ${page.url()} (the key was ${await page.evaluate(() => (window.heard ? 'heard' : 'not heard'))})`));
+  // A part one is brought to stands under what fades at the top of the text, not in it.
+  await page.goto(`${base}/questions/the-room/`);
+  await page.waitForSelector('.trv-pg__here a, .trv-pg__parts a', { state: 'attached' });
+  const under = await page.evaluate(async () => {
+    const a = [...document.querySelectorAll('.trv-pg__here a, .trv-pg__parts a')].find((x) => x.textContent.includes('Who comes'));
+    a.click();
+    await new Promise((done) => setTimeout(done, 1600));
+    const el = document.getElementById(a.getAttribute('href').split('#')[1]);
+    return el.getBoundingClientRect().top - el.closest('.trv-pg__scroll').getBoundingClientRect().top - parseFloat(getComputedStyle(document.querySelector('.trv-pg__leaf'), '::before').height);
+  });
+  if (!(under > -1 && under < 40)) fault('the-room', `a part one goes to lands ${Math.round(under)} px under what fades`);
   // A unit's name brings that unit on in the film, and the page stays where it was.
   await page.goto(`${base}/questions/the-room/`);
   const vienna = page.locator('.trv-pg__units button', { hasText: 'Vienna' });

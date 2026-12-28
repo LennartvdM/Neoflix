@@ -413,6 +413,13 @@ It also saw that a step from `?at=desk` now and then did nothing in the check. T
 
 Merged from two sessions at once: the seven longest answers are up to a third shorter (what stands in the table or the figure under it is said there only), and the units side by side, what they use and two years of sessions can be seen. **Looked at** three of those pages, whole; the qualifications are still in the answers. They fit each other: a figure lets the text above it say less. **Kept.**
 
+### 329. A part lands where one can read its name (2026-12-28)
+
+Seen in a photo of the preview: whoever goes to a part by "On this page" or by a link found its heading half faded. The text brought it to 18 px from the top, and what fades there is 34 px high. **Measured** on all pages: 73 of 73 landed in it (two more are too near the end to come up that far). Now 34 px, and all are clear; `travelling-pages.mjs` clicks one. The fade came with the text's own scroll and nobody had
+looked at a page straight after a jump. **Kept.**
+
+Merged with it: a small picture at the foot of each unit's card on the eight questions, by the illustration session.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

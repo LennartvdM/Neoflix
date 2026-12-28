@@ -34,7 +34,7 @@ import { WHEEL, stepper } from './gesture.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
-const AIR = 18; // px between the top of the text and a part one was brought to
+const AIR = 34; // px between the top of the text and a part one was brought to: as much as fades there (page.css, .trv-pg__leaf::before)
 /** Brings `el` to the top of the text it is in. */
 const bring = (el, behavior = 'auto') => {
   const all = el.closest('.trv-pg__scroll');
