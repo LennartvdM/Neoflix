@@ -421,6 +421,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv.reads .trv-fit { display: none; }
   .trv-pg, .trv-pg__leaves, .trv-pg__leaf, .trv-pg__scroll { position: static; display: block; width: 100%; height: auto; overflow: visible; animation: none; }
   .trv-pg__leaf.goes, .trv-pg__leaf::before, .trv-pg__leaf::after { display: none; }
+  .trv-pg { --edge: 20px; } /* (the paper has a margin of its own) */
   .trv-pg__scroll > div { padding-bottom: 0; }
   .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__here, .trv-pg__lookup { display: none; }
   .trv-pg__sheet-of-paper { display: block; position: static; overflow: visible; box-shadow: none; background: #fff; }
@@ -449,7 +450,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg[data-prints] .trv-pg__sheet { overflow: visible; box-shadow: none; border-radius: 0; }
   /* (and nothing of the page's own air round it: that was what sent the longest one to a second sheet of paper) */
   .trv-pg[data-prints] .trv-pg__sheet-of-paper { min-height: 0; padding-bottom: 0; }
-  .trv-pg[data-prints] .trv-pg__read { padding-top: 0; }
+  .trv-pg[data-prints] .trv-pg__read { padding-block: 0; }
   .trv-pg[data-prints] .trv-pg__main { margin-top: 0; }
   .trv-pg[data-prints] .trv-pg__sheet > header { padding: 12px 16px 10px; border-radius: 10px; }
   .trv-pg[data-prints] .trv-pg__sheet > header h2 { font-size: 20pt; }
@@ -457,7 +458,6 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   /* (two columns that fill up evenly, not rows of a grid: a short part beside a long one leaves no hole) */
   .trv-pg[data-prints] .trv-pg__sheet > div { display: block; columns: 2; column-gap: 26px; padding: 12px 16px 8px; font-size: 10pt; line-height: 1.4; }
   .trv-pg[data-prints] .trv-pg__sheet > div > div { margin-bottom: 12px; }
-  .trv-pg[data-prints] .trv-pg__sheet > div:has(> div:nth-child(4)) > div { padding-bottom: 14px; } /* (the white is for the window; a sheet has to fit on one or two) */
   .trv-pg[data-prints] .trv-pg__sheet h3 { font-size: 11.5pt; margin-bottom: 3px; }
   .trv-pg[data-prints] .trv-pg__sheet li + li { margin-top: 3px; }
   .trv-pg[data-prints] .trv-pg__sheet dl > div + div { margin-top: 4px; }
