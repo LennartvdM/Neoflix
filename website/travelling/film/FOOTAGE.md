@@ -82,7 +82,13 @@ the small screens in the wall of rooms (`fork-acts.js`); the beads a deleted rec
 Their session had just put the film's own picture on every screen (`Recorded` in `wider/figures/child.jsx`), so one change does them all: that picture, the still on a sheet (`watched.jsx`) and the whole
 view through the camera (`onday.jsx`) have the colours of `palette.js`. A child in a room, a thought (`bare`) and everybody before the screen stay pale. **Looked at:** the sheet of all figures, and "On the day" stop by stop, in a window and on a phone.
 
-**Next:** the real clips beside the drawn footage: are they one family, or is the drawn a shade too orange? And the haze behind working hands: on film the room behind them could keep more of its colour.
+### 3 · Less haze behind the hands (2026-12-28)
+
+**Seen:** on every screen the room behind the working hands was three fifths haze, so just there, where people look at it, most of the colour was gone. The haze was made for blue hands before a blue room.
+**Tried:** the haze over 2.6 and over 4 metres in place of 1.15 (`HAZE.filmed`, `headcam.js`). At 4 the crew come forward as well. **Kept:** 2.6: whoever is across the table has their own colour, those behind are still paler, the hands come first.
+A thought keeps the old haze.
+
+**Next:** the real clips beside the drawn footage: are they one family, or is the drawn a shade too orange?
 
 ## For the owner
 
