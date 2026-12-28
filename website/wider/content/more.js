@@ -280,6 +280,12 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Quick-start', 'Toolbox 2.1', 'Toolbox 2.3', 'Paper 4'],
     },
     {
+      kind: 'text', name: 'If you’re the only one so far',
+      text: 'That may well be so at first. Ask what holds the others back before you explain it again. It may be [the camera itself](/questions/the-staffs-say), but it may also be the time, or something that happened with a recording before. Each of those asks for something else, and a better explanation doesn’t help with all of them.\n\nYou don’t need to win over the whole ward. For a first recording you need the people who are in it, and somebody to look at it with. You could show a few minutes of [the session film](/questions/a-session) in a break, or [act something out](/questions/elsewhere) and record that, so that there’s no patient in it.\n\nIf the answer is still no, leave it for a while. Nobody can be made to take part in this, and people who feel pushed aren’t likely to say much in a session. In the meantime you can ask somebody from another hospital whether you may sit in on one of theirs.',
+      note: 'We haven’t found anybody who describes how this goes, so these are our own suggestions.',
+      from: ['Paper 2', 'Toolbox 2.2'],
+    },
+    {
       kind: 'table', name: 'Who you need',
       heads: ['', 'What for', 'In Leiden'],
       rows: [
@@ -628,6 +634,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'text', name: 'In the United States',
       text: 'Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.',
+      note: 'These are the hospitals of eight training programmes. One of them records in two hospitals.',
       from: ['Hill 2026'],
     },
   ],

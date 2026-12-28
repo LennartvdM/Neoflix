@@ -25,7 +25,7 @@ import { Road } from './road';
 import { Recorded } from './recorded';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
-import { Acted, Alike, Beyond, Curtain, Narrow, Shared, Speaks } from './sides';
+import { Acted, Alike, Alone, Beyond, Curtain, Narrow, Shared, Speaks } from './sides';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
@@ -47,6 +47,7 @@ export default {
   acted: Acted,
   afterwards: Afterwards,
   alike: Alike,
+  alone: Alone,
   along: Along,
   'asked-thrice': AskedThrice,
   asks: Asks,

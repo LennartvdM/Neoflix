@@ -9,6 +9,7 @@ export const TOOLS = [
     of: [
       { sheet: 'overview' },
       { sheet: 'proposal' },
+      { page: 'how-to-begin', part: 'If you’re the only one so far' },
       { page: 'to-decide', part: 'What there is to decide' },
       { page: 'how-to-begin', part: 'Who you need' },
       { sheet: 'agreement' },

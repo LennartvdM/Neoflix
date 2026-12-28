@@ -235,7 +235,7 @@ If you’d like to ask one of them, there’s a contact on each of their pages.`
     text: `It’s easiest with a few people from different professions who don’t mind being recorded first. Take a routine procedure and a phone that belongs to the ward, and watch it afterwards with the people who were there. Management, legal and IT need to be involved early on.
 
 Below we go through it one step at a time. You don’t have to call it Neoflix, by the way. Leiden picked that name because it sounded positive.`,
-    open: 'What to do if you’re the only one who wants it.',
+    open: 'How it goes when one person wants it and the others don’t. Nobody has described that, as far as we know.',
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
     sheets: ['overview', 'proposal'],
   },
