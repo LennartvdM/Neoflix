@@ -311,7 +311,7 @@ So the form changed along the way. They added a closing round, in which the chai
         ['Doctors in training (Robbrecht, 2025)', 'Knowledge, skills or behaviour, in most of eleven studies', 'They looked at a recording of themselves, mostly with a supervisor, so not in a session with the team. Most studies had no group to compare with. Only one looked at patients, and found that anaesthetic blocks worked better.'],
         ['Endoscopy (Raphael, 2019)', 'Doing the time-out before a procedure, from 70 to 95 percent, still so after nearly two years', 'One specific habit. They also gave somebody the lead and made the checklist shorter, and the recordings were audited from a distance, which is something else than colleagues looking back together.'],
       ],
-      note: 'The first three are about newborns. We have read Root, Murray and Robbrecht in full and part of Rolston, and the summaries of the others.',
+      note: 'The studies by Root, Skåre and Nadler are about newborns. We have read Root, Murray and Robbrecht in full and part of Rolston, and the summaries of the others.',
       from: ['Paper 1', 'Root 2019', 'Skåre 2018', 'Nadler 2011', 'Scherer 2003', 'Murray 2025', 'Brooks 2021', 'Rolston 2020', 'Robbrecht 2025', 'Raphael 2019'],
     },
     {

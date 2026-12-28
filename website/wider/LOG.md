@@ -32,6 +32,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 78 · Looking at the figures as the keeper of the facts
+
+48 figures by the illustration session are on the pages. Went through eight of the busiest against the text: right, with two remarks sent to that session (the endoscopy unit changed more than the recording;
+Leiden's eleven in the joint sessions wear the colour of doctors). In the text one note pointed to "the first three" rows of a table that is folded now; it names them.
+
 ### 77 · Less of a slog
 
 The owner asked for illustration "to make the texts less of a slog" (`figures/BRIEF.md`). That is about the words too. Shortened the seven longest answers by up to a third: what stands in a table right
