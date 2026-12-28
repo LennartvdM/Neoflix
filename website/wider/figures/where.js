@@ -94,7 +94,7 @@ export const WHERE = {
     'About what was agreed': talk(330), 'About a bend in the catheter': talk(400), 'About what could be better': talk(230),
   },
   'the-staffs-say': {
-    'Asking three times, as in Leiden': { figure: 'along', how: 'instead', whole: true, high: 560, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no.'] },
+    'Asking three times, as in Leiden': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no.'] },
     'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
     'If somebody says no': beside('cover'),
   },

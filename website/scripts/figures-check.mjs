@@ -28,6 +28,16 @@ for (const [slug, at] of Object.entries(WHERE)) {
   }
 }
 for (const [sheet, n] of Object.entries(MARKED)) if (SHEETS[sheet]?.parts.length !== n) wrong.push(`the sheet ${sheet} has ${SHEETS[sheet]?.parts.length ?? 'no'} parts, and marks for ${n} (where.js, MARKED; glance.jsx, MARKS)`);
+// What a walk says (`tells` in more.js, read by Walk.jsx): its links lead somewhere, its words that point are written whole, and no two stops have one name.
+for (const [slug, more] of Object.entries(MORE)) for (const part of more) {
+  if (!part.tells) continue;
+  const no = (what) => wrong.push(`${slug}, “${part.name}”, tells: ${what}`);
+  if (new Set(part.tells.map((stop) => stop.at)).size !== part.tells.length) no('two stops have the same name');
+  for (const { at, text } of part.tells) {
+    if (/[{}]/.test(text.replace(/\{[\w-]+: [^}]+\}/g, ''))) no(`“${at}” has a brace that isn't {name: words}`);
+    for (const [, kind, id] of text.matchAll(/\]\(\/(questions|sheets)\/([\w-]+)\)/g)) if (!(kind === 'questions' ? PLACES : SHEETS)[id]) no(`“${at}” leads to /${kind}/${id}, which isn't there`);
+  }
+}
 /** Red well over blue, or nearly black. */
 for (const file of readdirSync(here).filter((f) => /\.(css|jsx?)$/.test(f))) {
   for (const [hex] of readFileSync(new URL(file, here), 'utf8').matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {

@@ -459,12 +459,20 @@ So the form changed along the way. They added a closing round, in which the chai
   'the-staffs-say': [
     {
       kind: 'steps', name: 'Asking three times, as in Leiden',
+      tells: [
+        { at: 'Before you record', text: 'Before anything starts, {asks: somebody asks}. You say briefly what it’s for, and that it’s voluntary. In an emergency that may be one sentence, as long as {team: the whole team} has heard it.' },
+        { at: 'If somebody would rather not', text: 'It can happen that {one: one of them} would rather not be recorded. {camera: Then you don’t record.} It has no consequences for whoever said so, and the procedure goes on as it would have.' },
+        { at: 'Afterwards', text: 'If there is a recording, the people in it look at it together with {chair: the chair}, [before anybody else does](/questions/the-first-look). Then {them: they say} whether it can be used.' },
+        { at: 'Before a session', text: 'And {chair: the chair asks} once more, because now it’s about showing it to everybody. {late: Somebody who agreed earlier can still say no}, and then it isn’t shown.' },
+        { at: 'The session itself', text: 'By the time {others: their colleagues} see it, {them: the people in the recording} have been asked three times. They’re invited as well, since they can tell the others what isn’t in the picture.' },
+        { at: 'And on your own ward', text: 'Asking takes no equipment, so you can begin with it. What helps is {paper: an agreement on paper} that recordings won’t be used to assess anybody. There’s [one you can adapt](/sheets/agreement).\n\nAnd it’s easiest to start with {first: somebody who doesn’t mind going first}.' },
+      ],
       steps: [
         { title: 'Before you record', text: 'Say briefly what it’s for, and that it’s voluntary. In an emergency that may be one sentence. If somebody in the team would rather not, you don’t record.' },
         { title: 'Afterwards', text: 'The people in the recording look at it [with the chair](/questions/the-first-look), and say whether it can be used.' },
         { title: 'Before a session', text: 'Ask again, because it’s then about showing it to everybody. Somebody who agreed earlier can still say no.' },
       ],
-      from: ['Toolbox 5.1', 'Toolbox 2.3', 'units'],
+      from: ['Toolbox 5.1', 'Toolbox 2.3', 'units', 'Quick-start'],
     },
     {
       kind: 'list', name: 'If somebody says no',

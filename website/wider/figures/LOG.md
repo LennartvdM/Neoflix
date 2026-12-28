@@ -7,9 +7,10 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- Compare Asking three times with the pattern of the story's session once that stands, and make the two one way of doing it.
-- Then the list under "Together", from the top; Does it work? first.
-- No new `instead` without its text beside it.
+- Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
+- One page a round, whole and calm. Next: What do you record?, the recording's way from the camera to the server; then How long do you keep it?.
+- On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
+- `stage.jsx` has the people and the things of a walk: a new picture is mostly who stands where.
 
 ## For the owner
 
@@ -53,6 +54,18 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 16 · Asked three times, as a walk (2026-12-28)
+
+After the pattern of the story's session (`Walk.jsx`): the text goes by, the picture stays, one thing at a time, and it ends on the reader's own ward.
+
+- **Six stops, the same three colleagues all along.** One asks; one would rather not, and the camera gets its cap; the chair asks again; and at "Somebody who agreed earlier can still say no" the recording leaves over the edge of
+  the card, to where the text is. *Kept.* At the foot a count of the three questions and what was said. The steps in short are folded under it, for who looks something up.
+- **Round 15 is out** (`along.jsx`): there everything moved with every line one read. Here something happens once per stop and then it is quiet, and that is what overwhelmed people need. Its one good thing, the recording that
+  leaves, came along.
+- The words are new (`tells`, in more.js), and every fact in them stood on this page or on How do we start? already.
+- `figures-check.mjs` now reads the `tells` too: links, braces, names of stops.
+
 
 ### 15 · Read along: asked three times (2026-12-28)
 

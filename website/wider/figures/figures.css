@@ -171,27 +171,6 @@
 .nfg-half-hour .under span { position: absolute; translate: -50%; white-space: nowrap; }
 .nfg-half-hour .under span:first-child { translate: 0; } .nfg-half-hour .under span:last-child { translate: -100%; }
 
-/* Asked three times, read along: the recording is at the height one reads at (`--y`), or out over the edge (`--out`). */
-.nfg-along .nfg-card { position: relative; max-width: 880px; padding: 14px 26px 16px 86px; }
-.nfg-along .rail { position: absolute; left: 42px; top: 0; bottom: 0; --y: calc(100% - 52px); }
-.nfg-along .rail > i { position: absolute; left: -3px; top: 26px; bottom: 80px; width: 6px; border-radius: 3px; background: #dfe6f4; }
-.nfg-along .rail > i::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--y) - 26px); max-height: 100%; border-radius: 3px; background: var(--doctor); }
-.nfg-along .rail > b { position: absolute; z-index: 2; left: -22px; top: calc(var(--y) - 16px); width: 44px; }
-.nfg-along .left .rail > i::after { height: calc(var(--out) - 26px); }
-.nfg-along .left .rail > b { top: calc(var(--out) - 10px); transform: translateX(-46px) rotate(-14deg); }
-.nfg-along .left .rail rect { stroke-dasharray: 4 4; stroke: #8b9ac2; } .nfg-along .left .rail path { fill: #aebbdb; }
-.nfg-along li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 22px; align-items: center; min-height: 142px; }
-.nfg-along li > svg { width: 132px; }
-.nfg-along h3 { font: 500 21px/1.25 var(--display); margin-bottom: 4px; }
-.nfg-along li p { font-size: 17px; line-height: 1.6; }
-.nfg-along [role='button'] { display: inline; border: 0; padding: 1px 3px 2px; margin: 0 -3px; border-radius: 6px; background: #e4eafd; font: inherit; color: var(--brand); text-align: left; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.nfg-along [role='button']:is(:hover, [aria-pressed='true']) { background: var(--brand); color: #fff; }
-.nfg-along .says { opacity: 0; } .nfg-along .says:is(.ask, .yes, .no) { opacity: 1; }
-.nfg-along .end { display: flex; align-items: center; gap: 12px; height: 72px; margin-left: -80px; }
-.nfg-along .screen { width: 72px; height: 54px; flex: none; border-radius: 8px; border: 2px solid #8b9ac2; background: #f3f6fd; }
-.nfg-along .end span + span { display: flex; gap: 3px; } .nfg-along .end svg { width: 34px; height: 34px; }
-.nfg-along .left .end { opacity: 0.35; }
-
 /* Nine hospitals; and eleven hours. */
 .nfg-nine { max-width: 760px; }
 .nfg-nine > p { font-size: 16px; line-height: 1.45; margin-bottom: 12px; }
@@ -355,7 +334,6 @@
   .nfg-who-sees dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-who-sees dt { grid-row: auto; }
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
   .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead svg { width: 28px; } .nfg-uses thead .who { display: none; } .nfg-uses tbody th { font-size: 14px; } .nfg-uses tbody .who { grid-column: 1 / -1; padding: 0 0 9px; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
-  .nfg.nfg-along .nfg-card { padding: 12px 16px 14px 60px; } .nfg-along .rail { left: 30px; } .nfg-along .rail > b { width: 36px; left: -18px; } .nfg-along li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0 12px; } .nfg-along li > svg { width: 104px; } .nfg-along .end { margin-left: -54px; } .nfg-along .screen { width: 48px; height: 42px; } .nfg-along .end svg { width: 28px; height: 28px; }
   .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { grid-template-columns: 60px minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div > svg { width: 60px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { grid-column: 2; }
   .nfg-decide .more { text-align: left; }
   .nfg-asks .nfg-card { grid-template-columns: minmax(0, 1fr); gap: 8px; } .nfg-asks dl { gap: 14px; } .nfg-asks dl > div, .nfg-need dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-asks .nfg-card > svg { justify-self: start; width: 48px; }
@@ -397,7 +375,6 @@
   .nfg-a-back { transition: transform 1s 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
   .nfg:not(.in) .nfg-a-back { transform: translateX(44px); }
   .nfg:not(.in) .nfg-a-on { transform: translate(-22px, 20px); }
-  .nfg-along .rail > b { transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); } .nfg-along :is(.says, .end, [role='button']) { transition: opacity 0.25s, background 0.2s; }
   .nfg:not(.in) .nfg-a-up { transform: translateY(26px); }
   .nfg:not(.in) .nfg-a-near { transform: translate(-30px, 12px) scale(0.5); }
   .nfg:not(.in) .nfg-a-lean { transform: rotate(-7deg); }
@@ -466,6 +443,20 @@
 .nfg-who .hand { fill: #fbfcff; stroke: var(--line); stroke-width: 1.6; }
 .nfg-who .shine { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0.28; }
 .nfg-who :is(.body, .cap) { transition: fill 0.7s 0.2s, stroke 0.7s 0.2s; }
+/* What they have, on the stage of a walk (stage.jsx). */
+.nfg-who.chair { --cap: #a9b5d8; --body: #93a0c8; --line: #6c7aa8; }
+.nfg-has .leg { fill: none; stroke: #8b9ac2; stroke-width: 4.5; stroke-linecap: round; }
+.nfg-has .box { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.8; transition: fill 0.4s; } .nfg-has .lens { fill: #5d698a; } .nfg-has .light { fill: #1f9298; }
+.nfg-has.lit .box { fill: #b3c1f8; }
+.nfg-has .cap-on { opacity: 0; transform: translate(-26px, 14px); transition: transform 0.7s 1.1s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.4s 1.1s; } .nfg-has .cap-on.on { opacity: 1; transform: none; } .nfg-has .cap-on rect { fill: #86d3d9; stroke: #1f9298; stroke-width: 1.8; }
+.nfg-has .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; transition: fill 0.4s; } .nfg-has.lit .paper { fill: #dbe3ff; } .nfg-has .lines { fill: none; stroke: #b9c8e4; stroke-width: 5; stroke-linecap: round; } .nfg-has .ink { fill: none; stroke: var(--doctor); stroke-width: 3.4; stroke-linecap: round; }
+.nfg-says-it { opacity: 0; transition: opacity 0.35s; pointer-events: none; } .nfg-says-it.on { opacity: 1; }
+.nfg-says-it .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-says-it .ink { fill: none; stroke: var(--brand); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; } .nfg-says-it .yes { stroke: #1f9298; } .nfg-says-it .dot { fill: var(--brand); stroke: none; }
+.nfg-asked-mark circle { fill: #fff; stroke: #c3cfe8; stroke-width: 1.8; transition: fill 0.5s, stroke 0.5s; } .nfg-asked-mark path { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.nfg-asked-mark.yes circle { fill: #1f9298; stroke: #1f9298; } .nfg-asked-mark.yes path { stroke: #fff; } .nfg-asked-mark:is(.ask, .no) circle { stroke: var(--doctor); }
+.nfg-rec { opacity: 0; transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.3s; pointer-events: none; } .nfg-rec.on { opacity: 1; }
+.nfg-rec rect { fill: #fff; stroke: var(--doctor); stroke-width: 2.6; } .nfg-rec path { fill: var(--doctor); }
+.nfg-rec.gone rect { stroke: #8b9ac2; stroke-dasharray: 5 5; } .nfg-rec.gone path { fill: #aebbdb; }
 @container (max-width: 640px) {
   .nfg-walk { display: flex; flex-direction: column-reverse; }
   .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(#f5f9fe calc(100% - 14px), rgba(244, 248, 254, 0)); }
@@ -478,7 +469,7 @@
   .nfg-who.lit .nfg-who__hops { animation: nfg-hops 0.75s calc(var(--from) * 40ms) cubic-bezier(0.3, 0, 0.4, 1); }
   .nfg-who.lit .hand.right { animation: nfg-waves 1.1s calc(var(--from) * 40ms); }
 }
-@media (prefers-reduced-motion: reduce) { .nfg-who, .nfg-who *, .nfg-room__set{ transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nfg-who, .nfg-who *, .nfg-room__set, .nfg-rec, .nfg-has * { transition: none; } }
 @keyframes nfg-walks-a { 0%, 25%, 50%, 75%, 100% { transform: none; } 12%, 62% { transform: translateY(-5px) rotate(-3deg); } 37%, 87% { transform: translateY(-5px) rotate(3deg); } }
 @keyframes nfg-walks-b { 0%, 25%, 50%, 75%, 100% { transform: none; } 12%, 62% { transform: translateY(-5px) rotate(3deg); } 37%, 87% { transform: translateY(-5px) rotate(-3deg); } }
 @keyframes nfg-hops { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.05, 0.94); } 55% { transform: translateY(-8px) scale(0.98, 1.03); } 85% { transform: scale(1.03, 0.97); } }
