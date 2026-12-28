@@ -72,9 +72,9 @@ At the pace of Leiden, preparing the sessions takes about four to six hours a mo
 
 The most important thing you can do beforehand is to agree that recordings will never be used to assess staff. Without that we wouldn’t start, and we’d also be careful in a team where there’s an open conflict. The legal and privacy side needs some time too.
 
-We also suspect that it’s difficult to keep going if people have to do it on top of everything else, although nobody has really looked into that.`,
-    open: 'What makes a unit stop, since everything we know comes from four that kept going.',
-    from: ['Paper 3', 'Paper 4', 'Toolbox 2.3', 'Toolbox 3.2'],
+It’s probably difficult to keep going if people have to do it on top of everything else. When trauma centres in the United States were asked about this in the nineties, [staff and support were more of a problem in practice](/questions/to-keep-going) than legal worries.`,
+    open: 'What makes a neonatal unit stop, since the four on these pages all kept going.',
+    from: ['Paper 3', 'Paper 4', 'Ellis 1999', 'Toolbox 2.3', 'Toolbox 3.2'],
     sheets: ['proposal'],
   },
   'a-session': {
@@ -89,7 +89,7 @@ The film from Leiden gives a fair impression, although it was made to explain Ne
       { at: 270, still: 'p109', text: 'A colleague asks about the bend he put in the catheter, and whether others do that too.' },
       { at: 340, still: 'p135', text: 'The chair sums up, and asks everybody to fill in a few questions before they leave.' },
     ],
-    open: 'What a session looks like in the other three units.',
+    open: 'What a session looks like in Vienna and Philadelphia.',
     from: ['film'],
     sheets: ['chair'],
   },
@@ -130,7 +130,7 @@ For equipment you can start with a phone that belongs to the ward. The more expe
 That doesn’t settle the legal side entirely. In some countries recordings for quality improvement have some protection by law, but that differs, and it isn’t clear whether they could be used as evidence in court. Until your legal department has said otherwise, you’d better assume that a recording can be asked for. It’s something to ask before the first recording.
 
 In practice error is a smaller part of it than you might expect. Of the 120 points that Leiden noted in nine months, 84 were about colleagues doing the same thing in different ways.`,
-    open: 'Whether a recording can be used in court, and what any of the four did with a recording after a serious incident.',
+    open: 'Whether a recording can be used in court where you work, and what any of the four did with one after a serious incident.',
     from: ['den Boer 2018', 'Toolbox 3.2', 'Paper 4', 'FAQ', 'Toolbox 1.1'],
   },
   'being-recorded': {
@@ -165,9 +165,9 @@ Recordings are often missing because nobody remembered to start one, there was n
 
 It does take time: preparing a session costs the chair two to three hours, with this included, and on a busy unit it would be tempting to skip. The staff who were interviewed valued it, though, and you can see why if the alternative is watching yourself for the first time in front of a full room.
 
-Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia staff can open the recordings and look at them on their own, and Melbourne has also used them for one-to-one coaching.`,
-    open: 'What Melbourne’s study of one-to-one coaching found.',
-    from: ['Paper 2', 'Paper 4', 'Toolbox 10'],
+Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia staff can open the recordings and look at them on their own, and in Melbourne somebody who led a resuscitation can go through it [with a senior doctor](/questions/other-uses) first.`,
+    open: 'How much time it takes the people in the recording.',
+    from: ['Paper 2', 'Paper 4', 'Weimar 2025', 'Toolbox 10'],
     sheets: ['first-look'],
   },
   'the-room': {
@@ -218,7 +218,7 @@ Wherever you keep them, it’s best to use the hospital’s own systems and avoi
 If you’re concerned that it might lead to complaints, parents in Leiden who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if something had gone wrong. It’s no way to prevent a complaint, though, and somebody who has one should hear where to go with it.
 
 The team has learned from it too. After parents had told them what they had needed during those minutes, later recordings showed more attention for them.`,
-    open: 'What parents said, in their own words, and what the other hospital in Philadelphia does.',
+    open: 'What parents outside Leiden think of it, and what the other hospital in Philadelphia does.',
     from: ['den Boer 2021', 'Toolbox 3.1', 'Paper 3', 'Paper 2', 'units'],
   },
   'what-changed': {
@@ -252,19 +252,19 @@ If you’d like to ask one of them, there’s a contact on each of their pages.`
 Before that, the rest of the team will want to know what it’s for, who gets to see it and [how long it’s kept](/questions/kept-for), and you’ll probably have to explain it more than once. Management, legal and IT need to be involved early on. There’s [a proposal](/sheets/proposal) that you can adapt, and it’s useful to ask IT how a recording gets from the phone to a protected folder, so that it doesn’t stay on the phone.
 
 You don’t have to call it Neoflix, by the way. Leiden picked that name because it sounded positive.`,
-    open: 'Why it doesn’t catch on in some places, and what to do if you’re the only one who wants it.',
+    open: 'What to do if you’re the only one who wants it.',
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
     sheets: ['overview', 'proposal'],
   },
   'to-keep-going': {
     title: 'How do you keep it going?',
-    text: `As far as we know nobody has looked into why it lasts in one unit and not in another, so all we can offer is what the four do, and mostly what Leiden does. There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
+    text: `Not much is known about why it lasts in one unit and not in another. In trauma centres that had stopped, a lack of support and of people to run it played a part. For the rest we can only offer what the four do, and mostly what Leiden does. There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
 
 It has also grown gradually, from three procedures to nine in about two years. The advice from there is to let colleagues set the pace, because once it feels imposed they’re less likely to come up with ideas of their own.
 
 What needs attention again, after it has gone well for a while, is whether people still feel safe. According to one of the consultants in Leiden that even matters more once everybody is used to it, and there are always new colleagues who weren’t there at the beginning.`,
-    open: 'What makes a unit stop, and how it goes in Leiden without a researcher who organises it.',
-    from: ['FAQ', 'Paper 2', 'Paper 4', 'Toolbox 17'],
+    open: 'What makes a neonatal unit stop, and how it goes in Leiden without a researcher who organises it.',
+    from: ['FAQ', 'Paper 2', 'Paper 4', 'Ellis 1999', 'Toolbox 17'],
   },
   'other-uses': {
     title: 'What else can you use it for?',
@@ -273,7 +273,7 @@ What needs attention again, after it has gone well for a while, is whether peopl
 Melbourne has gone furthest with teaching. Highlights of their recordings are part of the hospital’s own resuscitation training, and most of their sessions are for junior doctors. In Leiden, examples of clear communication went into the newborn life support course.
 
 A recording that was made to improve care can’t simply be used for something else, though. When it leaves your own unit, or is going to be used for research, [families](/questions/the-familys-say) and staff usually have to be asked again, although the units differ in this. So it helps to think about this before you delete everything.`,
-    open: 'What Melbourne found when it studied one-to-one coaching.',
+    open: 'Whether babies are better off when staff have been taught with recordings.',
     from: ['units', 'Paper 3', 'Paper 5', 'Toolbox 14', 'Toolbox 15'],
   },
   'two-units': {
@@ -304,6 +304,8 @@ export const LINKS = {
   'Paper 5': '/publications/driving-research',
   'Root 2019': 'https://doi.org/10.3389/fped.2019.00294',
   'den Boer 2018': 'https://doi.org/10.1136/archdischild-2017-314191', 'den Boer 2021': 'https://doi.org/10.1136/archdischild-2020-320059',
+  'Weimar 2025': 'https://doi.org/10.1038/s41390-024-03602-9', 'Ni 2025': 'https://asmr.org.au/wp-content/uploads/2025/07/ASMR_VIC-ASM_31072025.pdf',
+  'Hill 2026': 'https://doi.org/10.1038/s41372-026-02733-7', 'Ellis 1999': 'https://doi.org/10.1016/s0736-4679(99)00048-7', 'Succar 2024': 'https://doi.org/10.1097/ta.0000000000004408',
   film: 'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1',
   'Toolbox 1.1': '/toolbox/level-1-fundamentals/1.-preproduction/1.1-beyond-the-procedure',
   'Toolbox 1.3': '/toolbox/level-1-fundamentals/1.-preproduction/1.3-history-of-videorecording-in-healthcare',
@@ -337,6 +339,8 @@ export const NAMES = {
   'Paper 4': 'The guideline (2024)', 'Paper 5': 'The vocal cords (2024)', 'Paper 6': 'Leiden and Vienna together (2026)',
   'Root 2019': 'Guideline and documentation, Root (2019)',
   'den Boer 2018': 'Ethical dilemmas, den Boer (2018)', 'den Boer 2021': 'Reviewing with parents, den Boer (2021)',
+  'Weimar 2025': 'What staff in Melbourne make of it, Weimar (2025)', 'Ni 2025': 'One-to-one coaching in Melbourne, Ni (2025, conference abstract)',
+  'Hill 2026': 'Survey of units in the United States, Hill (2026)', 'Ellis 1999': 'Survey of trauma centres, Ellis (1999)', 'Succar 2024': 'Trauma video review and the law, Succar (2024)',
   units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
   'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',
   'Toolbox 3.1': 'Toolbox: making it safe', 'Toolbox 3.2': 'Toolbox: keeping it simple', 'Toolbox 3.3': 'Toolbox: starting small', 'Toolbox 5.1': 'Toolbox: asking for consent', 'Toolbox 5.3': 'Toolbox: privacy', 'Toolbox 6': 'Toolbox: recording equipment', 'Toolbox 7.2': 'Toolbox: clear audio', 'Toolbox 8.1': 'Toolbox: where the camera goes', 'Toolbox 8.2': 'Toolbox: camera settings', 'Toolbox 8.3': 'Toolbox: during the recording', 'Toolbox 9': 'Toolbox: after the recording',

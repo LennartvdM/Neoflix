@@ -149,6 +149,11 @@ So the form changed along the way. They added a closing round, in which the chai
       what: 'people working on the unit in Leiden had been to at least one session after nine months.',
       from: ['Paper 4'],
     },
+    {
+      kind: 'history', name: 'What staff in Melbourne said',
+      text: 'In Melbourne eleven doctors and eleven nurses were interviewed about the sessions there. All of them found them useful. Several said that they get to see too few resuscitations to feel competent, and that this way they see more of them.\n\nSome were afraid of being judged by their colleagues, junior nurses in particular, and hesitated to be recorded or to say something in the group. Some nurses suggested that a nurse could lead as well, since the sessions were all led by a doctor.\n\nThose who didn’t care for it may not have responded to the invitation, and the consultant who runs the sessions was one of the researchers, though not one of the interviewers.',
+      from: ['Weimar 2025'],
+    },
   ],
   'the-first-look': [
     {
@@ -200,9 +205,9 @@ So the form changed along the way. They added a closing round, in which the chai
         ['Vienna', 'The study team, on a computer with a password, and staff during a review', 'Verbal consent; at which point isn’t described'],
         ['Philadelphia, University hospital', 'Everybody who works on the unit, also on their own', 'They are informed. Consent is only needed for education elsewhere.'],
         ['Philadelphia, Children’s Hospital', 'Those who have permission from the audiovisual committee', 'Not described'],
-        ['Melbourne', 'Not described', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked. For the consultants there’s a standing consent.'],
+        ['Melbourne', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked. For the consultants there’s a standing consent.'],
       ],
-      from: ['units', 'Paper 4'],
+      from: ['units', 'Paper 4', 'Weimar 2025'],
     },
   ],
   // The toolbox's quick-start, its fourteen steps in its own four parts, in our words (the story's session made these); then what Leiden ran into.
@@ -270,6 +275,20 @@ So the form changed along the way. They added a closing round, in which the chai
       kind: 'passage',
       text: 'Also, following the observed preconditions and success factors, we recommend to focus implementation of VR on keeping it safe, small and simple.',
       who: 'The team in Leiden (VR is video review)', from: ['Paper 4'],
+    },
+    {
+      kind: 'table', name: 'What holds other units back',
+      heads: ['What is missing, or difficult', 'Mentioned by'],
+      rows: [
+        ['Support from the legal department', '8 of 9'],
+        ['The hospital’s administration', '7 of 9'],
+        ['Technology', '6 of 9'],
+        ['Cost', '5 of 9'],
+        ['Support from the staff', '4 of 9'],
+        ['Support from their own leadership', '1 of 9'],
+      ],
+      note: 'From a survey among neonatal training programmes in the United States, in 2024 and 2025. Of the 52 that answered, eight used video review. These are the nine that would like to, and can’t. Four of the eight that do work in a hospital where it was done elsewhere as well, in the trauma bay for instance, so it may be worth asking around.',
+      from: ['Hill 2026'],
     },
   ],
   'does-it-work': [
@@ -483,6 +502,11 @@ So the form changed along the way. They added a closing round, in which the chai
       text: 'With an emergency you can’t explain a recording first. The units have solved that in advance, each in a different way: Philadelphia with the consent on admission, Vienna with a form for opting out, and Melbourne with a waiver for teaching and quality. According to the toolbox the law often allows for exceptions here, but it advises asking your legal department or ethics committee, since this differs by country.',
       from: ['units', 'FAQ'],
     },
+    {
+      kind: 'text', name: 'In the United States',
+      text: 'Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five patients can opt out.',
+      from: ['Hill 2026'],
+    },
   ],
   'kept-for': [
     {
@@ -546,6 +570,12 @@ So the form changed along the way. They added a closing round, in which the chai
       ],
       note: 'The toolbox’s answer to what the dangers of video review are.',
       from: ['FAQ'],
+    },
+    {
+      kind: 'history', name: 'What is known from elsewhere',
+      text: 'For the United States, a review from 2024 found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording. That kind of protection depends on the recording being made as part of quality improvement, and it says nothing about other countries. Much of the other case law on hospital video was about recordings that had been destroyed, which is one more reason to agree beforehand on what is deleted, and when.\n\nIn Melbourne, a recording that shows a serious departure from the usual care, or a death, goes to the director of the unit first, before it’s shown in a session.',
+      note: 'Of the review we have only read the summary.',
+      from: ['Succar 2024', 'Weimar 2025'],
     },
   ],
   'two-units': [
@@ -616,6 +646,12 @@ So the form changed along the way. They added a closing round, in which the chai
         'Who parents can contact with a question afterwards.',
       ],
       from: ['FAQ', 'Toolbox 3.1'],
+    },
+    {
+      kind: 'history', name: 'How it was for parents in Leiden',
+      text: 'The researchers were present when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.\n\nMany parents said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and the team more. It mattered when it was done, and how. A copy or a still was something to keep, and a comfort, especially for those whose child had died.',
+      note: 'We have only read the summary of this study.',
+      from: ['den Boer 2021'],
     },
   ],
   'being-recorded': [
@@ -748,6 +784,16 @@ So the form changed along the way. They added a closing round, in which the chai
       note: 'What happens when somebody is worried is at [Who is in the room?](/questions/the-room)',
       from: ['film'],
     },
+    {
+      kind: 'steps', name: 'How it goes in Melbourne', steps: [
+        { title: 'Four to ten people', text: 'Doctors and nurses mostly have their own sessions, one to three times a month, because it’s hard to find a time that suits both.' },
+        { title: 'Everybody signs', text: 'That it stays confidential who was in the recording and what is said, and that everybody in it is capable and wants to do well. The chair says that again at the start.' },
+        { title: 'The recording is shown once without stopping', text: 'With the baby, the team’s hands, their voices and the monitor’s data. Faces aren’t visible.' },
+        { title: 'A pause for first impressions' },
+        { title: 'Then again, stopping often', text: 'To talk about the preparation, the communication, the decisions, and how the baby responded.' },
+      ],
+      from: ['Weimar 2025'],
+    },
   ],
   elsewhere: [
     {
@@ -851,6 +897,12 @@ So the form changed along the way. They added a closing round, in which the chai
       text: 'Den Boer et al already noticed that previous VR meetings on our department evolved into more open discussions when VR sessions were performed regularly.',
       who: 'The team in Leiden (VR is video review)', from: ['Paper 4'],
     },
+    {
+      kind: 'history', name: 'Where it stopped',
+      text: 'In a survey among 221 trauma centres in the United States, published in 1999, one in ten had recorded resuscitations and given it up. Nine out of ten of those had run into problems. A third of them mentioned a lack of support from the staff, and a quarter a lack of people to help run it. Among centres that had never done it, a third expected legal problems.\n\nOf the 52 neonatal training programmes that answered a survey in 2024 and 2025, four had used video review and no longer did. Why they stopped isn’t reported.',
+      note: 'Of the first survey we have only read the summary.',
+      from: ['Ellis 1999', 'Hill 2026'],
+    },
   ],
   'other-uses': [
     {
@@ -859,7 +911,7 @@ So the form changed along the way. They added a closing round, in which the chai
       rows: [
         ['Highlights in a course', 'A film of 45 minutes, shown on sixteen training days to an estimated 380 people', 'Melbourne'],
         ['Sessions for one group', '37 sessions for junior doctors and nine for nurses', 'Melbourne'],
-        ['One-to-one coaching', 'Ten sessions, and a study of it in 2024', 'Melbourne'],
+        ['One-to-one coaching', 'Somebody goes through their own recording with a senior doctor or a nurse educator', 'Melbourne'],
         ['A film of one skill', 'What each command during intubation asks for', 'Leiden'],
         ['Trainees who record themselves', 'For instance an elective intubation, to look at afterwards with a specialist and each other', 'Suggested in the toolbox'],
         ['Something new on the unit', 'Sessions about a new ventilator, for as long as people had questions about it', 'Leiden'],
@@ -886,6 +938,11 @@ So the form changed along the way. They added a closing round, in which the chai
         'Decide who keeps it, and [for how long](/questions/kept-for).',
       ],
       from: ['Toolbox 15', 'Toolbox 9', 'FAQ'],
+    },
+    {
+      kind: 'history', name: 'What came of the coaching in Melbourne',
+      text: 'Seven fellows and two nurses went through recordings of their own resuscitations with a coach, in fourteen sessions altogether, and were interviewed about it. They remembered more of what had happened, and got feedback on what they wanted to learn themselves. Not everybody was equally comfortable watching themselves, but all of them found that it was worth it.\n\nIt’s a small study, so far only published as a conference abstract, and it’s about what they thought of it. Whether they did anything differently afterwards wasn’t looked at.',
+      from: ['Ni 2025'],
     },
   ],
 };
