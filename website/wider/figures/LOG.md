@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 38 · The film's own picture on the screens (2026-12-28)
+
+- After the people, what they look at. On every screen there were two tubes and a pill, and on every bed a white blob; the picture everybody knows from the film is two mint gloves on blue sleeves from the corners, a child in its
+  cloth with a little hat, the colleague across, and the line of the monitor. `child.jsx` draws both, with the child's measurements from `infant` in `kit.js`. One is on every screen, bed and small card now, also in `stage.jsx` and `comes.jsx`.
+- It can still be read as small as a stamp (five in a row at Which part to show). For the parents (`watched.jsx`) only the child and the hands.
+
 ### 37 · One cast (2026-12-28)
 
 - The owner: "The 2D figures lack the charm of the film … when humans see two different character ontologies there's a small dissonance". Measured against the film's model, the sizes were within a few percent; what was

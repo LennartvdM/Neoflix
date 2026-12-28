@@ -3,6 +3,7 @@
  * in the text, and have no caption. One scene is 220 wide and stands on its floor at y = 200.
  */
 import React from 'react';
+import { Child } from './child';
 import { Head, Person, TONES } from './people';
 
 const LINE = '#8b9ac2';
@@ -45,7 +46,7 @@ const Phone = () => (
 const Row = () => (
   <Scene>
     <rect x="38" y="34" width="144" height="84" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" />
-    <ellipse cx="116" cy="80" rx="35" ry="15" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><circle cx="76" cy="77" r="13" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" />
+    <Child x={108} y={79} k={1.4} />
     <Hand x={102} y={56} as="doctor" r={9} /><Hand x={138} y={58} as="doctor" r={9} /><Hand x={118} y={101} as="nurse" r={9} />
     <g className="nfg-a-up"><path d="M176 170 V130" stroke={TONES.nurse.body} strokeWidth="10" strokeLinecap="round" /><Hand x={176} y={124} as="nurse" r={8} /></g>
     {[['doctor', 34], ['nurse', 88], ['doctor', 142], ['nurse', 196]].map(([as, x], n) => <g key={x}><path d={`M${x - 23} 214 q2 -24 23 -24 q21 0 23 24 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={170 - (n % 2) * 3} k={0.98} as={as} turned /></g>)}
@@ -181,7 +182,7 @@ const Few = () => (
 const Watch = () => (
   <Scene>
     <rect x="46" y="40" width="128" height="80" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" />
-    <ellipse cx="116" cy="84" rx="31" ry="13" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><circle cx="80" cy="81" r="12" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><Hand x={104} y={63} as="nurse" r={8} /><Hand x={130} y={65} as="doctor" r={8} />
+    <Child x={108} y={83} k={1.25} /><Hand x={104} y={63} as="nurse" r={8} /><Hand x={130} y={65} as="doctor" r={8} />
     {[['parent', 74], ['partner', 118], ['nurse', 182]].map(([as, x]) => <g key={x}><path d={`M${x - 24} 212 q2 -26 24 -26 q22 0 24 26 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={166} as={as} turned /></g>)}
   </Scene>
 );

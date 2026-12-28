@@ -3,6 +3,7 @@
  * side of the text. Blue is medical staff and green a nurse; grey is somebody of whom we don't know which.
  */
 import React from 'react';
+import { Recorded } from './child';
 import Walk from './Walk';
 import { Body } from './people';
 
@@ -63,7 +64,7 @@ function Somebody({ c, p, at, lit, k }) {
 }
 
 /** What they are there for: somebody's hands, and a baby. */
-const Screen = ({ x }) => <g transform={`translate(${x} 96)`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" /><path d="M-60 26 C-46 4 -30 2 -16 8 M60 26 C46 4 30 2 16 8" className="arms" /><circle cx="-16" cy="7" r="6" className="hands" /><circle cx="16" cy="7" r="6" className="hands" /><rect x="-20" y="12" width="40" height="15" rx="7.5" className="baby" /></g>;
+const Screen = ({ x }) => <g transform={`translate(${x} 96)`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" /><Recorded /></g>;
 const Clock = ({ is, lit }) => <g data-is={is} className={`clock${lit === is ? ' lit' : ''}`} transform="translate(502 92)"><circle r="33" className="screen" />{is === 'half' ? <path d="M0 0 V-27 A27 27 0 0 1 0 27 Z" className="half" /> : null}<path d={is === 'half' ? 'M0 0 V-21 M0 0 V21' : 'M0 0 V-21 M0 0 L13 9'} className="hands-of" /></g>;
 
 function Room({ at, lit }) {

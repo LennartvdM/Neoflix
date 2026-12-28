@@ -4,6 +4,7 @@
  * and nowhere on this walk does anybody walk, hop or wave (figures.css).
  */
 import React from 'react';
+import { Child } from './child';
 import Walk from './Walk';
 import { FRONT, Folk, Room, Screen, Set } from './props';
 
@@ -17,13 +18,13 @@ const STOPS = [
   { title: 'Before you offer it', people: [...them(), at('nurse', 'contact', 388, FRONT, { look: 260 })], still: true },
 ];
 const THINGS = ['still', 'beginning', 'copy'];
-const Still = ({ lit }) => <g data-is="still" className={`nfg-has${lit ? ' lit' : ''}`} transform="translate(259 214) rotate(-4)"><rect x="-32" y="-25" width="64" height="50" rx="4" className="paper" /><rect x="-26" y="-19" width="52" height="32" rx="2" className="box" /><ellipse cx="4" cy="-3" rx="13" ry="6" className="baby" /><circle cx="-12" cy="-3" r="5.4" className="baby" /></g>;
+const Still = ({ lit }) => <g data-is="still" className={`nfg-has${lit ? ' lit' : ''}`} transform="translate(259 214) rotate(-4)"><rect x="-32" y="-25" width="64" height="50" rx="4" className="paper" /><rect x="-26" y="-19" width="52" height="32" rx="2" className="box" /><Child y={-3} k={0.6} /></g>;
 
 function Watched({ at: n, lit }) {
   const now = STOPS[n];
   return (
     <Room title={now.title}>
-      <Set on={now.screen}><Screen y={104} /></Set>
+      <Set on={now.screen}><Screen y={104} hands /></Set>
       {[0, 1, 2].map((k) => <Folk key={k} k={k} p={now.people[k]} at={0} lit={lit} things={THINGS} />)}
       <Set on={now.still}><Still lit={lit === 'still' || lit === 'copy'} /></Set>
     </Room>

@@ -100,6 +100,7 @@ head is turned: high on the forehead, down behind the cheek, tied at the back. T
 the numbers at the top of `shape.js` follow, and nothing else.
 
 - Always take `Head`, `Person`, `Dot` or `Body` from `people.jsx`; never draw one by hand, and don't put a cap on a circle.
+- The child is `Child`, and what is on a screen is `Recorded` (`child.jsx`): the gloves from the corners, the colleague across, the line of the monitor. Without `who` it is only the child and the hands, as Leiden records them and as parents see it.
 - Hands at rest are left out (`hands` has the film's own place); give them only when they do something.
 - Nobody looks straight ahead: a ball with a cap is then only a ball. A quarter turn is best.
 - Who doesn't work on the ward has hair, no cap, and is in white (`parent`, `partner`).

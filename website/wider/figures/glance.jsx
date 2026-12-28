@@ -3,6 +3,7 @@
  * at the foot of the cards, in a row: with the names above them that is the whole comparison. 120 by 46, drawn after the words of the card and nothing else.
  */
 import React from 'react';
+import { Child } from './child';
 import { Head, Person, TONES } from './people';
 
 const L = '#8b9ac2'; const BLUE = '#5f76e6'; const TEAL = '#1f9298';
@@ -11,7 +12,7 @@ const Heads = ({ of, x = 15, y = 25, gap = 23 }) => of.map((as, n) => (as ? <Hea
 const Cam = ({ x, y = 25 }) => <g transform={`translate(${x} ${y})`}><rect x="-14" y="-10" width="28" height="20" rx="5" fill="#dbe4f6" stroke={L} strokeWidth="1.7" /><circle r="5.5" fill="#6c7aa8" /></g>;
 const Glasses = ({ x, y = 25 }) => <g transform={`translate(${x} ${y})`} {...line} stroke="#6c7aa8" strokeWidth="2"><circle cx="-9" r="7" /><circle cx="9" r="7" /><path d="M-2 -1 h4" /></g>;
 const Monitor = ({ x, y = 25 }) => <g transform={`translate(${x} ${y})`}><rect x="-17" y="-12" width="34" height="24" rx="4" fill="#26325c" /><path d="M-12 3 h6 l3 -9 l5 14 l3 -5 h7" {...line} stroke="#9fdde3" strokeWidth="2" /></g>;
-const Baby = ({ x, y = 25, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}><ellipse cx="7" rx="17" ry="8" fill="#eef3fb" stroke={L} strokeWidth="1.7" /><circle cx="-14" r="7.5" fill="#eef3fb" stroke={L} strokeWidth="1.7" /></g>;
+const Baby = ({ x, y = 25, k = 1 }) => <Child x={x + 2 * k} y={y} k={k * 0.78} />;
 const Hand = ({ x, y, as }) => <circle cx={x} cy={y} r="4.8" fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.7" />;
 const Ask = ({ x, y = 25, says = '?' }) => (
   <g transform={`translate(${x} ${y})`}><path d="M-9 -13 h18 q5 0 5 5 v9 q0 5 -5 5 h-9 l-6 6 v-6 h-3 q-5 0 -5 -5 v-9 q0 -5 5 -5 z" fill="#fff" stroke={says === '?' ? BLUE : says === 'yes' ? TEAL : L} strokeWidth="1.8" />

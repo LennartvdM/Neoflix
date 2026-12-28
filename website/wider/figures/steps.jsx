@@ -3,12 +3,13 @@
  * list was. The number stays, small. A picture shows the one thing that is done, 120 by 78.
  */
 import React from 'react';
+import { Child } from './child';
 import { Head, TONES } from './people';
 
 const L = '#8b9ac2';
 const Hand = ({ x, y, as, r = 6 }) => <circle cx={x} cy={y} r={r} fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.7" />;
 const Screen = ({ children }) => <g><rect x="24" y="5" width="72" height="42" rx="6" fill="#fff" stroke={L} strokeWidth="1.6" />{children}</g>;
-const Baby = ({ x, y, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}><ellipse cx="9" rx="17" ry="8" fill="#eef3fb" stroke={L} strokeWidth="1.5" /><circle cx="-13" r="7" fill="#eef3fb" stroke={L} strokeWidth="1.5" /></g>;
+const Baby = ({ x, y, k = 1 }) => <Child x={x + 2} y={y} k={k * 0.78} />;
 const Backs = ({ of }) => of.map(([as, x]) => <g key={x}><path d={`M${x - 14} 80 q1 -13 14 -13 q13 0 14 13 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.5" /><Head x={x} y={58} k={0.52} as={as} turned /></g>);
 const Play = ({ x, y, k = 1 }) => <path d={`M${x - 5 * k} ${y - 7 * k} l${12 * k} ${7 * k} l${-12 * k} ${7 * k} z`} fill="#5f76e6" />;
 
