@@ -731,9 +731,16 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'history', name: 'How it was for parents in Leiden',
+      tells: [
+        { at: 'Together', text: 'Researchers in Leiden were present when recordings of 31 children were watched with {them: their parents}, on twenty occasions. Afterwards they interviewed 25 of the parents, thirteen mothers and twelve fathers.' },
+        { at: 'Four of the children', text: 'Four of these children had died. Their parents were among those who watched.' },
+        { at: 'What it gave them', text: '{them: Parents} said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and {team: the team} more.' },
+        { at: 'Something to keep', text: 'A copy or {still: a still} was something to keep, and a comfort, especially for those whose child had died. It mattered when it was done, and how.\n\nThese are parents who had chosen to watch, and we don’t know whether anybody regretted it.' },
+        { at: 'And on your own ward', text: 'Before you offer it, agree on whether parents can watch, or can have {copy: a copy} as well, and on {contact: who they can call} with a question afterwards. [The staff in it](/questions/the-staffs-say) should know that parents may see it.' },
+      ],
       text: 'The researchers were present when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.\n\nParents said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and the team more. It mattered when it was done, and how. A copy or a still was something to keep, and a comfort, especially for those whose child had died.',
       note: 'These are parents who had chosen to watch. We have only read the summary of this study, and it doesn’t say whether anybody regretted it.',
-      from: ['den Boer 2021'],
+      from: ['den Boer 2021', 'FAQ', 'Toolbox 3.1'],
     },
   ],
   'being-recorded': [

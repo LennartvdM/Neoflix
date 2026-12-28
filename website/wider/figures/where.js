@@ -51,7 +51,7 @@ export const WHERE = {
     'What to ask, and why': { figure: 'asks', how: 'instead', whole: true, high: 400 },
     'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 560, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
   },
-  'the-family-sees-it': { 'How it was for parents in Leiden': beside('watch') },
+  'the-family-sees-it': { 'How it was for parents in Leiden': { figure: 'watched', how: 'instead', words: 'The same in one piece', high: 2300, holds: ['when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.'] } },
   'like-ours': {
     'Side by side': { figure: 'compare', how: 'instead', whole: true, high: 640, holds: ['Two fixed cameras, eye-tracking glasses', 'One action camera', 'Asked three times', 'Asked verbally', 'Informed, at one of the two hospitals', 'Asked before recording and before review', '28 or 45 days', 'Seven years', 'Mostly junior doctors, and nurses separately'] },
     'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },

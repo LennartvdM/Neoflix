@@ -8,7 +8,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- One page a round, whole and calm. Next: Can the family see it too? (gently: four of the children in that study had died, and nothing hops there), then What does a session look like?.
+- One page a round, whole and calm. Next: What does a session look like?, the last of the seven without a walk. Then each of the seven whole, from the answer to the sheet, as one page.
 - On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
@@ -54,6 +54,14 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 21 · How it was for parents, as a quiet walk (2026-12-28)
+
+- **Two parents and somebody of the team before a screen**, and nobody moves from the first stop to the last: no walking, no hopping, no waving. Where it says that four of the children had died nothing is pointed at and nothing
+  changes. The only thing that comes is a still they can keep. *Kept.*
+- The first version had the nurse leave at exactly that stop, across the picture. The machinery of a walk (somebody goes, somebody comes) says something of its own, and here it said the wrong thing.
+- That it's about parents who chose to watch, and that nobody knows whether anybody regretted it, is in the walk itself and not only in the note.
+
 
 ### 20 · What the units ask the family, as a walk (2026-12-28)
 

@@ -13,6 +13,7 @@ import { Discomfort, Nine } from './consent';
 import { Decide, Fields, Glance, Mark, RanInto } from './glance';
 import { HalfHour, Hours } from './hours';
 import { Asked } from './family';
+import { WatchedTogether } from './watched';
 import { FirstLook } from './first';
 import { OnTheDay } from './onday';
 import { Melbourne } from './steps';
@@ -25,4 +26,4 @@ import { Moved } from './two';
 import { Uses } from './uses';
 import { Views } from './views';
 
-export default { ...SCENES, talk: Talk, 'who-comes': WhoComes, comes: Comes, filled: Filled, afterwards: Afterwards, 'of-them': OfThem, studies: Studies, 'holds-back': HoldsBack, grew: Grew, kept: Kept, 'how-long': HowLong, 'first-look': FirstLook, 'family-asked': Asked, 'asked-thrice': AskedThrice, nine: Nine, discomfort: Discomfort, eleven: Hours, views: Views, moved: Moved, 'half-hour': HalfHour, attempt: Attempt, cords: Cords, pemba: Pemba, stopped: Stopped, 'who-sees': WhoSees, uses: Uses, glance: Glance, decide: Decide, 'ran-into': RanInto, looking: Looking, 'less-room': LessRoom, asks: Asks, need: Need, teach: Teach, ways: Ways, mark: Mark, fields: Fields, compare: Compare, 'on-the-day': OnTheDay, melbourne: Melbourne };
+export default { ...SCENES, talk: Talk, 'who-comes': WhoComes, comes: Comes, filled: Filled, afterwards: Afterwards, 'of-them': OfThem, studies: Studies, 'holds-back': HoldsBack, grew: Grew, kept: Kept, 'how-long': HowLong, 'first-look': FirstLook, 'family-asked': Asked, watched: WatchedTogether, 'asked-thrice': AskedThrice, nine: Nine, discomfort: Discomfort, eleven: Hours, views: Views, moved: Moved, 'half-hour': HalfHour, attempt: Attempt, cords: Cords, pemba: Pemba, stopped: Stopped, 'who-sees': WhoSees, uses: Uses, glance: Glance, decide: Decide, 'ran-into': RanInto, looking: Looking, 'less-room': LessRoom, asks: Asks, need: Need, teach: Teach, ways: Ways, mark: Mark, fields: Fields, compare: Compare, 'on-the-day': OnTheDay, melbourne: Melbourne };
