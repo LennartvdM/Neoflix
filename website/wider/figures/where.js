@@ -46,7 +46,7 @@ export const WHERE = {
   'the-first-look': {
     'From the recording to the session': { figure: 'first-look', how: 'instead', words: 'The five steps in short', high: 2800, holds: ['About fifteen minutes altogether, for a session of half an hour.'] },
     'Ruben looks back': talk(520),
-    'What to ask, and why': { figure: 'asks', how: 'instead', whole: true, high: 400 },
+    'Three more questions, and why': { figure: 'asks', how: 'instead', whole: true, high: 260 },
     'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 560, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
   },
   'the-family-sees-it': { 'How it was for parents in Leiden': { figure: 'watched', how: 'instead', words: 'The same in one piece', high: 2300, holds: ['when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.'] } },
@@ -92,6 +92,7 @@ export const WHERE = {
     'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 620 },
   },
   'the-staffs-say': {
+    '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 },
     'What people were hesitant about': { figure: 'worries', how: 'instead', whole: true, high: 1400, holds: ['They forgot about it once they were working.', 'Trust grew once they had sat in on a few, among nurses in particular.', 'The trainees saw it as one more chance to learn.'] },
     'Asking three times, as in Leiden': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no.'] },
     'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
@@ -113,7 +114,7 @@ export const WHERE = {
     },
     'On the day': { figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
-    '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 } },
+  },
 };
 
 /** At the foot of each unit's card, under one of the eight questions (glance.jsx). */

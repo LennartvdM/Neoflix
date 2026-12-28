@@ -39,6 +39,17 @@ export const MORE = {
       from: ['Toolbox 6'],
     },
     {
+      kind: 'list', name: 'Settings',
+      lines: [
+        '1080p if your storage allows it, and at least 720p.',
+        'Thirty frames a second, or sixty if you want to look closely at quick movements.',
+        'Zoom set beforehand and then left alone.',
+        'White balance and exposure set by hand for that room, if the camera can do that.',
+        'The microphone close to whoever speaks most.',
+      ],
+      from: ['Toolbox 8.2', 'Toolbox 7.2'],
+    },
+    {
       kind: 'table', name: 'What the units use',
       heads: ['', 'Delivery or resuscitation room', 'On the unit', 'Who can be recognised'],
       rows: [
@@ -76,17 +87,6 @@ export const MORE = {
       from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9', 'Paper 4', 'units', 'Quick-start'],
     },
     {
-      kind: 'list', name: 'Settings',
-      lines: [
-        '1080p if your storage allows it, and at least 720p.',
-        'Thirty frames a second, or sixty if you want to look closely at quick movements.',
-        'Zoom set beforehand and then left alone.',
-        'White balance and exposure set by hand for that room, if the camera can do that.',
-        'The microphone close to whoever speaks most.',
-      ],
-      from: ['Toolbox 8.2', 'Toolbox 7.2'],
-    },
-    {
       kind: 'history', name: 'What gets missed in Philadelphia',
       text: 'The biggest problem at the University hospital is an unexpected, acute resuscitation, where the beginning may be missing because nobody pressed the button in time. Now and then a recording is also stopped too early. They describe this as rare. The mobile set-up is hard to get into place quickly and doesn’t always give a good view, and the glasses take time to set up and to analyse.',
       from: ['units'],
@@ -95,11 +95,6 @@ export const MORE = {
       kind: 'history', name: 'The sound in Leiden',
       text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound. After sound was added, it turned out after a few sessions that there was too much background noise in the delivery room to judge how people communicated, so wireless microphones (Rode Wireless Go) were added. Since people can be recognised by their voices, the toolbox advises asking staff for explicit consent for the sound, and deleting it afterwards if you don’t need it.',
       from: ['Paper 4', 'Toolbox 3.3'],
-    },
-    {
-      kind: 'number', figure: '80 of 125',
-      what: 'people working on the unit in Leiden had recorded a procedure at least once after nine months.',
-      from: ['Paper 4'],
     },
   ],
   'the-room': [
@@ -210,17 +205,15 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 4', 'Paper 1', 'Toolbox 10', 'Toolbox 9', 'Toolbox 11.3'],
     },
     {
-      kind: 'table', name: 'What to ask, and why',
+      kind: 'table', name: 'Three more questions, and why',
       heads: ['', 'What it brings up'],
       rows: [
-        ['What do you remember?', 'Best asked before you press play. In the delivery room, what was written in the file afterwards turned out to differ often from what the recording showed.'],
         ['What went well?', 'Something to begin the session with.'],
         ['Did you see anything you hadn’t noticed at the time?', 'What people did without realising it, or how long something really took.'],
-        ['What was going on that we can’t see?', 'How busy it was, the time of day, what had happened just before. The group won’t know unless somebody says so.'],
         ['What would you like to ask your colleagues?', 'A question of their own, so that the session is about something they want to know. In the film, Ruben’s was about the catheter, and it led to a tip that others could use.'],
       ],
       note: 'All the questions are on [the sheet for a first look](/sheets/first-look).',
-      from: ['Toolbox 10', 'Paper 1', 'Paper 2', 'film'],
+      from: ['Toolbox 10', 'Paper 2', 'film'],
     },
     {
       kind: 'passage',
@@ -562,6 +555,11 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Toolbox 5.3'],
     },
     {
+      kind: 'number', figure: '80 of 125',
+      what: 'people working on the unit in Leiden had recorded a procedure at least once after nine months.',
+      from: ['Paper 4'],
+    },
+    {
       kind: 'history', name: 'In a team that was new to it',
       text: 'A trauma centre in the United States asked its staff what they thought of being recorded, before they began and a year later. On a scale from 1 to 5, their discomfort went from 3 to 2.\n\nThey hadn’t begun overnight. For five years it had been discussed with nurses, doctors in training, senior staff and management, in meetings large and small, to find out what people were worried about.\n\nMostly doctors answered, and hardly any nurses the first time, so it says less about them.',
       from: ['Murray 2025'],
@@ -767,13 +765,17 @@ So the sessions changed along the way. They added a closing round, in which the 
   ],
   'the-family-sees-it': [
     {
-      kind: 'table', name: 'What parents can see in Leiden',
-      heads: ['', 'Can they watch it?', 'Can they have a copy?'],
-      rows: [
-        ['The baby and the hands', 'Yes, it’s in the medical record', 'Yes, or a still from it'],
-        ['The first minutes after birth, with people recognisable', 'Yes, with the team, which also wants to hear how it was for them', 'Not described. These recordings are deleted after use.'],
+      kind: 'history', name: 'How it was for parents in Leiden',
+      tells: [
+        { at: 'Together', text: 'Researchers in Leiden were present when recordings of 31 children were watched with {them: their parents}, on twenty occasions. Afterwards they interviewed 25 of the parents, thirteen mothers and twelve fathers.' },
+        { at: 'Four of the children', text: 'Four of these children had died. Their parents were among those who watched.' },
+        { at: 'What it gave them', text: '{them: Parents} said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and {team: the team} more.' },
+        { at: 'Something to keep', text: 'A copy or {still: a still} was something to keep, and a comfort, especially for those whose child had died. It mattered when it was done, and how.\n\nThese are parents who had chosen to watch, and we don’t know whether anybody regretted it.' },
+        { at: 'And on your own ward', text: 'If you want to offer this too, decide beforehand whether parents can have {copy: a copy}, and {contact: who they can call} with a question afterwards.\n\nThe rest of what to agree on is right below this.' },
       ],
-      from: ['units'],
+      text: 'The researchers were present when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.\n\nParents said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and the team more. It mattered when it was done, and how. A copy or a still was something to keep, and a comfort, especially for those whose child had died.',
+      note: 'These are parents who had chosen to watch. We have only read the summary of this study, and it doesn’t say whether anybody regretted it.',
+      from: ['den Boer 2021', 'FAQ', 'Toolbox 3.1'],
     },
     {
       kind: 'list', name: 'To agree on before you offer it',
@@ -787,17 +789,13 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['FAQ', 'Toolbox 3.1'],
     },
     {
-      kind: 'history', name: 'How it was for parents in Leiden',
-      tells: [
-        { at: 'Together', text: 'Researchers in Leiden were present when recordings of 31 children were watched with {them: their parents}, on twenty occasions. Afterwards they interviewed 25 of the parents, thirteen mothers and twelve fathers.' },
-        { at: 'Four of the children', text: 'Four of these children had died. Their parents were among those who watched.' },
-        { at: 'What it gave them', text: '{them: Parents} said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and {team: the team} more.' },
-        { at: 'Something to keep', text: 'A copy or {still: a still} was something to keep, and a comfort, especially for those whose child had died. It mattered when it was done, and how.\n\nThese are parents who had chosen to watch, and we don’t know whether anybody regretted it.' },
-        { at: 'And on your own ward', text: 'Before you offer it, agree on whether parents can watch, or can have {copy: a copy} as well, and on {contact: who they can call} with a question afterwards. [The staff in it](/questions/the-staffs-say) should know that parents may see it.' },
+      kind: 'table', name: 'What parents can see in Leiden',
+      heads: ['', 'Can they watch it?', 'Can they have a copy?'],
+      rows: [
+        ['The baby and the hands', 'Yes, it’s in the medical record', 'Yes, or a still from it'],
+        ['The first minutes after birth, with people recognisable', 'Yes, with the team, which also wants to hear how it was for them', 'Not described. These recordings are deleted after use.'],
       ],
-      text: 'The researchers were present when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.\n\nParents said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and the team more. It mattered when it was done, and how. A copy or a still was something to keep, and a comfort, especially for those whose child had died.',
-      note: 'These are parents who had chosen to watch. We have only read the summary of this study, and it doesn’t say whether anybody regretted it.',
-      from: ['den Boer 2021', 'FAQ', 'Toolbox 3.1'],
+      from: ['units'],
     },
   ],
   'being-recorded': [

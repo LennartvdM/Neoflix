@@ -9,7 +9,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
 - All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say, the-familys-say, a-session.
-- Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). Next: all seven read from top to bottom at a reader's pace, taking out what competes.
+- Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). All seven have been read from top to bottom once (round 28). What is left: the walks themselves at a reader's pace, and the first screen of each page.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
 ## For the owner
@@ -54,6 +54,14 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 28 · Read from top to bottom (2026-12-28)
+
+No new figure; seven pages read whole, and what said something twice or stood in the wrong place is gone or moved.
+
+- **Who sees it first?** The walk and the list after it asked the same two questions in nearly the same words. The list has the three others now. Vienna's computer with a password is back in how the units arrange it.
+- **Can the family see it too?** How it was for parents comes first, then what to agree on, then what they can see: first the parents, then the arrangements. The walk's last stop no longer sums up the list right under it.
+- **What do you record?** The settings stand with the equipment, before the day itself. "80 of 125" is about staff and stands on Is your team all right with it?, where the text speaks of the other 45.
 
 ### 27 · The road of a recording (2026-12-28)
 
