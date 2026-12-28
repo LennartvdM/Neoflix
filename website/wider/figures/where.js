@@ -19,6 +19,7 @@ export const WHERE = {
     'An open ward in Sydney': { ...beside('curtain'), holds: ['with a curtain, some tape or a sign'] },
     'A protocol that was acted out first': { ...beside('acted'), holds: ['six times in all'] },
     'Where it made little difference': { ...beside('alike'), holds: ['there was no clear difference between them'] },
+    'If your patient can speak for themselves': { ...beside('patient'), holds: ['whether they can see it'] },
     'Where else it has been done': { figure: 'fields', how: 'instead', whole: true, high: 330 },
   },
   'the-room': {

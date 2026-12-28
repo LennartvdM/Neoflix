@@ -1021,6 +1021,12 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Wyer 2021'],
     },
     {
+      kind: 'history', name: 'If your patient can speak for themselves',
+      text: 'In the United States 49 people who were going to have an operation were asked what they would think of a recording being made of it. They saw what it could be good for, such as safety and training. Many things they said were about themselves, though: they wanted to be able to see the recording of their own operation, for later care, as legal evidence, or because they were curious. Some thought the team would behave better with a camera on, and others worried that it would make the team nervous.\n\nIt was about a recording that wasn’t really going to be made, in one hospital, so it says little about how many would agree.\n\nIn a review of what has been written about recording operations, the publications that go into consent all advise asking the patient. They differ about an emergency. One says that you shouldn’t record then, and two that you can, one of them as long as you ask before the recording is used for anything.\n\nSo with a planned operation or examination you can ask beforehand, when the rest is discussed as well. Expect to be asked whether they can see it, and settle that with your privacy officer first.',
+      note: 'Of the first study we have only read the summary. The last paragraph is our own suggestion.',
+      from: ['Gallant 2022', 'Walsh 2023'],
+    },
+    {
       kind: 'table', name: 'Where else it has been done',
       heads: ['', 'What they used recordings for', 'Study'],
       rows: [

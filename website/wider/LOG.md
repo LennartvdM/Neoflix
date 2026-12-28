@@ -30,6 +30,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 105 · If the patient can speak for themselves
+
+"Outside neonatology" only said that consent would be different there, and "How this works when the patient is an adult" stood under what we don't know. Looked for whether patients have been asked. **Found and kept:** 49 of them, before an
+operation (Gallant 2022, summary only), and a review of 25 publications on recording operations (Walsh 2023, in full, open licence). What they agree on, what they don't (an emergency), and what to expect: patients want to see it.
+With a scene, and found under "adult patients" and "operating room".
+
+- Not used: a review of consent forms in the United States (Habib 2025), and cameras worn on mental health wards, which are there for safety and not to learn from.
+
 ### 104 · If you're the only one so far
 
 "How do we start?" said that we don't know what to do if one is the only one who wants it, and left it there. That may be exactly who reads these pages. **Kept:** a part of its own, marked as ours: ask what holds the others back before
