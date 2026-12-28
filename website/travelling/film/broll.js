@@ -63,6 +63,9 @@ const ROOM = 0.2; // round it, in parts of its height: out of focus its edge is 
 /** Who comes back to a scene sees it again, once: so many seconds after setting off for it. */
 export const AGAIN = 2.6;
 
+/** How much of them there is to see at all: beside a page the film is too small for them (Film.jsx). */
+export const real = { k: 1 };
+
 export function broll(name, { h = 4, round = 0, solid = !round } = {}) {
   const { ratio, still, lasts } = BROLL[name];
   const uniforms = {
@@ -123,9 +126,9 @@ export function broll(name, { h = 4, round = 0, solid = !round } = {}) {
     const second = gone && !begun ? -1 : at;
     const comes = clamp(second / KEYS.comes);
     const goes = Math.min(clamp((lasts - second) / KEYS.goes), left);
-    const k = Math.min(soft(clamp(comes / 0.6)), soft(clamp(goes / 0.6)));
+    const k = Math.min(soft(clamp(comes / 0.6)), soft(clamp(goes / 0.6))) * real.k;
     const blur = Math.max(1 - soft(comes), 1 - soft(goes));
-    if (second > -4 && second < lasts && !asked) fetch_();
+    if (second > -4 && second < lasts && real.k > 0 && !asked) fetch_();
     uniforms.k.value = k;
     uniforms.blur.value = blur;
     o.material.depthWrite = solid && k >= 1 && blur < 0.4; // (once it is there, no line of what is behind it runs through it)

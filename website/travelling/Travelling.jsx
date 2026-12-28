@@ -1700,7 +1700,7 @@ export default function Travelling() {
   // While a page is open the picture stands above it or beside it (captions.js, `besidePage`), with the place's own words, where there is room. The film
   // is as large as the window all the while: it is its frame that glides there, so the camera goes from the band to the column and back by itself.
   const scene = sceneOf(s, q);
-  const beside = reading && !flow && !noFilm ? besidePage(laid ?? scene, window.innerWidth, window.innerHeight) : null;
+  const beside = reading && !flow && !noFilm ? besidePage(scene, onStory ? 0 : u, window.innerWidth, window.innerHeight, laid ?? scene) : null;
   // (And all over it: the stage has a margin round it otherwise, and that would be an edge in the picture.)
   const shownAt = beside ? Math.max(window.innerWidth / stageW, window.innerHeight / stageH) : scale;
   const inStage = (at, of, all) => (at - (all - of * shownAt) / 2) / shownAt;
@@ -1743,7 +1743,7 @@ export default function Travelling() {
       if (!all || !where) return picks(-1);
       return picks(all.findIndex(([px, py, z, w, h]) => {
         const [a, b] = [where(px - w / 2, py + h, z), where(px + w / 2, py, z)];
-        return x > a.x && x < b.x && y > a.y && y < b.y;
+        return !!a && !!b && x > a.x && x < b.x && y > a.y && y < b.y; // (nowhere yet, before its first picture)
       }));
     };
     window.addEventListener('pointermove', onPoint, { passive: true });

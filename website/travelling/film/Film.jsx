@@ -345,6 +345,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
       timeRef.current += step * flightRef.current.pace;
+      stageRef.current.clips(!bare, step);
       // A machine that cannot keep up gives something up (pace.js).
       // Before it is drawn: another size empties the canvas.
       // With a page open only a strip of it is to be seen (Travelling.jsx, `bare`). More, or another one: at once, and all of it. Less: once the page lies still.

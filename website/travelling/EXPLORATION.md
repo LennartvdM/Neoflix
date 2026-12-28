@@ -262,6 +262,22 @@ name that leads to everything is what people try anyway. **Built:** "Neoflix" op
 only the four dots are left (the questions' bar on the phone). **Tried** in both windows, at a story place and at a question, with a finger on the phone:
 it opens the contents, Back is where one was. **Kept.** On the desk the word "Contents" beside the name stays: there the door is also said.
 
+### 308. The small film is aimed (2026-12-28)
+
+**The owner:** "The small story needs to aim the camera better so it's better in frame … It's mainly the vertical positioning that's off, and indeed it varies per scene".
+
+**What it was.** One crop for all: the middle of the room, 5.6 high. But a scene is seldom that high (four people in "An idea" are 2 units, the hall of Leiden is 5), so in the band they stood low and small, and a
+column cut people in half at both sides.
+
+**Built.** `scripts/travelling-aim.mjs` plays every scene without its building and measures what of the picture is filled, and how often; who only passes by does not count. That box, per scene and for a question per unit, is `AIM`
+in `captions.js`. `besidePage` works out what is free in the strip (between the words and the way on, or between the words and the marks) and fits the box in it: large, whole, in the middle of it. While one walks on the
+strip stays as it is and the camera already aims at the next scene in it.
+
+**With it.** Columns are now only the four that are as high as they are wide (what is recorded, on film, round the table, passed on); "An idea", the room and what changed are wide and went to the band. The shots of real life do not
+come in the small film: they were a blot at its edge. What hangs from a ceiling fades out behind the words.
+
+**A scene that changes** what stands where: measure it again, and put the box in `AIM`.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
@@ -325,7 +341,7 @@ the story … they only need to not be jarring. And of course if there's an oppo
 - The page is a frame that stands still: the film, and the text with its own scroll (`Page.jsx`, `Leaf`). Where there is more, it fades into the paper.
 - Over the film (`Band`) the wheel, a swipe, and left and right on the keyboard walk on in the story. Its words change at once, the text 0.9 s after the last
   step (`FOLLOW`), with a swipe to that side. Three quick steps are three places and one text. The places that share a page change nothing below.
-- Band or column: `COLUMN` in `captions.js` names the scenes that are higher than wide (the thought cloud, the round table, the globe, the many cameras, the
+- (Since 308 other ones, and aimed by `AIM`.) Band or column: `COLUMN` in `captions.js` names the scenes that are higher than wide (the thought cloud, the round table, the globe, the many cameras, the
   lecture hall, the film on its pole); the others lie wide. The text stands left of a column. The film's canvas is all of the window now, so between the two only the
   frame of the picture glides, and the camera with it. A phone keeps the band; on its side it has the column always.
 - Hovering leans in: the picture grows 16% about the pointer and the camera steps after it a little (`LEAN`, `stage.js`). In rather than out: in the band there is

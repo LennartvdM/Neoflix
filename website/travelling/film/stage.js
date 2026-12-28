@@ -10,6 +10,7 @@
  * and nothing is ever cut.
  */
 import * as THREE from 'three';
+import { real } from './broll.js';
 import { follower, operator } from './operator.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GROUND, clamp, clay, ease, mix } from './kit.js';
@@ -210,6 +211,10 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     /** Only so much of the window is to be seen ({ x, y, w, h }, in its px), for a page lies over the rest: no more is drawn. null: all of it. */
     bares(part) {
       bare = part;
+    },
+    /** Whether the shots of real life are to be seen (broll.js), `dt` seconds on. */
+    clips(yes, dt) {
+      real.k = clamp(real.k + (yes ? 3 : -3) * dt);
     },
     /** Only another place in the window for the same picture. */
     look(at) {

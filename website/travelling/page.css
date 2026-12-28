@@ -48,6 +48,8 @@
 
 @keyframes trv-pg-said { from { opacity: 0; } }
 .trv-pg.beside .trv-pg__band { left: auto; width: var(--side); height: 100%; }
+/* (What hangs from a ceiling does not run through the words.) */
+.trv-pg.beside .trv-pg__back { background: linear-gradient(#e9f0fa 96px, rgba(233, 240, 250, 0) 190px); }
 .trv-pg.beside .trv-pg__said { left: 28px; right: 24px; top: 30px; translate: none; width: auto; }
 .trv-pg.beside .trv-pg__band em { left: 28px; right: auto; bottom: 76px; }
 .trv-pg.beside .trv-pg__marks { left: 23px; right: 0; bottom: 18px; }

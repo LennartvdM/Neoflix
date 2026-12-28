@@ -177,33 +177,67 @@ export const roomFor = (story) => (story ? { top: 70, foot: STAGE.h - 30 } : { t
 
 /**
  * While a page is open the film stands above it as a band, or beside it as a column (the owner, 2026-12-27: "maybe some scenes need more vertical
- * space and then the text block moves to the side"). These are the ones that are higher than wide: by the scene, how much of the room has to be in
- * it from side to side (`wide`, in units of the room; a whole frame is 8.7), and where the middle of that is (`x`).
+ * space and then the text block moves to the side"). These are the ones that are as high as they are wide.
  */
-export const COLUMN = {
-  offer: { wide: 5.6, x: -0.5 },
-  together: { wide: 6, x: 0 },
-  packet: { wide: 7, x: 0 },
-  recorded: { wide: 6.8, x: 0 },
-  room: { wide: 6.6, x: 0 },
-  changed: { wide: 5.2, x: 0 },
+const COLUMN = ['recorded', 'onfilm', 'together', 'packet'];
+/**
+ * What there is to see in a scene, for the small film: [left, top, right, foot] in units of the room, from the middle of its picture (a whole one is
+ * 8.7 by 5.6). The owner, 2026-12-28: "The small story needs to aim the camera better so it's better in frame … mainly the vertical positioning that's off,
+ * and indeed it varies per scene". So it is aimed at the people and the things, and not at the middle of the room: that is mostly floor and wall.
+ * Measured (scripts/travelling-aim.mjs), without who only passes by; of the office only what stands before the window. A question: by the unit.
+ */
+export const AIM = {
+  moment: [-3.4, -2.7, 3.9, 2.6],
+  beside: [-4.3, -2.7, 4.5, 2.3],
+  offer: [-3.2, 0.3, 3.8, 2.3],
+  rounds: [-4.3, -2.4, 4.3, 2.6],
+  onfilm: [-1.9, -1.9, 2, 2.2],
+  desk: [-2.4, -1, 4.3, 2.4],
+  notes: [-2.4, -1, 4.3, 2.4],
+  peer: [-4.1, -1.5, 4.3, 2.5],
+  plan: [-3.9, -2.2, 3.8, 2.5],
+  together: [-2.8, -1.9, 2.6, 2.7],
+  packet: [-3.6, -2.3, 3.1, 2.7],
+  wider: [-4.7, -2.1, 4.7, 2.5],
+  teach: [-3.2, -2, 4.3, 3.2],
+  units: [-3.7, -1.9, 3.9, 1.8],
+  fork: [-4.1, -2.5, 4.1, 2.5],
+  yours: [-4, -2.5, 4.6, 2.7],
+  recorded: [[-3.5, -3.9, 3.4, 2.7]],
+  firstlook: [[-3.6, -1.6, 3.9, 2.2], [-2.8, -1.5, 2.3, 2.3], [-3.6, -1.2, 3.8, 2.1], [-4, -1.3, 4, 1.8]],
+  room: [[-3.7, -2.8, 3.6, 2.1], [-5.2, -2.3, 5.2, 2], [-3.2, -2.5, 2.8, 2.1], [-3.6, -1.6, 3.9, 1.4]],
+  staff: [[-3.1, -1.5, 3.5, 2], [-3.2, -1.2, 4, 1.8], [-4.2, -1.1, 3.4, 1.5], [-3.2, -1.2, 3.5, 1.8]],
+  family: [[-3.2, -1.2, 4.1, 2], [-3.2, -1.2, 4.1, 2], [-3.2, -2.3, 4.1, 2], [-4.1, -1.1, 4.1, 1.8]],
+  kept: [[-4.4, -1.5, 2.4, 2.3], [-1.7, -1.8, 4.3, 1.8], [-2.5, -1.3, 3.7, 1.9], [-3.7, -1, 3.2, 1.8]],
+  shown: [[-2.9, -1.5, 3.8, 1.8], [-1.9, -2, 3, 2.6], [-3.5, -1.1, 2.9, 1.7], [-3.3, -1.8, 2.8, 2.4]],
+  changed: [[-3.7, -1.8, 3.9, 1.9], [-3.3, -1.4, 3.3, 1.2], [-3.5, -1.8, 3.5, 2], [-4.9, -1.7, 2.9, 2.1]],
+};
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const aimOf = (scene, unit) => {
+  const aim = AIM[scene] || [-4.3, -2.7, 4.3, 2.7];
+  return Array.isArray(aim[0]) ? aim[unit] || aim[0] : aim;
 };
 /**
  * Where the film and the page are in a window of `W` by `H`: `film` { x, y, tall } in px, `band` its height above the page, or `side` its width beside it.
  * A window that lies low (a phone on its side) has only room beside.
  * It is small there: the text is what one is reading, and the film says where in the story that is (the owner, 2026-12-27: "the story has to be smaller and its strook
- * has to take up less space, it's mainly cosmetic and a bookmark/index"). So a column shows less of the room to its sides than a whole picture would.
+ * has to take up less space, it's mainly cosmetic and a bookmark/index").
+ * `laid`: the scene the page is laid out for, if the film has gone on already: the strip stays as it is, and the camera aims in it.
  */
-export function besidePage(scene, W, H) {
+export function besidePage(scene, unit, W, H, laid = scene) {
   const low = H < 480 && W > H * 1.4;
-  const of = COLUMN[scene];
-  if (low || (of && W >= 820)) {
-    const { wide, x } = of || { wide: 8, x: 0 };
-    const side = Math.round(Math.max(190, Math.min(290, W * 0.21)));
-    const tall = Math.min((side / (wide * 0.74)) * 5.6, H * 0.86);
-    return { side, band: 0, film: { x: W - side / 2 - (x * tall) / 5.6, y: H * (low ? 0.52 : 0.57), tall }, middle: W - side / 2 };
-  }
-  const band = Math.round(Math.max(124, Math.min(190, H * 0.21)));
-  const x = W > 860 ? Math.min(W - band * 0.8, W / 2 + 190) : W * 0.72; // (beside what it says there)
-  return { side: 0, band, film: { x, y: band / 2 + 8, tall: Math.min(band * 0.98, W / 1.3) }, middle: x };
+  const side = low || (COLUMN.includes(laid) && W >= 820) ? Math.round(clamp(W * 0.21, 190, 290)) : 0;
+  const band = side ? 0 : Math.round(clamp(H * 0.21, 124, 190));
+  // What is free there, [left, top, right, foot]: between the words and the marks, or beside the words and the way on (page.css).
+  const edge = Math.max(20, W / 2 - 560);
+  const free = side
+    ? [W - side + 8, low ? 96 : 150, W - 8, H - (low ? 72 : 118)]
+    : W > 620 ? [edge + Math.min(W * 0.38, 360) + 8, 10, W - edge - 172, band - 11] : [W * 0.47, 9, W - 9, band - 10];
+  const [left, top, right, foot] = aimOf(scene, unit);
+  const one = Math.min((free[2] - free[0]) / (right - left), (free[3] - free[1]) / (foot - top)); // px of a unit of the room
+  return {
+    side,
+    band,
+    film: { x: (free[0] + free[2] - (left + right) * one) / 2, y: (free[1] + free[3] - (top + foot) * one) / 2, tall: one * 5.6 },
+  };
 }
