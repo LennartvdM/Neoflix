@@ -88,3 +88,15 @@ export const Speaks = () => (
     <Person x={186} y={FLOOR} k={1.25} as="doctor" look={-0.9} hands={[[-22.4, -18.7], [22.4, -18.7]]} />
   </Scene>
 );
+
+/** Somebody who would like to, at a table with two cups, and the other chair still empty. */
+export const Alone = () => (
+  <Scene>
+    <Shade x={60} /><Shade x={128} w={34} /><Shade x={184} w={26} />
+    <path d="M168 198 V162 H200 V198 M200 162 V112" fill="none" stroke={LINE} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><rect x="164" y="156" width="40" height="9" rx="4.5" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" />
+    <path d="M122 162 V198 M106 198 H138" stroke={LINE} strokeWidth="5" strokeLinecap="round" /><ellipse cx="122" cy="160" rx="34" ry="6.5" fill="#dde6f3" stroke={LINE} strokeWidth="1.6" />
+    {[106, 138].map((x) => <g key={x} transform={`translate(${x} 148)`}><path d="M-7 -6 H7 V2 Q7 8 1 8 H-1 Q-7 8 -7 2 Z M7 -4 q7 1 0 7" fill="#fff" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /></g>)}
+    <g className="nfg-a-up"><path d="M146 143 q-4 -6 0 -11 q4 -5 0 -11" transform="translate(-8 -4)" fill="none" stroke="#b9c8e4" strokeWidth="2.4" strokeLinecap="round" /></g>
+    <Person x={58} y={FLOOR} k={1.35} as="other" look={0.9} />
+  </Scene>
+);

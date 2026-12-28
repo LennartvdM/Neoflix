@@ -30,6 +30,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 104 · If you're the only one so far
+
+"How do we start?" said that we don't know what to do if one is the only one who wants it, and left it there. That may be exactly who reads these pages. **Kept:** a part of its own, marked as ours: ask what holds the others back before
+explaining again, one doesn't need the whole ward, and leave it for a while if it stays no. What isn't known now says what it is: nobody has described how that goes. With a scene (`Alone`), a place in what there is to use, and
+"my colleagues are not interested" finds it.
+
 ### 103 · The other seven on a phone
 
 The rest of the thirteen at 384 wide: nothing cut off, nothing too wide, the walks with their picture on top and the text under it. Nothing to change. The illustration session's drawing of a first session this week is in, and the

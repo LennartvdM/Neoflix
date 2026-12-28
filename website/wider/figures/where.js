@@ -39,6 +39,7 @@ export const WHERE = {
     },
   },
   'how-to-begin': {
+    'If you’re the only one so far': beside('alone'),
     'Step by step': { figure: 'begins', how: 'instead', words: 'All of it in a list', high: 4200 },
     'What Leiden ran into': { figure: 'ran-into', how: 'instead', whole: true, high: 400 },
     'Who you need': { figure: 'need', how: 'instead', whole: true, high: 420, holds: ['Five people, whom the toolbox introduces by name', 'Five trained chairs, doctors and nurses, who take turns', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety'] },
