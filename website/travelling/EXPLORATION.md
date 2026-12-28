@@ -334,6 +334,12 @@ children in front, balloon and all. The ride itself is as short as the others no
 **Measured** (`travelling-clips.mjs`, which takes `scene@s~` for a ride now) in 28 places and units, twice each: the wheels went through who stood along the wall and through each other, so nobody stands there then and they are further apart. Not in the
 office, the theatre, "Who sees it first?" and "The family sees it": there is somebody or something in the way; and not where one wouldn't see them (`HURRY.clear`, `stage.js`). **Kept.**
 
+### 315. The recording gives, and the lock doesn't (2026-12-28)
+
+Expected: the recording is in nearly every scene and the largest thing in it, and it was the one thing that did nothing when it was pointed at. Now it goes askew for a moment, as if one had touched its corner, and whoever stands near looks (`hangs`,
+`notice.js`; it isn't in a scene's group, so the stage hands it over). The same for the calendars, for what somebody says, and for Leiden's cabinet, that is too heavy to do much. And Vienna's lock rattles, and stays shut: the one of these that says what the scene says.
+**Seen** in six scenes; with a thing in front of it (a head, a sheet) that one is meant, as before. **Kept.** Next: a scene that answers with its subject, like the lock, is worth more than another thing that gives.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

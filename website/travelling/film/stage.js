@@ -26,7 +26,7 @@ import { gloves } from './hands.js';
 import { hazed } from './haze.js';
 import { headcam } from './headcam.js';
 import { softens } from './soften.js';
-import { makeNotice } from './notice.js';
+import { gives, makeNotice } from './notice.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
@@ -122,7 +122,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const camera = new THREE.PerspectiveCamera(CAMERA_HOME.fov, 1.6, 0.1, 80);
   const hero = makeHero();
   hero.name = 'recording';
-  scene.add(hero);
+  scene.add(gives(hero, 'hangs'));
   const stand = makeStand();
   const blind = makeBlind();
   stand.name = blind.name = 'its own'; // (for scripts/travelling-flow.mjs: what hangs on the recording is not in its way)
@@ -636,7 +636,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
-      notice.on(s.group, point && !whole && !s.picks && api.arrived(t) ? point : null, t, seen);
+      notice.on(s.group, point && !whole && !s.picks && api.arrived(t) ? point : null, t, seen, [hero]);
       // Every other frame; and not in the one that has the picture in the picture to draw as well, or one would take twice as long as the next.
       if (!key.shadow.autoUpdate) {
         const { films } = renderer;

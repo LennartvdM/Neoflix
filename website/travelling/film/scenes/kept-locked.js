@@ -20,6 +20,7 @@ import { BOX } from '../hero.js';
 import { hold, poses } from '../acting.js';
 import { improv, whole } from '../improv.js';
 import { life, onFoot } from '../life.js';
+import { gives } from '../notice.js';
 import { chat } from './asks.js';
 
 export const PAD = { x: 2.75, z: 0.95, ry: -0.12 };
@@ -70,7 +71,7 @@ export function locked(group) {
   pad.add(top, pole, foot);
 
   // The lock: its bow goes up when it opens.
-  const lock = new THREE.Group();
+  const lock = gives(new THREE.Group(), 'rattles', { foot: 0.4 }); // (it hangs by its bow)
   const bow = mesh(new THREE.TorusGeometry(0.17, 0.048, 14, 30, Math.PI), clay('#ffffff'));
   const legs = [-1, 1].map((side) => { const o = mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.18, 14), clay('#ffffff')); o.position.set(side * 0.17, -0.09, 0); return o; });
   const arch = new THREE.Group();

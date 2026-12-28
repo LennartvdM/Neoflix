@@ -13,7 +13,7 @@
  *
  *   const notice = makeNotice(camera)
  *   notice.off()                    before the scene puts everybody where they are
- *   notice.on(group, point, t, view)      after it, and after the camera: `point` [x, y] in pixels of the canvas; null: nobody; `view` { w, h, tall } of the picture
+ *   notice.on(group, point, t, view, more)      after it, and after the camera; `more`: things that aren't in `group`: `point` [x, y] in pixels of the canvas; null: nobody; `view` { w, h, tall } of the picture
  */
 import * as THREE from 'three';
 import { HEAD, clamp, ease } from './kit.js';
@@ -30,12 +30,15 @@ const GIVES = {
   puffs: { puff: 0.07 }, // a thought
   rocks: { roll: 0.05, nod: 0.03 }, // what stands on a foot
   sways: { roll: 0.09 }, // what grows
+  hangs: { roll: 0.04, nod: 0.04 }, // the recording: as if one had touched its corner
+  rattles: { roll: 0.32, stiff: 24 }, // a lock, that stays shut
+  stands: { roll: 0.014, nod: 0.012 }, // a cabinet
   hums: { puff: 0.018, roll: 0.012 }, // a machine
   spins: { turns: 1, secs: 2.4 }, // a globe
 };
 const PUSH = { stiff: 15, rests: 0.22, secs: 1.6 }; // rad/s; how soon it is spent (1: at once); and by then it is still
 /** How far out it is, `s` seconds after the push: -1..1. */
-const pushed = (s) => (s < 0 || s > PUSH.secs ? 0 : Math.exp(-PUSH.rests * PUSH.stiff * s) * Math.sin(PUSH.stiff * s) * (1 - s / PUSH.secs));
+const pushed = (s, stiff = PUSH.stiff) => (s < 0 || s > PUSH.secs ? 0 : Math.exp(-PUSH.rests * PUSH.stiff * s) * Math.sin(stiff * s) * (1 - s / PUSH.secs));
 /** Once round, and a little too far. */
 const round = (k) => 1 + 1.9 * (k - 1) ** 3 + 0.9 * (k - 1) ** 2;
 export function gives(o, how, { foot = 0 } = {}) {
@@ -103,12 +106,12 @@ export function makeNotice(camera) {
     if (on && on !== touched && !pushes.has(on)) pushes.set(on, { since: t, side });
     touched = on;
     for (const [o, { since, side: way }] of pushes) {
-      const { roll = 0, nod = 0, puff = 0, turns = 0, secs = PUSH.secs, foot } = o.userData.gives;
+      const { roll = 0, nod = 0, puff = 0, turns = 0, secs = PUSH.secs, stiff, foot } = o.userData.gives;
       if (t < since || t - since > secs) {
         pushes.delete(o);
         continue;
       }
-      const k = pushed(t - since);
+      const k = pushed(t - since, stiff);
       moved.push({ o, p: o.position.clone(), r: o.rotation.clone(), s: o.scale.clone() });
       // Its foot stays where it is.
       o.position.x += foot * Math.sin(roll * way * k) * o.scale.y;
@@ -153,7 +156,7 @@ export function makeNotice(camera) {
         o.scale.copy(s);
       }
     },
-    on(group, point, t, view) {
+    on(group, point, t, view, more = []) {
       const step = was == null ? 0 : clamp(t - was, 0, 0.1);
       was = t;
       if (!point && !known.size && !pushes.size && !boards.some((o) => o.userData.writes.busy())) {
@@ -162,7 +165,7 @@ export function makeNotice(camera) {
       }
       if (group !== foundIn || t - foundAt > 1 || t < foundAt) {
         found = [];
-        things = [];
+        things = [...more];
         boards = [];
         group.traverse((o) => {
           if (o.name === 'person' && o.parts?.upper) found.push(o);
