@@ -10,14 +10,22 @@ const LINE = '#1f9298';
 /** What is on a screen has its real colours, as in the film (travelling/film/FOOTAGE.md); a child in a room, and what somebody only thinks of, is as pale as all the rest. */
 const PALE = { cloth: '#c4ebee', skin: '#fbfdff', hat: '#8fdbe0', line: LINE, sleeve: '#8296f0', cuff: '#74cdd4', glove: '#97e0e5', sleeves: '#5f76e6', gloves: LINE };
 const FILM = { cloth: real('towel'), skin: real('baby'), hat: real('hat'), line: edge('hat', 0.6), sleeve: real('doctor'), cuff: edge('gloves', 0.86), glove: real('gloves'), sleeves: edge('doctor'), gloves: edge('gloves') };
-/** On its back, its head to the left, its middle at (x, y): 61 long and 22 high beside somebody of 75. */
+/**
+ * On its back, its head to the left, its middle at (x, y) and lying on y + 11.2: 68 long beside somebody of 75. As in the film since 2026-12-28 (the owner: "I like the swaddled one"): a head as large
+ * for its body as everybody's, a little hat with a turned-up edge and one round knot, the face free and empty, and a cloth that tapers to the feet, with one seam across from the shoulder.
+ */
+const CLOTH = 'M-10 -8.6 C-2 -13.4 12 -11.4 24 -5.4 C30.4 -2.2 33.4 1.4 33 5.4 C32.6 9.2 29.6 11.2 25.6 11.2 H-6 C-14 11.2 -16 -5 -10 -8.6 Z';
+const EDGE = 'M-25 -15.6 C-28.4 -5.6 -24.6 6 -15.4 9.8'; // of the hat: turned up, so it is a band
 export const Child = ({ x = 0, y = 0, k = 1, film, c = film ? FILM : PALE }) => (
-  <g transform={`translate(${x} ${y}) scale(${k})`} stroke={c.line} strokeWidth="1.4" strokeLinejoin="round">
-    <rect x="-16.5" y="-11.2" width="46" height="22.4" rx="11.2" fill={c.cloth} />
-    <path d="M29.4 2 C28.4 8 24 11.2 18.3 11.2 H-5.3 C10 10.4 22 8 29.4 2 Z" fill={c.line} opacity="0.2" stroke="none" />
-    <circle cx="-21.4" cy="-0.6" r="10.1" fill={c.skin} />
-    <path d="M-23.2 -10.9 A10.5 10.5 0 0 0 -23.2 9.7 Q-19.4 -0.6 -23.2 -10.9 Z" fill={c.hat} />
-    <ellipse cx="4" cy="-6.6" rx="12" ry="1.9" fill="#fff" opacity="0.6" stroke="none" />
+  <g transform={`translate(${x} ${y}) scale(${k})`} stroke={c.line} strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
+    <path d={CLOTH} fill={c.cloth} />
+    <path d="M33 5.4 C32.6 9.2 29.6 11.2 25.6 11.2 H-6 C10 11 24 9.6 33 5.4 Z" fill={c.line} opacity="0.2" stroke="none" />
+    <path d="M1 -11 C3 -2 13 4.6 31.6 5" fill="none" opacity="0.7" />
+    <circle cx="-35.2" cy="-1.4" r="3.6" fill={c.hat} />
+    <circle cx="-19.4" cy="-3.2" r="14.4" fill={c.skin} />
+    <path d="M-25.4 -16.3 A14.4 14.4 0 0 0 -14.6 10.4 C-24.6 6 -28.4 -5.6 -25.4 -16.3 Z" fill={c.hat} />
+    <path d={EDGE} fill="none" strokeWidth="6.4" /><path d={EDGE} fill="none" stroke={c.hat} strokeWidth="3.8" /><path d={EDGE} fill="none" stroke="#fff" strokeWidth="3.8" opacity="0.42" />
+    <ellipse cx="12" cy="-6.4" rx="7.6" ry="1.5" transform="rotate(18 12 -6.4)" fill="#fff" opacity="0.5" stroke="none" />
   </g>
 );
 

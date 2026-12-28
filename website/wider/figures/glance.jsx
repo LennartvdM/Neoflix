@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import { real } from '../../travelling/film/palette.js';
-import { Recorded } from './child';
+import { Child, Recorded } from './child';
 import { Head, Person } from './people';
 
 const L = '#8b9ac2'; const BLUE = '#5f76e6'; const TEAL = '#1f9298';
@@ -118,7 +118,7 @@ const FIELDS = {
   'Trauma: the pace': <Icon><circle cx="45" cy="36" r="22" fill="#fff" stroke={L} strokeWidth="2.2" /><path d="M39 8 h12 M45 8 v6 M62 17 l4 4" {...line} stroke={L} strokeWidth="3" /><path d="M45 36 V20 A16 16 0 0 1 59 44 Z" fill="#c6cffa" /><path d="M45 36 V21" {...line} stroke={BLUE} strokeWidth="3" /></Icon>,
   'Trauma: leadership': <Icon><Person x={45} y={62} k={0.7} as="guide" hands={[[-22.4, -18.7], [26, -36]]} /><Person x={17} y={62} k={0.5} as="doctor" look={0.8} hands={[]} /><Person x={74} y={62} k={0.5} as="nurse" look={-0.8} hands={[]} /></Icon>,
   'Intensive care': <Icon>{[[10, 8], [50, 8], [10, 38], [50, 38]].map(([x, y]) => <g key={`${x}${y}`}><rect x={x} y={y} width="30" height="18" rx="4" fill="#fff" stroke={L} strokeWidth="1.8" /><rect x={x + 3} y={y + 4} width="7" height="10" rx="2" fill="#c3cfe8" /></g>)}<path d="M4 32 H86" {...line} stroke={BLUE} strokeWidth="2.2" strokeDasharray="1 6" /></Icon>,
-  'Caesarean section': <Icon><Person x={45} y={64} k={0.8} as="partner" hands={[]} /><ellipse cx="50" cy="50" rx="14" ry="7" fill="#fff" stroke={L} strokeWidth="1.8" /><circle cx="36" cy="46" r="7" fill="#fff" stroke={L} strokeWidth="1.8" /><circle cx="58" cy="54" r="5" fill="#fbfcff" stroke={L} strokeWidth="1.8" /></Icon>,
+  'Caesarean section': <Icon><Person x={45} y={64} k={0.8} as="partner" hands={[]} /><Child x={46} y={49} k={0.6} /><circle cx="58" cy="54" r="5" fill="#fbfcff" stroke={L} strokeWidth="1.8" /></Icon>,
   Endoscopy: <Icon><rect x="24" y="5" width="42" height="54" rx="5" fill="#fff" stroke={L} strokeWidth="2" />{[18, 32, 46].map((y) => <g key={y}><path d={`M31 ${y} l3 3 l6 -6`} {...line} stroke={TEAL} strokeWidth="2.4" /><path d={`M45 ${y} h14`} {...line} stroke="#b9c8e4" strokeWidth="3" /></g>)}</Icon>,
   'Emergency department': <Icon><path d="M4 38 H24 l6 -8 l8 24 l10 -42 l9 32 l5 -6 H86" {...line} stroke={BLUE} strokeWidth="3" /></Icon>,
 };
