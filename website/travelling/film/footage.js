@@ -23,9 +23,14 @@ export { real };
 const face = (tone) => `#${new THREE.Color(tone).lerp(new THREE.Color('#ffffff'), 0.72).getHexString()}`; // (`person`, kit.js)
 const who = (tone, name, skin = `${name}Skin`) => ({ [tone]: name, [face(tone)]: skin });
 
+/**
+ * Who has which skin (the owner, 2026-12-28): this is Leiden, so by and large it is as among the Dutch: most are white, a few are not. The colleague in plum ('#93a5cf': one of two who confer in the corridor,
+ * and at the monitor in `recorded`) is black, wherever they are; the learner and one visitor are a shade darker than the rest. Never the janitor: who comes for the first time doesn't know
+ * that it might have been anybody. The same goes for whoever is pushed aside, or made fun of. So a skin belongs to a person here, not to a colour of clothes: look who wears it before one is changed.
+ */
 /** The pale colour of somebody or something → what it is. People first: a few of theirs are also the colour of a thing (`THINGS`). */
 export const PEOPLE = {
-  ...who(ROLE.doctor, 'doctor'), ...who(ROLE.nurse, 'nurse'), ...who(ROLE.guide, 'guide'), ...who('#93a5cf', 'guide'), ...who(ROLE.other, 'other'), ...who('#a5b4f5', 'learner'), ...who('#f1f4fb', 'family'), ...who(ROLE.family, 'family'),
+  ...who(ROLE.doctor, 'doctor'), ...who(ROLE.nurse, 'nurse'), ...who(ROLE.guide, 'guide'), ...who('#93a5cf', 'guide', 'colleagueSkin'), ...who(ROLE.other, 'other'), ...who('#a5b4f5', 'learner'), ...who('#f1f4fb', 'family'), ...who(ROLE.family, 'family'),
   [HAIR.dark]: 'dark', [HAIR.fair]: 'fair', [HAIR.grey]: 'grey', '#a4dce6': 'mask', '#86d6e0': 'gloves',
   '#ffffff': 'white', [INK.mint]: 'straw', [INK.indigo]: 'ink',
 };
@@ -36,7 +41,7 @@ export const THINGS = {
 /** Who walks about in a corridor (passers.js): their own clothes, and what they have with them. */
 export const PASSERS = {
   ...PEOPLE, [INK.slate]: 'iron', '#c5d2ea': 'steel', '#8ea0ee': 'berry', '#c8d3fb': 'straw', '#7f95f2': 'berry', '#5f74cf': 'iron', '#7f93c9': 'shade',
-  ...who('#b7b2f3', 'straw', 'otherSkin'), ...who('#a7b4ea', 'leaf', 'learnerSkin'), ...who('#dcebf6', 'gown', 'otherSkin'), ...who('#cfe6ee', 'berry', 'familySkin'), ...who('#6e80bd', 'low', 'guideSkin'),
+  ...who('#b7b2f3', 'straw', 'otherSkin'), ...who('#a7b4ea', 'leaf', 'learnerSkin'), ...who('#dcebf6', 'gown', 'otherSkin'), ...who('#cfe6ee', 'berry', 'familySkin'), ...who('#6e80bd', 'low', 'familySkin'),
   '#eeedfc': 'otherSkin', '#e9eef8': 'familySkin', '#f9fafd': 'white', '#eef3fd': 'paper', '#a9bbdf': 'wood', '#e4ebfb': 'straw', '#b3cbee': 'ceiling', '#e9f7fa': 'daylight', '#c3cdfb': 'straw', '#dfe7fb': 'berry', '#aebcf0': 'wood', '#f7f9fd': 'familySkin', '#b9c8f6': 'towel',
 };
 
@@ -119,7 +124,7 @@ export function develops(root, table, { skip = () => false } = {}) {
  * `air`: what is behind everything there, if not the haze of a room. `power`: `DEEP`, or as strong as they are (what the cameras of `recorded` see has a strong light of its own: more, and the towel lay in the dark).
  */
 /** How strong each light is in the room of the recording, times what it is for a thought: less from all round, more from one side. So a thing has a dark side, and is really there. */
-export const DEEP = { sky: 0.78, key: 1.36, fill: 0.75, round: 0.8 };
+export const DEEP = { sky: 0.92, key: 1.36, fill: 0.75, round: 0.8 };
 /** The line round somebody: how light, of what they wear, and how much colour (outline.js has 0.82 and 0.42, for pale clothes: round real ones that shone). */
 const LINED = [0.55, 0.24];
 export function daylit(scene, { sky, key, fill }, { air = 'air', power = { sky: 1, key: 1, fill: 1, round: 1 } } = {}) {

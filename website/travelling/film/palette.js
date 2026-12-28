@@ -14,13 +14,14 @@ export const REAL = {
   other: ['#b9c2cf', '#a8b7bd', '#93a9ad'],
   guide: ['#8f8fb4', '#7b6f9e', '#69528c'],
   learner: ['#a3a9dc', '#8c8fc9', '#7a74b8'],
-  family: ['#efe3d6', '#e2b184', '#d08a4e'],
-  doctorSkin: ['#f3dccb', '#ecbf9d', '#e0a077'],
-  nurseSkin: ['#e6cbb4', '#bf8b69', '#a96a42'],
-  otherSkin: ['#f6e3d6', '#f2cdb0', '#eab38f'],
-  guideSkin: ['#cfb09b', '#98674a', '#74462d'],
-  learnerSkin: ['#eed3bd', '#dba981', '#c5895a'],
-  familySkin: ['#f3dac8', '#e9b592', '#db9468'],
+  family: ['#efe5dc', '#dcc0a6', '#cda582'],
+  doctorSkin: ['#f7e4d8', '#f4d3bf', '#efc1a5'],
+  nurseSkin: ['#f9e8df', '#f7dccd', '#f3ccb8'],
+  otherSkin: ['#f7e5da', '#f5d6c1', '#f0c5a9'],
+  guideSkin: ['#f6e2d4', '#f1cfb8', '#eabd9e'],
+  colleagueSkin: ['#a5836f', '#7d5441', '#643e2d'], // one of them, and always the same one (footage.js)
+  learnerSkin: ['#eed6c4', '#dfb394', '#cf9c78'],
+  familySkin: ['#f6e1d3', '#f1ccb3', '#eab797'],
   dark: ['#6d5a5c', '#5b4038', '#4a2d22'],
   fair: ['#a08a76', '#80583c', '#6d4325'],
   grey: ['#c4c0bb', '#b9b0a6', '#aba094'],
@@ -34,18 +35,18 @@ export const REAL = {
   hat: ['#a3c9b6', '#79b295', '#549a78'],
   heart: ['#fbe0a8', '#ffcf7a', '#ffba45'],
   // ── the room ──
-  wall: ['#e2dcd6', '#e6d0ae', '#e8b77c'],
-  low: ['#bdc0b8', '#93a487', '#718a62'],
-  floor: ['#c9b9ac', '#ab815f', '#9f6136'],
-  floorLit: ['#ddd0c6', '#cda681', '#c07c4e'], // where the floor is only what is behind everybody: no light of its own falls on it
-  under: ['#f1ebe4', '#f7e8d3', '#f5dfbf'], // under words that stand in it: its floor, much lighter
-  ceiling: ['#ece6de', '#f3dfbf', '#efcd9c'],
-  white: ['#faf7f2', '#fdf3e2', '#fce9cb'],
-  sheet: ['#f1ece4', '#f8ead0', '#f5ddb4'],
+  wall: ['#e0dae2', '#cfc2d3', '#bba7c3'],
+  low: ['#b5abbb', '#8c7896', '#6f5780'],
+  floor: ['#c6b1a8', '#a87d66', '#965c42'],
+  floorLit: ['#d9cbc8', '#c39c89', '#b07a62'], // where the floor is only what is behind everybody: no light of its own falls on it
+  under: ['#f5f1f5', '#f6eef3', '#f2e4ec'], // under words that stand in it: its floor, much lighter
+  ceiling: ['#ebe6ec', '#e5dce8', '#dacbe0'],
+  white: ['#faf8f6', '#fcf6ef', '#faeee1'],
+  sheet: ['#f2ede8', '#f8eee0', '#f5e4cd'],
   wood: ['#c8a98e', '#b57a49', '#9a5a2a'],
-  deepWood: ['#b0917a', '#965f38', '#7b431c'],
-  steel: ['#c3bdb6', '#b8a996', '#a99178'],
-  iron: ['#8b7f7c', '#75615a', '#60473c'],
+  deepWood: ['#ab8f80', '#875a43', '#6e4029'],
+  steel: ['#c1bbc4', '#b1a6b6', '#9d8da6'],
+  iron: ['#857c89', '#695b72', '#554361'],
   daylight: ['#f1ebe0', '#f4e7d0', '#f7dcae'],
   lamp: ['#fff6e6', '#ffefcd', '#ffe5b0'],
   sign: ['#f3d49b', '#ffc868', '#ffb537'],
@@ -58,14 +59,14 @@ export const REAL = {
   ink: ['#6b6580', '#54496b', '#463a5e'],
   rec: ['#e58a80', '#ee6a5a', '#f04a36'], // the light that says so
   screen: ['#557079', '#35535a', '#23424a'],
-  shade: ['#8f7f86', '#7a5a52', '#6a4334'],
+  shade: ['#8a7d92', '#675570', '#533e5f'],
   // ── the light ──
-  sun: ['#fff6ea', '#ffe9c8', '#ffdca8'],
-  sky: ['#f6f3f2', '#fdeedd', '#ffe6c8'],
-  ground: ['#bdb1ae', '#a88572', '#96684e'],
-  cool: ['#dfe6f5', '#d3dcf2', '#c6d2ee'], // from the other side: what is warm is only warm beside something that is not
-  air: ['#ece6e0', '#f3dfc4', '#efcfa4'], // what is far off
-  line: ['#5b4a63', '#5a3a40', '#4c2a26'], // round things
+  sun: ['#fff8ef', '#fff0dc', '#ffe6c4'],
+  sky: ['#f6f4f8', '#f5edf5', '#f1e2f0'],
+  ground: ['#d3bfba', '#cfa898', '#bd8d78'], // what the brown floor gives back: with purple from below a face in the shade was grey
+  cool: ['#dad9f2', '#c6c0e9', '#b0a5df'], // from the other side: what is warm is only warm beside something that is not
+  air: ['#e8e3ea', '#dbcfdf', '#cab7d2'], // what is far off
+  line: ['#574a66', '#4d3a5c', '#40294f'], // round things
 };
 export const real = (name) => REAL[name][DEGREE];
 /** The line round it, where it is drawn flat (wider/figures): its own colour, a good deal deeper. */
