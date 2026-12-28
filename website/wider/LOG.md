@@ -31,6 +31,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 73 · A hospital that isn't academic
+
+Expected: nothing, for "How a small hospital does this". Found a district hospital on Pemba (Holm-Hansen 2022, read in full), and what people in Toronto wanted to know before it began
+(Dainty 2021, summary only). **Kept** both. Pemba isn't small (5,000 births a year), it has hardly any means, so that is what the part is called; and it was research, without sessions, which it says.
+The camera that switches itself on was left behind with the old toolbox because "no unit uses it". Somebody does, then, where there is nobody to press a button.
+Looked for costs as well: nothing with a figure for recording care on a ward.
+
 ### 72 · Shorter names for the parts
 
 "On this page" stands beside the text now (the story's session), in a narrow column. Seventeen names were longer than 32 characters; sixteen are shorter. **Kept.** The first try shortened

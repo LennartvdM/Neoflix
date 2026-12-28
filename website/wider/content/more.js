@@ -481,6 +481,12 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Murray 2025'],
     },
     {
+      kind: 'list', name: 'What people asked in Toronto',
+      lines: ['What does it mean for my own privacy?', 'How can we film vulnerable patients who haven’t agreed to it?', 'What are the recordings going to be used for?', 'How does it actually work? Hardly anybody knew, although there had been several presentations.'],
+      note: 'Put as questions by us, after interviews with 35 people at a trauma centre in Toronto, just before it began there. On the whole they were in favour. We have only read the summary.',
+      from: ['Dainty 2021'],
+    },
+    {
       kind: 'list', name: 'If somebody says no',
       lines: [
         'It has no consequences for them.',
@@ -755,6 +761,11 @@ So the form changed along the way. They added a closing round, in which the chai
       ],
       note: 'In short, so without the exceptions. Those are on the pages about [the cameras](/questions/what-is-recorded), [the staff](/questions/the-staffs-say), [the family](/questions/the-familys-say) and [how long it’s kept](/questions/kept-for).',
       from: ['units', 'Paper 6'],
+    },
+    {
+      kind: 'history', name: 'With hardly any means',
+      text: 'A district hospital on Pemba, an island of Tanzania, with some 5,000 births a year, tried recording for two months in 2019. It had a camera over the resuscitation table that switched itself on when something moved. It ran on power banks, because the electricity wasn’t reliable, and a shield round it showed everybody that only the baby and the hands were in the picture.\n\nOf the 139 mothers who had agreed to it, 126 were comfortable with it, and of the 26 staff 24. More than a third of the women couldn’t be asked, because they were in too much pain, came in late or had an emergency.\n\nThis was research. The recordings were scored against the guideline, and the paper doesn’t say whether the staff looked at them together.',
+      from: ['Holm-Hansen 2022'],
     },
   ],
   'a-session': [
