@@ -3,8 +3,9 @@
  * at the foot of the cards, in a row: with the names above them that is the whole comparison. 120 by 46, drawn after the words of the card and nothing else.
  */
 import React from 'react';
-import { Child } from './child';
-import { Head, Person, TONES } from './people';
+import { real } from '../../travelling/film/palette.js';
+import { Recorded } from './child';
+import { Head, Person } from './people';
 
 const L = '#8b9ac2'; const BLUE = '#5f76e6'; const TEAL = '#1f9298';
 const line = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
@@ -12,8 +13,6 @@ const Heads = ({ of, x = 15, y = 25, gap = 23 }) => of.map((as, n) => (as ? <Hea
 const Cam = ({ x, y = 25 }) => <g transform={`translate(${x} ${y})`}><rect x="-14" y="-10" width="28" height="20" rx="5" fill="#dbe4f6" stroke={L} strokeWidth="1.7" /><circle r="5.5" fill="#6c7aa8" /></g>;
 const Glasses = ({ x, y = 25 }) => <g transform={`translate(${x} ${y})`} {...line} stroke="#6c7aa8" strokeWidth="2"><circle cx="-9" r="7" /><circle cx="9" r="7" /><path d="M-2 -1 h4" /></g>;
 const Monitor = ({ x, y = 25 }) => <g transform={`translate(${x} ${y})`}><rect x="-17" y="-12" width="34" height="24" rx="4" fill="#26325c" /><path d="M-12 3 h6 l3 -9 l5 14 l3 -5 h7" {...line} stroke="#9fdde3" strokeWidth="2" /></g>;
-const Baby = ({ x, y = 25, k = 1 }) => <Child x={x + 2 * k} y={y} k={k * 0.78} />;
-const Hand = ({ x, y, as }) => <circle cx={x} cy={y} r="4.8" fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.7" />;
 const Ask = ({ x, y = 25, says = '?' }) => (
   <g transform={`translate(${x} ${y})`}><path d="M-9 -13 h18 q5 0 5 5 v9 q0 5 -5 5 h-9 l-6 6 v-6 h-3 q-5 0 -5 -5 v-9 q0 -5 5 -5 z" fill="#fff" stroke={says === '?' ? BLUE : says === 'yes' ? TEAL : L} strokeWidth="1.8" />
     {says === '?' ? <><path d="M-3 -6 q0.5 -3 3.5 -3 q3 0 3 2.6 q0 1.7 -3 3" {...line} stroke="#1c1c6e" strokeWidth="1.9" /><circle cx="0.4" cy="1.8" r="1.2" fill="#1c1c6e" /></> : says === 'yes' ? <path d="M-5 -3 l4 4 l7 -8" {...line} stroke={TEAL} strokeWidth="2.4" /> : <path d="M-7 -6 h14 M-7 -1 h9" {...line} stroke={L} strokeWidth="2.2" />}
@@ -26,12 +25,14 @@ const Laptop = ({ x, y = 25 }) => <g transform={`translate(${x} ${y})`}><rect x=
 /** How long: one scale for the four, seven years is the whole of it. */
 const Kept = ({ share }) => <><rect x="2" y="19" width="116" height="12" rx="4" fill="#e8edf8" />{share ? <rect x="2" y="19" width={Math.max(3, 116 * share)} height="12" rx="3" fill={BLUE} /> : null}</>;
 const Screen = ({ x, y = 23, children, off }) => <g transform={`translate(${x} ${y})`}><rect x="-26" y="-17" width="52" height="34" rx="5" fill="#fff" stroke={L} strokeWidth="1.7" strokeDasharray={off ? '3 4' : undefined} />{children}</g>;
+/** The same with a recording on it, in its colours (travelling/film/FOOTAGE.md); `play`: it can be played. */
+const Film = ({ x, y = 25, who = false, play }) => <g transform={`translate(${x} ${y})`}><svg x="-26" y="-17" width="52" height="34" viewBox="-68 -44 136 88"><Recorded who={who} /></svg><rect x="-26" y="-17" width="52" height="34" rx="5" fill="none" stroke={L} strokeWidth="1.7" />{play ? <><circle r="10" fill="#fff" opacity="0.92" /><path d="M-3 -5.4 L6 0 L-3 5.4 Z" fill={BLUE} /></> : null}</g>;
 
 export const GLANCES = {
   'what-is-recorded': [
-    <><Baby x={24} k={0.9} /><Hand x={26} y={12} as="doctor" /><Hand x={36} y={39} as="nurse" /><path d="M55 25 h10 M60 20 v10" {...line} stroke={BLUE} strokeWidth="2.4" /><Monitor x={88} /></>,
+    <><Film x={28} who /><path d="M62 25 h10 M67 20 v10" {...line} stroke={BLUE} strokeWidth="2.4" /><Monitor x={97} /></>,
     <><Cam x={16} /><Cam x={49} /><Glasses x={86} /></>,
-    <><rect x="4" y="7" width="48" height="34" rx="6" fill="#e3ebf8" stroke={L} strokeWidth="1.7" /><Baby x={29} y={24} k={0.75} /><Monitor x={78} /></>,
+    <><Film x={28} /><Monitor x={78} /></>,
     <><Cam x={16} /><Monitor x={56} /></>,
   ],
   'the-first-look': [
@@ -53,20 +54,20 @@ export const GLANCES = {
     <><Ask x={17} /><On x={43} /><Paper x={70} tick /></>,
   ],
   'the-familys-say': [
-    <><Screen x={29}><g transform="translate(0 4)"><Head x={-9} y={0} k={0.32} as="parent" /><Head x={9} y={0} k={0.32} as="partner" /></g></Screen><On x={68} /><Ask x={94} /></>,
+    <><Screen x={29}><rect x="-25" y="-16" width="50" height="32" rx="4" fill={real('wall')} /><g transform="translate(0 4)"><Head x={-9} y={0} k={0.32} as="parent" film /><Head x={9} y={0} k={0.32} as="partner" film /></g></Screen><On x={68} /><Ask x={94} /></>,
     <Paper x={16} />,
     <><path d="M6 42 V8 H34 V42 M2 42 H40" {...line} stroke={L} strokeWidth="2" /><circle cx="28" cy="26" r="1.8" fill={L} /><On x={54} /><Paper x={82} tick /></>,
     <><Paper x={16} tick /></>,
   ],
   'kept-for': [
-    <><Screen x={29}><path d="M-5 -8 L9 0 L-5 8 Z" fill={BLUE} /></Screen><On x={66} /><Screen x={103} off /></>,
+    <><Film x={29} who play /><On x={66} /><Screen x={103} off /></>,
     <><Laptop x={26} /><Lock x={72} /></>,
     <Kept share={45 / (7 * 365.25)} />,
     <Kept share={1} />,
   ],
   'the-family-sees-it': [
-    <><Heads of={['parent', 'partner']} gap={21} /><On x={58} /><Screen x={95} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
-    <><Heads of={['parent', 'partner', 'nurse']} gap={21} /><Screen x={101} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
+    <><Heads of={['parent', 'partner']} gap={18} /><On x={53} /><Film x={92} y={24} /></>,
+    <><Heads of={['parent', 'partner', 'nurse']} gap={18} /><Film x={93} y={24} /></>,
     <><Heads of={['parent', 'partner']} gap={21} /><Screen x={92} y={24} off /></>,
     <><Heads of={['parent', 'partner']} gap={21} /><Screen x={92} y={24} off /></>,
   ],
@@ -74,7 +75,7 @@ export const GLANCES = {
     <><rect x="3" y="18" width="32" height="22" rx="4" fill="#74bcc6" stroke={TEAL} strokeWidth="1.7" /><path d="M12 18 v-8 a3 3 0 0 1 6 0 v-2 a3 3 0 0 1 6 0 v10" fill="#fff" stroke={L} strokeWidth="1.5" /><Ask x={59} says="told" /><path d="M94 12 v24 M106 12 v24" {...line} stroke={BLUE} strokeWidth="6" /></>,
     <><Paper x={16} tick /><Paper x={48} tick /><Paper x={80} tick /></>,
     <><Head x={16} y={28} k={0.46} as="doctor" look={0.7} /><Ask x={46} y={18} says="told" /><Ask x={82} y={26} says="told" /><Head x={114} y={28} k={0.46} as="nurse" look={-0.7} /></>,
-    <><Screen x={29}><path d="M-5 -8 L9 0 L-5 8 Z" fill={BLUE} /></Screen><Heads x={73} of={['doctor', 'nurse']} /></>,
+    <><Film x={29} who play /><Heads x={73} of={['doctor', 'nurse']} /></>,
   ],
 };
 export function Glance({ part }) {
@@ -87,7 +88,7 @@ export const MARKS = {
   overview: [
     <><Ask x={18} /><Cam x={62} /></>,
     <><Heads of={['doctor', 'guide']} gap={19} x={12} /><Laptop x={62} /></>,
-    <><Screen x={42} y={17} /><Heads x={20} y={38} of={['doctor', 'nurse', 'doctor']} gap={22} /></>,
+    <><Film x={42} y={18} who /><Heads x={20} y={38} of={['doctor', 'nurse', 'doctor']} gap={22} /></>,
     <><Paper x={20} tick /><path d="M74 25 a13 13 0 1 1 -5 -10 m0 -7 v8 h-8" {...line} stroke={BLUE} strokeWidth="2.4" /></>,
   ],
   proposal: [
@@ -104,7 +105,7 @@ export const MARKS = {
     <><circle cx="60" cy="24" r="17" fill="#fff" stroke={L} strokeWidth="2" /><path d="M60 24 V7 A17 17 0 0 0 45.3 15.5 Z" fill="#8fd3d8" /><path d="M60 24 V10" {...line} stroke={TEAL} strokeWidth="2.6" /></>,
   ],
   'first-look': [
-    <><Screen x={52}><path d="M-5 -8 L9 0 L-5 8 Z" fill={BLUE} /></Screen></>,
+    <><Film x={52} y={23} who play /></>,
     <><Screen x={50} off><Head x={34} y={2} k={0.42} as="nurse" look={-0.7} /></Screen></>,
     <><Head x={24} y={27} k={0.5} as="doctor" look={0.7} /><Ask x={58} y={20} /></>,
     <><Ask x={26} /><Ask x={62} says="yes" /></>,
@@ -136,7 +137,7 @@ const DECIDE = {
   Time: <><Clock x={20} /><Heads x={52} gap={20} of={['doctor', 'nurse']} /></>,
   'Patients and families': <><Heads x={14} gap={20} of={['parent', 'partner']} /><Ask x={64} /></>,
   Storage: <><Laptop x={25} /><Lock x={66} /></>,
-  'An incident': <><Screen x={29}><path d="M-5 -8 L9 0 L-5 8 Z" fill={BLUE} /></Screen><Ask x={71} /></>,
+  'An incident': <><Film x={29} who play /><Ask x={71} /></>,
   'Follow-up': <><Paper x={18} tick /><On x={42} /><Head x={66} y={25} k={0.46} as="nurse" /></>,
 };
 const RAN = {
