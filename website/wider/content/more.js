@@ -108,6 +108,17 @@ export const MORE = {
     },
     {
       kind: 'table', name: 'Who comes, and how often',
+      // Read along with a picture (wider/figures/Walk.jsx): {name: these words} point at something in it.
+      tells: [
+        { at: 'Leiden, in 2018', text: 'This is what an average session in Leiden looked like in 2018. There were {doctors: fourteen medical staff} and {nurse: one nurse}, the one in green. They held a session {often: three times a month}.' },
+        { at: 'Leiden, in 2022', text: 'Then nurses were invited explicitly, and the session was held at a time when both could come. By 2022 there were {nurses: eight nurses} and {doctors: seven medical staff} on average, with {other: a student or researcher}.' },
+        { at: 'And the time it takes', text: 'It’s {often: every other week} now, so there are fewer sessions than there were, and it takes {half: half an hour}. The people in the recording are invited as well.' },
+        { at: 'Melbourne', text: 'Melbourne mostly keeps the two apart. Every square is a session: {doctors: 37 for junior doctors}, {nurses: nine for nurses}, and {mixed: eight for both}. The other {single: ten were one-to-one coaching}.\n\nThat makes 64 in about four and a half years, up to January 2024, or {often: a little more than one a month}.' },
+        { at: 'Vienna', text: 'In Vienna a session is {often: part of the weekly routine}, and there are {staff: staff from more than one discipline}. How many usually come we don’t know.' },
+        { at: 'Philadelphia, University hospital', text: 'Here {fellow: the fellows} lead a session for {unit: the whole unit}, {often: six times a year}. In between, staff can also watch recordings {alone: on their own}.' },
+        { at: 'Leiden and Vienna together', text: 'They’ve also done it with each other, online, with {leiden: eleven people from Leiden} and {vienna: five from Vienna} on average. It happened {often: five times in fifteen months}, for 30 to 60 minutes each. What they took home from it is at [Can two units watch together?](/questions/two-units)' },
+        { at: 'And on your own ward', text: 'It doesn’t have to be sixteen people. In Melbourne they sit down with {few: four to ten}.\n\nTwo things helped in Leiden, and neither takes any equipment: {invite: ask the nurses explicitly}, and choose {time: a time when both can come}.' },
+      ],
       heads: ['', 'Who', 'How often'],
       rows: [
         ['Leiden, in 2018', 'Fourteen medical staff and one nurse, on average', 'Three times a month'],

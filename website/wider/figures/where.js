@@ -5,6 +5,7 @@
  *   figure  its name in all.jsx
  *   how     'before' or 'after' the part; 'beside' it, in what is left free there (it costs no height, and where nothing is free it isn't there); or 'instead': then the part's own words are folded under it (`words`: what that fold is called), and its
  *           note and its source stay. `whole`: the figure says every word of the part itself, so nothing is folded.
+ *           (A picture that is read along with, Walk.jsx, stands there as `instead` too: its text is the part's `tells`, and the table is folded under it.)
  *   foot    false: the figure says itself where it is from
  *   high    about how high it is in the owner's window: the place that is kept until it is here
  *   holds   the words of the page a figure is drawn after, exactly. If one of them changes on the page, the build says that the figure has to be looked at.
@@ -17,7 +18,7 @@ export const WHERE = {
   'the-room': {
     'When somebody is worried': talk(560),
     'Who comes, and how often': {
-      figure: 'who-comes', how: 'instead', words: 'The same in a table', high: 520,
+      figure: 'comes', how: 'instead', words: 'All of it in a table', high: 3600,
       holds: ['Fourteen medical staff and one nurse, on average', 'Three times a month', 'Seven medical staff, eight nurses, and a student or researcher, on average. The people in the recording are invited as well.', 'Every other week, for half an hour', 'Staff from more than one discipline', 'Part of the weekly routine', 'The whole unit, led by the fellows. Staff can also watch recordings on their own.', 'Six times a year', 'Mostly junior doctors (37 sessions), nurses separately (9), mixed groups (8), and one-to-one coaching (10)', '64 sessions in about four and a half years, up to January 2024', 'Eleven people from Leiden and five from Vienna on average, online', 'Five sessions in fifteen months, each 30 to 60 minutes'],
     },
     'What had to be adjusted': beside('chair'),
