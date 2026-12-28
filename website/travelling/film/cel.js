@@ -52,7 +52,9 @@ if (!chunk.celDone) {
   {
     const vec3 seen = vec3( 0.25, 0.6, 0.15 );
     float level = dot( totalDiffuse, seen ) / max( dot( diffuseColor.rgb, seen ), 0.001 );
-    outgoingLight += totalDiffuse * ( mix( vec3( 0.86, 0.94, 1.12 ), vec3( 1.0 ), smoothstep( 0.4, 1.0, level ) ) - 1.0 );
+    // Of skin (there is only on film: footage.js) the shaded side is warmer, as blood is; bluer it was grey, and whoever had it a ghoul (the owner, 2026-12-28).
+    float skin = smoothstep( 0.18, 0.36, ( diffuseColor.r - diffuseColor.b ) / max( diffuseColor.r, 0.001 ) ) * smoothstep( 0.42, 0.6, diffuseColor.r ) * ( 1.0 - smoothstep( 0.6, 0.75, ( diffuseColor.r - diffuseColor.b ) / max( diffuseColor.r, 0.001 ) ) );
+    outgoingLight += totalDiffuse * ( mix( mix( vec3( 0.86, 0.94, 1.12 ), vec3( 1.26, 1.04, 0.92 ), skin ), vec3( 1.0 ), smoothstep( 0.4, 1.0, level ) ) - 1.0 );
   }
 #endif
 ${chunk.opaque_fragment}`;
@@ -70,20 +72,20 @@ export function drawn(renderer) {
     depthTest: false,
     depthWrite: false,
     blending: THREE.NoBlending,
-    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, one: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, tint: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 } },
+    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, one: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, tint: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 }, sure: { value: 0.86 }, faint: { value: 0.22 } },
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }',
     // Of a flat thing the depth runs straight over the picture: only where it bends there is an edge.
-    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,one,range,far; uniform vec3 tint; uniform float much; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,one,range,far; uniform vec3 tint; uniform float much,sure,faint; varying vec2 vU;
       float by(vec2 p,vec2 o){ return texture2D(deep,vU+p+o*px).x+texture2D(deep,vU+p-o*px).x; }
       // How much of a line there is at a pixel (x), and whether there is an edge near it at all, on whichever side (y).
       vec2 edge(vec2 p){
         float d=texture2D(deep,vU+p).x; float n=range.x; float f=range.y;
         float z=n*f/(f-d*(f-n)); float k=z*z*(f-n)/(n*f); float lim=.09+.008*z;
         vec4 b=(vec4(by(p,vec2(1.,0.)),by(p,vec2(0.,1.)),by(p,vec2(.7,.7)),by(p,vec2(.7,-.7)))-2.*d)*k;
-        float e=min(dot(smoothstep(lim,lim*1.6,b),vec4(1.))/2.6,1.)*mix(.8,.22,smoothstep(far.x,far.y,z));
+        float e=min(dot(smoothstep(lim,lim*1.6,b),vec4(1.))/2.6,1.)*mix(.8,faint,smoothstep(far.x,far.y,z));
         return vec2(e,any(greaterThan(abs(b),vec4(lim)))?1.:0.);
       }
-      float lined(vec2 o){ float a=texture2D(map,vU+o*px).a; return a>.95?smoothstep(${(LINED * 0.86).toFixed(4)},${(LINED * 0.96).toFixed(4)},1.-a):0.; }
+      float lined(vec2 o){ float a=texture2D(map,vU+o*px).a; return a>.95?smoothstep(${LINED.toFixed(4)}*sure,${(LINED * 0.96).toFixed(4)},1.-a):0.; }
       void main(){
         vec4 c=texture2D(map,vU);
         float haze=0.; if(c.a>.95){ haze=(1.-c.a)/${TELLS.toFixed(3)}; c.a=1.; }
@@ -93,7 +95,17 @@ export function drawn(renderer) {
         // The depth has one value to a pixel, so the line has steps where the thing itself has none. Only along an edge, a few pixels in a hundred, those round it are asked too.
         if(z.y>0.) e=.4*e+.15*(edge(vec2(one.x,0.)).x+edge(vec2(-one.x,0.)).x+edge(vec2(0.,one.y)).x+edge(vec2(0.,-one.y)).x);
         e*=(1.-min(1.2*haze,1.))*c.a*much;
-        if(e>0.) e*=1.-max(max(lined(vec2(0.)),max(max(lined(vec2(1.,0.)),lined(vec2(-1.,0.))),max(lined(vec2(0.,1.)),lined(vec2(0.,-1.))))),max(max(lined(vec2(.4,.4)),lined(vec2(-.4,-.4))),max(lined(vec2(.4,-.4)),lined(vec2(-.4,.4)))));
+        // Where somebody has a line of their own there is not one more beside it. (One pixel further than the line itself reaches: with less a thin one was left, just inside of theirs. The owner, 2026-12-28: "an odd layer inside the caps".)
+        if(e>0.){
+          // (All the way out, in steps no wider than such a line is: with fewer a thin one was missed here and there, and there were dashes on a face.)
+          float own=lined(vec2(0.)); vec2 r=(1.+1.5*one/px)/4.;
+          for(int i=1;i<5;i++){
+            vec2 a=float(i)*r; vec2 b=.75*a;
+            own=max(own,max(max(lined(vec2(a.x,0.)),lined(vec2(-a.x,0.))),max(lined(vec2(0.,a.y)),lined(vec2(0.,-a.y)))));
+            own=max(own,max(max(lined(b),lined(-b)),max(lined(vec2(b.x,-b.y)),lined(vec2(-b.x,b.y)))));
+          }
+          e*=1.-own;
+        }
         gl_FragColor=vec4(mix(c.rgb,pow(max(c.rgb,0.),vec3(1.25))*tint,e),c.a);
       }`,
   });
@@ -157,9 +169,31 @@ export function drawn(renderer) {
       renderer.setRenderTarget(o);
       renderer.clear();
       const lines = target ? in_ : out;
-      if (!renderer.spares?.round) lines.round(scene, size, tall(camera));
-      renderer.render(scene, camera);
-      lines.off();
+      const draws = () => {
+        if (!renderer.spares?.round) lines.round(scene, size, tall(camera));
+        renderer.render(scene, camera);
+        lines.off();
+      };
+      const { behind } = scene.userData;
+      if (behind) {
+        // Through an opening there is more than would fit there (corridors.js, `through`): first that, and only as far as the opening goes; then all that is on this side of it, over it.
+        const { inside, outside, x, y, w, h } = behind;
+        const [l, t] = [Math.max(0, Math.floor(x * size.x)), Math.max(0, Math.floor(y * size.y))];
+        o.scissorTest = true;
+        o.scissor.set(l, t, Math.max(1, Math.min(size.x, Math.ceil((x + w) * size.x)) - l), Math.max(1, Math.min(size.y, Math.ceil((y + h) * size.y)) - t));
+        renderer.setRenderTarget(o);
+        outside.visible = false;
+        draws();
+        only(o);
+        renderer.setRenderTarget(o);
+        outside.visible = true;
+        inside.visible = renderer.autoClear = false;
+        const { background } = scene;
+        scene.background = null; // (a colour is a clear, whatever one asks)
+        draws();
+        scene.background = background;
+        inside.visible = renderer.autoClear = true;
+      } else draws();
       if (part && !target) return void (o.scissorTest = false); // (`parts` in stage.js: it is not to be seen)
       const thick = WIDE * (target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio());
       u.much.value = api.lines && !renderer.spares?.lines ? much : 0;
@@ -169,6 +203,9 @@ export function drawn(renderer) {
       u.one.value.set(1 / size.x, 1 / size.y);
       u.range.value.set(camera.near, camera.far);
       u.far.value.set(...(target ? [3, 14] : [13.5, 19]));
+      // In a picture nothing is hazed, so also half of such a line can be told for what it is; and far down a corridor there is none of the other: the frames of doors were all dashes.
+      u.sure.value = target ? 0.35 : 0.86;
+      u.faint.value = target ? 0 : 0.22;
       // What the thing's own colour goes by: a little towards the ink, and no darker than that. (On film it is another one: footage.js.)
       const ink = u.tint.value.set(scene.userData.ink ?? '#3f51a5').convertLinearToSRGB();
       const top = Math.max(ink.r, ink.g, ink.b);

@@ -34,7 +34,7 @@ import { tieOf } from './ties.js';
 import { wide } from './acting.js';
 import { improv, settles, whole } from './improv.js';
 import { ball, copies, hoop, pill, plain, put, slab } from './light.js';
-import { lined } from './outline.js';
+import { ON, lined } from './outline.js';
 import { bake, together } from './scenes/changed-bits.js';
 
 const GOWN = '#dcebf6';
@@ -86,7 +86,7 @@ function figure(stuff, { tone, hair, bun = false, size = 1 }) {
   const [trunk, face, left, right] = [0, 1, 2, 3].map((n) => {
     const m = once(() => (four ??= parts4({ tone, hair, bun }))[n]);
     m.material = stuff;
-    return lined(m, line);
+    return lined(m, line, n === 1 ? ON.cap : 0); // (else the line of the cap came through the face, a finger's breadth from its edge)
   });
   const g = new THREE.Group();
   g.userData.figure = trunk.userData.trunk = face.userData.head = true; // (for scripts/travelling-heads.mjs)
