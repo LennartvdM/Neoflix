@@ -87,9 +87,9 @@ export const MORE = {
       from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9', 'Paper 4', 'units', 'Quick-start'],
     },
     {
-      kind: 'history', name: 'What gets missed in Philadelphia',
-      text: 'The biggest problem at the University hospital is an unexpected, acute resuscitation, where the beginning may be missing because nobody pressed the button in time. Now and then a recording is also stopped too early. They describe this as rare. The mobile set-up is hard to get into place quickly and doesn’t always give a good view, and the glasses take time to set up and to analyse.',
-      from: ['units'],
+      kind: 'history', name: 'What gets missed',
+      text: 'Recordings are often missing because nobody remembered to start one, there was no time, or people weren’t used to the equipment. Leiden mentions it at the morning handover, and it helps if the equipment only has to be switched on.\n\nIn Philadelphia the biggest problem at the University hospital is an unexpected, acute resuscitation, where the beginning may be missing because nobody pressed the button in time. Now and then a recording is also stopped too early. They describe this as rare. The mobile set-up is hard to get into place quickly and doesn’t always give a good view, and the glasses take time to set up and to analyse.',
+      from: ['Paper 2', 'Paper 4', 'units'],
     },
     {
       kind: 'history', name: 'The sound in Leiden',
@@ -563,7 +563,8 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'number', figure: '80 of 125',
       what: 'people working on the unit in Leiden had recorded a procedure at least once after nine months.',
-      from: ['Paper 4'],
+      note: 'The other 45 hadn’t. In the interviews people mentioned lack of time, forgetting about it and unfamiliar equipment, but it isn’t clear whether that holds for those 45.',
+      from: ['Paper 4', 'Paper 2'],
     },
     {
       kind: 'history', name: 'In a team that was new to it',
