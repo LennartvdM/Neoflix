@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 33 · White round the text (2026-12-28)
+
+- The owner: "make sure the text has plenty of white space padding for a calm vibe". So on every page, in `travelling/page.css` and in the figures: the margin beside the text goes from 20 to about 50 px (`--edge`, and the
+  strip of film, its marks and the bar go along with it), twice as much between two parts, wider lines, and half as much again inside cards, tables, steps, lists and sheets.
+- On paper nothing changed in the sheets: those have their own sizes. The pages get about a fifth longer, which no longer counts against it.
+
 ### 32 · How far it gets from the bed (2026-12-28)
 
 - **What the units ask, on Is the family all right with it?**, drawn again without changing a word (`family.jsx`): rings round the bedside for the ward, the hospital and outside. The parents stay in the middle, the recording goes
