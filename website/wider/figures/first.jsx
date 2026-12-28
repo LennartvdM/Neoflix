@@ -45,8 +45,8 @@ function First({ at: n, lit }) {
       {/* The room round it: how busy it was, what time, and who has just left. */}
       <Set on={n === 2} is="around" lit={lit}>
         <g transform="translate(96 112)"><circle r="31" className="paper" /><path d="M0 0 V-20 M0 0 L13 9" className="ink" /></g>
+        <Person x={62} y={262} k={0.9} as="nurse" look={0.7} /><Person x={166} y={262} k={0.9} as="doctor" look={-0.7} />
         <g transform="translate(116 236)"><rect x="-52" y="-4" width="104" height="10" rx="5" className="box" /><path d="M-40 8 V34 M40 8 V34" className="leg" /><Child y={-15} /></g>
-        <Head x={64} y={196} k={0.72} as="nurse" look={0.7} /><Head x={172} y={196} k={0.72} as="doctor" look={-0.7} />
         <path d="M436 270 V92 h78 V270" className="axis door" /><Person x={494} y={270} as="other" look={0.9} />
       </Set>
       {[0, 4, 1, 3, 2].map((k) => <Piece key={k} k={k} at={n} lit={lit} off={n === 1} no={no} />)}
