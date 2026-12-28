@@ -422,9 +422,9 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       }
       const end = at === 'end';
       const skips = at === 'skip' && !!now;
-      const race = skips && since >= HURRY.every - 1 && HURRY.clear.includes(name) ? (hurried += 1) : 0; // (which of them: they take turns)
+      const race = skips && since >= HURRY.every - 1 && HURRY.clear.includes(name) ? hurried + 1 : 0; // (which of them: they take turns)
       const secs = skips ? SKIP : 0;
-      if (skips) since = race ? 0 : since + 1;
+      if (skips) since += 1;
       const was = now?.name;
       // By a link: the room one leaves stays as it is, with who is in it, for as long as it is in the window; only then somebody else is on (`arrives`).
       // (He is the same doctor everywhere, and it the same recording: they were gone from here in the first tenth of a second.)
@@ -436,7 +436,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         // How far they are apart is said by the one that comes after; so it is as far back as it was there.
         const s = on(name);
         const { near } = at !== 'start' && building.before(name) ? on(roomOf(was)) : s;
-        building.go(name, t, skips ? secs * 0.92 : end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end || skips ? 0 : s.waits, skips ? undefined : near, at === 'start', race, skips);
+        const passed = building.go(name, t, skips ? secs * 0.92 : end ? BACK * 0.9 : (s.arrive ?? s.journey * ARRIVE), end || skips ? 0 : s.waits, skips ? undefined : near, at === 'start', race, skips);
+        if (passed) [hurried, since] = [race, 0]; // (back the way one just came nobody is in a hurry: then it is the next ride)
       } else {
         building.put(name, unit);
         after.cuts();

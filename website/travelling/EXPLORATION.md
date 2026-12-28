@@ -395,6 +395,13 @@ film it comes from three now: the page is some 3,500 px long, and there the butt
 The other twenty answers side by side in the owner's window. Most stand well. The parents in Vienna ("The family sees it") sat behind "Same question", and so did the birthday in Melbourne ("Keeping it"). Rather than go on looking by eye I held the measured box of every scene (`AIM`, made for the small film) against the signposts, in two windows: that found the same two and one more, the pair that watches by themselves in Philadelphia ("Who sees it first?"). **Built:** Vienna stands higher; in Melbourne and
 Philadelphia the words went from over the picture to beside it, where whoever brought the recording goes off, as with the other units. In Melbourne's room the last line of the sources ran into the chairs and is on two lines now. **Kept**, and the sweep does this sum from now on for the wide windows. What a measurement was made for is not all it is good for.
 
+### 326. The balloon gets away (2026-12-28)
+
+The third gag for the rides by a link, and the first that goes on from another: after the two wheelchairs and the family with the balloon there is, the time after that, only the balloon, with the child jumping for it and somebody with flowers running after the child (`loose`, `passers.js`). It is just out of reach, and jumping gives it a push. **Seen** in nine pictures behind the round table; nobody goes through anybody in sixteen scenes and units. **Kept.** They come by for some three seconds, in the haze, one
+ride in three: who is reading misses nothing.
+
+**Found with it:** by a link back to where one had just been, nobody came by, and the turn was gone all the same, so somebody who goes to and fro never saw the next. That way is still laid from before, with who is on it. The turn stays for the next ride now.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
