@@ -30,6 +30,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 102 · Looked at on a phone
+
+Six of my pages at 384 wide, the owner's phone. **Found:** in every walk an empty screen's width stood above the picture, on the site too: the soft room that goes on behind the text in a wide window was also there where the text
+stands under the picture. One line in `figures.css`; told the illustration session. The rest reads well there, tables and all.
+
+- **Lesson:** `travelling-pages` looks whether things are there and whether they fit, not whether half the window is empty. After a change to how a walk stands, look at it at 384 as well.
+- `travelling-pages` fails on six pages since pictures take turns left and right (c5f7436, the story's): "wider than the window". Measured: nothing really is, the picture's frame cuts it off, and nothing scrolls sideways. Told that session.
+
 ### 101 · Nine hospitals, eight programmes
 
 The story's session held the other eight pages against the sources: thirteen corrections, taken over here. Its question, nine hospitals on one page and eight programmes on another: both are right (Hill 2026: "8 fellowship programs across
