@@ -58,11 +58,13 @@ async function tries({ where, to, lead, by, again = 0 }) {
     const waits = async (what, ms = 50000) => { const end = Math.min(until + 15000, Date.now() + ms); for (;;) { const got = await what(); if (got) return got; if (Date.now() > end) return null; await page.waitForTimeout(150); } };
     let up = null;
     if (by === 'keys') {
-      if (!(await waits(spot))) return void says('it is never there');
+      // (At once, as one does: the thing itself may come later, and its label has to go there.)
+      await page.waitForSelector('.trv-leads a', { state: 'attached', timeout: 50000 });
       up = await waits(async () => { await page.keyboard.press('Tab'); return (await page.evaluate(() => document.activeElement?.dataset?.lead)) === lead.thing && label(); }, 12000);
       if (!up) return void says('Tab does not come to it');
-      await page.waitForTimeout(400);
-      up = await label();
+      if (!(await waits(spot))) return void says('it is never there');
+      await page.waitForTimeout(700);
+      up = (await label()) || up;
       await page.keyboard.press('Enter');
     } else {
       // (It may walk behind somebody meanwhile: so a few spots of it, and again.)
