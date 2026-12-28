@@ -417,6 +417,23 @@ const MADE = {
       p.go(d, clock, { x: 0.24, z: -0.76, look: mix(look * 0.5, -0.5, 0.5 + 0.5 * Math.sin(clock * 0.45 + 1)), down: 0.35, lean: 0.2 + 0.25 * hop, roll: 0.05 * hop + 0.02, n: 0.6, held: [null, [0.28, 0.66, 0.36]], grip: [[both[0] + 0.03, both[1] + 0.02, both[2]], null] });
     }];
   },
+  /** And then the balloon got away. It is just out of reach; whoever jumps for it gives it a push. With the flowers: whoever has to run after that child. */
+  loose(fig, one) {
+    const [a, p] = [fig({ tone: INK.mint, hair: HAIR.dark, size: 0.62 }), fig({ tone: '#e9eef8', hair: HAIR.dark })];
+    const balloon = one(put(ball(0.2, clay('#7f95f2')), 0, 0.82, 0), put(ball(0.035, clay('#7f95f2')), 0, 0.61, 0), put(pill(0.012, 0.6, clay('#7f95f2')), 0, 0.3, 0));
+    const flowers = bunch(one);
+    p.add(flowers);
+    return [[a, p, balloon], ({ d, clock, look }) => {
+      const u = (d / 1.9) % 1;
+      const jumps = Math.sin(Math.PI * clamp((u - 0.42) / 0.34));
+      const away = span(u, 0.52, 0.64, 0.7, 1);
+      a.go(d, clock, { z: 0.35 + 0.18 * jumps, y: 0.42 * jumps, look: look * 0.3, down: -0.55, step: 0.5, lift: 0.05, give: 0.07, sway: 0.09, lean: 0.55 - 0.5 * jumps, tall: 1 + 0.12 * jumps, held: [[-0.3, 0.95 + 0.35 * jumps, 0.42], [0.3, 1.05 + 0.4 * jumps, 0.46]] });
+      put(balloon, 0.04 + 0.1 * Math.sin(clock * 1.7), 1.12 + 0.34 * away + 0.05 * Math.sin(clock * 2.3), 0.98 + 0.3 * away, -0.3 - 0.35 * away, 0, 0.14 * Math.sin(clock * 1.9));
+      flowers.position.set(...onBody([0.42, 0.95, 0.3]));
+      flowers.rotation.set(0.1, 0, -0.25 + 0.12 * Math.sin(d * 5));
+      p.go(d, clock, { x: 0.12, z: -1.05, look: 0, down: 0.15, step: 0.62, lift: 0.06, sway: 0.08, lean: 0.6, held: [[-0.34, 0.7, 0.5], [0.44, 0.84, 0.24]] });
+    }];
+  },
   /** Visiting hours. Are they right for it? Is this the door? */
   visitor(fig, one) {
     const p = fig({ tone: '#a7b4ea', hair: HAIR.grey });
@@ -468,6 +485,7 @@ export const KINDS = {
   janitor: { pace: 0, long: 1.1, takes: [1.15, 1.15] },
   kids: { pace: 1.0, long: 1.4, takes: [1.0, 1.6] },
   visitor: { pace: 0.7, long: 0.4, takes: [0.55, 1.0] },
+  loose: { pace: 1.6, long: 1.5, takes: [0.7, 1.7], rare: true }, // (only when it happens: building.js, `HURRIES`)
 };
 
 export function passer(kind, stuff, { shade = false } = {}) {
