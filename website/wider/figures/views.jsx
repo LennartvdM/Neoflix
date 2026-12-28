@@ -53,8 +53,8 @@ const VIEWS = {
   ),
   'The videolaryngoscope': (
     <>
-      <rect width="260" height="140" fill={real('nurseSkin')} />
-      <ellipse cx="130" cy="70" rx="92" ry="64" fill={real('family')} /><ellipse cx="130" cy="72" rx="66" ry="48" fill={real('baby')} /><ellipse cx="130" cy="75" rx="36" ry="30" fill={edge('baby', 0.55)} />
+      <rect width="260" height="140" fill={edge('baby', 0.72)} />
+      <ellipse cx="130" cy="70" rx="92" ry="64" fill={edge('baby', 0.86)} /><ellipse cx="130" cy="72" rx="66" ry="48" fill={real('baby')} /><ellipse cx="130" cy="75" rx="36" ry="30" fill={edge('baby', 0.46)} />
       <path d="M130 52 L114 97 M130 52 L146 97" stroke={real('white')} strokeWidth="6.5" strokeLinecap="round" /><path d="M96 38 Q130 14 164 38 Q130 54 96 38 Z" fill={real('white')} stroke={edge('baby')} strokeWidth="1.5" />
     </>
   ),
