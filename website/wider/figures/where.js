@@ -28,7 +28,7 @@ export const WHERE = {
   'does-it-work': {
     'What the studies found': {
       figure: 'studies', how: 'instead', words: 'The nine studies in full, with what to bear in mind', high: 720,
-      holds: ['Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', 'The recording equipment had changed in between', '42 births from 2012 and 2013, compared with 170 from 2016', 'Nineteen recordings from the first half of nine months of weekly review, compared with nineteen from the second', 'from 196 to 144 seconds, and following the guideline, from 77 to 89 percent', 'Skills training was introduced at the same time', 'The score for the guideline is from one of the two hospitals', 'There was no clear difference in how soon the heart rate came up, or in how many babies went to intensive care', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'were introduced together with the review. Survival went from 3 to 7 percent, a difference small enough to be chance', 'Doing the time-out before a procedure, from 70 to 95 percent', 'One specific habit', 'the recordings were audited from a distance', 'though only one of them clearly', 'Following the guideline hardly changed, and for intubation the score went down', 'Three months of feedback without a recording had changed nothing', 'The teams with and without a recording weren’t the same ones', 'people rated the communication and the leadership higher', 'It’s what they thought of it themselves', 'Shorter interruptions for checking the pulse', 'It improved in the same period, which doesn’t show that it was because of the review', 'in most of eleven studies', 'Most studies had no group to compare with'],
+      holds: ['Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', 'The recording equipment had changed in between', '42 births from 2012 and 2013, compared with 170 from 2016', 'Nineteen recordings from the first half of nine months of weekly review, compared with nineteen from the second', 'from 196 to 144 seconds, and following the guideline, from 77 to 89 percent', 'Skills training was introduced at the same time', 'The score for the guideline is from one of the two hospitals', 'There was no clear difference in how soon the heart rate came up, or in how many babies went to intensive care', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'were introduced together with the review. Survival went from 3 to 7 percent, a difference small enough to be chance', 'Doing the time-out before a procedure, from 70 to 95 percent', 'They also gave somebody the lead and made the checklist shorter', 'the recordings were audited from a distance', 'though only one of them clearly', 'Following the guideline hardly changed, and for intubation the score went down', 'Three months of feedback without a recording had changed nothing', 'The teams with and without a recording weren’t the same ones', 'people rated the communication and the leadership higher', 'It’s what they thought of it themselves', 'Shorter interruptions for checking the pulse', 'It improved in the same period, which doesn’t show that it was because of the review', 'in most of eleven studies', 'Most studies had no group to compare with'],
     },
   },
   'how-to-begin': {
@@ -36,6 +36,7 @@ export const WHERE = {
     'A first recording': beside('phone'),
     'A first session': beside('row'),
     Afterwards: beside('form'),
+    'What Leiden ran into': { figure: 'ran-into', how: 'instead', whole: true, high: 400 },
     'Who you need': { figure: 'need', how: 'instead', whole: true, high: 420, holds: ['Five people, whom the toolbox introduces by name', 'Five trained chairs, doctors and nurses, who take turns', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety'] },
     'How it grew in Leiden': { figure: 'grew', how: 'instead', whole: true, high: 230, holds: ['The baby and the hands, at birth', 'Weekly review, mostly with doctors', 'Also the whole room, with sound, and procedures on the unit', 'Neoflix: every other week, with doctors and nurses'] },
     'What holds other units back': { figure: 'holds-back', how: 'instead', whole: true, high: 440, holds: ['Of the 95 who were asked, 52 answered. Eight use video review, and these are the nine who would like to but can’t.', 'Of the 44 that don’t'] },
@@ -55,7 +56,6 @@ export const WHERE = {
     'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
   },
   'to-keep-going': {
-    '58 sessions': { figure: 'sessions', how: 'instead', whole: true, high: 190, holds: ['with 113 recordings of nine different procedures'] },
     'When there’s less room for it': { figure: 'less-room', how: 'instead', whole: true, high: 330, holds: ['Skip a session, rather than the first look', 'Show five minutes of one recording in a meeting you already have.', 'Six sessions a year is also a rhythm.', 'Stop collecting new ones for a while, and finish two.'] },
     'What helps, according to Leiden': beside('chair'),
     'Once in a while, together': beside('few'),
@@ -72,7 +72,10 @@ export const WHERE = {
     'Two ways of looking': { figure: 'looking', how: 'instead', whole: true, high: 390 },
     'What to watch for': beside('glass'),
   },
-  'to-decide': { 'What has to come from you': beside('told') },
+  'to-decide': {
+    'What there is to decide': { figure: 'decide', how: 'instead', whole: true, high: 400 },
+    'What has to come from you': beside('told'),
+  },
   'we-debrief': {
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
     'Doing both': beside('memory'),

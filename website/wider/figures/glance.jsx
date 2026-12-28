@@ -124,3 +124,28 @@ const FIELDS = {
 export function Fields({ part, line: say }) {
   return <ul>{part.rows.map(([field, what, study]) => <li key={field}>{FIELDS[field]}<div><h3>{field}</h3><p>{say(what)} <small>({study})</small></p></div></li>)}</ul>;
 }
+
+/** Rows with something small in front: what it is about, and what one does. */
+const Rows = ({ part, say, pictures }) => (
+  <div className="nfg-card"><dl>{part.rows.map(([what, does, more]) => <div key={what}><svg viewBox="0 0 84 46" aria-hidden="true">{pictures[what]}</svg><dt>{what}</dt><dd>{say(does)}</dd>{more ? <dd className="more">{say(more)}</dd> : null}</div>)}</dl></div>
+);
+const Clock = ({ x, y = 24 }) => <><circle cx={x} cy={y} r="16" fill="#fff" stroke={L} strokeWidth="2" /><path d={`M${x} ${y} v-10 M${x} ${y} h8`} {...line} stroke={BLUE} strokeWidth="2.6" /></>;
+const DECIDE = {
+  Assessment: <><Paper x={18} /><path d="M46 14 l20 20 M66 14 l-20 20" {...line} stroke={L} strokeWidth="3" /></>,
+  Time: <><Clock x={20} /><Heads x={52} gap={20} of={['doctor', 'nurse']} /></>,
+  'Patients and families': <><Heads x={14} gap={20} of={['other', 'guide']} /><Ask x={64} /></>,
+  Storage: <><Laptop x={25} /><Lock x={66} /></>,
+  'An incident': <><Screen x={29}><path d="M-5 -8 L9 0 L-5 8 Z" fill={BLUE} /></Screen><Ask x={71} /></>,
+  'Follow-up': <><Paper x={18} tick /><On x={42} /><Head x={66} y={25} k={0.46} as="nurse" /></>,
+};
+const RAN = {
+  'People forgot to record': <><Cam x={18} /><Ask x={56} says="told" /></>,
+  'It wasn’t clear what would happen to a recording': <><Cam x={18} /><On x={43} /><Ask x={66} /></>,
+  'Some people were nervous about being recorded': <><Heads x={12} gap={19} of={['nurse', 'doctor', 'nurse']} /></>,
+  'You couldn’t hear what was said': <g transform="translate(24 24)" {...line} stroke="#6c7aa8" strokeWidth="2.4"><rect x="-6" y="-18" width="12" height="20" rx="6" fill="#dbe4f6" /><path d="M-12 -4 a12 11 0 0 0 24 0 M0 8 v8" /><path d="M22 -12 q6 8 0 16 M30 -17 q10 13 0 26" stroke={BLUE} /></g>,
+  'It’s a lot of work for one chair': <><Clock x={20} /><Heads x={50} gap={19} of={['doctor', 'nurse']} /></>,
+  'Not everybody can come': <><Head x={16} y={25} k={0.46} as="doctor" look={0.7} /><Laptop x={54} /></>,
+  'What comes out of it has to reach everybody': <><Paper x={18} /><On x={42} /><Heads x={62} gap={16} of={['nurse', 'doctor']} /></>,
+};
+export const Decide = ({ part, line: say }) => <Rows part={part} say={say} pictures={DECIDE} />;
+export const RanInto = ({ part, line: say }) => <Rows part={part} say={say} pictures={RAN} />;

@@ -9,12 +9,22 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 - What do you record? is still 145 px longer than before the figures. "In use" and the two small histories at the end are what is left.
 - Make the pages shorter again: together they are a few percent longer than before the figures.
-- What there is to decide (For a head of department) and What Leiden ran into (How do we start?): the last two long tables that are only words.
-- Look again at what was kept on trial: 58 sessions, Who you need, the marks on the sheets.
+- Still about two percent longer together than before the figures. Rows with a small picture in front are the only form so far that makes a page shorter; perhaps more of the lists.
+- Movement: only the older figures have any. Look at them again at half way.
+- A kind not tried yet: one large picture across a page, with the words in it.
 
 ## For the owner
 
 ## Rounds
+
+### 14 · Two more tables, two corrections, and one figure out (2026-12-28)
+
+- From the wider site's session, who went through eight figures against the text. **Studies**: the time-out in endoscopy (70 to 95) had more behind it than the recordings, and now says so. **Who comes**: the eleven from
+  Leiden were in the blue that means medical staff two rows higher, while the paper gives no professions; they are grey, and so is Leiden's head above the seven differences.
+- **What there is to decide** and **What Leiden ran into**: rows with a small picture in front. *Kept*, and both are shorter than the tables were (75 and 60 px).
+- **58 sessions**: *dropped.* A square for each said no more than the number, and took twice the height. The dark block is back.
+- The marks on the sheets and Who you need stay.
+
 
 ### 13 · Two ways of looking, and when there's less room (2026-12-28)
 

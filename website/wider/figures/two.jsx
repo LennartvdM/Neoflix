@@ -15,7 +15,7 @@ export function Moved({ part, line }) {
   return (
     <div className="nfg-card">
       <p className="nfg-key nineteen"><span className="row" aria-hidden="true">{Array.from({ length: 19 }, (_, n) => <i key={n} className={n < 7 ? 'yes' : undefined} />)}</span><span>Of nineteen relevant differences, these seven led to a change or a new insight. The arrow points to who changed something.</span></p>
-      <div className="head"><b><Dot as="doctor" look={0.7} /> Leiden</b><b>Vienna <Dot as="guide" look={-0.7} /></b></div>
+      <div className="head"><b><Dot as="other" look={0.7} /> Leiden</b><b>Vienna <Dot as="guide" look={-0.7} /></b></div>
       <ol>
         {part.rows.map(([what, leiden, vienna, came], n) => (
           <li key={what}>
