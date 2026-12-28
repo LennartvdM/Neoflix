@@ -3,6 +3,7 @@
  * walk in from the side of the text, and the few things they have. Looks: figures.css, `.nfg-room`, `.nfg-who`, `.nfg-has`.
  */
 import React from 'react';
+import { CAP, Head, TONES, capTurn } from './people';
 
 export const W = 560;
 export const BACK = 232; // where feet stand, in the row behind and in the one before it
@@ -23,8 +24,10 @@ export function Folk({ p, k, at, lit, things = [], groups = {} }) {
     <g className={`nfg-who ${here ? p.as : 'gone'}${dim ? ' dim' : ''}${me ? ' lit' : ''}`} data-is={p?.is} style={{ transform: `translate(${x}px, ${p?.y ?? FRONT}px)`, '--k': k, '--from': k % 6 }}>
       <g style={{ opacity: p?.o ?? 1 }}><g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
         <path d="M-10 -34 C-15 -28 -18 -14 -18 -5 Q-18 0 -12 0 H12 Q18 0 18 -5 C18 -14 15 -28 10 -34 Z" className="body" />
-        <circle cy="-51" r="23" className="cap" /><path d="M-15 -64 A20 20 0 0 1 3 -70.5" className="shine" />
-        <ellipse cy="-46" rx="16.6" ry="13.4" className="face" style={{ transform: `translateX(${looks * 5}px)` }} />
+        {/* (Who doesn't work on the ward has hair and no cap: people.jsx.) */}
+        {TONES[p?.as]?.hair ? <Head y={-51} as={p.as} look={looks} /> : (
+          <><circle cy="-51" r="23" className="face" /><g transform="translate(0 -51)"><path d={CAP} className="cap" style={{ transform: `rotate(${capTurn(looks)}deg)` }} /></g><path d="M-15 -64 A20 20 0 0 1 3 -70.5" className="shine" /></>
+        )}
         <circle cx="-21" cy="-13" r="5.6" className="hand" /><circle cx="21" cy="-13" r="5.6" className="hand right" />
       </g></g></g>
     </g>

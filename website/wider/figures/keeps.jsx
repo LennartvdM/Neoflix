@@ -10,7 +10,7 @@ const at = (as, is, x, y, more) => ({ as, is, x, y, ...more });
 const YEARS = 7 * 365.25;
 const STOPS = [
   { title: 'Leiden, people recognisable', screen: true, people: [at('doctor', 'used', 130, FRONT), at('nurse', 'used', 205, FRONT), at('nurse', 'used', 280, FRONT), at('doctor', 'used', 355, FRONT), at('chair', 'used', 430, FRONT)] },
-  { title: 'Leiden, hands only', record: true, people: [at('other', 'parents', 330, FRONT, { look: 200 }), at('chair', 'parents', 402, FRONT, { look: 200 })] },
+  { title: 'Leiden, hands only', record: true, people: [at('parent', 'parents', 330, FRONT, { look: 200 }), at('partner', 'parents', 402, FRONT, { look: 200 })] },
   { title: 'Philadelphia', scale: 60, bars: 2, people: [at('nurse', 'who', 70, FRONT, { look: 300 }), at('other', 'who', 144, FRONT, { look: 300 })] },
   { title: 'Melbourne', scale: YEARS, bars: 3, people: [at('nurse', 'they', 70, FRONT, { look: 300 }), at('doctor', 'they', 144, FRONT, { look: 300 })] },
   { title: 'Vienna', scale: YEARS, bars: 4, people: [at('grey', 'team', 70, FRONT, { look: 300 }), at('grey', 'team', 144, FRONT, { look: 300 })] },

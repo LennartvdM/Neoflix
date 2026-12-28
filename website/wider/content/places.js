@@ -70,9 +70,9 @@ export const PLACES = {
 
 At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. It’s probably hard to keep going if people do it on top of everything else. In trauma centres in the United States, [staff and support were more of a problem](/questions/to-keep-going) than legal worries.
 
-What it brings is mostly practical: 120 points in nine months in Leiden, ten of which changed a protocol or a piece of equipment. The [evidence for guideline adherence](/questions/does-it-work) is reasonable, while the effect on patients is still an open question.
+What it brings is mostly practical. In Leiden they noted 120 points in nine months. Most were differences between colleagues that could be passed on as tips, and ten led to a change in a protocol or a piece of equipment. The [evidence for guideline adherence](/questions/does-it-work) is reasonable, while the effect on patients is still an open question.
 
-The most important thing you can do beforehand is to agree that recordings will never be used to assess staff. Without that we wouldn’t start, and we’d also be careful in a team where there’s an open conflict.`,
+The most important thing you can do beforehand is to agree that recordings will never be used to assess staff. Without that we wouldn’t start, and we’d also be careful in a team where there’s an open conflict. The legal and privacy side needs some time too.`,
     open: 'What makes a neonatal unit stop, since the four on these pages all kept going.',
     from: ['Paper 3', 'Paper 4', 'Ellis 1999', 'Toolbox 2.3', 'Toolbox 3.2'],
     sheets: ['proposal'],
@@ -107,9 +107,9 @@ A recording leaves things out as well. You can’t tell from a recording how ful
     title: 'Does it work?',
     text: `For guideline adherence there’s reasonable evidence, while the effect on patients is still an open question.
 
-After weekly review had begun in Leiden, adherence at resuscitations was 77 percent, compared with 63 before. Those were still the older sessions, with mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Most teams elsewhere saw improvement as well, but not all, and often something else was introduced at the same time.
+After weekly review had begun in Leiden, adherence at resuscitations was 77 percent, compared with 63 before, and what was written down afterwards was more often correct. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Most teams elsewhere saw improvement as well, particularly where review was combined with training. Not all did, though, and because something else was often introduced at the same time, it’s difficult to say what made the difference.
 
-That also goes for the two studies of resuscitation that looked at how patients did. Newborns in Norway were breathing well by themselves sooner, though no fewer of them went to intensive care. In adults with a cardiac arrest, circulation returned more often, although survival didn’t clearly improve.
+That also goes for the two studies of resuscitation that looked at how patients did. Newborns in Norway were breathing well by themselves sooner, though no fewer of them went to intensive care. In adults with a cardiac arrest, circulation returned more often, although survival didn’t clearly improve. The group in Leiden is planning to look into this.
 
 The people who attend are mostly positive about it. In Leiden nearly all of the questionnaires were, although about four in ten were never filled in.`,
     open: 'Patient outcomes, and how long the changes last in neonatal care.',
@@ -139,7 +139,9 @@ In practice error is a smaller part of it than you might expect. Of the 120 poin
     title: 'Being recorded yourself',
     text: `In Leiden, a recording in which you can be recognised isn’t made or shown without you agreeing to it. You can still say no when you’ve seen it, and then it isn’t used, even when the others in it have no objection.
 
-Several of the staff there had been nervous beforehand, but in the interviews all of them said that they forgot about the camera once they were working. It helped to have attended a few sessions first, for nurses in particular. If there aren’t any where you work yet, [the film](/questions/a-session) gives an idea.
+Several of the staff there had been nervous beforehand, but in the interviews all of them said that they forgot about the camera once they were working. During the session they were mainly there to explain what the camera hadn’t caught. What they took away from it was often something practical, such as a habit they hadn’t been aware of, or a colleague asking about a technique they used.
+
+Nurses in particular said that it helped to have attended a few sessions before being recorded themselves. If there aren’t any where you work yet, [the film](/questions/a-session) gives an idea.
 
 It’s different for recordings that only show hands. In Leiden those are made at nearly every stabilisation at birth and become part of the medical record. Staff know about them and can object, but they aren’t asked each time.
 
@@ -172,9 +174,9 @@ Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia 
   },
   'the-room': {
     title: 'Who is in the room?',
-    text: `In Leiden, everybody who provides hands-on care, so doctors and nurses together. Around 2018 it was still nearly all doctors. That changed after nurses had been invited explicitly, and the session was held at a time when both could come. People there say this is a large part of what makes it worthwhile, because although they work at the same bedside, they seldom get to hear each other’s reasoning.
+    text: `In Leiden, everybody who provides hands-on care, so doctors and nurses together. It wasn’t always like that. Around 2018 there would be some fourteen doctors and a single nurse, and it only became more even after nurses had been invited explicitly, and the session was held in the afternoon at a time when both could come. People there say that this is a large part of what makes it worthwhile, because although they work at the same bedside, they seldom get to hear each other’s reasoning.
 
-One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. They matter most when somebody is worried, as in the exchange from the film below, about a procedure by Ruben, one of their colleagues.
+One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. The rules matter most when somebody is worried, as in the exchange from the film below. It’s about a procedure by Ruben, one of their colleagues. The senior nurse is asked to put it differently, and ends up with the same concern in a form that he can answer.
 
 Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It needs [attention for as long as you go on](/questions/to-keep-going).`,
     open: 'Whether mixed sessions work better than separate ones, which nobody has compared as far as we know.',
@@ -183,11 +185,11 @@ Nearly everybody who filled in the questionnaire felt safe enough to speak. When
   },
   'the-staffs-say': {
     title: 'Is your team all right with it?',
-    text: `In Leiden most people were, especially once they had seen a session or two. Some had been nervous about the camera, and consultants were somewhat hesitant to record trainees.
+    text: `In Leiden most people were, especially once they had seen a session or two. Some had been nervous about the camera, or concerned that everything had to be perfect, and consultants were somewhat hesitant to record trainees.
 
 How staff are asked differs, from three times in Leiden to being informed in one of the hospitals in Philadelphia. When only hands are recorded, staff in Leiden are informed as well, and can object.
 
-Nobody in Leiden refused to have their recording shown, though the researchers point out that some may have felt obliged. It’s also worth knowing that 45 of the 125 staff weren’t recorded in those nine months, and that it isn’t clear why.
+Nobody in Leiden refused to have their recording shown, though the researchers point out that some may have felt obliged. It’s also worth knowing that 45 of the 125 staff weren’t recorded in those nine months. In the interviews people mentioned lack of time, forgetting about it and unfamiliar equipment, but it isn’t clear whether that holds for those 45.
 
 There is [a separate page](/questions/being-recorded) for colleagues who have been asked themselves, and [an agreement](/sheets/agreement) to put on paper what recordings won’t be used for.`,
     open: 'Whether people feel free to say no, and how this goes in a neonatal unit that has never been recorded.',
@@ -233,9 +235,15 @@ The rest led to training, a change in a protocol or equipment, or a question for
     title: 'How the four compare',
     text: `They have each arranged it differently, although all four are academic centres, so we can’t say much about how this would work in a smaller hospital.
 
-[Leiden](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands) reviews with doctors and nurses together, and people can be recognised, so a lot of attention goes into consent and preparation. [Melbourne](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia) does it with a single action camera, mostly for junior doctors, and reviewed 37 of 108 recordings in four and a half years. [Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals, where more of it has been arranged by the hospital itself. [Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) records the widest range of procedures.
+[Melbourne](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia) works with a single action camera. Over four and a half years they recorded 108 resuscitations and formally reviewed 37 of them, mostly with junior doctors, and used the highlights for a 45-minute film that is now part of their resuscitation training.
 
-If you’d like to ask one of them, there’s a contact on each of their pages. Most of the studies on this site come from Leiden, so that’s the easiest one to read up on.`,
+In [Leiden](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands), doctors and nurses review their daily work together, with recordings in which people can be seen and heard. Because of that a lot of attention goes into consent and preparation. Most of the studies on this site come from there, so it’s also the easiest one to read up on.
+
+[Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals. Both have cameras in their resuscitation rooms, include it in the consent on admission, and delete recordings after a fixed number of days, so more of it has been arranged by the hospital itself.
+
+[Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) records the widest range of procedures, from respiratory support to lumbar punctures and surgery, partly with eye-tracking glasses.
+
+If you’d like to ask one of them, there’s a contact on each of their pages.`,
     open: 'How a small hospital holds sessions for its own staff.',
     from: ['units', 'Paper 4'],
   },
@@ -252,13 +260,13 @@ You don’t have to call it Neoflix, by the way. Leiden picked that name because
   },
   'to-keep-going': {
     title: 'How do you keep it going?',
-    text: `Not much is known about why it lasts in one unit and not in another, so we can only offer what the four do, and mostly what Leiden does. There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
+    text: `Not much is known about why it lasts in one unit and not in another. Trauma centres that had stopped mentioned too little support from the staff and too few people to run it, but centres that carried on were short of people as well. So we can only offer what the four do, and mostly what Leiden does. There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
 
 It has also grown gradually, from three procedures to nine in about two years. The advice from there is to let colleagues set the pace, because once it feels imposed they’re less likely to come up with ideas of their own.
 
 What needs attention again after a while is whether people still feel safe. According to one of the consultants in Leiden that even matters more once everybody is used to it, and there are always new colleagues who weren’t there at the beginning.`,
     open: 'What makes a neonatal unit stop, and how it goes in Leiden without a researcher who organises it.',
-    from: ['FAQ', 'Paper 2', 'Paper 4', 'Toolbox 17'],
+    from: ['FAQ', 'Paper 2', 'Paper 4', 'Ellis 1999', 'Toolbox 17'],
   },
   'other-uses': {
     title: 'What else can you use it for?',

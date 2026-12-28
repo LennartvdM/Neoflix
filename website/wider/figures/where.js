@@ -23,7 +23,7 @@ export const WHERE = {
     },
     'What had to be adjusted': beside('chair'),
     'What staff in Melbourne said': beside('behind'),
-    'What people said afterwards': { figure: 'afterwards', how: 'instead', whole: true, high: 260, holds: ['There were 297 attendances'] },
+    'What people said afterwards': { figure: 'filled', how: 'instead', words: 'All of it in a table', high: 2700, holds: ['There were 297 attendances'] },
     '101 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 },
   },
   'does-it-work': {

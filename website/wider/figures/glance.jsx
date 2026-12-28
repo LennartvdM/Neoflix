@@ -52,7 +52,7 @@ export const GLANCES = {
     <><Ask x={17} /><On x={43} /><Paper x={70} tick /></>,
   ],
   'the-familys-say': [
-    <><Screen x={29}><g transform="translate(0 4)"><Head x={-9} y={0} k={0.32} as="other" /><Head x={9} y={0} k={0.32} as="guide" /></g></Screen><On x={68} /><Ask x={94} /></>,
+    <><Screen x={29}><g transform="translate(0 4)"><Head x={-9} y={0} k={0.32} as="parent" /><Head x={9} y={0} k={0.32} as="partner" /></g></Screen><On x={68} /><Ask x={94} /></>,
     <Paper x={16} />,
     <><path d="M6 42 V8 H34 V42 M2 42 H40" {...line} stroke={L} strokeWidth="2" /><circle cx="28" cy="26" r="1.8" fill={L} /><On x={54} /><Paper x={82} tick /></>,
     <><Paper x={16} tick /></>,
@@ -64,10 +64,10 @@ export const GLANCES = {
     <Kept share={1} />,
   ],
   'the-family-sees-it': [
-    <><Heads of={['other', 'guide']} gap={21} /><On x={58} /><Screen x={95} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
-    <><Heads of={['other', 'guide', 'nurse']} gap={21} /><Screen x={101} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
-    <><Heads of={['other', 'guide']} gap={21} /><Screen x={92} y={24} off /></>,
-    <><Heads of={['other', 'guide']} gap={21} /><Screen x={92} y={24} off /></>,
+    <><Heads of={['parent', 'partner']} gap={21} /><On x={58} /><Screen x={95} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
+    <><Heads of={['parent', 'partner', 'nurse']} gap={21} /><Screen x={101} y={24}><Baby x={0} y={0} k={0.75} /></Screen></>,
+    <><Heads of={['parent', 'partner']} gap={21} /><Screen x={92} y={24} off /></>,
+    <><Heads of={['parent', 'partner']} gap={21} /><Screen x={92} y={24} off /></>,
   ],
   'what-changed': [
     <><rect x="3" y="18" width="32" height="22" rx="4" fill="#74bcc6" stroke={TEAL} strokeWidth="1.7" /><path d="M12 18 v-8 a3 3 0 0 1 6 0 v-2 a3 3 0 0 1 6 0 v10" fill="#fff" stroke={L} strokeWidth="1.5" /><Ask x={59} says="told" /><path d="M94 12 v24 M106 12 v24" {...line} stroke={BLUE} strokeWidth="6" /></>,
@@ -133,7 +133,7 @@ const Clock = ({ x, y = 24 }) => <><circle cx={x} cy={y} r="16" fill="#fff" stro
 const DECIDE = {
   Assessment: <><Paper x={18} /><path d="M46 14 l20 20 M66 14 l-20 20" {...line} stroke={L} strokeWidth="3" /></>,
   Time: <><Clock x={20} /><Heads x={52} gap={20} of={['doctor', 'nurse']} /></>,
-  'Patients and families': <><Heads x={14} gap={20} of={['other', 'guide']} /><Ask x={64} /></>,
+  'Patients and families': <><Heads x={14} gap={20} of={['parent', 'partner']} /><Ask x={64} /></>,
   Storage: <><Laptop x={25} /><Lock x={66} /></>,
   'An incident': <><Screen x={29}><path d="M-5 -8 L9 0 L-5 8 Z" fill={BLUE} /></Screen><Ask x={71} /></>,
   'Follow-up': <><Paper x={18} tick /><On x={42} /><Head x={66} y={25} k={0.46} as="nurse" /></>,

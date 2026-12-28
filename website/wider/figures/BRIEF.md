@@ -85,6 +85,13 @@ When a figure makes words superfluous, send the wider site's session one short m
 7. When there is something finished and green, one short message to the story's session with the commit, which merges it and updates the preview the owner looks at. Don't wait for that.
 8. Have one artifact of your own (never a second one, never the story's, never change its sharing) with all figures so far on one sheet, so that the owner can see them side by side.
 
+## Heads
+
+The owner, 2026-12-28: "The figures are starting to look like they're wearing hijabs or niqabs rather than medical caps". There was colour all the way round the face. A cap ends above where the eyes would
+be, and cheeks and chin are free; whoever looks aside has it lower at the back, with a small knot, as in the film. No mask under it either in these drawings: cap and mask together cover the face again.
+From behind the knot sits in the nape (in the middle of the head it is a nose). Who doesn't work on the ward has hair and no cap (`parent`, `partner`). Always take `Head`, `Person` or `CAP` from `people.jsx`; never draw a
+head by hand.
+
 ## Text and picture together (the owner, 2026-12-28; this goes before what stands above)
 
 > The illustrations shouldn't cannibalise the text but enrich the text though the text can be rewritten to use the illustrations where appropriate. We're going to handhold the user through everything and the tex and illustrations can overlap and dance and riff and interact

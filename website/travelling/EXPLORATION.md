@@ -431,6 +431,19 @@ are about, once, one after the other, and pointing at somebody lights up the wor
 **Seen** at 1026 and 1440 wide and on a phone, every stop. The first version was too quick and had the next paragraph already in view: now there is one paragraph at a time, a stop more for Leiden, and everybody takes 1.7 s to walk. The table is still there, folded under it, for who only looks something up. **Kept**, as the pattern: `wider/figures/BRIEF.md`, "Text and picture together". From here text and picture of a page come from one hand: the pages are divided between
 the two sessions.
 
+### 331. Caps that are caps, and the second walk
+
+The owner: "The figures are starting to look like they're wearing hijabs or niqabs rather than medical caps". Right, and the reason was one line of drawing: an ellipse of face in a round of colour, so that the
+colour went under the chin as well. The film never had that; its cap covers the top half and slants to the nape. The flat people now wear that one (`CAP`, `figures/people.jsx`), everywhere at once. Two things came to
+light by it: a knot in the middle of the back of a head is a nose, so it moved to the nape; and the parents had been wearing caps all along, against the owner's rule of 2026-12-22. They have hair now, as in the film.
+**A simplification is worth holding next to what it simplifies**, once, large.
+
+Second walk on `/questions/the-room`, "What people said afterwards" (`figures/forms.jsx`): a head for each of the 297 times somebody came. The first version had everybody change places at every stop, a swarm; now
+whoever fills in a form stays seated and the others get up, so that the empty seats are the four in ten nobody knows about. That is also what the text says there. The answer at the top of the page has back what was cut
+for the figure (fourteen doctors and a single nurse; the senior nurse whose concern Ruben can answer).
+
+Merged: performance round 25 (a6fab3f), the wider site (9ca4897), illustration (0d05a4e).
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
