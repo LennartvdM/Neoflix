@@ -8,7 +8,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- One page a round, whole and calm. Next: the two about the family (Is the family all right with it?, Can the family see it too?), then What does a session look like?.
+- One page a round, whole and calm. Next: Can the family see it too? (gently: four of the children in that study had died, and nothing hops there), then What does a session look like?.
 - On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
@@ -54,6 +54,13 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 20 · What the units ask the family, as a walk (2026-12-28)
+
+- **Two parents who stay where they are**, and a recording that goes further from them: in the child's record; on the ward's screen, where at "somebody of the family can be seen" a parent looks in at the edge and somebody comes
+  to ask; a door, a form and a signed sheet for when there's no time to ask; and then along a road to a calendar, a conference and the ethics committee. *Kept.* Whoever comes to ask is only there when there is something to ask.
+- Two sentences brought back to what the page can stand behind: "a few words at the bedside are enough to begin with" (nobody says that, and it is about consent) and "the further it goes, the more is asked".
+
 
 ### 19 · The first look, as a walk, and caps that are caps (2026-12-28)
 

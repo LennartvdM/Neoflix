@@ -99,6 +99,7 @@ export const WHERE = {
     'If somebody says no': beside('cover'),
   },
   'the-familys-say': {
+    'What the units ask': { figure: 'family-asked', how: 'instead', words: 'What is asked, in a table', high: 2300 },
     'In the United States': { figure: 'nine', how: 'instead', whole: true, high: 130, holds: ['Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.'] },
     'What a family will want to know': beside('parents'),
   },
