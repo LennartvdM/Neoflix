@@ -161,6 +161,7 @@
 /* Nine hospitals; and eleven hours. */
 .nfg-nine { max-width: 760px; }
 .nfg-nine > p { font-size: 16px; line-height: 1.45; margin-bottom: 12px; }
+.nfg-nine > div > span { transition: opacity 0.3s; } .nfg-nine .dim { opacity: 0.25; }
 .nfg-nine > div { display: flex; flex-wrap: wrap; gap: 12px 34px; }
 .nfg-nine > div span > span, .nfg-eleven > div span > span { display: flex; flex-wrap: wrap; gap: 4px; }
 .nfg-nine i { width: 30px; height: 30px; border-radius: 7px; background: var(--none); }
@@ -434,6 +435,7 @@
 /* The family (family.jsx). */
 .nfg-room .small { font-size: 14px; } .nfg-has .tick { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-has .road { fill: none; stroke: #c3cfe8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 10; }
 .nfg-has .edge { opacity: 0; transform: translateX(-34px); transition: opacity 0.4s, transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .edge.on { opacity: 1; transform: none; }
+.nfg-has .crossed { fill: none; stroke: var(--brand); stroke-width: 5; stroke-linecap: round; opacity: 0; transition: opacity 0.4s; } .nfg-has .crossed.on { opacity: 1; } .nfg-has.lit .lines.number { stroke: var(--doctor); }
 .far-off text { transition: fill 0.4s; } .far-off.lit text { fill: var(--brand); }
 
 /* Half an hour (halfhour.jsx). */
@@ -482,7 +484,7 @@
   .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(#f5f9fe calc(100% - 14px), rgba(244, 248, 254, 0)); }
   .nfg-walk__picture > div { position: static; }
   .nfg-walk__stop { min-height: max(300px, 46vh); }
-  :is(.nfg-how-long, .nfg-asked-thrice, .nfg-first-look, .nfg-worries) .nfg-room .title { font-size: 25px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: 21px; } .nfg-asked-thrice .nfg-asked-mark { translate: 14px 0; }
+  :is(.nfg-how-long, .nfg-asked-thrice, .nfg-first-look, .nfg-worries, .nfg-to-know) .nfg-room .title { font-size: 25px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: 21px; } .nfg-asked-thrice .nfg-asked-mark { translate: 14px 0; }
   .nfg-how-long .kept .where { display: none; } .nfg-how-long .kept .many { translate: 0 8px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {

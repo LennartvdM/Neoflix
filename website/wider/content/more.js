@@ -556,7 +556,7 @@ So the form changed along the way. They added a closing round, in which the chai
       tells: [
         { at: 'Only the baby and the hands', text: 'In Leiden such a recording is part of {record: the medical record}. {parents: The parents} aren’t asked separately, and they can see it.' },
         { at: 'If the family is in the picture', text: 'When staff can be recognised, the recording is made only to improve care, and parents aren’t asked beforehand. But if {seen: somebody of the family can be seen}, they’re asked before it’s reviewed.' },
-        { at: 'When there’s no time to ask', text: 'With an emergency you can’t explain it first, so this has been arranged in advance. In Philadelphia it’s part of {admission: the consent on admission}, and parents can opt out. In Vienna they get {form: a form} with which they can say no. Melbourne has {waiver: a waiver} for teaching and quality.' },
+        { at: 'When there’s no time to ask', text: 'With an emergency you can’t explain it first, so this has been arranged in advance. In Philadelphia it’s part of {admission: the consent on admission}, and parents can opt out. In Vienna they get {form: a form} with which they can say no. Melbourne has {waiver: a waiver} for teaching and quality.\n\nAccording to the toolbox the law often allows for exceptions here. It differs by country, so it advises asking your legal department or ethics committee.' },
         { at: 'When it goes further', text: 'The rules usually become stricter when a recording goes further. In Philadelphia they ask again if they want to {longer: keep it longer}, and in Melbourne if it’s for {stage: a conference or a publication}. For {ethics: research} it goes to the ethics committee there.' },
         { at: 'And on your own ward', text: 'This is what the units do, and your own hospital may require something else. {officer: Your privacy officer} will know.\n\nNot asking isn’t the same as not telling: parents should know about it in any case. There are [a few sentences](/sheets/parents) you could use {tell: at the bedside}.' },
       ],
@@ -570,10 +570,17 @@ So the form changed along the way. They added a closing round, in which the chai
         ['For research', 'A separate application to the ethics committee', 'Melbourne'],
       ],
       note: 'This is what the units do, not what your own hospital requires. Not asking isn’t the same as not telling: parents should know about it in any case.',
-      from: ['units', 'Paper 6'],
+      from: ['units', 'Paper 6', 'FAQ'],
     },
     {
       kind: 'list', name: 'What a family will want to know',
+      tells: [
+        { at: 'What is it for?', text: 'For learning from {team: how you work together}. Their child will be in the picture, but it’s about you. It helps to say {not: what you won’t use it for} as well.' },
+        { at: 'Who gets to see it?', text: '{who: The people who come to a session}, and perhaps {it: somebody from IT}. If you’ve agreed on that beforehand, and on {where: where it’s kept}, everybody can give the same answer.' },
+        { at: 'How long do you keep it?', text: 'That {long: differs a lot between units}, so it’s good to know [how long it is with you](/questions/kept-for). They may also ask whether {delete: it can be deleted}. Agree on who decides about that.' },
+        { at: 'Can we see it?', text: 'It’s best not to say no at the bedside, since parents may have {see: a right to it}. You can say that you’ll ask {with: who can look at it with them}. This is [how it was for parents in Leiden](/questions/the-family-sees-it).' },
+        { at: 'Who can we call?', text: 'Nobody has to decide or remember everything there and then. {card: A name and a number} on paper will do.\n\nFor the rest there are [sentences you could use](/sheets/parents), also for when it has already been recorded.' },
+      ],
       lines: [
         'What it’s for, and what it won’t be used for.',
         'Who gets to see it, and where it’s kept.',
@@ -583,11 +590,6 @@ So the form changed along the way. They added a closing round, in which the chai
       ],
       note: 'The European privacy rules (GDPR) ask for most of this as well. Your data protection officer can tell you whether consent has to be in writing.',
       from: ['Toolbox 3.1', 'FAQ'],
-    },
-    {
-      kind: 'text', name: 'When there’s no time to ask',
-      text: 'With an emergency you can’t explain a recording first. The units have solved that in advance, each in a different way: Philadelphia with the consent on admission, Vienna with a form for opting out, and Melbourne with a waiver for teaching and quality. According to the toolbox the law often allows for exceptions here, but it advises asking your legal department or ethics committee, since this differs by country.',
-      from: ['units', 'FAQ'],
     },
     {
       kind: 'text', name: 'In the United States',

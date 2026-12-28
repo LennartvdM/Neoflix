@@ -1,13 +1,16 @@
 /** consent.jsx — who is asked, and where a recording can still stop. */
-import React from 'react';
+import React, { useState } from 'react';
 
-/** Nine hospitals: a square each. */
-export function Nine() {
+/** Nine hospitals: a square each, under the sentence that says it. Its numbers are the squares: point at one, and the others step back. */
+export function Nine({ part }) {
+  const [on, setOn] = useState(null);
+  const words = part.text.split(/(Four require consent|Five don’t|in two of those five families can opt out)/);
+  const about = (text) => ({ Four: ['yes'], Five: ['out', 'none'], 'in t': ['out'] })[text.slice(0, 4)];
   const kinds = [['yes', 4, 'require consent'], ['out', 2, 'don’t, but families can opt out'], ['none', 3, 'don’t']];
   return (
     <div className="nfg-card nfg-nine">
-      <p>Nine hospitals there that use video review in neonatal care, and how they arrange it with families</p>
-      <div>{kinds.map(([kind, n, what]) => <span key={kind}><span aria-hidden="true">{Array.from({ length: n }, (_, k) => <i key={k} className={kind} style={{ '--n': k }} />)}</span><small>{what}</small></span>)}</div>
+      <p>{words.map((w) => (about(w) ? <span key={w} className="nfg-says" onPointerEnter={() => setOn(about(w))} onPointerLeave={() => setOn(null)}>{w}</span> : w))}</p>
+      <div>{kinds.map(([kind, n, what]) => <span key={kind} className={on && !on.includes(kind) ? 'dim' : ''}><span aria-hidden="true">{Array.from({ length: n }, (_, k) => <i key={k} className={kind} style={{ '--n': k }} />)}</span><small>{what}</small></span>)}</div>
     </div>
   );
 }

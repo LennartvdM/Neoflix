@@ -24,6 +24,7 @@ import { HoldsBack } from './survey';
 import { Asks, Need, Teach, Ways } from './tables';
 import { Talk } from './talk';
 import { Grew, Kept } from './time';
+import { WantsToKnow } from './toknow';
 import { Moved } from './two';
 import { Uses } from './uses';
 import { Views } from './views';
@@ -70,6 +71,7 @@ export default {
   studies: Studies,
   talk: Talk,
   teach: Teach,
+  'to-know': WantsToKnow,
   uses: Uses,
   views: Views,
   watched: WatchedTogether,

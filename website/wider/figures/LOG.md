@@ -8,7 +8,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say. Next: the-familys-say.
+- All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say, the-familys-say. Next: kept-for.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
 ## For the owner
@@ -53,6 +53,14 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 24 · Is the family all right with it?, whole (2026-12-28)
+
+- **What a family will want to know is a conversation at the bedside** (`toknow.jsx`): five questions the parents ask, and the nurse who came to tell them. They stay at the bed all the way. Each stop says what to have agreed
+  beforehand, and leads to the page that has the rest. The five in a list are folded beneath it.
+- "When there's no time to ask" stood on the page twice, in the walk and as a part. The part is gone; what only it said (the law often allows for exceptions, ask your legal department) is in the walk now.
+- In the United States: the sentence is back above the nine squares, and pointing at one of its numbers leaves only those squares standing.
+- Learned: a thing from `props.jsx` that isn't in a `Set` has no colours, and comes out black. `figures-check` can't see that; a photo does.
 
 ### 23 · Is your team all right with it?, whole (2026-12-28)
 

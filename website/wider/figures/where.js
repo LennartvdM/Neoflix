@@ -100,7 +100,7 @@ export const WHERE = {
   'the-familys-say': {
     'What the units ask': { figure: 'family-asked', how: 'instead', words: 'What is asked, in a table', high: 2300 },
     'In the United States': { figure: 'nine', how: 'instead', whole: true, high: 130, holds: ['Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.'] },
-    'What a family will want to know': beside('parents'),
+    'What a family will want to know': { figure: 'to-know', how: 'instead', words: 'The five in short', high: 2350 },
   },
   'what-it-costs': {
     '11 hours': { figure: 'eleven', how: 'instead', whole: true, high: 190, holds: ['eight and a half for the seventeen people who come, and two to three for the chair'] },
