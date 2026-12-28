@@ -116,19 +116,26 @@ export function develops(root, table, { skip = () => false } = {}) {
 }
 /**
  * And the light it stands in: `lights` { sky, key, fill } of the kinds they are, `scene` with its background, fog and drawn line. `lit(true)`: as on film.
- * `air`: what is behind everything there, if not the haze of a room.
+ * `air`: what is behind everything there, if not the haze of a room. `power`: `DEEP`, or as strong as they are (what the cameras of `recorded` see has a strong light of its own: more, and the towel lay in the dark).
  */
-export function daylit(scene, { sky, key, fill }, { air = 'air' } = {}) {
+/** How strong each light is in the room of the recording, times what it is for a thought: less from all round, more from one side. So a thing has a dark side, and is really there. */
+export const DEEP = { sky: 0.78, key: 1.36, fill: 0.75, round: 0.8 };
+export function daylit(scene, { sky, key, fill }, { air = 'air', power = { sky: 1, key: 1, fill: 1, round: 1 } } = {}) {
   let was = null;
+  const strong = [[sky, power.sky], [key, power.key], ...(fill ? [[fill, power.fill]] : [])];
   return (yes) => {
     if (yes === !!was) return;
     const all = [[sky.color, 'sky'], [sky.groundColor, 'ground'], [key.color, 'sun'], ...(fill ? [[fill.color, 'cool']] : [])];
     if (yes) {
-      was = { colors: all.map(([c]) => c.clone()), background: scene.background };
+      was = { colors: all.map(([c]) => c.clone()), powers: strong.map(([o]) => o.intensity), round: scene.environmentIntensity, background: scene.background };
+      strong.forEach(([o, k]) => (o.intensity *= k));
+      scene.environmentIntensity *= power.round;
       all.forEach(([c, name]) => c.set(real(name)));
       scene.background = new THREE.Color(real(air));
     } else {
       all.forEach(([c], i) => c.copy(was.colors[i]));
+      strong.forEach(([o], i) => (o.intensity = was.powers[i]));
+      scene.environmentIntensity = was.round;
       scene.background = was.background;
       was = null;
     }

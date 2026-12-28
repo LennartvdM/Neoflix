@@ -67,3 +67,5 @@ export const REAL = {
   line: ['#5b4a63', '#5a3a40', '#4c2a26'], // round things
 };
 export const real = (name) => REAL[name][DEGREE];
+/** The line round it, where it is drawn flat (wider/figures): its own colour, a good deal deeper. */
+export const edge = (name, k = 0.64) => `#${[1, 3, 5].map((i) => Math.round(parseInt(real(name).slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')}`;
