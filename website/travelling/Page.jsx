@@ -703,7 +703,7 @@ function Parts({ outline }) {
     </div>
   );
 }
-const outlineFor = (slug) => (slug === CONTENTS_PAGE ? [LOOKS_UP, ...IN_CONTENTS] : outlineOf({ home: homeOf(slug), more: MORE[slug], sheets: PLACES[slug].sheets }));
+const outlineFor = (slug, least) => (slug === CONTENTS_PAGE ? [LOOKS_UP, ...IN_CONTENTS] : outlineOf({ home: homeOf(slug), more: MORE[slug], sheets: PLACES[slug].sheets }, least));
 
 /** What the film's place takes from who is over it: a tick of the wheel or a swipe walks on, a pointer is looked at, a press goes back into it. */
 function Band({ said, is, does, walked }) {
@@ -779,7 +779,7 @@ export default function Page({ slug, anchor, way, band, side, said, is, does }) 
   const [walked, setWalked] = useState(false);
   const [past, setPast] = useState(false);
   // (Beside the film the row of parts is under the first screen, so there the bar has them from the start.)
-  const parts = past || side ? outlineFor(slug) : null;
+  const parts = side ? outlineFor(slug, 3) : past ? outlineFor(slug) : null;
   const walks = (axis, d) => {
     setWalked(true);
     does.onWalk(axis, d);

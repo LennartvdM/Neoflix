@@ -74,8 +74,10 @@ const inWindow = async (name, viewport, phone) => {
   // The name is that door everywhere: in the way in's bar and in the questions' bar.
   // Where the film stands beside the text, what is on the page can be reached from the first screen.
   if (!phone) {
-    await page.goto(`${base}/questions/a-session/`);
-    if (!(await page.waitForSelector('.trv-pg.beside .trv-pg__drops button', { timeout: 6000 }).catch(() => null))) fault('a-session', 'no list of parts in the bar');
+    for (const slug of ['a-session', 'does-it-work']) {
+      await page.goto(`${base}/questions/${slug}/`);
+      if (!(await page.waitForSelector('.trv-pg.beside .trv-pg__drops button', { timeout: 6000 }).catch(() => null))) fault(slug, 'no list of parts in the bar');
+    }
   }
   // A place of the story has an address: one lands there, and walking on it goes along.
   await page.goto(`${base}/travelling/?at=desk`);

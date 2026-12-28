@@ -385,6 +385,11 @@ With that the sixteen could be looked at after all, and in the corridor "at your
 After the story the questions, twelve of the 32 side by side in the owner's window. Eleven stand on the pale floor and the route under them reads well. At "What do you record?" the picture goes all the way down, and there "The room", "Your team" and "The family sees it" lay over teal heads and a monitor. **Built:** a fade under the route, in the floor's own colour, so that where there is floor nothing is to be seen of it. **Kept.** The sweep cannot find this one: it measures words
 against words and buttons, not against the picture. That takes looking.
 
+### 324. The wider site's corrections, and three parts are a list too (2026-12-28)
+
+Merged 2d96a7a from the wider site's session: a fresh reader held the newest parts against their sources. Three things we had wrong are right now (Pemba recorded for four weeks; twelve of its mothers had not answered, which is not the same as uncomfortable; trauma centres that stopped had named problems, not reasons), and "Does it work?" has one table of studies, newborns first. Joining two tables left that page with three parts, and "On this page" came from four on: so it went, a round after it had come (321). Beside the
+film it comes from three now: the page is some 3,500 px long, and there the button is the only way to what is under the first screen.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
