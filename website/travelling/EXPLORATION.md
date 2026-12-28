@@ -506,6 +506,12 @@ Five walks looked at at 384 x 700, stop by stop (what-is-recorded, does-it-work,
 title stays there (336), it has to be readable all the time, and on "What if a mistake is on it?" the film walks through the corridor, with doors going by behind the words. There is light behind them now, in every strip: in a room one doesn't
 see it, since that wall is bare already. Merged as well: "On the day", seen through the camera (6de6624).
 
+### 340. No gleam round the ring
+
+The owner (2026-12-28, with a screenshot of the first scene, everybody in it): "This blue streak that goes round the circle is distracting and also seems to intersect the characters". It was the gleam for a slow phone, for as long as nobody
+has come yet: flat, over the picture, and so over whoever stands there. In four ways of coming in (as it is, four times slower, the video three seconds late, from a page) it was only there with nobody in the ring, so how it stayed on isn't
+known. It has no work left either: since the opening is a video they are there within a second or two. Out, and the ring stays white.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
