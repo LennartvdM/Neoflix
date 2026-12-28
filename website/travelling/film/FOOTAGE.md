@@ -36,8 +36,9 @@ photo look that the round heads can't carry. The faces stay empty. No black. It 
 
 ## Whose is what
 
-- This session: the colour and light of all footage. In `headcam.js` and the engine (`stage.js`, `cel.js`, `outline.js`, `haze.js`, `soften.js`, `pace.js`) the performance session works as well
-  (`session_0192rgp9c5Sw4gMtTxa6u9kD`, branch `claude/neoflix-performance`): tell it what you are going to touch there, and measure what it costs on a slow phone (the owner has a Galaxy A25).
+- This session: the colour and light of all footage. In `headcam.js` and the engine (`stage.js`, `cel.js`, `outline.js`, `haze.js`, `soften.js`, `pace.js`) the performance session worked
+  until 2026-12-28; the owner has ended it and all of its work is merged. So the engine is yours to touch where the colour needs it: `PERFORMANCE-LOG.md` says what was measured and why things
+  are as they are. Measure what your change costs on a slow phone (the owner has a Galaxy A25).
 - The scenes and the story: `session_0192rgp7SgqkAmqySQeC3vFf`, branch `claude/vigilant-gates-7qrzzs`, which also merges and updates the preview. The figures: `session_0192rgp6iX4nkLrK2MUsuBbg`,
   branch `claude/neoflix-illustration`. In the figures you change only the colours of what is on a screen, and you say so.
 - Never change a geometry or a material that is shared in place: `.clone()` it first. The same characters stand in both worlds.
