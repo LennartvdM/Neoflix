@@ -30,6 +30,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 107 · The tone of what is new today
+
+Two of the other eight pages read as a reader (the staff's say, the family's say): nothing at odds with mine. The other six are still to be read that way. Then the thirteen gone through for what the owner calls typical Claude prose, by pattern ("X, not Y", "that's something", a short sentence that closes the door).
+Sixteen hits in all, most of them plain statements; three were not, and are smoother now.
+
+### 106 · Two more studies, and one amount of money
+
+Looked for how long it lasts and how it goes in smaller hospitals. On those two: nothing. **Found and kept:** a trial in Uganda in which lots decided who looked at recordings of their practice (Odongkara 2020, in full), the only one of
+its kind on the page, with a small difference, on a mannequin; a review of 28 studies on trauma teams (Othman 2026, summary), which says as well that lasting effects and patients are hardly shown; and from that one the only amount of
+money we've met, 9,000 to 40,000 dollars, without what it's made of.
+
 ### 105 · If the patient can speak for themselves
 
 "Outside neonatology" only said that consent would be different there, and "How this works when the patient is an adult" stood under what we don't know. Looked for whether patients have been asked. **Found and kept:** 49 of them, before an
