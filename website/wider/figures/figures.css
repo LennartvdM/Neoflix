@@ -8,7 +8,7 @@
 .nfg b { font-weight: 600; color: var(--brand); }
 .trv-pg__main > .nfg-part > .trv-pg__small { margin-top: 10px; }
 .nfg-words { margin-top: 10px; font-size: 15px; }
-.nfg-words > summary { width: max-content; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); padding: 4px 0; }
+.nfg-words > summary { width: fit-content; max-width: 100%; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); padding: 4px 0; }
 .nfg-words > summary:hover { color: var(--accent); }
 .nfg-words > section { margin-top: 8px; }
 
