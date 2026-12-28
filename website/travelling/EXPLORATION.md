@@ -409,6 +409,10 @@ the build fails when a figure no longer says what the page says. **Kept.**
 
 It also saw that a step from `?at=desk` now and then did nothing in the check. Twenty-three tries at all moments, thirteen of them on a processor eight times slower, all went. What is left is the one frame between the picture and the listening; the story listens before the first picture now, and the check says whether the key was heard.
 
+### 328. Shorter answers, and three more figures (2026-12-28)
+
+Merged from two sessions at once: the seven longest answers are up to a third shorter (what stands in the table or the figure under it is said there only), and the units side by side, what they use and two years of sessions can be seen. **Looked at** three of those pages, whole; the qualifications are still in the answers. They fit each other: a figure lets the text above it say less. **Kept.**
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
