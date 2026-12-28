@@ -380,6 +380,11 @@ does what it did. The first place has none: that is `/travelling` itself. **Kept
 
 With that the sixteen could be looked at after all, and in the corridor "at your back." stood behind "Read more", in every wide window. The words stand higher there now. The sweep knew: its part `tale` reports it in four windows, but I had been running only `phone` and `desk` since that button came. A check that is not run finds nothing; the three go together from here on.
 
+### 323. A ground under the route (2026-12-28)
+
+After the story the questions, twelve of the 32 side by side in the owner's window. Eleven stand on the pale floor and the route under them reads well. At "What do you record?" the picture goes all the way down, and there "The room", "Your team" and "The family sees it" lay over teal heads and a monitor. **Built:** a fade under the route, in the floor's own colour, so that where there is floor nothing is to be seen of it. **Kept.** The sweep cannot find this one: it measures words
+against words and buttons, not against the picture. That takes looking.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

@@ -357,6 +357,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 
 /* ── the route ────────────────────────────────────────────────────── */
 .trv-route { position: absolute; left: 124px; right: 70px; bottom: 14px; height: 80px; z-index: 6; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 0.4s, transform 0.6s var(--ease); }
+/* The ground it stands on, for where the picture goes all the way down (`recorded`, the corridor): in the floor's own colour, so elsewhere there is nothing to be seen of it. */
+.trv-route::before { content: ''; position: absolute; left: -124px; right: -70px; top: -34px; bottom: -14px; pointer-events: none; background: linear-gradient(rgba(212, 223, 238, 0), rgba(212, 223, 238, 0.8) 42%, rgba(212, 223, 238, 0.92)); }
+.upright .trv-route::before,
+.lying .trv-route::before { display: none; }
 .trv-route.shown { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.2s; }
 /* One chapter: the strip its stops stand on. */
 .trv-route__chapter { position: absolute; top: 19px; height: 57px; left: calc(var(--from) - 64px); width: calc(var(--wide) + 128px); border-radius: 20px; background: rgba(255, 255, 255, 0.42); }
