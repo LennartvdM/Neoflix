@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 35 · The white, on everybody's pages (2026-12-28)
+
+- The other fourteen pages looked at whole after round 33. The comic panels, the dark number card and the tables with small drawings had stayed tight and have their room now.
+- A side effect mended: with the wider margin the drawings beside a text were squeezed until their letters couldn't be read. They are never narrower than 216 px.
+
 ### 34 · Out of focus behind words, and a softer marker (2026-12-28)
 
 - The owner, on the rings: "Use a (baked?) background blur for where the image and text overlap". `Soft.jsx`: what is drawn goes out of focus behind the words that stand over it. It is part of the drawing (two copies and a

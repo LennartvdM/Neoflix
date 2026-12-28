@@ -192,16 +192,16 @@
 .nfg-uses thead th { width: 10.4%; padding: 0 3px 9px; vertical-align: bottom; font: 500 13.5px/1.25 var(--text); color: var(--ink); text-align: center; }
 .nfg-uses thead .who { width: auto; padding-left: 14px; text-align: left; }
 .nfg-uses thead svg { width: 38px; margin: 0 auto 4px; }
-.nfg-uses tbody tr > * { padding: 9px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-uses tbody tr > * { padding: 16px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
 .nfg-uses tbody th { text-align: left; font: 500 16px/1.2 var(--display); color: var(--brand); }
 .nfg-uses tbody i { display: block; width: 18px; height: 18px; margin: 0 auto; border-radius: 6px; background: var(--doctor); }
 .nfg-uses tbody .who { padding-left: 14px; font-size: 14px; line-height: 1.35; color: var(--soft); }
-.nfg-uses .nfg-key { margin: 6px 0 0; }
+.nfg-uses .nfg-key { margin: 14px 0 0; }
 
 /* The four side by side. */
 .nfg-compare .nfg-card { padding-block: 20px; }
-.nfg-compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14.5px; line-height: 1.4; }
-.nfg-compare :is(td, th) { padding: 9px 14px 9px 0; text-align: left; vertical-align: top; }
+.nfg-compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14.5px; line-height: 1.55; }
+.nfg-compare :is(td, th) { padding: 18px 20px 18px 0; text-align: left; vertical-align: top; }
 .nfg-compare tbody tr > * { border-top: 1px solid rgba(28, 28, 110, 0.1); }
 .nfg-compare thead th { font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-compare thead td { width: 16%; }
 .nfg-compare tbody th { font: 500 16px/1.25 var(--display); color: var(--brand); }
@@ -220,10 +220,10 @@
 .nfg-mark svg { width: 76px; height: 42px; }
 
 /* Six fields. */
-:is(.nfg-fields, .nfg-teach) ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
-:is(.nfg-fields, .nfg-teach) li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 16px; background: #fff; }
+:is(.nfg-fields, .nfg-teach) ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+:is(.nfg-fields, .nfg-teach) li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 20px; align-items: center; padding: 24px 26px 24px 20px; border-radius: 16px; background: #fff; }
 :is(.nfg-fields, .nfg-teach) h3 { font: 500 18px/1.25 var(--display); margin-bottom: 2px; }
-:is(.nfg-fields, .nfg-teach) p { font-size: 15px; line-height: 1.42; } :is(.nfg-fields, .nfg-teach) small { font-size: 14px; color: var(--soft); }
+:is(.nfg-fields, .nfg-teach) p { font-size: 15px; line-height: 1.55; } :is(.nfg-fields, .nfg-teach) small { font-size: 14px; color: var(--soft); }
 
 /* As it is asked, and why. */
 .nfg-asks .nfg-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 28px; padding-block: 28px; }
@@ -236,14 +236,14 @@
 /* Who one needs. */
 .nfg-need .nfg-card { padding-block: 22px; }
 .nfg-need .nfg-key { margin: 0 0 6px; } .nfg-need .nfg-key b { margin-left: calc(20% + (80% - 40px) * 0.5 + 40px); }
-.nfg-need dl > div { display: grid; grid-template-columns: 20% minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; padding: 9px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-need dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } .nfg-need dd { font-size: 14.5px; line-height: 1.42; }
-.nfg-need .there span { display: flex; gap: 2px; margin-bottom: 3px; } .nfg-need .there svg { width: 25px; height: 25px; }
+.nfg-need dl > div { display: grid; grid-template-columns: 20% minmax(0, 1fr) minmax(0, 1fr); gap: 6px 30px; padding: 20px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-need dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } .nfg-need dd { font-size: 15px; line-height: 1.55; }
+.nfg-need .there span { display: flex; gap: 2px; margin-bottom: 7px; } .nfg-need .there svg { width: 25px; height: 25px; }
 
 /* Two ways, and what each tells. */
-.nfg-ways table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.42; }
-.nfg-ways thead td { width: 24%; } .nfg-ways thead th { padding: 0 16px 8px 0; text-align: left; font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-ways thead svg { display: inline-block; width: 66px; margin-right: 10px; vertical-align: middle; }
-.nfg-ways tbody tr > * { padding: 9px 16px 9px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); text-align: left; vertical-align: top; }
+.nfg-ways table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.55; }
+.nfg-ways thead td { width: 24%; } .nfg-ways thead th { padding: 0 28px 16px 0; text-align: left; font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-ways thead svg { display: inline-block; width: 66px; margin-right: 10px; vertical-align: middle; }
+.nfg-ways tbody tr > * { padding: 18px 28px 18px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); text-align: left; vertical-align: top; }
 .nfg-ways tbody th { font: 500 16.5px/1.25 var(--display); color: var(--brand); }
 .nfg-ways i { float: left; width: 16px; height: 16px; margin: 3px 9px 0 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--doctor); }
 .nfg-ways i + span { display: block; overflow: hidden; }
@@ -257,9 +257,9 @@
 
 /* When there is less room. */
 :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) .nfg-card { padding-block: 16px; }
-:is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { display: grid; grid-template-columns: 76px minmax(0, 5fr) minmax(0, 8fr); gap: 4px 20px; align-items: center; padding: 6px 0; }
+:is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { display: grid; grid-template-columns: 76px minmax(0, 5fr) minmax(0, 8fr); gap: 6px 28px; align-items: center; padding: 15px 0; }
 :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.1); }
-:is(.nfg-less-room, .nfg-decide, .nfg-ran-into) svg { width: 76px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { font-size: 15px; line-height: 1.4; }
+:is(.nfg-less-room, .nfg-decide, .nfg-ran-into) svg { width: 76px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { font-size: 15px; line-height: 1.55; }
 
 .nfg-decide dl > div { grid-template-columns: 76px minmax(0, 4fr) minmax(0, 8fr) minmax(0, 5fr); } .nfg-decide .more { text-align: right; }
 
@@ -285,7 +285,7 @@
 
 
 /* Beside a list that leaves room: a small scene (aside.jsx). Without that room it isn't there. */
-.nfg-beside { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: 0 20px; align-items: center; }
+.nfg-beside { display: grid; grid-template-columns: minmax(0, 760px) minmax(216px, 1fr); gap: 0 32px; align-items: center; }
 .nfg-beside > section { min-width: 0; }
 .nfg-beside > .nfg > svg { width: 100%; max-width: 250px; margin: 0 auto; }
 @container (max-width: 900px) { .nfg-beside { grid-template-columns: minmax(0, 760px); } .nfg-beside > .nfg { display: none; } }
