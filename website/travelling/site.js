@@ -97,5 +97,5 @@ export const ASK = [
   ['Can parents refuse?', 'the-familys-say'],
   ['What if a mistake is on the recording?', 'a-mistake'],
   ['How long do we keep a recording?', 'kept-for'],
-  ['Which camera do we need?', 'does-it-work'],
+  ['Which camera do we need?', 'what-is-recorded'],
 ];
