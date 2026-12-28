@@ -158,19 +158,6 @@
 .nfg-moved .came { grid-column: 2 / 4; align-self: end; justify-self: end; max-width: none; text-align: right; font-weight: 500; color: var(--brand); }
 .nfg-hear { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Half an hour, to scale. */
-.nfg-half-hour h2 { font-size: 21px; margin-bottom: 6px; }
-.nfg-half-hour p { max-width: none; }
-.nfg-half-hour .over { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 5px; padding-left: 10%; font-size: 15px; line-height: 1.35; }
-.nfg-half-hour .bar { position: relative; height: 34px; border-radius: 9px; background: #e4eafd; overflow: hidden; }
-.nfg-half-hour .bar i { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; }
-.nfg-half-hour .film { border-radius: 6px; background: var(--doctor); }
-.nfg-half-hour .film svg { width: 12px; }
-.nfg-half-hour .sum { background: #8fd3d8; }
-.nfg-half-hour .under { position: relative; height: 24px; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--soft); }
-.nfg-half-hour .under span { position: absolute; translate: -50%; white-space: nowrap; }
-.nfg-half-hour .under span:first-child { translate: 0; } .nfg-half-hour .under span:last-child { translate: -100%; }
-
 /* Nine hospitals; and eleven hours. */
 .nfg-nine { max-width: 760px; }
 .nfg-nine > p { font-size: 16px; line-height: 1.45; margin-bottom: 12px; }
@@ -328,8 +315,6 @@
   .nfg .nineteen { flex-wrap: wrap; }
   .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
-  .nfg-half-hour .over { padding-left: 0; font-size: 14px; }
-  .nfg-half-hour .under span:nth-child(6) { display: none; }
   .nfg-melbourne li { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: start; } .nfg-melbourne li > svg { width: 72px; }
   .nfg-who-sees dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-who-sees dt { grid-row: auto; }
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
@@ -366,8 +351,6 @@
   /* (a small scene: one thing in it moves, once) */
   .nfg-beside g[class] { transition: transform 0.9s 0.35s cubic-bezier(0.3, 1.35, 0.5, 1); transform-box: fill-box; transform-origin: 50% 100%; }
   .nfg-views g[class] { transition: transform 0.8s 0.5s cubic-bezier(0.3, 1.35, 0.5, 1); }
-  .nfg-half-hour .film { transition: opacity 0.4s, transform 0.5s cubic-bezier(0.3, 1.35, 0.5, 1); transition-delay: calc(var(--n) * 0.22s + 0.2s); }
-  .nfg:not(.in) .film { opacity: 0; transform: translateY(-8px); }
   .nfg-a-draw { stroke-dasharray: 1; transition: stroke-dashoffset 1.8s 0.3s linear; }
   .nfg:not(.in) .nfg-a-draw { stroke-dashoffset: 1; }
   .nfg:not(.in) .nfg-a-drop { transform: translateY(-46px); }
@@ -452,6 +435,12 @@
 .nfg-room .small { font-size: 14px; } .nfg-has .tick { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-has .road { fill: none; stroke: #c3cfe8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 10; }
 .nfg-has .edge { opacity: 0; transform: translateX(-34px); transition: opacity 0.4s, transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .edge.on { opacity: 1; transform: none; }
 .far-off text { transition: fill 0.4s; } .far-off.lit text { fill: var(--brand); }
+
+/* Half an hour (halfhour.jsx). */
+.nfg-has .passes { transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .passes rect { fill: #d3dbfb; }
+.nfg-has .piece.later { opacity: 0.3; } .nfg-has .piece { transition: fill 0.4s, opacity 0.6s 0.8s; }
+.nfg-has .ending { fill: #8fd3d8; opacity: 0.25; transition: opacity 0.6s; } .nfg-has .ending.on { opacity: 1; }
+.nfg-has .rule { fill: none; stroke: #aebbdb; stroke-width: 6; stroke-linecap: round; transition: stroke 0.4s; } .nfg-has.lit .rule { stroke: var(--doctor); }
 
 /* The first look (first.jsx). */
 .nfg-has .press { fill: #aebbdb; transition: fill 0.4s; } .nfg-has.lit .press { fill: var(--doctor); }

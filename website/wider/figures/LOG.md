@@ -8,7 +8,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- One page a round, whole and calm. Next: What does a session look like?, the last of the seven without a walk. Then each of the seven whole, from the answer to the sheet, as one page.
+- All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round, the-staffs-say first.
 - On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
@@ -54,6 +54,15 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 22 · Half an hour, as a walk (2026-12-28)
+
+- **A new part on What does a session look like?**, first on the page: one room and the same eight people from the first minutes to the last, and the half hour at the foot, which fills as one reads. The three rules are on the wall
+  while the chair says them; when a remark gets personal the chair steps in, and the same colleague says it again as a question, and stays. *Kept.* Its text is after the chair's list, and links to it.
+- The strip of half an hour that stood at the top (round 5) is part of it now, and gone by itself. It says "for instance", because nobody prescribes where the fragments fall.
+- On this page the film beside the text shows the same scene at the same time, a table with people round it, in three dimensions and in two. That wasn't planned, and it's the first time the two feel like one story.
+- With this all seven pages have a walk.
+
 
 ### 21 · How it was for parents, as a quiet walk (2026-12-28)
 

@@ -10,7 +10,8 @@ import { Asked } from './family';
 import { FirstLook } from './first';
 import { Filled } from './forms';
 import { Decide, Fields, Glance, Mark, RanInto } from './glance';
-import { HalfHour, Hours } from './hours';
+import { HalfAnHour } from './halfhour';
+import { Hours } from './hours';
 import { HowLong } from './keeps';
 import { LessRoom, Looking } from './looking';
 import { Mistake } from './mistake';
@@ -48,7 +49,7 @@ export default {
   'first-look': FirstLook,
   glance: Glance,
   grew: Grew,
-  'half-hour': HalfHour,
+  'half-an-hour': HalfAnHour,
   'holds-back': HoldsBack,
   'how-long': HowLong,
   kept: Kept,

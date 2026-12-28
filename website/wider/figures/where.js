@@ -87,7 +87,7 @@ export const WHERE = {
     },
   },
   'a-session': {
-    top: { figure: 'half-hour', high: 190, holds: ['In Leiden it’s half an hour'] },
+    'Half an hour, from beginning to end': { figure: 'half-an-hour', how: 'instead', words: 'The five moments in short', high: 2800 },
     'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 620 },
     'About what was agreed': talk(330), 'About a bend in the catheter': talk(400), 'About what could be better': talk(230),
   },

@@ -857,6 +857,25 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'a-session': [
     {
+      kind: 'steps', name: 'Half an hour, from beginning to end',
+      tells: [
+        { at: 'Beforehand', text: '{them: The people in the recording} have watched it with {chair: the chair}, and agreed that it’s shown. They’re there themselves if they can be. Doctors and nurses are both invited, for a time when both can come.' },
+        { at: 'The first minutes', text: '{chair: The chair} says what it’s for: learning from how we work, and not an assessment. Then {rules: the three rules}: be specific, describe without judging, and talk about what was done and not about the person. And a thank you to those who let themselves be recorded.' },
+        { at: 'A fragment, and then talking', text: 'About fifteen minutes of the half hour are for {fragment: the recording}, so that half of the time is left to talk. The chair begins with what went well, and asks {quiet: people who haven’t spoken yet} what they saw.' },
+        { at: 'When it gets personal', text: 'It can happen that {one: somebody’s remark} is about the person, and not about what was done. Then {chair: the chair steps in} straight away, and asks for it to be put as an observation or a question. There’s an example from the film at [Who is in the room?](/questions/the-room)' },
+        { at: 'The last five minutes', text: '{end: These} are for what comes out of it. {chair: The chair} sums up, asks what we can conclude, and agrees with the others on {takes: who takes each point further}. Before they leave, everybody fills in [a few questions](/sheets/afterwards).' },
+        { at: 'And on your own ward', text: 'For a first one you need {chair: somebody who chairs} and dares to step in, {screen: a screen} with sound you can hear, and {time: half an hour} in which doctors and nurses can both come.\n\nThe chair’s part is on [one page to take along](/sheets/chair), from the week before to the last five minutes.' },
+      ],
+      steps: [
+        { title: 'Beforehand', text: 'The people in the recording have watched it with the chair, and agree that it’s shown.' },
+        { title: 'The first minutes', text: 'What it’s for, the three rules, and a thank you to those who let themselves be recorded.' },
+        { title: 'Fragments and talking', text: 'About fifteen minutes of recording, and the rest to talk, beginning with what went well.' },
+        { title: 'If a remark gets personal', text: 'The chair steps in straight away, and asks for it to be put as an observation or a question.' },
+        { title: 'The last five minutes', text: 'Summing up, who takes each point further, and the questions afterwards.' },
+      ],
+      from: ['Toolbox 11.3', 'Toolbox 10', 'Paper 4'],
+    },
+    {
       kind: 'table', name: 'If your first one is this week',
       heads: ['', 'Has to be there', 'Can wait'],
       rows: [
