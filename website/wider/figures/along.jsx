@@ -11,22 +11,24 @@ import { Person } from './people';
 import { Folk, Says, Screen, Sheet } from './props';
 import { edge, real } from '../../travelling/film/palette.js';
 
-const [W, H, FRONT, BACK] = [620, 206, 194, 142];
+const [H, FRONT, BACK] = [206, 194, 142];
+/** Everybody is set down over the whole width and drawn closer to the middle, so that they can be larger: no small people low in a lot of white (the owner, 2026-12-28). */
+const close = (x) => 310 + (x - 310) * 0.76;
 const clock = (at) => `${Math.floor(at / 60)}:${String(at % 60).padStart(2, '0')}`;
 const p = (as, x, y, look, is) => ({ as, x, y, look, is });
 /** Who sits there when somebody talks: they look at whoever it is about. */
 const behind = (look) => [p('nurse', 236, BACK, look), p('doctor', 300, BACK, look), p('other', 364, BACK, look), p('nurse', 428, BACK, look)];
 const SCENES = [
-  { people: [p('nurse', 232, FRONT, 60), p('doctor', 306, FRONT, 60), p('chair', 392, FRONT, 60)], back: <g transform="translate(116 100)"><Screen x={0} y={0} /></g> },
+  { people: [p('nurse', 272, FRONT, 60), p('doctor', 344, FRONT, 60), p('chair', 424, FRONT, 60)], back: <g transform="translate(162 100)"><Screen x={0} y={0} /></g> },
   { people: [p('chair', 84, FRONT, 300, 'says'), ...[250, 322, 394, 466, 538].map((x, k) => p(['doctor', 'nurse', 'nurse', 'doctor', 'nurse'][k], x, k % 2 ? BACK + 8 : FRONT, 84))] },
   { back: <g transform="translate(310 52) scale(2)"><Screen x={0} y={0} /></g>, turned: ['chair', 'doctor', 'nurse', 'nurse', 'doctor', 'nurse', 'other'] },
   { people: [...behind(560), p('other', 96, FRONT, 520, 'says'), p('doctor', 524, FRONT, 96, 'says')] },
   // One thing large: the bend in the catheter they are talking about.
-  { back: <g><rect x="196" y="6" width="228" height="142" rx="12" className="screen" style={{ fill: real('wall') }} /><path d="M196 40 C262 40 268 44 300 62 C330 79 322 108 352 118" className="tube" style={{ stroke: edge('nurse', 0.8) }} /><path d="M352 118 C372 124 396 122 424 122" className="tube thin" style={{ stroke: edge('nurse', 0.8) }} /><circle cx="318" cy="84" r="30" className="ring" /></g>, people: [p('chair', 60, FRONT, 300, 'says'), p('other', 146, FRONT, 520, 'says'), p('doctor', 540, FRONT, 146, 'says')] },
+  { back: <g transform="translate(310 150) scale(0.84) translate(-310 -148)"><rect x="196" y="6" width="228" height="142" rx="12" className="screen" style={{ fill: real('wall') }} /><path d="M196 40 C262 40 268 44 300 62 C330 79 322 108 352 118" className="tube" style={{ stroke: edge('nurse', 0.8) }} /><path d="M352 118 C372 124 396 122 424 122" className="tube thin" style={{ stroke: edge('nurse', 0.8) }} /><circle cx="318" cy="84" r="30" className="ring" /></g>, people: [p('chair', 60, FRONT, 300, 'says'), p('other', 146, FRONT, 520, 'says'), p('doctor', 540, FRONT, 146, 'says')] },
   { people: [...behind(96), p('nurse', 96, FRONT, 520, 'says'), p('doctor', 524, FRONT, 96, 'says')] },
   { people: [p('nurse', 136, FRONT, 480, 'one'), p('chair', 292, FRONT, 136, 'says'), p('doctor', 470, FRONT, 292), p('nurse', 400, BACK, 136), p('other', 548, BACK, 136)], says: [[136, 'told'], [292, 'ask']] },
-  { back: <Sheet x={196} y={76} />, people: [p('chair', 104, FRONT, 330, 'says'), p('nurse', 330, FRONT, 104, 'takes'), p('doctor', 404, FRONT, 104), p('nurse', 478, BACK + 20, 620), p('doctor', 552, FRONT, 700)], says: [[330, 'yes']] },
-  { back: <g transform="translate(390 100)"><Screen x={0} y={0} /></g>, people: [p('nurse', 232, FRONT, 390, 'says')] },
+  { back: <Sheet x={232} y={88} />, people: [p('chair', 104, FRONT, 330, 'says'), p('nurse', 330, FRONT, 104, 'takes'), p('doctor', 404, FRONT, 104), p('nurse', 478, BACK + 20, 620), p('doctor', 552, FRONT, 700)], says: [[330, 'yes']] },
+  { back: <g transform="translate(372 96)"><Screen x={0} y={0} /></g>, people: [p('nurse', 232, FRONT, 390, 'says')] },
 ];
 const SIDE = { Ruben: 'right' };
 
@@ -80,11 +82,11 @@ export function Along({ part, line }) {
                     {stop.said.map(({ who, text }, k) => <div key={text} className={`${SIDE[who] || 'left'}${stop.said[k - 1]?.who === who ? ' again' : ''}`}><dt>{who}</dt><dd>{text}</dd></div>)}
                   </dl>
                 ) : null}
-                <svg viewBox={`0 0 ${W} ${H}`} className="nfg-room nfg-has" aria-hidden="true">
+                <svg viewBox={`74 42 472 ${H - 42}`} className={`nfg-room nfg-has${turned ? ' tall' : ''}`} aria-hidden="true">
                   {back}
-                  {turned?.map((as, k) => <Person key={k} x={100 + k * 70} y={FRONT} as={as === 'chair' ? 'guide' : as} turned />)}
-                  {[...people].map((who, k) => ({ who, k })).sort((a, b) => a.who.y - b.who.y).map(({ who, k }) => <Folk key={k} k={k} p={who} at={0} lit={n === at && who.is ? who.is : null} />)}
-                  {says.map(([x, what]) => <Says key={x} x={x} y={FRONT} says={what} />)}
+                  {turned?.map((as, k) => <Person key={k} x={close(100 + k * 70)} y={FRONT} as={as === 'chair' ? 'guide' : as} turned />)}
+                  {[...people].map((who, k) => ({ who, k })).sort((a, b) => a.who.y - b.who.y).map(({ who, k }) => <Folk key={k} k={k} p={{ ...who, x: close(who.x), look: close(who.look) }} at={0} lit={n === at && who.is ? who.is : null} />)}
+                  {says.map(([x, what]) => <Says key={x} x={close(x)} y={FRONT} says={what} />)}
                 </svg>
               </div>
             );

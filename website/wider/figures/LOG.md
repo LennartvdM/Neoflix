@@ -55,6 +55,21 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 56 · No small people in a lot of white (2026-12-28)
+
+- The owner disliked the scrollytell's panel: small figures low in an empty panel, and blurred heads behind the words (the heads were round 41, mine). The story's session has rebuilt it; `Near` and its uses go out as soon as that
+  can be merged.
+- The same held elsewhere. In the half hour (`along.jsx`) and in What people were hesitant about (`worries.jsx`) everybody stands about a quarter closer to the middle now and is drawn a third larger, and there is less white over them.
+  In How the units arrange it Melbourne's long line about asking staff stands under its picture now, for the same reason.
+
+### 55 · On a phone (2026-12-28)
+
+- Eleven of my pictures at 384 wide. They stand; only How it goes in Melbourne left its text a strip of five words, so there the picture is above the text now, and larger.
+
+### 54 · In the large window (2026-12-28)
+
+- The pictures of today had been looked at mostly at 1026 by 712. Twelve of them at 1440 by 900: they stand. Only the fifth setting of the camera stood alone in a second row; the five fit side by side there now, and are three and two in the small window.
+
 ### 53 · The two sheets without a mark (2026-12-28)
 
 - An agreement with the staff and What you can tell a parent had no small marks at their parts, as the other sheets have. Now they do: only who is there, and nothing that is a joke, for one is for a bedside and the other for signing.
