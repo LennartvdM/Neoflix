@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 109 · If it ended badly
+
+Forty things somebody might look up, tried. "Death of a baby" and "stress after a bad outcome" led nowhere useful, and no page said anything on it, apart from Melbourne's director. **Found and kept:** in the Melbourne interviews staff
+were divided about seeing a recording with a bad outcome (Weimar 2025). A part of its own on "What if a mistake is on it?", with what one could do marked as ours, and a quiet scene.
+
+- Left alone: "insurance", "apgar", "AI", "burnout", "who pays": the sources have nothing on them.
+
 ### 108 · The other six pages, read
 
 Now they are read, every word: nothing at odds with the thirteen. **Changed**, as in round 94: "For the chair" stood open on two pages, and is on "What does a session look like?" only (every link goes there); two notes said once more

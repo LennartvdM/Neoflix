@@ -25,7 +25,7 @@ import { Road } from './road';
 import { Recorded } from './recorded';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
-import { Acted, Alike, Alone, Beyond, Curtain, Narrow, Patient, Shared, Speaks } from './sides';
+import { Acted, Alike, Alone, Beyond, Curtain, Later, Narrow, Patient, Shared, Speaks } from './sides';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
@@ -72,6 +72,7 @@ export default {
   'holds-back': HoldsBack,
   'how-long': HowLong,
   kept: Kept,
+  later: Later,
   'less-room': LessRoom,
   looking: Looking,
   mark: Mark,

@@ -700,6 +700,12 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 4', 'Weimar 2025', 'Toolbox 1.1', 'Toolbox 3.1', 'Succar 2024', 'Paper 3'],
     },
     {
+      kind: 'text', name: 'If it ended badly',
+      text: 'Sometimes nobody made a mistake, and the child died or did badly all the same. In interviews in Melbourne doctors and nurses talked about seeing such a recording, and they felt differently about it. Some said they couldn’t tell beforehand how they would take it, and would rather not see it. For others it would be less confronting than being there, and could have made them less afraid of it.\n\nMost of them did expect that recordings of resuscitations could be hard on colleagues, more than they had found it themselves. So it helps not to go by your own feeling in this.\n\nOn your own ward you could leave such a recording alone at first. The people who were there will often want [to talk about it](/questions/we-debrief) straight away, and that doesn’t take a recording. Later on you can ask each of them whether they’d want to look at it, by themselves or with one other person. If it’s ever shown to a group, say beforehand what is on it, so that anybody can stay away without having to explain.',
+      note: 'What you could do is our own suggestion. The sources only say that in Melbourne the director of the unit is asked first.',
+      from: ['Weimar 2025'],
+    },
+    {
       kind: 'list', name: 'To ask your legal department',
       lines: [
         'Could a recording be used in court here?',
