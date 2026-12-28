@@ -230,7 +230,7 @@ function place() {
       g.add(o);
     });
   });
-  const floor = mesh(new THREE.PlaneGeometry(9.4, 13), clay('#aebfe2'), { cast: false });
+  const floor = mesh(new THREE.PlaneGeometry(9.4, 13), clay('#aebfe3'), { cast: false }); // (its own on film, not the corridor's: the table is brown, footage.js)
   floor.rotation.x = -Math.PI / 2;
   floor.position.z = NEAR - 0.75; // also under who looks: a window higher than wide shows it
   g.add(floor);
@@ -869,7 +869,15 @@ function recorder(outer) {
         if (n) pose(n, ROUNDS.from + 40 + clock + n * 3.4, clock);
         else if (now.roams) roams(clock);
         else pose(0, now.t, now.clock);
+        const open = n === 0 && !now.roams && halls_?.group.visible && room.visible ? halls_.through(camera.position) : null;
+        if (open) {
+          camera.updateMatrixWorld();
+          const at = open.map((p) => p.project(camera));
+          const [x, y] = [Math.min(...at.map((p) => p.x)), Math.min(...at.map((p) => p.y))].map((v) => clamp(v / 2 + 0.5));
+          scene.userData.behind = { inside: room, outside: halls_.group, x, y, w: clamp(Math.max(...at.map((p) => p.x)) / 2 + 0.5) - x, h: clamp(Math.max(...at.map((p) => p.y)) / 2 + 0.5) - y };
+        }
         cel.render(scene, camera, targets[n], n ? null : part());
+        scene.userData.behind = null;
         if (n === 0) keeps();
       });
       renderer.setRenderTarget(null);
