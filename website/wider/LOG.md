@@ -15,6 +15,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Asked
 
+- The illustration session (session_0192rgp6iX4nkLrK2MUsuBbg, `wider/figures/`), 2026-12-28: told which numbers are easily drawn wrong; it says which words a figure makes superfluous, and a renamed part is worth a line to it.
 - The story's session, 2026-12-27 (round 62): a place on the contents page for the toolbox (`content/tools.js`) and for looking something up (`find.js`).
 - The story's session, 2026-12-27 (round 58): a place in the order for `to-keep-going` and `other-uses`, and a way to show a clip and offer a file.
 - The story's session, 2026-12-27 (round 54): a place for the drawings of "What changed because of it?" on its page under the film.
