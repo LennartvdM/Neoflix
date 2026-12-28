@@ -46,6 +46,7 @@ export const WHERE = {
     'Ruben looks back': talk(520),
     'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 560, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
   },
+  'the-family-sees-it': { 'How it was for parents in Leiden': beside('watch') },
   'like-ours': {
     'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
   },
@@ -72,6 +73,7 @@ export const WHERE = {
   },
   'a-session': {
     top: { figure: 'half-hour', high: 190, holds: ['In Leiden it’s half an hour'] },
+    'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 620 },
     'About what was agreed': talk(330), 'About a bend in the catheter': talk(400), 'About what could be better': talk(230),
   },
   'the-staffs-say': {
@@ -87,6 +89,7 @@ export const WHERE = {
     '11 hours': { figure: 'eleven', how: 'instead', whole: true, high: 190, holds: ['eight and a half for the seventeen people who come, and two to three for the chair'] },
   },
   'what-is-recorded': {
+    'On the day': { figure: 'day', how: 'instead', whole: true, high: 520 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
     '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 } },
 };

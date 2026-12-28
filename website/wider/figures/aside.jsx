@@ -177,6 +177,16 @@ const Few = () => (
   </Scene>
 );
 
+/** Two parents, and somebody of the team with them, before a recording of hands. Nothing in it moves. */
+const Watch = () => (
+  <Scene>
+    <rect x="46" y="40" width="128" height="80" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" />
+    <ellipse cx="116" cy="84" rx="31" ry="13" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><circle cx="80" cy="81" r="12" fill="#eef3fb" stroke={LINE} strokeWidth="1.6" /><Hand x={104} y={63} as="nurse" r={8} /><Hand x={130} y={65} as="doctor" r={8} />
+    {[['other', 74], ['guide', 118], ['nurse', 182]].map(([as, x]) => <g key={x}><path d={`M${x - 24} 212 q2 -26 24 -26 q22 0 24 26 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={166} as={as} turned /></g>)}
+  </Scene>
+);
+
 export const SCENES = {
+  watch: Watch,
   blur: Blur, glass: Glass, memory: Memory, self: Self, told: Told, few: Few,
   cover: Cover, parents: Parents, explain: Explain, phone: Phone, row: Row, form: Form, behind: Behind, chair: Chair, two: Two };

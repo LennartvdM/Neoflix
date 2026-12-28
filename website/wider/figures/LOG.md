@@ -7,14 +7,22 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- What do you record? from On the day down: five windows of text, and in a column beside the film there is no free strip.
-- Can the family see it too?: no picture at all. The 31 children, twenty occasions, 25 parents. With care: four of the children had died.
+- What do you record? is 250 px longer than it was before the figures: What the units use (five rows of four cells) could win that back.
 - How the four compare: the table of seven rows by four units.
 - The top of nearly every page: the answer, then four cards of text, before there is anything to see.
 
 ## For the owner
 
 ## Rounds
+
+### 7 · Steps with a picture where the number stood (2026-12-28)
+
+Expected: that a page beside the film, which has no free strip, can have its pictures in the 58 px the number took.
+
+- **On the day** and **How it goes in Melbourne**. *Kept*: the same height, and the longest stretch on both pages is gone. Somebody can now find the step about the server without reading.
+- Can the family see it too?: two parents and somebody of the team, before a recording of hands. *Kept*, and nothing in it moves: four of these children had died.
+- All figures on one sheet for the owner: `scripts/figures-sheet.mjs`, artifact 32abe60d-f4a4-4bea-847a-36083478fde3 (the only one; republish it there).
+
 
 ### 6 · The lighter pages (2026-12-28)
 
