@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 39 · Out of the card, a little (2026-12-28)
+
+- The owner: "assets are allowed to slightly protrude from the white squares. If tasteful, slight playfulness and such. But don't overdo it". Four places: who has never been to a session is half outside it, and then sits in it; who hides behind
+  the camera nearly hides out of the picture; the parents look over the edge of the card with their questions; the chair who asks stands half out of the card.
+- The walks wait for the new frame (the story's session is making picture and text overlap there).
+
 ### 38 · The film's own picture on the screens (2026-12-28)
 
 - After the people, what they look at. On every screen there were two tubes and a pill, and on every bed a white blob; the picture everybody knows from the film is two mint gloves on blue sleeves from the corners, a child in its
