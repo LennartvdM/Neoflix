@@ -32,7 +32,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ### 107 · The tone of what is new today
 
-The other eight pages read once, as a reader: nothing at odds with mine. Then the thirteen gone through for what the owner calls typical Claude prose, by pattern ("X, not Y", "that's something", a short sentence that closes the door).
+Two of the other eight pages read as a reader (the staff's say, the family's say): nothing at odds with mine. The other six are still to be read that way. Then the thirteen gone through for what the owner calls typical Claude prose, by pattern ("X, not Y", "that's something", a short sentence that closes the door).
 Sixteen hits in all, most of them plain statements; three were not, and are smoother now.
 
 ### 106 · Two more studies, and one amount of money
