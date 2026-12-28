@@ -387,8 +387,8 @@
 .nfg-says.lit { text-decoration-color: transparent; }
 .nfg-walk__stop { position: relative; isolation: isolate; }
 .nfg-marker { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.nfg-marker i { position: absolute; margin: -2px -9px; padding: 2px 9px; box-sizing: content-box !important; border-radius: 9px; background: rgba(95, 118, 230, 0.21); filter: blur(4px); opacity: 0; transition: opacity 0.7s; } .nfg-marker i.on { opacity: 1; }
-.nfg-marker i[data-tone^='nurse'] { background: rgba(31, 146, 152, 0.2); }
+.nfg-marker i { position: absolute; margin: -2px -7px; padding: 2px 7px; box-sizing: content-box !important; border-radius: 9px; background: rgba(95, 118, 230, 0.17); filter: blur(1.5px); opacity: 0; transition: opacity 0.7s; } .nfg-marker i.on { opacity: 1; }
+.nfg-marker i[data-tone^='nurse'] { background: rgba(31, 146, 152, 0.16); }
 @media print { .nfg-marker { display: none; } } @media (prefers-reduced-motion: reduce) { .nfg-marker i { transition: none; } }
 .nfg-walk__picture > div { position: sticky; top: 46px; }
 .nfg-walk__picture svg { width: 100%; height: auto; }
@@ -419,12 +419,13 @@
 .nfg-room__set.on { opacity: 1; pointer-events: auto; transition-delay: 0.6s; }
 .nfg-room__set > g { transition: opacity 0.25s; }
 .nfg-who { --cap: #8fa1f4; --body: #8296f0; --line: #5f76e6; transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--from) * 50ms), opacity 0.6s calc(var(--from) * 50ms); }
-.nfg-who > g { transition: opacity 0.6s 0.4s; }
 .nfg-who.nurse { --cap: #86d3d9; --body: #74bcc6; --line: #1f9298; }
 .nfg-who.other { --cap: #c3cfe8; --body: #b9c8e4; --line: #8b9ac2; }
 .nfg-who.grey { --cap: #d5ddee; --body: #ccd6ea; --line: #97a5c9; }
 .nfg-who.gone { opacity: 0; pointer-events: none; }
-.nfg-who.dim, .nfg-room .dim { opacity: 0.38; }
+/* (As a camera shifts its focus: whoever the text isn't about is still there, a little out of focus.) */
+.nfg-who.dim, .nfg-room .dim { opacity: 0.6; }
+.nfg-who > g { transition: opacity 0.6s 0.4s, filter 0.7s; } .nfg-who.dim > g { filter: blur(0.8px); }
 .nfg-who .body { fill: var(--body); stroke: var(--line); stroke-width: 1.8; }
 .nfg-who .cap { fill: var(--cap); stroke: var(--line); stroke-width: 1.8; stroke-linejoin: round; }
 .nfg-who .face { fill: #fbfcff; stroke: var(--line); stroke-width: 1.8; }

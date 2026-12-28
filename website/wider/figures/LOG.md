@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 36 · Slightly out of focus (2026-12-28)
+
+- The owner, on round 34: "That's too blurred, you can still use the original element but it should sit slightly out of focus so it's not obtrusive. The whole site is about handling medical footage so camera effects are
+  appropriate, only subtly". Behind the words the lines are there again, at 1.7 instead of 9; the marker has its shape back, at 1.5 instead of 4 and a little paler.
+- **A camera shifts its focus**: whoever the text isn't about went pale (0.38), and is out of focus now by about a pixel and stays better visible (0.6). In every walk that uses `.nfg-who`.
+
 ### 35 · The white, on everybody's pages (2026-12-28)
 
 - The other fourteen pages looked at whole after round 33. The comic panels, the dark number card and the tables with small drawings had stayed tight and have their room now.

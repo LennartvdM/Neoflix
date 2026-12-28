@@ -105,10 +105,13 @@ head by hand.
 
 > make sure the text has plenty of white space padding for a calm vibe (2026-12-28, 11:30)
 
+> That's too blurred, you can still use the original element but it should sit slightly out of focus so it's not obtrusive. The whole site is about handling medical footage so camera effects are appropriate, only subtly (2026-12-28, 12:05)
+
 What follows from it:
 
 - **Nothing goes from the text because a picture shows it.** The text says everything; the picture shows it while one reads. A page may get longer. "The page is 400 px shorter" is no longer a result.
 - **White round the text**, always more than seems needed: beside the page (`--edge` in `travelling/page.css`, everything in line with the text takes it), between two parts, between paragraphs, and inside a card (28 px or more). When something doesn't fit, it gets another place or fewer words, not less white.
+- **What isn't meant is slightly out of focus**, as with a camera: behind words (`Soft.jsx`), and whoever the text isn't pointing at. One to two pixels, never so much that one can't see what it is.
 - **One thing at a time.** One short paragraph in view with one picture; the next comes when one scrolls. Nothing moves twice, nothing hurries.
 - **They answer each other.** A sentence points at somebody, and that one waves; point at somebody, and the sentence lights up. Whoever comes into a picture comes from where the text is, and stays the same person from one stop to the next.
 - **It ends with the reader's own ward**: something one can do, that takes little, with where it comes from.
