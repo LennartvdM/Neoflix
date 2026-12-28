@@ -520,6 +520,12 @@ real size one hardly sees it to begin with. Both out. If it ever comes back: a s
 
 Merged: "Outside neonatology" tells three studies, one of them without a clear difference (45b3c93); what-is-recorded and the-staffs-say open with two paragraphs, and the other 45 of the 125 hadn't recorded a procedure themselves (9bceae9).
 
+### 342. White round the text
+
+The owner, to the illustration session (2026-12-28): "Yeah good, make sure the text has plenty of white space padding for a calm vibe". They did it for every page (ed331de): one margin, `--edge`, that the text, the bar, the strip and its
+marks all keep; about twice the space between parts; more between lines and in cards, tables and sheets. Looked at here with the frame: strip, column beside the text while it goes up and once it has docked, film beside the text, and a phone.
+Nothing had to be moved for it. New things on a page take `--edge` and not a number of their own.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
