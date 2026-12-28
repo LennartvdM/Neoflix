@@ -26,7 +26,7 @@ import { gloves } from './hands.js';
 import { hazed } from './haze.js';
 import { headcam } from './headcam.js';
 import { softens } from './soften.js';
-import { makeNotice } from './notice.js';
+import { gives, makeNotice } from './notice.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
@@ -44,14 +44,13 @@ export const BACK = 2.4;
 /**
  * By a link one skips: any place to any other (the owner, 2026-12-27: "that's a lot of transitions. Though they don't need to be intricate, they only
  * need to not be jarring"). So it is one transition for all of them: a quick ride through the corridor, on or back, and the scene is at its moment of
- * arriving when one gets there. (It was the whole walk there in under a second: everybody raced.) So many seconds; and once in so many of these
+ * arriving when one gets there. (It was the whole walk there in under a second: everybody raced.) So many seconds.
  * (The owner, 2026-12-28: "the skip animations got a bit slow, should be bezier curved more": it was 2.8 s at an even pace; now `ease.ride`.)
- * rides somebody else is in a hurry as well (`RACE`, building.js: "if there's an opportunity for an occasional gag").
+ * And every so many rides somebody else is in a hurry as well ("if there's an opportunity for an occasional gag"): one overtakes them on the way, and when
+ * one has arrived they come by behind the scene (`HURRIES`, building.js). Not where there is something in their way there.
  */
 export const SKIP = 1.9;
-const RACE = { every: 3, secs: 2.7 };
-/** Is the ride after `n` others one of those? */
-const raced = (n) => n % RACE.every === RACE.every - 2;
+const HURRY = { every: 3, clear: ['moment', 'beside', 'offer', 'plan', 'together', 'packet', 'teach', 'yours', 'staff', 'family', 'kept', 'changed'] };
 
 /**
  * On the way there are no words, so in a window higher than wide the picture
@@ -123,7 +122,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const camera = new THREE.PerspectiveCamera(CAMERA_HOME.fov, 1.6, 0.1, 80);
   const hero = makeHero();
   hero.name = 'recording';
-  scene.add(hero);
+  scene.add(gives(hero, 'hangs'));
   const stand = makeStand();
   const blind = makeBlind();
   stand.name = blind.name = 'its own'; // (for scripts/travelling-flow.mjs: what hangs on the recording is not in its way)
@@ -180,7 +179,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   let opens = 0; // 0 where one is, 1 on the way
   let point = null; // where the pointer is on the canvas
   const notice = makeNotice(camera);
-  let skipped = 0; // how many times by a link
+  let since = HURRY.every - 2; // how many times by a link since somebody was in a hurry
+  let hurried = 0; // and how often they were
   const lean = { to: null, k: 0, x: 0, y: 0, in: [0, 1, 2].map(() => ({ at: 0, goes: 0 })) }; // where the pointer is, and how far the picture has leaned
   const way = { to: 0, at: 0, goes: 0, frame: null }; // how far the picture has made way, and for where
   let drew = null;
@@ -422,9 +422,9 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       }
       const end = at === 'end';
       const skips = at === 'skip' && !!now;
-      const race = skips && raced(skipped);
-      const secs = skips ? (race ? RACE.secs : SKIP) : 0;
-      if (skips) skipped += 1;
+      const race = skips && since >= HURRY.every - 1 && HURRY.clear.includes(name) ? (hurried += 1) : 0; // (which of them: they take turns)
+      const secs = skips ? SKIP : 0;
+      if (skips) since = race ? 0 : since + 1;
       const was = now?.name;
       // By a link: the room one leaves stays as it is, with who is in it, for as long as it is in the window; only then somebody else is on (`arrives`).
       // (He is the same doctor everywhere, and it the same recording: they were gone from here in the first tenth of a second.)
@@ -457,7 +457,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       if (now?.name !== name) {
         if (at !== 'end') on(name).sets?.(unit);
         if (at !== 'end') on(name).ready?.(t);
-        return at === 'skip' ? (raced(skipped) ? RACE.secs : SKIP) : at === 'end' ? BACK : on(name).journey;
+        return at === 'skip' ? SKIP : at === 'end' ? BACK : on(name).journey;
       }
       return turnOf(name, now.unit, unit) + (t > now.since ? Math.max(0, turnOf(name, now.prev, now.unit) - (t - now.since)) : 0);
     },
@@ -636,7 +636,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
-      notice.on(s.group, point && !whole && !s.picks && api.arrived(t) ? point : null, t, seen);
+      notice.on(s.group, point && !whole && !s.picks && api.arrived(t) ? point : null, t, seen, [hero]);
       // Every other frame; and not in the one that has the picture in the picture to draw as well, or one would take twice as long as the next.
       if (!key.shadow.autoUpdate) {
         const { films } = renderer;

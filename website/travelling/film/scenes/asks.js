@@ -24,6 +24,7 @@ import { BROW, headset, thinker, MEETS } from '../thinker.js';
 import { idly, life } from '../life.js';
 import { steps } from '../handheld.js';
 import { clears } from '../brings.js';
+import { gives } from '../notice.js';
 
 /** Someone, as numbers. */
 export const ONE = { x: 0, z: 0, ry: 0, side: 0, down: 0, lean: 0, tall: 1, l: [-0.4, 0.55, 0.12], r: [0.4, 0.55, 0.12], walks: 0 };
@@ -139,7 +140,7 @@ export const SIGNS = {
 };
 /** What somebody says. `.draw(who, { sign: 0..1 }, side)`: over their head, its tail to them. */
 export function balloon(all = SIGNS) {
-  const g = new THREE.Group();
+  const g = gives(new THREE.Group(), 'puffs');
   const white = clay('#ffffff');
   const body = slab(0.86, 0.7, 0.14, white, { r: 0.28, bevel: 0.05 });
   body.position.y = 0.55;

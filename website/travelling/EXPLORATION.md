@@ -326,6 +326,20 @@ through them. **Built:** the spare room goes for 85% to the side of the words (`
 Seen by the wider site's session: with two parts "On this page" was a tall card, mostly empty. The height it may at least have was also what it had. **Mended** (`Loose`, `shut`); and where the card ends above the bar, "Back to the film" goes back to its place.
 Merged: their round with a district hospital in Tanzania and what people in Toronto asked beforehand; the numbers compared with the two summaries: right.
 
+### 314. Overtaken, and then they come by (2026-12-28)
+
+Expected: a second gag for the rides by a link, by turns with the two wheelchairs. **Seen first:** since the rides got their sharper curve (309) the wheelchairs are in the picture for 0.4 s; nobody can see that it is a race. So the gag goes on after the ride:
+one overtakes them halfway, arrives, has forgotten them, and three seconds later they come by behind the scene, in the haze, the one who was behind ahead now (`HURRIES`, `building.js`). And the second: a family on its way to see the baby, the
+children in front, balloon and all. The ride itself is as short as the others now (it was 2.7 s for the race's sake).
+**Measured** (`travelling-clips.mjs`, which takes `scene@s~` for a ride now) in 28 places and units, twice each: the wheels went through who stood along the wall and through each other, so nobody stands there then and they are further apart. Not in the
+office, the theatre, "Who sees it first?" and "The family sees it": there is somebody or something in the way; and not where one wouldn't see them (`HURRY.clear`, `stage.js`). **Kept.**
+
+### 315. The recording gives, and the lock doesn't (2026-12-28)
+
+Expected: the recording is in nearly every scene and the largest thing in it, and it was the one thing that did nothing when it was pointed at. Now it goes askew for a moment, as if one had touched its corner, and whoever stands near looks (`hangs`,
+`notice.js`; it isn't in a scene's group, so the stage hands it over). The same for the calendars, for what somebody says, and for Leiden's cabinet, that is too heavy to do much. And Vienna's lock rattles, and stays shut: the one of these that says what the scene says.
+**Seen** in six scenes; with a thing in front of it (a head, a sheet) that one is meant, as before. **Kept.** Next: a scene that answers with its subject, like the lock, is worth more than another thing that gives.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

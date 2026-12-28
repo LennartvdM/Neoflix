@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import { INK, clamp, clay, ease, mesh, mix, rnd, slab } from './kit.js';
 import { pill } from './light.js';
+import { gives } from './notice.js';
 
 const [W, H] = [0.92, 0.94];
 const LEAF = { w: W - 0.1, h: H - 0.24 };
@@ -19,7 +20,7 @@ const LIES = 9; // so many leaves are seen at most, in the air and on the floor
 const FALLS = 1.5;
 
 export function makeCalendar({ word = '', heads = [''], y = 2.45, size = 82, marks = () => false } = {}) {
-  const g = new THREE.Group();
+  const g = gives(new THREE.Group(), 'rocks');
   const n = heads.length;
   const cols = Math.ceil(Math.sqrt(n));
   const rows = Math.ceil(n / cols);

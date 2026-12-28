@@ -127,13 +127,12 @@ function along(seg, floor) {
     if (n) things.push({ kind: 'door', x, n, ajar: 0 });
     else if ((i + start) % 3 === 1) things.push({ kind: 'window', x });
     else things.push({ kind: 'door', x, n: null, ajar: (i + start) % 3 === 2 ? 1 : 0 });
-    if (i % 2 === 0) things.push({ kind: 'person', x: x + (r(i + 9) - 0.5) * 0.5 + gap * 0.5, z: WALL.z + 0.78 + r(i + 5) * 0.14, who: Math.floor(r(i + 3) * 3), n: i });
+    if (i % 2 === 0 && !seg.race) things.push({ kind: 'person', x: x + (r(i + 9) - 0.5) * 0.5 + gap * 0.5, z: WALL.z + 0.78 + r(i + 5) * 0.14, who: Math.floor(r(i + 3) * 3), n: i });
   }
   if (seg.race && !near) {
-    // Two wheelchairs, neck and neck; and the one behind gets there first. Nobody else is about, then.
-    const { t, way } = seg.race;
-    const from = way > 0 ? seg.a : seg.b;
-    RACERS.forEach((o) => things.push({ kind: 'passer', who: 'wheelchair', pace: 1, z: o.z, race: { t, way, from: from + way * o.from, to: from + way * o.to } }));
+    // Nobody else is about, then.
+    const { t, way, which } = seg.race;
+    HURRIES[(which - 1) % HURRIES.length].forEach((o) => things.push({ ...o, kind: 'passer', race: { ...o, t, way, a: way > 0 ? seg.a : seg.b } }));
     return things;
   }
   // And who is on their way: one of a kind, each on a piece of floor of their own, which nobody
@@ -167,13 +166,21 @@ function along(seg, floor) {
   }
   return things;
 }
-/** From where to where they race, from the place one leaves; and how: flat out, and rolling on when it is over. (`secs`: about as long as the ride, stage.js `SKIP`.) */
-const RACERS = [{ z: -4.7, from: 10.2, to: 18.6 }, { z: -3.2, from: 6.9, to: 21.8 }];
-const RACES = { secs: 2.9 };
-function races({ t, way, from, to }, clock) {
-  const k = clamp((clock - t) / RACES.secs);
-  const x = mix(from, to, 1 - (1 - k) ** 1.7);
-  return { x, d: Math.abs(x - from), turn: (way * Math.PI) / 2 };
+/**
+ * Who is in a hurry, on some of the rides by a link (stage.js, `HURRY`): so far from the place one leaves, so many metres a second. One overtakes them halfway,
+ * for a moment, and forgets them; and when one has arrived they come by behind the scene. (They raced along with the ride first: that is over before it is seen.)
+ */
+const HURRIES = [
+  // Two wheelchairs, neck and neck; and the one behind gets there first.
+  [{ who: 'wheelchair', z: -4.85, from: 12.2, pace: 4.9 }, { who: 'wheelchair', z: -3.45, from: 9.6, pace: 5.9 }],
+  // A family on its way to see the baby, balloon and all.
+  [{ who: 'kids', z: -4.3, from: 11.4, pace: 4.4 }],
+];
+const PAST = LONG + 12; // then they are gone
+function races({ t, way, a, from, pace }, clock) {
+  const d = pace * (clock - t);
+  // (Their steps are longer when they run: at the pace of who walks it was a blur.)
+  return { x: from + d < PAST ? a + way * (from + d) : Infinity, d: d * 0.5, turn: (way * Math.PI) / 2 };
 }
 /** Where someone on their way is, at `clock`: they turn round at the ends. What is long goes one way, and has arrived. */
 function strolls(o, clock) {
@@ -451,7 +458,7 @@ export function makeBuilding() {
         const to = target.x + way * (both ? LONG + MORE : long);
         const passed = asked.filter((q) => (ORDER.indexOf(q) - i) * way > 0 && (ORDER.indexOf(q) - j) * way < 0).map(numberOf);
         seed += 1;
-        segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), names, passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, last: (way > 0 ? name : target.name) === ORDER.at(-1), race: race && { t, way }, things: {} });
+        segs.push({ a: Math.min(to, target.x), b: Math.max(to, target.x), names, passed: way > 0 ? passed : passed.sort((a, b) => a - b), seed, last: (way > 0 ? name : target.name) === ORDER.at(-1), race: race && { t, way, which: race }, things: {} });
         target = add(name, to);
       }
       x.send(target.x, t, seconds, wait, ride);
