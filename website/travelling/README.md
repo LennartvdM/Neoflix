@@ -225,7 +225,7 @@ They can be entered in any order. On from a question goes to the next one that w
 to the questions" and the small wall at the beginning of the route all lead here. The first scroll on from it, without
 choosing, takes them in order.
 
-It has an address: `/travelling?at=questions` (`FORK_ADDRESS`). Who comes back by it from a page they went to from here
+It has an address, as every place of the story has: `/travelling?at=questions`, `?at=desk` (`storyAddress`, world.js). Who comes back by it from a page they went to from here
 finds the wall as they left it, ticks and all. The page behind a question (`website/wider`) is `/questions/<slug>`: as soon
 as that is in `shared/routeMeta.js`, "The whole story" stands under its answers (`pageOf` in `Words.jsx`), and not before.
 
@@ -506,8 +506,9 @@ from under its lower right corner (under = rests on). Every move resets it. Spac
 brings the next depth now; on the map without a film three pills set it by hand (for
 presenting) and stop the clock until the next move.
 
-A place has an address: `/travelling?q=the-staffs-say&unit=vienna`. It
-follows the reader with `replaceState`, so Back leaves the interface.
+A place has an address: `/travelling?q=the-staffs-say&unit=vienna`, and in the
+story `/travelling?at=desk` (`storyAddress`, world.js). It follows the reader with
+`replaceState`; what Back does is in `backs.js`.
 
 ## Traps
 

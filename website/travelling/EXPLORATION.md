@@ -368,6 +368,23 @@ Looked at first and not needed: something for the pointer in six more scenes. Th
 All seven sheets ("To take along") photographed side by side. Those with four or five parts stood in rows of three, so the last ones were under the first two with half a sheet of nothing beside them. **Built:** from four parts on they run in two columns, read down, as they already did on paper. "The whole of it on one page" went from 911 to 676 px high, the proposal from 1135 to 965; and by luck
 the proposal now has what we want on the left and what is to be filled in on the right. **Kept.** (To photograph a page's part: make the window as tall as the page. Taking the scroller's clipping off instead shows only the background.)
 
+### 321. What is on the page, also beside the film (2026-12-28)
+
+The first screen of all 21 pages side by side, in the owner's window. Seventeen show "On this page" at once; the four with the film beside the text ("Does it work?", "What does a session look like?", "Can two units watch together?", "What do you record?") showed it only as a button, and only after one had scrolled past a row that is under the first screen. The owner asked for the opposite ("anything navigation that should stay accessible
+regardless of where you scroll"). **Built:** there the button is in the bar from the start. **Kept.** Considered: the whole list in the column with the film, which has room above and under the scene. With eight parts in 180 px it is as high as the scene, and the scene is what that column is for.
+
+### 322. Every place of the story has an address (2026-12-28)
+
+I wanted all sixteen scenes side by side in the owner's window and got sixteen times the first one: only the wall and the questions had an address. So whoever reloaded at the desk was back at the beginning, and nobody could send a colleague a link to one scene. **Built:** `/travelling?at=desk`, `?at=notes` and so on, by the name each place has in `places.js`; the address goes along as one walks, with nothing added to the history, so Back
+does what it did. The first place has none: that is `/travelling` itself. **Kept.**
+
+With that the sixteen could be looked at after all, and in the corridor "at your back." stood behind "Read more", in every wide window. The words stand higher there now. The sweep knew: its part `tale` reports it in four windows, but I had been running only `phone` and `desk` since that button came. A check that is not run finds nothing; the three go together from here on.
+
+### 323. A ground under the route (2026-12-28)
+
+After the story the questions, twelve of the 32 side by side in the owner's window. Eleven stand on the pale floor and the route under them reads well. At "What do you record?" the picture goes all the way down, and there "The room", "Your team" and "The family sees it" lay over teal heads and a monitor. **Built:** a fade under the route, in the floor's own colour, so that where there is floor nothing is to be seen of it. **Kept.** The sweep cannot find this one: it measures words
+against words and buttons, not against the picture. That takes looking.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

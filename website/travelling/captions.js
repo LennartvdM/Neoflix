@@ -45,7 +45,7 @@ const STORY = {
   // What is asked is asked with the thing held out.
   offer: { film: [0.635, 0.52, 0.76], words: [0.05, 0.4, 0.25, 'middle'], at: [-3, 0.3] },
   // In the corridors the floor is the one quiet thing.
-  rounds: { film: [0.5, 0.5, 0.93], words: [0.05, 0.92, 0.36, 'bottom'], at: [0.6, 1.6] }, // (first it turns off a wall full of doors)
+  rounds: { film: [0.5, 0.5, 0.93], words: [0.05, 0.835, 0.36, 'bottom'], at: [0.6, 1.6] }, // (first it turns off a wall full of doors; and "Read more" stands under them)
   // Said while you see it being done; and then it is up there, out of the head.
   onfilm: { film: [0.6, 0.5, 0.88], words: [0.05, 0.4, 0.27, 'middle'], at: [-5.2, 0] },
   desk: { film: [0.655, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 1.4] },

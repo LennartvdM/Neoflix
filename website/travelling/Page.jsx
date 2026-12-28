@@ -778,7 +778,8 @@ export default function Page({ slug, anchor, way, band, side, said, is, does }) 
   }, [leaves.nr]);
   const [walked, setWalked] = useState(false);
   const [past, setPast] = useState(false);
-  const parts = past ? outlineFor(slug) : null;
+  // (Beside the film the row of parts is under the first screen, so there the bar has them from the start.)
+  const parts = past || side ? outlineFor(slug) : null;
   const walks = (axis, d) => {
     setWalked(true);
     does.onWalk(axis, d);

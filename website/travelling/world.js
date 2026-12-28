@@ -786,17 +786,20 @@ export function isNeighbour(i, j, q, u, depth) {
 }
 
 // ── addresses: a place can be linked to ─────────────────────────────
-// /travelling?q=the-staffs-say&unit=vienna, and the wall of all eight: /travelling?at=questions
-export const FORK_ADDRESS = '?at=questions';
+// /travelling?q=the-staffs-say&unit=vienna, the wall of all eight: /travelling?at=questions, and any other place of the story by its name:
+// /travelling?at=desk. (The first has none: that is /travelling itself.)
+export const storyAddress = (s) => (s === 0 ? '' : `?at=${s === FORK ? 'questions' : STORY[s].id}`);
+export const FORK_ADDRESS = storyAddress(FORK);
 
 export function addressOf(q, u) {
   return `?q=${QUESTIONS[q].slug}&unit=${UNITS[u].slug}`;
 }
 
-/** The place a query string names (`s`: a sentence, which is only ever the fork), or null if it names none. */
+/** The place a query string names (`s`: a place of the story), or null if it names none. */
 export function placeAt(search) {
   const params = new URLSearchParams(search || '');
-  if (params.get('at') === 'questions') return { ...START, s: FORK };
+  const s = params.get('at') === 'questions' ? FORK : STORY.findIndex(({ id }) => id === params.get('at'));
+  if (s >= 0) return { ...START, s };
   const q = QUESTIONS.findIndex((x) => x.slug === params.get('q'));
   const u = UNITS.findIndex((x) => x.slug === params.get('unit'));
   if (q < 0 && u < 0) return null;
