@@ -69,7 +69,7 @@ function parts4({ tone, hair, bun }) {
     // Where hair and face meet is a line you see: both keep more facets there.
     head.geometry = new THREE.SphereGeometry(HEAD.r, 36, 26);
     head.geometry.userData.asIs = true;
-    head.add(locks(hair, { bun }));
+    head.add(locks(hair, { bun, skin: head.material }));
   } else {
     const geo = capGeometry(10, 34, tieOf(tone));
     geo.userData.asIs = true;
