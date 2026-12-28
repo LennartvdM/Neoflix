@@ -2,7 +2,7 @@
 
 Newest first. What was expected, what was made, what it looked like, kept or dropped.
 
-The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e8187-3561-484c-b810-2f62a6c5a3cc, made with `scripts/wider-preview.mjs`; the three shapes of round 2 with `wider-stills.mjs` and `wider-page.mjs`). Update that one, never a second.
+The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e8187-3561-484c-b810-2f62a6c5a3cc, made with `node scripts/wider-overview.mjs wider/out/overview` and published with mode `replace`; the three shapes of round 2 with `wider-stills.mjs` and `wider-page.mjs`). Update that one, never a second.
 
 ## For the owner
 
@@ -29,6 +29,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 96 · The overview is the pages themselves
+
+The owner: "The overview needs the illustrations to be able to judge the content, it's out of date". The overview was set apart from the site (`wider-content.mjs`), words only, with storyboards from three days ago in place of the
+drawings. **Kept:** `scripts/wider-overview.mjs`, the site's own page without the film, with a bar over it to go from one page to the next. Same source, so words, figures and living drawings are what the site has. Looked at: every one
+of the 21 pages, no figure without its drawing.
+
+- **Lesson:** a copy for showing falls behind what it shows. Every round that changes a page builds this again, with the illustration session's newest merged in.
 
 ### 95 · What I had retold, held against the sources
 
