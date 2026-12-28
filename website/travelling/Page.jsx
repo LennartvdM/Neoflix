@@ -26,7 +26,7 @@ import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/c
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
-import Figure, { figureAt } from '../wider/figures/Figure';
+import Figure, { GLANCE, figureAt } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
@@ -102,6 +102,7 @@ function Units({ q, does }) {
               {/* The film's caption opens the answer here as its first sentence, not as a headline over it: on a page, beside plain text, a row of
                   headlines read as a slicker author than the rest (two readers of the wider site's session, 2026-12-27). */}
               <p><b>{h}</b> {b}</p>
+              <Figure {...GLANCE} part={{ slug: QUESTIONS[q].slug, u }} />
             </article>
           );
         })}

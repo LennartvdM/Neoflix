@@ -8,13 +8,21 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - What do you record? is still 145 px longer than before the figures. "In use" and the two small histories at the end are what is left.
-- Outside neonatology: no picture at all, one table of six fields.
 - The two sheets at the end of How do we start?: four windows, and they are to print. A mark per part, perhaps.
-- The top of nearly every page: the answer, then four cards of text, before there is anything to see.
 
 ## For the owner
 
 ## Rounds
+
+### 10 · Something to see near the top (2026-12-28)
+
+Expected: that the four unit cards can be compared without reading them.
+
+- **A small picture at the foot of each unit's card**, on the pages of the eight questions (`glance.jsx`, 31 of them; Vienna's first look has no answer yet, so no picture). *Kept.* Three questions, a yes, a
+  notice, a signature: the row under Is your team all right with it? says it before the words do. They cost 70 px a page (140 beside the film, where the cards stand two and two). At the foot and not at the top,
+  because there most cards had room left.
+- **Outside neonatology**: six fields as six small cards. *Kept, in place of the table*, and the page is 64 px shorter. Every page has something to look at now.
+
 
 ### 9 · What the units use, side by side, and two corrections (2026-12-28)
 
