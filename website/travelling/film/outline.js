@@ -71,7 +71,7 @@ const vertexShader = `
   #include <clipping_planes_pars_vertex>
   uniform vec2 px;
   uniform vec3 tone;
-  uniform float back, paler, thick, usual, most;
+  uniform float back, paler, thick, usual, most, deep, hue;
   varying vec3 vTone;
   attribute vec3 string;
   varying float vBack;
@@ -79,8 +79,8 @@ const vertexShader = `
   vec3 line( vec3 c ) {
     c = pow( max( c, 0.0 ), vec3( 1.0 / 2.2 ) );
     float high = max( c.r, max( c.g, c.b ) ), low = min( c.r, min( c.g, c.b ) ), l = ( high + low ) / 2.0;
-    float to = max( l * ${LINE.deep.toFixed(3)}, ${LINE.dark.toFixed(3)} );
-    return pow( clamp( to + ( c - l ) / max( high - low, 0.001 ) * ( 1.0 - abs( 2.0 * to - 1.0 ) ) * ${LINE.saturation.toFixed(3)}, 0.0, 1.0 ), vec3( 2.2 ) );
+    float to = max( l * deep, ${LINE.dark.toFixed(3)} );
+    return pow( clamp( to + ( c - l ) / max( high - low, 0.001 ) * ( 1.0 - abs( 2.0 * to - 1.0 ) ) * hue, 0.0, 1.0 ), vec3( 2.2 ) );
   }
   void main() {
     vec3 transformed = position, n = normal, wears = tone;
@@ -147,7 +147,7 @@ export function outlines() {
       depthWrite: true,
       fog: true,
       clipping: true,
-      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, thick: { value: THICK }, usual: { value: 1 }, most: { value: 0 }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
+      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), px: { value: new THREE.Vector2() }, back: { value: 0 }, paler: { value: 0 }, thick: { value: THICK }, usual: { value: 1 }, most: { value: 0 }, deep: { value: LINE.deep }, hue: { value: LINE.saturation }, tone: { value: null }, haze: { value: 0 }, hazeIs: { value: hazeIs }, telling },
       vertexShader,
       fragmentShader,
     });
@@ -201,6 +201,7 @@ export function outlines() {
       all.children.forEach(({ material: { uniforms: u } }) => {
         u.px.value.set(2 / size.x, 2 / size.y);
         u.usual.value = (LINE.wide * high) / 620;
+        [u.deep.value, u.hue.value] = scene.userData.lined ?? [LINE.deep, LINE.saturation]; // (on film what they wear is darker already, and brighter: footage.js)
       });
       scene.children.push(all);
     },
