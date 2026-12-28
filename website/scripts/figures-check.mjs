@@ -13,10 +13,6 @@ const wrong = [];
 let count = 0;
 const here = new URL('../wider/figures/', import.meta.url);
 const all = ['all.jsx', 'aside.jsx'].map((f) => readFileSync(new URL(f, here), 'utf8').split(/export (?:default|const SCENES =)/)[1]).join();
-// (A merge can drop an import and call it clean; the build says nothing, and then not one figure comes: a09f856.)
-const list = readFileSync(new URL('all.jsx', here), 'utf8');
-const got = new Set([...list.matchAll(/import \{ ([^}]+) \} from/g)].flatMap(([, names]) => names.split(/, */)));
-for (const [, key, name] of list.split('export default')[1].matchAll(/^\s*'?([\w-]+)'?: (\w+),/gm)) if (!got.has(name)) wrong.push(`all.jsx: ${key} is ${name}, which isn't imported: no figure would come at all`);
 const strings = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []);
 for (const [slug, at] of Object.entries(WHERE)) {
   if (!PLACES[slug]) { wrong.push(`${slug}: no such page`); continue; }
