@@ -9,6 +9,7 @@
  * And things that give when they are touched: `gives(o, how)`, said where they are made, and then in every scene they stand in. One push as the pointer
  * comes on, short and stiff, and it settles; and whoever stands near looks what that was (the owner, the same day, of the camera: "a faint respond, with a bit of inertia and overshoot").
  *
+ * Who sits in an audience (`crowd`, seat.js) raises a hand.
  * And on a whiteboard (`writable`, writes.js) one writes; whoever stands near follows the pen.
  *
  *   const notice = makeNotice(camera)
@@ -56,7 +57,7 @@ export function makeNotice(camera) {
   const moved = []; // the same of things
   const pushes = new Map(); // what was touched: { since, side }
   let [things, touched, thing, thingSince] = [[], null, null, 0];
-  let boards = [];
+  let [boards, crowds] = [[], []];
   const [ray, face, flat] = [new THREE.Raycaster(), new THREE.Plane(), new THREE.Vector2()];
   const [box, part, corner, back] = [new THREE.Box3(), new THREE.Box3(), new THREE.Vector3(), new THREE.Matrix4()];
   let [who, whoSince, was] = [null, 0, null];
@@ -162,7 +163,7 @@ export function makeNotice(camera) {
     on(group, point, t, view, more = []) {
       const step = was == null ? 0 : clamp(t - was, 0, 0.1);
       was = t;
-      if (!point && !known.size && !pushes.size && !boards.some((o) => o.userData.writes.busy())) {
+      if (!point && !known.size && !pushes.size && !boards.some((o) => o.userData.writes.busy()) && !crowds.some((o) => o.userData.audience.busy())) {
         who = touched = null;
         return;
       }
@@ -170,18 +171,30 @@ export function makeNotice(camera) {
         found = [];
         things = [...more];
         boards = [];
+        crowds = [];
         group.traverse((o) => {
           if (o.name === 'person' && o.parts?.upper) found.push(o);
           if (o.userData.gives) things.push(o);
           if (o.userData.writes) boards.push(o);
+          if (o.userData.audience) crowds.push(o);
         });
         for (const o of pushes.keys()) if (!things.includes(o)) pushes.delete(o);
         [foundIn, foundAt] = [group, t];
         for (const one of known.keys()) if (!found.includes(one)) known.delete(one);
       }
       // Under the pointer: whoever's head or body it is on, the nearest one first.
-      let [hit, close] = [null, Infinity];
+      let [hit, close, inCrowd] = [null, Infinity, null];
       if (point) {
+        for (const o of crowds) {
+          if (!seen(o)) continue;
+          for (const h of o.userData.audience.heads()) {
+            at.set(h.x, h.y, h.z).applyMatrix4(o.matrixWorld);
+            const away = at.distanceTo(camera.position);
+            const r = (h.r * REACH * view.tall) / (2 * Math.tan((camera.fov * Math.PI) / 360) * away);
+            at.project(camera);
+            if (away < close && Math.hypot(point[0] - ((at.x + 1) / 2) * view.w, point[1] - ((1 - at.y) / 2) * view.h) < r) [inCrowd, close] = [{ o, n: h.n }, away];
+          }
+        }
         for (const one of found) {
           if (!seen(one)) continue;
           one.updateWorldMatrix(true, true);
@@ -194,12 +207,13 @@ export function makeNotice(camera) {
           at.project(camera);
           const [x, y] = [(point[0] - ((at.x + 1) / 2) * view.w) / unit, (((1 - at.y) / 2) * view.h - point[1]) / unit];
           const on = Math.hypot(x, y) < r || (Math.abs(x) < r * 0.75 && y < 0 && y > -HEAD.y * size);
-          if (on && away < close) [hit, close] = [one, away];
+          if (on && away < close) [hit, close, inCrowd] = [one, away, null];
         }
       }
+      for (const o of crowds) o.userData.audience.points(inCrowd?.o === o ? inCrowd.n : null, t);
       if (hit !== who) [who, whoSince] = [hit, t];
-      touches(point && !hit ? point : null, t, view);
-      const pen = writing(point && !hit && !touched ? point : null, t, view);
+      touches(point && !hit && !inCrowd ? point : null, t, view);
+      const pen = writing(point && !hit && !inCrowd && !touched ? point : null, t, view);
       if (who && !known.has(who)) known.set(who, { k: 0, beside: false, since: t });
       // (Of a thing that is touched: its middle.)
       const meant = touched ?? pen?.o ?? null;

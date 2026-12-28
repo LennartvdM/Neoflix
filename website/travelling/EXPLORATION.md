@@ -346,6 +346,11 @@ Expected: the second of those that say what their scene says (315). In "Is your 
 drops again, with one small bounce; whoever stands there looks round at it (`blind.js`, `peeks`). In Vienna, where there is a lock on it, it hardly moves.
 **Seen first:** nothing at all: the recording behind it was as large and took the push. What covers something goes before it now, and what is smaller, as the lock, before both. **Kept.**
 
+### 317. Somebody in the theatre has a question (2026-12-28)
+
+Expected: in "Who is in the room?" (and "Who sees it first?" where there are rows) nobody noticed the pointer: an audience is drawn all at once (`crowd`, `seat.js`) and has nobody in it that `notice.js` knows. **Built:** the audience says where its heads are, and whoever is pointed at raises a hand;
+the three beside them look round. **Seen first:** a hand without an arm, among twenty heads, is a dot on somebody else's cap. So they have something to ask as well, over their head, and a hand beside it. That reads at once, and it says what the scene says: in that room anybody may ask. **Kept.**
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
