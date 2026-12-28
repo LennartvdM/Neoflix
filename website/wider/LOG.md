@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 113 · The study that found nothing
+
+The one study we have in which looking at a recording did no better than talking it over (Wyer 2021, read in full) stood on "Outside neonatal care" only. **Now also** in the table and the drawing of "Does it work?", twelve studies instead of
+eleven, and in the answer of "We already debrief", which named only studies in favour. Its other group debriefed too, so it is the closest thing there is to that question.
+
+- **Lesson:** a finding against belongs where the findings for are, not only where its subject is.
+
 ### 112 · The page against itself
 
 "We already debrief" read from top to bottom after four rounds of adding. **Expected:** parts that say the same thing. **Found:** a contradiction. "On your own ward" told people to check what they remember against the notes, while the

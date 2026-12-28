@@ -381,10 +381,11 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Doctors in training (Robbrecht, 2025)', 'Knowledge, skills or behaviour, in most of eleven studies', 'They looked at a recording of themselves, mostly with a supervisor, so not in a session with the team. Most studies had no group to compare with. Only one looked at patients, and found that anaesthetic blocks worked better.'],
         ['Endoscopy (Raphael, 2019)', 'Doing the time-out before a procedure, from 70 to 95 percent, still so after nearly two years', 'One specific habit. They also gave somebody the lead and made the checklist shorter, and the recordings were audited from a distance, which is something else than colleagues looking back together.'],
         ['Practising on a mannequin in Uganda (Odongkara, 2020)', 'Knowledge and skills in resuscitating newborns, over the six months after a training: a score of 84 where recordings of the practice had been looked at, and 81 where they hadn’t', 'Which of the 26 health facilities got it was decided by drawing lots, and that makes it the fairest comparison here. They were practising, though, so it doesn’t tell how real births went. The difference is small as well.'],
+        ['New doctors in Sydney, putting on protective clothing (Wyer, 2021)', 'Nothing more than in the group that only talked it over. Both improved somewhat in the course of a year.', 'It was a small study: 72 began and 39 finished. The other group had the same discussions, only without the recording, and those may have helped too. [More about it](/questions/elsewhere) is on another page.'],
         ['Trauma teams, a review of 28 studies (Othman, 2026)', 'How teams worked together, how well they kept to the protocol, and the time until important steps', 'There was little evidence that it lasts, or that patients are better off.'],
       ],
-      note: 'The studies by Root, Skåre, Nadler and Odongkara are about newborns. We have read Root, Murray, Robbrecht and Odongkara in full and part of Rolston, and the summaries of the others.',
-      from: ['Odongkara 2020', 'Othman 2026', 'Paper 1', 'Root 2019', 'Skåre 2018', 'Nadler 2011', 'Scherer 2003', 'Murray 2025', 'Brooks 2021', 'Rolston 2020', 'Robbrecht 2025', 'Raphael 2019'],
+      note: 'The studies by Root, Skåre, Nadler and Odongkara are about newborns. We have read Root, Murray, Robbrecht, Odongkara and Wyer in full and part of Rolston, and the summaries of the others.',
+      from: ['Odongkara 2020', 'Wyer 2021', 'Othman 2026', 'Paper 1', 'Root 2019', 'Skåre 2018', 'Nadler 2011', 'Scherer 2003', 'Murray 2025', 'Brooks 2021', 'Rolston 2020', 'Robbrecht 2025', 'Raphael 2019'],
     },
     {
       kind: 'list', name: 'What seems to matter',
