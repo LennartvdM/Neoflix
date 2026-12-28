@@ -1,60 +1,69 @@
 /**
- * family.jsx — is the family all right with it? Two parents who stay where they are, and a recording that goes further and further from them: into the child's record, to
- * the ward's own session, and out of the hospital. The further it goes, the more often somebody comes back to them with a question.
+ * family.jsx — is the family all right with it? How far a recording gets from the bed it was made at: rings round the bedside, for the ward, the hospital and outside. The
+ * parents stay in the middle all the way. The recording goes out, and the further it goes, the more often somebody comes back to them with a question.
  */
 import React from 'react';
 import { Head } from './people';
 import Walk from './Walk';
-import { FRONT, Folk, Recording, Room, Says, Screen, Set, Sheet } from './props';
+import { Folk, Recording, Room, Says, Screen, Set, Sheet } from './props';
 
-const at = (as, is, x, y, more) => ({ as, is, x, y, ...more });
-const parents = (look) => [at('parent', 'parents', 74, FRONT, { look }), at('partner', 'parents', 140, FRONT, { look })];
+const FEET = 322;
+const [CX, CY] = [104, 296];
+/** The rings: how far each reaches, what it is called, and where that is written. */
+const RINGS = [[340, 'the hospital', 370], [214, 'the ward', 224], [100, 'the bedside', 80]];
+const at = (as, is, x, y, look, o) => ({ as, is, x, y, look, o });
+const parents = [at('parent', 'parents', 58, FEET, 380), at('partner', 'parents', 124, FEET, 380)];
 const STOPS = [
-  { title: 'Leiden, hands only', record: true, people: parents(380) },
-  { title: 'Leiden, for improving care', screen: true, people: [...parents(380), at('nurse', 'asker', 264, FRONT, { look: 100 })] },
-  { title: 'When there’s no time to ask', papers: true, people: parents(380) },
-  { title: 'When it goes further', far: true, people: [...parents(380), at('nurse', 'asker', 232, FRONT, { look: 100 })] },
-  { title: 'Your ward', sheet: true, people: [...parents(260), at('nurse', 'tell', 262, FRONT, { look: 100 }), at('parent', 'officer', 476, FRONT, { look: 300 })] },
+  { title: 'Leiden, hands only', people: parents },
+  { title: 'Leiden, for improving care', people: [...parents, at('nurse', 'asker', 200, FEET, 60), at('doctor', 'team', 250, 268, 240), at('nurse', 'team', 306, 288, 240)] },
+  { title: 'When there’s no time to ask', people: parents },
+  { title: 'When it goes further', people: [...parents, at('nurse', 'asker', 200, FEET, 60)] },
+  { title: 'Your ward', people: [...parents, at('nurse', 'tell', 200, FEET, 60), null, null, at('parent', 'officer', 384, FEET, 200)] },
 ];
-const THINGS = ['record', 'seen', 'admission', 'form', 'waiver', 'longer', 'stage', 'ethics', 'words'];
-/** Where it goes when it goes further: what stands there, and what the text calls it. */
-const FAR = [['longer', 300, 'kept longer'], ['stage', 396, 'a conference'], ['ethics', 494, 'research']];
+const THINGS = ['record', 'seen', 'admission', 'form', 'waiver', 'longer', 'stage', 'ethics'];
+/** Where it goes when it goes further, and what stands there. */
+const FAR = { longer: [312, 140], stage: [478, 140], ethics: [384, 278] };
+const NAMES = { longer: 'kept longer', stage: 'a conference', ethics: 'research' };
 
 function Family({ at: n, lit }) {
   const now = STOPS[n];
-  const goes = n === 3 ? FAR.find(([is]) => is === lit) : null;
+  const goes = n === 3 ? FAR[lit] : null;
   const asked = (n === 1 && lit === 'seen') || (n === 3 && ['longer', 'stage'].includes(lit));
-  const people = now.people.map((p) => (p.is === 'asker' && !(asked || (n === 1 && lit === 'asker')) ? { ...p, o: 0 } : p)); // (whoever comes to ask is there when there is something to ask)
+  const back = n === 0 && lit === 'parents'; // (they can see it)
+  const people = now.people.map((p) => (p?.is === 'asker' && !asked ? null : p)); // (whoever comes to ask is there when there is something to ask)
+  const [rx, ry] = goes ? [goes[0], goes[1] - 62] : n === 0 && !back ? [372, 196] : [190, 246];
+  const is = (name) => ({ 'data-is': name, className: `nfg-has far-off${lit === name ? ' lit' : ''}` });
   return (
-    <Room title={now.title}>
-      <Set on={now.record} is="record" lit={lit}><path d="M330 84 h56 l14 16 h92 q10 0 10 10 v112 q0 10 -10 10 h-162 q-10 0 -10 -10 v-128 q0 -10 10 -10 z" className="box" /><rect x="336" y="118" width="150" height="100" rx="6" className="paper" /></Set>
-      <Set on={now.screen}><Screen x={410} y={128} />{/* Somebody of the family, at the edge of the picture. */}<g className={`edge${lit === 'seen' ? ' on' : ''}`}><Head x={352} y={112} k={0.5} as="parent" look={0.6} /></g></Set>
-      <Set on={now.papers}>
-        {[['admission', 266, 'Philadelphia'], ['form', 382, 'Vienna'], ['waiver', 494, 'Melbourne']].map(([is, x, name]) => (
-          <g key={is} data-is={is} className={`nfg-has far-off${lit === is ? ' lit' : ''}`}>
-            <text x={x} y="226" textAnchor="middle" className="many">{name}</text>
-            {is === 'admission' ? <g transform={`translate(${x} 150)`}><path d="M-30 50 V-46 H30 V50" className="paper" /><rect x="-20" y="-36" width="40" height="86" rx="2" className="box" /><circle cx="12" cy="10" r="3" className="lens" /></g>
-              : is === 'form' ? <g transform={`translate(${x} 150)`}><rect x="-34" y="-46" width="68" height="92" rx="6" className="paper" />{[-26, -2, 22].map((y) => <g key={y}><rect x="-24" y={y - 7} width="13" height="13" rx="3" className="tick" /><path d={`M-3 ${y} h26`} className="lines" /></g>)}</g>
-                : <Sheet x={x} y={150} />}
+    <Room>
+      <g className="nfg-rings">
+        {RINGS.map(([r, name]) => <circle key={name} cx={CX} cy={CY} r={r} />)}
+        {[...RINGS, [0, 'outside', 494]].map(([, name, x]) => <text key={name} x={x} y="388" textAnchor="middle">{name}</text>)}
+      </g>
+      <text x="20" y="34" className="title">{now.title}</text>
+      <Set on={n === 0} is="record" lit={lit}><g transform="translate(372 190) scale(0.68) translate(-411 -153)"><path d="M330 84 h56 l14 16 h92 q10 0 10 10 v112 q0 10 -10 10 h-162 q-10 0 -10 -10 v-128 q0 -10 10 -10 z" className="box" /><rect x="336" y="118" width="150" height="100" rx="6" className="paper" /></g></Set>
+      <Set on={n === 1}><g transform="translate(228 146) scale(0.86)"><Screen x={0} y={0} />{/* Somebody of the family, at the edge of the picture. */}<g className={`edge${lit === 'seen' ? ' on' : ''}`}><Head x={-56} y={-16} k={0.5} as="parent" look={0.6} /></g></g></Set>
+      {/* What was arranged before it came to that, on the way in. */}
+      <Set on={n === 2}>
+        <g {...is('admission')} transform="translate(196 134)"><path d="M-25 42 V-38 H25 V42" className="paper" /><rect x="-17" y="-30" width="34" height="72" rx="2" className="box" /><circle cx="10" cy="8" r="2.6" className="lens" /><text y="64" textAnchor="middle" className="many small">Philadelphia</text></g>
+        <g {...is('form')} transform="translate(306 196)"><rect x="-29" y="-39" width="58" height="78" rx="6" className="paper" />{[-22, -1, 20].map((y) => <g key={y}><rect x="-21" y={y - 6} width="12" height="12" rx="3" className="tick" /><path d={`M-3 ${y} h20`} className="lines" /></g>)}<text y="60" textAnchor="middle" className="many small">Vienna</text></g>
+        <g {...is('waiver')}><g transform="translate(410 128)"><g transform="scale(0.86)"><Sheet x={0} y={0} /></g><text y="60" textAnchor="middle" className="many small">Melbourne</text></g></g>
+      </Set>
+      <Set on={n === 3}>
+        {Object.entries(FAR).map(([name, [x, y]]) => (
+          <g key={name} {...is(name)} transform={`translate(${x} ${y})`}>
+            <text y="54" textAnchor="middle" className="many small">{NAMES[name]}</text>
+            {name === 'longer' ? <g><rect x="-32" y="-34" width="64" height="66" rx="7" className="paper" /><path d="M-32 -14 h64 M-16 -42 v14 M16 -42 v14" className="axis" />{[0, 1, 2, 3, 4, 5].map((d) => <rect key={d} x={-24 + (d % 3) * 18} y={-6 + Math.floor(d / 3) * 17} width="11" height="10" rx="2.5" className={`day${d === 5 ? ' it' : ''}`} />)}</g>
+              : name === 'stage' ? <g><rect x="-36" y="-38" width="72" height="44" rx="6" className="screen" /><path d="M-22 36 l4 -22 h36 l4 22 z" className="box" /></g>
+                : <g>{[-27, 27, 0].map((dx, k) => <Head key={dx} x={dx} y={k === 2 ? 14 : -6} k={0.72} as={k === 1 ? 'partner' : 'parent'} look={dx ? -dx / 40 : 0} />)}</g>}
           </g>
         ))}
       </Set>
-      <Set on={now.far}>
-        <path d="M196 268 H536" className="road" />
-        {FAR.map(([is, x, name]) => (
-          <g key={is} data-is={is} className={`nfg-has far-off${lit === is ? ' lit' : ''}`} transform={`translate(${x} 0)`}>
-            <text y="222" textAnchor="middle" className="many small">{name}</text>
-            {is === 'longer' ? <g transform="translate(0 150)"><rect x="-32" y="-34" width="64" height="66" rx="7" className="paper" /><path d="M-32 -14 h64 M-16 -42 v14 M16 -42 v14" className="axis" />{[0, 1, 2, 3, 4, 5].map((d) => <rect key={d} x={-24 + (d % 3) * 18} y={-6 + Math.floor(d / 3) * 17} width="11" height="10" rx="2.5" className={`day${d === 5 ? ' it' : ''}`} />)}</g>
-              : is === 'stage' ? <g transform="translate(0 150)"><rect x="-36" y="-42" width="72" height="46" rx="6" className="screen" /><path d="M-24 40 l5 -26 h38 l5 26 z" className="box" /></g>
-                : <g transform="translate(0 158)">{[-27, 27, 0].map((x_, k) => <Head key={x_} x={x_} y={k === 2 ? 8 : -12} k={0.72} as={k === 1 ? 'partner' : 'parent'} look={x_ ? -x_ / 40 : 0} />)}</g>}
-          </g>
-        ))}
-      </Set>
-      <Set on={now.sheet} is="words" lit={lit}><Sheet x={382} y={142} /></Set>
-      <Recording x={goes ? goes[1] : n === 3 ? 196 : n === 0 ? 411 : 410} y={n === 3 ? 268 : 168} k={n === 0 ? 1.25 : 0.62} on={n === 0 || n === 3} />
-      {[0, 1, 2, 3].map((k) => <Folk key={k} k={k} p={people[k]} at={n} lit={asked ? null : lit} things={THINGS} />)}
-      <Says x={people[2]?.x ?? 0} y={FRONT} says={asked ? 'ask' : n === 4 && lit === 'tell' ? 'told' : null} />
-      <Says x={74} y={FRONT} says={n === 2 && (lit === 'form' || lit === 'admission') ? 'no' : null} />
+      <Set on={n === 4} is="words" lit={lit === 'tell' ? 'words' : null}><g transform="translate(262 178) scale(0.8)"><Sheet x={0} y={0} /></g></Set>
+      <Recording x={rx} y={ry} k={n === 0 && !back ? 1 : 0.66} on={n === 0 || n === 3} />
+      {[3, 4, 0, 1, 2, 5].map((k) => <Folk key={k} k={k} p={people[k]} at={n} lit={asked || back ? null : lit} things={THINGS} />)}
+      <Says x={200} y={FEET} says={asked ? 'ask' : n === 4 && lit === 'tell' ? 'told' : null} />
+      <Says x={58} y={FEET} says={n === 2 && (lit === 'form' || lit === 'admission') ? 'no' : null} />
+      <Says x={384} y={FEET} says={n === 4 && lit === 'officer' ? 'told' : null} />
     </Room>
   );
 }

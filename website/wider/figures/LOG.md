@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 32 · How far it gets from the bed (2026-12-28)
+
+- **What the units ask, on Is the family all right with it?**, drawn again without changing a word (`family.jsx`): rings round the bedside for the ward, the hospital and outside. The parents stay in the middle, the recording goes
+  out, and the further it goes the more often somebody comes back to them with a question. What was arranged in advance hangs on the way in.
+- Research stands in the hospital: the text says it goes to the ethics committee there, not that it leaves.
+- That was the last walk where a row of people stood for something else. The three that still are people in a room (asking three times, watching with the parents, who comes) are about people.
+
 ### 31 · The first screen (2026-12-28)
 
 - The film plays in the first window of every page, so no figure goes there: it would only compete.

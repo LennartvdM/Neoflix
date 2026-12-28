@@ -590,3 +590,9 @@
 .nfg-runs { opacity: 0; transition: opacity 0.4s; } .nfg-runs.on { opacity: 1; } .nfg-runs circle { fill: #1f9298; } .nfg-runs path { stroke: #8b9ac2; stroke-width: 6; stroke-linecap: round; }
 .nfg-level rect { fill: #aebbdb; transition: fill 0.4s calc(var(--n) * 90ms); } .nfg-level.lit rect { fill: #1f9298; }
 @media (prefers-reduced-motion: reduce) { .nfg-sees rect, .nfg-view, .nfg-front, .nfg-runs, .nfg-level rect { transition: none; } }
+
+/* How far it gets from the bed (family.jsx): rings. */
+.nfg-family-asked .nfg-room { overflow: hidden; border-radius: 16px; } .nfg-family-asked .floor { opacity: 0; }
+.nfg-rings circle { fill: #f4f7fe; stroke: #c9d5ec; stroke-width: 1.6; } .nfg-rings circle:nth-of-type(2) { fill: #e9f0fd; } .nfg-rings circle:nth-of-type(3) { fill: #dae5fb; }
+.nfg-rings text { font: 500 14px var(--text); fill: var(--soft); }
+@container (max-width: 640px) { .nfg-rings text, .nfg-family-asked .nfg-room .small { font-size: 18px; } .nfg-family-asked .nfg-room .title { font-size: 25px; } }
