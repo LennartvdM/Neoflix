@@ -142,7 +142,7 @@ export const WHERE = {
 export const GLANCE = { figure: 'glance', high: 46 };
 
 /** A small mark at the head of a sheet's part (marks.jsx): how many parts of it have one. They float beside the lines, so a sheet stays one sheet of paper. */
-export const MARKED = { overview: 4, proposal: 5, chair: 4, 'first-look': 4 };
+export const MARKED = { overview: 4, proposal: 5, chair: 4, 'first-look': 4, parents: 3, agreement: 2 };
 export const sheetMark = (sheet, n) => (n < (MARKED[sheet] || 0) ? { figure: 'mark', high: 40 } : {});
 
 export const keyOf = (part) => part.name || part.figure || part.who;
