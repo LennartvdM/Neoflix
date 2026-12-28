@@ -116,7 +116,7 @@ const Parents = () => (
   <Scene>
     <Shade x={110} w={72} />
     <Person x={76} y={FLOOR} k={1.4} as="parent" look={0.8} hands={[[-22.4, -18.7]]} /><Person x={146} y={FLOOR} k={1.4} as="partner" look={-0.8} hands={[[22.4, -18.7]]} />
-    <g className="nfg-a-up"><path d="M88 176 q-4 -22 18 -24 q34 -2 36 12 q0 14 -26 16 q-22 2 -28 -4 z" fill="#fff" stroke={LINE} strokeWidth="1.8" /><circle cx="99" cy="152" r="13" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M87 148 a13 13 0 0 1 22 -5" fill="#9fdde3" stroke={TONES.nurse.line} strokeWidth="1.4" /></g>
+    <g className="nfg-a-up"><g transform="rotate(-14 114 166)"><Child x={116} y={164} k={0.95} /></g></g>
     <Hand x={92} y={178} as="parent" /><Hand x={136} y={174} as="partner" />
   </Scene>
 );
