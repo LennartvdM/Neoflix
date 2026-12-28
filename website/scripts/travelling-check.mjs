@@ -6,6 +6,9 @@
 // window.
 //
 //   node scripts/travelling-check.mjs
+import { MORE } from '../wider/content/more.js';
+import { ORDER } from '../travelling/site.js';
+import { THREADS } from '../travelling/threads.js';
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
 import { ARRANGED, arrange, roomFor } from '../travelling/captions.js';
 import { toldOf } from '../travelling/told.js';
@@ -203,6 +206,13 @@ SHAPES.forEach(([w, h]) => {
   check(h);
   problems.splice(before, Infinity, ...problems.slice(before).map((p) => `${w}×${h}: ${p}`));
 });
+
+// What runs through the pages (threads.js): every stop is a section that is there, in the order of the site.
+for (const { id, stops } of THREADS) {
+  const at = stops.map(({ page, part }) => ORDER.indexOf(page) * 100 + (MORE[page] || []).findIndex((x) => x.name === part));
+  stops.forEach(({ page, part }) => { if (!(MORE[page] || []).some((x) => x.name === part)) problems.push(`thread ${id}: there is no “${part}” on ${page}`); });
+  if (at.some((x, n) => n && x < at[n - 1])) problems.push(`thread ${id}: its stops are not in the order of the site`);
+}
 
 if (problems.length) {
   console.error(`travelling-check: ${problems.length} problem${problems.length === 1 ? '' : 's'} on the map`);

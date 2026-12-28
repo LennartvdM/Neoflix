@@ -22,4 +22,13 @@ same time our information is poorly categorised. So the substance is okay but th
 
 Leiden is nearly everywhere, so as a thread it says little: it is the ground the others stand out against. The other three and the subjects tell more.
 
-Not decided. First to try: one thread that works, on the pages it runs through.
+## What there is to try (2026-12-28)
+
+`threads.js` (Melbourne, eleven stops; Feeling safe, nine; they cross twice) and `Thread.jsx`. Under a section on a thread stands its name, with what comes before and after it. Pressed, the whole thread
+lies over the section from edge to edge. Going on along it, the page changes under it and the thread stays where it is; the marks over the page light up where it comes; and the film goes to that hospital's floor.
+The line at a stop is out of that section and nowhere else.
+
+Different from the sketch: the neighbours are cards in a strip and don't stand at both sides of the section. For that a section would have to get narrower the moment one follows a thread, and at the
+owner's window there is no room for it.
+
+Open, for the owner: whether this is how it should feel; the names and the number of the subjects; whether Leiden is a thread at all; whether the contents should be entered by thread as well.

@@ -56,15 +56,15 @@ function looks() {
   // Out of its section, or out of its card.
   const page = root.closest('.trv-pg__scroll').getBoundingClientRect();
   lines.filter((l) => !l.drawn).forEach(({ el, r }) => {
-    const frame = (el.closest('.nfg-along__strip') ? null : el.closest('.nfg-card, article, .trv-pg__history, .trv-pg__number, .trv-pg__sheet, .trv-pg__part'))?.getBoundingClientRect();
+    const frame = (el.closest('.nfg-along__strip, .trv-pg__strand ol') ? null : el.closest('.nfg-card, article, .trv-pg__history, .trv-pg__number, .trv-pg__sheet, .trv-pg__part'))?.getBoundingClientRect();
     if (frame && (r.right > frame.right + 1.5 || r.left < frame.left - 1.5)) faults.push(`out of its frame by ${Math.round(Math.max(r.right - frame.right, frame.left - r.left))} px: ${says(el)}`);
-    else if (!el.closest('.nfg-along__strip') && r.right > page.right + 1) faults.push(`out of the page: ${says(el)}`);
+    else if (!el.closest('.nfg-along__strip, .trv-pg__strand ol') && r.right > page.right + 1) faults.push(`out of the page: ${says(el)}`);
   });
   root.querySelectorAll('*').forEach((el) => {
     if (el.closest('svg, .nfg-hear, .nfg-walk__picture, .nfg-walk__still, details:not([open])') || !shown(el)) return;
     const css = getComputedStyle(el);
     // A panel to scroll sideways in, or text that is cut off.
-    if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && /auto|scroll/.test(css.overflowX)) faults.push(`has to be scrolled sideways: ${says(el)}`);
+    if (!el.matches('.trv-pg__strand ol') && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && /auto|scroll/.test(css.overflowX)) faults.push(`has to be scrolled sideways: ${says(el)}`);
     if (/hidden|clip/.test(css.overflowY) && !el.closest('.nfg-along') && el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 3 && el.textContent.trim()) faults.push(`cut off: ${says(el)}`);
     // Squeezed: a paragraph with only a few letters to a line.
     // (Not the names over a column of small pictures: those are a word or two, travelling/SECTIONS.md.)

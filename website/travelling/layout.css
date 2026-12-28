@@ -62,3 +62,43 @@
   .trv-pg__drawn, .trv-pg__drawn.left { grid-template-columns: minmax(0, 1fr); }
   .trv-pg__drawn > .trv-pg__draw { order: -1; }
 }
+
+/* Threads (Thread.jsx): what runs through the pages. They stand between the sections and not in one, so here 100cqi is the page: a thread goes from edge to edge. */
+.trv-pg__crosses { display: grid; gap: 14px; margin-top: 34px; }
+.trv-pg__crosses > div { display: grid; grid-template-columns: fit-content(36%) minmax(18px, 1fr) auto minmax(18px, 1fr) fit-content(36%); gap: 0 14px; align-items: center; }
+.trv-pg__crosses i { height: 2px; border-radius: 2px; background: rgba(79, 99, 220, 0.3); }
+.trv-pg__crosses i.ends { background: none; }
+.trv-pg__crosses a { font: 500 15.5px/1.3 var(--text); color: var(--accent); text-decoration: none; text-wrap: balance; }
+.trv-pg__crosses a.next { text-align: right; }
+.trv-pg__crosses a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.trv-pg__crosses a span, .trv-pg__strand li span { display: block; font: 400 13px/1.35 var(--text); color: var(--ink-mute); }
+.trv-pg__crosses button { border: 0; border-radius: 99px; padding: 9px 18px 10px; background: #fff; box-shadow: 0 0 0 1.5px rgba(79, 99, 220, 0.4); font: 600 14.5px/1.2 var(--text); color: var(--brand); cursor: pointer; }
+.trv-pg__crosses button:hover { background: var(--brand); color: #fff; }
+
+.trv-pg__strand { margin: var(--apart) calc(50% - 50cqi) calc(24px - var(--apart)); }
+.trv-pg__main > .trv-pg__strand > p { max-width: none; display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 0 max(var(--edge), 50cqi - 560px) 12px; font: 400 14.5px/1.3 var(--text); color: var(--ink-mute); }
+.trv-pg__strand p b { font: 500 21px/1.2 var(--display); color: var(--accent); }
+.trv-pg__strand p button { margin-left: 4px; border: 0; padding: 6px 0; background: none; font: 500 14.5px/1.2 var(--text); color: var(--accent); cursor: pointer; }
+.trv-pg__strand ol { position: relative; display: flex; gap: 14px; margin: 0; padding: 12px max(var(--edge), 50cqi - 560px) 22px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(rgba(79, 99, 220, 0.28), rgba(79, 99, 220, 0.28)) 0 64px / 100% 2px no-repeat; }
+.trv-pg__strand li { flex: 0 0 clamp(168px, 21cqi, 216px); margin: 0; }
+.trv-pg__strand li a { display: block; height: 100%; padding: 0 0 13px; border-radius: 14px; overflow: hidden; background: #fff; font: 500 15px/1.3 var(--text); color: var(--ink); text-decoration: none; transition: translate 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.2s; }
+.trv-pg__strand li a > span { padding: 10px 14px 2px; } .trv-pg__strand li b { display: block; padding: 0 14px; font: inherit; }
+.trv-pg__strand li img { display: block; width: 100%; height: 88px; object-fit: cover; object-position: 50% 62%; background: #dde6f7; }
+.trv-pg__strand li:not(.is) a { opacity: 0.78; }
+.trv-pg__strand li a:hover { opacity: 1; translate: 0 -3px; box-shadow: 0 10px 26px rgba(40, 50, 130, 0.12); }
+.trv-pg__strand li.is a { box-shadow: 0 0 0 2.5px var(--accent), 0 10px 26px rgba(40, 50, 130, 0.12); }
+.trv-pg__marks.along button::before { background: #cfd7ee; box-shadow: none; }
+.trv-pg__marks.along button.lit::before { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 10px; rotate: none; background: var(--accent); }
+.trv-pg__marks.along button.is::before { width: 6px; height: 20px; margin: -10px 0 0 -3px; background: var(--brand); }
+@container leaf (max-width: 540px) {
+  .trv-pg__crosses > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 20px; } .trv-pg__crosses i { display: none; }
+  .trv-pg__crosses button { grid-column: 1 / 3; grid-row: 1; justify-self: center; }
+}
+@media print { .trv-pg__crosses, .trv-pg__strand { display: none; } }
+
+/* Where one is: as much of it as there is room for. The page itself stays last, and gets shorter before anything lies over it. */
+.trv-pg__sheet-of-paper { container: paper / inline-size; }
+.trv-pg__crumb > :is(a, span, button) { flex: none; white-space: nowrap; }
+.trv-pg__crumb > b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container paper (max-width: 800px) { .trv-pg__crumb:has(.trv-pg__drops) > button:not(.trv-pg__film), .trv-pg__crumb:has(.trv-pg__drops) > button + span { display: none; } }
+@media print { .trv-pg__sheet-of-paper { container: none; } }

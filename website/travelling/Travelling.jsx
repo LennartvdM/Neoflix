@@ -1421,7 +1421,7 @@ export default function Travelling() {
     setReading(slug);
     setAnchor(to);
     setWay(walked);
-    if (slug !== CONTENTS_PAGE && !here) moveTo(homeOf(slug));
+    if (slug !== CONTENTS_PAGE && !here) moveTo(to?.u != null ? { ...homeOf(slug), u: to.u } : homeOf(slug)); // (`u`: along a hospital's thread, to its floor)
   };
   /**
    * With a page open the story goes on as well (the owner, 2026-12-27): a step over the film is a step in it, and the text goes with it at once: "the
