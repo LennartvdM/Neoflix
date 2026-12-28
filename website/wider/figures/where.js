@@ -109,6 +109,7 @@ export const WHERE = {
     'Asking three times, as in Leiden': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no.'] },
     'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
     'If somebody says no': beside('cover'),
+    'What people asked in Toronto': { ...beside('presented'), holds: ['Hardly anybody knew, although there had been several presentations.'] },
   },
   'the-familys-say': {
     'What the units ask': { figure: 'family-asked', how: 'instead', right: true, words: 'What is asked, in a table', high: 2300 },
@@ -125,6 +126,7 @@ export const WHERE = {
     },
     'On the day': { figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
+    Settings: { figure: 'settings', how: 'instead', whole: true, high: 420, holds: ['1080p if your storage allows it, and at least 720p.', 'Thirty frames a second, or sixty if you want to look closely at quick movements.'] },
     'What gets missed': { figure: 'missed', how: 'instead', whole: true, high: 420 },
     'The sound in Leiden': { figure: 'sound', how: 'instead', whole: true, high: 330 },
   },

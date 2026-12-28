@@ -684,3 +684,11 @@
 .nfg-both h3 { margin-top: 20px; font: 500 18px/1.3 var(--display); color: var(--brand); }
 .nfg-both dl { display: grid; gap: 14px; margin: 14px 0 0; align-content: start; } .nfg-both dt { font-size: 14px; color: var(--soft); } .nfg-both dd { margin: 3px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink); }
 @container (max-width: 640px) { .nfg-both { display: block; } .nfg-both section { display: block; } .nfg-both section + section { margin-top: 40px; } }
+
+/* How to set the camera (settings.jsx). */
+.nfg .nfg-set-so { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 40px 34px; } .nfg .nfg-set-so li { padding: 0; break-inside: avoid; } .nfg .nfg-set-so li::before { content: none; }
+.nfg-set-so svg { display: block; width: 100%; max-width: 190px; height: auto; } .nfg-set-so p { margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.nfg-set-so text { font: 500 12px var(--text); fill: var(--soft); }
+.nfg-set-so .glass { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .less { fill: #fff; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .edge { fill: none; stroke: #8b9ac2; stroke-width: 1.8; }
+.nfg-set-so .corners { fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; } .nfg-set-so .lock { fill: var(--brand); } .nfg-set-so .shackle { fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; }
+@container (max-width: 640px) { .nfg .nfg-set-so { grid-template-columns: minmax(0, 1fr); gap: 26px; } .nfg-set-so li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; } .nfg-set-so p { margin-top: 0; } }

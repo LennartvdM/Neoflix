@@ -203,7 +203,20 @@ const Known = () => (
   </Scene>
 );
 
+/** Several presentations, and hardly anybody knows how it works: from behind one sees three who have a question. */
+const Presented = () => (
+  <Scene>
+    <rect x="27" y="16" width="118" height="74" rx="8" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M41 34 h52 M41 48 h84 M41 61 h84 M41 74 h46" stroke="#b9c8e4" strokeWidth="4" strokeLinecap="round" />
+    <Person x={194} y={FLOOR - 66} k={0.86} as="guide" look={-0.7} hands={[[-26, -34], [22.4, -18.7]]} />
+    {[['nurse', 30], ['doctor', 86], ['nurse', 142]].map(([as, x], n) => (
+      <g key={x}><g className="nfg-a-up"><path d={`M${x - 11} 96 h22 q6 0 6 6 v11 q0 6 -6 6 h-7 l-5 6 v-6 h-10 q-6 0 -6 -6 v-11 q0 -6 6 -6 z`} fill="#fff" stroke={TONES[as].line} strokeWidth="1.6" /><path d={`M${x - 4} 104 q1 -4 4.5 -4 q4 0 4 3.6 q0 2.6 -4 4.4 M${x + 0.4} 113.6 v0.2`} fill="none" stroke={TONES[as].line} strokeWidth="2.3" strokeLinecap="round" /></g>
+        <path d={`M${x - 24} 212 q2 -26 24 -26 q22 0 24 26 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={160 + (n % 2) * 3} as={as} turned /></g>
+    ))}
+  </Scene>
+);
+
 export const SCENES = {
+  presented: Presented,
   known: Known,
   watch: Watch,
   blur: Blur, glass: Glass, memory: Memory, self: Self, told: Told, few: Few,

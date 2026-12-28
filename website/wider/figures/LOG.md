@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 44 · The last two lists (2026-12-28)
+
+- Thirteen sentences on the question pages were corrected against their sources (the story's session); my figures follow, nothing in them had to change besides what was done there.
+- The settings of the camera were five lines, and each is about what one sees: 720 in 1080, the same movement at thirty and at sixty, a frame that is locked, too light and too dark, a microphone on somebody (`settings.jsx`). The first two are to scale.
+- Beside What people asked in Toronto: a presentation, and three who have a question all the same.
+- Next, when the footage session's colours are here (d97e523): `film` for the head in `gaps.jsx`, the mother in `Known`, and `settings.jsx`; white balance can then really be shown.
+
 ### 43 · What parents see (2026-12-28)
 
 - After its walk, Can the family see it too? had a list and a small table. The table is about two kinds of recording that differ in what is on them, so now one sees the two, with its questions and answers under them (`cansee.jsx`).
