@@ -597,7 +597,7 @@ And a scrollytell measured all its stops before the page was painted: walking on
 **Why:** the stylesheet and the script each decided the layout, by different widths, and the text went by on its own beside a picture that stood still. My checks only looked where both were at rest.
 
 **Built:** `lays()` in `Walk.jsx` alone decides: beside each other, or the picture above its words, or (phone) going by. Words and picture share one panel that stands still; scrolling changes what is in
-it. The panel is as high as the longest text needs, and the picture is framed to what there is to see. The bar is a line of four pixels without a track.
+it. A window dragged wider or narrower keeps the stop one is at (from 700 to 1440 it jumped to the next one). The panel is as high as the longest text needs, and the picture is framed to what there is to see. The bar is a line of four pixels without a track.
 
 **Kept.**
 

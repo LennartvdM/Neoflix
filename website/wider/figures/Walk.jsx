@@ -86,7 +86,7 @@ export default function Walk({ stops, line, Picture }) {
   const left = (n) => (n % 2 ? !first : first);
   // How it is laid out, how high the panel is and where it stays: all of that is decided here.
   const [panel, setPanel] = useState(null); // { lies, wide, high, above, svg } in px; null: flow
-  const moved = useRef({ within: false, going: false }); // is one at this scrollytell now; is it on its way to a stop (beats.js)
+  const moved = useRef({ within: false, going: false, where: '' }); // is one at this scrollytell now; is it on its way to a stop (beats.js)
   /** Where each stop comes to rest, in px of the text. */
   const rests = () => {
     const el = ref.current;
@@ -107,6 +107,17 @@ export default function Walk({ stops, line, Picture }) {
       const y = holds(Math.min(from - picture - 6, n ? Infinity : title));
       return { y, long: Math.max(0, to + 26 - room - y) };
     });
+  };
+  /** Another window, or something above it that took another height: the same stop. The place on the page moved then and not the reader, who would find another text there. */
+  const stays = () => {
+    const el = ref.current;
+    const root = el.closest('.trv-pg__scroll');
+    const where = [el.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop, root.clientHeight, el.clientWidth, el.dataset.lies === 'flow' ? 0 : el.offsetHeight].map(Math.round).join();
+    if (where === moved.current.where) return false;
+    moved.current.where = where;
+    if (!moved.current.within || moved.current.going) return false;
+    root.scrollTop = rests()[now.current].y;
+    return true;
   };
   useLayoutEffect(() => {
     const el = ref.current;
@@ -139,14 +150,14 @@ export default function Walk({ stops, line, Picture }) {
         it.svg = el.querySelector('.nfg-walk__picture svg').clientWidth;
       }
       setPanel((was) => (JSON.stringify(was) === JSON.stringify(it) ? was : it));
-      // Another window, the same stop.
-      if (moved.current.within && !moved.current.going) root.scrollTop = rests()[now.current].y;
+      stays();
     };
     lays();
     document.fonts?.ready.then(lays);
     const sizes = new ResizeObserver(lays);
     sizes.observe(root);
     sizes.observe(el);
+    if (root.firstElementChild) sizes.observe(root.firstElementChild);
     return () => sizes.disconnect();
   }, []);
   // What there is to see at each stop: every one of them is drawn once, out of sight and at rest, and measured (frame.js). Before anything is painted.
@@ -177,7 +188,7 @@ export default function Walk({ stops, line, Picture }) {
     if (!root) return undefined;
     const all = [...el.querySelectorAll('.nfg-walk__stop')];
     const looks = () => {
-      if (moved.current.going) return;
+      if (moved.current.going || stays()) return;
       const them = rests();
       const [y, room] = [root.scrollTop, root.clientHeight];
       moved.current.within = y > them[0].y - 60 && y < them[them.length - 1].y + them[them.length - 1].long + 60;
@@ -190,7 +201,7 @@ export default function Walk({ stops, line, Picture }) {
     };
     looks();
     root.addEventListener('scroll', looks, { passive: true });
-    const done = beats(root, { rests, goes: (n) => { moved.current = { within: true, going: true }; arrives(n); setSeen(true); }, rest: () => { moved.current.going = false; looks(); } });
+    const done = beats(root, { rests, goes: (n) => { Object.assign(moved.current, { within: true, going: true }); arrives(n); setSeen(true); }, rest: () => { moved.current.going = false; looks(); } });
     return () => { done(); root.removeEventListener('scroll', looks); };
   }, []);
   /** Somebody goes through the links with the keys: then the words of that stop are there. */
