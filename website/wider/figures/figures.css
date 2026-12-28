@@ -637,3 +637,15 @@
 .nfg .nfg-questions { position: relative; } .nfg-questions > .look { position: absolute; right: 44px; bottom: 100%; width: 132px; margin-bottom: -6px; }
 @container (min-width: 641px) { .nfg .nfg-asks .nfg-card, .nfg-asks .nfg-card { grid-template-columns: 84px minmax(0, 1fr); } .nfg-asks .nfg-card > svg { width: 116px; margin: 0 0 -24px -60px; align-self: end; } }
 @container (max-width: 640px) { .nfg-questions > .look { display: none; } }
+
+/* What a recording doesn't have (gaps.jsx). */
+.nfg :is(.nfg-missed-of, .nfg-sound-of) { list-style: none; margin: 0; padding: 0; display: grid; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li { padding: 0; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li::before { content: none; }
+:is(.nfg-missed-of, .nfg-sound-of) h3 { font: 500 18px/1.25 var(--display); color: var(--brand); } :is(.nfg-missed-of, .nfg-sound-of) p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink); }
+.nfg-missed-of { gap: 38px; } .nfg-missed-of li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 0 34px; align-items: start; break-inside: avoid; } .nfg-missed-of li > svg { width: 100%; height: auto; }
+.nfg-missed-of .frame { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-missed-of .none .frame { fill: none; stroke: #aebbdb; stroke-dasharray: 5 6; stroke-linecap: round; }
+.nfg-sound-of { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } .nfg-sound-of li > svg { display: block; width: 100%; height: auto; } .nfg-sound-of li > svg:first-child { width: 78%; }
+.nfg-sound-of :is(h3, p) { padding-right: 24px; } .nfg-sound-of .line { margin: 16px 0 14px; }
+.nfg-sound-of .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; }
+.nfg-sound-of .noise { fill: #c3cfe8; } .nfg-sound-of .doctor { fill: #5f76e6; } .nfg-sound-of .nurse { fill: #1f9298; } .nfg-sound-of .noisy :is(.doctor, .nurse) { opacity: 0.28; }
+@container (max-width: 640px) { .nfg-missed-of li { grid-template-columns: minmax(0, 1fr); gap: 12px; } .nfg-sound-of { grid-template-columns: minmax(0, 1fr); gap: 34px; } .nfg-sound-of li > svg:first-child { width: 160px; } }
+@media screen and (prefers-reduced-motion: no-preference) { .nfg-sound-of .line rect { transform: scaleY(0.12); transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--n) * 14ms); } .in .nfg-sound-of .line rect { transform: none; } .nfg-sound-of .clear .line rect { transition-delay: calc(700ms + var(--n) * 14ms); } .nfg-sound-of .noisy .line rect { transition-delay: calc(300ms + var(--n) * 14ms); } }

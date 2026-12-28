@@ -5,6 +5,7 @@ import { AskedThrice } from './asked';
 import { Begins } from './begins';
 import { Comes } from './comes';
 import { Compare } from './compare';
+import { Missed, Sound } from './gaps';
 import { Discomfort, Nine } from './consent';
 import { Attempt, Cords, Pemba, Stopped } from './counts';
 import { Decides } from './decides';
@@ -70,6 +71,7 @@ export default {
   looking: Looking,
   mark: Mark,
   melbourne: Melbourne,
+  missed: Missed,
   mistake: Mistake,
   moved: Moved,
   narrow: Narrow,
@@ -81,6 +83,7 @@ export default {
   'ran-into': RanInto,
   road: Road,
   recorded: Recorded,
+  sound: Sound,
   shared: Shared,
   stopped: Stopped,
   studies: Studies,
