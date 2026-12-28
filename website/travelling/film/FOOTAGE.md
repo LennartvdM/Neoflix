@@ -77,7 +77,27 @@ the small screens in the wall of rooms (`fork-acts.js`); the beads a deleted rec
 **What it costs:** nothing in drawing (the same calls and triangles in seven scenes, `travelling-passes.mjs`). Our own time a frame is within what it varies by.
 **Not known:** how it looks on the phone itself, on its own screen.
 
-**Next:** the figures on the pages: their session has put the film's own picture on every screen in them (e6b2df2, not merged here yet); when it is, that gets `palette.js`.
+### 2 · The screens in the figures (2026-12-28)
+
+Their session had just put the film's own picture on every screen (`Recorded` in `wider/figures/child.jsx`), so one change does them all: that picture, the still on a sheet (`watched.jsx`) and the whole
+view through the camera (`onday.jsx`) have the colours of `palette.js`. A child in a room, a thought (`bare`) and everybody before the screen stay pale. **Looked at:** the sheet of all figures, and "On the day" stop by stop, in a window and on a phone.
+
+### 3 · Less haze behind the hands (2026-12-28)
+
+**Seen:** on every screen the room behind the working hands was three fifths haze, so just there, where people look at it, most of the colour was gone. The haze was made for blue hands before a blue room.
+**Tried:** the haze over 2.6 and over 4 metres in place of 1.15 (`HAZE.filmed`, `headcam.js`). At 4 the crew come forward as well. **Kept:** 2.6: whoever is across the table has their own colour, those behind are still paler, the hands come first.
+A thought keeps the old haze.
+
+### 4 · Beside the real clips (2026-12-28)
+
+**Measured** (seven real pictures, five drawn): as warm as each other (saturation 0.12 to 0.34 for the real ones, one that was filmed under blue light aside; 0.18 to 0.32 drawn). So it is not too orange. What the drawn ones lacked is
+depth: their darkest twentieth was at 0.34 to 0.50 of white, that of the real ones mostly at 0.05 to 0.36.
+**Tried:** less light from all round and more from one side, in three strengths. Strong: the whole corridor went dull, and in the collage, whose own light is strong already, the towel lay in the dark.
+**Kept:** a mild one (`DEEP`, `footage.js`), only in the room of the recording. Hands, heads and the towel are round now. The collage keeps its light.
+**Looked at as well:** going in through his forehead, picture by picture. We go through his blue cap, and the colours come up out of that blue within a quarter of a second: no jump, left as it is.
+Not touched: `films` (p003) is blue because it was filmed so.
+
+**Next:** nothing large left. The two people drawn on a screen by hand in the newest figures (`gaps.jsx`, `aside.jsx`): the figures' session does those.
 
 ## For the owner
 

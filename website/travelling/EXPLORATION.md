@@ -570,6 +570,20 @@ can transmit and share and care for". Made by the footage session (`film/FOOTAGE
 is the best moment of the walk now. Opened directly at `?at=rounds` the light under the words is there a moment before the picture is: only on a slow machine, and passed on.
 Passed on as well: outlines in bright green and yellow round who walks by (the owner wanted outlines not too saturated), and the first head one passes is one big orange ball.
 
+### 347. The line lies on the thing, and is its own colour (2026-12-28)
+
+The owner, with a picture of the thought: "We have to rethink that dirty black outline … it's a thin half-pixel space sitting in between the asset and the void. I suppose dropping the blackness and making it
+slightly thicker but intruding on the asset itself will solve some of it." It does. The line was one pixel wide, where the edge itself is half a pixel of the thing and half of what is behind it, and nearly the ink's own
+colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
+(`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
+
+### 348. Pictures take turns, left and right (2026-12-28)
+
+The owner: "vary where the image sits per section, they're all now to the right, but it offers more grounding if about half of them are to the left". The large ones that are read along with take turns through
+the site, a small one stands across from the one before it: 17 left, 20 right (`LEFT`, Page.jsx). What stands under the text, and whoever waits there, is mirrored; the drawing isn't, there are words in it. The rings of
+"Is the family all right with it?" stay where they are, since they were drawn to go on under the text on the left (`right` in where.js).
+Seen on the way: the small ones hung halfway down their part, so that on the left a text began beside nothing. They begin where the text does now, and stay with whoever reads on.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

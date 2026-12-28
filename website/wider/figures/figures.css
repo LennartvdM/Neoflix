@@ -287,8 +287,11 @@
 /* Beside a list that leaves room: a small scene (aside.jsx). Without that room it isn't there. */
 .nfg-beside { display: grid; grid-template-columns: minmax(0, 760px) minmax(216px, 1fr); gap: 0 32px; align-items: center; }
 .nfg-beside > section { min-width: 0; }
+/* (It begins where the text does, and stays with whoever reads on.) */
+.nfg-beside > .nfg { align-self: start; position: sticky; top: 70px; margin-top: 34px; }
 .nfg-beside > .nfg > svg { width: 100%; max-width: 250px; margin: 0 auto; }
-@container (max-width: 900px) { .nfg-beside { grid-template-columns: minmax(0, 760px); } .nfg-beside > .nfg { display: none; } }
+.nfg-beside.left { grid-template-columns: minmax(216px, 280px) minmax(0, 760px); } .nfg-beside.left > .nfg { order: -1; }
+@container (max-width: 900px) { .nfg-beside, .nfg-beside.left { grid-template-columns: minmax(0, 760px); } .nfg-beside > .nfg { display: none; } }
 
 /* What was said, by who said it. */
 .nfg-talk { max-width: 800px; }
@@ -414,6 +417,21 @@
   .nfg-near { display: inline; }
   .nfg-walk .nfg-who.gone { --cap: #a9bbee; --body: #a3b4ea; --line: #8b9fdc; opacity: calc(4 - var(--k)); transform: translate(calc(-78px - var(--k) * 92px), 372px) scale(1.75) !important; }
   .nfg-walk__soft { display: block; position: absolute; inset: 0 auto 0 0; width: 39.5%; background: rgba(246, 249, 255, 0.52); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask: linear-gradient(90deg, #fff 84%, transparent); mask: linear-gradient(90deg, #fff 84%, transparent); pointer-events: none; }
+}
+/* And the other way round, for about half of them (Page.jsx, `LEFT`): the picture left, the text in the right of the room. What stands under the text, and whoever waits there, is mirrored
+   about the middle of the drawing (280); the drawing itself isn't, there are words in it. */
+@container (min-width: 641px) {
+  .nfg-part.left .nfg-walk { grid-template-columns: minmax(0, 1fr) 34%; }
+  .nfg-part.left .nfg-walk__text { grid-column: 2; }
+  .nfg-part.left .nfg-walk__picture > div { background: linear-gradient(270deg, rgba(255, 255, 255, 0), #fff 42%); -webkit-mask: linear-gradient(270deg, transparent, #fff 9%); mask: linear-gradient(270deg, transparent, #fff 9%); }
+  .nfg-part.left .nfg-walk__picture > div > svg { margin: 0 auto 0 0; }
+  .nfg-part.left .nfg-walk__picture > div > .nfg-walk__beyond { right: auto; left: 0; }
+  .nfg-part.left .nfg-walk__beyond .window { transform: translateX(560px) scaleX(-1); }
+  .nfg-part.left .nfg-walk .nfg-room > .floor { x: -40px; }
+  .nfg-part.left .nfg-walk .nfg-room > .title { text-anchor: start; transform: none; }
+  .nfg-part.left .nfg-near { transform: translateX(560px) scaleX(-1) translateX(-70px); } .nfg-part.left .nfg-near.on { transform: translateX(560px) scaleX(-1); } .nfg-part.left .nfg-near.leans { transform: translateX(560px) scaleX(-1) translateX(84px); }
+  .nfg-part.left .nfg-walk .nfg-who.gone { transform: translate(calc(638px + var(--k) * 92px), 372px) scale(-1.75, 1.75) !important; }
+  .nfg-part.left .nfg-walk__soft { inset: 0 0 0 auto; -webkit-mask: linear-gradient(270deg, #fff 84%, transparent); mask: linear-gradient(270deg, #fff 84%, transparent); }
 }
 .nfg-walk__beyond .window rect { fill: #d6e4fb; } .nfg-walk__beyond .window path { fill: none; stroke: #fff; stroke-width: 9; }
 .nfg-room .card { fill: #fff; }
@@ -637,6 +655,16 @@
 .nfg .nfg-questions { position: relative; } .nfg-questions > .look { position: absolute; right: 44px; bottom: 100%; width: 132px; margin-bottom: -6px; }
 @container (min-width: 641px) { .nfg .nfg-asks .nfg-card, .nfg-asks .nfg-card { grid-template-columns: 84px minmax(0, 1fr); } .nfg-asks .nfg-card > svg { width: 116px; margin: 0 0 -24px -60px; align-self: end; } }
 @container (max-width: 640px) { .nfg-questions > .look { display: none; } }
+
+/* Seen through a camera everything has its real colours, as in the film: they come from travelling/film/palette.js (people.jsx, `filmed`). Nothing outside a camera or a screen has them. */
+.nfg-filmed .wall { fill: var(--wall); }
+.nfg-room .nfg-filmed .ground { fill: var(--floor); }
+.nfg-room .nfg-filmed .nfg-who .ground { fill: var(--iron); opacity: 0.18; }
+.nfg-room .nfg-filmed .box { fill: var(--sheet); stroke: var(--iron); }
+.nfg-room .nfg-filmed .leg { stroke: var(--steel); }
+.nfg-filmed .nfg-who.doctor { --cap: var(--doctor); --body: var(--doctor); --line: var(--doctor-line); } .nfg-filmed .nfg-who.doctor :is(.face, .hand) { fill: var(--doctor-skin); }
+.nfg-filmed .nfg-who.nurse { --cap: var(--nurse); --body: var(--nurse); --line: var(--nurse-line); } .nfg-filmed .nfg-who.nurse :is(.face, .hand) { fill: var(--nurse-skin); }
+.nfg-filmed .nfg-who.other { --cap: var(--other); --body: var(--other); --line: var(--other-line); } .nfg-filmed .nfg-who.other :is(.face, .hand) { fill: var(--other-skin); }
 
 /* What a recording doesn't have (gaps.jsx). */
 .nfg :is(.nfg-missed-of, .nfg-sound-of) { list-style: none; margin: 0; padding: 0; display: grid; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li { padding: 0; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li::before { content: none; }

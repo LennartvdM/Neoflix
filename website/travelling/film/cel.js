@@ -12,8 +12,13 @@
  * changed further for itself.
  *
  * The line is drawn afterwards, over the finished picture, where one thing
- * is in front of another. It is the thing's own colour, a good deal deeper;
- * what is far away hardly has one, nor what stands in the haze (haze.js).
+ * is in front of another. It lies on the thing itself, along the inside of
+ * its edge, and it is the thing's own colour, a little deeper: never a dark
+ * hair in between the thing and what is behind it (the owner, 2026-12-28:
+ * "dirty black outline … a thin half-pixel space sitting in between the asset
+ * and the void … dropping the blackness and making it slightly thicker but
+ * intruding on the asset itself"). What is far away hardly has one, nor what
+ * stands in the haze (haze.js).
  * People have one of their own (outline.js), and neither that nor what lies
  * against it gets this one as well: a line with a thin dark line along both
  * sides (the owner, 2026-12-28), since the day it became solid.
@@ -55,6 +60,8 @@ ${chunk.opaque_fragment}`;
 
 /** To draw a scene into (`cel.render`), and to be shown on something: as light as it can be. */
 export const picture = (w, h) => new THREE.WebGLRenderTarget(w, h, { colorSpace: THREE.SRGBColorSpace, depthBuffer: false });
+/** The line: how far it comes in from the edge, in px, and how much of the ink is in it. */
+const [WIDE, TINT] = [2.6, 0.4];
 /** A sheet nobody has drawn on for so many frames goes; `soon`, when another size is asked for. */
 const STALE = { ever: 90, soon: 3 };
 
@@ -63,10 +70,10 @@ export function drawn(renderer) {
     depthTest: false,
     depthWrite: false,
     blending: THREE.NoBlending,
-    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, ink: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 } },
+    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, tint: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 } },
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }',
     // Of a flat thing the depth runs straight over the picture: only where it bends there is an edge.
-    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,range,far; uniform vec3 ink; uniform float much; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,range,far; uniform vec3 tint; uniform float much; varying vec2 vU;
       float at(vec2 o){ return texture2D(deep,vU+o*px).x; }
       float lined(vec2 o){ float a=texture2D(map,vU+o*px).a; return a>.95?smoothstep(${(LINED * 0.86).toFixed(4)},${(LINED * 0.96).toFixed(4)},1.-a):0.; }
       void main(){
@@ -76,14 +83,14 @@ export function drawn(renderer) {
         if(much<=0.||c.a<=0.){ gl_FragColor=c; return; } // (where nothing is there is no line either: on a phone half of the window)
         float d=at(vec2(0.)); float n=range.x; float f=range.y;
         float z=n*f/(f-d*(f-n)); float k=z*z*(f-n)/(n*f);
-        float e=0.; float lim=.07+.006*z;
+        float e=0.; float lim=.09+.008*z;
         e+=smoothstep(lim,lim*1.6,(at(vec2(1.,0.))+at(vec2(-1.,0.))-2.*d)*k);
         e+=smoothstep(lim,lim*1.6,(at(vec2(0.,1.))+at(vec2(0.,-1.))-2.*d)*k);
         e+=smoothstep(lim,lim*1.6,(at(vec2(.7,.7))+at(vec2(-.7,-.7))-2.*d)*k);
         e+=smoothstep(lim,lim*1.6,(at(vec2(.7,-.7))+at(vec2(-.7,.7))-2.*d)*k);
         e=min(e/2.6,1.)*mix(.8,.22,smoothstep(far.x,far.y,z))*(1.-min(1.2*haze,1.))*c.a*much;
-        if(e>0.) e*=1.-max(lined(vec2(0.)),max(max(lined(vec2(1.,0.)),lined(vec2(-1.,0.))),max(lined(vec2(0.,1.)),lined(vec2(0.,-1.)))));
-        gl_FragColor=vec4(mix(c.rgb,c.rgb*.35+ink*.5,e),c.a);
+        if(e>0.) e*=1.-max(max(lined(vec2(0.)),max(max(lined(vec2(1.,0.)),lined(vec2(-1.,0.))),max(lined(vec2(0.,1.)),lined(vec2(0.,-1.))))),max(max(lined(vec2(.4,.4)),lined(vec2(-.4,-.4))),max(lined(vec2(.4,-.4)),lined(vec2(-.4,.4)))));
+        gl_FragColor=vec4(mix(c.rgb,pow(max(c.rgb,0.),vec3(1.25))*tint,e),c.a);
       }`,
   });
   const u = looks.uniforms;
@@ -150,15 +157,18 @@ export function drawn(renderer) {
       renderer.render(scene, camera);
       lines.off();
       if (part && !target) return void (o.scissorTest = false); // (`parts` in stage.js: it is not to be seen)
-      const thick = target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio();
+      const thick = WIDE * (target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio());
       u.much.value = api.lines && !renderer.spares?.lines ? much : 0;
       u.map.value = o.texture;
       u.deep.value = o.depthTexture;
       u.px.value.set(thick / size.x, thick / size.y);
       u.range.value.set(camera.near, camera.far);
       u.far.value.set(...(target ? [3, 14] : [13.5, 19]));
-      u.ink.value.set(scene.userData.ink ?? '#3f51a5'); // (on film it is another one: footage.js)
-      if (!target) u.ink.value.convertLinearToSRGB();
+      // What the thing's own colour goes by: a little towards the ink, and no darker than that. (On film it is another one: footage.js.)
+      const ink = u.tint.value.set(scene.userData.ink ?? '#3f51a5').convertLinearToSRGB();
+      const top = Math.max(ink.r, ink.g, ink.b);
+      ink.setRGB(...[ink.r, ink.g, ink.b].map((v) => 0.95 * (1 - TINT + (TINT * v) / top)), THREE.LinearSRGBColorSpace);
+      if (target) ink.convertSRGBToLinear();
       renderer.setRenderTarget(target);
       const by = renderer.getPixelRatio();
       if (strip) renderer.setViewport(strip[0] / by, (high - strip[1] - strip[3]) / by, strip[2] / by, strip[3] / by);
