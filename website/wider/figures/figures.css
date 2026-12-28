@@ -681,7 +681,7 @@
 @container (max-width: 640px) { .nfg-both { display: block; } .nfg-both section { display: block; } .nfg-both section + section { margin-top: 40px; } }
 
 /* How to set the camera (settings.jsx). */
-.nfg .nfg-set-so { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 40px 34px; } .nfg .nfg-set-so li { padding: 0; break-inside: avoid; } .nfg .nfg-set-so li::before { content: none; }
+.nfg .nfg-set-so { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 40px 28px; } .nfg .nfg-set-so li { padding: 0; break-inside: avoid; } .nfg .nfg-set-so li::before { content: none; }
 .nfg-set-so svg { display: block; width: 100%; max-width: 190px; height: auto; } .nfg-set-so p { margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--ink); }
 .nfg-set-so text { font: 500 12px var(--text); fill: var(--soft); }
 .nfg-set-so .glass { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .less { fill: #fff; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .edge { fill: none; stroke: #8b9ac2; stroke-width: 1.8; }
