@@ -33,12 +33,16 @@ export const WHERE = {
     },
   },
   'how-to-begin': {
+<<<<<<< HEAD
     'Before anything is recorded': beside('explain'),
     'A first recording': beside('phone'),
     'A first session': beside('row'),
     Afterwards: beside('form'),
     'What Leiden ran into': { figure: 'ran-into', how: 'instead', whole: true, high: 400 },
     'Who you need': { figure: 'need', how: 'instead', whole: true, high: 420, holds: ['Five people, whom the toolbox introduces by name', 'Five trained chairs, doctors and nurses, who take turns', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety'] },
+=======
+    'Step by step': { figure: 'begins', how: 'instead', words: 'All of it in a list', high: 4200 },
+>>>>>>> origin/claude/neoflix-wider-site
     'How it grew in Leiden': { figure: 'grew', how: 'instead', whole: true, high: 230, holds: ['The baby and the hands, at birth', 'Weekly review, mostly with doctors', 'Also the whole room, with sound, and procedures on the unit', 'Neoflix: every other week, with doctors and nurses'] },
     'What holds other units back': { figure: 'holds-back', how: 'instead', whole: true, high: 440, holds: ['Of the 95 who were asked, 52 answered. Eight use video review, and these are the nine who would like to but can’t.', 'Of the 44 that don’t'] },
   },
