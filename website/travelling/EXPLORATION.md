@@ -577,6 +577,21 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 358. What if … (2026-12-28)
+
+The owner on the calendar: "he should start negotiating with the Jira board as an idle. so he starts moving other people's schedules and they start objecting, shaking their head, various permutations that almost work but don't work out. Not that
+it matters because he already set a date that worked". Three of them (`TALKS`, `plan.js`), and the first thing they do once the date is set:
+- *negotiates*: two give way, and the third, for whom one has to jump, does not. Once more, with a hand on it. Then the other two take it back as well.
+- *swaps*: one gives way, one does not, twice.
+- *haggles*: before the session itself. All five at once.
+What is refused springs back by itself, a little past its place. Whoever answers comes forward out of their row for it: their heads are small there, and it is the shake that has to be seen.
+
+### 357. A child (2026-12-28)
+
+The owner: "let's iterate on better baby models. this one isn't bad because it's very abstract and abstract lowers the stakes. But it feels like a weird sausage compared to the rest". It was a pill with a ball before it. Four others were made:
+swaddled; swaddled with one hand out; a small one of them with its hands up; and unwrapped, with arms and legs. "I like the swaddled one". What made it one of them is mostly the head: as large as theirs are, with a hat that is worn and not painted on.
+It has a face as they have: none. With a larger head it came into the chin of who has it in their lap, and into whoever stands at the head of the table (`travelling-heads.mjs` found both; no strip of pictures had shown it).
+
 ### 356. A paper sun, and the end of a page (2026-12-28)
 
 The owner on the sun in `kept`: it "looks like a sea mine, too much outline stuff and 3D. Making it a yellow also helps separating it from the moon". It was a ball with nine pills round it. Now it is flat, without a line or a shade (it leaves no

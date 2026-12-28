@@ -22,7 +22,12 @@
  * a few quick steps, and they catch it. Then it goes in at the foot of the
  * free column, and up, with all of them: from their knees to their toes and
  * off the floor, past one row after the other, and everyone it passes nods.
- * AND ON IT GOES. It is not today. They fill the time: see `lives`.
+ * AND ON IT GOES. It is not today. They fill the time: see `lives`. Mostly with
+ * other people's days (the owner, 2026-12-28: "he should start negotiating with
+ * the Jira board as an idle … moving other people's schedules and they start
+ * objecting, shaking their head, various permutations that almost work but don't
+ * work out. Not that it matters because he already set a date that worked"):
+ * see `TALKS`.
  */
 import * as THREE from 'three';
 import { gives as gives_ } from '../notice.js';
@@ -158,11 +163,84 @@ const acts = poses([
 /** Steps of someone in a hurry: from, to. */
 const WALKS = [[0.32, 0.92], [2.34, 2.6], [8.24, 8.5], [10.66, 10.9], [11.64, 11.9], [14.72, 15.92]];
 
+// ── what if … ──
+/**
+ * To clear a day that is no use to them any more. What is taken goes from the one day to the other along its own row; and whoever's
+ * it is nods (`yes`), or shakes their head, and then it springs back by itself. `holds`: they keep a hand on it, and ask once more.
+ * `all`: before the session itself. Nobody, of course. The last one never works, and then what the others gave is taken back as well.
+ */
+const TALKS = {
+  negotiates: [{ row: 3, from: 1, to: 2, yes: true }, { row: 2, from: 1, to: 2, yes: true }, { row: 1, from: 1, to: 0 }, { row: 1, from: 1, to: 0, holds: true }],
+  swaps: [{ row: 4, from: 0, to: 1, yes: true }, { row: 2, from: 0, to: 2 }, { row: 2, from: 0, to: 2, holds: true }],
+  haggles: [{ row: 4, from: 4, to: 1, yes: true }, { row: 3, from: 4, to: FREE, all: true, holds: true }],
+};
+const SPRINGS = 0.34; // seconds in which one is back
+const springy = (k, far) => (k <= 0 ? 0 : k >= 1 ? 1 : 1 - (1 - k) ** 2 * (k < 0.21 ? Math.cos(k * 7.5) : Math.cos(k * 7.5) / far)); // (past its place by as much, from however far it comes)
+for (const talk of Object.values(TALKS)) {
+  let t = 0.1;
+  for (const m of talk) {
+    const far = Math.abs(m.to - m.from);
+    m.high = m.row < 2; // out of reach: with a jump
+    m.comes = t;
+    m.takes = t + 0.95; // a hand on it
+    m.goes = m.takes + (m.high ? 0.3 : 0.2);
+    m.there = m.goes + (m.high ? 0.3 : 0.26 + 0.24 * far);
+    m.asks = m.there + 0.3;
+    m.lets = m.holds ? m.asks + 1.5 : m.there + 0.1;
+    m.back = m.yes ? Infinity : m.asks + (m.holds ? 1.55 : 0.85);
+    t = m.yes ? m.asks + 0.75 : m.back + SPRINGS + 0.25;
+  }
+  // One after the other they take it back.
+  talk.filter((m) => m.yes).reverse().forEach((m) => { m.back = t; t += 0.45; });
+  talk.ends = t + 0.3;
+  talk.lasts = talk.ends + 3.4;
+}
+/** Where on its row it is at second `k`: 0 as it was, 1 on the other day; and how far off the board. */
+const shifted = (m, k) => {
+  const along = ease[m.high ? 'out' : 'io'](clamp((k - m.goes) / (m.there - m.goes)));
+  const back = springy((k - m.back) / SPRINGS, Math.abs(m.to - m.from));
+  const tugs = m.holds ? 0.04 * Math.sin((k - m.asks) * 6) * span(k, m.asks + 0.35, m.asks + 0.6, m.lets - 0.2, m.lets) : 0;
+  return { at: along * (1 - back) + tugs, off: 0.13 * Math.max(span(k, m.goes - 0.1, m.goes, m.there - 0.05, m.there + 0.1), span(k, m.back - 0.01, m.back + 0.06, m.back + 0.2, m.back + SPRINGS)) + (m.all ? 0.1 * seg(k, m.goes, m.there) * (1 - seg(k, m.back + 0.1, m.back + SPRINGS)) : 0) };
+};
+/** Beside what they push, on the side it comes from. */
+const besides = (m, day) => before(column(day) + (m.to > m.from ? -1 : 1) * (m.high ? 0.5 : day > FREE ? 0.56 : 0.7), m.high ? 0.8 : 0.72);
+const talks_ = (name) => [[TALKS[name].lasts, TALKS[name].lasts], (r, T) => {
+  const talk = TALKS[name];
+  const one = [];
+  let was = P;
+  for (const m of talk) {
+    const [here, there, right] = [besides(m, m.from), besides(m, m.to), m.to > m.from];
+    const flat = right ? 1.95 : 4.0; // turned to what they push
+    const walks = Math.min(0.25 + 0.42 * Math.hypot(here.x - was.x, here.z - was.z), 0.85);
+    one.push([m.comes, { turn: right ? CAL : 3.75, look: 0, down: -0.3, lean: 0.05, tall: 1, there: 0 }, 0.35], [m.comes, here, walks]);
+    if (walks > 0.3) one.push([m.comes, { walks: 1 }, 0.1], [m.comes + walks - 0.1, { walks: 0 }, 0.1]);
+    if (m.high) {
+      // Too high. So: hup.
+      one.push([m.takes - 0.2, { tall: 0.78, lean: 0.25, down: -0.5 }, 0.24], [m.takes + 0.04, { y: 0.62, tall: 1.2, lean: 0.1 }, 0.22, quick], [m.goes + 0.1, { y: 0 }, 0.26, falls], [m.goes + 0.14, { tall: 1.05 }, 0.2], [m.there + 0.06, { tall: 0.8 }, 0.1], [m.there + 0.16, { tall: 1 }, 0.25]);
+      if (m.holds) one.push([m.takes + 0.04, there, m.there - m.takes, io], [m.there + 0.3, { tall: 1.24, y: 0.16, lean: 0.35 }, 0.2, quick], [m.lets, { y: 0, tall: 1, lean: 0 }, 0.2]); // on their toes
+    } else {
+      one.push([m.takes - 0.12, { lean: 0.35, turn: flat }, 0.2], [m.goes - 0.12, { tall: 0.93 }, 0.12], [m.goes, { ...there, lean: 0.85, tall: 0.98 }, m.there - m.goes, io], [m.there + 0.08, { lean: m.holds ? 0.5 : 0.02, tall: 1.02 }, 0.25]);
+    }
+    // And? They look at whose it is.
+    one.push([m.there + 0.16, { turn: m.holds ? flat + 0.35 : 4.35, look: m.holds ? 0.4 : 0.25, down: -0.42 }, 0.3]);
+    if (m.yes) one.push([m.asks + 0.24, { tall: 1.09 }, 0.14, quick], [m.asks + 0.4, { tall: 1 }, 0.2]);
+    else one.push([m.back, { tall: 0.9, lean: -0.35 }, 0.1, quick], [m.back + 0.2, { lean: 0, tall: 0.98 }, 0.3]);
+    was = m.high && !m.holds ? here : there;
+  }
+  // The others too. Well. And then there is still the one that suits everyone.
+  const undone = Math.min(...talk.filter((m) => m.yes).map((m) => m.back));
+  one.push([undone, { look: -0.35, down: -0.3, lean: -0.15, turn: 3.0 }, 0.35], [talk.ends, { shrugs: 1, turn: 5.6, look: 0, down: 0, tall: 1.05, lean: -0.1 }, 0.4], [talk.ends + 1.05, { shrugs: 0, tall: 0.95 }, 0.4], [talk.ends + 1.5, { x: P.x, z: P.z }, 0.95], [talk.ends + 1.5, { walks: 1, turn: 4.6 }, 0.12], [talk.ends + 2.3, { walks: 0 }, 0.12]);
+  return { one };
+}];
+
 // ── and on it goes ──
 const STEP = 7.8; // of who walks, in turns a second times two pi: half of it is a foot
 const SITS = { x: STOOLS[0][0], z: STOOLS[0][1] };
-const ONE = { ...acts(DONE), walks: 0, shows: 0, talks: 0, claps: 0, behind: 0, shades: 0, points: 0, aim: 0, there: 0, holds: 0, tips: 0, rocks: 0, hm: 0 };
+const ONE = { ...acts(DONE), walks: 0, shows: 0, talks: 0, claps: 0, behind: 0, shades: 0, points: 0, aim: 0, there: 0, holds: 0, tips: 0, rocks: 0, hm: 0, shrugs: 0 };
 const lives = repertoire({ one: ONE }, {
+  negotiates: talks_('negotiates'),
+  swaps: talks_('swaps'),
+  haggles: talks_('haggles'),
   // What will it be like, to sit there? One can see it well. They'd clap.
   tries: [[10, 12], (r, T) => ({
     one: [[0.1, { turn: 0.87, look: 0, down: 0.15, lean: 0.12 }, 0.6], [0.6, { x: -0.5, z: 1.34 }, 0.8], [0.62, { walks: 1 }, 0.1], [1.32, { walks: 0 }, 0.1], [1.45, { tall: 0.84, lean: 0.3 }, 0.22], [1.7, { ...SITS }, 0.42], [1.7, { y: 0.56, tall: 1.1 }, 0.24, quick], [1.94, { y: STOOL }, 0.2, falls], [2.14, { tall: 0.88, lean: 0 }, 0.12], [2.28, { tall: 1 }, 0.3],
@@ -193,7 +271,7 @@ const lives = repertoire({ one: ONE }, {
   checks: [[4.8, 5.6], () => ({
     one: [[0.1, { turn: 2.2, look: 0, down: -0.45, lean: 0 }, 0.5], [0.6, { there: 1, tall: 1.09 }, 0.4], [1.6, { there: 0, tall: 1 }, 0.5], [2.1, { down: 0.15 }, 0.26], [2.4, { down: -0.4 }, 0.28]],
   })],
-}, { seed: 403, pause: [2.8, 6.5] });
+}, { seed: 403, pause: [2.8, 6.5], first: 'negotiates' });
 const WAIT = [[0, 0], [0.16, 0.12], [-0.2, 0.2], [0.35, 0.6], [-0.5, 0.45]];
 
 const body = new THREE.Object3D();
@@ -259,11 +337,12 @@ export default function plan({ scene }) {
     return g;
   });
   let other = null; // what is in the way
+  const taken = {}; // whose, and on which day: `row day`
   BUSY.forEach((days, row) => days.forEach((day) => {
     const o = plate(CELL.w - 0.05, CELL.h - 0.05, 0.05, new THREE.Color(TEAM[row]).lerp(new THREE.Color('#ffffff'), 0.25));
     cell(day, row, o.position);
-    if (row === MOVED && day === FREE) other = o;
-    else board.add(o);
+    if (row === MOVED && day === FREE) other = taken[`${row} ${FREE + 1}`] = o;
+    else board.add((taken[`${row} ${day}`] = o));
   }));
   const frame = rim(CELL.w + 0.14, ROWS * (CELL.h + 0.05) + 0.1, 0.07, 0.045, clay(INK.teal), { r: 0.13, bevel: 0.012 });
   board.add(frame);
@@ -431,6 +510,8 @@ export default function plan({ scene }) {
       const col = Math.round(day);
       const asked = [2.55, 3.88, 5.05, 6.95][col]; // since when it is that day
       const eased = span(now, asked, asked + 0.12, asked + 0.46, asked + 0.62);
+      const talk = rests ? TALKS[life.is] : null;
+      const move = talk?.findLast((m) => life.k >= m.comes);
       heads.forEach((o, i) => {
         // Not then: they shake their heads. And when it comes past: yes, that suits me.
         const cannot = BUSY[i].includes(col) && now < 8 ? eased : 0;
@@ -441,8 +522,39 @@ export default function plan({ scene }) {
         const [side, low] = rests ? glances(now - DONE, HEADS, { seed: 20 + i, every: [5, 14], takes: 0.8 }) : HEADS[0];
         const still = life.is === 'checks' ? nodAt(life.k, 2.7 + i * 0.14) : 0;
         const settled = seg(now, DONE, DONE + 1);
-        o.rotation.set(0.12 + 0.55 * Math.max(yes, still) + low * settled, follows + side * settled + 0.5 * cannot * Math.sin((now - asked) * 15), 0);
+        // Asked for another day: yes; no; and afterwards no after all.
+        let [allows, refuses, speaks] = [0, 0, 0];
+        for (const m of talk ?? []) {
+          if (i !== m.row && !m.all) continue;
+          const late__ = m.all ? 0.07 * ((i * 3) % 5) : 0;
+          if (m.yes) allows += nodAt(life.k, m.asks + 0.05) + 0.7 * nodAt(life.k, m.asks + 0.42);
+          const no = m.yes ? m.back - 0.35 : m.asks + late__;
+          speaks = Math.max(speaks, span(life.k, no - 0.12, no + 0.1, no + (m.holds ? 1.4 : 0.75), no + (m.holds ? 1.6 : 0.95)), m.yes ? span(life.k, m.asks - 0.12, m.asks + 0.05, m.asks + 0.8, m.asks + 1) : 0);
+          refuses += span(life.k, no, no + 0.12, no + (m.holds ? 1.35 : 0.72), no + (m.holds ? 1.55 : 0.9)) * Math.sin((life.k - no) * 15);
+        }
+        o.rotation.set(0.12 + 0.55 * Math.max(yes, still, allows) + low * settled, follows + side * settled + 0.5 * cannot * Math.sin((now - asked) * 15) + 0.62 * refuses, 0);
+        // (Whoever answers comes out of their row for it.)
+        o.scale.setScalar(0.56 * (1 + (move?.all ? 0.24 : 0.42) * speaks));
+        o.position.z = 0.17 + 0.2 * speaks;
       });
+      // What they shove about.
+      for (const name in taken) {
+        const [whose, day_] = name.split(' ').map(Number);
+        if (taken[name] === other) continue;
+        cell(day_, whose, taken[name].position);
+      }
+      const has = { x: 0, y: 0, z: 0 }; // what they have a hand on, on the calendar
+      for (const m of talk ?? []) {
+        const { at: k_, off } = shifted(m, life.k);
+        const o = taken[`${m.row} ${m.from}`];
+        if (o === other) continue;
+        o.position.set(mix(column(m.from), column(m.to), k_), cell(m.from, m.row, spare).y, 0.075 + off);
+        if (life.k < m.goes && m !== move) cell(m.from, m.row, o.position);
+      }
+      if (move) {
+        const { at: k_, off } = shifted(move, life.k);
+        Object.assign(has, { x: mix(column(move.from), column(move.to), k_), y: cell(move.from, move.row, spare).y, z: 0.075 + off });
+      }
 
       // ── the thing that is in the way ──
       const free = now >= LOOSE;
@@ -457,6 +569,14 @@ export default function plan({ scene }) {
         if (now < LOOSE + 0.12) other.position.lerp(on(column(FREE), cell(FREE, MOVED, spare).y, 0.075 + 0.2, at), 1 - seg(now, LOOSE, LOOSE + 0.12));
         other.position.lerp(on(column(FREE + 1), cell(FREE + 1, MOVED, spare).y, 0.075, at), Math.max(stuck, tidies));
         other.quaternion.slerp(flat, Math.max(stuck, tidies));
+      }
+
+      if (rests && move) {
+        const m = talk.find((m_) => taken[`${m_.row} ${m_.from}`] === other);
+        if (m) {
+          const { at: k_, off } = shifted(m, life.k);
+          on(mix(column(m.from), column(m.to), k_), cell(m.from, m.row, spare).y, 0.075 + off, other.position);
+        }
       }
 
       // ── who looks for it ──
@@ -498,6 +618,10 @@ export default function plan({ scene }) {
           return [(x / far) * 0.78, 0.95 + ((y - 0.95) / far) * 0.78, (z / far) * 0.78];
         };
         const beat_ = 0.5 - 0.5 * Math.cos(life.k * 11);
+        // What they push: with the hand that is behind it.
+        const right = move && move.to > move.from;
+        const hands_ = move ? span(life.k, move.takes - 0.28, move.takes, move.lets, move.lets + 0.25) : 0;
+        const pushing = hands_ ? it(on(has.x + (right ? -0.3 : 0.3), has.y - 0.04, has.z + 0.12, at)) : [0, 1, 0.5];
         // The hand that is nearest to us has the session; the other one does the work.
         l = hold(l, [
           [span(now, 0.9, 1.06, POP, POP + 0.14), it(at.set(LEFT_AT.x + 0.5 * c + comesOut * (n + 0.6), LEFT_AT.y + 0.12, LEFT_AT.z - 0.5 * n + comesOut * c))],
@@ -516,6 +640,8 @@ export default function plan({ scene }) {
           [one.behind, [-0.33, 0.62, -0.26]],
           [one.talks, [-0.42 + 0.06 * Math.sin(life.k * 2.7), 0.95 + 0.12 * Math.sin(life.k * 3.7), 0.44]],
           [one.claps, [-0.13 - 0.07 * beat_, 0.98, 0.5]],
+          [right ? 0 : hands_, pushing],
+          [one.shrugs, [-0.6, 1.02, 0.22]],
         ]);
         r = hold(r, [
           [shoves, grasp(one, edge)],
@@ -534,6 +660,8 @@ export default function plan({ scene }) {
           [one.there, [0.14, 1.72, 0.5]],
           [one.shows, [0.62, 1.05, 0.12]],
           [one.holds, grasp(one, corner_(screen))],
+          [right ? hands_ : 0, pushing],
+          [one.shrugs, [0.6, 1.02, 0.22]],
         ]);
       }
       if (late_) {
