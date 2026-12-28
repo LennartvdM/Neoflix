@@ -53,7 +53,7 @@ export const WHERE = {
     'From the recording to the session': { figure: 'first-look', how: 'instead', words: 'The five steps in short', high: 2800, holds: ['About fifteen minutes altogether, for a session of half an hour.'] },
     'Ruben looks back': talk(520),
     'Three more questions, and why': { figure: 'asks', how: 'instead', whole: true, high: 260 },
-    'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 560, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
+    'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 860, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
   },
   'the-family-sees-it': {
     'To agree on before you offer it': { ...beside('known'), holds: ['That anonymising isn’t watertight: somebody may still be recognised.'] },

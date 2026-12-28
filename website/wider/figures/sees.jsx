@@ -1,34 +1,49 @@
-/** sees.jsx — who sees a recording in each unit, and after whom. Only an order the unit describes has an arrow. */
+/**
+ * sees.jsx — who sees a recording in each unit, and after whom (Who sees it first?). Whoever sees it first stands with it, in focus; whoever comes after stands further back and slightly out of it. Only an
+ * order the unit describes is drawn: in Vienna nothing is said about it, so there both are in focus. They say who, not how many.
+ */
 import React from 'react';
-import { Dot } from './people';
+import { Recorded } from './child';
+import { Person } from './people';
 
+/** first, what the unit says of them; then (or `also`: it isn't said when), and what it says of those. */
 const ORDER = {
-  Leiden: [[['doctor', 'nurse', 'guide'], 'the people in it, with the chair'], [['doctor', 'nurse', 'doctor', 'nurse', 'nurse', 'doctor'], 'the session']],
-  Vienna: [[['guide', 'guide'], 'the study team, on a computer with a password'], null, [['doctor', 'nurse', 'other', 'doctor'], 'staff, during a review']],
-  'Philadelphia, University hospital': [[['doctor', 'nurse', 'doctor', 'nurse', 'other', 'nurse', 'doctor', 'nurse'], 'everybody who works on the unit, also on their own']],
-  'Philadelphia, Children’s Hospital': [[['other', 'other'], 'those with permission from the audiovisual committee']],
-  Melbourne: [[['doctor', 'guide'], 'whoever led it can look first, with a senior doctor'], [['doctor', 'nurse', 'doctor', 'doctor'], 'a group, unless they decide against it']],
+  Leiden: { first: ['doctor', 'nurse', 'guide'], says: 'The people in it, with the chair', then: ['nurse', 'doctor', 'nurse', 'doctor'], after: 'the session' },
+  Vienna: { first: ['guide', 'other'], says: 'The study team, on a computer with a password', also: ['doctor', 'nurse', 'other', 'doctor'], after: 'staff, during a review', computer: true },
+  'Philadelphia, University hospital': { first: ['nurse', 'doctor', 'other', 'nurse', 'doctor', 'nurse'], says: 'Everybody who works on the unit, also on their own' },
+  'Philadelphia, Children’s Hospital': { first: ['other', 'other'], says: 'Those with permission from the audiovisual committee' },
+  Melbourne: { first: ['doctor', 'guide'], says: 'Whoever led it can look first, with a senior doctor', then: ['nurse', 'doctor', 'doctor', 'nurse'], after: 'a group, unless they decide against it' },
 };
-export function WhoSees({ part, line }) {
+const Scene = ({ first, then, also, computer }) => {
+  const from = 168 + first.length * 45;
   return (
-    <div className="nfg-card">
-      <p className="nfg-key">The heads say who, not how many.</p>
-      <dl>
-        {part.rows.map(([name, , asked]) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd className="see">
-              {ORDER[name]?.map((step, n, all) => step && (
-                <React.Fragment key={step[1]}>
-                  {n && all[n - 1] ? <svg className="on" viewBox="0 0 26 20" aria-label="and then"><path d="M3 10 H21 M14 3 L22 10 L14 17" fill="none" stroke="#5f76e6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
-                  <span><span aria-hidden="true">{step[0].map((as, k) => <Dot key={k} as={as} look={((k * 7) % 5) / 3 - 0.7} />)}</span><small>{step[1]}</small></span>
-                </React.Fragment>
-              ))}
-            </dd>
-            <dd className="asked"><b>{part.heads[2]}</b> {line(asked)}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    <svg viewBox="0 0 460 128" aria-hidden="true">
+      <rect y="92" width="460" height="36" className="ground" />
+      {then ? <g className="after">{then.map((as, n) => <Person key={n} x={from + 20 + n * 35} y={98} k={0.76} as={as} look={-0.8} />)}</g> : null}
+      {also ? also.map((as, n) => <Person key={n} x={from + 20 + n * 43} y={114} k={0.92} as={as} look={-0.8} />) : null}
+      <g transform="translate(70 52) scale(0.78)"><rect x="-76" y="-44" width="152" height="88" rx="8" className="screen" /><Recorded /></g>
+      {computer ? <path d="M58 86 L50 104 H90 L82 86 Z M42 104 H98" className="foot" /> : null}
+      {first.map((as, n) => <Person key={n} x={168 + n * 45} y={114} k={0.92} as={as} look={-0.85} />)}
+    </svg>
   );
-}
+};
+export const WhoSees = ({ part, line }) => (
+  <>
+  <p className="nfg-key">The people say who, not how many.</p>
+  <ul className="nfg-near-it">
+    {part.rows.map(([name, , asked]) => {
+      const it = ORDER[name];
+      return (
+        <li key={name}>
+          <Scene {...it} />
+          <div>
+            <h3>{name}</h3>
+            <p>{it.says}{it.after ? <>{', '}<b>{it.then ? 'then' : 'and'}</b>{' '}{it.after}</> : null}.</p>
+            <p className="asked"><span>{part.heads[2]}</span> {line(asked)}</p>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  </>
+);

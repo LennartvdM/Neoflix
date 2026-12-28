@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 47 · Who stands with it (2026-12-28)
+
+- "How the units arrange it" was one of the first figures: heads of 27 pixels in a table. Now each unit has its recording, and whoever sees it first stands with it; whoever comes after stands further back and slightly out of focus
+  (`sees.jsx`, drawn anew). Where a unit says nothing about the order, both are in focus.
+
 ### 46 · Footage has its colours (2026-12-28)
 
 - The owner wants footage in warm, real colours and all the rest pale; the footage session did the screens, and I did what I had drawn on one by hand: the head in front of the camera, the mother behind the squares
