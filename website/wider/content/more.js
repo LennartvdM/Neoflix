@@ -611,7 +611,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['For a conference, a case report or a publication', 'Consent, with the hospital’s own form', 'Melbourne'],
         ['For research', 'A separate application to the ethics committee', 'Melbourne'],
       ],
-      note: 'This is what the units do, not what your own hospital requires. Not asking isn’t the same as not telling: parents should know about it in any case.',
+      note: 'The advice for your own ward is ours.',
       from: ['units', 'Paper 6', 'FAQ'],
     },
     {
@@ -806,7 +806,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         { at: 'And on your own ward', text: 'If you want to offer this too, decide beforehand whether parents can have {copy: a copy}, and {contact: who they can call} with a question afterwards.\n\nThe rest of what to agree on is right below this.' },
       ],
       text: 'The researchers were present when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.\n\nParents said that it helped them to get hold of the beginning of their child’s life, and to cope with what had happened. Often they came to appreciate the child, the father and the team more. It mattered when it was done, and how. A copy or a still was something to keep, and a comfort, especially for those whose child had died.',
-      note: 'These are parents who had chosen to watch. We have only read the summary of this study, and it doesn’t say whether anybody regretted it.',
+      note: 'We have only read the summary of this study.',
       from: ['den Boer 2021', 'FAQ', 'Toolbox 3.1'],
     },
     {

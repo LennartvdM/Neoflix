@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 108 · The other six pages, read
+
+Now they are read, every word: nothing at odds with the thirteen. **Changed**, as in round 94: "For the chair" stood open on two pages, and is on "What does a session look like?" only (every link goes there); two notes said once more
+what stood right above them.
+
 ### 107 · The tone of what is new today
 
 Two of the other eight pages read as a reader (the staff's say, the family's say): nothing at odds with mine. The other six are still to be read that way. Then the thirteen gone through for what the owner calls typical Claude prose, by pattern ("X, not Y", "that's something", a short sentence that closes the door).
