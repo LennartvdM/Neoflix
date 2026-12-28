@@ -307,7 +307,7 @@
   .nfg .nineteen { flex-wrap: wrap; }
   .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
-  .nfg-melbourne li { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .nfg-melbourne li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0; } .nfg-melbourne li > svg { width: 190px; margin-left: -18px; }
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
   .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead .who { display: none; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
   .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { grid-template-columns: 60px minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div > svg { width: 60px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { grid-column: 2; }

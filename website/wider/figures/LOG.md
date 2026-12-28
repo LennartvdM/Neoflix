@@ -55,6 +55,10 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 55 · On a phone (2026-12-28)
+
+- Eleven of my pictures at 384 wide. They stand; only How it goes in Melbourne left its text a strip of five words, so there the picture is above the text now, and larger.
+
 ### 54 · In the large window (2026-12-28)
 
 - The pictures of today had been looked at mostly at 1026 by 712. Twelve of them at 1440 by 900: they stand. Only the fifth setting of the camera stood alone in a second row; the five fit side by side there now, and are three and two in the small window.
