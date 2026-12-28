@@ -67,7 +67,7 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 ### 51 · The swaddled one (2026-12-28)
 
 - The owner has chosen another baby for the film ("I like the swaddled one"), so every baby here is that one now (`Child` in `child.jsx`): a little hat with a turned-up edge and one round knot, the face free and turned up, a cloth that
-  tapers to the feet with one seam across. Drawn from the story's session's description, because the film's own isn't on GitHub yet: hold the two side by side when it is. The first try, with a straight edge to the hat, was an ice cream.
+  tapers to the feet with one seam across. Drawn from the story's session's description, because the film's own isn't on GitHub yet: hold the two side by side when it is. (The story's session did, the same day: they match, only the cloth in the film is nearly white with a mint seam. So it is here too.) The first try, with a straight edge to the hat, was an ice cream.
 - Two babies had been drawn by hand (the parents' scene, the caesarean section); they are this one too.
 - The owner calls a `Walk` a **scrollytell**. "The walk" is the story.
 
