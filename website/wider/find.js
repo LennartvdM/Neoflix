@@ -19,10 +19,16 @@ const ALSO = [
 /** What a page is about, where its title and its text don't say so in the words somebody would type. */
 const ABOUT = {
   'we-debrief': 'debriefing', 'being-recorded': 'nervous refuse filmed colleagues', 'a-mistake': 'legal court incident error complication lawyer', 'does-it-work': 'evidence effect results outcomes research',
-  'what-it-costs': 'cost price money time hours budget', 'a-session': 'meeting film example', 'two-units': 'vienna network multicentre', elsewhere: 'surgery trauma adults other specialties',
+  'what-it-costs': 'cost price money time hours budget', 'a-session': 'meeting film example', 'two-units': 'vienna network multicentre', elsewhere: 'surgery trauma adults other another specialties departments',
   'like-ours': 'leiden vienna philadelphia melbourne compare tanzania africa low resource', 'what-is-recorded': 'camera equipment gopro glasses phone sound microphone settings', 'the-first-look': 'preview', 'the-room': 'safe safety feedback rules nurses doctors chair psychological',
   'the-staffs-say': 'consent staff permission refuse filmed colleagues', 'the-familys-say': 'consent parents family patients permission privacy refuse', 'kept-for': 'store storage delete keep access server usb watches video', 'the-family-sees-it': 'parents watch copy',
   'what-changed': 'improvement protocol results tips', 'how-to-begin': 'start begin steps first barriers obstacles', 'to-decide': 'management manager head', 'to-keep-going': 'continue sustain', 'other-uses': 'teaching research education study training',
+};
+/** The same for one part of a page or a sheet: `page|part`, or the sheet's name. */
+const PART_ABOUT = {
+  'elsewhere|A protocol that was acted out first': 'simulation simulate simulated rehearse practise without patient mannequin', 'elsewhere|In your own department': 'simulation practise without patient another other department ward specialty',
+  'we-debrief|What people remember afterwards': 'tunnel vision memory recall stress', 'other-uses|On your own ward': 'new colleagues newcomers introduction students', 'like-ours|If you write to one of them': 'contact email address ask visit',
+  'like-ours|Which one looks like yours?': 'hospital like mine small choose', proposal: 'manager management convince', 'two-units|On your own ward': 'another hospital compare guidelines',
 };
 const flat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
 const SMALL = new Set(['a', 'an', 'the', 'of', 'to', 'in', 'on', 'is', 'are', 'do', 'does', 'we', 'i', 'you', 'it', 'and', 'or', 'for', 'how', 'what', 'who', 'when', 'can', 'my', 'our', 'with', 'if', 'be', 'no', 'not', 'say', 'says', 'there', 'they', 'them', 'this', 'that', 'should', 'have', 'has', 'get', 'which', 'where', 'why',
@@ -36,9 +42,9 @@ const rowsOf = (x) => [...(x.tells || []).map((t) => `${t.at}: ${t.text.replace(
 const EVERY = [
   ...Object.entries(PLACES).flatMap(([page, x]) => [
     { page, title: x.title, name: x.title, about: ABOUT[page], rows: [...bare(x.text).split(/\n\s*\n/), ...(x.moments || []).map((m) => m.text)] },
-    ...(MORE[page] || []).map((m) => ({ page, title: x.title, part: m.name, name: m.name || '', rows: rowsOf(m) })),
+    ...(MORE[page] || []).map((m) => ({ page, title: x.title, part: m.name, name: m.name || '', about: PART_ABOUT[`${page}|${m.name}`], rows: rowsOf(m) })),
   ]),
-  ...Object.entries(SHEETS).map(([sheet, x]) => ({ sheet, title: x.title, name: x.title, rows: [x.use, ...x.parts.flatMap((p) => p.lines || p.fill.map((f) => f.join(': '))), x.note].filter(Boolean) })),
+  ...Object.entries(SHEETS).map(([sheet, x]) => ({ sheet, title: x.title, name: x.title, about: PART_ABOUT[sheet], rows: [x.use, ...x.parts.flatMap((p) => p.lines || p.fill.map((f) => f.join(': '))), x.note].filter(Boolean) })),
 ].map((x) => ({ ...x, called: flat(x.name), under: flat(x.title), about: flat(x.about || ''), low: x.rows.map(flat) }));
 
 /** At the beginning of a word; a very short one (“AI”, “usb”) has to be the whole word. */
