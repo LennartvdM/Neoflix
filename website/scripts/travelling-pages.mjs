@@ -271,8 +271,8 @@ const inWindow = async (name, viewport, phone) => {
     const loose = await where();
     if (Math.abs(rests.top - loose.top - 60) > 1) fault('at hand', `the column goes ${rests.top - loose.top} px along with 60 px of text`);
     await scrolls(1800);
-    await page.waitForTimeout(1200);
-    const there = await where();
+    let there = await where();
+    for (let n = 0; n < 25 && (Math.abs(there.off) > 1.5 || there.foot > there.bar + 24 || there.now !== 1); n++) { await page.waitForTimeout(200); there = await where(); } // (a busy machine is slow with it)
     if (Math.abs(there.off) > 1.5 || there.foot > there.bar + 24 || there.now !== 1) fault('at hand', `the column doesn't stay in the strip: ${JSON.stringify(there)}`);
   }
   errors.forEach((e) => fault('an error', e.slice(0, 200)));

@@ -526,6 +526,18 @@ The owner, to the illustration session (2026-12-28): "Yeah good, make sure the t
 marks all keep; about twice the space between parts; more between lines and in cards, tables and sheets. Looked at here with the frame: strip, column beside the text while it goes up and once it has docked, film beside the text, and a phone.
 Nothing had to be moved for it. New things on a page take `--edge` and not a number of their own.
 
+### 343. The words stand in the picture on the pages too (2026-12-28)
+
+The owner: "the background blur overlap doesn't work yet because the text and image are still separate and cleanly divided", and of the rings round the bedside: "large concentric rings which is
+calm enough to slip it behind the text with a blur". Right: text and picture each had a column, so there was nothing to blur. Now the room of a walk is as wide as the page and the words stand
+in it; there it is out of focus (`Walk.jsx`, `Beyond`; `figures.css`, `.nfg-walk__soft`). What was off stage before stands behind the words now: whoever isn't needed yet waits there, near by, large and
+vague, and walks into focus when it is their turn. The rings run on under the text and nothing else stands there. The title of a picture moved to the right, away from the text's own.
+
+Dropped: a monitor behind the words. Blurred it was a dark patch that looked like the highlighter. A window stayed, pale. On a phone nothing changed: there the picture is above the text.
+
+Also: on a phone the light behind the title in the strip goes no further than the words (it made the people beside them pale). Merged: the softer highlighter, drawings out of focus behind their own
+labels, `other-uses` and `like-ours` retold. New: a session for footage in warm, real colours (`film/FOOTAGE.md`).
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
