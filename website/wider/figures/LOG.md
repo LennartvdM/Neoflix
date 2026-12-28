@@ -8,7 +8,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- One page a round, whole and calm. Next: Who sees it first?, then the two about the family.
+- One page a round, whole and calm. Next: What does a session look like?, the last of the seven without a walk. Then each of the seven whole, from the answer to the sheet, as one page.
 - On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
@@ -54,6 +54,30 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 21 · How it was for parents, as a quiet walk (2026-12-28)
+
+- **Two parents and somebody of the team before a screen**, and nobody moves from the first stop to the last: no walking, no hopping, no waving. Where it says that four of the children had died nothing is pointed at and nothing
+  changes. The only thing that comes is a still they can keep. *Kept.*
+- The first version had the nurse leave at exactly that stop, across the picture. The machinery of a walk (somebody goes, somebody comes) says something of its own, and here it said the wrong thing.
+- That it's about parents who chose to watch, and that nobody knows whether anybody regretted it, is in the walk itself and not only in the note.
+
+
+### 20 · What the units ask the family, as a walk (2026-12-28)
+
+- **Two parents who stay where they are**, and a recording that goes further from them: in the child's record; on the ward's screen, where at "somebody of the family can be seen" a parent looks in at the edge and somebody comes
+  to ask; a door, a form and a signed sheet for when there's no time to ask; and then along a road to a calendar, a conference and the ethics committee. *Kept.* Whoever comes to ask is only there when there is something to ask.
+- Two sentences brought back to what the page can stand behind: "a few words at the bedside are enough to begin with" (nobody says that, and it is about consent) and "the further it goes, the more is asked".
+
+
+### 19 · The first look, as a walk, and caps that are caps (2026-12-28)
+
+- **The heads** are the story's session's now (`people.jsx`; the owner: "hijabs or niqabs rather than medical caps"): my walks use the same cap, whoever isn't from the ward has hair (parents, somebody from IT, the mother at the
+  caesarean). In `props.jsx` nothing of a head is drawn by hand any more.
+- **From the recording to the session** in six stops (`first.jsx`): the chair and the two in the recording stay where they are all along; the others are behind the wall. At "what was going on around it" the people in the corridor
+  and the clock are there for as long as one reads that, and gone again, because the camera didn't get them. At the foot what is left of the recording to show. *Kept.*
+- Learned from the forms on Who is in the room?: let one group stay put. This is the calmest of the four so far.
+
 
 ### 18 · How long it is kept, as a walk (2026-12-28)
 

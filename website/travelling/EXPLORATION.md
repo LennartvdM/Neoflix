@@ -460,6 +460,14 @@ now, in the front row). The names the sessions had given their files themselves 
 For next time: `figures/all.jsx` has one figure on a line now, so that three sessions can add to it; a merge goes through a check for conflict marks before it is committed; and git may take a renamed file for a removed
 one, so look at what is deleted. The 297 heads of round 331 run at 20 to 28 pictures a second for two seconds at two stops on the slow phone profile, and smoothly otherwise (the performance session's numbers): left as it is.
 
+### 334. Five more, and a warning to ourselves
+
+Merged: does-it-work and to-decide (the wider site, 30b759a); the-first-look, the-familys-say and the-family-sees-it (illustration, d8cde63). Looked at all thirty stops at 1026×712. "How it was for parents in Leiden" is still on
+purpose: four of the children had died, so nobody there walks, hops or waves. "Does it work?" says of every study what is weak about it before the next one comes. Put right: a nurse with her cap against a bar (Norway).
+
+Twelve walks on eleven pages within two hours, and most have the same room with the same people in a row. Each of them is good; together they could become the format that the owner wanted to leave. Hence a paragraph in the figures'
+`BRIEF.md` ("When every page has a walk"): from here on variety and rest rather than more.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
