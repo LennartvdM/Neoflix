@@ -17,6 +17,7 @@
  *   const lines = outlines(); lines.round(scene, size, high); … ; lines.off()
  */
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { HAZE, LINED, telling } from './haze.js';
 
 export const LINE = { wide: 3.4, at: 11.5, least: 0.9, near: 0.3, saturation: 0.42, deep: 0.82, dark: 0.3, fine: 0.32, lift: 1.6, most: 0.5, stands: 0.2 }; // deep: how light, of what they wear; and never under `dark` (3.4 and 0.82: the owner); `fine`: that many times as wide round a string; `lift`: how far its lower side comes out of the floor (1: just level with it), and never more than `most` of how large it is; what is smaller than `stands` (a hand) stands on nothing, unless it is one who lies there (a baby is a capsule)
@@ -26,7 +27,7 @@ const THICK = (LINE.wide / 620) * 2 * Math.tan((13 * Math.PI) / 180) * LINE.at; 
 
 const PALER = 0.72; // how much white there is in the colour of a head (kit.js)
 /** How far behind itself the line is of what lies on a head: a cap and its strings hardly (they also hang before a chair), a mask with its bands more. */
-export const ON = { cap: 0.05, mask: 0.16 };
+export const ON = { cap: 0.05, mask: 0.16, camera: -0.06 }; // (the camera stands out from a forehead: its line comes before it, or the forehead shows between the two)
 
 /**
  * A string (of a cap, of a mask) is hardly thicker than the line itself: round it the line is `LINE.fine` as wide. (The owner,
@@ -54,6 +55,23 @@ if (!chunk.stringsDone) {
   chunk.project_vertex = chunk.project_vertex.replace('gl_Position =', `#ifdef STRINGS\n${FACES}\n#endif\ngl_Position =`);
 }
 
+/**
+ * A thing with facets (a slab: the camera on a forehead) has every corner more than once, each looking its own way; pushed out like that its second skin comes apart into strips, and
+ * there was a mesh of lines round it instead of one (the owner, 2026-12-28). So it gets a skin that is closed: every corner once, looking out from all that meet there.
+ */
+const closed = new WeakMap();
+const skinOf = (geometry) => {
+  if (geometry.type !== 'ExtrudeGeometry') return geometry;
+  if (!closed.has(geometry)) {
+    const bare = new THREE.BufferGeometry().setAttribute('position', geometry.attributes.position.clone());
+    if (geometry.index) bare.setIndex(geometry.index);
+    const one = mergeVertices(bare, 1e-3);
+    one.computeVertexNormals();
+    closed.set(geometry, one);
+    geometry.addEventListener('dispose', () => one.dispose());
+  }
+  return closed.get(geometry);
+};
 export function lined(mesh, material = mesh.material, on = 0) {
   mesh.userData.line = material;
   mesh.userData.lineOn = on;
@@ -171,7 +189,7 @@ export function outlines() {
         for (const f of ['instanceMatrix', 'instanceColor', 'count']) s[f] = o[f];
         s.material.uniforms.paler.value = o.userData.crowd;
       }
-      s.geometry = o.geometry;
+      s.geometry = skinOf(o.geometry);
       s.matrixWorld.copy(o.matrixWorld);
       // After all that is solid (of the same layer, scenes/wider.js) and before all that is not.
       s.renderOrder = o.renderOrder + 2;
