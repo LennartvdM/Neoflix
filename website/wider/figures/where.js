@@ -80,7 +80,7 @@ export const WHERE = {
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
     'Doing both': beside('memory'),
   },
-  'being-recorded': { 'What happens, in Leiden': beside('self') },
+  'being-recorded': { 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 } },
   'two-units': {
     'Seven differences': {
       figure: 'moved', how: 'instead', whole: true, high: 900,

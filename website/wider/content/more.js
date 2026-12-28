@@ -744,6 +744,15 @@ So the form changed along the way. They added a closing round, in which the chai
   'being-recorded': [
     {
       kind: 'steps', name: 'What happens, in Leiden',
+      tells: [
+        { at: 'Somebody asks you', text: 'Before the procedure, {asks: a colleague} asks {question: whether it’s all right with you} that it’s recorded. If you say no, it isn’t.\n\nThis goes for recordings in which you can be recognised. When only hands are in the picture, you’re told about it and can object, but you aren’t asked each time.' },
+        { at: 'You do your work', text: '{camera: The camera} is already in place, or one of you wears the glasses. You do what you always do.\n\nSeveral people in Leiden had been nervous beforehand. In the interviews all of them said that they forgot about the camera once they were working.' },
+        { at: 'You look at it', text: 'With {chair: the chair} and {others: the others who are in it}, before anybody else does. They’ll ask you what you remember, what went well, and what was going on that the camera didn’t catch.\n\nSeeing yourself can be uncomfortable. People in Melbourne who have done it say so too, and that it was worth it for what they learned.' },
+        { at: 'You decide', text: 'You’re asked again, now about {shown: showing it to the others}. If you’d rather not, it isn’t used, even when {others: a colleague who was there} has no objection.\n\nIf you say yes you can still change your mind, until the session begins.' },
+        { at: 'You come along', text: '{team: The others} see what the camera saw. {tell: You can tell them} what isn’t in the picture, and ask them what you’d like to know yourself.\n\nIn the film, Ruben wanted to know how others keep the catheter in place. During the session a colleague noticed the bend that Ruben had put in it, and that became a tip others could use.' },
+        { at: 'It’s deleted', text: 'After it has been used, {gone: the recording goes}. Ask when that will be, because it can take a while: during the study in Leiden it was at the end of the project.\n\nIn other hospitals it’s different. There it can be [a fixed number of days, or years](/questions/kept-for).' },
+        { at: 'If you’ve just been asked', text: 'You don’t have to answer straight away. {list: A few questions} that you could ask first are in the next part, and one of them is whether you can sit in on a session before you decide. In Leiden that helped, for nurses in particular.\n\nThere’s also [an agreement](/sheets/agreement) you can ask for, so that it’s on paper that you won’t be assessed on it.' },
+      ],
       steps: [
         { title: 'Somebody asks you', text: 'Before the procedure. If you say no, it isn’t recorded.' },
         { title: 'You do your work', text: 'The camera is already in place, or one of you wears the glasses.' },
@@ -752,7 +761,7 @@ So the form changed along the way. They added a closing round, in which the chai
         { title: 'You come along', text: 'To tell the others what isn’t in the picture, and to ask what you’d like to know from them.' },
         { title: 'It’s deleted', text: 'After it has been used. You can ask when that will be: during the study it was at the end of the project.' },
       ],
-      from: ['Paper 4', 'Toolbox 5.1', 'units'],
+      from: ['Paper 4', 'Paper 2', 'Toolbox 5.1', 'units', 'film', 'Weimar 2025'],
     },
     {
       kind: 'list', name: 'What you could ask first',

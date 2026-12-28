@@ -80,3 +80,5 @@ export const Cups = ({ x = 280, y = 300 }) => <g transform={`translate(${x} ${y}
 export const Dots = ({ x = 280, y = 90, n, from = 0, wide = 20, says, pale }) => <g transform={`translate(${x} ${y})`} className={`dots${pale ? ' pale' : ''}`}>{says ? <text x="-6" y="-16" className="many">{says}</text> : null}{Array.from({ length: n }, (_, k) => <circle key={k} cx={((k + from) % wide) * 17} cy={Math.floor((k + from) / wide) * 17} r="6" />)}</g>;
 /** How long something took: a line from the left, `n` of `most`, with what it was at its end. */
 export const Bar = ({ x = 40, y = 100, n, most, wide = 440, says, pale }) => <g transform={`translate(${x} ${y})`} className={pale ? 'pale' : undefined}><rect width={(n / most) * wide} height="22" rx="6" className="long" /><text x="0" y="-9" className="many">{says}</text></g>;
+/** Where a recording was. */
+export const Gone = ({ x = 280, y = 120 }) => <g transform={`translate(${x} ${y})`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="gone-from" /></g>;

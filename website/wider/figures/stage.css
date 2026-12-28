@@ -24,3 +24,5 @@
 .nfg-stage .thing.lit .long { fill: #3f57cf; }
 .nfg-stage .thing[data-is='change'] .dots circle { fill: #7cc7cd; }
 .nfg-stage .thing.lit[data-is='change'] .dots circle { fill: #1f9298; }
+.nfg-stage .gone-from { fill: none; stroke: #b9c5de; stroke-width: 2.4; stroke-dasharray: 7 8; stroke-linecap: round; transition: stroke 0.4s; }
+.nfg-stage .thing.lit .gone-from { stroke: #5f76e6; }
