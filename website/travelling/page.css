@@ -27,6 +27,8 @@
 .trv-pg__band { position: absolute; left: 0; right: 0; top: 0; height: var(--band); touch-action: none; }
 .trv-pg__back { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; }
 .trv-pg__band > :is(.trv-pg__said, em) { pointer-events: none; }
+/* Light behind the words: a room is bare there and one doesn't see it, but in the corridor doors go by. */
+.trv-pg:not(.beside) .trv-pg__band::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(max(20px, 50% - 560px) + min(38%, 360px) + 90px); background: linear-gradient(90deg, rgba(232, 239, 252, 0.86) 62%, transparent); pointer-events: none; }
 .trv-pg__band em { position: absolute; font-style: normal; right: max(20px, calc(50% - 560px)); bottom: 12px; padding: 6px 13px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.66); font: 600 13px/1.2 var(--text); color: var(--brand); transition: opacity 0.4s; }
 .trv-pg__band em.gone { opacity: 0; }
 .trv-pg__said { animation: trv-pg-said 0.5s 0.1s backwards; position: absolute; left: max(20px, calc(50% - 560px)); top: calc(50% - 16px); translate: 0 -50%; width: min(38%, 360px); display: grid; gap: 5px; }
