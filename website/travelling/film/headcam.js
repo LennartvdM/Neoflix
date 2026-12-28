@@ -49,7 +49,7 @@ import { DRESSES, SNAPS, handiwork, lingers } from './handiwork.js';
 import { settles } from './improv.js';
 import { bake, figure, together } from './scenes/changed-bits.js';
 import { corridors } from './corridors.js';
-import { PEOPLE, THINGS, daylit, develops, real, skinOf } from './footage.js';
+import { DEEP, PEOPLE, THINGS, daylit, develops, real, skinOf } from './footage.js';
 
 /** How the recording stands once it is a screen (`onfilm`), and what of it is screen. */
 export const OPEN = { s: 1.24, y: 1.62 };
@@ -326,7 +326,7 @@ function recorder(outer) {
     develops(child.parts.heart, { [INK.mint]: 'heart' }),
   ];
   const dressed = develops(new THREE.Object3D(), PEOPLE); // who is another one in every recording: across the table, and whose hands these are
-  const light = daylit(scene, { sky, key, fill });
+  const light = daylit(scene, { sky, key, fill }, { power: DEEP });
   const develop = (yes) => {
     [...paints, dressed, light].forEach((o) => o(yes));
     hands.thin(yes ? real('glovesThin') : null);

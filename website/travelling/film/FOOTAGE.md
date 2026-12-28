@@ -88,7 +88,16 @@ view through the camera (`onday.jsx`) have the colours of `palette.js`. A child 
 **Tried:** the haze over 2.6 and over 4 metres in place of 1.15 (`HAZE.filmed`, `headcam.js`). At 4 the crew come forward as well. **Kept:** 2.6: whoever is across the table has their own colour, those behind are still paler, the hands come first.
 A thought keeps the old haze.
 
-**Next:** the real clips beside the drawn footage: are they one family, or is the drawn a shade too orange?
+### 4 · Beside the real clips (2026-12-28)
+
+**Measured** (seven real pictures, five drawn): as warm as each other (saturation 0.12 to 0.34 for the real ones, one that was filmed under blue light aside; 0.18 to 0.32 drawn). So it is not too orange. What the drawn ones lacked is
+depth: their darkest twentieth was at 0.34 to 0.50 of white, that of the real ones mostly at 0.05 to 0.36.
+**Tried:** less light from all round and more from one side, in three strengths. Strong: the whole corridor went dull, and in the collage, whose own light is strong already, the towel lay in the dark.
+**Kept:** a mild one (`DEEP`, `footage.js`), only in the room of the recording. Hands, heads and the towel are round now. The collage keeps its light.
+**Looked at as well:** going in through his forehead, picture by picture. We go through his blue cap, and the colours come up out of that blue within a quarter of a second: no jump, left as it is.
+Not touched: `films` (p003) is blue because it was filmed so.
+
+**Next:** nothing large left. The two people drawn on a screen by hand in the newest figures (`gaps.jsx`, `aside.jsx`): the figures' session does those.
 
 ## For the owner
 
