@@ -85,6 +85,16 @@ export function Glance({ part }) {
 
 /** The sheets, part by part: 84 by 46. */
 export const MARKS = {
+  // Nothing in these two but who is there: the words are for a bedside, and for signing.
+  parents: [
+    <><Head x={13} y={27} k={0.46} as="nurse" look={0.7} /><Ask x={41} y={20} says="told" /><Head x={70} y={27} k={0.46} as="partner" look={-0.7} /></>,
+    <><Film x={29} y={23} /><Head x={70} y={26} k={0.46} as="partner" look={-0.7} /></>,
+    <><Heads of={['parent', 'partner']} x={14} y={27} gap={22} /><Ask x={68} y={20} /></>,
+  ],
+  agreement: [
+    <><Heads of={['doctor', 'nurse']} x={12} y={26} gap={22} /><Paper x={68} y={23} tick /></>,
+    <><Paper x={54} y={23} /><path d="M64 39 l11 -13" {...line} stroke={BLUE} strokeWidth="4" /></>,
+  ],
   overview: [
     <><Ask x={18} /><Cam x={62} /></>,
     <><Heads of={['doctor', 'guide']} gap={19} x={12} /><Laptop x={62} /></>,
