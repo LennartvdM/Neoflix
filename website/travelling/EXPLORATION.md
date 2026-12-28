@@ -300,6 +300,14 @@ room one leaves stays whole until it is out of the window (`rides` and `arrives`
 **Checked:** `travelling-pages.mjs` also looks whether the column goes along px for px, stays in the strip and names one part, whether the button is there on a phone, and whether the next text is there within 0.7 s.
 Merged as well: the wider session's round on "Does it work?" with four studies.
 
+### 310. The empty whiteboard can be written on (2026-12-28)
+
+**First a doubt of 309:** the next text is built at the start of a step now; does a slow phone feel that? On a processor six times slower it holds everything up for 90 to 200 ms, half of it layout. It falls in the first moment of a step, when
+nothing moves yet, and the swipe goes on by itself. In parts it would fall where the journey is fastest. **Left as it is**; a real A25 has the last word. The contents' pictures were made again as well: no difference to be seen, so the old ones stay.
+
+**Then the next hover.** At the desk he has nothing to note yet and the board stands empty. Going over it with the pointer now leaves a line of marker, which rubs itself out from its beginning after 2.6 s, and whoever stands near follows the pen
+(`writes.js`, `notice.js`). It was on every board first: over his own drawing and over the board film it is a scribble across what one is to look at. **Kept** where the board is empty, **dropped** elsewhere (`full`).
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

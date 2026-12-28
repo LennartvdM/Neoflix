@@ -27,6 +27,7 @@
 import * as THREE from 'three';
 import { INK, ROLE, ball, clamp, clay, glow, grow, hoop, mesh, mix, seg, person, pill, rnd, slab, thread, v3 } from './kit.js';
 import { gives } from './notice.js';
+import { writable } from './writes.js';
 import { wide } from './acting.js';
 import { path } from './hero.js';
 
@@ -329,7 +330,7 @@ function make() {
   g.add(pen);
   const ledge = slab(1.0, 0.05, 0.14, clay(INK.sky), { r: 0.02, bevel: 0.01 });
   ledge.position.set(-0.35, LEDGE.y - 0.045, 0.1);
-  board.add(edge, plate, attempt, drawn, more, ledge, ...legs);
+  board.add(edge, writable(plate, { w: BOARD.w, h: BOARD.h, z: 0.056 }), attempt, drawn, more, ledge, ...legs);
   at(board, BOARD.x, BOARD.y, BOARD.z, BOARD.turn);
 
   // ── the chair ──
@@ -417,6 +418,7 @@ function make() {
       const second = back_ < 1 ? 1 : right;
       const k = clamp((second - MISSED[0]) / (MISSED[1] - MISSED[0]));
       drawn.show(0, second, second > 0.004 ? (back_ < 1 ? 1 - back_ : fades) : 0, 0);
+      plate.userData.writes.full = attempt.visible || drawn.visible;
       more.show(0, k, k > 0.004 ? (back_ < 1 ? 1 - back_ : fades) : 0, 0);
       put(lies.set(LEDGE.x, LEDGE.y, LEDGE.z));
       const holds = held ? grip : 0;
