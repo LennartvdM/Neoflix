@@ -30,6 +30,17 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 87 · What changed, told instead of listed
+
+The story's session: twelve walks with the same people in a row is a fixed format again; what-changed "is an example of something else that works". So no walk here. Read the page from top to bottom at the owner's
+window: its living scenes carry it, but the words under them were telegrams ("No gloves by the sink any more"). **Kept:** the gloves and the time-out told in whole sentences, a line that says what the four
+piles are, an answer that begins with what it comes to, and an end on the reader's own ward: one point, who takes it further, and when you look again.
+
+- Two sentences I had made up while telling ("nobody had thought about it", "water could get on them") are out again. **Lesson:** telling it in full is where things get added that no source has. Compare each new
+  sentence with the source, not only each number.
+- Ruben and the senior nurse without "he" and "she" on my pages: nobody told us, and the sentences are no worse for it.
+
+
 ### 86 · What does it take, hour by hour
 
 A walk (`figures/takes.jsx`, seven stops) with the hours as bars on one scale, so that the chair's two to three can be seen beside the eight and a half of everybody together. What isn't described is a dashed bar.

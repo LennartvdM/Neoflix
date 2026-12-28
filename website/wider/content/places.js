@@ -81,12 +81,12 @@ The most important thing you can do beforehand is to agree that recordings will 
     title: 'What does a session look like?',
     text: `In Leiden it’s half an hour, at a time when both doctors and nurses can come. The chair shows a recording, or parts of one, and people talk about what they see, with those who were there filling in the rest.
 
-The film from Leiden gives a fair impression, although it was made to explain Neoflix and has a voice-over for that reason. In it, Ruben goes back over a MIST, in which surfactant is given through a thin catheter while the baby breathes for itself. It was during an evening shift, and the catheter kept slipping back and the baby desaturated while he was trying. It’s in Dutch with English subtitles and takes about seven minutes, with the session itself starting around 1:54.`,
+The film from Leiden gives a fair impression, although it was made to explain Neoflix and has a voice-over for that reason. In it, Ruben goes back over a MIST, in which surfactant is given through a thin catheter while the baby breathes for itself. It was during an evening shift, and the catheter kept slipping back and the baby desaturated in the meantime. It’s in Dutch with English subtitles and takes about seven minutes, with the session itself starting around 1:54.`,
     moments: [
-      { at: 57, still: 'p023', text: 'Ruben goes through it with a colleague first, who asks what he remembers.' },
+      { at: 57, still: 'p023', text: 'Ruben goes through it with a colleague first, who asks what Ruben remembers.' },
       { at: 114, still: 'p047', text: 'The chair opens with the rules: be specific, describe the situation, and don’t judge.' },
-      { at: 202, still: 'p078', text: 'A senior nurse asks how it can be that he “just didn’t stop”. The room goes quiet, and the chair asks her to rephrase.' },
-      { at: 270, still: 'p109', text: 'A colleague asks about the bend he put in the catheter, and whether others do that too.' },
+      { at: 202, still: 'p078', text: 'A senior nurse asks Ruben, “How can it be that you just didn’t stop?”. The room goes quiet, and the chair asks for another way to put it.' },
+      { at: 270, still: 'p109', text: 'A colleague asks about the bend in the catheter, and whether others do that too.' },
       { at: 340, still: 'p135', text: 'The chair sums up, and asks everybody to fill in a few questions before they leave.' },
     ],
     open: 'What a session looks like in Vienna and Philadelphia.',
@@ -176,7 +176,7 @@ Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia 
     title: 'Who is in the room?',
     text: `In Leiden, everybody who provides hands-on care, so doctors and nurses together. It wasn’t always like that. Around 2018 there would be some fourteen doctors and a single nurse, and it only became more even after nurses had been invited explicitly, and the session was held in the afternoon at a time when both could come. People there say that this is a large part of what makes it worthwhile, because although they work at the same bedside, they seldom get to hear each other’s reasoning.
 
-One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. The rules matter most when somebody is worried, as in the exchange from the film below. It’s about a procedure by Ruben, one of their colleagues. The senior nurse is asked to put it differently, and ends up with the same concern in a form that he can answer.
+One of them chairs, and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. The rules matter most when somebody is worried, as in the exchange from the film below. It’s about a procedure by Ruben, one of their colleagues. The senior nurse is asked to put it differently, and ends up with the same concern in a form that Ruben can answer.
 
 Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It needs [attention for as long as you go on](/questions/to-keep-going).`,
     open: 'Whether mixed sessions work better than separate ones, which nobody has compared as far as we know.',
@@ -225,9 +225,9 @@ The team has learned from it too. After parents had told them what they had need
   },
   'what-changed': {
     title: 'What changed because of it?',
-    text: `Leiden noted 120 points in nine months. Seven in ten were colleagues doing the same thing in different ways, and those went round as tips.
+    text: `Mostly small things, and a few that took months. Leiden wrote down what came up in the sessions, and after nine months that was 120 points. Seven in ten were colleagues doing the same thing in different ways, and those went round as tips. The rest led to training, a change in a protocol or equipment, or a question for an expert.
 
-The rest led to training, a change in a protocol or equipment, or a question for an expert. Twenty-five came back on a later recording and needed another round. [Watching together with Vienna](/questions/two-units) led to a few more changes, in both units.`,
+Not everything held the first time. Twenty-five points came back on a later recording and needed another round, as with the gloves further down this page. [Watching together with Vienna](/questions/two-units) led to a few more changes, in both units.`,
     open: 'Whether the changes made a difference to the babies.',
     from: ['Paper 3', 'Paper 6', 'units'],
   },
