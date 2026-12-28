@@ -402,6 +402,13 @@ ride in three: who is reading misses nothing.
 
 **Found with it:** by a link back to where one had just been, nobody came by, and the turn was gone all the same, so somebody who goes to and fro never saw the next. That way is still laid from before, with who is on it. The turn stays for the next ride now.
 
+### 327. Figures on the pages (2026-12-28)
+
+Merged from the illustration session: 45 figures on 20 of the pages (`wider/figures/`, its own `LOG.md`). **Looked at** on seven pages, whole, at 1026 wide. What was a table is now something one sees before reading: the one nurse among fourteen doctors in 2018, 28 days next to seven years, who moved between Leiden and Vienna. The words are still there, folded under it, and
+the build fails when a figure no longer says what the page says. **Kept.**
+
+It also saw that a step from `?at=desk` now and then did nothing in the check. Twenty-three tries at all moments, thirteen of them on a processor eight times slower, all went. What is left is the one frame between the picture and the listening; the story listens before the first picture now, and the check says whether the key was heard.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

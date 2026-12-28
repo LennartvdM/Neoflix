@@ -1584,7 +1584,8 @@ export default function Travelling() {
   // A place has an address, and Back leads out the way one came in: from a question to the wall, from there into the story.
   useBacks({ s, q, u, step }, flow, { toStory, go }, !!reading);
 
-  useEffect(() => {
+  // (Before the first picture is shown, not after it: a key in between went nowhere.)
+  useLayoutEffect(() => {
     const onKey = (event) => {
       if (event.target.closest?.('textarea,input') || event.metaKey || event.ctrlKey || event.altKey) return;
       // "As published" is a page to read: the map under it stays where it is.
