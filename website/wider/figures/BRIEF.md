@@ -84,3 +84,21 @@ When a figure makes words superfluous, send the wider site's session one short m
 6. Log it in `wider/figures/LOG.md`: what, why, kept or dropped, what it taught. Commit and push to `claude/neoflix-illustration` only. No force-push, no pull request.
 7. When there is something finished and green, one short message to the story's session with the commit, which merges it and updates the preview the owner looks at. Don't wait for that.
 8. Have one artifact of your own (never a second one, never the story's, never change its sharing) with all figures so far on one sheet, so that the owner can see them side by side.
+
+## Text and picture together (the owner, 2026-12-28; this goes before what stands above)
+
+> The illustrations shouldn't cannibalise the text but enrich the text though the text can be rewritten to use the illustrations where appropriate. We're going to handhold the user through everything and the tex and illustrations can overlap and dance and riff and interact
+
+> We have no quantity constraints. We're building a gentle and pleasant story. Medical professionals are overwhelmed as it is, they're also practically inclined. Slow and steady
+
+What follows from it:
+
+- **Nothing goes from the text because a picture shows it.** The text says everything; the picture shows it while one reads. A page may get longer. "The page is 400 px shorter" is no longer a result.
+- **One thing at a time.** One short paragraph in view with one picture; the next comes when one scrolls. Nothing moves twice, nothing hurries.
+- **They answer each other.** A sentence points at somebody, and that one waves; point at somebody, and the sentence lights up. Whoever comes into a picture comes from where the text is, and stays the same person from one stop to the next.
+- **It ends with the reader's own ward**: something one can do, that takes little, with where it comes from.
+- What isn't known is grey, or fades towards the edge, and the text says so.
+- For who only looks something up: the table stays, folded under it, and "On this page" leads there.
+
+The pattern is `Walk.jsx`; the first is **Who comes, and how often** on Who is in the room? (`comes.jsx`, its words are `tells` in `wider/content/more.js`). Not everything has to be a walk: a scene that riffs on one sentence is as good. A page
+gets one or two walks, for what matters most on it.

@@ -90,3 +90,7 @@ its page.
 
 `CLAUDE.md`; `wider/BRIEF.md` on facts, sources, the voice and the reader ("They're peers … no time for tech startup
 bravado"); `docs-content/` is never edited; passages are never rewritten; what is ours says so.
+
+## Text and picture together (the owner, 2026-12-28)
+
+"The illustrations shouldn't cannibalise the text but enrich the text … We're going to handhold the user through everything and the tex and illustrations can overlap and dance and riff and interact." "We have no quantity constraints. We're building a gentle and pleasant story. Medical professionals are overwhelmed as it is, they're also practically inclined. Slow and steady." How: `wider/figures/BRIEF.md`; the first is "Who comes, and how often" on `/questions/the-room`.
