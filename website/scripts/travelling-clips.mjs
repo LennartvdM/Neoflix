@@ -6,6 +6,7 @@
  *
  *   node website/scripts/travelling-clips.mjs <scene[:unit]>[@seconds[!]] … [--from 0] [--for …] [--deep 0.12]
  *
+ * `teach@3~` rides there, as by a link: every so many rides somebody comes by behind the scene (stage.js, `HURRY`).
  * Begin with the place before the one it is about: the first one comes from nowhere, so its first four seconds are left out
  * (all of the 2026-12-25 round's "collisions" were there), unless it is the story's own beginning or `--from` says otherwise.
  * Without `@seconds` a scene comes 14 seconds after the one before it, and it goes on for 40 after the last.
@@ -39,10 +40,10 @@ if (!args.length) {
 }
 let next = 0; // when the one after this begins, if it does not say
 const plan = args.map((s) => {
-  const [what, sec = String(next)] = s.replace(/!$/, '').split('@');
+  const [what, sec = String(next)] = s.replace(/[!~]$/, '').split('@');
   next = Number(sec) + EACH;
   const [name, unit = '0'] = what.split(':');
-  return { name, unit: Number(unit), at: Number(sec), end: s.endsWith('!') ? 'end' : 'start' };
+  return { name, unit: Number(unit), at: Number(sec), end: s.endsWith('!') ? 'end' : s.endsWith('~') ? 'skip' : 'start' };
 });
 const from = asked === null ? (plan[0].name === 'moment' || plan[0].at > 0 ? 0 : 4) : Number(asked);
 const names = [...new Set(plan.map((p) => p.name))];
