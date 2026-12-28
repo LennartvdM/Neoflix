@@ -42,6 +42,13 @@ for (const [slug, more] of Object.entries(MORE)) for (const part of more) {
     for (const [, kind, id] of text.matchAll(/\]\(\/(questions|sheets)\/([\w-]+)\)/g)) if (!(kind === 'questions' ? PLACES : SHEETS)[id]) no(`“${at}” leads to /${kind}/${id}, which isn't there`);
   }
 }
+/** Everything all.jsx gives has to be imported there, once: if one name is missing, not a single figure comes, on any page, and nobody hears of it (it happened in a merge). */
+{
+  const [before, after] = readFileSync(new URL('all.jsx', here), 'utf8').split('export default');
+  const got = [...before.matchAll(/import \{([^}]+)\}/g)].flatMap(([, names]) => names.split(',').map((n) => n.trim().split(' as ').pop()));
+  for (const [, name] of after.matchAll(/:\s*(\w+)/g)) if (!got.includes(name)) wrong.push(`all.jsx: ${name} is not imported, and then no figure comes at all`);
+  for (const name of new Set(got)) if (got.filter((n) => n === name).length > 1) wrong.push(`all.jsx: ${name} is imported twice`);
+}
 /** Red well over blue, or nearly black. */
 for (const file of readdirSync(here).filter((f) => /\.(css|jsx?)$/.test(f))) {
   for (const [hex] of readFileSync(new URL(file, here), 'utf8').matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {

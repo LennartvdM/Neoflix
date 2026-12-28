@@ -30,6 +30,31 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 90 · We already debrief, and what it leaves open
+
+The page was a table and four short steps, for a reader who already does something good. **Expected:** it reads better when it begins with people, and says early that the debriefing stays. **Kept:** what 22 doctors and nurses in
+Melbourne said about what they remember afterwards, with why that may be favourable; then the comparison; then doing both, with why the debriefing comes first; and an end that can be tried without a camera (ask how long
+something took, before anybody looks it up). No walk.
+
+- The merge doubled an import in `all.jsx` this time; `figures-check` stopped the build on it.
+- `travelling-pages` failed twice out of three runs on the phone, on `does-it-work` (back at the top, the strip still gives the page's name). That is new in the story's f223c31: told that session.
+
+### 89 · Can two units watch together, told first
+
+The page began with a dense figure of seven differences, before one knew how they had gone about it. **Kept:** first how they did it (in whole sentences, with things the paper says and we had left out: people were asked
+again for this use, and somebody explained what was said in the other language), then one difference told in full, on comfort, which didn't stand out in the guidelines and did on the recordings; then the seven.
+It ends on something one can do without a recording: lay two guidelines side by side.
+
+
+### 88 · How do you keep it going, in an order one can read
+
+No walk. The page was six lists in a row, each a good one. **Kept:** what helps, then where it stopped, then what to do when there's less room, what to keep count of, and last what a team can go through together. "What staff
+in Leiden miss" went into the questions it answers.
+
+- **Caught on the way:** after a merge no figure came on any page, and the build was green. An import had been lost in `all.jsx`, and `Figure.jsx` keeps silent when that file doesn't load. `figures-check` looks for it now.
+  It was found by looking at a page, not by a check.
+
+
 ### 87 · What changed, told instead of listed
 
 The story's session: twelve walks with the same people in a row is a fixed format again; what-changed "is an example of something else that works". So no walk here. Read the page from top to bottom at the owner's
