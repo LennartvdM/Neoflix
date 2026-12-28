@@ -9,11 +9,20 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 - What do you record? is still 145 px longer than before the figures. "In use" and the two small histories at the end are what is left.
 - Make the pages shorter again: together they are a few percent longer than before the figures.
-- What to ask, and why (Who sees it first?) and Who you need (How do we start?): the longest tables that are still only words.
+- How do you keep it going?: five lists and a table in a row with nothing between them.
+- What if a mistake is on it?: Two ways of looking, seen from the same moment.
 
 ## For the owner
 
 ## Rounds
+
+### 12 · Four tables that were still only words (2026-12-28)
+
+- **What to ask, and why**: the questions as they are asked, by whoever chairs. *Kept*: 35 px shorter than the table.
+- **For teaching**: six small cards. *Kept*, 40 px shorter. The second page in this form after Outside neonatology; a third would be one too many.
+- **What you get from each** (We already debrief): a full, a half and an empty mark beside the words. *Kept.* One sees that neither of the two has everything, and that was the page's point.
+- **Who you need**: heads where Leiden gives a number. *Kept, on trial.* The five who went first are grey: the page doesn't say what their work is, and in blue and teal the picture did.
+
 
 ### 11 · A mark at the head of each part of a sheet (2026-12-28)
 

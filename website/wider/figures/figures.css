@@ -247,10 +247,34 @@
 .nfg-mark svg { width: 76px; height: 42px; }
 
 /* Six fields. */
-.nfg-fields ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
-.nfg-fields li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 16px; background: #fff; }
-.nfg-fields h3 { font: 500 18px/1.25 var(--display); margin-bottom: 2px; }
-.nfg-fields p { font-size: 15px; line-height: 1.42; } .nfg-fields small { font-size: 14px; color: var(--soft); }
+:is(.nfg-fields, .nfg-teach) ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+:is(.nfg-fields, .nfg-teach) li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 16px; background: #fff; }
+:is(.nfg-fields, .nfg-teach) h3 { font: 500 18px/1.25 var(--display); margin-bottom: 2px; }
+:is(.nfg-fields, .nfg-teach) p { font-size: 15px; line-height: 1.42; } :is(.nfg-fields, .nfg-teach) small { font-size: 14px; color: var(--soft); }
+
+/* As it is asked, and why. */
+.nfg-asks .nfg-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 22px; padding-block: 12px; }
+.nfg-asks .nfg-card > svg { width: 64px; align-self: center; }
+.nfg-asks dl { display: grid; gap: 7px; }
+.nfg-asks dl > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 4px 18px; align-items: center; }
+.nfg-asks dt { justify-self: start; padding: 8px 14px 9px; border-radius: 4px 16px 16px 16px; background: #e4eafd; font: 500 16px/1.3 var(--display); color: var(--brand); }
+.nfg-asks dd { font-size: 14.5px; line-height: 1.42; }
+
+/* Who one needs. */
+.nfg-need .nfg-card { padding-block: 10px; }
+.nfg-need .nfg-key { margin: 0 0 6px; } .nfg-need .nfg-key b { margin-left: calc(20% + (80% - 40px) * 0.5 + 40px); }
+.nfg-need dl > div { display: grid; grid-template-columns: 20% minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; padding: 9px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-need dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } .nfg-need dd { font-size: 14.5px; line-height: 1.42; }
+.nfg-need .there span { display: flex; gap: 2px; margin-bottom: 3px; } .nfg-need .there svg { width: 25px; height: 25px; }
+
+/* Two ways, and what each tells. */
+.nfg-ways table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.42; }
+.nfg-ways thead td { width: 24%; } .nfg-ways thead th { padding: 0 16px 8px 0; text-align: left; font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-ways thead svg { display: inline-block; width: 66px; margin-right: 10px; vertical-align: middle; }
+.nfg-ways tbody tr > * { padding: 9px 16px 9px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); text-align: left; vertical-align: top; }
+.nfg-ways tbody th { font: 500 16.5px/1.25 var(--display); color: var(--brand); }
+.nfg-ways i { float: left; width: 16px; height: 16px; margin: 3px 9px 0 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--doctor); }
+.nfg-ways i + span { display: block; overflow: hidden; }
+.nfg-ways i.yes { background: var(--doctor); } .nfg-ways i.some { background: linear-gradient(90deg, var(--doctor) 50%, transparent 50%); } .nfg-ways i.no { box-shadow: inset 0 0 0 2px #c3cfe8; }
 
 /* Steps with a picture where the number stood. */
 :is(.nfg-day, .nfg-melbourne) ol { border-radius: 16px; background: #fff; padding: 5px 18px 5px 14px; }
@@ -313,6 +337,9 @@
   .nfg-who-sees dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-who-sees dt { grid-row: auto; }
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
   .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead svg { width: 28px; } .nfg-uses thead .who { display: none; } .nfg-uses tbody th { font-size: 14px; } .nfg-uses tbody .who { grid-column: 1 / -1; padding: 0 0 9px; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
+  .nfg-asks .nfg-card { grid-template-columns: minmax(0, 1fr); gap: 8px; } .nfg-asks dl { gap: 14px; } .nfg-asks dl > div, .nfg-need dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-asks .nfg-card > svg { justify-self: start; width: 48px; }
+  .nfg-need .nfg-key { display: none; } .nfg-need .there::before { content: 'In Leiden'; display: block; font-weight: 600; color: var(--teal); }
+  .nfg-ways :is(table, tbody, tr, th, td) { display: block; } .nfg-ways thead { display: none; } .nfg-ways tbody tr > * { border: 0; padding: 3px 0; } .nfg-ways tbody tr { padding: 10px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-ways tbody td::before { content: attr(data-head); display: block; font-weight: 600; color: var(--teal); }
   .nfg-compare :is(table, tbody, tr, th, td) { display: block; } .nfg-compare thead { display: none !important; } .nfg-compare tbody tr > * { border: 0; padding: 3px 0; } .nfg-compare tbody tr { padding: 10px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
   .nfg-compare tbody td::before { content: attr(data-head) ' '; font-weight: 600; color: var(--teal); } .nfg-compare .pic { margin-top: 4px; }
   .nfg-views li { grid-template-columns: minmax(0, 1fr); padding: 0 0 6px; }

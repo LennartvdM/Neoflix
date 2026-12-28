@@ -36,6 +36,7 @@ export const WHERE = {
     'A first recording': beside('phone'),
     'A first session': beside('row'),
     Afterwards: beside('form'),
+    'Who you need': { figure: 'need', how: 'instead', whole: true, high: 420, holds: ['Five people, whom the toolbox introduces by name', 'Five trained chairs, doctors and nurses, who take turns', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety'] },
     'How it grew in Leiden': { figure: 'grew', how: 'instead', whole: true, high: 230, holds: ['The baby and the hands, at birth', 'Weekly review, mostly with doctors', 'Also the whole room, with sound, and procedures on the unit', 'Neoflix: every other week, with doctors and nurses'] },
     'What holds other units back': { figure: 'holds-back', how: 'instead', whole: true, high: 440, holds: ['Of the 95 who were asked, 52 answered. Eight use video review, and these are the nine who would like to but can’t.', 'Of the 44 that don’t'] },
   },
@@ -45,6 +46,7 @@ export const WHERE = {
   'the-first-look': {
     'From the recording to the session': beside('two'),
     'Ruben looks back': talk(520),
+    'What to ask, and why': { figure: 'asks', how: 'instead', whole: true, high: 400 },
     'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 560, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
   },
   'the-family-sees-it': { 'How it was for parents in Leiden': beside('watch') },
@@ -59,6 +61,7 @@ export const WHERE = {
     'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
   },
   'other-uses': {
+    'For teaching': { figure: 'teach', how: 'instead', whole: true, high: 330 },
     'From a recording to a study': { ...beside('cords'), holds: ['In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation.'] },
     'Something they hadn’t known': { ...beside('attempt'), holds: ['An attempt took 65 seconds on average, while the guideline there says 30.'] },
     'Before any other use': beside('blur'),
@@ -66,7 +69,10 @@ export const WHERE = {
   },
   'a-mistake': { 'What to watch for': beside('glass') },
   'to-decide': { 'What has to come from you': beside('told') },
-  'we-debrief': { 'Doing both': beside('memory') },
+  'we-debrief': {
+    'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
+    'Doing both': beside('memory'),
+  },
   'being-recorded': { 'What happens, in Leiden': beside('self') },
   'two-units': {
     'Seven differences': {
