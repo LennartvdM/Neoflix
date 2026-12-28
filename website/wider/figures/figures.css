@@ -233,6 +233,9 @@
 .nfg-who-sees .asked { font-size: 14px; line-height: 1.45; color: var(--soft); } .nfg-who-sees .asked b { color: var(--soft); }
 .nfg-who-sees .asked b::after { content: ':'; }
 
+.nfg-sessions .nfg-eleven i { width: 13px; height: 13px; border-radius: 3.5px; } .nfg-sessions .nfg-eleven .recording { width: 13px; height: 9px; border-radius: 2px; background: var(--nurse); }
+.nfg-sessions .nfg-eleven div span > span { gap: 3px; }
+
 /* Beside a list that leaves room: a small scene (aside.jsx). Without that room it isn't there. */
 .nfg-beside { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: 0 20px; align-items: center; }
 .nfg-beside > section { min-width: 0; }

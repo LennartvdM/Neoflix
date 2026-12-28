@@ -15,6 +15,11 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Rounds
 
+### 8 · 58 sessions (2026-12-28)
+
+- A square for each session and a small screen for each of the 113 recordings. *Kept, on trial*: it shows that one looks at two in a session, roughly, but it is the third figure of this kind.
+  The next number should be tried in another way.
+
 ### 7 · Steps with a picture where the number stood (2026-12-28)
 
 Expected: that a page beside the film, which has no free strip, can have its pictures in the 58 px the number took.

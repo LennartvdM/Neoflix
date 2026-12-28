@@ -51,6 +51,7 @@ export const WHERE = {
     'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
   },
   'to-keep-going': {
+    '58 sessions': { figure: 'sessions', how: 'instead', whole: true, high: 190, holds: ['with 113 recordings of nine different procedures'] },
     'What helps, according to Leiden': beside('chair'),
     'Once in a while, together': beside('few'),
     'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
