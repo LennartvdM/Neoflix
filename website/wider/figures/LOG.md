@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 48 · What one gets, instead of a mark (2026-12-28)
+
+- What the units use was a grid of blue squares under five icons. Now in every square stands what one gets: the room, the hands, the monitor, the sound, what the glasses see (`uses.jsx`). Where nothing stands, the unit doesn't mention it.
+- How it goes in Melbourne has room, and one and the same recording all the way (`steps.jsx`): played in one go, paused, played with stops. Four people in focus and six behind them: four to ten.
+
 ### 47 · Who stands with it (2026-12-28)
 
 - "How the units arrange it" was one of the first figures: heads of 27 pixels in a table. Now each unit has its recording, and whoever sees it first stands with it; whoever comes after stands further back and slightly out of focus

@@ -191,10 +191,9 @@
 .nfg-uses thead td { width: 20%; }
 .nfg-uses thead th { width: 10.4%; padding: 0 3px 9px; vertical-align: bottom; font: 500 13.5px/1.25 var(--text); color: var(--ink); text-align: center; }
 .nfg-uses thead .who { width: auto; padding-left: 14px; text-align: left; }
-.nfg-uses thead svg { width: 38px; margin: 0 auto 4px; }
 .nfg-uses tbody tr > * { padding: 16px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
 .nfg-uses tbody th { text-align: left; font: 500 16px/1.2 var(--display); color: var(--brand); }
-.nfg-uses tbody i { display: block; width: 18px; height: 18px; margin: 0 auto; border-radius: 6px; background: var(--doctor); }
+.nfg-uses tbody td svg { display: block; width: calc(100% - 8px); max-width: 74px; aspect-ratio: 64 / 44; margin: 0 auto; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(108, 122, 168, 0.35); }
 .nfg-uses tbody .who { padding-left: 14px; font-size: 14px; line-height: 1.35; color: var(--soft); }
 .nfg-uses .nfg-key { margin: 14px 0 0; }
 
@@ -264,12 +263,12 @@
 .nfg-decide dl > div { grid-template-columns: 76px minmax(0, 4fr) minmax(0, 8fr) minmax(0, 5fr); } .nfg-decide .more { text-align: right; }
 
 /* Steps with a picture where the number stood. */
-.nfg-melbourne ol { border-radius: 16px; background: #fff; padding: 5px 18px 5px 14px; }
-.nfg-melbourne li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; padding: 9px 0; }
+.nfg-melbourne ol { border-radius: 16px; background: #fff; padding: 10px 28px 10px 22px; } .nfg-further { opacity: 0.55; filter: blur(1.2px); }
+.nfg-melbourne li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 30px; align-items: center; padding: 22px 0; break-inside: avoid; }
 .nfg-melbourne li + li { border-top: 1px solid rgba(28, 28, 110, 0.08); }
-.nfg-melbourne li > svg { width: 104px; overflow: hidden; }
-.nfg-melbourne p { max-width: 68ch; font-size: 16px; line-height: 1.48; }
-.nfg-melbourne b { display: block; font: 500 18px/1.3 var(--display); }
+.nfg-melbourne li > svg { width: 100%; height: auto; overflow: hidden; }
+.nfg-melbourne p { max-width: 68ch; font-size: 16px; line-height: 1.6; }
+.nfg-melbourne b { display: block; margin-bottom: 5px; font: 500 18px/1.3 var(--display); }
 .nfg-melbourne b i { margin-right: 9px; color: var(--accent); }
 
 /* Who sees it, and after whom. */
@@ -310,9 +309,9 @@
   .nfg .nineteen { flex-wrap: wrap; }
   .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
-  .nfg-melbourne li { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: start; } .nfg-melbourne li > svg { width: 72px; }
+  .nfg-melbourne li { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: start; }
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-  .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead svg { width: 28px; } .nfg-uses thead .who { display: none; } .nfg-uses tbody th { font-size: 14px; } .nfg-uses tbody .who { grid-column: 1 / -1; padding: 0 0 9px; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
+  .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead .who { display: none; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
   .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div { grid-template-columns: 60px minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dl > div > svg { width: 60px; } :is(.nfg-less-room, .nfg-decide, .nfg-ran-into) dd { grid-column: 2; }
   .nfg-decide .more { text-align: left; }
   .nfg-asks .nfg-card { grid-template-columns: minmax(0, 1fr); gap: 8px; } .nfg-asks dl { gap: 14px; } .nfg-asks dl > div, .nfg-need dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-asks .nfg-card > svg { justify-self: start; width: 48px; }
@@ -710,3 +709,6 @@
 .nfg-near-it div { padding: 20px 24px 20px 0; } .nfg-near-it h3 { font: 500 18px/1.25 var(--display); color: var(--brand); } .nfg-near-it p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--ink); } .nfg-near-it p b { font-weight: 600; color: var(--brand); }
 .nfg-near-it .asked { font-size: 14px; color: var(--soft); } .nfg-near-it .asked span { font-weight: 600; } .nfg-near-it .asked span::after { content: ':'; }
 @container (max-width: 640px) { .nfg .nfg-near-it li { grid-template-columns: minmax(0, 1fr); } .nfg-near-it div { padding: 16px 18px 20px; } }
+
+/* (On a phone the name and who can be recognised have a line of their own, with the five between them.) */
+@container (max-width: 640px) { .nfg-uses .nfg-card tr { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 4px; } .nfg-uses .nfg-card thead td { display: none; } .nfg-uses .nfg-card tbody tr > :is(th, .who) { grid-column: 1 / -1; width: auto; max-width: none; padding: 14px 0 8px; } .nfg-uses .nfg-card tbody tr > td { padding: 0; } .nfg-uses .nfg-card tbody tr > .who { padding: 10px 0 16px; } }
