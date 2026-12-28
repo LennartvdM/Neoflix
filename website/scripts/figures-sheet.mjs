@@ -11,21 +11,42 @@ import { WHERE } from '../wider/figures/where.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.env.BASE || 'http://localhost:4179';
 const site = 'https://neoflix.care';
-const browser = await chromium.launch();
 const pages = ORDER.filter((slug) => WHERE[slug]);
 const got = {};
 const todo = [...pages];
 await Promise.all([0, 1, 2, 3].map(async () => {
+  const browser = await chromium.launch(); // (one each: a page behind another one stands still, and a scrollytell with it)
   while (todo.length) {
     const slug = todo.shift();
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     await page.goto(`${base}/questions/${slug}/`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction((n) => { const all = [...document.querySelectorAll('.nfg:not(.nfg-glance, .nfg-mark)')]; return all.length === n && all.every((x) => x.childElementCount); }, Object.keys(WHERE[slug]).length, { timeout: 20000 });
+    // A scrollytell (Walk.jsx) is one picture that changes as one reads: here every stop has its own, over its words.
+    for (let w = 0; w < await page.locator('.nfg-walk').count(); w += 1) {
+      const walk = page.locator('.nfg-walk').nth(w);
+      const stops = [];
+      for (let n = 0; n < await walk.locator('.nfg-walk__stop').count(); n += 1) {
+        const stop = walk.locator('.nfg-walk__stop').nth(n);
+        // (More than once if need be: what is above it can still become higher.)
+        for (let again = 0; again < 20; again += 1) {
+          await stop.evaluate((el) => { const all = el.closest('.trv-pg__scroll'); all.scrollTop += el.getBoundingClientRect().top - all.getBoundingClientRect().top - all.clientHeight * 0.5; });
+          await page.waitForTimeout(150);
+          if (await stop.evaluate((el) => el.classList.contains('on'))) break;
+          if (again === 19) throw new Error(`${slug}: the picture doesn't come to stop ${n + 1}`);
+        }
+        stops.push(await stop.evaluate((el) => {
+          const picture = [...el.closest('.nfg-walk').querySelectorAll('.nfg-walk__picture svg')].find((svg) => !svg.matches('.nfg-walk__beyond') && !svg.parentNode.closest('svg'));
+          return `<figure>${picture.outerHTML}<div>${[...el.children].filter((x) => x.matches('h3, p')).map((x) => x.outerHTML).join('')}</div></figure>`;
+        }));
+      }
+      await walk.evaluate((el, html) => { el.dataset.stops = html; }, stops.join(''));
+    }
+    await page.evaluate(() => document.querySelectorAll('[data-stops]').forEach((el) => { const all = document.createElement('div'); all.className = 'sheet-stops'; all.innerHTML = el.dataset.stops; el.replaceWith(all); }));
     got[slug] = await page.evaluate(() => { document.querySelectorAll('.nfg').forEach((el) => el.classList.add('in')); return [...document.querySelectorAll('.nfg')].filter((el) => el.querySelector('*') && !el.matches('.nfg-mark') && !(el.matches('.nfg-glance') && !el.querySelector('svg'))).map((el) => ({ small: !!el.closest('.nfg-beside, article.open, .trv-pg__units'), name: el.closest('.nfg-part, .nfg-beside')?.querySelector('h2')?.textContent || el.closest('.trv-pg__units article')?.querySelector('button')?.textContent || '', html: el.outerHTML })); });
     await page.close();
   }
+  await browser.close();
 }));
-await browser.close();
 const css = ['figures.css', 'stage.css'].map((f) => readFileSync(new URL(`../wider/figures/${f}`, import.meta.url), 'utf8')).join('\n');
 const all = pages.flatMap((slug) => got[slug]);
 const away = (html) => html.replace(/href="\/(?!\/)/g, `href="${site}/`);
@@ -46,8 +67,9 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}nav a{padding:7px 13px 8
 .scenes .nfg{margin:auto 0}.scenes .nfg>svg{width:100%;max-width:230px;margin:0 auto}figcaption{font-size:14px;line-height:1.35;color:var(--soft)}
 a{color:var(--accent)}.trv-pg__small{font-size:14px;line-height:1.5;color:var(--soft)}footer{padding:50px 0 60px;color:var(--soft);font-size:14px}
 ${css}
-.nfg-along { height: auto !important; } .nfg-along__frame { position: static; overflow-x: auto; } .nfg-along__frame::after { display: none; } .nfg-along__strip { transform: none !important; }
-.nfg-walk__stop{min-height:0;padding-bottom:18px}.nfg-walk__picture>div{position:static}
+.nfg-along { height: auto !important; } .nfg-along__frame { position: static; overflow-x: auto; } .nfg-along__frame::after { display: none; } .nfg-along__strip { transform: none !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)) !important; gap: 22px !important; }
+.sheet-stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:22px}.sheet-stops figure{border-radius:16px;background:#fff;overflow:hidden}.sheet-stops figure>svg{display:block;width:100%;height:auto}.sheet-stops figure>div{padding:16px 22px 22px}.sheet-stops h3{font:500 19px/1.3 var(--display);color:var(--brand)}.sheet-stops p{margin-top:8px;font-size:15.5px;line-height:1.6}
+.sheet-stops :is(.title.said,.nfg-near){display:none}.sheet-stops .nfg-peek{display:inline}
 </style></head><body>
 <header><h1>Every figure so far</h1><p>${all.length} of them, page by page: ${all.filter((x) => !x.small).length} that carry a table, a list or a number, and ${all.filter((x) => x.small).length} small ones that stand in the free strip beside a list. On the pages each has its source under it.</p>
 <nav>${pages.map((slug) => `<a href="#${slug}">${PLACES[slug].title}</a>`).join('')}</nav></header>
