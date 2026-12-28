@@ -132,6 +132,8 @@ working in; they're short, and GitHub renders them when browsing too.
 - **The second layer** → `website/wider/` (read `SHAPE.md`, then `LOG.md`): behind a
   question of the story, a page like a comic, with the same characters in small acts.
   The first is `/questions/what-changed`.
+- **Illustration for those pages** → `website/wider/figures/` (read `BRIEF.md`, then `LOG.md`): charts, flows, diagrams and small
+  drawings that take the place of reading, with a session of its own since 2026-12-28.
 - **Two surfaces** → each of Home/Neoflix/Publications renders a
   desktop tree or a mobile tree (`< 600px`) — separate lazy chunks.
   **`/travelling` is the exception (the owner, 2026-12-23, who looks at it on a
