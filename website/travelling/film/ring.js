@@ -24,7 +24,7 @@ function where([px, py, pz], cam, frame) {
   return [frame.x + dot(p, right) * k, frame.y - dot(p, up) * k];
 }
 
-/** `ring`: its shape in the window. `round`: the way along its middle, from the back on the left; `wide`: at least as wide as it is anywhere. `runs`: the same as a round, flattened by `flat`, for what runs along it. */
+/** `ring`: its shape in the window. `round`: the way along its middle, from the back on the left; `wide`: at least as wide as it is anywhere. */
 export function ringIn(frame, cam = FIRST) {
   const N = 96;
   const loop = (r) => Array.from({ length: N + 1 }, (_, i) => {
@@ -32,9 +32,5 @@ export function ringIn(frame, cam = FIRST) {
     return where([Math.sin(a) * r, LINE.y, LINE.z - LINE.r + Math.cos(a) * r], cam, frame);
   });
   const d = (points) => `M${points.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L')}Z`;
-  const mid = loop(LINE.r);
-  const [left, right, top, foot] = [[0, Math.min], [0, Math.max], [1, Math.min], [1, Math.max]].map(([k, most]) => most(...mid.map((p) => p[k])));
-  const size = right - left;
-  const runs = { left, top: (top + foot - size) / 2, size, flat: (foot - top) / size, half: (LINE.half / LINE.r) * 100 };
-  return { runs, ring: d(loop(LINE.r + LINE.half)) + d(loop(LINE.r - LINE.half)), round: d(loop(LINE.r)), wide: frame.tall / 24 };
+  return { ring: d(loop(LINE.r + LINE.half)) + d(loop(LINE.r - LINE.half)), round: d(loop(LINE.r)), wide: frame.tall / 24 };
 }
