@@ -14,7 +14,7 @@ const talk = (high) => ({ figure: 'talk', how: 'instead', whole: true, foot: fal
 const beside = (figure) => ({ figure, how: 'beside', high: 200 });
 
 export const WHERE = {
-  elsewhere: { 'Where it has been done': { figure: 'fields', how: 'instead', whole: true, high: 330 } },
+  elsewhere: { 'Where else it has been done': { figure: 'fields', how: 'instead', whole: true, high: 330 } },
   'the-room': {
     'When somebody is worried': talk(560),
     'Who comes, and how often': {
