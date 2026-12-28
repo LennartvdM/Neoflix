@@ -31,6 +31,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 71 · Does it work, again
+
+Expected: something newer than the literature review our page rests on, which stopped in October 2021. Went through some ninety titles in Europe PMC, and read five papers. **Kept** four:
+
+- Cardiac arrest (Rolston 2020, summary only): the first figure here about patients, 41 against 26 percent, with two other things introduced at the same time and survival not clearly better.
+- Doctors in training (Robbrecht 2025), a trauma team before and after (Murray 2025), and a hospital that saw how long its intubations took (Hill 2025), all read in full.
+- Murray also fills half of "how this goes in a unit that isn't used to it". The five years of talking beforehand may be the most useful line in it.
+- **Not used:** a low-cost set-up from Uganda and Vietnam (Olson 2022). It would have been the price we lack, but it gives none.
+
 ### 70 · What we said nobody knew
 
 Expected: perhaps one of the open points had been answered since. Looked outside our own papers for the first time since round 58, and five had. **Kept**, on ten pages:

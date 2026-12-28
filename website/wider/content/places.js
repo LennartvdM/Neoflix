@@ -107,11 +107,11 @@ A recording leaves things out as well. You can’t tell from a recording how ful
     title: 'Does it work?',
     text: `For guideline adherence there’s reasonable evidence, while the effect on patients is still an open question. When 212 resuscitations in Leiden from before and after the start of weekly review were compared, adherence had gone from 63 to 77 percent, and correct documentation from 39 to 65. Those were still the older sessions, with hands-only recordings and mostly doctors in the room, so it’s hard to say how much of it carries over to the mixed sessions they hold now. Teams elsewhere found similar effects, particularly where review was combined with training, and in an endoscopy unit where recordings were audited, people had become better at doing the time-out before a procedure and still were after two years.
 
-As for patients, there is one study in which newborns reached effective spontaneous breathing sooner, but skills training was introduced at the same time, which makes it difficult to separate the two. The group in Leiden is planning to look into this.
+As for patients, there is one study in which newborns reached effective spontaneous breathing sooner. In adults with a cardiac arrest, circulation returned more often in a hospital that had begun with video review, although survival didn’t clearly improve. In both, other things were introduced at the same time, so it’s difficult to say what made the difference. The group in Leiden is planning to look into this.
 
 The people who attend are mostly positive about it. In Leiden nearly all of the questionnaires were, although about four in ten were never filled in.`,
     open: 'Patient outcomes, and how long the changes last in neonatal care.',
-    from: ['Paper 1', 'Root 2019', 'Paper 4', 'Toolbox 1.4'],
+    from: ['Paper 1', 'Root 2019', 'Rolston 2020', 'Paper 4', 'Toolbox 1.4'],
   },
   'what-it-costs': {
     title: 'What does it take?',
@@ -190,7 +190,7 @@ Consent is arranged differently in each unit, from being asked three times in Le
 During the study in Leiden nobody refused to have their recording shown, though the researchers point out that some may have felt obliged. It’s also worth knowing that 45 of the 125 staff weren’t recorded in those nine months. In the interviews people mentioned lack of time, forgetting about it and unfamiliar equipment as reasons, but it isn’t clear whether that holds for those 45.
 
 There is [a separate page](/questions/being-recorded) for colleagues who have been asked themselves, and [an agreement](/sheets/agreement) to put on paper what recordings won’t be used for.`,
-    open: 'Whether people feel free to say no, and how this goes in a unit that isn’t used to being recorded.',
+    open: 'Whether people feel free to say no, and how this goes in a neonatal unit that has never been recorded.',
     from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3', 'units'],
     sheets: ['agreement'],
   },
@@ -305,6 +305,7 @@ export const LINKS = {
   'Root 2019': 'https://doi.org/10.3389/fped.2019.00294',
   'den Boer 2018': 'https://doi.org/10.1136/archdischild-2017-314191', 'den Boer 2021': 'https://doi.org/10.1136/archdischild-2020-320059',
   'Weimar 2025': 'https://doi.org/10.1038/s41390-024-03602-9', 'Ni 2025': 'https://asmr.org.au/wp-content/uploads/2025/07/ASMR_VIC-ASM_31072025.pdf',
+  'Robbrecht 2025': 'https://doi.org/10.1186/s12909-024-06515-7', 'Rolston 2020': 'https://doi.org/10.1161/JAHA.119.014420', 'Murray 2025': 'https://doi.org/10.1136/tsaco-2024-001621', 'Hill 2025': 'https://doi.org/10.1038/s41372-025-02240-1',
   'Hill 2026': 'https://doi.org/10.1038/s41372-026-02733-7', 'Ellis 1999': 'https://doi.org/10.1016/s0736-4679(99)00048-7', 'Succar 2024': 'https://doi.org/10.1097/ta.0000000000004408',
   film: 'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1',
   'Toolbox 1.1': '/toolbox/level-1-fundamentals/1.-preproduction/1.1-beyond-the-procedure',
@@ -340,6 +341,7 @@ export const NAMES = {
   'Root 2019': 'Guideline and documentation, Root (2019)',
   'den Boer 2018': 'Ethical dilemmas, den Boer (2018)', 'den Boer 2021': 'Reviewing with parents, den Boer (2021)',
   'Weimar 2025': 'What staff in Melbourne make of it, Weimar (2025)', 'Ni 2025': 'One-to-one coaching in Melbourne, Ni (2025, conference abstract)',
+  'Robbrecht 2025': 'Review of video for doctors in training, Robbrecht (2025)', 'Rolston 2020': 'Cardiac arrest in the emergency department, Rolston (2020)', 'Murray 2025': 'A trauma team before and after, Murray (2025)', 'Hill 2025': 'Intubation attempts on video, Hill (2025)',
   'Hill 2026': 'Survey of units in the United States, Hill (2026)', 'Ellis 1999': 'Survey of trauma centres, Ellis (1999)', 'Succar 2024': 'Trauma video review and the law, Succar (2024)',
   units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
   'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',

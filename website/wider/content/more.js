@@ -307,6 +307,17 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 1', 'Root 2019', 'Toolbox 1.4'],
     },
     {
+      kind: 'table', name: 'What others have found',
+      heads: ['', 'What improved', 'To bear in mind'],
+      rows: [
+        ['Cardiac arrest in an emergency department (Rolston, 2020)', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'Mechanical chest compressions and a nurse leading the resuscitation were introduced together with the review. The differences in survival were small enough to be chance.'],
+        ['Doctors in training (Robbrecht, 2025)', 'Knowledge, skills or behaviour, in most of the eleven studies', 'All of them were done in one hospital or practice, and most had no group to compare with. Only one looked at patients, and found that anaesthetic blocks worked better.'],
+        ['A trauma team that was new to it (Murray, 2025)', 'A year after they had begun, people rated the communication and the leadership higher, and minded being recorded less', 'It’s what they thought of it themselves, and it may not have been the same people who answered both times.'],
+      ],
+      note: 'None of these are about newborns. Of the first we have only read the summary.',
+      from: ['Rolston 2020', 'Robbrecht 2025', 'Murray 2025'],
+    },
+    {
       kind: 'list', name: 'What seems to matter',
       lines: [
         'Doing it regularly, for instance weekly and at a fixed time, because skills and knowledge fade.',
@@ -422,6 +433,11 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 3', 'Toolbox 13.3'],
     },
     {
+      kind: 'history', name: 'What another hospital hadn’t known',
+      text: 'A hospital in the United States went through its recordings of twenty newborns who were intubated in the delivery room. An attempt took 65 seconds on average, while the guideline there says 30. With a video laryngoscope the first attempt succeeded less often than without one, although studies elsewhere find the opposite.\n\nThe numbers are small, and what they did about it hasn’t been reported yet. But there had been little awareness of it before they looked.',
+      from: ['Hill 2025'],
+    },
+    {
       kind: 'passage',
       text: 'For me the key takeaway is the catheter bend. I’ll definitely do that next time, you saw how much easier it made things.',
       who: 'Ruben, in the film, at the end of the session about his own recording', from: ['film'],
@@ -458,6 +474,11 @@ So the form changed along the way. They added a closing round, in which the chai
       ],
       note: 'From interviews with 28 people in one unit, by a researcher from the team itself.',
       from: ['Paper 2', 'Paper 4'],
+    },
+    {
+      kind: 'history', name: 'In a team that was new to it',
+      text: 'A trauma centre in the United States asked its staff what they thought of being recorded, before they began and a year later. On a scale from 1 to 5, their discomfort went from 3 to 2.\n\nThey hadn’t begun overnight. For five years it had been discussed with nurses, doctors in training, senior staff and management, in meetings large and small, to find out what people were worried about.\n\nMostly doctors answered, and hardly any nurses the first time, so it says less about them.',
+      from: ['Murray 2025'],
     },
     {
       kind: 'list', name: 'If somebody says no',
