@@ -858,6 +858,11 @@ So the sessions changed along the way. They added a closing round, in which the 
   ],
   'we-debrief': [
     {
+      kind: 'text', name: 'What people remember afterwards',
+      text: 'In Melbourne, 22 doctors and nurses were interviewed about looking back at resuscitations of newborns. Many of them said that under stress they sometimes see little more than their own task, and then have only a limited idea of what else was going on. Afterwards they often didn’t remember it very well either, and how long something had taken was especially hard to say.\n\nThe recording and the discussion helped them with that, they said. Those who had seen themselves felt they could judge better how they had done, and it took away some of the self-criticism they had been left with.\n\nThey had all been to a session and chose to take part, and the consultant who runs the sessions was one of the researchers. So it may sound somewhat more favourable than it would elsewhere.',
+      from: ['Weimar 2025'],
+    },
+    {
       kind: 'table', name: 'What you get from each',
       heads: ['', 'Talking it over', 'With the recording'],
       rows: [
@@ -873,12 +878,18 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'steps', name: 'Doing both',
       steps: [
-        { title: 'Debrief as you always do', text: 'Straight after the procedure. That stays as it is.' },
-        { title: 'Ask whether the recording can be used', text: 'Those who were in it say so themselves.' },
-        { title: 'Look at it together', text: 'The people in the recording, with the chair.' },
-        { title: 'Bring it to a session', text: 'Then colleagues who weren’t there can learn from it as well.' },
+        { title: 'Debrief as you always do', text: 'Straight after the procedure, with whoever was there. A recording doesn’t replace that. If somebody has had a hard time, that’s when you want to hear it, and not in three weeks.' },
+        { title: 'Ask whether the recording can be used', text: 'Those who were in it say so themselves. If one of them would rather not, you’ve still had your debriefing.' },
+        { title: 'Look at it together', text: 'The people in the recording, with the chair. What was said at the debriefing is useful here, because it tells you [what to look for](/questions/the-first-look).' },
+        { title: 'Bring it to a session', text: 'Then colleagues who weren’t there can learn from it as well, and say how they would do it. That’s something a debriefing with only the team can’t give you.' },
       ],
-      from: ['Toolbox 2.3'],
+      note: 'The first two steps are in the toolbox’s sample protocol. What we say about the debriefing itself is our own.',
+      from: ['Toolbox 2.3', 'Paper 4'],
+    },
+    {
+      kind: 'text', name: 'On your own ward',
+      text: 'If your debriefings go well, there’s no need to change them. You could find out what they leave open, though. The next time, ask everybody how long one thing took, such as the time until the tube was in, before anybody looks it up. Then see what the monitor or the notes say.\n\nIf that’s close together, you may not need a recording for it. If it’s far apart, or nobody can look it up, that would be [a good first thing to record](/questions/how-to-begin). This is our own suggestion, and it’s about the time, not about who was right.',
+      from: ['Weimar 2025'],
     },
   ],
   'like-ours': [

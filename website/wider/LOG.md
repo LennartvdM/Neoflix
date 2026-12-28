@@ -30,6 +30,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 90 · We already debrief, and what it leaves open
+
+The page was a table and four short steps, for a reader who already does something good. **Expected:** it reads better when it begins with people, and says early that the debriefing stays. **Kept:** what 22 doctors and nurses in
+Melbourne said about what they remember afterwards, with why that may be favourable; then the comparison; then doing both, with why the debriefing comes first; and an end that can be tried without a camera (ask how long
+something took, before anybody looks it up). No walk.
+
+- The merge doubled an import in `all.jsx` this time; `figures-check` stopped the build on it.
+- `travelling-pages` failed twice out of three runs on the phone, on `does-it-work` (back at the top, the strip still gives the page's name). That is new in the story's f223c31: told that session.
+
 ### 89 · Can two units watch together, told first
 
 The page began with a dense figure of seven differences, before one knew how they had gone about it. **Kept:** first how they did it (in whole sentences, with things the paper says and we had left out: people were asked
