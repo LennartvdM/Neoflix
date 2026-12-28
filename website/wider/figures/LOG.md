@@ -55,6 +55,10 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 54 · In the large window (2026-12-28)
+
+- The pictures of today had been looked at mostly at 1026 by 712. Twelve of them at 1440 by 900: they stand. Only the fifth setting of the camera stood alone in a second row; the five fit side by side there now, and are three and two in the small window.
+
 ### 53 · The two sheets without a mark (2026-12-28)
 
 - An agreement with the staff and What you can tell a parent had no small marks at their parts, as the other sheets have. Now they do: only who is there, and nothing that is a joke, for one is for a bedside and the other for signing.
