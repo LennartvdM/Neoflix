@@ -485,12 +485,12 @@ function Contents({ does }) {
       <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures</h2>
       <ol className="trv-pg__story">
         {CONTENTS.map(({ s, pages }) => (
-          <li key={s} id={`place-${STORY[s].id}`}>
+          <li key={s} id={`place-${STORY[s].id}`} className={pages.length > 4 ? 'many' : undefined}>
             <button type="button" className="trv-pg__beat" onClick={() => does.onShut({ s })} title="To this place in the film">
               {/* The place as the film shows it (scripts/travelling-stills.mjs): the contents is the story, in pictures. */}
               <img src={media(`travelling/places/${STORY[s].id}.webp`)} alt="" loading="lazy" width="640" height="412" />
               <span>{STORY[s].tag}</span>
-              {STORY[s].h}
+              <strong>{STORY[s].h}</strong>
             </button>
             <ul>
               {pages.map((slug) => (

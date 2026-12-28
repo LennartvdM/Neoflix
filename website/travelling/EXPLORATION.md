@@ -357,6 +357,12 @@ I read a long page from top to bottom ("Who is in the room?", 5000 px). It reads
 the text, and one stays where one was reading. The one that is on is a full pill, and leads into the film itself. The same names at the head of a table's row do it too (only where the row is about that unit as it is now: "Leiden, in 2018" isn't). So four short answers are four rooms to look into, without leaving the page. **Kept.** `travelling-pages.mjs` clicks one.
 Not done: letting the film go along by itself while one scrolls past a unit. Something moving that one didn't ask for, beside a text one is reading, is a distraction.
 
+### 319. The contents at a glance (2026-12-28)
+
+I read the contents as somebody who looks for something, in the owner's window: every place of the story was a picture with its caption under it and one or two questions beside it, so mostly empty, and what there is to use began some 4500 px down. **Built:** picture, caption beside it, questions beside that. A place is as high as its picture now, the eight questions stand in two columns under theirs,
+and the page went from 5560 to 4090 px with nothing taken out. Also: four drawn steps stand two and two ("The gloves by the sink" was three and one, as if something was missing). **Kept.** On a phone and on paper it is as it was.
+Looked at first and not needed: something for the pointer in six more scenes. The globe turns already; what is left there are people, and they look up.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
