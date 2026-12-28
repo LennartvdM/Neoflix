@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 56 · No small people in a lot of white (2026-12-28)
+
+- The owner disliked the scrollytell's panel: small figures low in an empty panel, and blurred heads behind the words (the heads were round 41, mine). The story's session has rebuilt it; `Near` and its uses go out as soon as that
+  can be merged.
+- The same held elsewhere. In the half hour (`along.jsx`) and in What people were hesitant about (`worries.jsx`) everybody stands about a quarter closer to the middle now and is drawn a third larger, and there is less white over them.
+
 ### 55 · On a phone (2026-12-28)
 
 - Eleven of my pictures at 384 wide. They stand; only How it goes in Melbourne left its text a strip of five words, so there the picture is above the text now, and larger.
