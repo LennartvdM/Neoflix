@@ -182,6 +182,15 @@ const inWindow = async (name, viewport, phone) => {
       if (!page.url().replace(/\/$/, '').endsWith(slug) || now.is[0] !== label || now.out) fault('the marks', `"${label}" leads to ${page.url()}, says "${now.is[0]}", ${now.out} outside`);
     }
   }
+  // Also far down the contents one can look something up: it is in the bar, and brings one to the field.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/questions/`);
+  await page.waitForSelector('.trv-pg h1');
+  await page.evaluate(() => { document.querySelector('.trv-pg__scroll').scrollTop = 2000; });
+  await page.click('.trv-pg__drops > button', { timeout: 5000 }).catch(() => fault('contents', 'nothing to go anywhere with far down'));
+  await page.click('.trv-pg__drops a[href="#look-up"]', { timeout: 3000 }).catch(() => fault('contents', 'no way back to the field'));
+  await page.waitForTimeout(300);
+  if (!(await page.evaluate(() => { const el = document.activeElement; const r = el.getBoundingClientRect(); return el.id === 'trv-lookup' && r.top > 0 && r.bottom < window.innerHeight; }))) fault('contents', 'the way back does not end in the field');
   // Walked on, the text is there first: before the scene above it is.
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(`${base}/questions/the-first-look/`);

@@ -308,6 +308,13 @@ nothing moves yet, and the swipe goes on by itself. In parts it would fall where
 **Then the next hover.** At the desk he has nothing to note yet and the board stands empty. Going over it with the pointer now leaves a line of marker, which rubs itself out from its beginning after 2.6 s, and whoever stands near follows the pen
 (`writes.js`, `notice.js`). It was on every board first: over his own drawing and over the board film it is a scribble across what one is to look at. **Kept** where the board is empty, **dropped** elsewhere (`full`).
 
+### 311. Far down the contents there is something to go by as well (2026-12-28)
+
+The column of 309 looked at in 927, 1280 (low) and 1720 wide: it holds. But on the contents, the longest page there is, nothing was left once the field had scrolled away, and that is the page one comes to for navigating. **Built:** the same button "On this page"
+in the bar there: "Look something up" (which ends with the cursor in the field), "The story, in pictures", "What there is to use". **Kept**; `travelling-pages.mjs` goes down 2000 px and has to get back into the field.
+
+The performance session measured the text that goes first on its slow phone: 150 to 180 ms of standstill before a step begins (was 100 to 133), and in three of the five steps that change the page the hitch halfway is gone. It stays.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

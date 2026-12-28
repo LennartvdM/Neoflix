@@ -295,6 +295,7 @@ function Outline({ outline, side, onGo }) {
     const el = textIn(event.currentTarget).querySelector(`#${id}`);
     if (el) bring(el, calm() ? 'auto' : 'smooth');
     onGo?.();
+    if (id === LOOKS_UP.id) el?.querySelector('input').focus({ preventScroll: true });
   };
   return (
     <nav className={side ? 'trv-pg__parts' : 'trv-pg__here'} aria-label="On this page">
@@ -398,7 +399,7 @@ function Lookup({ does }) {
   const words = asked.trim();
   const found = useMemo(() => (words.length >= 2 ? find(words, 8) : null), [words]);
   return (
-    <section className="trv-pg__lookup" role="search">
+    <section className="trv-pg__lookup" role="search" id="look-up">
       <label htmlFor="trv-lookup">Look something up</label>
       <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="A word, or a whole question" autoComplete="off" spellCheck="false" enterKeyHint="search" />
       {words ? null : (
@@ -452,13 +453,15 @@ function Tools({ does }) {
 }
 
 /** All of it: a field to look something up, the story in pictures with the pages under each place, and what there is to use by the moment. */
+const LOOKS_UP = { id: 'look-up', name: 'Look something up' };
+const IN_CONTENTS = [{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }];
 function Contents({ does }) {
   return (
     <article className="trv-pg__contents">
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
       <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
       <Lookup does={does} />
-      <Outline outline={[{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }]} />
+      <Outline outline={IN_CONTENTS} />
       <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures</h2>
       <ol className="trv-pg__story">
         {CONTENTS.map(({ s, pages }) => (
@@ -487,9 +490,9 @@ function Contents({ does }) {
  * The column beside the text comes loose as one scrolls, goes up with the text, over the edge of the paper, and stays at the top of the strip of film; and the
  * scene there makes way for it (the owner, 2026-12-28: "scrolling down the text should let the sidebar dislodge and scroll into the top so it gives the user some
  * ground, they scrolled something and at least part of it moved to what they expected. And then top scene readjusts smoothly and with some inertia, to the left
- * to make way for it"; and "anything navigation that should stay accessible regardless of where you scroll on the text"). So what is on the page is the
- * what is in it (what isn't known, and the sources, stand under the
- * answer then). What comes up under it in the text pushes it shut, as far as `LOOSE.shut` allows; pointed at it opens again.
+ * to make way for it"; and "anything navigation that should stay accessible regardless of where you scroll on the text"). So what is in it is
+ * what is on the page (what isn't known, and the sources, stand under the answer then). What comes up under it in the text pushes it shut, as far as the strip
+ * and the bar are high; pointed at it opens again.
  */
 const LOOSE = { top: 12, foot: 10, air: 22, least: 6 };
 function Loose({ children, does, goes, host }) {
@@ -676,7 +679,7 @@ function Parts({ outline }) {
     </div>
   );
 }
-const outlineFor = (slug) => (slug === CONTENTS_PAGE ? null : outlineOf({ home: homeOf(slug), more: MORE[slug], sheets: PLACES[slug].sheets }));
+const outlineFor = (slug) => (slug === CONTENTS_PAGE ? [LOOKS_UP, ...IN_CONTENTS] : outlineOf({ home: homeOf(slug), more: MORE[slug], sheets: PLACES[slug].sheets }));
 
 /** What the film's place takes from who is over it: a tick of the wheel or a swipe walks on, a pointer is looked at, a press goes back into it. */
 function Band({ said, is, does, walked }) {
