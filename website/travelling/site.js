@@ -51,6 +51,13 @@ export const CONTENTS = [
   { s: at('yours'), pages: ORDER.slice(HOMES.length + QUESTIONS.length) },
 ].map((part) => ({ ...part, pages: part.pages.filter((slug) => PLACES[slug]) }));
 
+/** The marks in the strip of film beside a page: everywhere the story comes, in three rows' parts. A mark is a place: `{ s }`, `{ q }`, or at the last one a page (`slug`). */
+export const MARKS = [
+  STORY.slice(0, at('yours')).map((beat, s) => ({ s, tag: beat.tag, h: beat.h, fork: beat.id === 'fork' })),
+  QUESTIONS.map((x, q) => ({ q, tag: x.short, h: x.question })),
+  YOURS.filter((slug) => PLACES[slug]).map((slug) => ({ s: at('yours'), slug, tag: STORY[at('yours')].tag, h: PLACES[slug].title })),
+];
+
 export const titleOf = (slug) => PLACES[slug]?.title;
 
 /**

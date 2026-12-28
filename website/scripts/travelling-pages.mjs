@@ -167,6 +167,24 @@ const inWindow = async (name, viewport, phone) => {
     if (now.top) fault('walking on', 'the next text does not begin at its top');
     if (!/^\/questions\/[\w-]+$/.test(new URL(page.url()).pathname) || page.url().endsWith(ORDER[0])) fault('walking on', `the address stays ${page.url()}`);
   }
+  // The strip is an index too: a mark for every place of the story, all of them in it; a press on one goes there, film and text.
+  const marks = () => page.evaluate(() => {
+    const band = document.querySelector('.trv-pg__band').getBoundingClientRect();
+    const all = [...document.querySelectorAll('.trv-pg__marks button')];
+    return { all: all.length, out: all.filter((x) => { const r = x.getBoundingClientRect(); return r.left < band.left || r.right > band.right || r.bottom > band.bottom + 1; }).length, is: all.filter((x) => x.classList.contains('is')).map((x) => x.getAttribute('aria-label')) };
+  });
+  const said = await marks();
+  if (said.out || said.is.length !== 1) fault('the marks', `${said.out} of ${said.all} stand outside the strip, and ${said.is.length} say where one is`);
+  if (!phone) {
+    for (const [slug, name] of [['the-room', 'The room'], ['to-decide', null]]) {
+      const label = await page.evaluate(([slug_, name_]) => { const all = [...document.querySelectorAll('.trv-pg__marks button')]; return (name_ ? all.find((x) => x.getAttribute('aria-label').startsWith(name_)) : all[all.length - 1])?.getAttribute('aria-label'); }, [slug, name]);
+      if (!label) { fault('the marks', `none for ${slug}`); continue; }
+      await page.click(`.trv-pg__marks button[aria-label="${label}"]`);
+      await page.waitForTimeout(1500);
+      const now = await marks();
+      if (!page.url().replace(/\/$/, '').endsWith(slug) || now.is[0] !== label || now.out) fault('the marks', `"${label}" leads to ${page.url()}, says "${now.is[0]}", ${now.out} outside`);
+    }
+  }
   errors.forEach((e) => fault('an error', e.slice(0, 200)));
   await context.close();
 };

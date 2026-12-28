@@ -1440,6 +1440,13 @@ export default function Travelling() {
       if (readRef.current && slug && (slug !== readRef.current || to)) read(slug, to, true, d);
     }, FOLLOW);
   };
+  /** To a place of the story by its mark (Page.jsx, `Marks`): the film rides there, and the text is the one under that place. */
+  const toMark = ({ s: at, q: asks, slug }, d) => {
+    if (slug) return void read(slug, null, false, d);
+    moveTo(at != null ? { s: at } : { q: asks });
+    if (at === FORK) read(CONTENTS_PAGE, `place-${STORY[FORK].id}`, true, d);
+    else read(pageUnder({ s: at, q: asks }) ?? CONTENTS_PAGE, null, true, d);
+  };
   const walk = (axis, d) => {
     // The last place has a few pages: those first, one after another.
     if (stateRef.current.s === CLOSING) {
@@ -1910,7 +1917,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} does={{ onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
+          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
         </Suspense>
       ) : null}
     </div>

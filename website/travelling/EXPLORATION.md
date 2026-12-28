@@ -262,6 +262,18 @@ name that leads to everything is what people try anyway. **Built:** "Neoflix" op
 only the four dots are left (the questions' bar on the phone). **Tried** in both windows, at a story place and at a question, with a finger on the phone:
 it opens the contents, Back is where one was. **Kept.** On the desk the word "Contents" beside the name stays: there the door is also said.
 
+### 307. The strip is an index (2026-12-28)
+
+**The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
+
+**Built.** A mark for every place of the story (`MARKS`, `site.js`; `Marks`, `Page.jsx`): the story up to the wall of questions (a diamond), the eight questions, the three pages of one's own unit. The
+ones behind one are filled, the one where one is stands up. Pointing at a mark says there, in the strip, what it is; a press rides the film to it and the text goes along. In a column they are two rows.
+On a phone they are too small for a finger: there they only show where one is, and come once the way on has been found.
+
+**Not taken:** a mark per page. Three places of the story have no page of their own, and walking past them the mark jumped ahead to the questions and back.
+
+**Kept.** `travelling-pages.mjs` presses two of them. Next: the board gets a stroke; more than one gag for the rides.
+
 ### 306. The globe goes round, and people look what that was (2026-12-27)
 
 **Expected:** a push that is the same for everything is a toy; a globe is there to be spun. And in a room with people in it, nobody looked up when something moved.

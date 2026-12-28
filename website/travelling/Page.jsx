@@ -27,7 +27,7 @@ import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
-import { ASK, CONTENTS, CONTENTS_PAGE, ORDER, homeOf, pageAddress } from './site.js';
+import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
 import { WHEEL, stepper } from './gesture.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
@@ -502,9 +502,36 @@ function Leaf({ slug, anchor, comes, goes, wide, does }) {
   );
 }
 
+/**
+ * Where one is in the story, and the way to anywhere else in it (the owner, 2026-12-27, of the film beside the text: "it's mainly cosmetic and a
+ * bookmark/index"). `is`: the place the film is at; `onOver(mark)`: what one points at is said where the place's own words are.
+ */
+function Marks({ is, onOver, onPlace }) {
+  const now = (m) => (m.slug ? is.slug === m.slug : m.s != null ? is.s === m.s : is.s == null && is.q === m.q);
+  const all = MARKS.flat();
+  const at = all.findIndex(now);
+  return (
+    <nav className="trv-pg__marks" aria-label="The story" onPointerLeave={() => onOver(null)}>
+      {MARKS.map((part, n) => (
+        <span key={n}>
+          {part.map((m) => {
+            const nr = all.indexOf(m);
+            return (
+              <button key={nr} type="button" className={[nr === at && 'is', nr < at && 'past', m.fork && 'fork'].filter(Boolean).join(' ') || undefined} aria-label={`${m.tag}: ${m.h}`} aria-current={nr === at ? 'location' : undefined}
+                onPointerEnter={() => onOver(m)} onFocus={() => onOver(m)} onBlur={() => onOver(null)} onClick={() => { onOver(null); onPlace(m, nr > at ? 1 : -1); }} />
+            );
+          })}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
 /** What the film's place takes from who is over it: a tick of the wheel or a swipe walks on, a pointer is looked at, a press goes back into it. */
-function Band({ said, does, walked }) {
+function Band({ said, is, does, walked }) {
   const ref = useRef(null);
+  const [over, setOver] = useState(null);
+  const says = over || said;
   const doesRef = useRef(does);
   doesRef.current = does;
   useEffect(() => {
@@ -542,20 +569,22 @@ function Band({ said, does, walked }) {
     };
   }, []);
   return (
-    <button ref={ref} type="button" className="trv-pg__band" onClick={() => does.onShut()} aria-label="Back to the film">
-      {said ? <span key={said.h} className="trv-pg__said"><i>{said.tag}</i><b>{said.h}</b></span> : null}
+    <div ref={ref} className={`trv-pg__band${walked ? ' walked' : ''}`}>
+      <button type="button" className="trv-pg__back" onClick={() => does.onShut()} aria-label="Back to the film" />
+      {says ? <span key={says.h} className={`trv-pg__said${over ? ' over' : ''}`}><i>{says.tag}</i><b>{says.h}</b></span> : null}
       <em className={walked ? 'gone' : undefined}>{window.matchMedia('(pointer: coarse)').matches ? 'Swipe here to walk on' : 'Scroll here to walk on'}</em>
-    </button>
+      <Marks is={is} onOver={setOver} onPlace={does.onPlace} />
+    </div>
   );
 }
 
 /**
  * `slug`: the page, or `contents`. `band`: how high the film stands above it, in pixels; `side`: how wide beside it (both 0: there is no film). `said`: the words
- * of the place the film is at, for beside the picture. `way`: 1 or -1, on or back, if somebody walked here; else it is the order
+ * of the place the film is at, for beside the picture; `is` { s, q, slug }: which that is. `way`: 1 or -1, on or back, if somebody walked here; else it is the order
  * of the pages that says so. `does`: onRead(slug, anchor), onShut(place?) back to the film (at a place, or where it is), onLeave for a
- * link to elsewhere on this site, onWalk(axis, d) a step in the story, onLean(x, y) where the pointer is over the film (null: it isn't).
+ * link to elsewhere on this site, onPlace(mark, d) to a place of the story and its text, onWalk(axis, d) a step in the story, onLean(x, y) where the pointer is over the film (null: it isn't).
  */
-export default function Page({ slug, anchor, way, band, side, said, does }) {
+export default function Page({ slug, anchor, way, band, side, said, is, does }) {
   const isContents = slug === CONTENTS_PAGE;
   // The one that is there, and while they change the one that goes.
   const [leaves, setLeaves] = useState({ nr: 0, slug, comes: 0, was: null });
@@ -612,7 +641,7 @@ export default function Page({ slug, anchor, way, band, side, said, does }) {
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
     <div className={`trv-pg${side ? ' beside' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px` }}>
-      {band || side ? <Band said={said} walked={walked} does={{ ...does, onWalk: walks }} /> : null}
+      {band || side ? <Band said={said} is={is} walked={walked} does={{ ...does, onWalk: walks }} /> : null}
       <div className="trv-pg__sheet-of-paper" ref={paperRef}>
         <nav className="trv-pg__crumb" aria-label="Where you are">
           <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}>{isContents ? 'Neoflix' : 'Contents'}</a>

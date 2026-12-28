@@ -24,17 +24,34 @@
 .trv-pg button { font: inherit; color: inherit; cursor: pointer; }
 
 /* The film's place: what is there is the stage itself, behind. It is always in the window: the wheel over it walks on, a press goes back into it. */
-.trv-pg__band { display: block; position: absolute; left: 0; right: 0; top: 0; height: var(--band); border: 0; padding: 0; background: none; text-align: left; touch-action: none; }
-.trv-pg__band em { position: absolute; left: max(20px, calc(50% - 560px)); bottom: 12px; padding: 6px 13px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.66); font: 600 13px/1.2 var(--text); color: var(--brand); transition: opacity 0.4s; }
+.trv-pg__band { position: absolute; left: 0; right: 0; top: 0; height: var(--band); touch-action: none; }
+.trv-pg__back { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; }
+.trv-pg__band > :is(.trv-pg__said, em) { pointer-events: none; }
+.trv-pg__band em { position: absolute; font-style: normal; right: max(20px, calc(50% - 560px)); bottom: 12px; padding: 6px 13px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.66); font: 600 13px/1.2 var(--text); color: var(--brand); transition: opacity 0.4s; }
 .trv-pg__band em.gone { opacity: 0; }
-.trv-pg__said { animation: trv-pg-said 0.5s 0.1s both; position: absolute; left: max(20px, calc(50% - 560px)); top: calc(50% - 20px); translate: 0 -50%; width: min(38%, 340px); display: grid; gap: 5px; }
+.trv-pg__said { animation: trv-pg-said 0.5s 0.1s both; position: absolute; left: max(20px, calc(50% - 560px)); top: calc(50% - 16px); translate: 0 -50%; width: min(38%, 360px); display: grid; gap: 5px; }
 .trv-pg__said i { font: 600 13px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
 .trv-pg__said b { font: 500 clamp(18px, 2.1vw, 24px)/1.12 var(--display); letter-spacing: -0.015em; color: var(--brand); text-wrap: balance; }
+
+/* Every place of the story, a mark each: the ones behind one, the one where one is, the ones to come. */
+.trv-pg__marks { position: absolute; left: max(14px, calc(50% - 566px)); bottom: 8px; display: flex; flex-wrap: wrap; gap: 0 10px; }
+.trv-pg__marks > span { display: flex; }
+.trv-pg__marks button { position: relative; width: 12px; height: 24px; border: 0; padding: 0; background: none; border-radius: 6px; }
+.trv-pg__marks button::before { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px rgba(49, 46, 129, 0.45); transition: transform 0.15s; }
+.trv-pg__marks button.past::before { background: #8d9be0; box-shadow: none; }
+.trv-pg__marks button.fork::before { border-radius: 1px; rotate: 45deg; }
+.trv-pg__marks button.is::before { height: 16px; margin-top: -8px; background: var(--brand); box-shadow: none; }
+.trv-pg__marks button.is.fork::before { height: 9px; width: 9px; margin: -4.5px 0 0 -4.5px; }
+.trv-pg__marks button:hover::before { transform: scale(1.5); background: var(--accent); box-shadow: none; }
+.trv-pg__said.over { animation: none; }
+.trv-pg__said.over b { color: var(--accent); }
 
 @keyframes trv-pg-said { from { opacity: 0; } }
 .trv-pg.beside .trv-pg__band { left: auto; width: var(--side); height: 100%; }
 .trv-pg.beside .trv-pg__said { left: 28px; right: 24px; top: 30px; translate: none; width: auto; }
-.trv-pg.beside .trv-pg__band em { left: 28px; translate: none; bottom: 22px; }
+.trv-pg.beside .trv-pg__band em { left: 28px; right: auto; bottom: 76px; }
+.trv-pg.beside .trv-pg__marks { left: 23px; right: 0; bottom: 18px; }
+.trv-pg.beside .trv-pg__marks button { width: 10.5px; }
 .trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; overflow: hidden; border-radius: 20px 20px 0 0; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); }
 
 .trv-pg.beside .trv-pg__sheet-of-paper { border-radius: 0 20px 20px 0; }
@@ -276,7 +293,12 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg:not(.beside) .trv-pg__said { left: 16px; top: 14px; translate: none; width: 46%; }
   .trv-pg:not(.beside) .trv-pg__said i { font-size: 11px; }
   .trv-pg:not(.beside) .trv-pg__said b { font-size: 17px; }
-  .trv-pg:not(.beside) .trv-pg__band em { left: 16px; bottom: 10px; font-size: 12px; padding: 5px 10px 6px; }
+  .trv-pg:not(.beside) .trv-pg__band em { left: 16px; right: auto; bottom: 10px; font-size: 12px; padding: 5px 10px 6px; }
+  /* (Too small for a finger: there they only say where one is, once the way on has been found.) */
+  .trv-pg:not(.beside) .trv-pg__marks { left: 11px; width: 190px; bottom: 6px; opacity: 0; pointer-events: none; transition: opacity 0.4s 0.2s; }
+  .trv-pg:not(.beside) .walked .trv-pg__marks { opacity: 1; }
+  .trv-pg:not(.beside) .trv-pg__marks button { height: 15px; }
+  .trv-pg:not(.beside) .trv-pg__marks button.is::before { height: 12px; margin-top: -6px; }
 }
 @media (max-width: 560px) {
   .trv-pg__crumb { font-size: 14px; gap: 7px; padding-inline: 16px; }
