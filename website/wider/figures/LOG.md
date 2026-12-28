@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 31 · The first screen (2026-12-28)
+
+- The film plays in the first window of every page, so no figure goes there: it would only compete.
+- Two pages opened with four paragraphs that were nearly all said again further down, with a picture. What do you record? and Is your team all right with it? open with two now. Nothing is gone: why recordings are
+  missing stands at "What gets missed", and the 45 stand under the 80 of 125.
+- "45 of the 125 staff weren't recorded" was more than the guideline says: 80 had recorded a procedure of their own, so 45 hadn't.
+
 ### 30 · On the day, through the camera (2026-12-28)
 
 - **What do you record?: one looks through the camera all the way** (`onday.jsx`), and again not a word is changed. Somebody's head is right in front of it until the text says to check that; at "nobody pressed the button in time"
