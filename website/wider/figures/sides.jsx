@@ -1,0 +1,79 @@
+/**
+ * sides.jsx — small scenes beside the stories on the pages about other places (the wider site's session), made as those in aside.jsx: 220 wide, the floor at y = 200,
+ * everybody from people.jsx. They show what the text beside them says, and nothing more than that.
+ */
+import React from 'react';
+import { FLOOR, Hand, LINE, Scene, Shade, Sheet } from './aside';
+import { Child, Recorded } from './child';
+import { Head, Person, TONES } from './people';
+
+/** An open ward: one half of a curtain, some tape on the floor, and whoever comes by stops there. */
+export const Curtain = () => (
+  <Scene>
+    <Shade x={52} /><Shade x={158} w={40} />
+    <Person x={176} y={FLOOR - 6} k={1.2} as="nurse" look={0.7} hands={[[22.4, -18.7]]} />
+    <path d="M100 40 H214" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
+    <g className="nfg-a-pass">
+      <path d="M106 42 H170 Q174 120 168 190 Q160 197 152 190 Q144 183 136 190 Q128 197 120 190 Q112 183 104 190 Q100 116 106 42 Z" fill="#dbe4f6" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M121 46 Q118 120 120 184 M137 46 Q139 120 136 184 M154 46 Q152 120 153 184" fill="none" stroke="#b9c8e4" strokeWidth="2.4" strokeLinecap="round" />
+    </g>
+    <path d="M92 206 H214" stroke="#5f76e6" strokeWidth="4" strokeDasharray="13 8" strokeLinecap="round" />
+    <Person x={50} y={FLOOR} k={1.3} as="doctor" look={0.8} />
+  </Scene>
+);
+
+/** Acting it out, for the sixth time. Whoever plays the colleague on the floor is perfectly well. */
+export const Acted = () => (
+  <Scene>
+    {[1, 2, 3, 4, 5, 6].map((n) => <g key={n}><circle cx={20 + n * 26} cy="24" r="9.5" fill={n === 6 ? '#5f76e6' : '#fff'} stroke={n === 6 ? '#5f76e6' : LINE} strokeWidth="1.6" /><path d={`M${15.8 + n * 26} 24.4 l3.2 3.4 l5.4 -6.6`} fill="none" stroke={n === 6 ? '#fff' : '#8b9ac2'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></g>)}
+    <Shade x={92} w={74} />
+    <path d="M196 124 L182 198 M196 124 L210 198 M196 124 V190" stroke={LINE} strokeWidth="3.6" strokeLinecap="round" /><rect x="186" y="92" width="20" height="34" rx="4.5" fill="#5d698a" /><circle cx="191.5" cy="99" r="2.6" fill="#dbe4f6" />
+    <Person x={36} y={FLOOR - 8} k={1.15} as="nurse" look={0.75} hands={[[-22.4, -18.7]]} /><Hand x={72} y={158} as="nurse" />
+    <g transform={`translate(160 ${FLOOR - 21}) rotate(-90) scale(1.05)`}><path d="M-15.4 -6 C-16.6 -20 -11 -30 0 -30 C11 -30 16.6 -20 15.4 -6 C14 1.6 -14 1.6 -15.4 -6 Z" fill={TONES.doctor.body} stroke={TONES.doctor.line} strokeWidth="1.4" /><Head y={-50} as="doctor" look={0.2} /></g>
+    <g className="nfg-a-up"><Hand x={140} y={146} as="doctor" r={8} /></g>
+  </Scene>
+);
+
+/** The one looks at a recording, the other talks about it, and they come out much the same. */
+export const Alike = () => (
+  <Scene>
+    <Shade x={58} /><Shade x={162} />
+    <rect x="20" y="28" width="76" height="52" rx="8" fill="#fff" stroke={LINE} strokeWidth="1.8" /><svg x="24" y="32" width="68" height="44" viewBox="0 0 68 44"><rect width="68" height="44" rx="5" fill="#e9effb" /><Person x={34} y={56} k={0.72} as="doctor" look={0.3} hands={[]} /></svg>
+    <path d="M132 28 H192 Q202 28 202 38 V66 Q202 76 192 76 H170 L160 88 L156 76 H132 Q122 76 122 66 V38 Q122 28 132 28 Z" fill="#fff" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /><path d="M136 44 H188 M136 58 H172" stroke="#b9c8e4" strokeWidth="4" strokeLinecap="round" />
+    <Person x={58} y={FLOOR} k={1.25} as="doctor" look={0.2} /><Person x={162} y={FLOOR} k={1.25} as="doctor" look={-0.2} />
+    <path d="M100 148 q5 -6 10 0 t10 0 M100 160 q5 -6 10 0 t10 0" fill="none" stroke="#5f76e6" strokeWidth="3.4" strokeLinecap="round" />
+  </Scene>
+);
+
+/** The papers they had laid side by side are down for a moment: it is on the screen that they see it. */
+export const Beyond = () => (
+  <Scene>
+    <rect x="42" y="16" width="136" height="80" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" /><svg x="46" y="20" width="128" height="72" viewBox="-75 -43 150 86"><Recorded line={false} /></svg>
+    <Shade x={64} /><Shade x={156} />
+    <Person x={62} y={FLOOR} k={1.2} as="nurse" look={0.6} hands={[[-22.4, -18.7]]} /><Person x={158} y={FLOOR} k={1.2} as="doctor" look={-0.6} hands={[[22.4, -18.7]]} />
+    <Sheet x={94} y={176} w={28} h={36} turn={-9} lines={3} /><Sheet x={126} y={176} w={28} h={36} turn={9} lines={3} /><Hand x={86} y={184} as="nurse" /><Hand x={134} y={184} as="doctor" />
+  </Scene>
+);
+
+/** Two hospitals, one picture: each looks at its own screen, and the recording itself stays where it is. */
+export const Shared = () => (
+  <Scene>
+    {[[56, ['doctor', 'nurse']], [164, ['nurse', 'doctor']]].map(([x, them]) => (
+      <g key={x}>
+        <rect x={x - 47} y="52" width="94" height="60" rx="8" fill="#fff" stroke={LINE} strokeWidth="1.8" /><svg x={x - 43} y="56" width="86" height="52" viewBox="-75 -45 150 90"><Recorded line={false} who={false} /></svg>
+        {them.map((as, n) => { const at = x + (n ? 21 : -21); return <g key={as}><path d={`M${at - 18} 206 q2 -20 18 -20 q16 0 18 20 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.6" /><Head x={at} y={168} k={0.8} as={as} turned /></g>; })}
+      </g>
+    ))}
+    <path d="M58 46 Q110 -4 162 46" fill="none" stroke="#5f76e6" strokeWidth="3" strokeDasharray="1 8" strokeLinecap="round" />
+  </Scene>
+);
+
+/** Busy with one thing: that is sharp, and the rest of the room isn't. */
+export const Narrow = () => (
+  <Scene>
+    <g opacity="0.34"><Person x={190} y={FLOOR - 18} k={1.05} as="doctor" look={0.7} hands={[[-22.4, -18.7]]} /><Person x={136} y={FLOOR - 48} k={0.95} as="nurse" look={0.6} /><circle cx="66" cy="34" r="20" fill="#fff" stroke={LINE} strokeWidth="3" /><path d="M66 22 V34 L75 40" fill="none" stroke={LINE} strokeWidth="3.4" strokeLinecap="round" /></g>
+    <Shade x={50} /><Shade x={124} w={40} />
+    <path d="M92 178 H164 M102 178 V199 M154 178 V199" stroke={LINE} strokeWidth="5" strokeLinecap="round" /><Child x={128} y={163} k={1} />
+    <Person x={48} y={FLOOR} k={1.3} as="doctor" look={0.95} hands={[[-22.4, -18.7]]} /><g className="nfg-a-up"><Hand x={90} y={146} as="doctor" /></g>
+  </Scene>
+);
