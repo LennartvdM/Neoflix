@@ -500,6 +500,12 @@ From the other two sessions, up to 8fac3ed and 6c018dd. After a stretch in which
 hesitant about as four pairs, a family's questions with what to have ready, the road of a recording until it's deleted, and three pages that are told in text with one drawing. Looked at whole at 1026 wide, and the long picture going by in a
 window and in pieces on a phone (384 x 700). A check that looked after a fixed time failed on a busy machine, here and there; it waits for what it looks at now.
 
+### 339. The walks on a phone, and light behind the title
+
+Five walks looked at at 384 x 700, stop by stop (what-is-recorded, does-it-work, a-mistake, the-first-look, what-it-costs): the picture stays over the text and everything can be read. What did stand out is the strip over them. Since the page's
+title stays there (336), it has to be readable all the time, and on "What if a mistake is on it?" the film walks through the corridor, with doors going by behind the words. There is light behind them now, in every strip: in a room one doesn't
+see it, since that wall is bare already. Merged as well: "On the day", seen through the camera (6de6624).
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
