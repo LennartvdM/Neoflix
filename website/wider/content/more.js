@@ -716,6 +716,23 @@ So the sessions changed along the way. They added a closing round, in which the 
   ],
   'two-units': [
     {
+      kind: 'steps', name: 'How they went about it',
+      steps: [
+        { title: 'Choose a procedure', text: 'One that both units do often, such as an intubation. Each session was about one procedure.' },
+        { title: 'Find a recording on each side', text: 'As alike as possible, so that what differs is the way of working and not the baby. The people in it were asked again, for this use, and could say no without any consequence.' },
+        { title: 'Make a checklist from both guidelines', text: 'They laid their guidelines side by side, and made one list of it: the baby and the reason for the procedure, the equipment, medication and comfort, the steps, how the result is checked. Everybody got it beforehand.' },
+        { title: 'Take out what identifies somebody', text: 'The patient’s data went out of the picture. And they shared the screen, not the file, so that a recording never left its own hospital.' },
+        { title: 'Watch both, with a chair from each unit', text: 'Each unit introduced its own case. They spoke English, and since the people on a recording speak their own language, somebody explained what was being said. What they noticed went onto the list.' },
+        { title: 'Take it home', text: 'The two chairs discussed it in their own units afterwards, and wrote down what became of it.' },
+      ],
+      from: ['Paper 6', 'Toolbox 18'],
+    },
+    {
+      kind: 'history', name: 'What a guideline doesn’t show',
+      text: 'One of the sessions was about giving surfactant through a thin catheter, while the baby breathes for itself. They had compared their guidelines beforehand, and there it hadn’t stood out. On the recordings it did: Vienna paid more attention to keeping the baby comfortable, with sucrose and by the way it was held, and gave a sedative only if that was needed. In Leiden propofol came fairly soon.\n\nLeiden took that home, and has trained its staff in comfort measures since January 2024. Whether babies are better off for it hasn’t been looked at.',
+      from: ['Paper 6'],
+    },
+    {
       kind: 'table', name: 'Seven differences',
       heads: ['', 'Leiden', 'Vienna', 'What changed'],
       rows: [
@@ -741,25 +758,18 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['The baby’s hand when placing a PICC', 'Disinfected, and in the sterile field', 'In a sterile bag'],
         ['Clamping the cord late, with the baby on the trolley and stable', 'After three minutes at the earliest', 'After two minutes at the earliest'],
       ],
-      note: 'Six of the twelve.',
+      note: 'Six of the twelve. They didn’t agree on one best way here, and both kept doing what they did.',
       from: ['Paper 6'],
-    },
-    {
-      kind: 'steps', name: 'How they went about it',
-      steps: [
-        { title: 'Choose a procedure', text: 'One that both do often, with patients who are comparable.' },
-        { title: 'Find a recording on each side', text: 'As alike as possible, and with consent for this use.' },
-        { title: 'Make a checklist from both guidelines', text: 'The baby and the reason for the procedure, the equipment, medication and comfort, the steps, how the result is checked. People get it beforehand.' },
-        { title: 'Take out what identifies somebody', text: 'And share the screen, not the file.' },
-        { title: 'Watch both, with a chair from each unit', text: 'Each introduces its own case. The checklist is updated as you go.' },
-        { title: 'Take it home', text: 'Discuss in your own unit what you want to change, and write down what became of it.' },
-      ],
-      from: ['Paper 6', 'Toolbox 18'],
     },
     {
       kind: 'passage',
       text: 'Finally, organizing international sessions was highly time-consuming, resulting in a limited number of meetings and lower nursing staff attendance from the MUV due to scheduling constraints.',
       who: 'Leiden and Vienna (the MUV is Vienna’s hospital)', from: ['Paper 6'],
+    },
+    {
+      kind: 'text', name: 'On your own ward',
+      text: 'It can begin without a recording. Ask somebody you know at another hospital for their guideline on one procedure, and lay it beside yours. What you notice then is already something to talk about, and it needs no consent and no equipment.\n\nIn Leiden and Vienna some of them knew each other already, and both units had been reviewing their own recordings for years. The authors say themselves that it may go differently for units that are new to it.',
+      from: ['Paper 6'],
     },
   ],
   'the-family-sees-it': [

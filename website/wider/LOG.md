@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 89 · Can two units watch together, told first
+
+The page began with a dense figure of seven differences, before one knew how they had gone about it. **Kept:** first how they did it (in whole sentences, with things the paper says and we had left out: people were asked
+again for this use, and somebody explained what was said in the other language), then one difference told in full, on comfort, which didn't stand out in the guidelines and did on the recordings; then the seven.
+It ends on something one can do without a recording: lay two guidelines side by side.
+
+
 ### 88 · How do you keep it going, in an order one can read
 
 No walk. The page was six lists in a row, each a good one. **Kept:** what helps, then where it stopped, then what to do when there's less room, what to keep count of, and last what a team can go through together. "What staff
