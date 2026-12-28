@@ -563,6 +563,13 @@ Not checked, since we don't have them here: Weimar 2025, den Boer 2021, Hill 202
 hospitals on one page, eight programmes on another.
 The film sweeps ran again for the first time since the new outlines: 336 places, all good.
 
+### 346. What is on film has warm, real colours (2026-12-28)
+
+The owner: "giving everything that's "footage" rich warm realistic colours to set it apart from the purgatory mood in the rest of the website. That way the footage becomes the star of the show, the reality that we
+can transmit and share and care for". Made by the footage session (`film/FOOTAGE.md`, its log has the decisions); merged here. Looked at on the way in, too: from the pale corridor through the lens into the warm one
+is the best moment of the walk now. Opened directly at `?at=rounds` the light under the words is there a moment before the picture is: only on a slow machine, and passed on.
+Passed on as well: outlines in bright green and yellow round who walks by (the owner wanted outlines not too saturated), and the first head one passes is one big orange ball.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
