@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 34 · Out of focus behind words, and a softer marker (2026-12-28)
+
+- The owner, on the rings: "Use a (baked?) background blur for where the image and text overlap". `Soft.jsx`: what is drawn goes out of focus behind the words that stand over it. It is part of the drawing (two copies and a
+  mask), so nothing is worked out while one scrolls. The blurred copy lies under the sharp one and further than the hole in it: with the two edge to edge there was a pale rim round every word.
+- The owner, on the highlighter in a walk: "should be more subtle, if you make it sit behind the text and give it bit more transparency and also its own subtle blur then you can also make it fit more comfortably with
+  slight horizontal padding". `Marker` in `Walk.jsx`: soft patches behind the text, one to a line, laid where the words are, so the words don't move. It holds for every walk, on everybody's pages.
+- The hard blue ring in my photos is the keyboard's focus and not the highlighter; it stays, for whoever goes by keyboard. Photograph with the pointer on a word from now on.
+
 ### 33 · White round the text (2026-12-28)
 
 - The owner: "make sure the text has plenty of white space padding for a calm vibe". So on every page, in `travelling/page.css` and in the figures: the margin beside the text goes from 20 to about 50 px (`--edge`, and the
