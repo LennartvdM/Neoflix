@@ -44,7 +44,7 @@ This has no end point and nobody checks in on it. The owner gives a steer now an
 
 ## What holds (the owner's words and decisions, and what we learned)
 
-- **The look is the film's**: pale blue-grey ground, indigo and teal, soft outlines in a figure's own colour, white cards. **No warm colours, no black.** The characters have big round heads
+- **The look is the film's**: pale blue-grey ground, indigo and teal, soft outlines in a figure's own colour, white cards. **No warm colours except on footage (`film` on `Person`, `Head`, `Child`, `Bed`; `Recorded`; `real()` from `travelling/film/palette.js`), no black.** The characters have big round heads
   (cap, mask), **no faces**, small bodies, loose round hands. Leaning towards Work Chronicles without taking its style. Nothing cute for its own sake: "corporate whimsy", tasteful.
 - **For medical colleagues** with little time and some hesitation ("They're Roby or Dana from the pitt"). No startup bravado, no exclamation, no icons-in-circles slide deck. No brains, light
   bulbs, gears or other "cerebral" symbols. A caption is one plain line; the humour is in the picture, never in the caption.

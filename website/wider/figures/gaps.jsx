@@ -14,7 +14,7 @@ const Strip = ({ of }) => (
     {of.map((it, k) => (
       <g key={k} transform={`translate(${42 + k * 83.4} 31)`} className={it || 'none'}>
         <rect x="-39" y="-24" width="78" height="48" rx="6" className="frame" />
-        {it ? <svg x="-38" y="-23" width="76" height="46" viewBox="-75 -44 150 88" preserveAspectRatio="xMidYMid slice"><Recorded />{it === 'behind' ? <Person x={6} y={166} k={2.6} as="doctor" turned /> : null}</svg> : null}
+        {it ? <svg x="-38" y="-23" width="76" height="46" viewBox="-75 -44 150 88" preserveAspectRatio="xMidYMid slice"><Recorded />{it === 'behind' ? <Person x={6} y={166} k={2.6} as="doctor" turned film /> : null}</svg> : null}
       </g>
     ))}
   </svg>
