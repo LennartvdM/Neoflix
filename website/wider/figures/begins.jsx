@@ -3,7 +3,7 @@ import React from 'react';
 import Walk from './Walk';
 import { Bed, Clock, Cups, Door, Paper, Phone, Says, Shows, stage } from './stage';
 
-const CAST = { head: 'grey', privacy: 'grey', it: 'grey', t1: 'doctor', t2: 'nurse', t3: 'nurse', t4: 'doctor', t5: 'nurse', t6: 'doctor', cas: 'nurse', bo: 'nurse', ada: 'doctor', you: 'other' };
+const CAST = { head: 'office', privacy: 'office', it: 'office', t1: 'doctor', t2: 'nurse', t3: 'nurse', t4: 'doctor', t5: 'nurse', t6: 'doctor', cas: 'nurse', bo: 'nurse', ada: 'doctor', you: 'other' };
 const bed = [Bed, { key: 'bed', is: 'procedure', x: 262, y: 262, front: true }];
 const Picture = stage(CAST, [
   { title: 'A few who go first', who: { you: [150, 'front', 'you', 1], ada: [290, 'front', 'few', -1], bo: [366, 'front', 'few', -1], cas: [442, 'front', 'few', -1] }, things: [[Says, { is: 'ask', x: 196, y: 186 }]] },

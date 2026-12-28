@@ -2,11 +2,11 @@
  * stage.jsx — a room for a walk (Walk.jsx): the people in it stay the same people from stop to stop, and what they need comes and goes with them.
  *
  *   const Picture = stage(CAST, STOPS);
- *   CAST   { name: 'doctor' | 'nurse' | 'other' | 'grey' }, those who stand behind first
+ *   CAST   { name: 'doctor' | 'nurse' | 'other' | 'grey' | 'office' }, those who stand behind first
  *   STOPS  one per stop of `tells`: { title, who: { name: [x, row, is, look] }, things: [[Thing, { is, x, … }]] }
  *          row: 'back' or 'front'; is: what the text calls them, one or more words with a space between; look: where to, -1 to 1 (else: to the middle).
  *          Who isn't named isn't there: they come from the side of the text, and go back there.
- * A thing that stands there in two stops running (the same `key`) stays where it is. Blue is medical staff, green a nurse, grey somebody of whom it isn't said or who is from elsewhere.
+ * A thing that stands there in two stops running (the same `key`) stays where it is. Blue is medical staff, green a nurse, grey somebody of whom it isn't said, `office` who works elsewhere in the building: no cap.
  * `you` has a word above the head: that is the reader, and we don't know what they are.
  */
 import React from 'react';
@@ -24,9 +24,9 @@ function Somebody({ name, as, p, at, lit, points, k }) {
   return (
     <g className={`nfg-who ${as}${p ? '' : ' gone'}${points && p && !said ? ' dim' : ''}${said ? ' lit' : ''}`} data-is={words(is)[0] || undefined} style={{ transform: `translate(${x}px, ${FEET[row]}px)`, '--k': k, '--from': k % 5 }}>
       <g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
-        <Body look={eyes} />
+        <Body look={eyes} hair={as === 'office'} />
       </g></g>
-      {name === 'you' ? <text y="-82" textAnchor="middle" className="nfg-you">you</text> : null}
+      {name === 'you' ? <text y="-86" textAnchor="middle" className="nfg-you">you</text> : null}
     </g>
   );
 }
@@ -66,5 +66,8 @@ export const Shows = ({ x = 280, y = 100, small }) => <g transform={`translate($
 export const Clock = ({ x = 502, y = 92, half }) => <g transform={`translate(${x} ${y})`} className="clock"><circle r="33" className="screen" />{half ? <path d="M0 0 V-27 A27 27 0 0 1 0 27 Z" className="half" /> : null}<path d={half ? 'M0 0 V-21 M0 0 V21' : 'M0 0 V-21 M0 0 L13 9'} className="hands-of" /></g>;
 /** Something said: a question, or how it is told (lines). */
 export const Says = ({ x, y = 120, what = 'asks' }) => <g transform={`translate(${x} ${y})`} className="says"><path d="M-30 -26 H30 Q40 -26 40 -16 V8 Q40 18 30 18 H-4 L-16 32 V18 H-30 Q-40 18 -40 8 V-16 Q-40 -26 -30 -26 Z" className="balloon" />{what === 'asks' ? <text y="6" textAnchor="middle" className="asks">?</text> : <path d="M-24 -12 H24 M-24 -2 H24 M-24 8 H8" className="lines" />}</g>;
-export const Paper = ({ x, y = 268, ticks = true }) => <g transform={`translate(${x} ${y})`}><rect x="-15" y="-20" width="30" height="40" rx="3" className="paper" /><path d={ticks ? 'M-8 -10 l3 3 l5 -6 M4 -9 H9 M-8 1 l3 3 l5 -6 M4 2 H9 M-8 12 H9' : 'M-8 -10 H8 M-8 -2 H8 M-8 6 H3'} className="lines" /></g>;
+export const Table = ({ x = 280, y = 296, wide = 200 }) => <g transform={`translate(${x} ${y})`}><path d={`M${14 - wide / 2} 6 V40 M${wide / 2 - 14} 6 V40`} className="leg" /><rect x={-wide / 2} y="-5" width={wide} height="13" rx="6.5" className="screen" /></g>;
+export const Paper = ({ x, y = 268, ticks = true, big = 1 }) => <g transform={`translate(${x} ${y}) scale(${big})`}><rect x="-15" y="-20" width="30" height="40" rx="3" className="paper" /><path d={ticks ? 'M-8 -10 l3 3 l5 -6 M4 -9 H9 M-8 1 l3 3 l5 -6 M4 2 H9 M-8 12 H9' : 'M-8 -10 H8 M-8 -2 H8 M-8 6 H3'} className="lines" /></g>;
 export const Cups = ({ x = 280, y = 300 }) => <g transform={`translate(${x} ${y})`}><path d="M0 8 V36 M-18 36 H18" className="leg" /><ellipse cy="4" rx="44" ry="8" className="screen" />{[-17, 17].map((c) => <g key={c} transform={`translate(${c} -7)`}><path d="M-8 -7 H8 V2 Q8 8 2 8 H-2 Q-8 8 -8 2 Z" className="paper" /><path d="M8 -4 q7 1 0 7" className="lines" /></g>)}</g>;
+/** So many of so many, a dot each: `of` in rows of `wide`, the first `n` in colour. */
+export const Dots = ({ x = 280, y = 90, n, from = 0, wide = 20 }) => <g transform={`translate(${x} ${y})`} className="dots">{Array.from({ length: n }, (_, k) => <circle key={k} cx={((k + from) % wide) * 17} cy={Math.floor((k + from) / wide) * 17} r="6" />)}</g>;

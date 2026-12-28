@@ -30,6 +30,19 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 82 · Caps, not headscarves
+
+The owner: "The figures are starting to look like they're wearing hijabs or niqabs rather than medical caps". `stage.jsx` had copied the old head; it takes `CAP` and `HAIR` from `people.jsx` now, and who works in
+an office (management, privacy, IT, legal, a court) has hair. Both walks looked at again, stop by stop. **Lesson:** don't copy a head, import it.
+
+
+### 81 · What if a mistake is on it, as if it were you
+
+Whoever opens this page is worried. So the walk (`figures/mistake.jsx`, seven stops) is about "you", in the picture when it goes wrong: what happens then, who looks first, whether a court could ask, what the
+chair does, and what is good to have on paper. **Kept.** What isn't settled (the court) stands in the middle and is said to be unsettled; it isn't talked away by what comes after. The 120 points are 120 dots.
+"What Melbourne does first" went into the walk and the list under it.
+
+
 ### 80 · How do we start, one step at a time
 
 The owner: "We have no quantity constraints. We're building a gentle and pleasant story. Medical professionals are overwhelmed as it is, they're also practically inclined. Slow and steady". Thirteen pages
