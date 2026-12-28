@@ -30,6 +30,18 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 80 · How do we start, one step at a time
+
+The owner: "We have no quantity constraints. We're building a gentle and pleasant story. Medical professionals are overwhelmed as it is, they're also practically inclined. Slow and steady". Thirteen pages
+are mine now, words and picture both. **Kept:** a walk (`figures/begins.jsx`, words are `tells` in `more.js`) of nine stops, from a few who go first to coffee with one colleague. The four lists of
+steps are one, "Step by step", folded under it. Each stop says what to do, whom to ask, and where the sheet or page is that helps.
+
+- `figures/stage.jsx` is the room for it, made to be used again: a cast, who stands where per stop, and a few things (bed, phone, doors, screen, clock, papers, a question, two cups).
+- "You" has a word above the head and no profession's colour. It is the only one with a word: that was enough to know oneself.
+- Took out what no source says: that asking at three doors "takes the longest" (the American survey says what held units back most), and that the forms take a minute.
+- The questions one could ask a colleague are ours, and the page says so.
+
+
 ### 79 · Round 77 the other way round
 
 The owner, 2026-12-28, by way of the story's session: "The illustrations shouldn't cannibalise the text but enrich the text though the text can be rewritten to use the illustrations where appropriate.

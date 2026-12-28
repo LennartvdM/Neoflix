@@ -253,7 +253,7 @@ If you’d like to ask one of them, there’s a contact on each of their pages.`
 
 Before that, the rest of the team will want to know what it’s for, who gets to see it and [how long it’s kept](/questions/kept-for), and you’ll probably have to explain it more than once. Management, legal and IT need to be involved early on. There’s [a proposal](/sheets/proposal) that you can adapt, and it’s useful to ask IT how a recording gets from the phone to a protected folder, so that it doesn’t stay on the phone.
 
-You don’t have to call it Neoflix, by the way. Leiden picked that name because it sounded positive.`,
+Below we go through it one step at a time. You don’t have to call it Neoflix, by the way. Leiden picked that name because it sounded positive.`,
     open: 'What to do if you’re the only one who wants it.',
     from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
     sheets: ['overview', 'proposal'],
