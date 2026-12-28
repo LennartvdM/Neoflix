@@ -701,6 +701,7 @@
 @media (prefers-reduced-motion: reduce) { .nfg-week > svg > g, .nfg-week td { transition: none; } }
 
 /* Who sees it first, unit by unit (sees.jsx). */
+.nfg .nfg-near-it li > .asked { grid-column: 1 / -1; max-width: none; margin-top: 0; padding: 14px 28px 20px; }
 .nfg .nfg-near-it { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; } .nfg .nfg-near-it li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 0 34px; align-items: center; padding: 0; border-radius: 16px; background: #fff; overflow: hidden; break-inside: avoid; } .nfg .nfg-near-it li::before { content: none; }
 .nfg-near-it svg { display: block; width: 100%; height: auto; align-self: end; } .nfg-near-it li > svg { -webkit-mask: linear-gradient(90deg, black 90%, transparent); mask: linear-gradient(90deg, black 90%, transparent); } .nfg-near-it .ground { fill: #eef3fc; } .nfg-near-it .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-near-it .foot { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.6; stroke-linejoin: round; }
 .nfg-near-it .after { opacity: 0.6; filter: blur(1.3px); }

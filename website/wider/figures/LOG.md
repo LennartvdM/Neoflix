@@ -60,6 +60,7 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 - The owner disliked the scrollytell's panel: small figures low in an empty panel, and blurred heads behind the words (the heads were round 41, mine). The story's session has rebuilt it; `Near` and its uses go out as soon as that
   can be merged.
 - The same held elsewhere. In the half hour (`along.jsx`) and in What people were hesitant about (`worries.jsx`) everybody stands about a quarter closer to the middle now and is drawn a third larger, and there is less white over them.
+  In How the units arrange it Melbourne's long line about asking staff stands under its picture now, for the same reason.
 
 ### 55 · On a phone (2026-12-28)
 

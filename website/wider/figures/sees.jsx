@@ -33,14 +33,17 @@ export const WhoSees = ({ part, line }) => (
   <ul className="nfg-near-it">
     {part.rows.map(([name, , asked]) => {
       const it = ORDER[name];
+      const staff = <p className="asked"><span>{part.heads[2]}</span> {line(asked)}</p>;
+      const long = asked.length > 150; // (then it stands under both, or the people would stand low in a lot of white)
       return (
         <li key={name}>
           <Scene {...it} />
           <div>
             <h3>{name}</h3>
             <p>{it.says}{it.after ? <>{', '}<b>{it.then ? 'then' : 'and'}</b>{' '}{it.after}</> : null}.</p>
-            <p className="asked"><span>{part.heads[2]}</span> {line(asked)}</p>
+            {long ? null : staff}
           </div>
+          {long ? staff : null}
         </li>
       );
     })}
