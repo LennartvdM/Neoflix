@@ -906,6 +906,25 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'to-decide': [
     {
+      kind: 'list', name: 'If they come to you',
+      tells: [
+        { at: 'What they ask', text: '{they: A few of your colleagues} would like to record one procedure, and look back at it together. {plan: What they need} for a trial is small: some volunteers, a phone or a camera that belongs to the ward, and half an hour now and then.\n\nYou don’t have to decide about more than the trial.' },
+        { at: 'What it takes', text: 'Mostly time. In Leiden {everybody: seventeen people} come to a session on average, for half an hour each. {chair: Whoever chairs} needs two to three hours to prepare it.\n\nThat makes at least eleven hours of staff time for one session, and following up what comes out of it is extra. [What it takes](/questions/what-it-costs) has the rest, and what we don’t know.' },
+        { at: 'What you get for it', text: 'In nine months Leiden noted 120 points. {tips: Most of them} were differences between colleagues that could be passed on as tips. {change: Ten} led to a change in a protocol or a piece of equipment, and {rest: the others} to training or a question for an expert.\n\nGuidelines are followed better in most studies. Whether patients do better [hasn’t been shown](/questions/does-it-work).' },
+        { at: 'What only you can promise', text: 'That recordings {paper: will never be used to assess anybody}. Your colleagues can’t promise that themselves. There’s [an agreement](/sheets/agreement) that you can adapt.\n\nWithout it we wouldn’t start. We’d also be careful in a team where there’s an open conflict.' },
+        { at: 'What is easier for you', text: 'In an American survey, nine units that wanted to begin were asked what held them back. Eight mentioned support from {legal: the legal department}, and seven the hospital’s own administration.\n\nSo it may help your colleagues a good deal if you call legal and privacy yourself, and {it: IT} for a safe way from the camera to the server.' },
+        { at: 'What they need from you after that', text: '{time: Half an hour in the roster} at which both doctors and nurses can come, and hours for whoever chairs. It’s probably hard to keep going if people do it on top of everything else.\n\nAnd {say: a few words from you} to the staff about what it’s for, in more than one meeting. If somebody would rather not take part, that’s fine too, and it helps if you’re the one who says so.' },
+        { at: 'And then you look again', text: 'Agree beforehand {again: when you’ll look at it together}, and what would be a reason to stop: if a recording has been used for something else, for instance, or if nobody volunteers any more.\n\n[The proposal](/sheets/proposal) that {they: your colleagues} may bring has room for all of this. If they haven’t got one, you could give it to them.' },
+      ],
+      lines: [
+        'You’re asked for a trial with one procedure, and not for more than that.',
+        'It takes at least eleven hours of staff time for each session, at the size of Leiden’s.',
+        'What only you can promise is that recordings aren’t used to assess anybody.',
+        'Agree beforehand when you’ll look at it again.',
+      ],
+      from: ['Paper 4', 'Paper 3', 'Toolbox 2.3', 'Quick-start', 'Hill 2026'],
+    },
+    {
       kind: 'table', name: 'What there is to decide',
       heads: ['', 'What it comes down to', 'More about it'],
       rows: [

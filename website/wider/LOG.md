@@ -30,6 +30,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 84 · For a head of department, as the one who is asked
+
+In this walk (`figures/decides.jsx`, seven stops) "you" are the head: what they ask, what it takes, what comes of it, what only you can promise, what is easier for you than for them, the roster, and when you look
+again. **Kept.** Two sentences were too slick ("coming from a colleague it's a hope, and from you it's an agreement") and are plain now.
+
+
 ### 83 · Does it work, one study at a time
 
 For the colleague who wants to see it for themselves. A walk (`figures/works.jsx`, seven stops): Leiden's percentages, then the same study birth by birth (42 dots beside 170 say more than the word "unequal"),

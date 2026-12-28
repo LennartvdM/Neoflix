@@ -72,7 +72,7 @@ export const WHERE = {
     'Two ways of looking': { figure: 'looking', how: 'instead', whole: true, high: 390 },
     'What to watch for': beside('glass'),
   },
-  'to-decide': {
+  'to-decide': { 'If they come to you': { figure: 'decides', how: 'instead', words: 'In short', high: 3300, holds: ['ten led to a change in a protocol or a piece of equipment'] },
     'What there is to decide': { figure: 'decide', how: 'instead', whole: true, high: 400 },
     'What has to come from you': beside('told'),
   },
