@@ -385,26 +385,43 @@
 .nfg-walk__beyond, .nfg-walk__soft { display: none; }
 .nfg-near { display: none; opacity: 0; transform: translateX(-70px); transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.9s; pointer-events: none; } .nfg-near.on { opacity: 1; transform: none; } .nfg-near.leans { transform: translateX(84px); }
 @media (prefers-reduced-motion: reduce) { .nfg-near { transition: none; } }
-/* Wide enough for both: the room is as wide as the page, and the text stands in it (Walk.jsx, `Beyond`). */
+/* Wide enough for both: the room is as wide as the page, and the text stands in it (Walk.jsx, `Beyond`). At one stop it stands left and the picture is right; at the next (`.left`: the picture) it is the
+   other way round, and the picture travels there. What waits under the text is mirrored about the middle of the drawing (280); the drawing itself isn't, there are words in it. */
+@property --shows-l { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --shows-r { syntax: '<number>'; inherits: false; initial-value: 1; }
 @container (min-width: 641px) {
-  .nfg-walk { --part: 63%; grid-template-columns: 35.5% minmax(0, 1fr); gap: 0; }
-  .nfg-walk > * { grid-row: 1; }
-  .nfg-walk__text { grid-column: 1; z-index: 1; padding-top: 22px; }
-  .nfg-walk__picture { grid-column: 1 / -1; }
-  .nfg-walk__picture > div { overflow: hidden; border-radius: 20px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff 42%); -webkit-mask: linear-gradient(90deg, transparent, #fff 9%); mask: linear-gradient(90deg, transparent, #fff 9%); }
-  .nfg-walk__picture > div > svg { display: block; width: var(--part); margin-left: auto; overflow: visible; }
-  .nfg-walk__picture > div > .nfg-walk__beyond { position: absolute; right: 0; top: 0; }
+  .nfg-walk { --part: 63%; --goes: 0.58s cubic-bezier(0.5, 0, 0.12, 1); grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .nfg-walk > * { grid-row: 1; grid-column: 1; }
+  .nfg-walk__text { z-index: 1; padding-top: 0; pointer-events: none; }
+  .nfg-walk__stop { box-sizing: border-box; width: 35.5%; min-height: calc(var(--high, 480px) + var(--apart, 160px)); padding-bottom: var(--apart, 160px); display: flex; flex-direction: column; justify-content: center; pointer-events: auto; }
+  .nfg-walk__stop.left { width: 34%; margin-left: auto; }
+  .nfg-walk__stop:last-child { min-height: var(--high, 480px); padding-bottom: 0; }
+  .nfg-walk__picture > div { top: var(--hangs, 46px); overflow: hidden; border-radius: 20px; --shows-l: 0; --shows-r: 1; transition: --shows-l var(--goes), --shows-r var(--goes);
+    background: linear-gradient(90deg, rgba(255, 255, 255, var(--shows-l)), #fff 42%, #fff 58%, rgba(255, 255, 255, var(--shows-r)));
+    -webkit-mask: linear-gradient(90deg, rgba(255, 255, 255, var(--shows-l)), #fff 9%, #fff 91%, rgba(255, 255, 255, var(--shows-r))); mask: linear-gradient(90deg, rgba(255, 255, 255, var(--shows-l)), #fff 9%, #fff 91%, rgba(255, 255, 255, var(--shows-r))); }
+  .nfg-walk.left .nfg-walk__picture > div { --shows-l: 1; --shows-r: 0; }
+  .nfg-walk__picture > div > svg { display: block; width: var(--part); overflow: visible; transform: translateX(58.73%); transition: transform var(--goes); } /* (37 of 63) */
+  .nfg-walk.left .nfg-walk__picture > div > svg { transform: none; }
+  .nfg-walk.turns .nfg-walk__picture > div > svg { will-change: transform; }
+  .nfg-walk__picture > div > .nfg-walk__beyond { position: absolute; left: 0; top: 0; }
   .nfg-walk__picture > div > svg:not(.nfg-walk__beyond) { position: relative; }
   .nfg-walk .nfg-room > .card { fill: none; }
-  .nfg-walk .nfg-room > .floor { x: -700px; width: 1300px; }
+  .nfg-walk .nfg-room > .floor { x: -700px; width: 1960px; }
   .nfg-walk .nfg-room > .title { text-anchor: end; transform: translateX(520px); }
   /* (`said`: the heading right beside it says the same. Others say more, "in percent", and stay.) */
   .nfg-walk .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
   .nfg-peek { display: none; }
   .nfg-near { display: inline; }
   .nfg-walk .nfg-who.gone { --cap: #a9bbee; --body: #a3b4ea; --line: #8b9fdc; opacity: calc(4 - var(--k)); transform: translate(calc(-78px - var(--k) * 92px), 372px) scale(1.75) !important; }
-  .nfg-walk__soft { display: block; position: absolute; inset: 0 auto 0 0; width: 39.5%; background: rgba(246, 249, 255, 0.52); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask: linear-gradient(90deg, #fff 84%, transparent); mask: linear-gradient(90deg, #fff 84%, transparent); pointer-events: none; }
+  .nfg-walk__soft { display: block; position: absolute; inset: 0 auto 0 0; width: 39.5%; background: rgba(246, 249, 255, 0.52); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask: linear-gradient(90deg, #fff 84%, transparent); mask: linear-gradient(90deg, #fff 84%, transparent); pointer-events: none; transition: opacity 0.4s; }
+  .nfg-walk__soft.right { inset: 0 0 0 auto; -webkit-mask: linear-gradient(270deg, #fff 84%, transparent); mask: linear-gradient(270deg, #fff 84%, transparent); }
+  .nfg-walk:not(.left) .nfg-walk__soft.right, .nfg-walk.left .nfg-walk__soft:not(.right) { opacity: 0; }
 }
+/* The words of one stop at a time: those one leaves are gone before the picture is there, the next come up where it was. */
+@media screen { @container (min-width: 641px) {
+  .trv-pg__scroll .nfg-walk__stop { opacity: 0; transition: opacity 0.2s; }
+  .trv-pg__scroll .nfg-walk__stop.on { opacity: 1; transition: opacity 0.34s 0.14s; }
+} }
 /* How far out of focus it is behind the text goes by how busy it is there (the owner, 2026-12-28: "judge how 'busy' the background image is and compensate with more (baked) blur"). Measured: rings and a floor are
    calm, 2 px over all of it is enough. The cross in the window stood right behind a heading, and heads behind the last lines: those are drawn out of focus themselves, so it costs nothing while one scrolls. */
 @container (min-width: 641px) {
@@ -412,21 +429,13 @@
   .nfg-walk .nfg-who.gone { filter: blur(1.6px); transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.9s, filter 0.9s; }
   .nfg-walk.over .nfg-who.gone { --cap: #c3d0f4; --body: #bccaf2; --line: #aebde9; filter: blur(3px); opacity: calc((4 - var(--k)) * 0.8); } /* (at 7 px they were stains) */
 }
-/* And the other way round, for about half of them (Page.jsx, `LEFT`): the picture left, the text in the right of the room. What stands under the text, and whoever waits there, is mirrored
-   about the middle of the drawing (280); the drawing itself isn't, there are words in it. */
+/* Who waits, on the other side; and while the picture goes there they are not to be seen, or they would run right through it. */
 @container (min-width: 641px) {
-  .nfg-part.left .nfg-walk { grid-template-columns: minmax(0, 1fr) 34%; }
-  .nfg-part.left .nfg-walk__text { grid-column: 2; }
-  .nfg-part.left .nfg-walk__picture > div { background: linear-gradient(270deg, rgba(255, 255, 255, 0), #fff 42%); -webkit-mask: linear-gradient(270deg, transparent, #fff 9%); mask: linear-gradient(270deg, transparent, #fff 9%); }
-  .nfg-part.left .nfg-walk__picture > div > svg { margin: 0 auto 0 0; }
-  .nfg-part.left .nfg-walk__picture > div > .nfg-walk__beyond { right: auto; left: 0; }
-  .nfg-part.left .nfg-walk__beyond .window { transform: translateX(560px) scaleX(-1); }
-  .nfg-part.left .nfg-walk .nfg-room > .floor { x: -40px; }
-  .nfg-part.left .nfg-walk .nfg-room > .title { text-anchor: start; transform: none; }
-  .nfg-part.left .nfg-near { transform: translateX(560px) scaleX(-1) translateX(-70px); } .nfg-part.left .nfg-near.on { transform: translateX(560px) scaleX(-1); } .nfg-part.left .nfg-near.leans { transform: translateX(560px) scaleX(-1) translateX(84px); }
-  .nfg-part.left .nfg-walk .nfg-who.gone { transform: translate(calc(638px + var(--k) * 92px), 372px) scale(-1.75, 1.75) !important; }
-  .nfg-part.left .nfg-walk__soft { inset: 0 0 0 auto; -webkit-mask: linear-gradient(270deg, #fff 84%, transparent); mask: linear-gradient(270deg, #fff 84%, transparent); }
+  .nfg-walk.left .nfg-near { transform: translateX(560px) scaleX(-1) translateX(-70px); } .nfg-walk.left .nfg-near.on { transform: translateX(560px) scaleX(-1); } .nfg-walk.left .nfg-near.leans { transform: translateX(560px) scaleX(-1) translateX(84px); }
+  .nfg-walk.left .nfg-who.gone { transform: translate(calc(638px + var(--k) * 92px), 372px) scale(-1.75, 1.75) !important; }
+  .nfg-walk.turns :is(.nfg-who.gone, .nfg-near) { opacity: 0; transition: opacity 0.16s, transform 0s 0.18s; }
 }
+@media (prefers-reduced-motion: reduce) { .nfg-walk__picture > div, .nfg-walk__picture > div > svg, .nfg-walk__soft, .trv-pg__scroll .nfg-walk__stop, .trv-pg__scroll .nfg-walk__stop.on { transition: none; } }
 .nfg-walk__beyond .window rect { fill: #d6e4fb; } .nfg-walk__beyond .window path { fill: none; stroke: #fff; stroke-width: 9; }
 .nfg-room .card { fill: #fff; }
 .nfg-room .floor { fill: #eef3fc; }

@@ -228,18 +228,21 @@ export default function kept({ scene }) {
 
   // The sun and the moon, and the light that goes with them. Seen through the evening: so after it.
   const shines = Object.assign(new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#e8f4ff', emissiveIntensity: 0.55, roughness: 0.7 }), { transparent: true });
-  const beams = clay(INK.sky);
+  // (The owner, 2026-12-28, of a white ball with nine blue pills round it: it "looks like a sea mine, too much outline stuff and 3D. Making it a yellow also helps separating it from the moon". So it is
+  // flat, as cut out of paper, without a line or a shade, and the one yellow thing in the film.)
   const sun = new THREE.Group();
-  const rays = new THREE.Group();
-  for (let i = 0; i < 9; i += 1) {
-    const ray = pill(0.058, 0.1, beams);
-    const a = (i / 9) * Math.PI * 2;
-    ray.position.set(Math.sin(a) * 0.46, Math.cos(a) * 0.46, 0);
-    ray.rotation.z = -a;
-    ray.castShadow = false;
-    rays.add(ray);
+  const flat_ = (shape, color) => Object.assign(new THREE.Mesh(new THREE.ShapeGeometry(shape, 60), new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, fog: false, toneMapped: false })), { renderOrder: 4.4 });
+  const crown = new THREE.Shape();
+  for (let i = 0; i <= 220; i += 1) {
+    const a = (i / 220) * Math.PI * 2;
+    const r = 0.445 + 0.05 * Math.cos(a * 11);
+    crown[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r);
   }
-  sun.add(new THREE.Mesh(new THREE.SphereGeometry(0.29, 40, 28), shines), rays);
+  const rays = flat_(crown, '#ffe9a3');
+  const disc = flat_(new THREE.Shape().absarc(0, 0, 0.33, 0, Math.PI * 2, false), '#ffd25c');
+  disc.position.z = 0.01;
+  disc.renderOrder = 4.45;
+  sun.add(rays, disc);
   const sickle = new THREE.Shape();
   sickle.absarc(0, 0, 0.36, 0.72, Math.PI * 2 - 0.72, false);
   sickle.absarc(0.33, 0, 0.245, -1.83, 1.83, true);

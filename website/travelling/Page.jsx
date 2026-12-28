@@ -669,6 +669,50 @@ function Loose({ children, does, goes, host }) {
 const SETTLES = 1500; // ms
 const NAME_GOES = 40; // px under the top of the text, where it fades (page.css): there the last line of the page's name is as good as gone
 
+const [READY, PULLS] = [450, 56]; // ms at the end of a page before it can go on; px a finger pulls there to go on
+let passed = 0; // the gesture that went on to another page: when it was last heard of. (Its tail is not for the page that comes.)
+/**
+ * At the end of a page (the owner, 2026-12-28): "Scrolling all the way down will first arm the 'next' pagination page and then one more tick moves the page to the next. Only works one way because it
+ * starts at the top but that's fine". Whoever comes to the end sees the way on light up; what is a new gesture then (gesture.js), a key pressed again, or one more pull of a finger, takes it.
+ */
+function onward(el) {
+  const feed = stepper();
+  let [since, finger, moved] = [0, null, false]; // since when it is ready; where a finger was when it came down at the end; whether anybody has scrolled here
+  const way = () => el.querySelector('.trv-pg__on a.next');
+  const ends = () => el.scrollHeight - el.clientHeight - el.scrollTop < 3;
+  const arms = (yes) => {
+    if (yes === !!since) return;
+    since = yes ? performance.now() : 0;
+    way()?.classList.toggle('ready', yes);
+  };
+  const goes = () => { if (!since || performance.now() - since < READY) return false; arms(false); way()?.click(); return true; };
+  const onScroll = () => { if (el.scrollTop > 2) moved = true; if (moved) arms(ends()); };
+  const onWheel = (event) => {
+    if (event.ctrlKey || !event.deltaY) return;
+    if (event.timeStamp - passed < WHEEL.gap) { passed = event.timeStamp; event.preventDefault(); event.stopImmediatePropagation(); return; }
+    const due = feed(event.timeStamp, 0, event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? el.clientHeight : 1));
+    if (!due || event.defaultPrevented) return;
+    if (due[1] < 0) { if (!ends()) arms(false); return; }
+    if (!ends()) return;
+    moved = true;
+    if (since) { if (goes()) passed = event.timeStamp; } else arms(true); // (a page that is all in sight at once: the first says so, the second goes)
+  };
+  const onKey = (event) => {
+    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !['ArrowDown', 'PageDown', ' '].includes(event.key) || event.shiftKey || event.target.closest('input, textarea, select, button, summary, [role="button"]')) return;
+    if (ends() && goes()) event.preventDefault();
+  };
+  const onDown = ({ touches }) => { finger = touches.length === 1 && ends() ? touches[0].clientY : null; };
+  const onUp = ({ changedTouches }) => {
+    if (finger === null || finger - changedTouches[0].clientY < PULLS) return;
+    finger = null;
+    moved = true;
+    if (since) goes(); else arms(true);
+  };
+  const on = [['scroll', onScroll, true], ['wheel', onWheel, false], ['keydown', onKey, false], ['touchstart', onDown, true], ['touchend', onUp, true]];
+  on.forEach(([name, f, passive]) => el.addEventListener(name, f, { passive }));
+  return () => on.forEach(([name, f]) => el.removeEventListener(name, f));
+}
+
 /** One text, with its own scroll. Where there is more of it, above or below, it fades away there. `goes`: it is on its way out, to that side. */
 function Leaf({ slug, anchor, comes, goes, wide, high, on, does }) {
   const ref = useRef(null);
@@ -687,6 +731,7 @@ function Leaf({ slug, anchor, comes, goes, wide, high, on, does }) {
   if (!goes) had.current = loosens(high, wide);
   const floats = had.current && !prints && !!host;
   const isContents = slug === CONTENTS_PAGE;
+  useEffect(() => (goes ? undefined : onward(ref.current)), [goes]);
   const looks = () => {
     const el = ref.current;
     if (!el || goes) return;

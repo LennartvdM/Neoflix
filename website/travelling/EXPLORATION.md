@@ -577,6 +577,24 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 356. A paper sun, and the end of a page (2026-12-28)
+
+The owner on the sun in `kept`: it "looks like a sea mine, too much outline stuff and 3D. Making it a yellow also helps separating it from the moon". It was a ball with nine pills round it. Now it is flat, without a line or a shade (it leaves no
+depth behind, so nothing draws a line round it), and the one yellow thing in the film outside the footage, because the owner asked for it.
+And: "Scrolling all the way down will first arm the 'next' pagination page and then one more tick moves the page to the next." `onward` in `Page.jsx`: at the end the way on turns from white to dark and says "Scroll on"; a new gesture takes it
+(the tail of a trackpad doesn't, nor does it scroll the page that comes). Keys and a finger do the same.
+
+### 355. The scrollytell, once more (2026-12-28)
+
+(What the code calls `Walk` is the scrollytell in the text. In chat I called it "the walk", and the owner had to say that that is something else: call it scrollytell.)
+The owner: "There's a hesitant first twitch before it moves in at delay and the text isn't vertically centered on the image"; "this is where you can switch images as well, the image will have to travel horizontally for the next text to move into
+the new position first"; "The entire scrollytel section requiers a vertical positioning overhall".
+- **The twitch** was my own order of things: the browser scrolled first, then 130 ms of waiting, then the real movement. Now a turn of the wheel is a question and not a distance (`beats.js`): one movement, at once. A finger still takes the text along,
+  and it goes on from where it lets go.
+- **Halfway:** a stop is as high as the picture, with its words in the middle; the picture itself hangs a little over the middle of the window. Measured in two windows, five stops each: 0 px off.
+- **Sides:** at every stop the picture is on the other side. It sets off with the scroll (0.58 s), the old words are gone in 0.2 s, the new ones come up where it was. Whoever waits out of focus behind the text isn't to be seen meanwhile, or they
+  would run right through the picture.
+
 ### 354. First they just stand there with it (2026-12-28)
 
 The owner on 351: "Sign spinner animation starts too early after coming out of the corridor walk. Should easily require 15 seconds of normal idle". The first trick came after about a second. The calm things from before 351 are back for

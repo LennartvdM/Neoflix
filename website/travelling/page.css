@@ -295,7 +295,13 @@
 /* On: the page before and the next, as the story goes. */
 .trv-pg__on { max-width: calc(1120px + 2 * var(--edge)); margin: 0 auto; padding: 28px var(--edge) 0; display: grid; grid-template-columns: 5fr 7fr; gap: 12px; }
 .trv-pg__on a { display: block; padding: 18px 22px 20px; border-radius: 18px; background: #fff; color: var(--brand); font: 500 21px/1.25 var(--display); text-decoration: none; }
-.trv-pg__on a.next { background: var(--brand); color: #fff; }
+.trv-pg__on a.next { position: relative; transition: background-color 0.22s, color 0.22s, transform 0.42s cubic-bezier(0.3, 1.7, 0.5, 1), box-shadow 0.3s; }
+/* At the end of the page it lights up, and says what one more scroll does (Page.jsx, `onward`). */
+.trv-pg__on a.next::after { content: 'Scroll on'; position: absolute; right: 20px; bottom: 16px; padding: 4px 12px 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); font: 500 13px/1.4 var(--text); opacity: 0; transform: translateY(-7px); transition: opacity 0.2s, transform 0.36s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.trv-pg__on a.next.ready { background: var(--brand); color: #fff; transform: translateY(-4px); box-shadow: 0 14px 30px rgba(49, 46, 129, 0.22); }
+.trv-pg__on a.next.ready::after { opacity: 1; transform: none; }
+@media (pointer: coarse) { .trv-pg__on a.next::after { content: 'Swipe on'; } }
+@media (prefers-reduced-motion: reduce) { .trv-pg__on a.next, .trv-pg__on a.next::after { transition: none; } }
 .trv-pg__on a:hover { text-decoration: underline; }
 /* With the picture of where it leads: the story goes on there. */
 .trv-pg__on a.seen { display: grid; grid-template-columns: clamp(96px, 13vw, 150px) minmax(0, 1fr); column-gap: 16px; align-content: center; padding: 12px 20px 12px 12px; }

@@ -1,66 +1,127 @@
 /**
- * beats.js — a walk goes from stop to stop, and comes to rest at one (the owner, 2026-12-28: "The scrollytells should scroll snap").
+ * beats.js — a scrollytell goes from stop to stop, and comes to rest at one (the owner, 2026-12-28: "The scrollytells should scroll snap").
  *
- * The browser's own snapping goes to whatever is nearest, so one tick of a mouse wheel sprang back to where one was. This one goes on in the direction one was going:
- * a small push is enough for the next. It waits until the hand is off and the text has stopped, and never takes over:
+ * First it let the browser scroll, waited until that was over, and then went where it should have gone: "There's a hesitant first twitch before it moves in at delay" (the owner, the same day). So here
+ * a turn of the wheel, a flick or a key is not a distance but a question, on or back, and the one movement that answers it begins at once. (What is one gesture and what only its tail: travelling/gesture.js.)
  *
- * - who scrolls again while it moves, has it back at once;
- * - a stop that is longer than the window is first read to its end;
- * - before the first and after the last it only helps whoever is nearly there; the rest of the page scrolls as ever;
- * - it only follows a hand (wheel, finger, key, the bar at the side), not what the page does itself: a link to a part goes to that part;
+ * - a stop that is longer than the window is first read to its end, as any text;
+ * - before the first and after the last the page scrolls as ever; whoever comes near is taken in;
+ * - under a finger the text goes with the finger, and goes on from there when it lets go;
+ * - the bar at the side is left alone until it is let go; a link to a part goes to that part;
  * - who asked for less motion gets none of this.
  *
- *   const stops = beats(root, { rests: () => [{ y, long }] })      rests: in px of the text, where each comes to rest and how much further it can be read there
- *   stops()                                                        no more
+ *   const stops = beats(root, { rests, goes })
+ *     rests: () => [{ y, long }]     in px of the text: where each comes to rest, and how much further it can be read there
+ *     goes: (n) => …                 it sets off for the n-th
+ *   stops()                          no more
  */
-const [QUIET, PUSH, NEAR, TAKES] = [130, 0.05, 0.3, 520]; // ms without movement; how far is a push, and how near is nearly there (of what shows of the text); ms
-const ease = (k) => 1 - (1 - k) ** 3.4;
+import { WHEEL, stepper } from '../../travelling/gesture.js';
 
-export function beats(root, { rests }) {
+const [NEAR, TAKES, READS, DRAG, QUIET] = [0.3, 680, 260, 24, 130]; // how near is nearly there (of what shows of the text); ms for a step, and to the end of what one reads; px a finger has to go; ms without movement
+const ease = (k) => 1 - (1 - k ** 1.5) ** 4;
+const KEYS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
+
+export function beats(root, { rests, goes = () => {} }) {
   if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
-  let [hand, held, from, last, timer, frame, going] = [false, false, root.scrollTop, root.scrollTop, 0, 0, false];
-  const stop = () => { cancelAnimationFrame(frame); going = false; };
-  const goes = (to) => {
+  let [frame, going, timer] = [0, null, 0]; // `going`: to which one
+  const stop = () => { cancelAnimationFrame(frame); going = null; root.style.overflowY = ''; };
+  const moves = (to, takes) => {
+    cancelAnimationFrame(frame);
     const [y, t0] = [root.scrollTop, performance.now()];
-    going = true;
     const step = (now) => {
-      const k = Math.min(1, Math.max(0, (now - t0) / TAKES));
+      const k = Math.min(1, Math.max(0, (now - t0) / takes));
       root.scrollTop = y + (to - y) * ease(k);
       if (k < 1) frame = requestAnimationFrame(step);
-      else { going = false; hand = false; from = last = root.scrollTop; }
+      else stop();
     };
     frame = requestAnimationFrame(step);
   };
-  const settles = () => {
-    if (held || going || !hand) return;
-    const y = root.scrollTop;
-    const way = Math.sign(y - from);
-    const moved = Math.abs(y - from);
-    hand = false;
-    from = y;
-    const all = rests();
-    const high = root.clientHeight;
-    if (!way || !all.length) return;
-    const [first, end] = [all[0], all[all.length - 1]];
-    // Outside of it: only who is nearly there, and coming.
-    if (y < first.y) { if (way > 0 && first.y - y < NEAR * high) goes(first.y); return; }
-    if (y > end.y) { if (way < 0 && y - end.y - end.long < NEAR * high && y > end.y + end.long) goes(end.y + end.long); return; }
-    const n = all.findLastIndex((it) => it.y <= y + 1);
-    const [here, next] = [all[n], all[n + 1]];
-    if (Math.abs(y - here.y) < 2 || !next) return;
-    // Still reading this one.
-    if (y < here.y + here.long) return;
-    const push = Math.min(PUSH * high, 0.3 * (next.y - here.y));
-    if (way > 0) goes(y - here.y - here.long >= push || moved >= push ? next.y : here.y + here.long);
-    else goes(next.y - y >= push || moved >= push ? here.y + here.long : next.y);
+  /** Where one gets from `y`, that way: { n, y }; `reads`: within a long one, so far as it goes; null: that is no business of ours. */
+  const next = (all, y, way, by = 0) => {
+    if (!all.length) return null;
+    const near = NEAR * root.clientHeight;
+    const ends = (n) => all[n].y + all[n].long;
+    const last = all.length - 1;
+    if (y < all[0].y - 2) return way > 0 && y + by > all[0].y - near ? { n: 0, y: all[0].y } : null;
+    if (y > ends(last) + 2) return way < 0 && y + by < ends(last) + near ? { n: last, y: ends(last) } : null;
+    const n = all.findLastIndex((it) => it.y <= y + 2);
+    if (way > 0) {
+      if (y < ends(n) - 2) return { n, y: ends(n), reads: true };
+      return n < last ? { n: n + 1, y: all[n + 1].y } : null;
+    }
+    if (y > ends(n) + 2) return { n, y: ends(n) };
+    if (y > all[n].y + 2) return { n, y: all[n].y, reads: true };
+    return n ? { n: n - 1, y: ends(n - 1) } : null;
   };
-  const waits = () => { clearTimeout(timer); timer = setTimeout(settles, QUIET); };
-  const onHand = () => { if (going) { stop(); from = root.scrollTop; } if (!hand) from = root.scrollTop; hand = true; };
-  const onKey = (event) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(event.key)) onHand(); };
-  const onDown = (event) => { held = true; if (going) stop(); if (event.type === 'touchstart' || event.offsetX > root.clientWidth) onHand(); };
-  const onUp = () => { held = false; waits(); };
-  const onScroll = () => { if (going) return; last = root.scrollTop; waits(); };
-  const on = [[root, 'wheel', onHand], [root, 'touchstart', onDown], [root, 'touchend', onUp], [root, 'touchcancel', onUp], [root, 'mousedown', onDown], [window, 'mouseup', onUp], [root, 'keydown', onKey], [root, 'scroll', onScroll]];
-  on.forEach(([el, name, f]) => el.addEventListener(name, f, { passive: true }));
+  const go = ({ n, y }) => { going = n; goes(n); moves(y, TAKES); };
+  /** On or back, also while it is on its way: then from where it goes. False: the page scrolls. */
+  const asks = (way, by) => {
+    const all = rests();
+    const from = going === null ? root.scrollTop : all[going].y + (way > 0 ? all[going].long : 0);
+    const to = next(all, from, way, by);
+    if (!to) return false;
+    if (to.reads && going === null) {
+      // As any text; but it doesn't run on over the end.
+      if (Math.abs(to.y - root.scrollTop) > Math.abs(by) + 40) return false;
+      moves(to.y, READS);
+      return true;
+    }
+    go(to);
+    return true;
+  };
+
+  // ── the wheel ──
+  const feed = stepper();
+  let [last, ours, scrolls] = [-Infinity, false, false]; // when it last turned; whether this gesture has had its answer; whether it is scrolling the page
+  const onWheel = (event) => {
+    if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    const by = event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? root.clientHeight : 1);
+    if (event.timeStamp - last > WHEEL.gap) [ours, scrolls] = [false, false];
+    last = event.timeStamp;
+    const due = feed(event.timeStamp, 0, by);
+    if (ours && !due) { event.preventDefault(); return; } // the tail of what has been answered
+    if (!due && !scrolls) {
+      // Not enough yet to know. (Where there will be something to answer it waits; elsewhere the page scrolls.)
+      const to = going === null ? next(rests(), root.scrollTop, Math.sign(by), by) : {};
+      if (to && !to.reads) event.preventDefault();
+      return;
+    }
+    if (asks(Math.sign(by), by)) { event.preventDefault(); [ours, scrolls] = [true, false]; } else [ours, scrolls] = [false, true];
+  };
+
+  // ── the keys ──
+  const onKey = (event) => {
+    const way = event.key === ' ' ? (event.shiftKey ? -1 : 1) : KEYS[event.key];
+    if (!way || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, button, summary, [role="button"]')) return;
+    if (event.repeat && going !== null) { event.preventDefault(); return; }
+    if (asks(way, way * (event.key.startsWith('Arrow') ? 40 : 0.9 * root.clientHeight))) event.preventDefault();
+  };
+
+  // ── a finger, and the bar at the side ──
+  let from = null;
+  const onDown = (event) => {
+    if (event.type === 'mousedown' && event.offsetX <= root.clientWidth) return;
+    stop();
+    clearTimeout(timer);
+    from = root.scrollTop;
+  };
+  const lets = (now) => {
+    if (from === null) return;
+    const [y, by] = [root.scrollTop, root.scrollTop - from];
+    from = null;
+    const way = Math.sign(by);
+    const all = rests();
+    if (!way || !all.length || Math.abs(by) < 2) return;
+    // Not far enough: back to where it was.
+    const small = Math.abs(by) < DRAG;
+    const to = next(all, y, small ? -way : way);
+    if (!to || to.reads) return;
+    if (now) root.style.overflowY = 'hidden'; // (or the page glides on under it by itself)
+    go(to);
+  };
+  const onUp = (event) => { if (event.type !== 'mouseup') { if (!event.touches?.length) lets(true); } else if (from !== null) timer = setTimeout(lets, QUIET); };
+
+  const on = [[root, 'wheel', onWheel, false], [root, 'keydown', onKey, false], [root, 'touchstart', onDown], [root, 'touchend', onUp], [root, 'touchcancel', onUp], [root, 'mousedown', onDown], [window, 'mouseup', onUp]];
+  on.forEach(([el, name, f, passive = true]) => el.addEventListener(name, f, { passive }));
   return () => { stop(); clearTimeout(timer); on.forEach(([el, name, f]) => el.removeEventListener(name, f)); };
 }
