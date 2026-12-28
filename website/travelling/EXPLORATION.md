@@ -577,6 +577,13 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 359. Who is on film, checked (2026-12-28)
+
+Your rule for the cast (mostly white, a few not, never the janitor) held because somebody had looked. Now `scripts/travelling-cast.mjs` looks, in build.sh: it makes everybody who walks the
+corridor, as the film does, and fails when any of their colours stays pale (that was the children's ghoulish skin), when somebody has no skin, when nobody or more than one in five isn't white, and
+when it is the janitor or whoever runs after the balloon. Now: 16 people, 2 not white (one of two who confer, and a visitor). Tried on three things broken on purpose; it found each.
+Learned: the passers can be made without a browser, colours and all, so a check on what they are made of takes a second. Not covered: the crew at the table in `recorded` and `headcam`; those are by hand.
+
 ### 358. What if … (2026-12-28)
 
 The owner on the calendar: "he should start negotiating with the Jira board as an idle. so he starts moving other people's schedules and they start objecting, shaking their head, various permutations that almost work but don't work out. Not that

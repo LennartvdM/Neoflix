@@ -35,6 +35,8 @@ node scripts/travelling-leads.mjs
 node scripts/travelling-gestures.mjs
 # Whoever walks the hospital's corridors walks round everyone in them
 node scripts/travelling-corridors.mjs
+# They have real colours on film, all of them, and the cast is as it is in Leiden
+node scripts/travelling-cast.mjs
 # And whether a machine that cannot keep up gives up the right things
 node scripts/travelling-pace.mjs
 # And that it holds on to nothing: what lies on the graphics card, slide after slide.
