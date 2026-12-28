@@ -923,8 +923,8 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'On your own ward',
-      text: 'If your debriefings go well, there’s no need to change them. You could find out what they leave open, though. The next time, ask everybody how long one thing took, such as the time until the tube was in, before anybody looks it up. Then see what the monitor or the notes say.\n\nIf that’s close together, you may not need a recording for it. If it’s far apart, or nobody can look it up, that would be [a good first thing to record](/questions/how-to-begin). This is our own suggestion. Keep it to the time something took, so that nobody has to feel they were wrong.',
-      from: ['Weimar 2025'],
+      text: 'If your debriefings go well, there’s no need to change them. You could find out what they leave open, though. The next time, ask everybody how long one thing took, such as the time until the tube was in, before anybody looks it up. Then see whether it can be looked up anywhere, on the monitor for example. The time in the notes was written down by somebody who was busy too, so that may be off as well.\n\nIf the answers are close together, you may not need a recording for it. If they’re far apart, and it can’t be looked up either, that would be [a good first thing to record](/questions/how-to-begin). This is our own suggestion. Keep it to the time something took, so that nobody has to feel they were wrong.',
+      from: ['Weimar 2025', 'Olson 2022'],
     },
   ],
   'like-ours': [

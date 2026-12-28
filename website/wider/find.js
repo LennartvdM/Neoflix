@@ -27,7 +27,7 @@ const ABOUT = {
 /** The same for one part of a page or a sheet: `page|part`, or the sheet's name. */
 const PART_ABOUT = {
   'a-mistake|If it ended badly': 'death died dying outcome emotional distress upsetting grief stress support', 'how-to-begin|If you’re the only one so far': 'alone nobody colleagues resistance reluctant enthusiasm against interested', 'elsewhere|A protocol that was acted out first': 'simulation simulate simulated rehearse practise without patient mannequin', 'elsewhere|If your patient can speak for themselves': 'adult patients consent operation surgery operating room theatre', 'elsewhere|In your own department': 'simulation practise without patient another other department ward specialty',
-  'we-debrief|What people remember afterwards': 'tunnel vision memory recall stress', 'other-uses|On your own ward': 'new colleagues newcomers introduction students', 'like-ours|If you write to one of them': 'contact email address ask visit',
+  'we-debrief|What people remember afterwards': 'tunnel vision memory recall stress', 'we-debrief|Even with a stopwatch': 'documentation charting notes accurate times duration', 'other-uses|On your own ward': 'new colleagues newcomers introduction students', 'like-ours|If you write to one of them': 'contact email address ask visit',
   'like-ours|Which one looks like yours?': 'hospital like mine small choose', proposal: 'manager management convince', 'two-units|On your own ward': 'another hospital compare guidelines',
 };
 const flat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
