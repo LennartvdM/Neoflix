@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import { edge, real } from '../../travelling/film/palette.js';
-import { Child } from './child';
+import { Child, Recorded } from './child';
 import { Head, Person, TONES } from './people';
 
 export const LINE = '#8b9ac2';
@@ -216,7 +216,28 @@ const Presented = () => (
   </Scene>
 );
 
+/** Watching it before anybody else does, and not alone: a hand on a shoulder (Who sees it first?). */
+const Beforehand = () => (
+  <Scene>
+    <g transform="translate(110 62)"><rect x="-76" y="-44" width="152" height="88" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" /><Recorded /></g>
+    <Shade x={84} /><Shade x={146} />
+    <Person x={84} y={FLOOR} k={1.25} as="doctor" turned /><Person x={146} y={FLOOR} k={1.25} as="guide" turned hands={[[22.4, -18.7]]} />
+    <g className="nfg-a-up"><path d="M133 176 Q122 160 104 168" fill="none" stroke={TONES.guide.line} strokeWidth="9" strokeLinecap="round" /><path d="M133 176 Q122 160 104 168" fill="none" stroke={TONES.guide.body} strokeWidth="6" strokeLinecap="round" /><Hand x={101} y={169} as="guide" /></g>
+  </Scene>
+);
+/** Wanting to look something up, and it has been deleted (How long do you keep it?). */
+const Deleted = () => (
+  <Scene>
+    <rect x="84" y="34" width="122" height="76" rx="8" fill="none" stroke="#aebbdb" strokeWidth="2" strokeDasharray="6 7" strokeLinecap="round" /><path d="M136 56 L160 72 L136 88 Z" fill="#dfe6f4" />
+    <path d="M145 114 v14 M122 132 h46" stroke="#c3cfe8" strokeWidth="5" strokeLinecap="round" />
+    <path d="M96 150 H212 M108 150 V200 M202 150 V200" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
+    <Shade x={54} /><Person x={54} y={FLOOR} k={1.35} as="guide" look={0.85} hands={[[-22.4, -18.7]]} />
+    <g className="nfg-a-up"><circle cx="100" cy="126" r="13" fill="#eaf4fb" stroke={LINE} strokeWidth="4" /><path d="M91 136 L82 148" stroke={LINE} strokeWidth="6" strokeLinecap="round" /></g><Hand x={82} y={149} as="guide" />
+  </Scene>
+);
+
 export const SCENES = {
+  beforehand: Beforehand, deleted: Deleted,
   presented: Presented,
   known: Known,
   watch: Watch,

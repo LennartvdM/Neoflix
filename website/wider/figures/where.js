@@ -48,6 +48,7 @@ export const WHERE = {
     'What holds other units back': { figure: 'holds-back', how: 'instead', whole: true, high: 440, holds: ['Of the 95 who were asked, 52 answered. Eight use video review, and these are the nine who would like to but can’t.', 'Of the 44 that don’t'] },
   },
   'kept-for': {
+    'The team in Leiden, on what deleting costs (VR is video review)': beside('deleted'),
     'To arrange with IT': { figure: 'road', how: 'instead', whole: true, high: 280, holds: ['encrypted and over the hospital’s network, so not on a USB stick', 'whether you can see afterwards who did', 'A backup, and what happens to that when the recording is deleted.', 'Fixed names for the files', 'Who deletes, and when.'] },
     'How long, where, and for whom': { figure: 'how-long', how: 'instead', words: 'All of it in a table, with where it’s kept and who can open it', high: 2800, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
   },
@@ -55,6 +56,7 @@ export const WHERE = {
     'From the recording to the session': { figure: 'first-look', how: 'instead', words: 'The five steps in short', high: 2800, holds: ['About fifteen minutes altogether, for a session of half an hour.'] },
     'Ruben looks back': talk(520),
     'Three more questions, and why': { figure: 'asks', how: 'instead', whole: true, high: 260 },
+    'The team in Leiden': beside('beforehand'),
     'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 860, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
   },
   'the-family-sees-it': {
