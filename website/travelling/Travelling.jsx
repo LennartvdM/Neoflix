@@ -1914,7 +1914,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onAside, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
+          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onUnit: moveTo, onAside, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
         </Suspense>
       ) : null}
     </div>

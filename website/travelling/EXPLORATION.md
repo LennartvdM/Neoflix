@@ -351,6 +351,12 @@ drops again, with one small bounce; whoever stands there looks round at it (`bli
 Expected: in "Who is in the room?" (and "Who sees it first?" where there are rows) nobody noticed the pointer: an audience is drawn all at once (`crowd`, `seat.js`) and has nobody in it that `notice.js` knows. **Built:** the audience says where its heads are, and whoever is pointed at raises a hand;
 the three beside them look round. **Seen first:** a hand without an arm, among twenty heads, is a dot on somebody else's cap. So they have something to ask as well, over their head, and a hand beside it. That reads at once, and it says what the scene says: in that room anybody may ask. **Kept.**
 
+### 318. A unit's name brings that unit on above the text (2026-12-28)
+
+I read a long page from top to bottom ("Who is in the room?", 5000 px). It reads well, but below the first screen the text and the film above it had nothing to do with each other any more, and a unit's name on its card shut the page. **Built** (`UnitName`, `Playing` in `Page.jsx`): on the page of one of the eight a unit's name shows that unit in the film, above or beside
+the text, and one stays where one was reading. The one that is on is a full pill, and leads into the film itself. The same names at the head of a table's row do it too (only where the row is about that unit as it is now: "Leiden, in 2018" isn't). So four short answers are four rooms to look into, without leaving the page. **Kept.** `travelling-pages.mjs` clicks one.
+Not done: letting the film go along by itself while one scrolls past a unit. Something moving that one didn't ask for, beside a text one is reading, is a distraction.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.

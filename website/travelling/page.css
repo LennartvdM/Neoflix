@@ -163,8 +163,15 @@
 .trv-pg__units > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .trv-pg__units article { display: grid; align-content: start; gap: 6px; padding: 14px 14px 16px; border-radius: 16px; background: #fff; font-size: 15px; line-height: 1.45; }
 .trv-pg__units article.open { background: rgba(255, 255, 255, 0.5); }
-.trv-pg__units article button { justify-self: start; border: 0; background: none; padding: 0; font: 600 12px/1.3 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
-.trv-pg__units article button:hover { text-decoration: underline; }
+/* A unit's name brings that unit on in the film: a small triangle, and a full pill for the one that is on. */
+.trv-pg__unit { display: inline-flex; align-items: baseline; gap: 7px; margin: -5px -10px; border: 0; border-radius: 99px; padding: 5px 10px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background 0.18s, color 0.18s; }
+.trv-pg__unit::before { content: ''; flex: none; align-self: center; width: 7px; height: 9px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); opacity: 0.55; }
+.trv-pg__unit:hover { background: rgba(28, 28, 110, 0.08); }
+.trv-pg__unit:hover::before { opacity: 1; }
+.trv-pg__unit[aria-pressed='true'] { background: var(--brand); color: #fff; }
+.trv-pg__unit[aria-pressed='true']::before { width: 7px; height: 7px; border-radius: 50%; clip-path: none; opacity: 1; }
+.trv-pg__units .trv-pg__unit { justify-self: start; font: 600 12px/1.3 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+.trv-pg__units .trv-pg__unit[aria-pressed='true'] { color: #fff; }
 .trv-pg__units article b { font-weight: 600; color: var(--brand); }
 .trv-pg__units article { font-size: 16px; }
 .trv-pg__units .trv-pg__small { margin-top: 10px; }
@@ -402,6 +409,8 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__units article, .trv-pg__table tr, .trv-pg__steps li, .trv-pg__list li, .trv-pg__number, .trv-pg__passage, .trv-pg__draw, .trv-pg__drawn, .trv-pg__clips figure,
   .trv-pg__moments li, .trv-pg__said-there, .trv-pg__history, .trv-pg__text, .trv-pg__sheet > div > div, .trv-pg__aside { break-inside: avoid; }
   .trv-pg__clips video::-webkit-media-controls { display: none !important; }
+  .trv-pg .trv-pg__unit { margin: 0; padding: 0; background: none; color: inherit; }
+  .trv-pg__unit::before { display: none; }
   /* (one thing of the page by itself: Page.jsx, printOnly) */
   .trv-pg[data-prints] .trv-pg__read > :not(.trv-pg__main), .trv-pg[data-prints] .trv-pg__main > :not(.prints) { display: none; }
   .trv-pg[data-prints] .trv-pg__read > .trv-pg__printed { display: block; }

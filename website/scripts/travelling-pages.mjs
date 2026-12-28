@@ -72,6 +72,12 @@ const inWindow = async (name, viewport, phone) => {
   await page.waitForTimeout(600);
   if (await page.$('.trv-pg h1')) fault('the wall', 'Back from the contents does not shut it');
   // The name is that door everywhere: in the way in's bar and in the questions' bar.
+  // A unit's name brings that unit on in the film, and the page stays where it was.
+  await page.goto(`${base}/questions/the-room/`);
+  const vienna = page.locator('.trv-pg__units button', { hasText: 'Vienna' });
+  await vienna.click();
+  if (!(await page.waitForSelector('.trv-pg__units button[aria-pressed=true]:has-text("Vienna")', { timeout: 4000 }).catch(() => null))) fault('the-room', 'Vienna doesn\u2019t come on in the film');
+  if (!page.url().includes('/questions/the-room')) fault('the-room', `a unit\u2019s name leads away: ${page.url()}`);
   for (const [where, at, name] of [['a story place', '/travelling/?s=3', '.trv-wayin__brand'], ['a question', '/travelling/?q=the-room&unit=leiden', '.trv-console__brand button']]) {
     await page.goto(base + at);
     await page.click(name, { timeout: 60000 }).catch(() => fault(where, 'the name cannot be pressed'));
