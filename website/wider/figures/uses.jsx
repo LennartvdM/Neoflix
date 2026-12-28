@@ -16,7 +16,7 @@ export const USES = {
   Vienna: [1, 0, 0, 1, 1],
   'Philadelphia, University hospital': [1, 1, 1, 1, 1],
   'Philadelphia, Children’s Hospital': [1, 1, 1, 1, 0],
-  Melbourne: [0, 1, 1, 1, 0],
+  Melbourne: [1, 1, 1, 1, 0],
 };
 export function Uses({ part, line }) {
   return (

@@ -407,8 +407,9 @@
   .nfg-walk__picture > div > svg:not(.nfg-walk__beyond) { position: relative; }
   .nfg-walk .nfg-room > .card { fill: none; }
   .nfg-walk .nfg-room > .floor { x: -700px; width: 1300px; }
-  /* (The heading stands right beside it.) */
-  .nfg-walk .nfg-room :is(.title, .nfg-soft.title) { display: none; }
+  .nfg-walk .nfg-room > .title { text-anchor: end; transform: translateX(520px); }
+  /* (`said`: the heading right beside it says the same. Others say more, "in percent", and stay.) */
+  .nfg-walk .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
   .nfg-peek { display: none; }
   .nfg-near { display: inline; }
   .nfg-walk .nfg-who.gone { --cap: #a9bbee; --body: #a3b4ea; --line: #8b9fdc; opacity: calc(4 - var(--k)); transform: translate(calc(-78px - var(--k) * 92px), 372px) scale(1.75) !important; }
@@ -646,3 +647,15 @@
 .nfg-filmed .nfg-who.doctor { --cap: var(--doctor); --body: var(--doctor); --line: var(--doctor-line); } .nfg-filmed .nfg-who.doctor :is(.face, .hand) { fill: var(--doctor-skin); }
 .nfg-filmed .nfg-who.nurse { --cap: var(--nurse); --body: var(--nurse); --line: var(--nurse-line); } .nfg-filmed .nfg-who.nurse :is(.face, .hand) { fill: var(--nurse-skin); }
 .nfg-filmed .nfg-who.other { --cap: var(--other); --body: var(--other); --line: var(--other-line); } .nfg-filmed .nfg-who.other :is(.face, .hand) { fill: var(--other-skin); }
+
+/* What a recording doesn't have (gaps.jsx). */
+.nfg :is(.nfg-missed-of, .nfg-sound-of) { list-style: none; margin: 0; padding: 0; display: grid; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li { padding: 0; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li::before { content: none; }
+:is(.nfg-missed-of, .nfg-sound-of) h3 { font: 500 18px/1.25 var(--display); color: var(--brand); } :is(.nfg-missed-of, .nfg-sound-of) p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink); }
+.nfg-missed-of { gap: 38px; } .nfg-missed-of li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 0 34px; align-items: start; break-inside: avoid; } .nfg-missed-of li > svg { width: 100%; height: auto; }
+.nfg-missed-of .frame { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-missed-of .none .frame { fill: none; stroke: #aebbdb; stroke-dasharray: 5 6; stroke-linecap: round; }
+.nfg-sound-of { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } .nfg-sound-of li > svg { display: block; width: 100%; height: auto; } .nfg-sound-of li > svg:first-child { width: 78%; }
+.nfg-sound-of :is(h3, p) { padding-right: 24px; } .nfg-sound-of .line { margin: 16px 0 14px; }
+.nfg-sound-of .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; }
+.nfg-sound-of .noise { fill: #c3cfe8; } .nfg-sound-of .doctor { fill: #5f76e6; } .nfg-sound-of .nurse { fill: #1f9298; } .nfg-sound-of .noisy :is(.doctor, .nurse) { opacity: 0.28; }
+@container (max-width: 640px) { .nfg-missed-of li { grid-template-columns: minmax(0, 1fr); gap: 12px; } .nfg-sound-of { grid-template-columns: minmax(0, 1fr); gap: 34px; } .nfg-sound-of li > svg:first-child { width: 160px; } }
+@media screen and (prefers-reduced-motion: no-preference) { .nfg-sound-of .line rect { transform: scaleY(0.12); transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--n) * 14ms); } .in .nfg-sound-of .line rect { transform: none; } .nfg-sound-of .clear .line rect { transition-delay: calc(700ms + var(--n) * 14ms); } .nfg-sound-of .noisy .line rect { transition-delay: calc(300ms + var(--n) * 14ms); } }

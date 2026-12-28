@@ -37,7 +37,7 @@ function Day({ at: n, lit }) {
     <Room title={now.title}>
       {/* In the room itself, on this side of the camera. */}
       <Near on={n === 1}><Others them={[['nurse', -236, 470, 2.6], ['doctor', -96, 500, 2.9]]} /></Near>
-      <Near on={n === 4}><g opacity="0.5"><Rack x={-276} y={236} k={1.5} /><Rack x={-94} y={236} k={1.5} /></g></Near>
+      <Near on={n === 4}><g opacity="0.7"><Rack x={-276} y={396} k={1.5} /><Rack x={-94} y={396} k={1.5} /></g></Near>
       <clipPath id={clip}><rect x="40" y="62" width="480" height="264" rx="12" /></clipPath>
       <Set on={now.phone}><path d="M280 214 L256 330 M280 214 L304 330 M280 214 V318" className="leg" /></Set>
       <g data-is={now.phone ? 'phone' : 'camera'} className={`nfg-has nfg-sees${lit === 'camera' || lit === 'phone' ? ' lit' : ''}`}>

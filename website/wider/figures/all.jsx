@@ -5,6 +5,7 @@ import { AskedThrice } from './asked';
 import { Begins } from './begins';
 import { Comes } from './comes';
 import { Compare } from './compare';
+import { Missed, Sound } from './gaps';
 import { Discomfort, Nine } from './consent';
 import { Attempt, Cords, Pemba, Stopped } from './counts';
 import { Decides } from './decides';
@@ -21,7 +22,7 @@ import { Road } from './road';
 import { Recorded } from './recorded';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
-import { Acted, Alike, Beyond, Curtain, Narrow, Shared } from './sides';
+import { Acted, Alike, Beyond, Curtain, Narrow, Shared, Speaks } from './sides';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
@@ -70,6 +71,7 @@ export default {
   looking: Looking,
   mark: Mark,
   melbourne: Melbourne,
+  missed: Missed,
   mistake: Mistake,
   moved: Moved,
   narrow: Narrow,
@@ -81,7 +83,9 @@ export default {
   'ran-into': RanInto,
   road: Road,
   recorded: Recorded,
+  sound: Sound,
   shared: Shared,
+  speaks: Speaks,
   stopped: Stopped,
   studies: Studies,
   takes: Takes,

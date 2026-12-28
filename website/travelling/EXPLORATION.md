@@ -543,6 +543,26 @@ gone, thirteen small corrections against the papers. The performance session has
 Also: on a phone the light behind the title in the strip goes no further than the words (it made the people beside them pale). Merged: the softer highlighter, drawings out of focus behind their own
 labels, `other-uses` and `like-ours` retold. New: a session for footage in warm, real colours (`film/FOOTAGE.md`).
 
+### 344. An ear for who has hair, in the film too (2026-12-28)
+
+The owner, of the drawings on the pages: "Maybe a small round ident in the headpiece for the characters that have hair, to suggest ears and differentiate them from caps which also separates them from
+medical personnel". The drawings had it, the film didn't, and they stand above each other in one window. Three tries: a round piece in the colour of the face in the middle of the side (looked like
+headphones), a notch cut out of the hair itself (got a corner at the back), and the round piece at the hairline, so that it opens into the face. The last one stayed.
+
+Seen on the way: the hairline was ragged from close by, because it was two coarse balls cutting through each other. The hair is now one shape whose edge is worked out (`hairGeometry`, kit.js), with
+fewer triangles than before (it stops where the head begins). The passers in the corridors have it too. The opening doesn't change: nobody in it has hair.
+
+### 345. The eight question pages held against their sources (2026-12-28)
+
+A fresh reader held the seven question pages and the-room against the papers, the toolbox and the units' own pages, as the wider site's session had done with its thirteen. Thirteen differences, none in a
+study's result; corrected. They were all of one kind: something said a little rounder or wider than the source has it. The largest: Melbourne does film the whole room; its eight mixed sessions
+were junior doctors with consultants among others, not doctors with nurses; the reason why Leiden recorded what it did was ours; "much of it follows from whether people can be recognised" holds for Leiden only.
+Drawings can say something wrong as well: 80 blue heads made 80 doctors of "80 of 125", and 52 filled weeks a number of Vienna's "weekly".
+
+Not checked, since we don't have them here: Weimar 2025, den Boer 2021, Hill 2026, Murray 2025, Dainty 2021. The pages don't contradict themselves about them. Hill 2026 is worth a look in the paper: nine
+hospitals on one page, eight programmes on another.
+The film sweeps ran again for the first time since the new outlines: 336 places, all good.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
