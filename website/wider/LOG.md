@@ -30,6 +30,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 91 · Outside neonatology, with something to read
+
+The page was a table of six studies at one line each. **Expected:** two or three of them told, and a reader from another department recognises something. **Kept:** an open intensive care ward, a protocol that was acted out
+six times before it was good, and a study in which the recording made no clear difference; then the table; then a first step without a patient on it (act something out, and record that).
+
+- **Corrected:** the table said Hor's study *redesigned* the ward. Its own summary says the staff had been making temporary quiet places themselves, and saw that on the recordings. The review in between had made it shorter.
+- I had put a guess of my own under the study that found nothing. What its authors say about it is better, and is there now.
+- Three new sources: Hor 2014 and Wyer 2024 (summaries only), Wyer 2021 (in full).
+
 ### 90 · We already debrief, and what it leaves open
 
 The page was a table and four short steps, for a reader who already does something good. **Expected:** it reads better when it begins with people, and says early that the debriefing stays. **Kept:** what 22 doctors and nurses in

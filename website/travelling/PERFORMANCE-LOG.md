@@ -11,6 +11,20 @@ say much about filling in, too little about triangles, and nothing about how a p
 - Beside a page the small film is drawn 20 times a second on a phone while one reads. Is that calm, or choppy? (round 23)
 - On the slide with the four units: do the hands on the small screens stutter? They are drawn five times a second there, to save time (round 5).
 
+## 27 · One line, and the opening with it (2026-12-28)
+
+**From the owner,** through the story's session: "now the outlines appear to have their own thin black stroke on the inner and outer side". That session has the finer line (`cel.js`) leave the outlines alone. **Expected:** up to five looks more, only
+at a point where there is such a line: nothing to speak of.
+
+| ms a frame, in software, twice each | before | now |
+| --- | --- | --- |
+| `packet` | 125, 125 | 136, 117 |
+| `units` | 191, 185 | 181, 175 |
+| `fork` | 151, 139 | 137, 145 |
+| `moment` | 135, 115 | 115, 114 |
+
+**The opening** was 2.01% other than the film by it on a phone, 0.36% wide. Baked again: 0.18 and 0.05%, and a little smaller (868 and 1635 kB: thin dark lines are dear). **Compared,** enlarged, at 2.8, 1 and 2 points to a px: one line, no dark ones beside it.
+
 ## 26 · 297 heads (2026-12-28)
 
 **From the story's session:** "What people said afterwards" on `the-room` moves 297 heads in one drawing: does it stutter on a slow phone? (Processor four times slower, the film's own drawing left out, 2.6 s from each stop; two runs.)
