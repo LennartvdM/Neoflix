@@ -30,6 +30,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 98 · What a picture counts stands at what is counted
+
+The text of a walk stands in the picture now (the story's session), so heading and picture title were in sight together and said the same. The illustration session took the titles out where the text stands beside the picture; above the
+text, on a narrow window, they are still there, and there they now say when, where or what (“Every other week”), or nothing. **Found by looking:** without a title the bars and dots no longer said what they counted ("before: 63").
+**Kept:** percent, hours and "120 points in nine months" stand with the bars and dots themselves.
+
 ### 97 · Six small scenes beside the stories
 
 With words and drawings in one overview it showed at once: "Outside neonatology" and "Can two units watch together?" were long white cards with an empty third of the page beside them. **Kept:** six scenes in `figures/sides.jsx`, in the
