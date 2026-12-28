@@ -474,6 +474,17 @@ Merged from the wider site: being-recorded and what-it-costs (bfc8ad8); they wer
 The request goes for my own page as well, so I read "Who is in the room?" whole. Two walks stood back to back, and after them came a third crowd of heads (101 of 125) for one fact. Now "What had to be adjusted" stands between the
 walks, as a rest, and it introduces the nine months that the second one speaks of; the 101 is a sentence in that walk. "So the form changed" became "So the sessions changed", since forms are what people fill in, a little further on.
 
+### 336. The page's name in the story box, and "Back to the film" at the head of the index
+
+The owner (2026-12-28): once the page's title scrolls away it "takes the place of" the film's words in the story box, "the user never loses sight of what page they're on", and those duck away until one is back at the top. The name comes
+up from below, the way it was going; the words go up and away before it; at the top it is the other way round. It happens as the last line of the title goes into the fade (`NAME_GOES`). Pointing at a mark of the story still says that place.
+In a column and on a phone too, where the bar has no room for the page's name.
+And: "it's better if the back to film is part of the sidebar that moves to the top … a nice comfortable strut against the top". It is the head of what comes loose now (`Loose`), so the dodge with its overshoot is gone, and with it the
+room it took. The contents, a phone, and a film beside the text have no such column; there it stays in the bar.
+
+**A merge that git calls clean can still be broken.** With a09f856 one import in `figures/all.jsx` was gone. The build passed, `figures-check` passed, and not one figure came on any page, since the door swallows the error. I only noticed because
+I photographed the walks at phone size. `figures-check` now fails when a figure's name isn't imported. It was never in the preview.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
