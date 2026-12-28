@@ -6,7 +6,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
-- **Thirteen questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
+- **Twelve questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
@@ -30,6 +30,19 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ## Rounds
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
+
+### 70 · What we said nobody knew
+
+Expected: perhaps one of the open points had been answered since. Looked outside our own papers for the first time since round 58, and five had. **Kept**, on ten pages:
+
+- Melbourne (Monash) published its sessions and interviews with 22 of its staff (Weimar 2025, open access, read in full), and a study of coaching (Ni 2025, a conference abstract).
+- What holds neonatal units in the United States back, and how many do it (Hill 2026, open access, read in full).
+- Why trauma centres stopped (Ellis 1999), what courts have said about trauma video review (Succar 2024), and how it was for 25 parents in Leiden (den Boer 2021): only the
+  summaries could be read, and each place says so.
+- Question 6 for Veerle (how many parents) has its answer; the list is twelve now.
+- Two of my first sentences said more than the source: "mostly" for 33 and 24 percent, and a line about distressed parents that stood in a search engine's summary and not in anything I
+  could open. Out. A search summary is no source.
+- **Lesson:** "What we don't know" is a claim with a date. Look again now and then.
 
 ### 69 · What is a MIST?
 
