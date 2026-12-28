@@ -11,7 +11,7 @@ import { WHERE, keyOf } from '../wider/figures/where.js';
 const wrong = [];
 let count = 0;
 const here = new URL('../wider/figures/', import.meta.url);
-const all = readFileSync(new URL('all.jsx', here), 'utf8');
+const all = ['all.jsx', 'aside.jsx'].map((f) => readFileSync(new URL(f, here), 'utf8').split(/export (?:default|const SCENES =)/)[1]).join();
 const strings = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []);
 for (const [slug, at] of Object.entries(WHERE)) {
   if (!PLACES[slug]) { wrong.push(`${slug}: no such page`); continue; }
@@ -21,7 +21,7 @@ for (const [slug, at] of Object.entries(WHERE)) {
     const no = (what) => wrong.push(`${slug}, “${key}” (${it.figure}): ${what}`);
     if (key !== 'top' && !(MORE[slug] || []).some((part) => keyOf(part) === key)) no('there is no such part any more: the figure has nowhere to stand');
     if (!new RegExp(`['\\s{]${it.figure}['\\s:,]`).test(all)) no('there is no such figure in all.jsx');
-    if (key !== 'top' && !['before', 'after', 'instead'].includes(it.how)) no(`how does it stand there: ${it.how}?`);
+    if (key !== 'top' && !['before', 'after', 'beside', 'instead'].includes(it.how)) no(`how does it stand there: ${it.how}?`);
     if (it.how === 'instead' && !it.whole && !it.words) no('nothing says what the words under it are called');
     for (const words of it.holds || []) if (!says.some((text) => text.includes(words))) no(`the page no longer says “${words}”, and the figure is drawn after it`);
   }

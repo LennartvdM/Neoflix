@@ -7,13 +7,34 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- How do we start? is the longest: 13 windows of text without a picture. The fourteen steps as a path, what holds other units back, 95 asked and 52 answered.
-- Does it work? is one table of a thousand words.
-- How long each keeps a recording, on one line of time.
+- Is your team all right with it? and Is the family all right with it?: seven and six windows without anything. Consent as a path with places where it can stop.
+- What the cameras see: the equipment table is the longest on the site.
+- Can two units watch together?: nineteen differences, seven that changed something.
 
 ## For the owner
 
 ## Rounds
+
+### 4 · Beside the lists (2026-12-28)
+
+Expected: that the free strip at the right of every list and small history (220 px at 1026) can carry something light without a page getting any longer.
+
+- Seven scenes in `aside.jsx`: explaining it again, whoever sets up the phone filling its picture, the last row of a session, a form on a colleague's back, the chair that goes
+  round, the two at a laptop, and somebody who'd rather stay behind a colleague for now. *Kept.* They cost no height, and where there is no such strip (a page beside the film, a phone,
+  paper) they aren't there. Flat people work at this size if they do one thing only.
+- How do we start? went from 13 windows without a picture to 4 (what is left are the two sheets, and those are to print).
+
+### 3 · Does it work, how long, and what holds others back (2026-12-28)
+
+Expected: that the message of Does it work? (how people work: yes; how patients do: open) can be seen in how the figure is divided.
+
+- **What the studies found**: nine rows of prose became before and after on one scale, in two groups. *Kept*, the table folded under it; the page is 400 px shorter. The years had to go: they are
+  the year of the paper, and "Births in Leiden, 2019" said something untrue. The five studies without a percentage first came straight from the column "what improved", which left out that for Nadler
+  the intubation score went down; now each says in one breath what speaks against it.
+- **How long, where, and for whom**: seven years as the whole width, so that 28 days is what it is. *Kept, in place of the table.* The first version had an empty track for the
+  units that give no time, and that read as "zero"; they have words only.
+- **What holds other units back**: 95, 52, 44, 9 as a flow, in the proportions they have. *Kept.* The nine were nurses' heads at first; a training programme isn't a nurse.
+- **How it grew in Leiden**: what the camera saw and who looked at it. *Kept, in place of the table.*
 
 ### 2 · The room (2026-12-28)
 

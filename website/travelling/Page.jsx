@@ -181,7 +181,7 @@ function Drawings({ more, children }) {
 
 /** What a place has more than its answer. Every kind is material, not more prose: something to compare, to do, to check. */
 function More({ part, id, does, slug, count = 0 }) {
-  // A figure of the illustration session's (wider/figures/where.js): before or after the part, or in its place, with the part's own words folded under it.
+  // A figure of the illustration session's (wider/figures/where.js): before, after or beside the part, or in its place, with the part's own words folded under it.
   const figure = figureAt(slug, part);
   if (figure?.how === 'instead') {
     const { name, note, from, ...rest } = part;
@@ -194,6 +194,7 @@ function More({ part, id, does, slug, count = 0 }) {
       </section>
     );
   }
+  if (figure?.how === 'beside') return <div className="nfg-beside"><Told part={part} id={id} does={does} count={count} /><Figure {...figure} part={part} /></div>;
   if (figure) return <>{figure.how === 'before' ? <Figure {...figure} part={part} /> : null}<Told part={part} id={id} does={does} count={count} />{figure.how === 'after' ? <Figure {...figure} part={part} /> : null}</>;
   return <Told part={part} id={id} does={does} count={count} />;
 }
