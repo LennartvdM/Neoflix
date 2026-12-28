@@ -61,7 +61,7 @@ function First({ at: n, lit }) {
       {/* Each remembers it in their own way. */}
       <Set on={recall}>{[{ left: true, right: false }, { left: true, right: true, turn: -12 }, { left: false, right: true, turn: 8 }].map((mine, k) => <g key={k} transform={`translate(${158 + k * 122} ${158 + (k % 2) * 16})`}><ellipse rx="57" ry="45" className="paper" /><g transform="translate(0 -6) scale(0.68)"><Inside {...mine} /></g><circle cx={(1 - k) * 16} cy="58" r="6" className="paper" /></g>)}</Set>
       {/* Those who don't see it yet, round the corner. */}
-      <g data-is="others" className={`nfg-peek${n === 0 ? ' on' : ''}${lit === 'others' ? ' lit' : ''}`}><Head x={534} y={112} as="nurse" look={-0.8} /><Head x={542} y={172} as="doctor" look={-0.8} /><Head x={532} y={232} as="nurse" look={-0.8} /></g>
+      <g data-is="others" className={`nfg-peek${n === 0 ? ' on' : ''}${lit === 'others' ? ' lit' : ''}`}><Head x={528} y={112} as="nurse" look={-0.8} /><Head x={532} y={172} as="doctor" look={-0.8} /><Head x={526} y={232} as="nurse" look={-0.8} /></g>
       <Set on={n === 5} is="time" lit={lit}><g transform="translate(440 152)"><circle r="46" className="paper" /><path d="M0 0 V-31 M0 0 L23 14" className="ink" /></g></Set>
       {watch.map(([as, is, x], k) => <g key={x} data-is={is} className={`nfg-who${lit === is ? ' lit' : ''}`}><g className="nfg-who__hops"><Person x={x} y={FLOOR} as={as} turned /></g></g>)}
       {watch.map(([, , x], k) => <Says key={x} x={x} y={FLOOR + 2} says={says(k)} />)}
