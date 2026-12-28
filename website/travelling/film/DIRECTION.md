@@ -74,7 +74,7 @@ the place, unless the next one says it goes on with them (`along: '<name>'`).
 
 - **Porcelain toys in a pale void.** Matte, soft, rounded, heavy enough to
   have a shadow. Abstract, a little funny, never cute for its own sake.
-- **Cold palette only** (`INK`, `ROLE` in kit.js). No red, orange, yellow,
+- **Cold palette only** (`INK`, `ROLE` in kit.js), *outside a recording*. What is on film has warm, real colours since 2026-12-28 (`palette.js`, `footage.js`, FOOTAGE.md). No red, orange, yellow,
   pink, brown, beige. The thread (indigo to mint) is the one thing that
   shines; anything else that glows must have to do with it or with the
   child's breath.

@@ -43,7 +43,10 @@ import { NEAR, balloon } from './asks.js';
 import { PAD, locked } from './kept-locked.js';
 import { blend, loop, melt, present } from './shown.js';
 import { gives } from '../notice.js';
+import { real } from '../palette.js';
 
+/** What a recording was made of, once it lets go. */
+const WAS = ['towel', 'gloves', 'wood', 'baby', 'doctor', 'wall', 'nurse'];
 const JOURNEY = 4.2;
 const LAP = 14;
 const KEPT = 17; // Leiden's is told once; after that somebody keeps it shut (`KEEPS`)
@@ -273,6 +276,13 @@ export default function kept({ scene }) {
   const freed = motes(FREE, INK.iris, 0.05);
   const freed2 = motes(FREE, INK.iris, 0.05);
   freed.geometry = freed2.geometry = new THREE.SphereGeometry(0.05, 10, 8);
+  // It has the colours of what it was.
+  const [stuff_, tint] = [clay('#ffffff'), new THREE.Color()];
+  [freed, freed2].forEach((o) => {
+    o.material.dispose();
+    o.material = stuff_;
+    for (let i = 0; i < FREE; i += 1) o.setColorAt(i, tint.set(real(WAS[Math.floor(rnd(i + 3) * WAS.length)])));
+  });
   freed.castShadow = freed.receiveShadow = freed2.castShadow = freed2.receiveShadow = false;
   group.add(copy, double, freed, freed2);
 

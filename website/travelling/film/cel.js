@@ -157,7 +157,7 @@ export function drawn(renderer) {
       u.px.value.set(thick / size.x, thick / size.y);
       u.range.value.set(camera.near, camera.far);
       u.far.value.set(...(target ? [3, 14] : [13.5, 19]));
-      u.ink.value.set('#3f51a5');
+      u.ink.value.set(scene.userData.ink ?? '#3f51a5'); // (on film it is another one: footage.js)
       if (!target) u.ink.value.convertLinearToSRGB();
       renderer.setRenderTarget(target);
       const by = renderer.getPixelRatio();

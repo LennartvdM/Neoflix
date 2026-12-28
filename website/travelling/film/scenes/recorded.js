@@ -68,6 +68,7 @@ import { BROW, headset } from '../thinker.js';
 import { grasp, hold as lays, poses } from '../acting.js';
 import { improv, settles } from '../improv.js';
 import { INK, ROLE, ball, breath, clamp, clay, ease, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3 } from '../kit.js';
+import { PEOPLE as WEARS, THINGS as ROOM_, daylit, develops, real } from '../footage.js';
 import { chat } from './asks.js';
 
 const JOURNEY = 6.4;
@@ -635,6 +636,7 @@ export default function recorded({ scene }) {
   // The one we are in: as large as the window.
   const wide = picture(4, 4);
   const filled = whole(wide);
+  filled.material.uniforms.paper = { value: new THREE.Color(real('air')) };
   group.add(filled);
   let window_ = null; // the stage's, as it was last recorded for
   let dive = null; // { cam, k, o, rect, … }
@@ -881,6 +883,21 @@ export default function recorded({ scene }) {
     filled.material.depthTest = dive.all < 0.01;
   };
 
+  // On film all of this has its own colours: for as long as a picture of it is made (footage.js).
+  let develop = null;
+  const develops_ = () => {
+    const [sky, key] = ['isHemisphereLight', 'isDirectionalLight'].map((is) => scene.children.find((o_) => o_[is]));
+    const { child } = work.parts;
+    const whole_ = [
+      develops(room, { ...ROOM_, '#dbe5fb': 'white', '#dbe4f7': 'wood' }, { skip: (o_) => o_ === child || o_ === mask || people.includes(o_) }),
+      develops(mask, { ...ROOM_, [TEAL]: 'mask', [MINT]: 'leaf' }),
+      ...people.map((p) => develops(p, WEARS)),
+      develops(child, { [INK.porcelain]: 'towel', '#ffffff': 'baby', [INK.mint]: 'hat' }, { skip: (o_) => o_ === child.parts.heart }),
+      develops(child.parts.heart, { [INK.mint]: 'heart' }),
+      daylit(scene, { sky, key }, { air: 'floorLit' }),
+    ];
+    return (yes) => whole_.forEach((o_) => o_(yes));
+  };
   const lens = {
     ...film,
     of: 'recorded', on: false, whole: false,
@@ -898,11 +915,13 @@ export default function recorded({ scene }) {
       due.sort((p, r) => (made[p.n].what === p.what ? made[p.n].when : -99) - (made[r.n].what === r.what ? made[r.n].when : -99));
       const inside = dive && dive.there > 0 && !dive.stays;
       if (!due.length && !inside) return;
-      const hidden = [...panes, ...beams, said, wisps, ...heads, ...cords, small, glasses, filled, ...scene.children.filter((o_) => o_ !== group && !o_.isLight && !o_.isMesh && !o_.userData.building)].filter((o_) => o_.visible);
+      const hidden = [...panes, ...beams, said, wisps, ...heads, ...cords, small, glasses, filled, ...scene.children.filter((o_) => o_ !== group && !o_.isLight && !o_.isMesh)].filter((o_) => o_.visible);
       hidden.forEach((o_) => (o_.visible = false));
       const [was, behind] = [renderer.shadowMap.autoUpdate, scene.background];
       renderer.shadowMap.autoUpdate = false;
       scene.background = PAPER;
+      develop ??= develops_();
+      develop(true);
       const stands = (l) => {
         room.updateWorldMatrix(true, true);
         eyes.position.copy(l.at).applyMatrix4(room.matrixWorld);
@@ -939,6 +958,7 @@ export default function recorded({ scene }) {
         }
         Object.assign(made[s.n], { what: s.what, when: clock });
       });
+      develop(false);
       room.visible = were;
       room.updateWorldMatrix(true, true);
       renderer.setRenderTarget(null);

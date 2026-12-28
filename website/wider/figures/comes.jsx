@@ -31,10 +31,10 @@ const STOPS = [
   {
     title: 'Melbourne', year: 14, walls: [204, 312, 442],
     piles: [[37, 'doctors', 28, 10], [9, 'nurses', 330, 5], [8, 'mixed', 222, 4], [10, 'single', 466, 5]],
-    people: [...row('back', [d, d, d, { as: N, is: 'mixed' }, n, n, { as: D, is: 'single' }]).map((p, k) => ({ ...p, x: [44, 104, 164, 279, 350, 408, 526][k] })),
+    people: [...row('back', [d, d, d, { as: D, is: 'mixed' }, n, n, { as: D, is: 'single' }]).map((p, k) => ({ ...p, x: [44, 104, 164, 279, 350, 408, 526][k] })),
       ...row('front', [d, d, { as: D, is: 'mixed' }, n, { as: G, is: 'single' }]).map((p, k) => ({ ...p, x: [74, 134, 238, 379, 484][k] }))],
   },
-  { title: 'Vienna', screen: 280, year: 52, people: [...row('back', [O, D, N, N, O, D, N].map((as) => ({ as, is: 'staff' })), 60, W - 60).map((p) => fading(p, 7)), ...row('front', [N, O, D, N, D, O].map((as) => ({ as, is: 'staff' })), 96, W - 96).map((p) => fading(p, 6))] },
+  { title: 'Vienna', screen: 280, /* (weekly, but how many in a year isn't said) */ people: [...row('back', [O, D, N, N, O, D, N].map((as) => ({ as, is: 'staff' })), 60, W - 60).map((p) => fading(p, 7)), ...row('front', [N, O, D, N, D, O].map((as) => ({ as, is: 'staff' })), 96, W - 96).map((p) => fading(p, 6))] },
   {
     title: 'Philadelphia, University hospital', screen: 280, year: 6, laptop: true,
     people: [...row('back', [G, G, G, G, G, G].map((as) => ({ as, is: 'unit' })), 130, W - 130).map((p) => fading(p, 6)),
@@ -75,7 +75,7 @@ function Room({ at, lit }) {
     <svg viewBox={`0 0 ${W} 400`} className="nfg-room" aria-hidden="true">
       <rect x="0" y="0" width={W} height="400" rx="16" className="card" />
       <rect x="0" y="244" width={W} height="96" className="floor" />
-      <text x="20" y="34" className="title">{now.title}</text>
+      <text x="20" y="34" className="title said">{now.title}</text>
       <g className={`nfg-room__set${now.screen ? ' on' : ''}`}><Screen x={280} /></g>
       {['half', 'time'].map((is) => <g key={is} className={`nfg-room__set${now.clock === is ? ' on' : ''}`}><Clock is={is} lit={lit} /></g>)}
       {STOPS.map((stop, s) => (stop.walls ? (
