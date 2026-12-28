@@ -55,6 +55,10 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 53 · The two sheets without a mark (2026-12-28)
+
+- An agreement with the staff and What you can tell a parent had no small marks at their parts, as the other sheets have. Now they do: only who is there, and nothing that is a joke, for one is for a bedside and the other for signing.
+
 ### 52 · The same recording all along the road (2026-12-28)
 
 - To arrange with IT: in the camera's line, in the folder with a lock, in the backup, with its name and then only an outline, it is the recording itself now and no longer a play mark (`road.jsx`).
