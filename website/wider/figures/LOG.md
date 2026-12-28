@@ -7,13 +7,28 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- What do you record? is 250 px longer than it was before the figures: What the units use (five rows of four cells) could win that back.
-- How the four compare: the table of seven rows by four units.
+- What do you record? is still 145 px longer than before the figures. "In use" and the two small histories at the end are what is left.
+- Outside neonatology: no picture at all, one table of six fields.
+- The two sheets at the end of How do we start?: four windows, and they are to print. A mark per part, perhaps.
 - The top of nearly every page: the answer, then four cards of text, before there is anything to see.
 
 ## For the owner
 
 ## Rounds
+
+### 9 · What the units use, side by side, and two corrections (2026-12-28)
+
+- After a message from the wider site's session: **What the studies found** says that Leiden compared 42 births with 170, and that Nadler compared two halves of the same nine months, not before with after.
+- **What the units use**: five things across, a mark where a unit says so. *Kept*, the models folded under it. The first version had who can be recognised on a line of its own and won only 45 px;
+  as a last column it wins about 100.
+- **How the four compare**, side by side: the table's own words, with questions, heads, cameras and a bar above them where there is something to count. *Kept.* Three questions, one, a notice, two: that
+  row says more than the others together. Where a unit has "several" cameras the picture is a stack, not one camera.
+
+
+### 8 · 58 sessions (2026-12-28)
+
+- A square for each session and a small screen for each of the 113 recordings. *Kept, on trial*: it shows that one looks at two in a session, roughly, but it is the third figure of this kind.
+  The next number should be tried in another way.
 
 ### 7 · Steps with a picture where the number stood (2026-12-28)
 

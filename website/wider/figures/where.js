@@ -27,7 +27,7 @@ export const WHERE = {
   'does-it-work': {
     'What the studies found': {
       figure: 'studies', how: 'instead', words: 'The nine studies in full, with what to bear in mind', high: 720,
-      holds: ['Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', 'The recording equipment had changed in between', 'from 196 to 144 seconds, and following the guideline, from 77 to 89 percent', 'Skills training was introduced at the same time', 'The score for the guideline is from one of the two hospitals', 'There was no clear difference in how soon the heart rate came up, or in how many babies went to intensive care', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'were introduced together with the review. Survival went from 3 to 7 percent, a difference small enough to be chance', 'Doing the time-out before a procedure, from 70 to 95 percent', 'One specific habit', 'the recordings were audited from a distance', 'though only one of them clearly', 'Following the guideline hardly changed, and for intubation the score went down', 'Three months of feedback without a recording had changed nothing', 'The teams with and without a recording weren’t the same ones', 'people rated the communication and the leadership higher', 'It’s what they thought of it themselves', 'Shorter interruptions for checking the pulse', 'It improved in the same period, which doesn’t show that it was because of the review', 'in most of eleven studies', 'Most studies had no group to compare with'],
+      holds: ['Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', 'The recording equipment had changed in between', '42 births from 2012 and 2013, compared with 170 from 2016', 'Nineteen recordings from the first half of nine months of weekly review, compared with nineteen from the second', 'from 196 to 144 seconds, and following the guideline, from 77 to 89 percent', 'Skills training was introduced at the same time', 'The score for the guideline is from one of the two hospitals', 'There was no clear difference in how soon the heart rate came up, or in how many babies went to intensive care', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'were introduced together with the review. Survival went from 3 to 7 percent, a difference small enough to be chance', 'Doing the time-out before a procedure, from 70 to 95 percent', 'One specific habit', 'the recordings were audited from a distance', 'though only one of them clearly', 'Following the guideline hardly changed, and for intubation the score went down', 'Three months of feedback without a recording had changed nothing', 'The teams with and without a recording weren’t the same ones', 'people rated the communication and the leadership higher', 'It’s what they thought of it themselves', 'Shorter interruptions for checking the pulse', 'It improved in the same period, which doesn’t show that it was because of the review', 'in most of eleven studies', 'Most studies had no group to compare with'],
     },
   },
   'how-to-begin': {
@@ -48,9 +48,11 @@ export const WHERE = {
   },
   'the-family-sees-it': { 'How it was for parents in Leiden': beside('watch') },
   'like-ours': {
+    'Side by side': { figure: 'compare', how: 'instead', whole: true, high: 640, holds: ['Two fixed cameras, eye-tracking glasses', 'One action camera', 'Asked three times', 'Asked verbally', 'Informed, at one of the two hospitals', 'Asked before recording and before review', '28 or 45 days', 'Seven years', 'Mostly junior doctors, and nurses separately'] },
     'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
   },
   'to-keep-going': {
+    '58 sessions': { figure: 'sessions', how: 'instead', whole: true, high: 190, holds: ['with 113 recordings of nine different procedures'] },
     'What helps, according to Leiden': beside('chair'),
     'Once in a while, together': beside('few'),
     'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
@@ -89,6 +91,10 @@ export const WHERE = {
     '11 hours': { figure: 'eleven', how: 'instead', whole: true, high: 190, holds: ['eight and a half for the seventeen people who come, and two to three for the chair'] },
   },
   'what-is-recorded': {
+    'What the units use': {
+      figure: 'uses', how: 'instead', words: 'With what exactly, unit by unit', high: 430,
+      holds: ['A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Fixed cameras, among them a GoPro, and glasses', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'so that the monitor is in the picture as well', 'the staff by their voices; of them you see hands and arms'],
+    },
     'On the day': { figure: 'day', how: 'instead', whole: true, high: 520 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
     '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 } },

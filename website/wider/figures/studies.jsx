@@ -4,7 +4,7 @@ import React from 'react';
 /** `at`: [before, after] in percent, on one scale from 0 to 100. `says`: measured, but not in a percentage. `faint`: could be chance. */
 export const GROUPS = [
   { name: 'How people work', rows: [
-    { what: 'Followed the guideline', where: 'Births in Leiden (Root)', at: [63, 77], but: 'The equipment had changed as well' },
+    { what: 'Followed the guideline', where: 'Births in Leiden (Root)', at: [63, 77], but: '42 births against 170 later, and the equipment had changed' },
     { what: 'Correct documentation', where: 'Births in Leiden (Root)', at: [39, 65], but: 'The same study' },
     { what: 'Followed the guideline', where: 'Newborns in Norway (Skåre)', at: [77, 89], but: 'Training began at the same time. One of two hospitals' },
     { what: 'Did the time-out', where: 'Endoscopy (Raphael)', at: [70, 95], but: 'One habit, audited from a distance' },
@@ -18,7 +18,7 @@ export const GROUPS = [
 ];
 /** Each with what speaks against it in the same breath, as in the table. */
 const OTHERS = [
-  ['Resuscitation of newborns (Nadler)', 'Teamwork improved, though only one point of it clearly. The guideline was followed hardly any better, and for intubation the score went down.'],
+  ['Resuscitation of newborns (Nadler)', 'From the first to the second half of nine months, teamwork improved, though only one point of it clearly. The guideline was followed hardly any better, and for intubation the score went down.'],
   ['Trauma care (Scherer)', 'The guideline was followed better within a month, where feedback without a recording had changed nothing. The teams weren’t the same ones.'],
   ['A new trauma team (Murray)', 'People rated communication and leadership higher. It’s what they thought of it themselves.'],
   ['Cardiac arrest (Brooks)', 'Shorter interruptions for checking the pulse, in the same period. That doesn’t show it was because of the review.'],
