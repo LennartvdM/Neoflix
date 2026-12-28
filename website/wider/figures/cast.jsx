@@ -10,6 +10,7 @@
  * `you` has a word above the head: that is the reader, and we don't know what they are.
  */
 import React from 'react';
+import { Body } from './people';
 import './cast.css';
 
 const W = 560;
@@ -23,11 +24,7 @@ function Somebody({ name, as, p, at, lit, points, k }) {
   return (
     <g className={`nfg-who ${as}${p ? '' : ' gone'}${points && p && !said ? ' dim' : ''}${said ? ' lit' : ''}`} data-is={words(is)[0] || undefined} style={{ transform: `translate(${x}px, ${FEET[row]}px)`, '--k': k, '--from': k % 5 }}>
       <g className={`nfg-who__walks ${at % 2 ? 'a' : 'b'}`}><g className="nfg-who__hops">
-        <path d="M-10 -34 C-15 -28 -18 -14 -18 -5 Q-18 0 -12 0 H12 Q18 0 18 -5 C18 -14 15 -28 10 -34 Z" className="body" />
-        <circle cy="-51" r="23" className="cap" />
-        <path d="M-15 -64 A20 20 0 0 1 3 -70.5" className="shine" />
-        <ellipse cy="-46" rx="16.6" ry="13.4" className="face" style={{ transform: `translateX(${eyes * 5}px)` }} />
-        <circle cx="-21" cy="-13" r="5.6" className="hand" /><circle cx="21" cy="-13" r="5.6" className="hand right" />
+        <Body look={eyes} />
       </g></g>
       {name === 'you' ? <text y="-82" textAnchor="middle" className="nfg-you">you</text> : null}
     </g>

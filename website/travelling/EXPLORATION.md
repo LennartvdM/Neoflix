@@ -444,6 +444,13 @@ for the figure (fourteen doctors and a single nurse; the senior nurse whose conc
 
 Merged: performance round 25 (a6fab3f), the wider site (9ca4897), illustration (0d05a4e).
 
+### 332. Three walks from the other two, and one body
+
+Merged: "Step by step" on `/questions/how-to-begin` (the wider site, a5ded27), "Asking three times" on the-staffs-say and "On the day" on what-is-recorded (illustration, 49bce5c). Looked at every stop at 1026×712: they
+hold the pace, and they end on the reader's own ward or this week. Both had made a `stage.jsx` within the same ten minutes; the wider site's is `cast.jsx` now. All of them had copied the old head along
+with the room, so the people in a walk are drawn in one place from now on (`Body`, `figures/people.jsx`). My first merge was committed with its conflict marks in it, because a `;` stood where the chain should have
+stopped; it never left this machine without the repair on top.
+
 ### 307. The strip is an index (2026-12-28)
 
 **The owner** (of the film beside the text, 304): "it's mainly cosmetic and a bookmark/index attribute". It said where one is; it did not say where that is in the whole, nor lead anywhere else.
