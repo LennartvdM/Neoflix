@@ -7,6 +7,7 @@ import { Studies } from './studies';
 import { Begins } from './begins';
 import { Comes } from './comes';
 import { Mistake } from './mistake';
+import { Works } from './works';
 import { Filled } from './forms';
 import { Compare } from './compare';
 import { Attempt, Cords, Pemba, Stopped } from './counts';
@@ -22,4 +23,4 @@ import { Moved } from './two';
 import { Uses } from './uses';
 import { Views } from './views';
 
-export default { ...SCENES, talk: Talk, 'who-comes': WhoComes, comes: Comes, begins: Begins, mistake: Mistake, filled: Filled, afterwards: Afterwards, 'of-them': OfThem, studies: Studies, 'holds-back': HoldsBack, grew: Grew, kept: Kept, thrice: Thrice, nine: Nine, discomfort: Discomfort, eleven: Hours, views: Views, moved: Moved, 'half-hour': HalfHour, attempt: Attempt, cords: Cords, pemba: Pemba, stopped: Stopped, 'who-sees': WhoSees, uses: Uses, glance: Glance, decide: Decide, 'ran-into': RanInto, looking: Looking, 'less-room': LessRoom, asks: Asks, need: Need, teach: Teach, ways: Ways, mark: Mark, fields: Fields, compare: Compare, day: Day, melbourne: Melbourne };
+export default { ...SCENES, talk: Talk, 'who-comes': WhoComes, comes: Comes, begins: Begins, mistake: Mistake, works: Works, filled: Filled, afterwards: Afterwards, 'of-them': OfThem, studies: Studies, 'holds-back': HoldsBack, grew: Grew, kept: Kept, thrice: Thrice, nine: Nine, discomfort: Discomfort, eleven: Hours, views: Views, moved: Moved, 'half-hour': HalfHour, attempt: Attempt, cords: Cords, pemba: Pemba, stopped: Stopped, 'who-sees': WhoSees, uses: Uses, glance: Glance, decide: Decide, 'ran-into': RanInto, looking: Looking, 'less-room': LessRoom, asks: Asks, need: Need, teach: Teach, ways: Ways, mark: Mark, fields: Fields, compare: Compare, day: Day, melbourne: Melbourne };

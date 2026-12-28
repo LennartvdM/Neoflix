@@ -30,6 +30,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 83 · Does it work, one study at a time
+
+For the colleague who wants to see it for themselves. A walk (`figures/works.jsx`, seven stops): Leiden's percentages, then the same study birth by birth (42 dots beside 170 say more than the word "unequal"),
+Norway, the study in which it hardly helped, adults, what isn't known, and what one can count on one's own ward. **Kept.** What is weak about a study stands at that study, not at the end. The overview of all nine
+stays below, for looking something up.
+
+- Took out "nobody has found that they do worse either": nobody has looked, so it says nothing.
+- `Dots` can have words above it and a pale rest (so many of a hundred); `Bar` is new.
+
+
 ### 82 · Caps, not headscarves
 
 The owner: "The figures are starting to look like they're wearing hijabs or niqabs rather than medical caps". `stage.jsx` had copied the old head; it takes `CAP` and `HAIR` from `people.jsx` now, and who works in
