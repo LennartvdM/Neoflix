@@ -5,7 +5,7 @@
  */
 import React from 'react';
 import Walk from './Walk';
-import { BACK, Bed, Camera, FRONT, Folk, Recording, Room, Says, Screen, Set, Sheet } from './props';
+import { BACK, Bed, Camera, FRONT, Folk, Near, Others, Recording, Room, Says, Screen, Set, Sheet } from './props';
 
 const at = (as, is, x, y, more) => ({ as, is, x, y, ...more });
 /** Per stop who is where: [the nurse who asks, a doctor, a nurse, the chair, and whoever comes to a session]. */
@@ -42,6 +42,8 @@ function Asked({ at: n, lit }) {
   };
   return (
     <Room title={now.title}>
+      {/* The others who come to the session: from here on they see it as well. */}
+      <Near on={n === 4}><Others them={[['doctor', -250, 478, 2.4], ['nurse', -112, 492, 2.7]]} /></Near>
       <Set on={now.bed} ><Bed x={280} y={300} /></Set>
       <Set on={!!now.camera} is="camera" lit={lit}><Camera x={474} y={330} capped={now.camera === 'capped'} runs={now.camera === 'ready' && lit === 'team'} /></Set>
       <Set on={now.screen && !out}><Screen /></Set>

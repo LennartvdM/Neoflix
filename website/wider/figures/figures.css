@@ -393,6 +393,8 @@
 .nfg-walk__picture > div { position: sticky; top: 46px; }
 .nfg-walk__picture svg { width: 100%; height: auto; }
 .nfg-walk__beyond, .nfg-walk__soft { display: none; }
+.nfg-near { display: none; opacity: 0; transform: translateX(-70px); transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.9s; pointer-events: none; } .nfg-near.on { opacity: 1; transform: none; } .nfg-near.leans { transform: translateX(84px); }
+@media (prefers-reduced-motion: reduce) { .nfg-near { transition: none; } }
 /* Wide enough for both: the room is as wide as the page, and the text stands in it (Walk.jsx, `Beyond`). */
 @container (min-width: 641px) {
   .nfg-walk { --part: 63%; grid-template-columns: 35.5% minmax(0, 1fr); gap: 0; }
@@ -405,7 +407,10 @@
   .nfg-walk__picture > div > svg:not(.nfg-walk__beyond) { position: relative; }
   .nfg-walk .nfg-room > .card { fill: none; }
   .nfg-walk .nfg-room > .floor { x: -700px; width: 1300px; }
-  .nfg-walk .nfg-room > .title { text-anchor: end; transform: translateX(520px); }
+  /* (The heading stands right beside it.) */
+  .nfg-walk .nfg-room :is(.title, .nfg-soft.title) { display: none; }
+  .nfg-peek { display: none; }
+  .nfg-near { display: inline; }
   .nfg-walk .nfg-who.gone { --cap: #a9bbee; --body: #a3b4ea; --line: #8b9fdc; opacity: calc(4 - var(--k)); transform: translate(calc(-78px - var(--k) * 92px), 372px) scale(1.75) !important; }
   .nfg-walk__soft { display: block; position: absolute; inset: 0 auto 0 0; width: 39.5%; background: rgba(246, 249, 255, 0.4); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); -webkit-mask: linear-gradient(90deg, #fff 84%, transparent); mask: linear-gradient(90deg, #fff 84%, transparent); pointer-events: none; }
 }
@@ -596,7 +601,7 @@
 @container (max-width: 640px) { .nfg-road-of { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-road-of li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; } .nfg-road-of p { margin-top: 0; } .nfg-road-of p::before { display: none; } }
 
 /* The first look (first.jsx): the recording large, and the three who watch it. */
-.nfg-first-look .floor { opacity: 0; } .nfg-first-look .nfg-room { overflow: hidden; border-radius: 16px; }
+.nfg-first-look .floor { opacity: 0; } 
 .nfg-piece { transition: transform 1.5s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.7s; }
 .nfg-piece .frame { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 2; vector-effect: non-scaling-stroke; transition: fill 0.5s, stroke 0.5s; } .nfg-piece.lit .frame { fill: #d3dbfb; stroke: var(--doctor); }
 .nfg-piece .frame.no { fill: #fff; stroke-dasharray: 7 7; }
@@ -606,7 +611,7 @@
 @media (prefers-reduced-motion: reduce) { .nfg-piece, .nfg-piece *, .nfg-peek { transition: none; } }
 
 /* On the day (onday.jsx): one looks through the camera. */
-.nfg-on-the-day .nfg-room > .floor { opacity: 0; } .nfg-on-the-day .nfg-room { overflow: hidden; border-radius: 16px; }
+.nfg-on-the-day .nfg-room > .floor { opacity: 0; } 
 .nfg-sees rect { transition: x 1.3s cubic-bezier(0.45, 0, 0.2, 1), y 1.3s cubic-bezier(0.45, 0, 0.2, 1), width 1.3s cubic-bezier(0.45, 0, 0.2, 1), height 1.3s cubic-bezier(0.45, 0, 0.2, 1), fill 0.4s; } .nfg-sees .glass { fill: #f6f9ff; }
 .nfg-view { opacity: 0; transition: opacity 0.5s; pointer-events: none; } .nfg-view.on { opacity: 1; transition: opacity 0.6s 0.4s; pointer-events: auto; } .nfg-view.on.late { opacity: 0.14; } .nfg-view .ground { fill: #e3ebfa; }
 .nfg-front { transform: translateX(-460px); transition: transform 1.5s cubic-bezier(0.45, 0, 0.2, 1); } .nfg-front.on { transform: none; } .nfg-front.on.aside { transform: translateX(-460px); }
@@ -617,7 +622,7 @@
 /* How far it gets from the bed (family.jsx): rings. */
 /* (Beside a text the rings go on under it, out of focus, and nothing else stands there: they are calm enough by themselves. The owner, 2026-12-28.) */
 .nfg-family-asked .floor { opacity: 0; } .nfg-family-asked .nfg-walk__beyond { display: none; } .nfg-family-asked .nfg-walk .nfg-who.gone { opacity: 0; }
-@container (max-width: 640px) { .nfg-family-asked .nfg-room { overflow: hidden; border-radius: 16px; } }
+@container (max-width: 640px) { :is(.nfg-family-asked, .nfg-first-look, .nfg-on-the-day) .nfg-room { overflow: hidden; border-radius: 16px; } }
 .nfg-rings circle { fill: #f4f7fe; stroke: #c9d5ec; stroke-width: 1.6; } .nfg-rings circle:nth-of-type(2) { fill: #e9f0fd; } .nfg-rings circle:nth-of-type(3) { fill: #dae5fb; }
 .nfg-rings text { font: 500 14px var(--text); fill: var(--soft); }
 @container (max-width: 640px) { .nfg-rings text, .nfg-family-asked .nfg-room .small { font-size: 18px; } .nfg-family-asked .nfg-room .title { font-size: 25px; } }
