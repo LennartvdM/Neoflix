@@ -7,13 +7,50 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- What do you record? is still 145 px longer than before the figures. "In use" and the two small histories at the end are what is left.
-- Make the pages shorter again: together they are a few percent longer than before the figures.
-- Still about two percent longer together than before the figures. Rows with a small picture in front are the only form so far that makes a page shorter; perhaps more of the lists.
-- Movement: only the older figures have any. Look at them again at half way.
-- A kind not tried yet: one large picture across a page, with the words in it.
+- Wait for nothing, but add no new `instead`: the pattern comes from the story's session, with Who is in the room? as its example.
+- Then the list under "Together", from the top.
+- Until then: make the parts of a figure addressable (one name per row, dot or person), so that a sentence can point at them.
 
 ## For the owner
+
+## Together
+
+The owner's new direction (`BRIEF.md`, at the top): figures enrich the text, and the two may overlap, riff and interact. So here is every figure that stands in place of text, with what the text lost by it, and what the
+two could do together. In the order I would take them.
+
+**Where something was really taken away**
+
+| Figure | What the text lost | What the two could do |
+|---|---|---|
+| Who comes, and how often (`the-room`, the story's session has it) | The table is folded. Not in the figure at all: that the people in the recording are invited as well, and that staff in Philadelphia can watch on their own. The answer above it lost the fourteen and one, on my advice | "Around 2018 there would be some fourteen doctors and a single nurse": fourteen heads and one stand there while one reads it. At "nurses were invited explicitly" they come in |
+| What the studies found (`does-it-work`) | The table is folded, and with it most of the cautions: 297 trainings against 52 reviews, who scored, mostly doctors. Most percentages left the answer, on my advice | The text goes study by study and the row it is about lights up. At "though no fewer of them went to intensive care" the mark for that stays where it was, and that is the picture |
+| What the units use (`what-is-recorded`) | The table is folded: the models, the magnets, the caesarean room, LiveCapture | A unit's sentence, and its marks fill in as each thing is named |
+| How the units arrange it (`the-first-look`) | The middle column was rewritten by me; the computer with a password in Vienna is gone | One recording that goes from head to head while the text says who is next. In Melbourne it can turn back |
+| In the United States (`the-familys-say`) | A sentence became nine squares with labels | The sentence comes back, and its numbers are the squares: "Four require consent", and four light up |
+
+**Where the words are all there, but became labels**
+
+| Figure | What the two could do |
+|---|---|
+| Asking three times (`the-staffs-say`) | One goes along the line while reading. At "somebody who agreed earlier can still say no" the recording leaves by the last way out |
+| Seven differences (`two-units`) | A sentence for each before the two boxes: what they saw, and who went home with it. The arrow is drawn at "Vienna uses it more often" |
+| What people said afterwards (`the-room`) | "About four in ten left without filling one in": the pale part of the bar walks off |
+| How long, where, and for whom (`kept-for`) | The text begins with 28 days, and the bar is a sliver; only at Melbourne does one see what it is a sliver of. The scale has to come late |
+| What holds other units back (`how-to-begin`) | The flow told in one paragraph, from 95 to 9, each number a part of the stream. And that a programme could name more than one thing (the wider site's session told me; the page doesn't say it) belongs where the squares are |
+| Two ways of looking (`a-mistake`) | The text asks one to look first ("Which one do you see?"), then says what one just did |
+| What you get from each (`we-debrief`) | The empty mark at "not in the picture, unless they're there to tell it" fills when somebody comes to tell it |
+| The equipment (`what-is-recorded`) | One picture of the moment, large, and it changes camera as one reads on. "The rest of the team is mostly out of view", and they are |
+| How the four compare (`like-ours`) | Choosing one unit in the text brings its column forward |
+| Half an hour, 11 hours (`a-session`, `what-it-costs`) | "Eight and a half for the seventeen people", and the seventeen light up; at "and two to three for the chair" the other row |
+| What was said in the film (`a-session`, `the-first-look`, `the-room`) | Verbatim, so the lines stay as they are. A sentence of ours between them could say what happened in the room, and the others turn their heads to who speaks |
+| How it grew, On the day, How it goes in Melbourne, What to ask, Who you need, What there is to decide, What Leiden ran into, For teaching, When there's less room, Where it has been done | Nothing was lost but the ruled lines; these are lists, and may stay lists. The pictures can respond to the line one is at, no more. Seven of the ten could do with a sentence that leads in |
+| 101 and 80 of 125 | Say what isn't seen: 45 weren't recorded, and it isn't clear why. The pale heads are who the text is about |
+
+**What already stands with its text**: the 23 scenes and counts beside a list. They could do more than stand there. The one with the phone could move aside at "check that nobody will be standing in front of it"; the
+one behind a colleague could come out at "some nurses suggested that a nurse could lead as well"; the pixels could follow the face. An edge of a card is something to lean on.
+
+**What to watch**, whatever the pattern becomes: it has to read just as well for somebody who only scrolls, on paper, with reduced motion and with a screen reader. A sentence may never need the figure to be true. And
+the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
 

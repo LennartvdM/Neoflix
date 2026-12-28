@@ -3,6 +3,14 @@
 The owner, 2026-12-28: "Can you spin up another heartbeat session that starts thinking about illustration either fun or functional or diagram/charts/sankey/micro
 infographic to make the texts less of a slog? And make sure it knows its open ended and doesn't idle waiting for check ins".
 
+## Since 2026-12-28, 08:42: together, not instead
+
+The owner, passed on by the story's session, word for word: "The illustrations shouldn't cannibalise the text but enrich the text though the text can be rewritten to use the illustrations where appropriate.
+We're going to handhold the user through everything and the tex and illustrations can overlap and dance and riff and interact".
+
+**This goes before what is said below about taking the place of reading.** A figure stands with its text and the two do something together. No more `instead` with the words folded away. The story's session makes the
+first page like this (Who is in the room?) and sends the pattern. What each figure took away, and what the two could do: `LOG.md`, "Together".
+
 ## What it is for
 
 The pages at `/questions/<slug>` (21 of them, and the contents) are good and honest, and they are a lot of reading: at this moment 28 tables, 14 pieces of prose, 18 lists and 15 sets
