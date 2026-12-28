@@ -46,7 +46,7 @@ export const WHERE = {
     'How long, where, and for whom': { figure: 'how-long', how: 'instead', words: 'All of it in a table, with where it’s kept and who can open it', high: 2800, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
   },
   'the-first-look': {
-    'From the recording to the session': beside('two'),
+    'From the recording to the session': { figure: 'first-look', how: 'instead', words: 'The five steps in short', high: 2800, holds: ['About fifteen minutes altogether, for a session of half an hour.'] },
     'Ruben looks back': talk(520),
     'What to ask, and why': { figure: 'asks', how: 'instead', whole: true, high: 400 },
     'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 560, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },

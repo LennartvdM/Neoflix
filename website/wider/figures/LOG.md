@@ -8,7 +8,7 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 ## Next
 
 - Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- One page a round, whole and calm. Next: Who sees it first?, then the two about the family.
+- One page a round, whole and calm. Next: the two about the family (Is the family all right with it?, Can the family see it too?), then What does a session look like?.
 - On the-staffs-say still: the rest of the page beside the walk (the hesitations are a table).
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
@@ -54,6 +54,15 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 19 · The first look, as a walk, and caps that are caps (2026-12-28)
+
+- **The heads** are the story's session's now (`people.jsx`; the owner: "hijabs or niqabs rather than medical caps"): my walks use the same cap, whoever isn't from the ward has hair (parents, somebody from IT, the mother at the
+  caesarean). In `props.jsx` nothing of a head is drawn by hand any more.
+- **From the recording to the session** in six stops (`first.jsx`): the chair and the two in the recording stay where they are all along; the others are behind the wall. At "what was going on around it" the people in the corridor
+  and the clock are there for as long as one reads that, and gone again, because the camera didn't get them. At the foot what is left of the recording to show. *Kept.*
+- Learned from the forms on Who is in the room?: let one group stay put. This is the calmest of the four so far.
+
 
 ### 18 · How long it is kept, as a walk (2026-12-28)
 

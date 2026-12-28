@@ -46,6 +46,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}nav a{padding:7px 13px 8
 .scenes .nfg{margin:auto 0}.scenes .nfg>svg{width:100%;max-width:230px;margin:0 auto}figcaption{font-size:14px;line-height:1.35;color:var(--soft)}
 a{color:var(--accent)}.trv-pg__small{font-size:14px;line-height:1.5;color:var(--soft)}footer{padding:50px 0 60px;color:var(--soft);font-size:14px}
 ${css}
+.nfg-walk__stop{min-height:0;padding-bottom:18px}.nfg-walk__picture>div{position:static}
 </style></head><body>
 <header><h1>Every figure so far</h1><p>${all.length} of them, page by page: ${all.filter((x) => !x.small).length} that carry a table, a list or a number, and ${all.filter((x) => x.small).length} small ones that stand in the free strip beside a list. On the pages each has its source under it.</p>
 <nav>${pages.map((slug) => `<a href="#${slug}">${PLACES[slug].title}</a>`).join('')}</nav></header>

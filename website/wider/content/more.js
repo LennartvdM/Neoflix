@@ -197,6 +197,14 @@ So the form changed along the way. They added a closing round, in which the chai
     },
     {
       kind: 'steps', name: 'From the recording to the session',
+      tells: [
+        { at: 'Before anybody else', text: '{them: The people in the recording} look at it with {chair: the chair}. {others: The others} see it later, and only if everybody in it agrees.' },
+        { at: 'What do you remember?', text: 'It’s a good question to begin with, {play: before you press play}. In the delivery room, what was written in the file afterwards turned out to differ often from what the recording showed, and {them: people remember} it each in their own way.' },
+        { at: 'What the camera missed', text: 'Then you watch it. The recording doesn’t show {around: what was going on around it}: how busy it was, the time of day, what had happened just before. {them: They can say so}, and the group won’t know it otherwise.' },
+        { at: 'Which part to show', text: 'For a session of half an hour {fifteen: about fifteen minutes} is enough, so that half of the time is left to talk. {cut: The beginning and the end}, where nothing happens, can go.' },
+        { at: 'Whether it can be shown', text: 'This is a separate question from whether it could be recorded, and {them: the answer can be different}. [If one of them says no](/questions/the-staffs-say), it isn’t shown.' },
+        { at: 'And on your own ward', text: 'In Leiden it costs the chair {time: two to three hours} to prepare a session, with this included. You can keep it smaller to begin with: one recording, the people who are in it, and {ask: one question}, for instance what went well.\n\nThere are more of them on [the sheet for a first look](/sheets/first-look).' },
+      ],
       steps: [
         { title: 'Look at it together', text: 'The chair and the people in the recording, before anybody else.' },
         { title: 'Decide what it’s about', text: 'A theme such as communication, or an open discussion. Leiden lets it depend on how intensive the care was.' },
@@ -204,7 +212,7 @@ So the form changed along the way. They added a closing round, in which the chai
         { title: 'Ask whether it can be shown', text: 'This is a separate question from whether it could be recorded, and [the answer can be different](/questions/the-staffs-say).' },
         { title: 'Invite them', text: 'The people in the recording can tell the others what isn’t in the picture.' },
       ],
-      from: ['Paper 4', 'Toolbox 10', 'Toolbox 9', 'Toolbox 11.3'],
+      from: ['Paper 4', 'Paper 1', 'Toolbox 10', 'Toolbox 9', 'Toolbox 11.3'],
     },
     {
       kind: 'table', name: 'What to ask, and why',
