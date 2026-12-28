@@ -27,6 +27,8 @@
  * `melt`, `blend`, `present` and `loop` are used by other scenes too.
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { asDrawn, HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, v3, ROLE, ball, slab } from '../kit.js';
 import { BOX, HOME } from '../hero.js';
@@ -203,7 +205,7 @@ export default function shown({ scene }) {
   group.add(pool);
 
   // Leiden: the copy, and what comes of what they say. And who is with it.
-  const copy = screenOf(film, 0);
+  const copy = leads(gives(screenOf(film, 0), 'rocks'), 'copy');
   const box = new THREE.Object3D();
   const nurse = person({ tone: ROLE.nurse });
   const notes = NOTED.map((_, i) => {

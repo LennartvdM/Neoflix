@@ -13,7 +13,7 @@ import { PLACES } from '../wider/content/places.js';
 const film = resolve(dirname(fileURLToPath(import.meta.url)), '../travelling/film');
 const code = [film, `${film}/scenes`].flatMap((dir) => readdirSync(dir).filter((name) => name.endsWith('.js')).map((name) => readFileSync(`${dir}/${name}`, 'utf8'))).join('\n');
 // (`leads(o, 'name'` with whatever stands in between on that line.)
-const names = new Set(code.split('\n').filter((line) => /\bleads\(/.test(line)).flatMap((line) => [...line.matchAll(/'([a-z]+)'/g)].map((m) => m[1])));
+const names = new Set(code.split('\n').filter((line) => /\bleads_?\(/.test(line)).flatMap((line) => [...line.matchAll(/'([a-z]+)'/g)].map((m) => m[1])));
 const faults = [];
 let many = 0;
 for (const [where, all] of Object.entries(LEADS)) {

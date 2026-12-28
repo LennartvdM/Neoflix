@@ -22,6 +22,7 @@ export function leads(o, name, { ball, whole, from } = {}) {
 }
 
 const FRESH = 1000; // ms: so long a box is good (what is in a thing may change; where it is, is asked every time)
+const PANEL = 0.12; // of the window's height: there the panel lies over the picture
 const LEAST = 10; // px: smaller than this it is not there yet, or no longer
 const there = (o) => {
   for (let p = o; p; p = p.parent) if (!p.visible) return false;
@@ -86,10 +87,11 @@ export function makePointing(camera) {
     }
     return Math.min(out[2] - out[0], out[3] - out[1]) < LEAST ? null : { away, box: out };
   };
-  /** Somebody stands before it, there. (Whoever wears or holds it does not count.) */
+  /** Somebody stands before it, there. (Whoever wears it, or is part of it, does not count.) */
   const hidden = (o, [px, py], away, view) => people.some((one) => {
     if (!there(one)) return false;
     for (let p = o; p; p = p.parent) if (p === one) return false;
+    for (let p = one; p; p = p.parent) if (p === o) return false;
     one.updateWorldMatrix(true, true);
     const r = HEAD.r * size.setFromMatrixScale(one.matrixWorld).x;
     const far = one.parts.head.getWorldPosition(spot).distanceTo(camera.position);
@@ -110,8 +112,8 @@ export function makePointing(camera) {
     for (const thing of things) {
       if (thing.o.userData.leads.name !== name) continue;
       const is = seenAt(thing, view);
-      const large = is ? (is.box[2] - is.box[0]) * (is.box[3] - is.box[1]) : 0;
-      if (is && thing.o === last) return whole(name, view, { ...is, o: thing.o });
+      const large = is ? Math.max(0, Math.min(is.box[2], view.w) - Math.max(is.box[0], 0)) * Math.max(0, Math.min(is.box[3], view.h) - Math.max(is.box[1], view.h * PANEL)) : 0; // (what of it is in the window)
+      if (large && thing.o === last) return whole(name, view, { ...is, o: thing.o });
       if (large > much) [on, much] = [{ ...is, o: thing.o }, large];
     }
     return on && whole(name, view, on);

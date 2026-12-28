@@ -14,6 +14,7 @@
  * unit's can go over into another's (`blend`) and nothing pops.
  */
 import * as THREE from 'three';
+import { leads } from '../pointing.js';
 import { HEAD, INK, clamp, clay, ease, grow, mesh, mix, onBody, person, query, seg, slab, span } from '../kit.js';
 import { ball } from '../light.js';
 import { BOX } from '../hero.js';
@@ -243,7 +244,7 @@ export function asked({ scene, name, journey, near, still, folk, places, reels, 
   const who = thinker(scene);
   const people = folk.map(({ size = 1, ...how }) => person({ size, ...how }));
   const speaks_ = ['doc', ...folk.map((_, i) => i)].map((id) => [id, balloon()]);
-  const board = clipboard();
+  const board = leads(gives(clipboard(), 'flutters'), 'clipboard');
   const set = headset();
   group.add(...people, ...speaks_.map(([, b]) => b), board, set);
   const more = props?.(group, film, wanted, people);

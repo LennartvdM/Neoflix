@@ -6,6 +6,8 @@
  *   horn.draw({ k, up, at: [x, y, z], ry }, much)   `up` 0 on its mouth, 1 before a face; `at`: where it is held
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { INK, clay, grow, mesh, pill } from '../kit.js';
 
 const BIG = 1.28;
@@ -17,7 +19,7 @@ export const STANDS = [1.6, (LONG + 0.03) * BIG, -0.4];
 export const NO_HORN = { k: 0, up: 0, ry: 0, at: STANDS };
 
 export function makeHorn() {
-  const g = new THREE.Group();
+  const g = leads(gives(new THREE.Group(), 'rocks'), 'megaphone');
   const part = (geo, tone, z) => {
     const o = mesh(geo, clay(tone));
     o.rotation.x = Math.PI / 2;

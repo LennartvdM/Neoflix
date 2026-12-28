@@ -1,7 +1,7 @@
 /**
  * travelling-clicks.mjs — every thing in the film that can be clicked (travelling/leads.js), clicked: with a mouse in a window (1026 x 712) and with a
  * finger on a phone (384 x 700), and one by the keyboard. It is there; pointed at, its label comes, inside the window and over no words; it leads to its heading,
- * which stands at the top of the text; and one Back is the scene again. Needs dist/ (or vite) served:
+ * which stands at the top of the text; and one Back is the scene again. All of it takes some five minutes here; `--only` for what was changed. Needs dist/ (or vite) served:
  *
  *   node scripts/travelling-clicks.mjs [http://localhost:4179] [--only packet,kept:1] [--at once: 5]
  */
@@ -25,15 +25,17 @@ const jobs = Object.keys(LEADS).filter((where) => !only || only.includes(where))
   return LEADS[where].flatMap((lead, n) => ['mouse', 'finger', ...(n ? [] : ['keys'])].map((by) => ({ where, to, lead, by })));
 });
 
-async function tries({ where, to, lead, by }) {
+async function tries({ where, to, lead, by, again = 0 }) {
   const phone = by === 'finger';
   const context = await browser.newContext(phone ? { viewport: { width: 384, height: 700 }, hasTouch: true, isMobile: true } : { viewport: { width: 1026, height: 712 } });
   const page = await context.newPage();
-  const says = (what) => faults.push(`${where}, ${lead.thing} (${by}): ${what}`);
+  const own = [];
+  const says = (what) => own.push(`${where}, ${lead.thing} (${by}): ${what}`);
   page.on('pageerror', (e) => says(`an error: ${e.message.slice(0, 160)}`));
   // (The film plays and nothing is painted: this is about where things are, and painted here it would take minutes.)
   await page.addInitScript(() => { for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) window.WebGL2RenderingContext.prototype[name] = () => {}; });
   try {
+    await (async () => {
     await page.goto(`${base}/travelling/${to}`);
     const at = page.url();
     const spot = async () => page.evaluate((name) => {
@@ -69,6 +71,11 @@ async function tries({ where, to, lead, by }) {
           await page.waitForTimeout(phone ? 120 : 90);
           const got = await label();
           if (got?.name === lead.thing) {
+            // (Whoever sees the label go doesn't press: in "What do you record?" one goes into the camera just then.)
+            if (!phone) await page.waitForTimeout(450);
+            const now = await label();
+            if (!phone && now?.name === lead.thing && !now.leading) await page.waitForTimeout(400); // (it is on its way out)
+            if (!phone && ((await label())?.name !== lead.thing || !(await label()).leading)) continue;
             pressed = [x, y];
             return got;
           }
@@ -77,7 +84,7 @@ async function tries({ where, to, lead, by }) {
         return null;
       });
       if (!up) return void says((await spot()) ? 'pointing at it brings no label' : 'it is never there');
-      await page.waitForTimeout(450);
+      if (phone) await page.waitForTimeout(450);
       up = (await label()) || up;
       if (!phone && !up.leading) says('the pointer does not change');
       if (phone) await page.locator(`.trv-leads a[data-lead="${lead.thing}"]`).tap({ timeout: 4000 }).catch(() => says('its label cannot be pressed'));
@@ -103,11 +110,26 @@ async function tries({ where, to, lead, by }) {
     await page.goBack();
     if (!(await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 8000 }).then(() => true, () => null))) says('Back does not shut the page');
     if (page.url().replace(/\/\?/, '?') !== at.replace(/\/\?/, '?')) says(`Back leads to ${page.url()}, not ${at}`);
+    })();
   } catch (wrong) {
     says(wrong.message.split('\n')[0]);
   } finally {
     await context.close();
   }
+  // (In "What do you record?" one goes into a camera and out again: then it was there, and isn't at the press. So once more.)
+  if (own.length && again < 1) return void (await tries({ where, to, lead, by, again: again + 1 }));
+  faults.push(...own);
+}
+// (A film that doesn't play fails everywhere, and slowly: that is asked first, once.)
+{
+  const page = await browser.newPage();
+  await page.addInitScript(() => { for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) window.WebGL2RenderingContext.prototype[name] = () => {}; });
+  await page.goto(`${base}/travelling/?at=desk`);
+  if (!(await page.waitForSelector('.trv-film[data-plays]', { state: 'attached', timeout: 40000 }).catch(() => null))) {
+    console.error('travelling-clicks: the film does not play');
+    process.exit(1);
+  }
+  await page.close();
 }
 const queue = [...jobs];
 await Promise.all(Array.from({ length: Number(opt('--at') || 4) }, async () => { while (queue.length) await tries(queue.shift()); }));

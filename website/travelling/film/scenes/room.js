@@ -25,6 +25,8 @@
  * little shorter.
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { INK, ROLE, clamp, clay, ease, mix, rnd, seg, slab, span, v3 } from '../kit.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
@@ -435,7 +437,7 @@ export default function room({ scene }) {
   const light = pool('#ffffff');
   const said = chat(0.95);
   // Melbourne's second screen.
-  const twin = screenOf(film, 1); // the same work by others
+  const twin = leads(gives(screenOf(film, 1), 'hangs'), 'recording'); // the same work by others
   // Philadelphia's year: twelve leaves, and every other one is marked.
   const months = makeCalendar({ heads: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], size: 54, marks: (i) => i % 2 === 1, y: 1.75 });
   months.scale.setScalar(1.7);

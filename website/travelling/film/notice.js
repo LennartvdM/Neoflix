@@ -30,6 +30,7 @@ const POP = { secs: 0.42, up: 0.085 }; // their head comes up a little first
 const GIVES = {
   flutters: { roll: 0.2, nod: 0.35 }, // paper on a wall
   puffs: { puff: 0.07 }, // a thought
+  nudges: { roll: 0.14, puff: 0.1 }, // a small thing somebody wears
   rocks: { roll: 0.05, nod: 0.03 }, // what stands on a foot
   sways: { roll: 0.09 }, // what grows
   hangs: { roll: 0.04, nod: 0.04 }, // the recording: as if one had touched its corner

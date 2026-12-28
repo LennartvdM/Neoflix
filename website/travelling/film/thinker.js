@@ -17,6 +17,7 @@
  *   one.put(how, clock)          stands, looks, thinks like this (see REST)
  */
 import * as THREE from 'three';
+import { leads } from './pointing.js';
 import { INK, LARGE, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3, asDrawn } from './kit.js';
 import { gives } from './notice.js';
 import { CLOUD, SCREEN, headcam } from './headcam.js';
@@ -67,7 +68,7 @@ export function notion(mark) {
   });
   mark.position.z = 0.12;
   g.add(cloud(white, 0.02), mark, ...dots);
-  return gives(g, 'puffs');
+  return leads(gives(g, 'puffs'), 'notion');
 }
 
 /** Where on a head the camera sits. */
@@ -87,7 +88,7 @@ export function headset() {
   lens.position.set(0.045, 0, 0.052);
   lens.scale.z = 0.5;
   it.add(lined(body, undefined, ON.camera), ring, lens);
-  g.add(it);
+  g.add(leads(gives(it, 'nudges'), 'camera', { ball: 0.24 }));
   g.lit = (k) => {
     eye.color.set(INK.sky).lerp(MINT, k);
     eye.emissiveIntensity = 0.8 * k;
@@ -113,7 +114,7 @@ function make(scene) {
   const camera = worn(one);
   const film = headcam(scene);
   const white = clay('#f4f7fc');
-  const thought = new THREE.Group();
+  const thought = leads(gives(new THREE.Group(), 'puffs'), 'thought');
   const half = SCREEN.h / 2;
   const shape = cloud(white);
   shape.scale.setScalar(half);
