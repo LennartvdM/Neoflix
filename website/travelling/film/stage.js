@@ -127,6 +127,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const stand = makeStand();
   const blind = makeBlind();
   stand.name = blind.name = 'its own'; // (for scripts/travelling-flow.mjs: what hangs on the recording is not in its way)
+  leads(blind.touch, 'blind');
+  blind.ticks.forEach((o) => leads(gives(o, 'puffs'), 'ticks', { whole: true }));
   scene.add(stand, blind);
   const building = makeBuilding();
   scene.add(building.group);
@@ -185,7 +187,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   let seenLast = null; // the picture as it was drawn last: { w, h, tall }
   let since = HURRY.every - 2; // how many times by a link since somebody was in a hurry
   let hurried = 0; // and how often they were
-  const more = [hero, blind.touch]; // what stands in every scene and is in none of them
+  const more = [hero, blind.touch, ...blind.ticks]; // what stands in every scene and is in none of them
   const lean = { to: null, k: 0, x: 0, y: 0, in: [0, 1, 2].map(() => ({ at: 0, goes: 0 })) }; // where the pointer is, and how far the picture has leaned
   const way = { to: 0, at: 0, goes: 0, frame: null }; // how far the picture has made way, and for where
   let drew = null;

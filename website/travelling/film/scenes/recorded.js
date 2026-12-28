@@ -57,6 +57,8 @@
  * All places in the room are in its own measure, `K` of the film's.
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads as leads_ } from '../pointing.js'; // (`leads` here: whose picture is the largest)
 import { TRACE } from '../trace.js';
 import { picture } from '../cel.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -553,7 +555,7 @@ export default function recorded({ scene }) {
   const post = bake(all(tube([[0.5, -1.36, -0.2], [0.14, -1.36, -0.04], [0, -1.24, 0], [0, -0.9, 0], [0, 0, 0]], 0.04, clay(SKY)), put(slab(0.36, 0.26, 0.07, clay(IRIS), { r: 0.08 }), 0, 0, 0, 0, Math.PI / 2 - 0.25)), stuff);
   post.position.set(POST.x, POST.tall - 0.02, POST.z);
   const beat = { value: 0 };
-  const monitor = new THREE.Group();
+  const monitor = leads_(gives(new THREE.Group(), 'rocks'), 'monitor', { from: SCREENED.y - 0.6 });
   const stand = bake(all(put(rod(0.045, 1.7, clay(WHITE)), 0, 0.9, 0), put(rod(0.42, 0.08, clay(SKY), 0.36), 0, 0.05, 0)), stuff);
   const face = new THREE.Group();
   const shell = bake(all(slab(1.36, 0.98, 0.16, clay(WHITE), { r: 0.18 })), stuff);
@@ -611,7 +613,7 @@ export default function recorded({ scene }) {
       all(slab(0.52, 0.38, 0.26, clay(WHITE), { r: 0.1 }), put(rod(0.13, 0.1, clay(IRIS)), 0, 0, 0.15, Math.PI / 2), put(rod(0.095, 0.03, clay(INK.slate)), 0, 0, 0.2, Math.PI / 2), put(ball(0.035, clay(MINT)), -0.19, 0.11, 0.12), ...[-1, 1].map((s) => put(rod(0.075, 0.05, clay(DEEP)), s * 0.12, 0, -0.15, Math.PI / 2))),
       stuff
     );
-    room.add(m);
+    room.add(leads_(gives(m, 'nudges'), 'camera'));
     return m;
   };
   const heads = [body(), body(), body()];

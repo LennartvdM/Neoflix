@@ -38,6 +38,7 @@
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
+import { leads } from './pointing.js';
 import { TRACE } from './trace.js';
 import { picture } from './cel.js';
 import { HAIR, INK, ROLE, ball, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
@@ -93,7 +94,7 @@ export function note(tone) {
     o.position.set((w - 0.24) / 2, y, 0.016);
     g.add(o);
   });
-  return gives(g, 'flutters');
+  return leads(gives(g, 'flutters'), 'note');
 }
 /** How far along it is, watched back. */
 export const progress = (t) => (((t - ROUNDS.from) / ROUNDS.every) % 1 + 1) % 1;

@@ -29,7 +29,7 @@ No warm colours outside footage, no black in the animations, nothing loops, no j
 ## What leads where
 
 What is built is `../leads.js` (plain data; `scripts/travelling-leads.mjs`, in `build.sh`, fails on a page, part or sheet that isn't there). This is the whole walk through the
-film, 2026-12-28; **bold** is built.
+film, 2026-12-28.
 
 | Place | Thing | Page · part |
 |---|---|---|
@@ -41,22 +41,22 @@ film, 2026-12-28; **bold** is built.
 | desk | the recording | the-first-look · Ruben looks back |
 | notes | the three notes on the screen's edge | the-first-look · the sheet "Questions for a first look" |
 | peer | what the colleague makes of it (the cloud) | other-uses · Coaching in Melbourne |
-| **plan** | the board with everybody's week | what-it-costs · The hours in Leiden |
-| together | the recording; the clouds | a-session · Half an hour; the-room · When somebody is worried |
-| **packet** | the other group; the globe; the cabinet | two-units · How they went about it; elsewhere · Where else it has been done; kept-for · How long, where, and for whom |
+| plan | the board with everybody's week | what-it-costs · The hours in Leiden |
+| together | the recording (not the clouds: they do not see it yet, and no part is about that) | a-session · Half an hour, from beginning to end |
+| packet | the other group; the globe; the cabinet | two-units · How they went about it; elsewhere · Where else it has been done; kept-for · How long, where, and for whom |
 | wider | nothing: the three rooms open already when pointed at, and nobody has described those cases | |
 | teach | the whiteboard | other-uses · For teaching |
-| units | the four screens | like-ours · Side by side |
+| units | the large screen; the three small ones | like-ours · Which one looks like yours?, Side by side |
 | fork | nothing: its rooms are doors already | |
 | yours | the phone; the camera that is held out to you | what-is-recorded · On the day; how-to-begin · Step by step |
 | What do you record? | the monitor; the camera on the ceiling; Melbourne's warm one | what-is-recorded · What the units use, The equipment |
-| Who sees it first? | the recording; the empty seat; the pairs | the-first-look · From the recording to the session, How the units arrange it; other-uses · Coaching in Melbourne |
-| Who is in the room? | Leiden's hall; **Philadelphia's calendar**; Melbourne's two screens | the-room · Who comes, and how often, What staff in Melbourne said |
+| Who sees it first? | the recording | the-first-look · From the recording to the session, How the units arrange it; other-uses · Coaching in Melbourne |
+| Who is in the room? | the recording (Leiden, Vienna); Philadelphia's calendar; Melbourne's two screens | the-room · Who comes, and how often, What staff in Melbourne said |
 | Is your team all right with it? | the three ticks; the blind; the megaphone; the sheet that is signed | the-staffs-say · Asking three times, If somebody says no, What people were hesitant about; the sheet "An agreement with the staff" |
-| Is the family all right with it? | **Philadelphia's calendar**; the clipboard; the suitcase | the-familys-say · What the units ask, What a family will want to know; other-uses · Before any other use |
-| How long do you keep it? | **the cabinet; the lock; the calendars** | kept-for · How long, where, and for whom, To arrange with IT |
+| Is the family all right with it? | Philadelphia's calendar; the clipboard; the suitcase | the-familys-say · What the units ask, What a family will want to know, the sheet "What you can tell a parent"; other-uses · Before any other use |
+| How long do you keep it? | the cabinet; the lock; the calendars | kept-for · How long, where, and for whom, To arrange with IT |
 | Can the family see it too? | the copy in their lap; the recording that is turned away | the-family-sees-it · What parents can see in Leiden, To agree on before you offer it |
-| What changed because of it? | the gloves by the sink; the command; the halt; Vienna's things; the doll | what-changed · The gloves by the sink, One command, two meanings, How it came to a time-out; two-units · Seven differences; other-uses · For teaching |
+| What changed because of it? | the gloves by the sink; the command; the halt; Vienna's things; Philadelphia's recording; the doll | what-changed · How a point is followed up, The gloves by the sink, One command, two meanings, How it came to a time-out; two-units · Seven differences; other-uses · For teaching |
 
 ## How it works
 
@@ -69,6 +69,18 @@ film, 2026-12-28; **bold** is built.
 - `node scripts/travelling-clicks.mjs` clicks everything, with a mouse, a finger and by the keyboard, and looks whether it lands at its heading and Back is the scene again.
 
 ## Log
+
+### 2. The rest of the film (2026-12-28)
+
+**Expected:** that every place has one thing that asks to be read about, and that the list above holds once one sees it. **Built:** 52 things in 42 scenes and units; without any are the corridors, the three rooms and the wall (see the list). Where a label says something else than the heading, that is because
+it belongs to the thing: at the notes "Questions for a first look", at the lock "What to arrange with IT".
+
+**Seen:** all of them with their label up, in a window, and the story's on a phone as well. In "What changed?" each of Leiden's three corners is one thing, with who is at it: pointing at a glove of 20 px is a game of skill. A label of two lines had an empty strip at its side: they are one line now.
+In "What do you record?" the largest camera hangs above the window, behind the panel, and got the label: the one that can be seen best has it now. There the picture goes into a camera and out again, and nothing leads anywhere meanwhile.
+
+**Dropped:** the clouds round the table (they don't see it yet, and "When somebody is worried" is about something else); the towels in Vienna's team; the cake.
+
+**Changed outside my own files:** a name for a thing, and where it had none its small answer (`nudges`, for a camera somebody wears), in `thinker.js`, `headcam.js`, `blind.js`, `asks.js`, `beside.js`, `changed.js`, `megaphone.js`, `recorded.js`, `room.js`, `shown.js`, `suitcase.js`, `teach.js`, `units.js`, `yours.js`. Nobody moves otherwise than before. **The opening:** `moment` shows the same.
 
 ### 1. The globe, and what answered already (2026-12-28)
 

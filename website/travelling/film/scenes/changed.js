@@ -28,6 +28,8 @@
  * tries one of the three once more, the camera comes by again.
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { INK, ROLE, ball, breath, clamp, clay, ease, glow, grow, hand, hoop, infant, mesh, mix, motes, person, pill, rnd, seg, slab, span, v3, veil, asDrawn } from '../kit.js';
 import { headcam } from '../headcam.js';
 import { brings } from '../brings.js';
@@ -99,8 +101,9 @@ const HABITS = improv({ comes: [4.7, 4.7] }, { seed: 42, pause: [4, 11] });
 const CALLS = improv({ says: [3.4, 3.4] }, { seed: 43, pause: [6, 13] });
 
 const SAFE = 0.68; // where the box goes: dry
+// (Each of the three is one thing that leads somewhere, with who is at it: pointing.js.)
 function gloves() {
-  const g = new THREE.Group();
+  const g = leads(new THREE.Group(), 'gloves');
   const bowl = mesh(new THREE.LatheGeometry(new THREE.SplineCurve([[0, 0.4], [0.2, 0.42], [0.33, 0.52], [0.36, 0.62], [0.33, 0.625], [0.27, 0.54], [0.14, 0.48], [0, 0.47]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(40), 40), clay('#ffffff'));
   const foot = mesh(new THREE.CylinderGeometry(0.09, 0.17, 0.42, 28), clay(INK.sky));
   foot.position.y = 0.21;
@@ -195,7 +198,7 @@ function cup(tone = INK.sky) {
 }
 
 function words() {
-  const g = new THREE.Group();
+  const g = leads(new THREE.Group(), 'command');
   const caller = actor({ tone: ROLE.doctor, size: 0.74 });
   const says = balloon({ tube: () => { const t = tube(); t.scale.setScalar(1.15); return new THREE.Group().add(t); } });
   const two = [-1, 1].map((s) => {
@@ -249,7 +252,7 @@ function words() {
 }
 
 function timeout() {
-  const g = new THREE.Group();
+  const g = leads(new THREE.Group(), 'timeout');
   const bed = slab(0.98, 0.5, 0.1, clay(INK.sky), { r: 0.2, bevel: 0.035 });
   bed.rotation.x = -Math.PI / 2;
   bed.position.y = 0.42;
@@ -570,7 +573,7 @@ const [SMALL, HELD, LARGE] = [0.5, 0.58, 0.8];
 function vienna(film) {
   const g = new THREE.Group();
   const theirs = screenOf(film, 1); // the same work, by others
-  const things = [detectors(), ultrasound(), drape()];
+  const things = [detectors(), ultrasound(), drape()].map((o) => leads(o, 'things'));
   g.add(theirs, ...things);
   const flat = (w, d, y, tone) => {
     const top = slab(w, d, 0.06, clay('#ffffff'), { r: 0.12, bevel: 0.02 });
@@ -779,7 +782,7 @@ const OUT = poses([[0, LINE[3]], [0.9, { x: -0.1, z: 0.0, r: 1.9 }, ease.sine], 
 const PUPILS = [ROLE.other, INK.mint, ROLE.guide, ROLE.nurse, ROLE.other, ROLE.nurse];
 function course() {
   const g = new THREE.Group();
-  const what = new THREE.Group();
+  const what = leads(gives(new THREE.Group(), 'rocks'), 'doll');
   const top = slab(1.36, 0.8, 0.08, clay('#ffffff'), { r: 0.2 });
   top.rotation.x = -Math.PI / 2;
   top.position.y = DOLL.y - 0.02;
