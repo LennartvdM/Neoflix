@@ -29,7 +29,7 @@ function Keeps({ at: n, lit }) {
   const wide = (days) => Math.min(1.03, days / scale);
   return (
     <Room title={now.title}>
-      <Near on={n < 2}><g opacity="0.5"><Rack x={-276} y={236} k={1.5} /><Rack x={-94} y={236} k={1.5} /></g></Near>
+      <Near on={n < 2}><g opacity="0.7"><Rack x={-276} y={396} k={1.5} /><Rack x={-94} y={396} k={1.5} /></g></Near>
       <Set on={now.screen && !gone}><Screen /></Set>
       <Set on={gone}><Screen off /></Set>
       <Recording x={280} y={gone ? 150 : 96} on={gone} gone={gone} />

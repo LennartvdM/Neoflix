@@ -66,7 +66,8 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 - The story's session made the frame in which the words stand in the picture, out of focus there. Under every text was the same window; now it can be what the text is at (`Near` in `props.jsx`, left of 0): the colleagues who don't
   see the recording yet, large and from behind, who lean into focus at "the others"; two more in the room who hear that the camera is on; the server of the hospital, twice, because it is the same one.
-- Where a text comes down to the foot of the picture nobody stands under it: large heads behind a link made it hard to read. The servers are at half strength for the same reason.
+- Where a text comes down to the foot of the picture nobody stands under it: large heads behind a link made it hard to read. The servers were at half strength for the same reason; when the blur
+  went from 7 to 2 px (the owner: not that blurred) their drawers ran through the words after all, and now they stand below them.
 - The picture's own title is gone beside a text in my walks (`said`): it said the heading next to it once more. Above a text, on a phone, it is still there. For half an hour it was gone in everybody's walks, and with it
   "in percent" over a chart (`works.jsx`): a title that says more than the heading stays.
 
