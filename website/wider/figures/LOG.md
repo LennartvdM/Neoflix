@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 57 · The sheet with everything on it (2026-12-28)
+
+- On the owner's sheet with all figures (`scripts/figures-sheet.mjs`) a scrollytell was its first picture with all its words running through it, so of six stops one saw one, and badly. Now every stop has its own picture there, over its own words;
+  the half hour stands in two columns. Nothing on the site changed.
+
 ### 56 · No small people in a lot of white (2026-12-28)
 
 - The owner disliked the scrollytell's panel: small figures low in an empty panel, and blurred heads behind the words (the heads were round 41, mine). The story's session has rebuilt it; `Near` and its uses go out as soon as that
