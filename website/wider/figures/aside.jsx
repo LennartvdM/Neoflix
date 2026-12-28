@@ -187,7 +187,24 @@ const Watch = () => (
   </Scene>
 );
 
+/** Anonymised, and recognised all the same: the squares are over the face, and the hair isn't. */
+const SQUARES = ['#dfe7f8', '#cbd7f4', '#eef3fc', '#d6e0f6', '#c3d0f0'];
+const Known = () => (
+  <Scene>
+    <rect x="34" y="14" width="152" height="104" rx="10" fill="#e4ebfb" stroke={LINE} strokeWidth="1.8" />
+    <svg x="35" y="15" width="150" height="102" viewBox="35 15 150 102">
+      <path d="M76 122 q2 -34 34 -34 q32 0 34 34 z" fill={TONES.partner.body} stroke={TONES.partner.line} strokeWidth="1.8" />
+      <Head x={110} y={64} k={1.35} as="partner" look={-0.35} />
+      <g>{Array.from({ length: 16 }, (_, n) => <rect key={n} x={78 + (n % 4) * 12} y={49 + Math.floor(n / 4) * 11} width="12.4" height="11.4" fill={SQUARES[(n * 7 + Math.floor(n / 4)) % 5]} />)}</g>
+    </svg>
+    <Shade x={74} w={30} /><Shade x={150} w={30} />
+    <Person x={74} y={FLOOR} k={1.02} as="partner" turned />
+    <Person x={150} y={FLOOR} k={1.02} as="parent" look={-0.8} />
+  </Scene>
+);
+
 export const SCENES = {
+  known: Known,
   watch: Watch,
   blur: Blur, glass: Glass, memory: Memory, self: Self, told: Told, few: Few,
   cover: Cover, parents: Parents, explain: Explain, phone: Phone, row: Row, form: Form, behind: Behind, chair: Chair, two: Two };

@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 43 · What parents see (2026-12-28)
+
+- After its walk, Can the family see it too? had a list and a small table. The table is about two kinds of recording that differ in what is on them, so now one sees the two, with its questions and answers under them (`cansee.jsx`).
+  Beside the list stands its third line (`Known` in `aside.jsx`): the squares are over the face, and the bun gives it away.
+
 ### 42 · What isn't on it (2026-12-28)
 
 - All seven pages from top to bottom again. The longest stretch without a picture: the end of What do you record?, two cards of text in a row. Both are about something that isn't there, and that can be drawn (`gaps.jsx`).

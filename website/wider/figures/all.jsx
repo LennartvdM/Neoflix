@@ -5,6 +5,7 @@ import { AskedThrice } from './asked';
 import { Begins } from './begins';
 import { Comes } from './comes';
 import { Compare } from './compare';
+import { CanSee } from './cansee';
 import { Missed, Sound } from './gaps';
 import { Discomfort, Nine } from './consent';
 import { Attempt, Cords, Pemba, Stopped } from './counts';
@@ -50,6 +51,7 @@ export default {
   attempt: Attempt,
   begins: Begins,
   beyond: Beyond,
+  'can-see': CanSee,
   comes: Comes,
   compare: Compare,
   cords: Cords,
