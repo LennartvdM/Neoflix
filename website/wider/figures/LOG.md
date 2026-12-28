@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 40 · An ear (2026-12-28)
+
+- The owner: "Maybe a small round ident in the headpiece for the characters that have hair, to suggest ears and differentiate them from caps which also separates them from medical personnel". It is a bite out of the hairline in
+  `shape.js` (`ear`), on the head and not on the drawing, so it turns along. Seen from the front or from behind it became a splinter at the edge: only the ear that is turned to us is there, and hair is never seen from straight ahead.
+
 ### 39 · Out of the card, a little (2026-12-28)
 
 - The owner: "assets are allowed to slightly protrude from the white squares. If tasteful, slight playfulness and such. But don't overdo it". Four places: who has never been to a session is half outside it, and then sits in it; who hides behind
