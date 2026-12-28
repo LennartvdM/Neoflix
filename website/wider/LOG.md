@@ -31,6 +31,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 (Five heartbeats were skipped before this, "nothing worth doing". The owner asked why. It was the wrong call: written and checked isn't the same as convincing.)
 
+### 72 · Shorter names for the parts
+
+"On this page" stands beside the text now (the story's session), in a narrow column. Seventeen names were longer than 32 characters; sixteen are shorter. **Kept.** The first try shortened
+the meaning too: "When you have to ask" made a rule of what the units happen to do, and "Seven differences that mattered" claimed more than the paper. In the toolbox they keep a full name (`as`).
+
 ### 71 · Does it work, again
 
 Expected: something newer than the literature review our page rests on, which stopped in October 2021. Went through some ninety titles in Europe PMC, and read five papers. **Kept** four:

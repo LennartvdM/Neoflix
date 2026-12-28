@@ -157,7 +157,7 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'the-first-look': [
     {
-      kind: 'dialogue', name: 'Ruben looks back with a colleague', at: 57,
+      kind: 'dialogue', name: 'Ruben looks back', at: 57,
       lines: [
         { who: 'Colleague', text: 'I’m curious. What do you remember about the procedure?' },
         { who: 'Ruben', text: 'I found it difficult to get the catheter right. I could see everything clearly, however actually inserting the catheter was tough.' },
@@ -428,12 +428,12 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 3', 'Toolbox 13.4'],
     },
     {
-      kind: 'history', name: 'Who judges how much sedation is needed',
+      kind: 'history', name: 'Who judges the sedation',
       text: 'It came up in a session that nobody spends as much time with a baby as the nurse does, so that the nurse might be the first to say whether it needs more. Everybody was told, and on later recordings nurses spoke up sooner about a baby’s comfort.',
       from: ['Paper 3', 'Toolbox 13.3'],
     },
     {
-      kind: 'history', name: 'What another hospital hadn’t known',
+      kind: 'history', name: 'How long intubation took',
       text: 'A hospital in the United States went through its recordings of twenty newborns who were intubated in the delivery room. An attempt took 65 seconds on average, while the guideline there says 30. With a video laryngoscope the first attempt succeeded less often than without one, although studies elsewhere find the opposite.\n\nThe numbers are small, and what they did about it hasn’t been reported yet. But there had been little awareness of it before they looked.',
       from: ['Hill 2025'],
     },
@@ -493,7 +493,7 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'the-familys-say': [
     {
-      kind: 'table', name: 'It depends on what is recorded, and what for',
+      kind: 'table', name: 'What the units ask',
       heads: ['', 'What is asked', 'Where'],
       rows: [
         ['Only the baby and the hands', 'Parents aren’t asked separately. It’s part of the medical record, so they can see it.', 'Leiden'],
@@ -562,7 +562,7 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'a-mistake': [
     {
-      kind: 'list', name: 'To ask your legal department, before the first recording',
+      kind: 'list', name: 'To ask your legal department',
       lines: [
         'Could a recording be used in court here?',
         'Does it have any protection here if it was made to improve care?',
@@ -572,7 +572,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 3.1', 'Toolbox 3.2'],
     },
     {
-      kind: 'table', name: 'Two ways of looking at a recording',
+      kind: 'table', name: 'Two ways of looking',
       heads: ['', 'Looking for what went wrong', 'Looking at how it usually goes right'],
       rows: [
         ['What you look for', 'Errors, and where people departed from the guideline', 'How people adapt to this child, this team and this situation'],
@@ -601,7 +601,7 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   'two-units': [
     {
-      kind: 'table', name: 'Seven differences that led to something',
+      kind: 'table', name: 'Seven that led to something',
       heads: ['', 'Leiden', 'Vienna', 'What changed'],
       rows: [
         ['Checking the position of the tube', 'A CO₂ detector, always', 'A CO₂ detector only when in doubt', 'Vienna uses it more often.'],
@@ -616,7 +616,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 6'],
     },
     {
-      kind: 'table', name: 'And some that stayed as they were',
+      kind: 'table', name: 'And some that stayed',
       heads: ['', 'Leiden', 'Vienna'],
       rows: [
         ['Fixing the tube', 'Sutured', 'Adhesive strips'],
@@ -700,7 +700,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 3.1', 'Paper 2'],
     },
     {
-      kind: 'list', name: 'What colleagues in Leiden got out of it',
+      kind: 'list', name: 'What Leiden got out of it',
       lines: [
         'They saw things they did without realising.',
         'They noticed how they acted towards each other.',
@@ -778,7 +778,7 @@ So the form changed along the way. They added a closing round, in which the chai
       who: 'The chair, opening the session', from: ['film'],
     },
     {
-      kind: 'dialogue', name: 'About what had been agreed beforehand', at: 177,
+      kind: 'dialogue', name: 'About what was agreed', at: 177,
       lines: [
         { who: 'Colleague', text: 'Did you agree on when to say something if the saturations dropped?' },
         { who: 'Ruben', text: 'No, we didn’t set a specific threshold.' },
@@ -797,7 +797,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['film'],
     },
     {
-      kind: 'dialogue', name: 'About something that could be better', at: 309,
+      kind: 'dialogue', name: 'About what could be better', at: 309,
       lines: [
         { who: 'Colleague', text: 'Yeah, while we’re on the subject of communication, I think there could be more clarity about the exact dose.' },
         { who: 'Ruben', text: 'Yeah, that wasn’t very clear, I realize that now.' },
@@ -818,7 +818,7 @@ So the form changed along the way. They added a closing round, in which the chai
   ],
   elsewhere: [
     {
-      kind: 'table', name: 'Where it has been done, and what for',
+      kind: 'table', name: 'Where it has been done',
       heads: ['', 'What they used recordings for', 'Study'],
       rows: [
         ['Trauma: the pace', 'To see where time was lost, and set goals for the main steps', 'Taylor'],
@@ -874,7 +874,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['FAQ', 'Toolbox 17', 'Paper 3'],
     },
     {
-      kind: 'list', name: 'To go through together, once in a while',
+      kind: 'list', name: 'Once in a while, together',
       lines: [
         'Do people still say on [the forms](/sheets/afterwards) that they feel safe enough to speak?',
         'What came out of the sessions, and what has been done with it?',
@@ -908,7 +908,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 17', 'Paper 3', 'Paper 4'],
     },
     {
-      kind: 'list', name: 'What staff in Leiden would like to add',
+      kind: 'list', name: 'What staff in Leiden miss',
       lines: ['Chest drains and lumbar punctures.', 'The nurse’s point of view.', 'Teaching.', 'What parents think.'],
       note: 'From the interviews, so some of it may have been done by now.',
       from: ['Paper 2'],
@@ -951,7 +951,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Paper 5', 'Toolbox 13.2'],
     },
     {
-      kind: 'list', name: 'Before you use a recording for something else',
+      kind: 'list', name: 'Before any other use',
       lines: [
         'Ask the staff and the family for consent for this use, also if they agreed to the first.',
         'For research, go to the ethics committee before you collect anything.',
@@ -961,7 +961,7 @@ So the form changed along the way. They added a closing round, in which the chai
       from: ['Toolbox 15', 'Toolbox 9', 'FAQ'],
     },
     {
-      kind: 'history', name: 'What came of the coaching in Melbourne',
+      kind: 'history', name: 'Coaching in Melbourne',
       text: 'Seven fellows and two nurses went through recordings of their own resuscitations with a coach, in fourteen sessions altogether, and were interviewed about it. They remembered more of what had happened, and got feedback on what they wanted to learn themselves. Not everybody was equally comfortable watching themselves, but all of them found that it was worth it.\n\nIt’s a small study, so far only published as a conference abstract, and it’s about what they thought of it. Whether they did anything differently afterwards wasn’t looked at.',
       from: ['Ni 2025'],
     },
