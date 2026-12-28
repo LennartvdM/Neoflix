@@ -1,6 +1,6 @@
 /**
  * worries.jsx — what people were hesitant about (Is your team all right with it?): four pairs, what it was and what became of it, each with its own sentence under it.
- * The one who hides from the camera stands behind it, the only place it can't see, and the consultant stands in front of the trainee. The words are `tells` in
+ * The one who hides from the camera stands behind it, the only place it can't see, nearly out of the picture; who has never been to a session is still half outside it; and the consultant stands in front of the trainee. The words are `tells` in
  * wider/content/more.js: `text` is the worry, `then` what became of it, and the last is about the reader's own colleagues.
  */
 import React from 'react';
@@ -14,12 +14,12 @@ const line = [70, 150, 230, 310, 390];
 const STOPS = [
   {
     bed: true, camera: true,
-    first: [at('nurse', 'nervous', 96, FRONT, 474), at('doctor', 'team', 200, BACK, 474), null, at('nurse', 'nervous', 502, BACK + 26, 380)],
+    first: [at('nurse', 'nervous', 96, FRONT, 474), at('doctor', 'team', 200, BACK, 474), null, at('nurse', 'nervous', 552, BACK + 32, 380)],
     later: [at('nurse', 'forgot', 96, FRONT, 280), at('doctor', 'forgot', 180, BACK, 280), null, at('nurse', 'forgot', 330, BACK, 240)],
   },
   {
     screen: true,
-    first: [at('nurse', 'nurses', 34, BACK, 280), at('doctor', 'team', 330, FRONT, 280), null, at('nurse', 'nurses', 84, BACK + 34, 280), at('chair', 'chair', 480, FRONT, 300), ...others('team')],
+    first: [at('nurse', 'nurses', -14, BACK + 8, 280), at('doctor', 'team', 330, FRONT, 280), null, at('nurse', 'nurses', 26, BACK + 52, 280), at('chair', 'chair', 480, FRONT, 300), ...others('team')],
     later: [at('nurse', 'sat', 170, FRONT, 280), at('doctor', 'team', 330, FRONT, 280), null, at('nurse', 'sat', 248, FRONT, 280), at('chair', 'chair', 480, FRONT, 300), ...others('team')],
   },
   {
@@ -44,7 +44,7 @@ function Scene({ of: n, later }) {
       <Set on={now.bed}><Bed x={256} y={300} /></Set>
       <Set on={now.screen}><Screen /></Set>
       {who.map((p, k) => ({ p, k })).filter(({ p }) => p).sort((a, b) => a.p.y - b.p.y).map(({ p, k }) => <Folk key={k} k={k} p={{ ...p, is: undefined }} at={0} />)}
-      <Set on={now.camera}><g opacity={forgotten ? 0.35 : 1}><Camera x={474} y={334} runs={!forgotten} /></g></Set>
+      <Set on={now.camera}><g opacity={forgotten ? 0.35 : 1}><Camera x={n === 0 ? 520 : 474} y={334} runs={!forgotten} /></g></Set>
       {n === 3 && later ? <Says x={who[4].x} y={who[4].y} says="told" /> : null}
     </svg>
   );
