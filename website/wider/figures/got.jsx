@@ -11,7 +11,7 @@ const LINE = '#8b9ac2';
 const Screen = ({ x, y, w, h, id, children }) => (
   <g transform={`translate(${x} ${y})`}>
     <clipPath id={id}><rect width={w} height={h} rx="8" /></clipPath>
-    <g clipPath={`url(#${id})`}><rect width={w} height={h} fill={real('wall')} /><rect y={h * 0.76} width={w} height={h * 0.24} fill={real('floorLit')} />{children}</g>
+    <g clipPath={`url(#${id})`} className="nfg-film"><rect width={w} height={h} fill={real('wall')} /><rect y={h * 0.76} width={w} height={h * 0.24} fill={real('floorLit')} />{children}</g>
     <rect width={w} height={h} rx="8" fill="none" stroke={LINE} strokeWidth="1.8" />
   </g>
 );
@@ -42,7 +42,7 @@ const Long = () => (
   <>
     <Person x={62} y={110} k={1.12} as="nurse" look={0.7} />
     <circle cx="101" cy="47" r="3.4" fill="#fff" stroke={LINE} strokeWidth="1.6" /><circle cx="112" cy="39" r="5" fill="#fff" stroke={LINE} strokeWidth="1.6" /><rect x="122" y="10" width="68" height="44" rx="20" fill="#fff" stroke={LINE} strokeWidth="1.8" /><Frames x={137.5} y={19} n={1} />
-    <Frames x={14} y={126} n={6} /><path d="M260 126 H257 Q254 126 254 129 V149 Q254 152 257 152 H260 Z" fill={real('wood')} /><path d="M260 126 H257 Q254 126 254 129 V149 Q254 152 257 152 H260" fill="none" stroke={LINE} strokeWidth="1.5" />
+    <Frames x={14} y={126} n={6} /><g className="nfg-film"><path d="M260 126 H257 Q254 126 254 129 V149 Q254 152 257 152 H260 Z" fill={real('wood')} /></g><path d="M260 126 H257 Q254 126 254 129 V149 Q254 152 257 152 H260" fill="none" stroke={LINE} strokeWidth="1.5" />
   </>
 );
 /** Why it is done like that, from the one who does it. */

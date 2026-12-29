@@ -48,6 +48,8 @@ export function Recorded({ left = true, right = true, who = true, line = true, b
   const c = bare ? PALE : FILM;
   return (
     <g clipPath={bare ? undefined : `url(#${id})`}>
+      {bare ? null : <rect x="-75" y="-43" width="150" height="86" fill="#eef2fb" />}
+      <g className={bare ? undefined : 'nfg-film'}>
       {bare ? null : (
         <>
           <clipPath id={id}><rect x="-75" y="-43" width="150" height="86" rx="9" /></clipPath>
@@ -61,6 +63,7 @@ export function Recorded({ left = true, right = true, who = true, line = true, b
       {left ? <Glove c={c} /> : null}
       {right ? <g transform="scale(-1 1)"><Glove c={c} /></g> : null}
       {bare || !line ? null : <><path d="M-76 27 H76 V44 H-76 Z" fill="#fbfcff" stroke="#c9d5ec" strokeWidth="1" /><path d="M-68 36 q6.5 -9 13 0 t13 0 t13 0 t13 0 t13 0 t13 0 t13 0 t13 0" fill="none" stroke={LINE} strokeWidth="2.4" strokeLinecap="round" /></>}
+      </g>
     </g>
   );
 }

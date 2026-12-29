@@ -7,7 +7,7 @@ import { edge, real } from '../../travelling/film/palette.js';
 import { Child, Recorded } from './child';
 import { Head } from './people';
 
-const Shot = ({ children, box = '0 0 64 44' }) => <svg viewBox={box} preserveAspectRatio="xMidYMid slice" aria-hidden="true">{children}</svg>;
+const Shot = ({ children, box = '0 0 64 44' }) => <svg viewBox={box} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g className="nfg-film">{children}</g></svg>;
 const BARS = [3, 6, 10, 7, 12, 8, 4, 2, 2, 5, 9, 13, 9, 6, 3];
 const COLUMNS = [
   ['The whole room', <Shot><rect width="64" height="44" fill={real('wall')} /><rect y="31" width="64" height="13" fill={real('floorLit')} />{[['doctor', 15, 0.7], ['nurse', 33, 0], ['doctor', 50, -0.7]].map(([as, x, look]) => <g key={x}><rect x={x - 5} y="19" width="10" height="13" rx="4" fill={real(as)} /><Head x={x} y={14} k={0.32} as={as} look={look} film /></g>)}<rect x="17" y="33" width="31" height="3" rx="1.5" fill={real('sheet')} /><Child x={32} y={29} k={0.32} film /></Shot>],

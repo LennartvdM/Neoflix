@@ -54,7 +54,7 @@ export const GLANCES = {
     <><Ask x={17} /><On x={43} /><Paper x={70} tick /></>,
   ],
   'the-familys-say': [
-    <><Screen x={29}><rect x="-25" y="-16" width="50" height="32" rx="4" fill={real('wall')} /><g transform="translate(0 4)"><Head x={-9} y={0} k={0.32} as="parent" film /><Head x={9} y={0} k={0.32} as="partner" film /></g></Screen><On x={68} /><Ask x={94} /></>,
+    <><Screen x={29}><g className="nfg-film"><rect x="-25" y="-16" width="50" height="32" rx="4" fill={real('wall')} /><g transform="translate(0 4)"><Head x={-9} y={0} k={0.32} as="parent" film /><Head x={9} y={0} k={0.32} as="partner" film /></g></g></Screen><On x={68} /><Ask x={94} /></>,
     <Paper x={16} />,
     <><path d="M6 42 V8 H34 V42 M2 42 H40" {...line} stroke={L} strokeWidth="2" /><circle cx="28" cy="26" r="1.8" fill={L} /><On x={54} /><Paper x={82} tick /></>,
     <><Paper x={16} tick /></>,

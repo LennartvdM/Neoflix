@@ -192,12 +192,12 @@ const Watch = () => (
 const SQUARES = ['familySkin', 'nurseSkin', 'otherSkin', 'learnerSkin', 'doctorSkin'].map(real);
 const Known = () => (
   <Scene>
-    <rect x="34" y="14" width="152" height="104" rx="10" fill={real('wall')} stroke={LINE} strokeWidth="1.8" />
+    <rect x="34" y="14" width="152" height="104" rx="10" fill="#eef2fb" /><g className="nfg-film"><rect x="34" y="14" width="152" height="104" rx="10" fill={real('wall')} stroke={LINE} strokeWidth="1.8" />
     <svg x="35" y="15" width="150" height="102" viewBox="35 15 150 102">
       <path d="M76 122 q2 -34 34 -34 q32 0 34 34 z" fill={real('family')} stroke={edge('dark')} strokeWidth="1.8" />
       <Head x={110} y={64} k={1.35} as="partner" look={-0.35} film />
       <g>{Array.from({ length: 16 }, (_, n) => <rect key={n} x={78 + (n % 4) * 12} y={49 + Math.floor(n / 4) * 11} width="12.4" height="11.4" fill={SQUARES[(n * 7 + Math.floor(n / 4)) % 5]} />)}</g>
-    </svg>
+    </svg></g>
     <Shade x={74} w={30} /><Shade x={150} w={30} />
     <Person x={74} y={FLOOR} k={1.02} as="partner" turned />
     <Person x={150} y={FLOOR} k={1.02} as="parent" look={-0.8} />
