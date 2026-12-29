@@ -38,6 +38,7 @@
  *   cam.spot(out)                where in the picture the hand is
  */
 import * as THREE from 'three';
+import { leads } from './pointing.js';
 import { TRACE } from './trace.js';
 import { picture } from './cel.js';
 import { HAIR, INK, ROLE, ball, clamp, ease, grow, clay, glow, mesh, mix, person, pill, seg, slab, span, v3 } from './kit.js';
@@ -49,7 +50,7 @@ import { DRESSES, SNAPS, handiwork, lingers } from './handiwork.js';
 import { settles } from './improv.js';
 import { bake, figure, together } from './scenes/changed-bits.js';
 import { corridors } from './corridors.js';
-import { DEEP, PEOPLE, THINGS, daylit, develops, real, skinOf } from './footage.js';
+import { DEEP, PEOPLE, THINGS, colour, daylit, develops, inColour, real, skinOf } from './footage.js';
 
 /** How the recording stands once it is a screen (`onfilm`), and what of it is screen. */
 export const OPEN = { s: 1.24, y: 1.62 };
@@ -93,7 +94,7 @@ export function note(tone) {
     o.position.set((w - 0.24) / 2, y, 0.016);
     g.add(o);
   });
-  return gives(g, 'flutters');
+  return leads(gives(g, 'flutters'), 'note');
 }
 /** How far along it is, watched back. */
 export const progress = (t) => (((t - ROUNDS.from) / ROUNDS.every) % 1 + 1) % 1;
@@ -327,10 +328,12 @@ function recorder(outer) {
   ];
   const dressed = develops(new THREE.Object3D(), PEOPLE); // who is another one in every recording: across the table, and whose hands these are
   const light = daylit(scene, { sky, key, fill }, { power: DEEP });
+  let coloured = true;
   const develop = (yes) => {
     [...paints, dressed, light].forEach((o) => o(yes));
-    hands.thin(yes ? real('glovesThin') : null);
-    vitals.tones(yes ? [real('leafLight'), real('straw')] : null);
+    const real_ = yes && inColour();
+    hands.thin(real_ ? real('glovesThin') : null);
+    vitals.tones(real_ ? [real('leafLight'), real('straw')] : null);
   };
 
   const camera = new THREE.PerspectiveCamera(LENS, 1.6, 0.04, 40);
@@ -846,6 +849,12 @@ function recorder(outer) {
     record(renderer, cel, stage, ratio, shadows, clock, { need = [true], first = true } = {}) {
       frame = { ...stage, ratio };
       if (renderer.spares?.picture) return;
+      // Other colours: all of them, now.
+      if (coloured !== inColour()) {
+        coloured = inColour();
+        last.fill(-9);
+        panes.forEach((o) => o.material.uniforms.rec.value.set(colour('rec')));
+      }
       key.shadow.autoUpdate = !renderer.spares?.shadow;
       key.castShadow = shadows;
       turn4 += 1;

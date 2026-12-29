@@ -3,7 +3,7 @@
  * in the text, and have no caption. One scene is 220 wide and stands on its floor at y = 200.
  */
 import React from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Child, Recorded } from './child';
 import { Head, Person, TONES } from './people';
 

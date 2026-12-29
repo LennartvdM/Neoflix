@@ -24,7 +24,7 @@ otherwise. Rounds are logged in `travelling/EXPLORATION.md` (from 284) and `wide
   units side by side, a table to compare, steps, numbers with their source, a passage as it stands, a moment of the real
   session, what went wrong.
 - **"Merges into the toolbox … a new toolbox":** the toolbox is no longer a building next door. What is to *use* (a list
-  for the chair, questions, a proposal, the cameras compared, the fourteen steps) stands whole on the page it belongs to,
+  for the chair, questions, a proposal, the cameras compared, the fourteen steps) stands on the page it belongs to (a sheet to print shows its beginning, and opens there),
   and the story ends on "How do we start?", which is the toolbox's quick-start and leads to all of them. The 74 old pages
   keep their addresses; each new page says which of them it took over.
 

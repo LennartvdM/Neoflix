@@ -14,6 +14,9 @@ The brief for the session that does this, and its log. Branch `claude/neoflix-fo
 The rule was: no warm colours anywhere (a deviation from sterility), except the real clips. Now there are two worlds: **outside the footage nothing changes** (pale, blue and green,
 haze, no warmth, no black), and **inside it there is warmth**. The contrast is the point, so warmth that leaks out of a screen weakens it: nothing else on the site gets it, no button, no heading.
 
+**Beside a text (2026-12-29)** the footage is in the colours of all the rest, until one points at it: "just do the muted parts in full site palette, that's less confusing" (the owner). So every name in `palette.js` has a `REAL`
+and a `PALE` colour, `colours(yes)` in `footage.js` says which, and whoever gives something a footage colour by hand uses `colour(name)` or `develops(…)`, never `real(name)` alone.
+
 ## What is footage
 
 - What the camera on the forehead records, wherever it plays: carried, on wheels, at the desk, on a phone or tablet, in the hall, in the collage, on the small screens (`headcam.js`, and `carry.js`,
@@ -103,11 +106,17 @@ Seen by the story's session in the preview. **The lines** round who walks by wer
 On film they have less of it and are darker (`LINED`, `footage.js`; a scene tells `outline.js` by `userData.lined`). Darker alone was tried first and wasn't enough. **The first one he passes** was one orange ball: brown hair now, light skin,
 and a patient's pale gown in place of yellow. **The light under the words** had an edge: softer, and as long as the corridor isn't there yet (a link straight to it, a slow machine) it is the pale room's (`data-whole` on the film's canvas, set by `stage.js`).
 
-### 6 · Browns and purples, and who works there (2026-12-28, the story's session)
+### 6 · Browns beside purples, and who has which skin (2026-12-28)
 
-The owner: "everything is brown now. I'd rather see browns and desaturated purples". Walls, panelling, air and shadow are purple; doors, wood and the corridor's floor brown. In the operating room the floor is purple (`floorIn`)
-and the table brown: both brown had no contrast. **Skins:** "it needs to be representative of the Dutch population": mostly white, a few not, and **the janitor is never black**: nobody knows on a first visit that it is chance.
-**Skin in the shade** is warmer, not bluer (`cel.js`).
+The owner, on the colours in the preview (as passed on by the story's session, which made this, 48776e7): warm works, but everything was brown; browns *and* desaturated purples, for contrast. And nearly everybody on the staff had become dark-skinned: as in Leiden, mostly white,
+a few not, and never the janitor. **Now:** walls, panelling, air and shadow purple; floor, doors and wood brown; the skins said per person (the rule stands at `PEOPLE` in `footage.js`).
+**Learnt:** a warm colour is only warm beside something that is not. And a skin is not a colour like that of a wall: with one per colour of clothes, chance said something nobody meant.
+The pictures of the places (`public/travelling/places`) and the owner's sheet made again.
+
+### 7 · A purple floor under a brown table, and skin in the shade (2026-12-28, the story's session)
+
+The owner, of the operating room: "either the floor or the table needs to be desaturated purple, both brown is lacking contrast". The floor is (`floorIn`), the table stays brown. And "the kids have a ghoulish skin colour": one face was missing from
+the table, and every skin went blue-grey in the shade. Its shaded side is warmer now (`cel.js`; there is skin only on film).
 
 **Next:** nothing large left. The two people drawn on a screen by hand in the newest figures (`gaps.jsx`, `aside.jsx`): the figures' session does those.
 
@@ -115,5 +124,11 @@ and the table brown: both brown had no contrast. **Skins:** "it needs to be repr
 
 (what is theirs to decide, with what was assumed meanwhile)
 
-- **Which degree?** Built in the middle one, "warm and rich". Another is one number (`DEGREE` in `palette.js`).
+- **Which degree?** Built in the middle one, "warm and rich" (since round 6: browns beside calm purples, on the owner's word). Another is one number (`DEGREE` in `palette.js`).
 - **The thought at the end in colour:** assumed yes.
+
+## Beside a text (2026-12-29)
+
+The owner: "the sidebar shouldn't be louder than the text ... Not the film. But definitely the warm footage." In the column beside a page the film keeps its colours, and what is warm in it (red over blue, so whatever is on film)
+is washed: `calm` in `cel.js`, in the last pass over the whole window, never in a picture itself. 1 beside the text, 0.85 with the pointer over the column, 0 over the film; in the story and on a phone always 0.
+The same day: "the 'warm' footage needs extra muting as it's already a spot colour that only works if it's the focus of the story". So washed is all but without colour now, and the small pictures of places (in the column, the contents, under a page) do the same until one points at them: `Picture.jsx`, `--warm`.

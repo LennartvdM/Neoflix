@@ -38,12 +38,15 @@ export function homeOf(slug) {
   const home = HOMES.find(([, page]) => page === slug);
   return { s: at(home ? home[0] : 'yours') };
 }
-/** The page under a place of the story. Some places share one: the desk, the notes and the one colleague are all the first look. */
+/** The page under a place of the story. Some places share one: the desk, the notes and the one colleague are all the first look. Then each has its own part of it (`PARTS`: its name in more.js), and the text goes there as one walks on. */
 const DOORS = { ...Object.fromEntries(HOMES), beside: 'we-debrief', desk: 'the-first-look', notes: 'the-first-look', peer: 'the-first-look', yours: 'how-to-begin' };
+export const PARTS = { beside: 'What people remember afterwards', notes: 'Three more questions, and why', peer: 'Ruben looks back' };
 export function pageUnder({ s, q }) {
   const slug = s != null ? DOORS[STORY[s]?.id] : QUESTIONS[q]?.slug;
   return slug && PLACES[slug] ? slug : null;
 }
+/** And where on that page, or null: at its beginning. */
+export const partUnder = ({ s }) => PARTS[STORY[s]?.id] ?? null;
 /** The contents: the story's places that have pages at home, each with them; then the eight; then what is yours. */
 export const CONTENTS = [
   ...HOMES.map(([id, page]) => ({ s: at(id), pages: [page] })),

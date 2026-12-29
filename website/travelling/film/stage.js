@@ -21,12 +21,14 @@ import { makeBuilding } from './building.js';
 import { SCENES, roomOf } from '../world.js';
 import { RETURNS, clears, outOf } from './brings.js';
 import { drawn } from './cel.js';
+import { colours, inColour } from './footage.js';
 import { passer } from './passers.js';
 import { gloves } from './hands.js';
 import { hazed } from './haze.js';
 import { headcam } from './headcam.js';
 import { softens } from './soften.js';
 import { gives, makeNotice } from './notice.js';
+import { leads, makePointing } from './pointing.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
 /** Seconds a scene has to clear the stage, and the hero to be taken over. */
@@ -67,8 +69,6 @@ const OPENS = { eases: 2.4, by: 8, to: 0.52, grows: 1.32 };
  * has a weight and hangs in a spring: `stiff` (rad/s), and `rests`: under 1 it goes a little too far first (0.55: an eighth).
  */
 export const LEAN = { near: 1.05, side: 0.045, most: 2.2, stiff: 9, rests: 0.55 };
-/** Something comes to stand in the strip beside the scene, and the scene makes way (`yields`): the whole of it, so it is heavier, and goes a sixth too far first. */
-const YIELDS = { stiff: 5.5, rests: 0.5 };
 /** `it` { at, goes } on its way to `to` in that spring, `dt` seconds on. In small steps: a slow machine has the same spring. */
 function springs(it, to, dt, { stiff, rests } = LEAN) {
   const many = Math.ceil(dt * 120);
@@ -77,6 +77,8 @@ function springs(it, to, dt, { stiff, rests } = LEAN) {
     it.at += it.goes * (dt / many);
   }
 }
+
+const COLOURS = 420; // what is on film gets its colours, or gives them back (ms)
 
 /** What takes long and is kept once it is made (whoever goes by in the building, by kind; the gloves): in turns, before there is a stage at all. */
 export const before = () => [['doctor', 'duo'], ['bed', 'drip'], ['wheelchair', 'rollator'], ['janitor', 'kids', 'visitor']].map((kinds) => () => kinds.forEach((kind) => passer(kind, clay('#ffffff')))).concat(gloves);
@@ -122,16 +124,20 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const camera = new THREE.PerspectiveCamera(CAMERA_HOME.fov, 1.6, 0.1, 80);
   const hero = makeHero();
   hero.name = 'recording';
-  scene.add(gives(hero, 'hangs'));
+  scene.add(leads(gives(hero, 'hangs'), 'recording'));
   const stand = makeStand();
   const blind = makeBlind();
   stand.name = blind.name = 'its own'; // (for scripts/travelling-flow.mjs: what hangs on the recording is not in its way)
+  leads(blind.touch, 'blind');
+  blind.ticks.forEach((o) => leads(gives(o, 'puffs'), 'ticks', { whole: true }));
   scene.add(stand, blind);
   const building = makeBuilding();
   scene.add(building.group);
   renderer.localClippingEnabled = true;
   renderer.light = light; // (a phone: headcam.js)
   const cel = drawn(renderer);
+  colours(true);
+  let second = 0; // the one it was drawn at last
 
   const built = {};
   const on = (name) => {
@@ -179,10 +185,14 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   let opens = 0; // 0 where one is, 1 on the way
   let point = null; // where the pointer is on the canvas
   const notice = makeNotice(camera);
+  const pointing = makePointing(camera);
+  let led = null; // the name of what leads somewhere and is pointed at (../Leads.jsx)
+  let seenLast = null; // the picture as it was drawn last: { w, h, tall }
   let since = HURRY.every - 2; // how many times by a link since somebody was in a hurry
   let hurried = 0; // and how often they were
+  const more = [hero, blind.touch, ...blind.ticks]; // what stands in every scene and is in none of them
   const lean = { to: null, k: 0, x: 0, y: 0, in: [0, 1, 2].map(() => ({ at: 0, goes: 0 })) }; // where the pointer is, and how far the picture has leaned
-  const way = { to: 0, at: 0, goes: 0, frame: null }; // how far the picture has made way, and for where
+
   let drew = null;
   let shaded = 9; // how many frames ago the shadows were drawn (`thrift`)
   let filmed = true; // and whether there was a picture in the picture to be drawn in the last one
@@ -248,19 +258,34 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       Object.assign(frame, at);
     },
     /** The pointer is there over the picture: [x, y] in units of the room from its middle, y down; null: nowhere. */
-    /** The picture makes way: `k` (0..1) of the way to where `at` has it ({ x, y, tall }, as in `size`). */
-    yields(k, at) {
-      way.to = at ? k : 0;
-      if (at) way.frame = at;
-    },
-    /** And is still under way. */
-    yielding: () => way.at !== way.to,
     leans(to) {
       lean.to = to ?? null;
     },
     /** It is at this point of the canvas, in pixels: whoever is there notices (notice.js). Null: nowhere. */
     points(at) {
       point = at ?? null;
+    },
+    /** Which of the things called `names` is there, `slack` pixels round it included: { name, box }, or null (pointing.js). Not on the way, and not while one looks through a camera. */
+    leadAt: (names, point, slack, t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.at(names, point, seenLast, slack) : null),
+    /** Where that thing is now, in pixels of the canvas: [left, top, right, foot]; or null. */
+    leadBox: (name, t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.box(name, seenLast) : null),
+    leadCrowd: (t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.crowd(seenLast) : []),
+    /**
+     * What is on film goes quiet: beside a text one reads it has the colours of all the rest (footage.js, `colours`), and its own when it is pointed at. (The owner, 2026-12-29: it was washed first, half
+     * of its own colour, and that "looks like a colour blind mode rather than a muted palette".) From the one to the other the pictures go over into each other; before there is one, it is simply so.
+     */
+    calms(to = 0) {
+      const yes = to < 0.5;
+      if (yes === inColour()) return;
+      if (seenLast && now) {
+        api.draw(second);
+        cel.keeps(COLOURS);
+      }
+      colours(yes);
+    },
+    /** It is pointed at, or has the focus: it answers (notice.js). Null: none. */
+    leads(name) {
+      led = name ?? null;
     },
     shadows(yes) {
       if (key.castShadow === yes) return;
@@ -507,6 +532,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     },
     draw(t) {
       if (!now) return;
+      second = t;
       notice.off();
       const s = on(now.name);
       if (now.next != null && t - now.since >= turnOf(now.name, now.prev, now.unit)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
@@ -576,11 +602,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       }
       if (t - drew > 0.2) shaded = 9; // (taken up at another moment: with the shadows of that one)
       drew = t;
-      if (way.at !== way.to || way.goes) {
-        springs(way, way.to, dt, YIELDS);
-        if (Math.abs(way.at - way.to) < 0.002 && Math.abs(way.goes) < 0.02) Object.assign(way, { at: way.to, goes: 0 });
-      }
-      const base = way.at && way.frame ? { ...frame, x: mix(frame.x, way.frame.x, way.at), y: mix(frame.y, way.frame.y, way.at), tall: mix(frame.tall, way.frame.tall, way.at) } : frame;
+      const base = frame;
       const seen = { ...base, y: mix(base.y, frame.h * OPENS.to, opens), tall: base.tall * mix(1, OPENS.grows, opens) };
       if (lean.k) {
         // Larger about the pointer: what is under it stays there.
@@ -638,7 +660,12 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       const wide = tall * 1.55;
       camera.aspect = wide / tall;
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
-      notice.on(s.group, point && !whole && !s.picks && api.arrived(t) ? point : null, t, seen, [hero, blind.touch]);
+      seenLast = seen;
+      pointing.looks(s.group, more);
+      const answers = !whole && !s.picks && api.arrived(t);
+      let it = led && answers ? pointing.thing(led, seen) : null;
+      while (it && !it.userData.gives) it = it.parent;
+      notice.on(s.group, answers ? point : null, t, seen, more, it);
       // Every other frame; and not in the one that has the picture in the picture to draw as well, or one would take twice as long as the next.
       if (!key.shadow.autoUpdate) {
         const { films } = renderer;

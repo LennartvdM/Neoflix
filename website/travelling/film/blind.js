@@ -104,5 +104,6 @@ export function makeBlind() {
   how.covers = () => down > 0.6;
   how.does = (u) => how.covers() && hangs(down - mix(PEEK, 0.02, held) * (u < 0.55 ? ease.out(seg(u, 0, 0.3)) : 1 - falls(seg(u, 0.55, 1))));
   all.touch = g; // what of it is touched (stage.js)
+  all.ticks = plates; // and what somebody may want to read more about
   return all;
 }

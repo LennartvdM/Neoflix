@@ -7,6 +7,8 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
+- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). A phone has them in the contents and under a section (369). What is offered goes by what sections say (370). The list in the contents answers to the one chosen, and Back leads along the way one came (375).
+
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
@@ -16,8 +18,8 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
-- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); "Contents" in the panel of the questions too; the old toolbox's pages leading on to their new page; a page for the desk, the notes and the colleague, which
-  now share "Who sees it first?". Substance on the pages (`more`) is asked of the wider site's session: look at what it brings and merge it.
+- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); "Contents" in the panel of the questions too; the old toolbox's pages leading on to their new page; 
+  Substance on the pages (`more`) is asked of the wider site's session: look at what it brings and merge it.
 
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
 (`claude/charming-hopper-wb6k7b`, 5c58c3b, 2026-12-23; not merged here). It took this folder as of d18ed9a. There, `STORY` and `QUESTIONS` are plain
@@ -26,6 +28,8 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
+- **The three real clips on "What do you record?"** have sound of their own (the room), and the old player had a button for it. They're silent now, as all footage in the film is. Is that all right, or is there
+  something in it people should hear?
 - **Hovering over the film above a page (303):** it leans in now. In, or rather out? And are these the right scenes for a column beside the text?
 - **The units' short answers (293):** two outside readers found some of the 32 headings slick beside the plain pages ("First a word, then a firm yes.",
   "Seven years. The state says so.", "Yes. They can even have a copy.", "It gets us talking.", "We took three things home.", "No, not here."). On the pages
@@ -576,6 +580,524 @@ The owner, with a picture of the thought: "We have to rethink that dirty black o
 slightly thicker but intruding on the asset itself will solve some of it." It does. The line was one pixel wide, where the edge itself is half a pixel of the thing and half of what is behind it, and nearly the ink's own
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
+
+### 382. The column speaks more softly than the text (2026-12-29)
+
+The owner: "the sidebar shouldn't be louder than the text so create muted colour versions, still readable but washed", half of the colour with the pointer over it and all of it for the one thing one points at. And meanwhile: "Not the film.
+But definitely the warm footage."
+**Built** with one number, `--lit` (0, 0.5, 1; `column.css`): every colour in the column is mixed from its own and one washed blue-grey, which is 4.9 to 1 on that ground. The black button is a pale one until one is on it. First the film had a
+veil as well: too much, and it is gone. The film's last pass now washes only what is warm (`calm`, `film/cel.js`), so the cartoon stays as it was and the recordings in it, on a screen or all over, go quiet.
+**Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
+**After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
+
+### 409. Where one is, without seeing it (2026-12-29)
+
+**Expected:** a lot wrong on the page itself for a keyboard and a screen reader; the drawings had been done. **Found:** less than that. Every control has a name and a ring, a page opens at its title, and since
+long ago the film says what is in its picture. Three things were wrong, all of them about moving:
+
+- **Back in the film** the focus was nowhere, so the next Tab began at the top of the site. It is on the door to that page now ("Read more"), and the arrows walk on from there.
+- **While one reads the film kept quiet only to the eye:** its line was announced over the new page's title. Now it says nothing until one is back.
+- **The story had no headings.** Its line is one now. And the column's "More about this" isn't: it stood above the page's own title.
+- No link to skip to the text: whoever opens a page is there already. Not tried with a real screen reader, only by listing what it would get.
+
+**With it, rounds 7 and 8 of our own parts** (which recording to show; when once wasn't enough; introducing something new) and five scenes "On your own ward". A table of four columns gave its first one too little
+with long words: 24 hundredths of its width instead of 22 (`layout.css`), found by the look with long texts.
+- The last of our own parts came in with it (that session is finished), and the lists under "What there is to use" have a small scene each, on a wide window.
+
+### 408. A sheet to write in (2026-12-29)
+
+**Mine with rounds 2 to 4 of our own parts** (what to tell the team; the papers as sources where the old toolbox stood; seven sheets as a Word file): the link beside "Print this". A sheet that says "change what isn't
+so with you" couldn't be changed until now. The preview doesn't carry the files, so the link isn't there.
+
+- **A button's own look never quite applied:** `.trv-pg button` was stronger than any one class, so "Read all of it" had been larger and paler than it was drawn, for days. Two buttons side by side showed it.
+  The general rule is now `:where(.trv-pg) button`: weaker than whatever a button says of itself. For a CMS that matters more than the two buttons.
+- **With rounds 5 and 6** (what came out of a session, as a sheet; cutting and blurring): the film's "do I have to become a film director?" opens that part right under it, where it sent people to the old toolbox.
+- `travelling-pages.mjs` times the next text twice before it calls it late: a hiccup in a long run isn't slowness (seen by the wider site's session: 794 ms, and nine times about 200).
+
+### 407. The first parts of our own (2026-12-29)
+
+The owner asked for a session that replaces what still leads to the old neoflix.care with parts of the site's own, "adopt the utility", not the parts. It is there
+(`wider/OWN-PARTS.md`, branch `claude/neoflix-own-parts`), and its first round came back within a quarter of an hour: a sheet for each of the four units, with everything that unit wrote about itself under
+the same nine headings. **Mine with it:** the film leads there too (`UNITS[].page`), its last way on goes to our own "How do we start?", and a mail address on a sheet can be written to.
+
+- **All four took two pages on paper** at the ordinary size, and only the check saw it. How large a sheet is printed was a number set by hand; now `scripts/travelling-paper.mjs` measures it for
+  every sheet (`travelling/paper.js`), since from now on more of them come in than anybody will try out by hand.
+- **Smaller type isn't always shorter:** two columns with parts that don't break; at 10.5 Philadelphia once took more paper than at 11. So a size counts only when half a point less fits as well.
+- Still leading out from the film: the sources (`SOURCES`) and the aside about blurring. They follow when that session has a part for them.
+
+### 406. For whoever sees less, or nothing (2026-12-29)
+
+The owner had the illustration session start on "alt text and accesibility features"; what is the page's own part of it is here. In high contrast the paper was see-through and the film lay behind the words: it is opaque now, and buttons have an edge. At 200%
+(a window of 640 by 400) the picture of a scrollytell stayed and left three lines to read: in a window that low every stop has its own picture beside it, as on paper (`LOW`, Walk.jsx). The words that point in a scrollytell are no longer "buttons" to a screen reader: several in
+every paragraph, and none did anything one could notice. Links in running text have a thin line under them: they were told by colour alone. And "the one in green" (the-room) is gone.
+
+### 405. The first step waits for the film (2026-12-29)
+
+The owner: "The opening slide also needs scroll protection initially to avoid having the user scroll into next slides while the entire side is still loading the initial slide serves as a pacifier so they don't notice they're being stalled". Whoever scrolled at
+once was at the second place while the first was still being made, and there everything stood still. Now the first step waits until the film is here and the place after it is made (`stays`, Film.jsx; `walks`, Travelling.jsx). Asking does begin the heavy work
+at once, under the video; the picture gives eleven px under one's hand and comes back; who asked less than two seconds ago goes on by itself when it can, who asked earlier isn't moved any more. On a phone the sentences of the first place go on as they did: only the
+step to the next place waits. A link, the contents and a page go through. It lets go after 7 s if the film isn't here at all, after 14 s if it nearly is. **Not measured:** the A25 itself; the machine here is many times slower than either.
+
+### 404. What one points at takes a step forward (2026-12-29)
+
+The owner: "subtle hover animations for the illustrations would be nice. Some have it, like they coloration of the footage, but alone it's still too subtle … a small upward position or scale (or both if balanced against each other) matched with a simple … just
+pure tactile hover response". One rule for every illustration on a page, and nothing to be said about it where one is made (`forward.js`): some nine px higher, grown from its foot, a little past it and back, with a soft shadow. Footage gets its own colours in the
+same step, so no longer by pointing at the text beside it: one answer to pointing. In px and not in percent, or the table of the week jumps and a face doesn't move. **Learned:** a thing that goes up as a whole comes loose from the pointer at its lower edge
+and goes to and fro there; grown from its foot it can't (`--only pointing` tries that edge). While one scrolls nothing steps forward: only for a pointer that moves.
+
+### 403. The catch adds to one's scrolling, and never takes from it (2026-12-29)
+
+The owner, of 401: "Better but it can still have a stronger bezier and it hits too late so the user is scrolling a part that feels it should snap which then snaps and then the prior scrolling feels like a waste of scroll ticks", and "the scroll snap motion
+becomes a limiter on someone who wants to scroll through it faster. So the user's own scrolling has to be added to the motion and not be capped by it".
+
+So it is no animation with a length any more but a place to go to, on a spring that never swings past (`glider`, gesture.js): quickly off, softly down, and whoever scrolls on during it moves the place. A click is added to where it was going. What is left of a
+flick isn't, unless the flick would have ended half a window further. Nothing is held any more. And earlier: as soon as the next heading is halfway up the window; from a section one sees all of, one turn goes to the next. (One that would have ended just past
+a start still ends there.) The stops of a scrollytell go the same way: turning on goes to the next stop but one, where it used to wait.
+
+**Measured** (every kind of hand, `hands`): 30 quick clicks are good for 3000 px and take one 3669, and 3285 where a scrollytell is on the way (it was 2785 there, and 84 px back: the page and the glide both moved it. Past its last stop the clicks are now added too). 300 px to a section: a third in 0.15 s, nine tenths in 0.45 s. A slow pull is taken along and goes on at its own speed. **Learned:** 401 repaired "too rough" with
+later and slower, and both were wrong: what was rough was that it pulled at one, not when or how fast.
+
+### 402. The catch under a trackpad (2026-12-29)
+
+401 was measured with the clicks of a wheel. A trackpad sends a stream: a flick that fades, or fingers that go on pulling. A flick was fine: it glides in and stays. A slow steady pull got stuck at every section until one lifted one's fingers, since all that is
+small was taken for the end of a flick. What tells them apart is that a flick fades: still as strong 450 ms after it arrived, it is a pull, and goes on (`STILL`, sections.js). Measured: it slows down before the section, rests for half a second, and goes on at
+its own speed. (The places of the sections move by some 300 px while the drawings below come in: measure after one has scrolled through once.) The stops of a scrollytell are left as they are: there one gesture is one step.
+
+### 401. The catch is gentler, and a section comes out of the faint (2026-12-29)
+
+The owner: "The scroll snap works but should be gentler so it doesn't bumrush the reader", and "maybe started slightly faded out so it comes into view and the reader doesn't feel gaslit about the sudden jump … so it increases to 100% while it comes into view".
+
+- **When.** It took hold with the next section still a third of the window away: the last lines of the one before stood there yet, and were pulled out from under one's eyes. Now at 13%, less than the room between two sections: by then those lines have
+  as good as gone.
+- **How fast.** 270 px in 0.27 s; now 170 px in 0.67 s. It goes on at the speed the text already had and only slows down from there (`glides`, gesture.js): no push, and no hesitation first either. A flick of a finger is slowed the same way.
+- **What one sees.** A section comes up at 30% and is all there at its place (`dawns`, sections.js), by where it is and not by the clock, so it holds for a wheel, a finger and the bar. Going back it stays. Who pauses with the next one already well in view gets it in
+  full after two seconds, slowly. **First** that came at once, after 0.9 s: a jump again, only in the light. On paper and with reduced motion everything is simply there.
+- The stops of a scrollytell move the same way (`beats.js`), and it takes the text above it in just as late.
+
+Also merged: a sum with the numbers of one's own ward on What does it take? (the illustration's session).
+
+### 400. What one sees where a section is caught (2026-12-29)
+
+396 measured that every section is caught; this looked at what is then in view, for 27 of them on five pages at 1185 by 820, twelve with the film running. The heading stands at the same height every time, the one before it is gone, and a short
+section has only its own end or a glimpse of the next under it. Nothing to change. (A line across the page in the contact sheet was the shrinking, not the page: look at the full size before repairing something.) New, from the
+illustration's session: "How long is thirty seconds?" on We already debrief, the first thing on these pages one does instead of reads.
+
+### 399. The mouse on the text (2026-12-29)
+
+Found by the illustration's session: `article:hover` gives a drawing its real colours, and the page's text is an `<article>` too, so with the mouse anywhere on the text every drawing was in full colour. Their fix is in, in the new way of muting; what is
+about watching a recording (`.watched`) always has its colours. Their camera in `stage.jsx` is left out: `frame.js` has one. **Measured:** do bars with one scale stay comparable while that camera moves in? "Three hours" is 174, 182 and 188 px
+wide at the three stops where it stands: 8% at most, with the number beside it, and within a stop it is always one scale. Left as it is.
+
+### 398. The horizon stays with the picture (2026-12-29)
+
+The owner, with a stop of a scrollytell where the floor ran on under the words: "The horizon is cool for the image but a nuisance in the text, fade it out, but do it elegantly". The floor was part of the drawing, far wider than
+that; now it lies in the panel (`.nfg-walk__floor`, Walk.jsx: `ground`), on the horizon of the drawing as the camera has it. Its middle is at the outer edge, and toward the words it thins out in a curve. When the picture goes over to
+the other side the floor goes with it. **Tried first:** a strip with a fade at its ends: one saw an upright edge. With the words under the picture (a narrow page) it is as it was: there the line isn't in the text.
+
+### 397. The notes beside the text are in the margin (2026-12-29)
+
+The owner, of "What we don't know / Where this is from": "needs to be more separate from the main text, typographically, so I'd say smaller, and slightly less dark". 13 px instead of 15, one soft ink, the links in nearly that ink until one
+points at them, and a hair line between the two. On a phone it is the end of the page and has its own size (394).
+
+### 396. One feels a new section (2026-12-29)
+
+The owner: "I want more vertical space between the sections and a subtle scroll snap that the user can feel as a new distinct section". Between two sections there is now a fifth of the window (`--apart`: it was 52 to 88 px; 150 on a
+phone, was 112), so when one comes to its place the one before it is out of sight. And `sections.js`: within a section one scrolls as anywhere; where the next has come up to 44% of the window the same turn of the wheel takes it to its
+place and holds it for a moment, going back the same. No second movement after the first, which is what the owner disliked in the scrollytell's first snap. Under a finger: a flick doesn't go past the start of a section. Followed tick by tick on
+three pages: every section met, on and back (`travelling-pages.mjs --only sections` holds it to that), and with real touches on a phone page.
+
+### 395. What is muted is in the site's own colours (2026-12-29)
+
+The owner: "the 2D muting looks a bit grim, like old sepia film … the muting should lean towards the site's main scheme (but not the entire way)", and an hour later, of the film beside the text: "It looks like a colour blind mode rather than a muted
+palette. If the hybrids are too difficult just do the muted parts in full site palette, that's less confusing."
+
+**First:** a tint over the drawings, in three strengths. Better than grey, still a filter over warm colours. **Then what the owner says:** nothing is laid over anything any more. What is on film has two palettes (`film/palette.js`: `REAL` and `PALE`, by the same names)
+and is painted in one or the other:
+- the film: `colours(yes)` in `footage.js`; every scene that develops footage goes along by itself. Between the two the pictures go over into each other in 0.4 s (`cel.keeps`), in the window only;
+- the drawings: `wider/figures/filmed.js` gives both, and `--film` (0 or 1, it can be animated) says which;
+- the small pictures: two of each (`<place>.webp` and `<place>-pale.webp`, `travelling-stills.mjs`), and half of one over the other only in passing.
+The sum that washed warm pixels (`calms` in cel.js, `Cools` in Picture.jsx) is gone.
+
+### 394. The end of a page, calmer on a phone (2026-12-29)
+
+"What we don't know" is a text there like the others, the sources fold under one line, and the way back is a line and not a second card that touches the first.
+
+### 393. The film gets its colours back (2026-12-29)
+
+The owner: "There's a bug in the movie which has absorbed the muted colours." True: beside a text what is on film is washed, and back in the film it stayed washed, on every screen, until the site was loaded again. When a page goes, one cleanup
+let the colours go and the next one, meant for the pointer leaving the film, washed them again (`Band` in Page.jsx).
+**Why no check saw it:** they looked at the pages, never at the film after one. `travelling-pages.mjs` has a part `colour` now: it counts the warm pixels on the screen on his desk before a page, beside it, and after each of three ways back. On the
+old build 0 of 5411 were left.
+
+### 392. The contents on a phone, in layers (2026-12-29)
+
+Expected: the contents is the busiest page there (twelve buttons before the story begins, forty links under it, and the eight questions with their text in a column of 160 px beside a small picture), and it needs layers more than shorter words.
+On a phone now: the hospitals and subjects behind one line, "What there is to use" as five moments that open one by one with how much is in each, the places of the story 84 px apart, and at the eight questions the text under its picture over the
+full width. A third shorter, and nothing is gone. In a larger window it all lies open as it did.
+With the phone on its side the note "Swipe here to walk on" lay in two lines over the film; it's gone where the column is that narrow.
+**Kept.** **Next:** as at 391. The four examples under the lookup are a lot for a phone as well, but which ones stay is the owner's.
+
+### 391. One page told for a phone (2026-12-29)
+
+A try, on "We already debrief", the first page under the story (`phone-pages.js`). Expected: the same facts, told as one would tell a colleague, read lighter than the large window's text cut at its sentences.
+The first version wasn't it: shorter sentences, each with the same white round it, and it droned. What makes it speech is that the pauses differ: sentences that belong together stand 15 px apart, and before the
+next thought there are 58. Every page that is told this way is held against the page itself: the numbers and the links are the same, or the build stops (`phoneFaults`, travelling-check.mjs).
+**Kept as a try**, for one page: the other twenty have the cut text still. It opens with "Keep doing that. A recording doesn't replace it.", which answers the title at once; the large window has that only in its fourth part.
+**For the owner:** does this page read better on the phone than for instance "Being recorded yourself"? Then the others follow, one or two a round.
+**Next:** if it holds, the pages that hang closest to the story first: being-recorded, a-session, how-to-begin.
+
+### 390. The drawings on a phone (2026-12-29)
+
+I had written that the drawings beside a text come after it on a phone. They weren't there at all: under 520 px `layout.css` leaves them out, from the time a phone was a narrow window. Thirty-six of them, so a
+page there was words from top to bottom. Expected: over its section, small and in the middle, such a drawing is a beat without reading, and one knows what it is about before the heading says it.
+Looked at all 36 at 384 by 520. **Kept**, with one exception: the six that count something ("4 of the 8 that use it") are a riddle before the text, and stand under it. Print and narrow columns on a computer are as they were.
+Merged with it: the illustration session's own answer to the same words of the owner (every larger scene as wide as the text, one at a time, some 70 px before the next). The four units' cards got 36 px between them.
+
+### 389. A scrollytell on a phone, one step to a window (2026-12-29)
+
+After 387 the scrollytells were the busiest thing left on a phone: a step's whole text at once, close under the picture, with the next step's heading already in sight. Expected: the same measures as the pages
+(a thought or two at a time, 34 px between) and all the room under the picture for one step is enough, without a swipe per sentence: that would make seventeen of them on one page.
+Looked at on being-recorded (384 by 700) and the-room (384 by 560). The first try stopped with the last lines of a longer step in what fades at the foot; it now goes 72 px further. In a low window the picture gives up some width.
+**Kept.** 111 steps, 269 thoughts; the words that light something up in the picture all came through whole.
+
+### 388. Under the paper the film rests (2026-12-29)
+
+387 left the film playing under the text of a page on a phone, for nobody. Expected: it can stop there without anyone seeing it. Counted in drawing calls per 2.5 s at 384 by 700: about 11,000 with the film in
+sight, 0 once the paper has gone over it, 11,000 again back at the top, where it goes on from where it was. Whoever is on their way to another scene gets there first (`covered` in Film.jsx, set by Page.jsx).
+**Kept.** What it does for the warmth and the battery of an A25 isn't measured.
+
+### 387. A phone has its own words and its own pace (2026-12-29)
+
+The owner: "Mobile site still feels quite hectic. And im starting to think that maybe it needs its own prose and cadence". Counted: six to eight things to look at on each of sixteen screens, and pages of
+fifteen to twenty screens with the film moving over them all the while. First I made it shorter (ten places, a sentence or two each). The owner, meanwhile: "It's not just about shortening the text, it needs
+more space and beats, spacing it out". So the other way round: all the places are back, and what was said at once is said one thought at a time (`phone.js`).
+- **The story:** a swipe is the next beat, in the same scene; after the last the story walks on. Nobody arrives at words: 0.9 s of only the place first. One voice, one colour, no labels, no signs in the picture,
+  no clip under it. Along the foot three quiet things, and "Read more" only once a place has said its own. At `wider` each beat opens its room.
+- **The eight questions:** the same, with what they do first and then what goes with it, each apart. What it rests on is on its page.
+- **The pages:** the film stands over them without words, and as soon as one reads the paper goes over it. The same text, cut at its sentences into a thought or two at a time (`paced`; never what is quoted), 112 px between
+  sections, sources and "What we don't know" after the page instead of in the middle, one "More about this" at its end instead of under every section. Three plain words in the bar.
+**Kept.** Learnt: calm isn't less, it is less at once. Checks: `travelling-sweep.mjs phone` measures every beat, `beats` walks the whole story that way, `travelling-pages.mjs --only phone`.
+**Next:** the prose of the pages is still the large window's, only set with more room; a page at a time it could be told for a phone.
+
+### 386. A strip out of a picture (2026-12-29)
+
+In the column every small picture was cut to the same strip out of its middle, right through a globe, a screen, a tablet. Now each has its own height for it (`AIMS` in `Picture.jsx`, 0 to 100); one that isn't named there keeps the middle. Tried on
+thirteen of them beside each other: every strip is a scene of its own. **Kept.** Also: with the film at "Your notes" the column called the page "Eight questions"; where places share a page it now says the one the film is at.
+
+### 385. The text goes along within a page as well (2026-12-29)
+
+"A page for the desk, the notes and the colleague" stood on the list, since the three share "Who sees it first?". Looked at: that page has a part for each of them already, and three thin pages would only repeat it. What was missing is that the text stood
+still while the story walked past three places. **Built:** `PARTS` in `site.js` gives a place its part of a shared page (the notes: the questions to look with; one colleague: Ruben and a colleague; "Beside you": what people remember afterwards).
+Walking on beside the text it glides there, and the door in the film names that part and opens at it. **Kept.** The build fails when a part is renamed and this isn't; `travelling-pages.mjs` walks it there and back.
+
+### 384. The page stood a strip too high (2026-12-29)
+
+Looking at the drawings with footage in them (washed as well now, by the illustration session; a little more here, `saturate(0.3)`), two pictures had the whole page 28 and 52 px up, its bar cut off. My script had asked the browser to bring
+something into view, and `overflow: hidden` only hides: a browser may still scroll it, and does for "find on page" and for a link one tabs to. `overflow: clip` can't be scrolled. `travelling-pages.mjs` tries it.
+
+### 383. Warm only where one looks (2026-12-29)
+
+The owner: "The 'warm' footage needs extra muting as it's already a spot colour that only works if it's the focus of the story."
+**Built.** Beside a text the footage is all but without colour, also with the pointer elsewhere over the column (0.85); on the film itself it comes back whole. The small pictures were faded as a whole, warm and cool alike; now each has a washed
+copy over it of what is warm in it and nothing else (`Picture.jsx`, one svg filter with the sum of `calm` in `cel.js`), and that goes when one points at it. Also in the contents and under a page: nine small brown spots under each other were
+nine times "look here". **Kept.** Left as they are: the story, the real clips, and the drawings in the text (those are the illustration session's; told).
+
+### 381. What a page is about (2026-12-29)
+
+Over every page stood "Contents › On film", "› An idea", "› On the calendar": scenes of the film, and they stand over the film already. As a sort they say nothing, and the owner had said it: "our information is poorly categorised".
+Expected: the page's own subject there says at a glance where it belongs, and it can be a way in. Looked first at how the subjects lie over the pages: sixteen have one that is clearly theirs, five don't, and those five just say "Contents".
+**Kept.** Pressed, the subject opens whole in the column beside the text, with where one is in it; pressed again it closes. In a low window and on a phone all is as it was. `travelling-check` fails when a page is said to be about something that
+doesn't come by on it.
+
+### 380. Eight questions, eight pictures (2026-12-29)
+
+The contents, read to the end like a page. At 836 "Eight questions" had one picture and a list of eight beside it: more than a window high, with nothing at all on the left. Expected: a place with many pages wants the whole width
+under it, and each of those pages has a picture of its own already (the room its question is asked in). Kept: two beside each other in a narrow window, four in a wide one, on a phone a small picture beside each. With a hospital or a
+subject chosen the pictures step aside for what is said about it, in the same two columns.
+
+Looked at and left alone: the picture that goes along with the table on "What does a session look like?" (it never covers the row one is reading), and the swap of the column's title. A screenshot showed two lines printed over each other;
+frame by frame the first is gone before the second comes. A still taken in the middle of a transition is no evidence: ask the browser.
+
+### 379. All twenty-one read to the end (2026-12-29)
+
+The last ten pages, screen by screen at 836 ("Outside neonatology" and "For a head of department" a round later than the others; nothing to change there). They go well. Three flaws, all of them small and all of them seen at once by eye: "Colleagu-e" under a head in "Ruben looks back"; "One command, two meanings" in a column
+three words wide beside its drawing (a drawing beside a text gives way first now, and keeps a third); and "Next ·" with nothing behind its dot (in a narrow window it only says "Next").
+
+What it taught: `travelling-layout` was green all the time. It now also finds a short word broken in two (and found a fourth by itself: "Afterward-s" on "What does a session look like?"), and calls a text squeezed a little sooner.
+
+### 378. Tables with room for their words (2026-12-29)
+
+Three more pages read to their end: "We already debrief", "What does it take?" and "Can two units watch together?". What was cramped was the plain table: names of one word had a third of the width, and beside them the
+text broke every three words. **Built**, for all of them: at full width the names get what the longest needs; in a narrow section (430 to 640 px) with two or more columns of words the name stands over them, and each
+column says what it is. "What to put in a budget", "Which one looks like yours?" and "Where the 120 points went" have twice the room for a line now. **Kept.**
+
+What it taught: a width with a % and px together (`min(31%, …px)`) does nothing in a table cell, and no check says so. The columns had been exact thirds. In widths of the section (`cqi`) it works.
+
+### 377. The real clips, without the browser's bar (2026-12-29)
+
+Three more pages read to their end. On "What do you record?" the three real clips had the browser's own control bar over their lower half, a black band with "0:00" in it, and the tall one stood alone in an empty box.
+**Built:** a white button in the middle; it plays once, without sound, a thin white line under it says how far it is, and its picture comes back. A press holds it, a small button in the corner makes it as large as
+the screen. The tall one stands in front of itself, out of focus. **Kept.**
+
+And the bar named the last part of a page too early ("What you can tell a parent" while one read "In the United States"): near the end the reading line ran to the foot of the window. It goes down no further
+now than the last part needs.
+
+### 376. A page read to its end (2026-12-29)
+
+"How do we start?" and "How do you keep it going?" screen by screen at 836, as somebody reads them. With all the scenes in it they go well, until the end: "How do we start?" closed with five screens of small
+lists, two sheets to print, written out. Now one sees a sheet's beginning and "Read all of it"; whoever comes for it (from the contents, a link, the list of what is on the page) finds it open, and on paper it is
+always whole. And the bar went on naming the last section while one read a sheet; it says the sheet's name now.
+
+The first version cut the whole card at 430 px. With long texts in it the head took all of that and nothing of the sheet was left to see, so what is cut is its body, never its head.
+`travelling-layout` looks at the closed sheets for that, and then opens them, so that all their words are measured as before.
+
+**Kept.** What it taught: the end of a page is where nobody looks, us included. And a check whose output goes through `tail` says nothing about how it ended: this was committed once with its faults in it.
+
+### 375. The story as Melbourne tells it, and a Back that goes back (2026-12-29)
+
+A hospital chosen in the contents lay in the column, and the long list beside it took no notice. Now each page in the list says what it has about that hospital (or subject) and leads straight to it; a page
+without any is one quiet line. First those only faded, pictures and all: a window full of pale pictures with nothing to read. As lines one sees the whole thread nearly at once.
+
+Trying it, Back left the site. The pages counted as one stop in the browser's history, from when one only walked through them in order. With the threads one jumps, so a page one asks for is now a stop of its
+own, and Back returns to where one was reading on the page before, to the pixel. Walking on in the story still adds nothing.
+
+**Kept.** What it taught: a mesh of links needs a Back more than anything else it can offer. `travelling-pages.mjs` tries both now.
+
+### 374. A strip of text on paper (2026-12-29)
+
+With 372 a text beside a scene came out of the printer in a strip: the scene isn't printed, and its column still was. The illustration session saw it by printing; our check on paper said all was well. It is
+one column on paper now, and the check fails on a text narrower than 300 px there (tried without the repair: it says so).
+
+**Kept.** What it taught: hiding a thing doesn't hide its column. And a new check first has to fail once.
+
+### 373. What else drops out in a narrower window (2026-12-29)
+
+After 372 every page was laid at 1440 and then at 836, and everything that was there first and not after was listed. Nearly all of it is a table's heading that comes back in every row. One was a loss: in
+"What holds other units back" the flow (95 asked, 52 answered, nine would like to) was gone, and the heading "for those nine" under it meant nothing. It has a small version now, and the names stand beside
+their squares again instead of under somebody else's. On a phone the flow still isn't there; the note under it says the same.
+
+**Kept.** The list is made by laying a page wide, then narrow, and comparing what has a size.
+
+### 372. The scenes beside a text, also in the owner's window (2026-12-29)
+
+Thirty-one sections have a small scene beside them, and at 836 wide none of those showed: the rule left them out under 760. The illustration session noticed. They now stand there down to a section of 520,
+smaller (28 percent, at least 168), and go along with the reading. The text beside it is about 355 wide.
+
+**Kept.** What it taught: "leave it out when there's no room" is a decision about what the owner sees, too. Look at what a rule hides in the window that counts.
+
+### 371. Small untidy things of the column (2026-12-29)
+
+Eight pages side by side, looked at as a visitor. In the contents the last subject fell out of the column at 1160 wide; "For a head of department" had a loose "›"; the last three marks stood on a line of
+their own. Now the hospitals stand two by two where there is room, in a low window the subjects too, and what still doesn't fit fades away at the foot; the story's marks have one line and the pages after it
+the next, at any width.
+
+**Kept.** What it taught: the checks look at each page by itself. Put a row of them side by side now and then.
+
+### 370. What is offered beside a section (2026-12-29)
+
+Expected: a few places offered far too often, some never. Listed for all 96 sections (`scripts/travelling-near.mjs full`), it was worse: 27 of the 84 places were never offered, the gloves by the sink and
+"If you're the only one so far" among them, one was offered 18 times, and several sections in a row had the same three beside them. The choice went by shared threads and then by what is nearest.
+
+- **What two sections have in common in words** counts first now (`near.js`; rare words most), then the threads they share, and what has been offered already gives way. For the whole site at once, so that
+  a section always has the same beside it. "How much sedation is needed" now leads to what Leiden learned about comfort from Vienna; the budget to "With hardly any means".
+- 2 places never offered now, none more than 7 times. The build fails when one in ten is never offered, or a section has nothing beside it: for the day a CMS fills this.
+
+- **The page forgot where one was** at a quote or a drawing without a name, and then offered what belongs to the page as a whole; and a short section lost to the next one too soon. Now the nameless ones go
+  with what is above them, a section is read when its top is in the upper third, and near the foot of a page that line goes down with it.
+
+**Kept.** What it taught: read all of a list like this once from beginning to end. Section by section each choice had looked reasonable.
+
+### 369. The threads on a phone (2026-12-29)
+
+A phone has no column. It had the threads under a section, with what came before and after left and right of a name in the middle: restless on a narrow page. And the contents didn't have them at all.
+
+- **In the contents**: "By hospital" and "By subject", as buttons under the lookup. One of them opens the whole of it right there, side by side, and brings it into sight.
+- **Under a section**: at most two ways on, chosen as in the column (`elsewhere`), under each other, with the thread's name above them. The name opens all of it.
+- The strip of a thread over a section, and the end of the page that goes on along it, were good as they were.
+
+**Kept.** What it taught: what decides what one is offered (`elsewhere`) belongs in one place, and only its form differs per window. The first look showed the strip opening below the fold: a thing that opens has to be seen.
+
+### 368. The end of a page goes on along what one follows (2026-12-29)
+
+Expected: whoever follows Melbourne and scrolls to the end of a page wants Melbourne's next page, not the site's.
+
+- **The two ways on at the end of a page** are the thread's as long as one follows it ("Next · Melbourne"), by scrolling on as well, and lead to that section. After its last page: the contents.
+  Without a thread it is the order of the site, as it was. Tried by scrolling alone: ten pages of Melbourne, from "We already debrief" to "How long do you keep it?".
+- A thread's lines are longer than a page's title: "Scroll on" lay over the last words. It has its own room now.
+- **Twelve threads**: the session of the texts had put all sections in threads without seeing mine. We agreed on most; seven stops came from its list, and one thread, "Other departments".
+- **A link can go to a section**, by its name: `/questions/two-units#Its name`. A sheet to take along starts on a page of its own on paper.
+
+- **No empty last sheet on paper**: a page's own air at the foot made one on "What changed". All 22 pages printed with two margins: 281 sheets, none empty. (Print too soon after opening
+  and the drawings aren't there yet: they come a moment after the text. Wait for them in a test.)
+
+**Kept.** What it taught: a second list, made without seeing the first, is a quick way to find what is in the wrong place.
+
+### 367. The column knows what one is reading (2026-12-28)
+
+**The owner:** "The side bar is also up for grabs ... you have a clean slate to build the layout of your dreams"; "right now the side bar is an index of the page, but that valuable real estate can be used
+for more pressing matters"; "Yes, dynamic context sensitive interfaces".
+
+**Built:** one column on every page, the film at its top and under it the ways on that belong to the section one is reading (THREADS.md). Eleven threads: four hospitals, eight subjects.
+
+**Learned:** the film lost nothing by it: in the strip it was held by its height, in the column by its width, and at the owner's windows that is about the same size. The nearest section is not the most related one:
+what two sections have in common does better. And for the first seconds, or for much longer on a slow machine, there was an empty gap where the film was to come: the place's still stands there now.
+
+**Gone:** the strip above the text on a wide window, the list that came loose, and the scene that made way for it.
+
+### 366. A thread one can follow (2026-12-28)
+
+**The owner:** "the slides are silo'd which is ironically the thing Neoflix seeks to solve ... the substance is okay but the mesh isn't."
+
+**Counted first** (`THREADS.md`): Leiden on 20 of 21 pages, no way to read one hospital; the page that compares the four is linked from no other.
+
+**Built:** two threads, Melbourne and Feeling safe. **Expected** that going sideways would feel like leaving a page. **Seen:** it doesn't, because the thread stays in its place in the window and only what is
+under it changes. The film, which had these floors all along, goes with it.
+
+**Kept, to be judged by the owner.** On the way: at 836 wide the names in the bar over a page lay over each other; the middle one goes away now where there is no room.
+
+### 365. Content that didn't know the rules (2026-12-28)
+
+**Expected:** three rounds of the wider session's own work (a twelfth study, a new part with a stopwatch, longer advice), made without `layout.css`, are the nearest thing there is to a CMS: if the
+rules hold, nothing has to be done to it.
+
+**Seen:** nothing over, cut off or squeezed in 462 looks, and the new part stood where it should. By eye two things the check can't know: a card with a drawing beside it stopped short of the
+edge once that drawing had gone, and a heading ran on under its own icon. The first was in the rules and is right everywhere now; the second in one table.
+
+**Kept.**
+
+### 364. One set of rules for every section (2026-12-28)
+
+**The owner:** "The layout problem exists all over the site so try to solve this hollistically, with the anticipation that a CMS will hydrate new sections one day."
+
+**Seen:** every page whole at 836 by 975. Sections went by the window, or by the page, and not by the room they had themselves (in the narrow column two figures of a chart lay over each other). Text
+ended at three or four different edges. Rows of cards left holes: four and one, three and one.
+
+**Built:** a frame round every section, `layout.css` with four rules, `SECTIONS.md` with what a CMS would send. `travelling-layout.mjs` opens every page in seven widths, with its own texts, with two
+words everywhere and with more than twice as much: 273 faults with the long ones at first, now none in 462 looks. Figures that fell to their phone form in the column have one in between.
+
+**Kept.** Two things came out on the way. The site hid every scroll bar and the preview didn't (index.css isn't in it), so the owner looked at the browser's own; it is the same thin line in both now.
+And a scrollytell measured all its stops before the page was painted: walking on to a page took 1.1 s in the profile, now 0.55; it measures the rest when there is nothing else to do.
+
+### 363. A scrollytell is one still panel (2026-12-28)
+
+**The owner:** "Different breakpoint. it's all terrible", with does-it-work at 1160 and at about 830 wide, and "design a more minimal scroll bar. this one is ugly".
+
+**Why:** the stylesheet and the script each decided the layout, by different widths, and the text went by on its own beside a picture that stood still. My checks only looked where both were at rest.
+
+**Built:** `lays()` in `Walk.jsx` alone decides: beside each other, or the picture above its words, or (phone) going by. Words and picture share one panel that stands still; scrolling changes what is in
+it. A window dragged wider or narrower keeps the stop one is at (from 700 to 1440 it jumped to the next one). The panel is as high as the longest text needs, and the picture is framed to what there is to see. The bar is a line of four pixels without a track.
+
+**Kept.**
+
+### 362. Coming in, in one's own place (2026-12-28)
+
+**Expected:** the new panels were looked at in rest only; the way from
+one to the next may still be wrong.
+
+**Tried:** the browser's own animations at a tenth of their speed, and
+a picture every half second. Most of it is calm. But whoever joined used
+to walk in from beside the picture, and there is no beside any more: in
+"The session itself" six colleagues came out of one spot, through each
+other. Now they fade in where they belong, one after the other, with one
+step from the nearer side, and who leaves does so where they stood
+(`useStands`, `wider/figures/people.jsx`; in all three kinds of room).
+
+**Kept.** Whoever stays still walks to their next place, and may pass
+somebody on the way there.
+
+### 361. A scrollytell gets a camera (2026-12-28)
+
+The owner, with a picture of "You do your work": "I don't understand
+how you could think this is good." Rightly so. The words stood halfway
+up the panel, and I had measured that and nothing else. What was in the
+panel was three small figures low in a large empty one, a second
+heading loose at the seam, blurred heads behind the last lines, and a
+light cone cut off halfway over the table.
+
+**Expected:** each stop is framed for what is to be seen there, so it
+is large and level with the words beside it.
+
+**Tried:** `wider/figures/frame.js`. Every stop is drawn once out of
+sight, its edges are measured, and the picture's transform follows from
+that. The panel is one white sheet whose floor runs on under the words;
+nobody stands behind them any more, nor a window. Only the circles of
+"What does the family have a say in?" go on there, under a veil. A
+picture's own heading is only there when it says more than the text's
+("before: 63 percent"). In a smaller window the words stand a little
+closer, or the longest didn't fit. Where a small screen hung high above
+one row of people, it is now larger and lower (`near`).
+
+**Kept**, after all 92 stops at the size of the owner's window.
+Measured at rest in 927, 1026, 1440 and 1890: words and picture both
+within a pixel of the middle, and the panel wholly in sight.
+
+**Learnt:** a number that comes out right says only that this number is
+right. Look at each stop at its real size, not at a sheet of small ones.
+
+### 360. On paper (2026-12-28)
+
+The layout with words and picture beside each other had spoiled the
+print: the words in a strip, no pictures, an empty sheet of paper.
+**Kept:** the wide layout is for screens only, and on paper every stop
+has its own picture beside it. `travelling-pages.mjs` checks that, on A4
+and Letter.
+
+### 359. Who is on film, checked (2026-12-28)
+
+Your rule for the cast (mostly white, a few not, never the janitor) held because somebody had looked. Now `scripts/travelling-cast.mjs` looks, in build.sh: it makes everybody who walks the
+corridor, as the film does, and fails when any of their colours stays pale (that was the children's ghoulish skin), when somebody has no skin, when nobody or more than one in five isn't white, and
+when it is the janitor or whoever runs after the balloon. Now: 16 people, 2 not white (one of two who confer, and a visitor). Tried on three things broken on purpose; it found each.
+Learned: the passers can be made without a browser, colours and all, so a check on what they are made of takes a second. Not covered: the crew at the table in `recorded` and `headcam`; those are by hand.
+
+### 358. What if … (2026-12-28)
+
+The owner on the calendar: "he should start negotiating with the Jira board as an idle. so he starts moving other people's schedules and they start objecting, shaking their head, various permutations that almost work but don't work out. Not that
+it matters because he already set a date that worked". Three of them (`TALKS`, `plan.js`), and the first thing they do once the date is set:
+- *negotiates*: two give way, and the third, for whom one has to jump, does not. Once more, with a hand on it. Then the other two take it back as well.
+- *swaps*: one gives way, one does not, twice.
+- *haggles*: before the session itself. All five at once.
+What is refused springs back by itself, a little past its place. Whoever answers comes forward out of their row for it: their heads are small there, and it is the shake that has to be seen.
+
+### 357. A child (2026-12-28)
+
+The owner: "let's iterate on better baby models. this one isn't bad because it's very abstract and abstract lowers the stakes. But it feels like a weird sausage compared to the rest". It was a pill with a ball before it. Four others were made:
+swaddled; swaddled with one hand out; a small one of them with its hands up; and unwrapped, with arms and legs. "I like the swaddled one". What made it one of them is mostly the head: as large as theirs are, with a hat that is worn and not painted on.
+It has a face as they have: none. With a larger head it came into the chin of who has it in their lap, and into whoever stands at the head of the table (`travelling-heads.mjs` found both; no strip of pictures had shown it).
+
+### 356. A paper sun, and the end of a page (2026-12-28)
+
+The owner on the sun in `kept`: it "looks like a sea mine, too much outline stuff and 3D. Making it a yellow also helps separating it from the moon". It was a ball with nine pills round it. Now it is flat, without a line or a shade (it leaves no
+depth behind, so nothing draws a line round it), and the one yellow thing in the film outside the footage, because the owner asked for it.
+And: "Scrolling all the way down will first arm the 'next' pagination page and then one more tick moves the page to the next." `onward` in `Page.jsx`: at the end the way on turns from white to dark and says "Scroll on"; a new gesture takes it
+(the tail of a trackpad doesn't, nor does it scroll the page that comes). Keys and a finger do the same.
+
+### 355. The scrollytell, once more (2026-12-28)
+
+(What the code calls `Walk` is the scrollytell in the text. In chat I called it "the walk", and the owner had to say that that is something else: call it scrollytell.)
+The owner: "There's a hesitant first twitch before it moves in at delay and the text isn't vertically centered on the image"; "this is where you can switch images as well, the image will have to travel horizontally for the next text to move into
+the new position first"; "The entire scrollytel section requiers a vertical positioning overhall".
+- **The twitch** was my own order of things: the browser scrolled first, then 130 ms of waiting, then the real movement. Now a turn of the wheel is a question and not a distance (`beats.js`): one movement, at once. A finger still takes the text along,
+  and it goes on from where it lets go.
+- **Halfway:** a stop is as high as the picture, with its words in the middle; the picture itself hangs a little over the middle of the window. Measured in two windows, five stops each: 0 px off.
+- **Sides:** at every stop the picture is on the other side. It sets off with the scroll (0.58 s), the old words are gone in 0.2 s, the new ones come up where it was. Whoever waits out of focus behind the text isn't to be seen meanwhile, or they
+  would run right through the picture.
+
+### 354. First they just stand there with it (2026-12-28)
+
+The owner on 351: "Sign spinner animation starts too early after coming out of the corridor walk. Should easily require 15 seconds of normal idle". The first trick came after about a second. The calm things from before 351 are back for
+that stretch (`CALM` in `onfilm.js`): a tired arm, a wave, turned to this side and to that. The first number begins 24 seconds after the screen has gone up, and between two of them there are now 2 to 4.5 seconds in place of about one.
+
+### 353. The threshold of the operating room (2026-12-28)
+
+The owner: "add a simple white threshold because the current floor seam is jittering … or solve the jitter, even better". Solved, so there is no threshold. The room's floor went on under the corridor's at the same height, and the two took turns;
+the corridor lies 8 mm higher now, for as long as one goes in. The black sliver beside it: with a room drawn first behind an opening (349) the background was only laid inside that opening. The far end of the corridor was a black square for
+a third of a second, too; it had been live since this afternoon. A brown hairline in the jamb was the door itself, which slid 1.20 m aside and is 1.24 wide. And "floor should also be colder hue": the operating room's went from mauve to blue-violet (`floorIn`).
+
+### 352. The ring on the floor is paint (2026-12-28)
+
+The owner, with three pictures of the step forward in `beside`: "See how the outline still intersects with assets? (white ring on the floor)". The ring lay 1.3 cm above the floor as a thing, so the line round whoever stood on it, which lies a little
+behind them, was behind the ring as well. It is drawn first now, before everything, and hides nothing (`building.js`); so is the long line one follows, which was drawn last of all. Shadows fall over both, as over paint.
+**For whatever is flat on the floor from now on:** `depthWrite: false` and a low `renderOrder`.
 
 ### 351. The sign spinner (2026-12-28)
 

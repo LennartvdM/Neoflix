@@ -119,15 +119,19 @@ working in; they're short, and GitHub renders them when browsing too.
 - **One site, out of the story** → `website/ONE-SITE.md` (the owner, 2026-12-27: "the entire site … flow out of this
   story, not as this journey … the same story … finally it merges seamlessly into the toolbox but we may need a new toolbox
   as well"). Every place of the story has a page under it at `/questions/<slug>` (`travelling/Page.jsx`, the order in
-  `travelling/site.js`): the film stays in the window, above the text or beside it (`COLUMN`,
-  `travelling/captions.js`), and the text scrolls by itself; the wheel over the film walks on in the story and the text goes along at once. "On this page" comes loose from beside the text and stays in the strip of film. What is to use
-  stands whole on the page. What a page says is `wider/content/places.js`; its substance (tables, steps, numbers with their source,
+  `travelling/site.js`): beside the text there is one column, on every page: the film at its top, always in the window, and under it where else on the site it is
+  about what one is reading (`travelling/Column.jsx`, `threads.js`, `THREADS.md`; the owner, 2026-12-28: "dynamic context sensitive interfaces"). It goes along with the text; a hospital or a subject can be followed from page to page.
+  The column is never louder than the text (the owner, 2026-12-29): washed at rest, half its colour with the pointer over it, all of it for what one points at (`--lit`, `column.css`); the film keeps its colours, its warm footage doesn't.
+  What is on film is then painted in the site's own colours, not washed (`colours` in `film/footage.js`, `wider/figures/filmed.js`), and has its real ones when pointed at. A phone has the film above the text. The text scrolls by itself; a new section is caught where it begins, and one's own scrolling adds to that and is never held up by it (`travelling/sections.js`); an illustration one points at takes a step forward, by one rule for all (`travelling/forward.js`); the wheel over the film walks on in the story and the text goes along at once. What is on the page is one line in the bar. What is to use
+  stands on the page (a sheet to print shows its beginning and opens there). What a page says is `wider/content/places.js`; its substance (tables, steps, numbers with their source,
   passages, real clips, small living drawings) is `wider/content/more.js`, one name per part. **The new toolbox is the
   contents** (`/questions`): a field to look something up (`wider/find.js`), the story in pictures
   (`scripts/travelling-stills.mjs`), and what there is to use by the moment one needs it (`wider/content/tools.js`); both lead
   straight to a part of a page. A long page lists its parts ("On this page"), every page prints as a document, and the old
   toolbox's pages lead on to their new page (`wider/OLD-TOOLBOX.md` says where each went and what still waits for the owner).
   On a page the film's short unit answers open the unit's text; they are headlines only in the film.
+  **How a section is laid out is decided once** (`travelling/layout.css`, `travelling/SECTIONS.md`; the owner, 2026-12-28, with a CMS in mind): by the room its own frame has, never by the window;
+  `scripts/travelling-layout.mjs` tries every page in seven widths with short and long texts.
   `scripts/travelling-pages.mjs` opens every page in two windows and on paper, looks something up and follows it (it needs
   `dist/` served; it is not in `build.sh`).
 - **The second layer** → `website/wider/` (read `SHAPE.md`, then `LOG.md`): behind a
@@ -139,7 +143,11 @@ working in; they're short, and GitHub renders them when browsing too.
   desktop tree or a mobile tree (`< 600px`) — separate lazy chunks.
   **`/travelling` is the exception (the owner, 2026-12-23, who looks at it on a
   Galaxy A25): there a phone gets the film and the story too (`.pocket`),
-  and `travelling-sweep.mjs phone` checks it.** For the rest:
+  and `travelling-sweep.mjs phone` checks it. It has its own words and pace
+  there (`travelling/phone.js`; the owner, 2026-12-29: "it needs more space
+  and beats, spacing it out"): one thought at a time, a swipe for the next.
+  A change to a sentence of the story goes in `places.js` and in `phone.js`; a page that
+  stands in `travelling/phone-pages.js` has its own words there too, held against the page by the build.** For the rest:
   **Mobile is out of scope for design work (owner's decision, 2026-11).**
   The phone trees stay as they are; new work is designed for desktop only
   and isn't adapted, checked or screenshotted for phones. Only keep phones

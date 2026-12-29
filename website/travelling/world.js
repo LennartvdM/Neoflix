@@ -21,7 +21,7 @@ export const STAGE = { w: 1440, h: 900, upright: false, lying: false };
  * size depends on is its height, and the panel and the route take the
  * same 236 of that whatever happens; so in a low window it gets lower
  * (the map can do with `low`), and then wider, and only then smaller.
- * Everything here reads STAGE and VIEW when it is asked, not before.
+ * Everything here reads STAGE and VIEW when it is asked, not before. (`STAGE.phone`: Travelling.jsx, `isPhone`. Then the story has words of its own, phone.js.)
  */
 /** `least`: and in a window as low as this, as with a browser at 200%, it gets lower still, for the letters' sake. */
 export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120, least: { at: 520, low: 730 } };

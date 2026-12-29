@@ -30,6 +30,8 @@
  * and how they listen, is another one every time round.
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { INK, ROLE, ball, clamp, clay, ease, grow, mix, person, pill, rnd, seg, slab, span, v3 } from '../kit.js';
 import { grasp, hold, poses, wide } from '../acting.js';
 import { jumps, steps } from '../handheld.js';
@@ -122,6 +124,7 @@ export default function teach({ scene }) {
   // ── the board ──
   const board = new THREE.Group();
   Object.assign(board, { name: 'board', userData: { wide: B.w } });
+  leads(gives(board, 'stands', { foot: -B.y }), 'board', { from: 0 });
   const plate = slab(B.w, B.h, 0.07, clay('#ffffff'), { r: 0.12 });
   const edge = slab(B.w + 0.14, B.h + 0.14, 0.05, clay(INK.sky), { r: 0.17 });
   edge.position.z = -0.03;

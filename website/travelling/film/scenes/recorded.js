@@ -57,6 +57,8 @@
  * All places in the room are in its own measure, `K` of the film's.
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads as leads_ } from '../pointing.js'; // (`leads` here: whose picture is the largest)
 import { TRACE } from '../trace.js';
 import { picture } from '../cel.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -68,7 +70,7 @@ import { BROW, headset } from '../thinker.js';
 import { grasp, hold as lays, poses } from '../acting.js';
 import { improv, settles } from '../improv.js';
 import { INK, ROLE, ball, breath, clamp, clay, ease, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3 } from '../kit.js';
-import { PEOPLE as WEARS, THINGS as ROOM_, daylit, develops, real } from '../footage.js';
+import { PEOPLE as WEARS, THINGS as ROOM_, colour, daylit, develops, inColour } from '../footage.js';
 import { chat } from './asks.js';
 
 const JOURNEY = 6.4;
@@ -161,7 +163,7 @@ const BRING = [
 
 // ── who is there ─────────────────────────────────────────────────────
 const PEOPLE = [
-  { at: [-0.94, -1.42], turn: 0.28, tone: ROLE.doctor, lean: 0.5 }, // at the head
+  { at: [-1.03, -1.42], turn: 0.28, tone: ROLE.doctor, lean: 0.5 }, // at the head
   { at: [0.92, -1.52], turn: -0.28, tone: ROLE.nurse, lean: 0.5 }, // across from them
   { at: [-3.0, -1.0], turn: -1.57, tone: ROLE.nurse, lean: 0.15 }, // at the counter
   { at: [2.65, -0.62], turn: 0.05, tone: ROLE.doctor, lean: 0.05 }, // at the trolley
@@ -188,7 +190,7 @@ const from_ = (s, x, y, z) => [s.x + x * Math.cos(s.r) + z * Math.sin(s.r), y, s
 const COUNTER = { x: -3.98, y: 0.68, z: -1.0 };
 const TRAY = [COUNTER.x + 0.2, COUNTER.y + 0.05, COUNTER.z + 0.05];
 /** Where the child's face is, and where each lays their hands (left, right). */
-const FACE = [-0.34, 1.17, -0.14];
+const FACE = [-0.32, 1.23, -0.13]; // (on the child as it is since 2026-12-28, its head is larger)
 const TOUCH = [
   [[-0.72, 1.42, -0.3], [-0.24, 1.3, -0.3]], // round the balloon, and the cup on the face
   [[0.42, 1.18, -0.36], [0.1, 1.24, -0.16]],
@@ -553,7 +555,7 @@ export default function recorded({ scene }) {
   const post = bake(all(tube([[0.5, -1.36, -0.2], [0.14, -1.36, -0.04], [0, -1.24, 0], [0, -0.9, 0], [0, 0, 0]], 0.04, clay(SKY)), put(slab(0.36, 0.26, 0.07, clay(IRIS), { r: 0.08 }), 0, 0, 0, 0, Math.PI / 2 - 0.25)), stuff);
   post.position.set(POST.x, POST.tall - 0.02, POST.z);
   const beat = { value: 0 };
-  const monitor = new THREE.Group();
+  const monitor = leads_(gives(new THREE.Group(), 'rocks'), 'monitor', { from: SCREENED.y - 0.6 });
   const stand = bake(all(put(rod(0.045, 1.7, clay(WHITE)), 0, 0.9, 0), put(rod(0.42, 0.08, clay(SKY), 0.36), 0, 0.05, 0)), stuff);
   const face = new THREE.Group();
   const shell = bake(all(slab(1.36, 0.98, 0.16, clay(WHITE), { r: 0.18 })), stuff);
@@ -611,7 +613,7 @@ export default function recorded({ scene }) {
       all(slab(0.52, 0.38, 0.26, clay(WHITE), { r: 0.1 }), put(rod(0.13, 0.1, clay(IRIS)), 0, 0, 0.15, Math.PI / 2), put(rod(0.095, 0.03, clay(INK.slate)), 0, 0, 0.2, Math.PI / 2), put(ball(0.035, clay(MINT)), -0.19, 0.11, 0.12), ...[-1, 1].map((s) => put(rod(0.075, 0.05, clay(DEEP)), s * 0.12, 0, -0.15, Math.PI / 2))),
       stuff
     );
-    room.add(m);
+    room.add(leads_(gives(m, 'nudges'), 'camera'));
     return m;
   };
   const heads = [body(), body(), body()];
@@ -636,7 +638,7 @@ export default function recorded({ scene }) {
   // The one we are in: as large as the window.
   const wide = picture(4, 4);
   const filled = whole(wide);
-  filled.material.uniforms.paper = { value: new THREE.Color(real('air')) };
+  filled.material.uniforms.paper = { value: new THREE.Color(colour('air')) };
   group.add(filled);
   let window_ = null; // the stage's, as it was last recorded for
   let dive = null; // { cam, k, o, rect, … }
@@ -885,6 +887,7 @@ export default function recorded({ scene }) {
 
   // On film all of this has its own colours: for as long as a picture of it is made (footage.js).
   let develop = null;
+  let coloured = true;
   const develops_ = () => {
     const [sky, key] = ['isHemisphereLight', 'isDirectionalLight'].map((is) => scene.children.find((o_) => o_[is]));
     const { child } = work.parts;
@@ -907,10 +910,13 @@ export default function recorded({ scene }) {
       window_ = stage;
       if (lens.film) film.record(renderer, cel, stage, ratio, shadows, clock, { need: lens.others ? [true, true, true, true] : [true], first: false });
       if (!state) return;
-      const skips = clock - looked > 0.4; // not every moment is drawn (a still, a strip): then all of them, now
+      const other = coloured !== inColour();
+      if (other) filled.material.uniforms.paper.value.set(colour('air'));
+      coloured = inColour();
+      const skips = other || clock - looked > 0.4; // not every moment is drawn (a still, a strip): then all of them, now
       looked = clock;
       // The one that was longest ago goes first; what was never made as well.
-      const due = slots.filter((s) => s.q > 0 && !s.past && (made[s.n].what !== s.what || (s.live && clock - made[s.n].when > 0.001)));
+      const due = slots.filter((s) => s.q > 0 && !s.past && (other || made[s.n].what !== s.what || (s.live && clock - made[s.n].when > 0.001)));
       if (dive && !skips) while (due.length > 1 || (due.length && (turn += 1) % 2)) due.splice(due.findIndex((p) => p.n !== dive.n) < 0 ? 0 : due.findIndex((p) => p.n !== dive.n), 1);
       due.sort((p, r) => (made[p.n].what === p.what ? made[p.n].when : -99) - (made[r.n].what === r.what ? made[r.n].when : -99));
       const inside = dive && dive.there > 0 && !dive.stays;

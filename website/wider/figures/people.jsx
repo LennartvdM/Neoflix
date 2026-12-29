@@ -2,8 +2,8 @@
  * people.jsx — the film's people, flat: a very large head on a small body, a cap that is tied behind, no face, two hands that float beside it. Their build is the film's own (shape.js); the light
  * comes from the left above, as there. Outlines in their own colour. Everybody on every page is from here: never draw a head by hand.
  */
-import { edge, real } from '../../travelling/film/palette.js';
-import React from 'react';
+import { edge, real } from './filmed.js';
+import React, { useRef } from 'react';
 import { AT, BUN, NECK, PALM, R, TRUNK, behind, onHead, shade, shineAt } from './shape';
 
 export const TONES = {
@@ -20,6 +20,17 @@ export const TONES = {
 export const FILMED = Object.fromEntries(['doctor', 'nurse', 'other', 'guide'].map((as) => [as, { cap: real(as), body: real(as), line: edge(as), skin: real(`${as}Skin`) }]));
 for (const [as, hair, more] of [['parent', 'fair'], ['partner', 'dark', { bun: true }]]) FILMED[as] = { cap: real(hair), body: real('family'), line: edge(hair), skin: real('familySkin'), hair: true, ...more };
 /** The same for what the CSS colours (`.nfg-filmed`, figures.css): on the group that is seen through a camera. */
+/**
+ * Where somebody in a scrollytell stands, `place` = [x, y], or null when they aren't there. Who joins is there at once, in their own place, with one step from the nearer side; who leaves goes from where
+ * they stood. (They used to walk in from beside the picture. There is no beside any more, so six people came out of one spot, through each other.)
+ */
+export function useStands(place) {
+  const was = useRef({ here: false, at: null, comes: false });
+  const here = !!place;
+  if (here !== was.current.here || (here && String(place) !== String(was.current.at))) was.current = { here, at: place || was.current.at, comes: here && !was.current.here };
+  const { at, comes } = was.current;
+  return { x: at?.[0] ?? 0, y: at?.[1] ?? 0, comes: comes ? ' comes' : '', side: (at?.[0] ?? 0) < 280 ? -1 : 1 };
+}
 export const filmed = { '--rec': real('rec'), '--wall': real('wall'), '--floor': real('floorLit'), '--sheet': real('sheet'), '--steel': real('steel'), '--iron': real('iron'), ...Object.fromEntries(Object.entries(FILMED).flatMap(([as, t]) => [[`--${as}`, t.body], [`--${as}-line`, t.line], [`--${as}-skin`, t.skin]])) };
 const LINE = 1.4;
 const SHADE = shade(R);

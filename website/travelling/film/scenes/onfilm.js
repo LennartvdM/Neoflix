@@ -11,7 +11,8 @@
  * hoist it over their head.
  * PLACE. There it is, exactly where the thought was. Only now everybody
  * can see it. It has a weight.
- * AND ON IT GOES (`ACTS`), one thing at a time. They want it to be seen, and show
+ * AND ON IT GOES. For a good while they stand there with it (`CALM`): for this side, for that side; is anybody there?
+ * Then (`ACTS`), one thing at a time: they want it to be seen, and show
  * what they can do with it, as somebody with a board along the road: round on a
  * fingertip, up and over, along behind their back; and there! Then it leans over
  * after all, and they go after it. And it turns out to stay
@@ -121,7 +122,37 @@ const ACTS = {
     return { one: [...rows, [T - 1.45, { tilt: -0.12 * way, roll: 0.02, both: 1, x: 0.05 * way }], [T - 1.15, { both: 0, tall: 0.95, rise: -0.165 }, quick], [T - 0.8, { tilt: 0.02 * way, roll: 0, rise: 0 }], [T - 0.4, { down: -0.4, tall: 1.02 }]] };
   }],
 };
-const lives = lived(ACTS, { rest: { one: ONE }, seed: 18, pause: [0.4, 1.2] });
+/** But first they just stand there with it, as anybody would. (The owner, 2026-12-28: the spinning "starts too early after coming out of the corridor walk. Should easily require 15 seconds of normal idle".) */
+const CALM = {
+  // To this side; and for whoever is over there.
+  shows: [[5.0, 6.4], (r, T) => {
+    const way = r(1) > 0.5 ? 1 : -1;
+    return { one: [[0.4, { tall: 0.96 }], [1.1, { yaw: 0.34 * way, turn: 0.34 * way, look: 0.25 * way, down: 0, tall: 1.02 }], [T * 0.45, { yaw: 0.34 * way, turn: 0.34 * way, look: 0.25 * way, tall: 1.02 }], [T * 0.45 + 0.3, { tall: 0.96 }], [T * 0.45 + 1.0, { yaw: -0.34 * way, turn: -0.34 * way, look: -0.25 * way, tall: 1.02 }], [T - 1.0, { yaw: -0.34 * way, turn: -0.34 * way, look: -0.25 * way, tall: 1.02, down: 0 }]] };
+  }],
+  // Higher: from over there, too.
+  lifts: [[3.8, 5.2], (r, T) => ({ one: [[0.5, { tall: 0.83, rise: -0.07, down: 0.2 }], [0.62, { tall: 0.82, rise: -0.07 }], [0.95, { tall: 1.16, rise: 0.42, down: -0.35, y: 0.03 }, quick], [1.3, { rise: 0.38, tall: 1.14 }], [T - 1.2, { rise: 0.35, tall: 1.13, y: 0.03, down: -0.25 }], [T - 0.85, { rise: -0.05, tall: 0.88, y: 0, down: 0.1 }, falls], [T - 0.45, { rise: 0, tall: 1.03 }]] })],
+  // Anyone there?
+  calls: [[6.0, 7.4], (r, T) => {
+    const way = r(1) > 0.4 ? 1 : -1;
+    const far = (0.55 + 0.25 * r(2)) * way;
+    return { one: [[0.5, { look: 0.7 * way, down: 0 }], [0.95, { look: 0.7 * way, turn: 0 }], [1.2, { turn: 0.5 * way, look: 0.4 * way }], ...walks(1.0, 2.3, 3, { x: 0 }, { x: far }), [1.6, { yaw: 0.12 * way }], [2.7, { lean: 0.3, look: 0.8 * way, tall: 1.05 }], [T - 2.6, { lean: 0.3, look: 0.8 * way, tall: 1.05, turn: 0.5 * way, yaw: 0.12 * way }], [T - 2.1, { lean: -0.05, turn: 0, look: -0.35 * way, yaw: 0, tall: 1 }], ...walks(T - 1.9, T - 0.5, 3, { x: far }, { x: 0 }), [T - 0.9, { look: -0.2 * way, down: 0 }]] };
+  }],
+  // One hand can be missed. Hello! Here!
+  waves: [[4.4, 5.8], (r, T) => ({ one: [[0.45, { tilt: 0.02, look: 0.1, down: 0 }], [0.9, { free: 1, high: 1, tilt: -0.06, roll: 0.05, look: 0 }], [1.2, { wag: 1, tall: 1.03 }], [T - 1.7, { wag: 1 }], [T - 1.4, { wag: 0, tilt: -0.08, tall: 1.03, look: 0 }], [T - 1.15, { free: 1, high: 1, tilt: -0.1, roll: 0.05, down: -0.3 }], [T - 0.75, { free: 0, tilt: 0.03, roll: 0 }]] })],
+  // Heavy. That arm is asleep.
+  shakes: [[3.8, 4.8], (r, T) => ({ one: [[0.6, { free: 1, tilt: -0.05, look: 0.45, down: 0.35 }], [0.9, { wag: 0 }], [1.3, { wag: 1 }], [T - 1.5, { wag: 1, look: 0.45, down: 0.35 }], [T - 1.1, { wag: 0, free: 1, tilt: -0.06, down: -0.2, look: 0.2 }], [T - 0.6, { free: 0, tilt: 0.02 }]] })],
+  // What is on? On their toes; bent back; they are under it.
+  looks: [[4.8, 6.2], (r, T) => {
+    const way = r(1) > 0.5 ? 1 : -1;
+    return { one: [[0.6, { down: -0.8, lean: -0.3 }], [1.3, { dip: 0.16, down: -1, look: 0.35 * way, lean: -0.6, rise: 0.2, tall: 1.05 }], [2.0, { look: 0.4 * way, dip: 0.17 }], [2.7, { look: -0.4 * way, lean: -0.65, tall: 1.09 }], [T - 1.6, { look: -0.35 * way, dip: 0.15, down: -1, lean: -0.6, tall: 1.08, rise: 0.2 }], [T - 0.9, { dip: 0, look: 0, lean: 0, down: 0, rise: 0, tall: 0.97 }]] };
+  }],
+};
+const stands = lived(CALM, { rest: { one: ONE }, seed: 18, pause: [1.4, 3] });
+const performs = lived(ACTS, { rest: { one: ONE }, seed: 18, pause: [2, 4.5] });
+/** From when: at least so many seconds, and what they were doing is done. */
+let from = 17;
+while (stands(from).is) from += 0.1;
+const lives = (t) => (t < from ? stands(t) : performs(t - from));
 
 /** Told to go on before we were in their eyes: in so many seconds what they have before them opens, till it is all there is. (They were gone, and the corridor empty.) */
 const OPENS = 1.05;

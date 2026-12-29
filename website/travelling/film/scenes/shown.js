@@ -27,6 +27,8 @@
  * `melt`, `blend`, `present` and `loop` are used by other scenes too.
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { asDrawn, HAIR, INK, breath, clamp, clay, ease, grow, infant, mesh, mix, person, seg, span, v3, ROLE, ball, slab } from '../kit.js';
 import { BOX, HOME } from '../hero.js';
@@ -203,7 +205,7 @@ export default function shown({ scene }) {
   group.add(pool);
 
   // Leiden: the copy, and what comes of what they say. And who is with it.
-  const copy = screenOf(film, 0);
+  const copy = leads(gives(screenOf(film, 0), 'rocks'), 'copy');
   const box = new THREE.Object3D();
   const nurse = person({ tone: ROLE.nurse });
   const notes = NOTED.map((_, i) => {
@@ -312,7 +314,7 @@ export default function shown({ scene }) {
         p.look(sees(turn + own.look * come, i ? -0.75 : 0.75), sees(bow + own.down * 0.6 * come, -0.25)).lean(0.12 + 0.34 * lean * L + 0.2 * lift + 0.14 * down * (1 - (i ? up : 0))).bob(clock, i + 7);
       });
       const rock = 0.05 * Math.sin(clock * 0.7);
-      child.position.set(0.04 + rock, 0.3 + 0.2 * lift + 0.015 * b1, 0.4 + 0.04 * lift);
+      child.position.set(0.06 + rock, 0.22 + 0.2 * lift + 0.015 * b1, 0.5 + 0.04 * lift);
       child.rotation.set(0.75 + 0.15 * down, -0.42, -0.2 + rock);
       const [p0, p1] = [parents[0].p, parents[1].p];
       if (high_ > 0) {

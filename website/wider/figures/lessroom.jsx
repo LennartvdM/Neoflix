@@ -3,7 +3,7 @@
  * Only the six sessions of Philadelphia are counted, on a calendar of twelve months; which months they are in nobody says, so it is every other one.
  */
 import React from 'react';
-import { real } from '../../travelling/film/palette.js';
+import { real } from './filmed.js';
 import { Recorded } from './child';
 import { Person } from './people';
 import { Back, Chair, Hand, LINE, Screen, Stroke, Told } from './ranin';

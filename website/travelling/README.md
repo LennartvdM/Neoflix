@@ -292,7 +292,9 @@ pages. It has its own small stylesheet because those pages don't load
 ## The browser's Back
 
 From a question to the wall of eight, from there to where the visitor was in the story, and from there off the site (`backs.js`). Moving from
-slide to slide, or between questions and units, only changes the address and adds nothing to the history.
+slide to slide, or between questions and units, only changes the address and adds nothing to the history. Nor does walking on through the pages
+under the film. A page one asks for (a link in the text, the column beside it, the contents) does: Back is the page before, where one was reading
+it (`kept.at`, Page.jsx).
 
 ## Stepping back
 
@@ -644,3 +646,6 @@ and Nurse Jeroen (chapter 5). None of them happened.
 site of the interface, for the shared preview: all files in that folder go along (its
 last line lists them). It is built from this source each time; never edit the output.
 (It was one HTML file, and showed nothing until all 3.3 MB of it was there.)
+
+**How a section of a page is laid out** is decided in one place, `layout.css`, and described in `SECTIONS.md`: by the room its own frame has, and for as much or as little text as it is given.
+`node scripts/travelling-layout.mjs` (with `dist/` served) tries that.

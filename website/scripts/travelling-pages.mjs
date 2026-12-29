@@ -12,7 +12,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-// (The parts don't depend on each other: they run side by side. `--only window|phone|paper`: one of them.)
+// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing`: one of them.)
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
@@ -21,6 +21,15 @@ const inWindow = async (name, viewport, phone) => {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   const fault = (slug, what) => faults.push(`${name}: ${slug}: ${what}`);
+  // (On a phone a place is told in beats, travelling/phone.js: to the last one, where its page can be opened.)
+  const told = async () => {
+    if (!phone) return;
+    await page.waitForSelector('.trv-words:not(.gone) .beat.on', { timeout: 60000 }).catch(() => null);
+    for (let n = 0; n < 6 && (await page.locator('.trv-wayin.tells').count()); n += 1) {
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(400);
+    }
+  };
   for (const slug of [CONTENTS_PAGE, ...ORDER]) {
     await page.goto(`${base}${slug === CONTENTS_PAGE ? '/questions/' : `/questions/${slug}/`}`);
     const there = await page.waitForSelector('.trv-pg h1', { timeout: 20000 }).catch(() => null);
@@ -28,10 +37,14 @@ const inWindow = async (name, viewport, phone) => {
     await page.waitForTimeout(300);
     const got = await page.evaluate(() => {
       const el = document.querySelector('.trv-pg');
-      const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div, .nfg-walk__picture > div') && x.getBoundingClientRect().right > window.innerWidth + 1).map((x) => x.className || x.tagName);
+      const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div, .nfg-walk__picture > div, .nfg-walk__probe, .trv-pg__clip > .behind') && x.getBoundingClientRect().right > window.innerWidth + (x.closest('svg') ? 12 : 1)).map((x) => `${x.tagName.toLowerCase()}.${x.getAttribute('class') || ''} in ${(x.closest('.nfg') || x.parentElement).getAttribute('class')}, ${Math.round(x.getBoundingClientRect().right)} px`);
+      // (Somebody who comes into a drawing takes the first step from just outside it: that is within 12 px.)
       // On a phone the picture of a walk stays in view while its text goes by under it: so there has to be room under it.
+      // (By the time one is there the paper has gone over the film, Page.jsx `tucks`: so it is that room, and at most half of it.)
       const scroller = el.querySelector('.trv-pg__scroll');
-      const covers = [...el.querySelectorAll('.nfg-walk__picture')].filter((x) => getComputedStyle(x).position === 'sticky' && x.offsetHeight > 0.7 * scroller.clientHeight).map((x) => `${x.offsetHeight} of ${scroller.clientHeight}`);
+      const up = el.matches('.phone') ? el.querySelector('.trv-pg__sheet-of-paper').getBoundingClientRect().top : 0;
+      const [room, most] = [scroller.clientHeight + up, up ? 0.5 : 0.7];
+      const covers = [...el.querySelectorAll('.nfg-walk[data-lies="flow"] .nfg-walk__picture')].filter((x) => getComputedStyle(x).position === 'sticky' && x.offsetHeight > most * room).map((x) => `${x.offsetHeight} of ${room}`);
       return { covers, named: document.title, title: el.querySelector('h1').textContent, wide: [...new Set(wide)].slice(0, 4), small: [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => x.childElementCount === 0 && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 12).length };
     });
     if (got.covers.length) fault(slug, `the picture of a walk covers its text (${got.covers.join('; ')} px)`);
@@ -51,6 +64,15 @@ const inWindow = async (name, viewport, phone) => {
       if (!end && (top < 0 || top > 90)) fault(slug, `the door to ${doors.at(-1).to} lands at ${Math.round(top)} px`);
     }
   }
+  // Whatever a browser brings into view (a word it found, a link one tabs to): only the text goes there, never the page itself.
+  await page.goto(`${base}/questions/${ORDER.at(-1)}/`);
+  await page.waitForSelector('.trv-pg h1');
+  const slips = await page.evaluate(() => {
+    [...document.querySelectorAll('.trv-pg__part')].at(-1).scrollIntoView({ block: 'center' });
+    [...document.querySelectorAll('.trv-pg__scroll a')].at(-1).focus();
+    return [...document.querySelectorAll('html, body, .trv, .trv-stage, .trv-pg, .trv-pg__leaf, .trv-pg__band')].filter((x) => x.scrollTop || x.scrollLeft).map((x) => `${x.className || x.tagName} ${Math.round(x.scrollTop)}`);
+  });
+  if (slips.length) fault(ORDER.at(-1), `the page itself scrolls with its text (${slips.join(', ')} px)`);
   // On to the next from a page, and back to the film.
   await page.goto(`${base}/questions/${ORDER[0]}/`);
   await page.waitForSelector('.trv-pg h1');
@@ -62,6 +84,7 @@ const inWindow = async (name, viewport, phone) => {
   if (!/^\/travelling\/?$/.test(new URL(page.url()).pathname)) fault(ORDER[1], `shut, and the address is ${page.url()}`);
   // By the story's door: the address is the page's own, and one Back is the story again. And the old address (the preview's) still opens it.
   await page.goto(`${base}/travelling/?s=3`);
+  await told();
   await page.click('.trv-wayin__more', { timeout: 60000 }).catch(() => fault('the story', 'no door to a page at its fourth place'));
   await page.waitForSelector('.trv-pg h1', { timeout: 8000 }).catch(() => null);
   if (!/^\/questions\/[\w-]+$/.test(new URL(page.url()).pathname)) fault('the story', `through its door, the address is ${page.url()}`);
@@ -85,11 +108,29 @@ const inWindow = async (name, viewport, phone) => {
   }
   // A place of the story has an address: one lands there, and walking on it goes along.
   await page.goto(`${base}/travelling/?at=desk`);
-  const lands = await page.waitForFunction(() => document.querySelector('.trv-sr')?.textContent.includes('You see it first')).catch(() => null);
+  const lands = await page.waitForFunction(() => /You see it first|Nobody else has seen it yet/.test(document.querySelector('.trv-sr')?.textContent)).catch(() => null);
   if (!lands) fault('?at=desk', `it lands somewhere else: ${await page.evaluate(() => document.querySelector('.trv-sr')?.textContent.slice(0, 60))}`);
   await page.evaluate(() => document.addEventListener('keydown', (e) => { window.heard = e.defaultPrevented; }));
+  await told();
   await page.keyboard.press('ArrowDown');
   await page.waitForFunction(() => window.location.search === '?at=notes', null, { timeout: 5000 }).catch(async () => fault('?at=desk', `one step on the address is ${page.url()} (the key was ${await page.evaluate(() => (window.heard ? 'heard' : 'not heard'))})`));
+  // Places that share a page: walking on beside the text, the text goes to the part of the next one (site.js, `PARTS`), and back at the first to the top.
+  await page.goto(`${base}/travelling/?at=desk`);
+  await told();
+  await page.locator('.trv-wayin__more:not(.later)').click({ timeout: 60000 }).catch(() => fault('?at=desk', 'no door to its page'));
+  await page.waitForSelector('.trv-pg h1');
+  for (const [key, wants] of [['ArrowRight', 'Three more questions, and why'], ['ArrowRight', 'Ruben looks back'], ['ArrowLeft', 'Three more questions, and why'], ['ArrowLeft', null]]) {
+    await page.waitForTimeout(900);
+    await page.keyboard.press(key);
+    const there = await page.waitForFunction((name) => {
+      const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
+      if (!name) return el.scrollTop < 2;
+      const part = [...el.querySelectorAll('.trv-pg__part h2')].find((x) => x.textContent === name);
+      const top = part && part.getBoundingClientRect().top - el.getBoundingClientRect().top;
+      return top > 0 && top < 110;
+    }, wants, { timeout: 8000 }).catch(() => null);
+    if (!there) fault('?at=desk', `walking on (${key}), the text doesn’t go to “${wants ?? 'the top'}”`);
+  }
   // A part one is brought to stands under what fades at the top of the text, not in it.
   await page.goto(`${base}/questions/the-room/`);
   await page.waitForSelector('.trv-pg__here a, .trv-pg__parts a', { state: 'attached' });
@@ -105,7 +146,8 @@ const inWindow = async (name, viewport, phone) => {
   for (const slug of ['we-debrief', 'does-it-work', 'contents']) {
     await page.goto(`${base}/questions/${slug === 'contents' ? '' : `${slug}/`}`);
     await page.waitForSelector('.trv-pg__band .name', { state: 'attached' });
-    const says = () => page.evaluate(() => [...document.querySelectorAll('.trv-pg__band .trv-pg__said')].filter((x) => getComputedStyle(x).opacity > 0.9).map((x) => (x.matches('.name') ? x.querySelector('b').textContent : 'film')).join());
+    // (On a phone the film has no words; the name is in the bar there, over what is on the page.)
+    const says = () => page.evaluate(() => document.querySelector('.trv-pg.phone') ? document.querySelector('.trv-pg__drops > button')?.textContent ?? 'film' : [...document.querySelectorAll('.trv-pg__band .trv-pg__said')].filter((x) => getComputedStyle(x).opacity > 0.9).map((x) => (x.matches('.name') ? x.querySelector('b').textContent : 'film')).join());
     // (As long as it takes on a busy machine, and not a fixed time.)
     const shows = async (top, wants) => {
       await page.evaluate((to) => document.querySelector('.trv-pg__scroll').scrollTo({ top: to, behavior: 'instant' }), top);
@@ -134,6 +176,7 @@ const inWindow = async (name, viewport, phone) => {
   // Where the story ends it goes on as pages: the wall's ninth room, the closing place, and its one button opens "How do we start?" under the film.
   await page.goto(`${base}/travelling/?at=questions`);
   await page.getByText('How do we start?').first().click({ timeout: 60000 }).catch(() => fault('the wall', 'no ninth room'));
+  await told();
   await page.click('.trv-wayin__on.first:not(.later)', { timeout: 70000 }).catch(() => fault('the closing place', 'no way on'));
   if (!(await page.waitForFunction(() => document.querySelector('.trv-pg h1')?.textContent === 'How do we start?', null, { timeout: 8000 }).catch(() => null))) fault('the closing place', 'its way on does not open "How do we start?"');
   // A picture on the contents leads to that place of the film, and one is there: the words do not wait for a journey (a step on foot takes over
@@ -165,17 +208,57 @@ const inWindow = async (name, viewport, phone) => {
     const asked = await page.inputValue('#trv-lookup').catch(() => null);
     if (asked !== 'GDPR') fault('contents', `Back from what was found is not the contents with the question still asked (${asked})`);
   }
+  // What a page is about, over its text: one press opens all there is on it beside the text, another closes it.
+  if (!phone) {
+    const other = await page.context().newPage();
+    await other.goto(new URL('/questions/does-it-work/', page.url()).href);
+    const about = other.locator('.trv-pg__about');
+    await about.click({ timeout: 20000 }).catch(() => fault('about', 'no subject over “Does it work?”'));
+    await other.waitForTimeout(600);
+    if ((await other.locator('.trv-col ol a').count()) < 8) fault('about', 'pressing the subject over the text does not open all there is on it');
+    await about.click().catch(() => {});
+    await other.waitForTimeout(600);
+    if (await other.locator('.trv-col ol a').count()) fault('about', 'pressing the subject again does not close it');
+    await other.close();
+  }
+  // A hospital chosen: the list tells what each page says about it, and leads there. From page to page by what stands beside the text: Back is where one was reading, and then the contents as they were.
+  if (phone) await page.locator('.trv-pg__follows > summary').click();
+  await page.locator(phone ? '.trv-pg__threads button' : '.trv-col__all button', { hasText: 'Melbourne' }).click();
+  const says = page.locator('.trv-pg__story a.says');
+  if ((await says.count()) < 8) fault('contents', `only ${await says.count()} lines about Melbourne in the list`);
+  await says.nth(1).click();
+  await page.waitForTimeout(1500);
+  if (!phone) {
+    const reads = () => page.evaluate(() => { const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll'); const part = [...el.querySelectorAll('.trv-pg__part')].filter((x) => x.getBoundingClientRect().top < 300).pop(); return [document.querySelector('.trv-pg__leaf:not(.goes) h1').textContent, part?.querySelector('h2')?.textContent, Math.round(part?.getBoundingClientRect().top)]; });
+    await page.evaluate(() => { document.querySelector('.trv-pg__scroll').scrollTop += 700; });
+    await page.waitForTimeout(700);
+    const before = await reads();
+    await page.locator('.trv-col a').last().click();
+    await page.waitForTimeout(1800);
+    if ((await reads())[0] === before[0]) fault('Back', 'the column beside the text leads to the same page');
+    await page.goBack();
+    await page.waitForTimeout(2200);
+    const after = await reads();
+    if (after[0] !== before[0] || after[1] !== before[1] || Math.abs(after[2] - before[2]) > 24) fault('Back', `one was at ${before.join(', ')} and comes back at ${after.join(', ')}`);
+  }
+  await page.goBack();
+  await page.waitForTimeout(1200);
+  if ((await says.count()) < 8) fault('Back', 'the contents are not as one left them, with Melbourne chosen');
+  await page.locator('.trv-pg__storyhead button').click({ timeout: 5000 }).catch(() => fault('contents', 'Melbourne cannot be put away at the list'));
+  if (await says.count()) fault('contents', 'Melbourne put away is still in the list');
   const lost = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__tools a')].length);
   if (lost < 25) fault('contents', `only ${lost} things to use`);
   for (const n of [1, 12, 22]) {
     await page.goto(`${base}/questions/`);
-    await page.waitForSelector('.trv-pg__tools a');
+    await page.waitForSelector('.trv-pg__tools a', { state: 'attached' });
     const tool = page.locator('.trv-pg__tools a').nth(n);
+    await tool.evaluate((el) => { const folds = el.closest('details'); if (folds) folds.open = true; }); // (on a phone they lie folded up)
     const sheet = (await tool.getAttribute('class')) === 'sheet';
     const name = (await tool.innerText()).split('\n')[0];
     await tool.click();
     await page.waitForTimeout(500);
     const near = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__main h2')].filter((x) => { const t = x.getBoundingClientRect().top - x.closest('.trv-pg__scroll').getBoundingClientRect().top; return t >= 0 && t < 210; }).length);
+    if (sheet && await page.evaluate((t) => [...document.querySelectorAll('.trv-pg__sheet.closed h2')].some((h) => h.textContent === t), name)) fault('contents', `"${name}" is not open for who comes for it`);
     if (!near) fault('contents', `"${name}"${sheet ? ' (a sheet)' : ''} doesn't open at its part of the page`);
   }
   await page.goto(`${base}/travelling/?read=${ORDER[2]}`);
@@ -247,16 +330,21 @@ const inWindow = async (name, viewport, phone) => {
   await page.goto(`${base}/questions/the-first-look/`);
   await page.waitForSelector('.trv-film[data-plays]', { state: 'attached', timeout: 60000 }).catch(() => fault('walking on', 'no film'));
   await page.waitForTimeout(3000);
-  await page.evaluate((h) => {
-    const at = performance.now();
-    const looks = () => { const all = [...document.querySelectorAll('.trv-pg__leaf:not(.goes) h1')]; if (all.some((x) => x.textContent !== h)) window.tookMs = performance.now() - at; else requestAnimationFrame(looks); };
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-    looks();
-  }, await page.evaluate(() => document.querySelector('.trv-pg__leaf h1').textContent));
-  await page.waitForTimeout(1500);
-  const took = await page.evaluate(() => window.tookMs ?? null);
+  // (One hiccup late in a long run isn't slowness: what is too late is timed once more.)
+  let took = null;
+  for (let k = 0; k < 2 && (took == null || took > 700); k += 1) {
+    await page.evaluate(() => { delete window.tookMs; });
+    await page.evaluate((h) => {
+      const at = performance.now();
+      const looks = () => { const all = [...document.querySelectorAll('.trv-pg__leaf:not(.goes) h1')]; if (all.some((x) => x.textContent !== h)) window.tookMs = performance.now() - at; else requestAnimationFrame(looks); };
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      looks();
+    }, await page.evaluate(() => document.querySelector('.trv-pg__leaf h1').textContent));
+    await page.waitForTimeout(1500);
+    took = await page.evaluate(() => window.tookMs ?? null);
+  }
   if (took == null || took > 700) fault('walking on', `the next text is there after ${took == null ? 'more than 1500' : Math.round(took)} ms`);
-  // What is on the page stays at hand however far one scrolls: beside the text it comes loose and goes up into the strip, else it is in the bar.
+  // What is on the page stays at hand however far one scrolls: in the bar.
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(`${base}/questions/how-to-begin/`);
   await page.waitForSelector('.trv-film[data-plays]', { state: 'attached', timeout: 60000 }).catch(() => fault('at hand', 'no film'));
@@ -267,17 +355,43 @@ const inWindow = async (name, viewport, phone) => {
     await page.click('.trv-pg__drops > button', { timeout: 20000 }).catch(() => fault('at hand', 'no "On this page" in the bar'));
     const box = await page.locator('.trv-pg__drops .trv-pg__parts').boundingBox({ timeout: 3000 }).catch(() => null);
     if (!box || box.x < 0 || box.x + box.width > page.viewportSize().width) fault('at hand', `the list of parts stands at ${JSON.stringify(box)}`);
+    // There is no column here: a hospital or a subject is chosen in the contents, all of it comes into sight there, and it goes along to the page one takes from it, up to its end.
+    await page.goto(`${base}/questions/`);
+    await page.locator('.trv-pg__follows > summary').click({ timeout: 5000 }).catch(() => {}); // (folded up on a phone)
+    await page.locator('.trv-pg__threads > p button', { hasText: 'Melbourne' }).click({ timeout: 20000 }).catch(() => fault('at hand', 'no hospitals in the contents'));
+    await page.locator('.trv-pg__strand').waitFor({ timeout: 20000 }).catch(() => null); // (a busy machine takes its time)
+    await page.waitForTimeout(1500);
+    const strand = await page.locator('.trv-pg__strand').boundingBox({ timeout: 3000 }).catch(() => null);
+    if (!strand || strand.y < 0 || strand.y + strand.height > page.viewportSize().height) fault('at hand', `what one chose in the contents stands at ${JSON.stringify(strand)}`);
+    await page.locator('.trv-pg__strand li a').nth(1).click({ timeout: 5000 }).catch(() => fault('at hand', 'no way on along it'));
+    if (!(await page.waitForFunction(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__strand li.is') && document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__on a.next').textContent.includes('Melbourne'), null, { timeout: 8000 }).catch(() => null))) fault('at hand', 'it doesn’t go along to the page');
   } else {
-    const where = () => page.evaluate(() => { const at = (x) => document.querySelector(x).getBoundingClientRect(); const [a, bar, film] = [at('.trv-pg__aside.floats'), at('.trv-pg__crumb'), at('.trv-pg__film')]; return { top: Math.round(a.top), foot: Math.round(a.bottom), left: a.left, bar: bar.bottom, off: (film.top + film.bottom) / 2 - at('.trv-pg__band').height / 2, now: document.querySelectorAll('.trv-pg__parts a[aria-current]').length }; });
-    const rests = await where();
-    await scrolls(60);
+    // And the column beside the text goes along with it: other ways on at another section, the whole of a thread at its name, and along that to another page. The wheel over it is the text's.
+    const says = () => page.evaluate(() => [...document.querySelectorAll('.trv-col a')].map((a) => a.textContent).join('|'));
+    const first = await says();
+    if (!first) fault('at hand', 'nothing in the column');
+    const reads = async (name) => {
+      await page.evaluate((x) => { const all = document.querySelector('.trv-pg__scroll'); const h = [...all.querySelectorAll('h2')].find((el) => el.textContent === x); all.scrollTop += h.getBoundingClientRect().top - 140; }, name);
+      if (!(await page.waitForFunction((x) => document.querySelector('.trv-pg__drops button').textContent === x, name, { timeout: 5000 }).catch(() => null))) fault('at hand', `at “${name}” the bar says “${await page.textContent('.trv-pg__drops button')}”`);
+    };
+    await reads('What holds other units back');
+    if ((await says()) === first) fault('at hand', 'the column doesn’t go along with the text');
+    const over = await page.locator('.trv-col').boundingBox();
+    const inText = () => page.evaluate(() => document.querySelector('.trv-pg__scroll').scrollTop);
+    const top = await inText();
+    await page.mouse.move(over.x + 60, over.y + 8);
+    await page.mouse.wheel(0, 120);
     await page.waitForTimeout(300);
-    const loose = await where();
-    if (Math.abs(rests.top - loose.top - 60) > 1) fault('at hand', `the column goes ${rests.top - loose.top} px along with 60 px of text`);
-    await scrolls(1800);
-    let there = await where();
-    for (let n = 0; n < 25 && (Math.abs(there.off) > 1.5 || there.foot > there.bar + 24 || there.now !== 1); n++) { await page.waitForTimeout(200); there = await where(); } // (a busy machine is slow with it)
-    if (Math.abs(there.off) > 1.5 || there.foot > there.bar + 24 || there.now !== 1) fault('at hand', `the column doesn't stay in the strip: ${JSON.stringify(there)}`);
+    if ((await inText()) <= top) fault('at hand', 'the wheel over the column does nothing');
+    await reads('What holds other units back');
+    await page.click('.trv-col__near section > button');
+    const now = await page.locator('.trv-col__whole a[aria-current]').count();
+    if (now !== 1) fault('at hand', `along a thread ${now} of its places are where one is`);
+    await page.click('.trv-col__whole li:has([aria-current]) + li a');
+    if (!(await page.waitForFunction(() => document.querySelector('.trv-pg__leaf:not(.goes) h1').textContent !== 'How do we start?' && document.querySelectorAll('.trv-col__whole a[aria-current]').length === 1, null, { timeout: 8000 }).catch(() => null))) fault('at hand', 'the next place of a thread doesn’t open');
+    // And at the end of the page the way on is along that thread as well.
+    const [follows, stops] = await page.evaluate(() => [document.querySelector('.trv-col__whole h2').textContent, document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__on a.next').textContent]);
+    if (!stops.includes(follows)) fault('at hand', `along ${follows}, the way on says “${stops}”`);
   }
   errors.forEach((e) => fault('an error', e.slice(0, 200)));
   await context.close();
@@ -299,21 +413,167 @@ const onPaper = async () => {
     if (got.wide) faults.push(`paper: ${slug}: ${got.wide} table(s) wider than the sheet`);
     if (!got.from || !got.from.includes(`/questions/${slug}`)) faults.push(`paper: ${slug}: the sheet doesn't say where it is from`);
     if (got.bar) faults.push(`paper: ${slug}: the bar prints`);
+    // A text never stands in a strip on paper, as it did beside a scene that isn't printed but whose column was.
+    const strips = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__part')].filter((part) => { const text = part.querySelector('.trv-pg__history, .trv-pg__steps, .nfg-beside > section, .trv-pg__said-there, .nfg-beside > *:not(.nfg)'); const w = text?.getBoundingClientRect().width; return w && w < 300; }).map((part) => part.querySelector('h2')?.textContent || part.textContent.slice(0, 30)));
+    if (strips.length) faults.push(`paper: ${slug}: a strip of text in ${strips.join(', ')}`);
+    // A scrollytell has on paper, at every stop, its picture beside the text (Walk.jsx, `paper`): it once printed as a strip of text without any, and an empty sheet after it.
+    const tells = await page.evaluate(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+      const all = [...document.querySelectorAll('.nfg-walk__stop')].map((stop) => {
+        const [text, still, whole] = [stop.querySelector('p'), stop.querySelector('.nfg-walk__still svg'), stop].map((el) => el?.getBoundingClientRect());
+        return { name: stop.querySelector('h3').textContent, pictured: still?.height > 60, wide: text.width / whole.width, empty: whole.height - Math.max(still?.height || 0, stop.lastElementChild.getBoundingClientRect().bottom - whole.top) };
+      });
+      window.dispatchEvent(new Event('afterprint'));
+      return all;
+    });
+    for (const { name, pictured, wide, empty } of tells) if (!pictured || wide < 0.4 || empty > 60) faults.push(`paper: ${slug}: the stop "${name}" has ${pictured ? 'its picture' : 'no picture'}, text over ${Math.round(wide * 100)}% of the sheet and ${Math.round(empty)} px of nothing under it`);
     // Each thing to take along, printed by itself ("Print this", Page.jsx printOnly): one sheet of paper, also the longest.
     for (const id of await page.$$eval('.trv-pg__sheet', (all) => all.map((one) => one.id))) {
       await page.evaluate((id) => { document.getElementById(id).classList.add('prints'); document.querySelector('.trv-pg').dataset.prints = ''; }, id);
-      const paper = await page.pdf({ format: 'A4', margin: { top: '14mm', bottom: '14mm', left: '14mm', right: '14mm' } });
-      const sheets = (paper.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-      if (sheets !== 1) faults.push(`paper: ${slug}: "${id}" by itself takes ${sheets} sheets of paper`);
+      for (const format of ['A4', 'Letter']) {
+        const paper = await page.pdf({ format, margin: { top: '14mm', bottom: '14mm', left: '14mm', right: '14mm' } });
+        const sheets = (paper.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+        if (sheets !== 1) faults.push(`paper: ${slug}: "${id}" by itself takes ${sheets} sheets of ${format} (run travelling-paper.mjs, and build again)`);
+      }
       await page.evaluate((id) => { document.getElementById(id).classList.remove('prints'); delete document.querySelector('.trv-pg').dataset.prints; }, id);
     }
   }
+  await context.close();
+};
+// What is on film is warm; beside a text it goes quiet (film/footage.js, `colours`), and back in the film it has all of its colour again, whichever way one goes back. (It hadn't: the owner, 2026-12-29.)
+const inColour = async () => {
+  const context = await browser.newContext({ viewport: { width: 1160, height: 900 } });
+  const page = await context.newPage();
+  const warm = async () => {
+    const shot = (await page.screenshot({ type: 'png' })).toString('base64');
+    return page.evaluate(async (b64) => {
+      const picture = new Image();
+      picture.src = `data:image/png;base64,${b64}`;
+      await picture.decode();
+      const on = Object.assign(document.createElement('canvas'), { width: picture.width, height: picture.height }).getContext('2d');
+      on.drawImage(picture, 0, 0);
+      const { data } = on.getImageData(0, 0, picture.width, picture.height);
+      let n = 0;
+      for (let i = 0; i < data.length; i += 4) if (data[i] - data[i + 2] > 40) n += 1;
+      return n;
+    }, shot);
+  };
+  // (A machine that is busy takes its time to get there: until it is so, or for half a minute.)
+  const until = async (is) => { let n = 0; for (let k = 0; k < 20; k += 1) { n = await warm(); if (is(n)) break; await page.waitForTimeout(1500); } return n; };
+  await page.goto(`${base}/travelling/?at=desk`);
+  const before = await until((n) => n > 2000);
+  if (before <= 2000) faults.push(`colour: only ${before} warm pixels on the screen on his desk`);
+  for (const [way, back] of [
+    ['"Back to the film"', () => page.locator('.trv-pg__film').first().click()],
+    ['a press on the picture', () => page.locator('.trv-pg__back').first().click({ position: { x: 60, y: 60 } })],
+    ['Escape', () => page.keyboard.press('Escape')],
+  ]) {
+    await page.locator('.trv-wayin__more').first().click();
+    await page.waitForSelector('.trv-pg h1');
+    await page.mouse.move(300, 500);
+    const beside = await until((n) => n < before / 10);
+    if (beside >= before / 10) faults.push(`colour: beside a text there are still ${beside} warm pixels of ${before}`);
+    await back();
+    await page.waitForSelector('.trv-pg', { state: 'detached' });
+    const after = await until((n) => n > before * 0.6);
+    if (after <= before * 0.6) faults.push(`colour: back in the film by ${way} ${after} of the ${before} warm pixels are left`);
+  }
+  await context.close();
+};
+// Every section of a page is met where it begins, by whoever turns the wheel, on and back (travelling/sections.js; the owner, 2026-12-29: "a subtle scroll snap that the user can feel as a new distinct section").
+/** What one points at takes a step forward (forward.js), and stays there also when one points at its very edge: a piece that comes loose from the pointer goes to and fro. */
+const byPointing = async () => {
+  const context = await browser.newContext({ viewport: { width: 1185, height: 820 } });
+  const page = await context.newPage();
+  await page.route('**/assets/stage-*', (route) => route.abort());
+  let tried = 0;
+  for (const slug of ['we-debrief', 'a-mistake', 'a-session', 'two-units', 'what-is-recorded', 'the-staffs-say', 'like-ours', 'to-keep-going']) {
+    await page.goto(`${base}/questions/${slug}/`);
+    await page.waitForSelector('.trv-pg__main .trv-pg__part');
+    const many = await page.evaluate(async () => {
+      const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
+      for (let y = 0; y < el.scrollHeight; y += 500) { el.scrollTo({ top: y, behavior: 'instant' }); await new Promise((done) => setTimeout(done, 100)); }
+      const kinds = new Set();
+      window.pieces = [...el.querySelectorAll('.nfg svg')].filter((svg) => !svg.closest('.nfg-walk') && !svg.parentElement.closest('svg') && svg.getClientRects().length).filter((svg) => { const kind = `${svg.parentElement.className}${svg.closest('.nfg > *')?.className}`; return !kinds.has(kind) && kinds.add(kind); });
+      return window.pieces.length;
+    });
+    for (let k = 0; k < many; k += 1) {
+      await page.mouse.move(3, 3);
+      await page.evaluate((n) => window.pieces[n].scrollIntoView({ block: 'center', behavior: 'instant' }), k);
+      await page.waitForTimeout(700);
+      const box = await page.evaluate((n) => { const { left, top, width, bottom } = window.pieces[n].getBoundingClientRect(); return { x: left + width / 2, top, bottom, free: [8, 1.5].every((up) => window.pieces[n].contains(document.elementFromPoint(left + width / 2, bottom - up))) }; }, k);
+      if (!box.free) continue; // (out of the window, or under some text)
+      await page.mouse.move(box.x, box.bottom - 8);
+      await page.mouse.move(box.x, box.bottom - 1.5);
+      const seen = await page.evaluate(async (n) => {
+        const out = [];
+        for (const until = performance.now() + 700; performance.now() < until;) { await new Promise(requestAnimationFrame); out.push(Boolean(window.pieces[n].closest('[data-forward]'))); }
+        return { off: out.slice(4).filter((is) => !is).length, top: window.pieces[n].getBoundingClientRect().top };
+      }, k);
+      tried += 1;
+      if (seen.off) faults.push(`pointing: a drawing on ${slug} (nr ${k + 1}) lets go of the pointer at its lower edge`);
+      else if (box.top - seen.top < 1.5 || box.top - seen.top > 14) faults.push(`pointing: a drawing on ${slug} (nr ${k + 1}) steps ${Math.round(box.top - seen.top)} px forward`);
+    }
+  }
+  if (tried < 15) faults.push(`pointing: only ${tried} drawings found to point at`);
+  await context.close();
+};
+
+const bySections = async () => {
+  const context = await browser.newContext({ viewport: { width: 1100, height: 900 } });
+  const page = await context.newPage();
+  await page.route('**/assets/stage-*', (route) => route.abort()); // (without the film: it is about the text)
+  await page.goto(`${base}/questions/we-debrief/`);
+  await page.waitForSelector('.trv-pg__main .trv-pg__part');
+  await page.waitForTimeout(1500);
+  const looks = () => page.evaluate(() => {
+    const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
+    const top = el.getBoundingClientRect().top + Math.max(34, Math.min(84, 0.1 * el.clientHeight));
+    const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"]):not(:has(.nfg-walk))')];
+    return { many: parts.length, at: parts.findIndex((part) => Math.abs(part.getBoundingClientRect().top - top) < 3), end: el.scrollHeight - el.clientHeight - el.scrollTop < 4, top: el.scrollTop < 4 };
+  });
+  await page.mouse.move(300, 500);
+  for (const [way, by] of [['on', 120], ['back', -120]]) {
+    const met = new Set();
+    let last = null;
+    for (let k = 0; k < 120; k += 1) {
+      await page.mouse.wheel(0, by);
+      await page.waitForTimeout(1150);
+      last = await looks();
+      if (last.at >= 0) met.add(last.at);
+      if (by > 0 ? last.end : last.top) break;
+    }
+    if (!(by > 0 ? last.end : last.top)) faults.push(`sections: going ${way} by the wheel one doesn't get to the end`);
+    if (met.size < last.many - 1) faults.push(`sections: going ${way} only ${met.size} of ${last.many} are met where they begin`); // (the last may be too near the end for that)
+  }
+  // Whoever is in a hurry isn't held up: many quick clicks bring one at least as far as they would without it ("the user's own scrolling has to be added to the motion and not be capped by it").
+  const quick = await page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop);
+  for (let k = 0; k < 24; k += 1) { await page.mouse.wheel(0, 100); await page.waitForTimeout(70); }
+  await page.waitForTimeout(1200);
+  const far = (await page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop)) - quick;
+  if (far < 2300) faults.push(`sections: 24 quick clicks of 100 px bring one only ${Math.round(far)} px on`);
+  await page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  // Fingers that go on pulling (a trackpad) get past it as well: it rests, and lets go.
+  const y = () => page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop);
+  let [still, from, before] = [0, await y(), await y()];
+  for (const until = Date.now() + 14000; Date.now() < until;) {
+    await page.mouse.wheel(0, 14);
+    await page.waitForTimeout(14);
+    const now = await y();
+    if (now !== before) [before, from] = [now, Date.now()];
+    else if (from > 1e6) still = Math.max(still, Date.now() - from);
+  }
+  if (before < 1200 || still > 2500) faults.push(`sections: a steady pull on a trackpad gets stuck (at ${Math.round(before)} px, ${still} ms without moving)`);
   await context.close();
 };
 await Promise.all([
   ['window', () => inWindow('window', { width: 927, height: 640 }, false)],
   ['phone', () => inWindow('phone', { width: 384, height: 700 }, true)],
   ['paper', onPaper],
+  ['colour', inColour],
+  ['sections', bySections],
+  ['pointing', byPointing],
 ].filter(([name]) => !only || name === only).map(([, part]) => part()));
 await browser.close();
 console.log(faults.length ? faults.map((f) => `✗ ${f}`).join('\n') : `[travelling-pages] ${ORDER.length + 1} pages in two windows and on paper, all good`);

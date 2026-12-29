@@ -15,6 +15,7 @@
  *   vienna.draw(v, { … })
  */
 import * as THREE from 'three';
+import { leads } from '../pointing.js';
 import { INK, ROLE, asDrawn, ball, clamp, clay, ease, grow, mesh, mix, person, pill, seg, slab, span, v3 } from '../kit.js';
 import { BOX } from '../hero.js';
 import { hold, poses } from '../acting.js';
@@ -71,7 +72,7 @@ export function locked(group) {
   pad.add(top, pole, foot);
 
   // The lock: its bow goes up when it opens.
-  const lock = gives(new THREE.Group(), 'rattles', { foot: 0.4 }); // (it hangs by its bow)
+  const lock = leads(gives(new THREE.Group(), 'rattles', { foot: 0.4 }), 'lock'); // (it hangs by its bow)
   const bow = mesh(new THREE.TorusGeometry(0.17, 0.048, 14, 30, Math.PI), clay('#ffffff'));
   const legs = [-1, 1].map((side) => { const o = mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.18, 14), clay('#ffffff')); o.position.set(side * 0.17, -0.09, 0); return o; });
   const arch = new THREE.Group();

@@ -8,7 +8,7 @@ import React, { useId } from 'react';
 
 export default function Soft({ words, children, wide = 560, high = 400 }) {
   const id = useId().replace(/:/g, '');
-  const all = { maskUnits: 'userSpaceOnUse', x: -wide, y: 0, width: 2 * wide, height: high } /* (what is behind them may go on to the left, under the text of a walk) */;
+  const all = { maskUnits: 'userSpaceOnUse', x: -2 * wide, y: -high, width: 5 * wide, height: 3 * high } /* (what is behind them may go on all round, under the text of a walk) */;
   // (black and white here only say what is hidden and what shows)
   const places = (fill, more = 0) => words.map(({ text, x, y, size = 18, start, title, on = true }) => {
     const long = text.length * size * 0.56 + 26;
@@ -19,7 +19,7 @@ export default function Soft({ words, children, wide = 560, high = 400 }) {
       <defs>
         <filter id={`${id}b`} x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.7" /></filter>
         <filter id={`${id}e`} x="-40%" y="-120%" width="180%" height="340%"><feGaussianBlur stdDeviation="6" /></filter>
-        <mask id={`${id}m`} {...all}><rect x={-wide} width={2 * wide} height={high} fill="#fff" />{places('black')}</mask>
+        <mask id={`${id}m`} {...all}><rect x={-2 * wide} y={-high} width={5 * wide} height={3 * high} fill="#fff" />{places('black')}</mask>
         <mask id={`${id}w`} {...all}>{places('#fff', 18)}</mask>
       </defs>
       {/* The blurred one lies under it, and further than the hole in the sharp one: otherwise there is a pale edge where the two meet. */}

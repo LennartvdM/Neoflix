@@ -681,6 +681,23 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 @keyframes trv-tuck-film { from { opacity: 0; transform: translate(-80px, -70px); } }
 .trv-sat__line { font-size: 16.5px; line-height: 1.32; color: #eef2fc; margin-top: 4px; }
 
+/* ── what leads to the text (leads.js, Leads.jsx) ────────────────── */
+/* A label as "Read more" is one, beside its thing, for as long as somebody points at it. It comes a little too far, and settles. */
+.trv-leads { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.trv-leads a { position: absolute; left: 0; top: 0; width: max-content; max-width: 380px; display: grid; gap: 2px; border-radius: 16px; padding: 9px 17px 10px; background: rgba(255, 255, 255, 0.86); box-shadow: 0 0 0 1px rgba(49, 46, 129, 0.07), 0 6px 18px rgba(60, 80, 160, 0.13); color: var(--brand); font: 500 calc(15px * var(--up, 1)) / 1.25 var(--display); text-decoration: none; text-wrap: balance; opacity: 0; pointer-events: none; transform: translateY(5px); transition: opacity 0.14s, transform 0.14s; }
+.trv-leads a.on { opacity: 1; pointer-events: auto; transform: none; transition: opacity 0.16s, transform 0.34s cubic-bezier(0.3, 1.7, 0.5, 1), background-color 0.2s; }
+.trv-leads a:hover { background: #fff; }
+.trv-leads a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.trv-leads a span { font: 600 calc(11px * var(--up, 1)) / 1.3 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+.pocket.upright .trv-stage .trv-leads a { font-size: 24px; padding: 14px 22px 16px; max-width: 600px; border-radius: 22px; }
+.pocket.upright .trv-stage .trv-leads a span { font-size: 17px; }
+.lying .trv-stage .trv-leads a { font-size: 17px; }
+/* In the strip beside a page one is reading already: only where it goes, on one line, small. */
+.trv-pg__band .trv-leads a { font-size: 14px; padding: 6px 13px 7px; border-radius: 999px; max-width: calc(100% - 20px); color: var(--brand); background: rgba(255, 255, 255, 0.94); }
+.trv-pg__band .trv-leads a span { display: none; }
+[data-leading] > :is(.trv-shield, .trv-pg__back) { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .trv-leads a, .trv-leads a.on { transition: none; transform: none; } }
+
 /* ── the words, in the picture (captions.js, Words.jsx) ──────────── */
 /* No card: they stand on the wall, in the wall's light. A breath of that
    light goes with them, for where somebody walks behind them. */
@@ -904,6 +921,57 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .line .trv-moves { right: 84px; top: 4px; }
 .pocket.upright .trv-wayin__on { font-size: 25px; padding: 20px 30px 20px 36px; }
 /* A phone with its browser's bar: under a moment from the film, what it rests on is one line. */
+/* THE STORY ON A PHONE has its own words and its own pace (phone.js; the owner, 2026-12-29: "it needs more space and beats, spacing it out"): one thought at a time, alone, in one voice
+   and one colour. The one before goes, there is a moment of nothing, and the next one comes. Along the foot the same three quiet things everywhere: how far one is, the way on, and,
+   once a place has said its own, what lies under it. */
+.pocket .trv-words.story .trv-words__at { display: grid; }
+.pocket .trv-words__h.beat { grid-area: 1 / 1; align-self: start; font-size: 42px; font-weight: 400; line-height: 1.32; letter-spacing: -0.01em; text-wrap: balance; margin-top: 0 !important; animation: none; transition: opacity 0.35s ease-in; }
+.pocket.lying .trv-words__h.beat { font-size: 32px; }
+.pocket .trv-words__h.beat.on { transition: opacity 1.1s 0.55s ease-out; }
+.pocket .trv-words__h.beat.on:first-child { transition-delay: 0s; }
+.trv-begins .trv-words__h.beat.on { transition: none; }
+.pocket.upright .trv-words.story.gone { animation-duration: 0.4s; }
+.pocket.upright .trv-wayin .trv-wayin__all { display: block; left: auto; right: 96px; top: 20px; font-size: 23px; font-weight: 500; padding: 12px 18px; background: none; }
+.pocket.upright .trv-wayin .trv-moves { background: none; opacity: 0.7; }
+.pocket.upright .trv-wayin .trv-wayin__more { left: 26px; top: auto; bottom: 32px; padding: 20px 26px; background: none; transition: opacity 0.8s 0.9s; }
+.pocket.upright .trv-wayin.tells .trv-wayin__more { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.pocket .trv-wayin .trv-wayin__more span { font: 500 25px/1.2 var(--text); letter-spacing: 0; text-transform: none; color: var(--accent); }
+.pocket.lying .trv-wayin .trv-wayin__more span { font-size: 18px; }
+.pocket.upright .trv-wayin:not(.closing) .trv-wayin__on { left: auto !important; right: 30px; bottom: 30px; transform: none; padding: 0; min-width: 76px; height: 76px; justify-content: center; font-size: 25px; font-weight: 500; color: var(--brand); background: rgba(255, 255, 255, 0.72); box-shadow: none; }
+.pocket.upright .trv-wayin:not(.closing) .trv-wayin__on.first { padding: 0 22px; font-size: 23px; }
+.pocket.upright .trv-wayin:not(.closing) .trv-wayin__on:not(.first) span { display: none; }
+.pocket.upright .trv-wayin:not(.closing) .trv-wayin__on i { animation: none; }
+.pocket.upright .trv-wayin.closing.tells .trv-wayin__on { opacity: 0; visibility: hidden; }
+.trv-wayin__stops { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); display: flex; gap: 7px; }
+.trv-wayin__stops i { width: 7px; height: 7px; border-radius: 4px; background: rgba(28, 28, 110, 0.15); transition: width 0.6s, background-color 0.6s; }
+.trv-wayin__stops i.been { background: rgba(28, 28, 110, 0.34); }
+/* (The place one is at: as long as it has beats, and filled as far as they have been said.) */
+.trv-wayin__stops i.here { position: relative; overflow: hidden; width: calc(var(--of) * 14px); }
+.trv-wayin__stops i.here::after { content: ''; position: absolute; inset: 0; border-radius: 4px; background: var(--accent); transform-origin: left; transform: scaleX(calc(var(--n) / var(--of))); transition: transform 0.6s; }
+.pocket.lying .trv-wayin__stops { display: none; }
+/* And the questions there: whose answer it is and which question in plain words, no panel round them; the answer in beats; the eight along the foot. */
+.pocket.upright .trv-words__ask { font-size: 27px; font-weight: 400; margin: 0 0 20px !important; }
+.pocket .trv-words__at:has(.beat) { display: grid; }
+.pocket .trv-words:not(.story) .trv-words__ask { grid-row: 1; } .pocket .trv-words:not(.story) .trv-words__h.beat { grid-row: 2; }
+.trv-words__read { grid-row: 3; justify-self: start; margin: 22px 0 0 -26px; padding: 20px 26px; border: 0; background: none; font: 500 25px/1.2 var(--text); color: var(--accent); cursor: pointer; pointer-events: auto; animation: trv-appear 0.9s 1s ease-out both; }
+.pocket.lying .trv-words__read { font-size: 18px; }
+.pocket.upright .trv-console.line:not(.open):not(.published) { background: linear-gradient(rgba(231, 239, 251, 0.95) 74%, rgba(231, 239, 251, 0)); box-shadow: none; backdrop-filter: none; }
+.pocket.upright .line:not(.open) .trv-console__ask b { display: none; }
+.pocket.upright .line .trv-console__ask h2 { font-size: 27px; }
+.pocket.upright .line .trv-console__more, .pocket.upright .line .trv-moves { background: none; box-shadow: none; opacity: 0.7; }
+.pocket.upright .line .trv-console__units button { background: none; box-shadow: none; outline: 0; border-color: transparent; font-weight: 400; color: var(--ink-soft); }
+.pocket.upright .line .trv-console__units button[aria-pressed='true'] { color: var(--accent); font-weight: 600; }
+.pocket.upright .trv-route { left: 210px !important; right: 230px !important; }
+.pocket.upright .trv-route :is(.trv-route__line, .trv-route__walked), .pocket.upright .trv-route > .trv-route__chapter { display: none; }
+.pocket.upright .trv-route__stop { top: 33px; }
+.pocket.upright .trv-route__dot { width: 8px; height: 8px; background: rgba(28, 28, 110, 0.18); box-shadow: none; }
+.pocket.upright .trv-route__stop.been .trv-route__dot { background: rgba(28, 28, 110, 0.4); }
+.pocket.upright .trv-route__dot::after { display: none; }
+.pocket.upright .trv-route__here { top: 33px; width: 26px; height: 8px; margin-left: -13px; border-radius: 4px; background: var(--accent); box-shadow: none; }
+.pocket.upright .trv-route__all { left: -186px; top: 8px; width: 60px; height: 60px; background: none; box-shadow: none; opacity: 0.75; }
+.pocket.upright .trv-route .trv-route__on { position: absolute; display: flex; align-items: center; justify-content: center; right: -200px; top: 0; min-width: 76px; height: 76px; padding: 0 22px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.72); box-shadow: none; font: 500 25px/1 var(--text); color: var(--brand); }
+.pocket.upright .trv-route__on[aria-label^='Next'] span { display: none; }
+
 @media (max-height: 730px) { .pocket.upright :is(.trv-words__film, .trv-words__parts) ~ .trv-words__under > span { display: none; } }
 .pocket.upright .trv-words__under small,
 .pocket.upright .trv-words__film b { font-size: 18px; }

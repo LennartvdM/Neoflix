@@ -23,7 +23,7 @@ import { bake, together } from './scenes/changed-bits.js';
 import { jumps } from './handheld.js';
 import { KINDS, passer } from './passers.js';
 import { paint, portraits } from './portrait.js';
-import { HALLS, PASSERS, develops, real } from './footage.js';
+import { HALLS, PASSERS, colour, develops, inColour } from './footage.js';
 
 const D = 14; // from crossing to crossing
 const [W, H] = [1.75, 2.9]; // half the width; the height
@@ -138,7 +138,7 @@ export function corridors({ near, end }) {
   const window_ = slab(0.42, 0.62, 0.13, clay('#ffffff'), { r: 0.12, many: true });
   const leaves = many(leaf.geometry, clay('#ffffff'), TILES.length * doors.length);
   const panes = many(window_.geometry, glow('#e6fbf6', 0.45), TILES.length * doors.length);
-  const [plain, pale] = [new THREE.Color(real('wood')), new THREE.Color(real('deepWood'))];
+  const [plain, pale] = [new THREE.Color(), new THREE.Color()];
 
   const painted = paint();
   const hangs = portraits().map((geo) => many(geo, painted, 3));
@@ -273,6 +273,7 @@ export function corridors({ near, end }) {
   };
 
   let laid = '';
+  let coloured = null;
   const matrix = new THREE.Matrix4();
   const none = new THREE.Matrix4().makeScale(0, 0, 0);
   const turned = new THREE.Quaternion();
@@ -282,8 +283,10 @@ export function corridors({ near, end }) {
   const lay = (s, way) => {
     const n = node(Math.round(s / D));
     const key = `${n.x},${n.z},${way ? way.sd : ''}`;
-    if (key === laid) return;
-    laid = key;
+    if (key === laid && coloured === inColour()) return;
+    [laid, coloured] = [key, inColour()];
+    plain.set(colour('wood'));
+    pale.set(colour('deepWood'));
     let i = 0;
     TILES.forEach(([tx, tz], j) => {
       const [ox, oz] = [n.x + tx * D, n.z + tz * D];
@@ -471,13 +474,14 @@ export function corridors({ near, end }) {
       const open = seg(past, -1.5, 0.3);
       sign.visible = gate.visible = true;
       gate.rotation.y = sign.rotation.y = Math.atan2(-w.nx, -w.nz);
-      const [n, aside] = [node(w.k), open * 1.2 * (w.sd - w.k * D < D / 2 ? 1 : -1)]; // away from the corner
+      const [n, aside] = [node(w.k), open * (DOOR.w + 0.1) * (w.sd - w.k * D < D / 2 ? 1 : -1)]; // away from the corner
       gate.position.set(w.P.x + n.dx * aside, DOOR.h / 2, w.P.z + n.dz * aside);
       sign.position.set(w.P.x - w.nx * 0.22, DOOR.h + 0.3, w.P.z - w.nz * 0.22);
       grow(sign, seg(e, 0.15, 0.4));
       cut.constant = open > 0.001 ? -(near - WALL / 2 - 0.02) : 1e5;
       group.rotation.y = w.turn;
       group.position.copy(w.shift);
+      group.position.y = 0.008; // the room's floor goes on under this one, at the same height: where they meet it flickered
       group.visible = past < W + 0.7;
       walk.at.applyAxisAngle(up, w.turn).add(w.shift);
       walk.ahead.applyAxisAngle(up, w.turn);

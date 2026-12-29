@@ -4,7 +4,7 @@
  * the whole of the line.
  */
 import React from 'react';
-import { real } from '../../travelling/film/palette.js';
+import { real } from './filmed.js';
 import { Child, Recorded } from './child';
 import { Person, TONES } from './people';
 import { Back, LINE, Paper, Stroke } from './ranin';

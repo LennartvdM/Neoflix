@@ -34,7 +34,7 @@ await page.waitForSelector('.trv-film.shown', { timeout: 60000 });
 const on = () => page.evaluate(() => [...document.querySelectorAll('.trv-words')].map((e) => e.dataset.words).pop());
 const seen = [];
 await page.waitForSelector('.trv-film[data-plays]', { timeout: 60000 });
-for (let i = 0; i < 40 && !wrong.length; i++) {
+for (let i = 0; i < 120 && !wrong.length; i++) { // (so small a window is a phone: a place there is told in beats)
   const now = await on();
   if (!now) wrong.push(`nothing there after ${seen.at(-1)}`);
   if (now !== seen.at(-1)) seen.push(now);

@@ -3,7 +3,7 @@
  * doesn't. The table with the models is folded under it.
  */
 import React from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Child, Recorded } from './child';
 import { Head } from './people';
 
