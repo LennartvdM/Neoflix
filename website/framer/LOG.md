@@ -87,3 +87,9 @@ element, out of sight, that answers for the window. The figures' source isn't to
 **A newer version goes in by** `build.mjs`, `send.mjs`, one upload, and `in-framer.js`. It leaves alone what hasn't changed and clears away what nobody asks for.
 
 **Plan:** advised Basic, monthly; Pro only for the finals. **Still missing:** looking something up; analytics on or off. New on the wider site's and the illustration's branches (7 and 9 commits): waits until the story's session has merged them.
+
+## 6 · The domain (2026-12-29)
+
+The owner bought Basic and asked for the domain. The first try was refused ("this site's plan doesn't include custom domains"); a little later, in a newly opened session, the limit read 50 GB and `api.domains.add("story.neoflix.care")` went through. Status: pending.
+
+**The record, at Netlify DNS, by the owner:** CNAME, name `story`, value `sites.framer.app`. Nothing else at neoflix.care changes. The domain has no version yet: once the record is there, see whether it serves the site by itself or needs one more publish.
