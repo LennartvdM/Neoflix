@@ -37,7 +37,7 @@ const Each = () => (
   </>
 );
 /** What one thought, and the recording itself, which goes on over the edge. */
-const Frames = ({ x, y, n, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}>{Array.from({ length: n }, (_, i) => <g key={i} transform={`translate(${i * 40} 0)`}><svg width="37" height="26" viewBox="-60 -30 118 66" preserveAspectRatio="xMidYMid slice"><Recorded who={false} line={false} /></svg><rect width="37" height="26" rx="3" fill="none" stroke={LINE} strokeWidth="1.5" /></g>)}</g>;
+const Frames = ({ x, y, n, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}>{Array.from({ length: n }, (_, i) => <g key={i} transform={`translate(${i * 40} 0)`}><svg aria-hidden="true" width="37" height="26" viewBox="-60 -30 118 66" preserveAspectRatio="xMidYMid slice"><Recorded who={false} line={false} /></svg><rect width="37" height="26" rx="3" fill="none" stroke={LINE} strokeWidth="1.5" /></g>)}</g>;
 const Long = () => (
   <>
     <Person x={62} y={110} k={1.12} as="nurse" look={0.7} />

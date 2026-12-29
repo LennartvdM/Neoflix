@@ -43,7 +43,7 @@ export function Moved({ part, line }) {
             <h3>{what}</h3>
             <p className="came">{line(came)}</p>
             <p className={/l|both/.test(MOVED[n]) ? 'moved' : undefined}><span className="nfg-hear">Leiden: </span>{line(leiden)}</p>
-            <span className="mid" aria-hidden="true"><svg viewBox="0 0 74 48">{THINGS[n]}</svg><Arrow to={MOVED[n]} /></span>
+            <span className="mid" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 74 48">{THINGS[n]}</svg><Arrow to={MOVED[n]} /></span>
             <p className={/v|both/.test(MOVED[n]) ? 'moved' : undefined}><span className="nfg-hear">Vienna: </span>{line(vienna)}</p>
           </li>
         ))}

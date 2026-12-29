@@ -136,3 +136,14 @@ behind the words of a walk is judged per picture, the busier the more; that and 
 
 The pattern is `Walk.jsx`; the first is **Who comes, and how often** on Who is in the room? (`comes.jsx`, its words are `tells` in `wider/content/more.js`). Not everything has to be a walk: a scene that riffs on one sentence is as good. A page
 gets one or two walks, for what matters most on it.
+
+## For whoever can't see it, or not well (the owner, 2026-12-29)
+
+"… make sure it starts adding alt text and accesibility features." So, for every figure:
+
+- **It has a name or it is hidden, on purpose.** A scene beside a text gets one sentence in `alt.js`: what is in the picture, plainly, and no more than is in it. A chart says its numbers, as a list, a table or an
+  `aria-label`. What only repeats the words right beside it is `aria-hidden`. `scripts/figures-check.mjs` fails on a drawing with neither, and on a scene without its sentence.
+- **Never by colour alone**: a word or a shape says it as well. Text at least 4.5 to 1.
+- **What can be pressed says what it does out of context** ("One person more"), works with the keyboard, and what comes of it is said once.
+- **In high contrast** (forced colours) backgrounds go: draw a mark as `<i>` or in an `<svg>`, those keep their colour (the block at the end of `figures.css`).
+- **Photograph it that way too**: read the page with `ariaSnapshot()`, and with `forcedColors: 'active'`.

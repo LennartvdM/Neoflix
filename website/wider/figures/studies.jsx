@@ -31,7 +31,7 @@ const OTHERS = [
 export function Studies() {
   return (
     <div className="nfg-card nfg-ba">
-      <p className="nfg-key"><span><i className="before" /> before</span><span><i className="after" /> after</span><span>in percent, from 0 to 100</span></p>
+      <p className="nfg-key" aria-hidden="true"><span><i className="before" /> before</span><span><i className="after" /> after</span><span>in percent, from 0 to 100</span></p>
       {GROUPS.map(({ name, rows }) => (
         <section key={name}>
           <h3>{name}</h3>
@@ -43,7 +43,7 @@ export function Studies() {
                   {at ? (
                     <span className={`nfg-track${faint ? ' faint' : ''}`} style={{ '--a': at[0], '--b': at[1] }}>
                       <i className="line" /><i className="before" /><i className="after" />
-                      <b className="a">{at[0]}</b><b className="b">{at[1]}</b>
+                      <b className="a" aria-hidden="true">{at[0]}</b><b className="b" aria-hidden="true">{at[1]}</b><span className="nfg-hear">before {at[0]} percent, after {at[1]} percent</span>
                     </span>
                   ) : <em>{says}</em>}
                 </dd>
