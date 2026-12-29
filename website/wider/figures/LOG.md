@@ -55,6 +55,24 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 106 · Everybody beside their own words (2026-12-29)
+
+Three more pages read whole in the owner's window.
+
+- **Who you need** (`crew.jsx`): five on one floor over five columns, but at 836 those columns are rows, and the five stood on top of all of them. In a section of up to 760 everybody stands beside their own words
+  now, as on a phone they stood over them. The one floor stays where there is room for it.
+- **Side by side** (`compare.jsx`): three of the seven rows had no mark, so the eye skipped them: what they record, parents, and what they find difficult. Now all have one, except where nothing is told or measured.
+  A waiver is a balloon that isn't there.
+
+### 105 · Small print (2026-12-29)
+
+Three pages read whole in the real layout, and then every word that is written inside a drawing measured as it is on the screen, in three windows and at every stop of every walk.
+
+- **Discomfort, 3 to 2** (`consent.jsx`): two people half over each other, with four labels that touched. Now a row for before and a row for a year later, over one scale. *Better.*
+- **Camera settings**: 1080p, 720p, 30 and 60 were 8.4 px beside their lines; now 12.
+- **On a phone** what is written in a walk was 8 to 9 px (a drawing of 560 in 330); now 10 to 11. Not larger: the longest label is as wide as its card.
+- Left alone: *How it came to a time-out*. Five steps under one drawing, but that drawing plays the time-out itself, and five more would only talk through it.
+
 ### 104 · In the real layout, and what no page used any more (2026-12-29)
 
 The story's branch is on GitHub again (c4212c59) and merged, without a conflict: its stage, camera, columns and "More about this". Looked at in it, at 836 by 975: seven stops of my walks, *When once wasn't enough*, the six

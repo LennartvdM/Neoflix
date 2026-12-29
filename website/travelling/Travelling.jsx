@@ -1764,7 +1764,8 @@ export default function Travelling() {
   // While a page is open the picture stands above it or beside it (captions.js, `besidePage`), with the place's own words, where there is room. The film
   // is as large as the window all the while: it is its frame that glides there, so the camera goes from the band to the column and back by itself.
   const scene = sceneOf(s, q);
-  const beside = reading && !flow && !noFilm ? besidePage(scene, onStory ? 0 : u, window.innerWidth, window.innerHeight) : null;
+  const room = reading && !flow ? besidePage(scene, onStory ? 0 : u, window.innerWidth, window.innerHeight) : null;
+  const beside = noFilm && !room?.foot ? null : room; // (Without a film the column stays, with a picture of the place: else the text jumped wider under one's eyes when the film gave up, and without WebGL nobody saw what else there is about it.)
   // (And all over it: the stage has a margin round it otherwise, and that would be an edge in the picture.)
   const shownAt = beside ? Math.max(window.innerWidth / stageW, window.innerHeight / stageH) : scale;
   const inStage = (at, of, all) => (at - (all - of * shownAt) / 2) / shownAt;
@@ -1986,7 +1987,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} foot={beside?.foot ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onCalm: (k) => { flightRef.current.calm = k; }, onCovers: (is) => { flightRef.current.covered = is; }, onPlace: toMark, onUnit: moveTo, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow }} leads={filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null} />
+          <Page slug={reading} anchor={anchor} way={way} unfilmed={noFilm} band={beside?.band ?? 0} side={beside?.side ?? 0} foot={beside?.foot ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onCalm: (k) => { flightRef.current.calm = k; }, onCovers: (is) => { flightRef.current.covered = is; }, onPlace: toMark, onUnit: moveTo, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow }} leads={filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null} />
         </Suspense>
       ) : null}
     </div>
