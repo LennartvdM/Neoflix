@@ -25,7 +25,6 @@ export const ALT = {
   later: 'A nurse and a doctor sit across from each other. On the table between them lies a laptop, closed.',
   glass: 'Somebody looks at a doctor from very close by, through a magnifying glass.',
   narrow: 'A doctor looks only at the baby. The two colleagues beside them, and the clock on the wall, have faded.',
-  memory: 'A doctor and a nurse each have a clock in mind, and the two show a different time.',
   'ask-first': 'A nurse in front of a camera holds up a list of questions that reaches the floor.',
   speaks: 'A nurse at the bedside says something, and the doctor across the bed listens.',
   beyond: 'A nurse and a doctor hold their papers side by side. Above them is a recording.',
