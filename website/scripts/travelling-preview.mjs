@@ -34,7 +34,7 @@ if (!to || /\.html$/.test(to)) {
   process.exit(1);
 }
 const out = resolve(to);
-const MADE = ['index.html', 'code', 'fonts', 'videos', 'wider', 'travelling', 'docs-assets']; // what it puts there, and so may take away
+const MADE = ['index.html', 'code', 'fonts', 'videos', 'wider', 'travelling']; // what it puts there, and so may take away
 for (const name of MADE) rmSync(resolve(out, name), { recursive: true, force: true });
 
 // Everything it shows from public/, under the same path.

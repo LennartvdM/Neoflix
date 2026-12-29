@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Opening from './Opening.jsx';
 import { leftWalk } from '../walk.js';
+import { BACK, INTO, LIES as REST, lands } from '../into.js';
 import { makePace } from './pace.js';
 import { ringIn } from './ring.js';
 
@@ -59,11 +60,11 @@ const MOST = 2; // device pixels per pixel, at most
 /** A phone has three of them per pixel, and little to draw them with. */
 const isLight = () => !!window.matchMedia?.('(pointer: coarse)').matches;
 const QUIET = { light: 20, else: 30 }; // pictures a second, then
-const LIES = 1000; // (ms) the page has come to rest by then (page.css), and the picture has glided to its place beside it
+const LIES = 1000; // (ms) the page has come to rest by then (into.js), and the picture has glided to its place beside it
 /** `?perf`: what it costs, on the page (perf.js). Asked once: the address goes along with where you are. */
 const looksIn = typeof window !== 'undefined' && (/[?&]perf\b/.test(window.location.search) || !!window.__PERF);
 const density = () => Math.min(window.devicePixelRatio || 1, isLight() ? 2 : 9);
-export default function Film({ scene, unit, begins, back, next, shown, still, w, h, scale, frame, flightRef, onNone, onLost }) {
+export default function Film({ scene, unit, begins, back, next, shown, still, w, h, scale, frame, shownAt, page, flightRef, onNone, onLost }) {
   const canvasRef = useRef(null);
   const stageRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -215,15 +216,23 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const glideRef = useRef(null);
   const placed = () => {
     const g = glideRef.current;
-    const k = g ? Math.min(1, (timeRef.current - g.from) / GLIDE) : 1;
+    const { lands: takes, waits } = g?.by || {};
+    const k = !g ? 1 : g.by ? (g.began == null ? 0 : (performance.now() - g.began - waits) / takes / REST) : (timeRef.current - g.from) / GLIDE;
     if (k >= 1) glideRef.current = null;
-    const e = k * k * (3 - 2 * k);
+    // For a page, or back from it, it goes with the page's clock (into.js), and evenly to the eye: every moment so many times larger or smaller, about the one point that stays where it is.
+    let e = k * k * (3 - 2 * k);
+    if (g?.by && k < 1) {
+      e = lands(k * REST);
+      const ratio = tall / g.was.tall;
+      if (Math.abs(ratio - 1) > 0.01) e = (ratio ** e - 1) / (ratio - 1);
+    }
     const at = (f) => (k < 1 ? g.was[f] + ({ x, y, tall }[f] - g.was[f]) * e : { x, y, tall }[f]);
     return { x: at('x'), y: at('y'), tall: at('tall') };
   };
   const placedRef = useRef(placed);
   placedRef.current = placed;
   const wasRef = useRef(null);
+  useEffect(() => { canvasRef.current.placed = () => placedRef.current(); }, []); // (for scripts/travelling-into.mjs)
   const bareRef = useRef({ key: '', since: 0 });
   const fit = () => stageRef.current.size(w, h, Math.min(MOST, scale * density()) * ratioRef.current, placed());
   const fitRef = useRef(fit);
@@ -246,9 +255,13 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     if (!ready) return;
     const was = wasRef.current;
     if (was && was.w === w && was.h === h && was.scale === scale && !still) {
-      if (was.y !== y || was.tall !== tall || was.x !== x) glideRef.current = { was: was.at(), from: timeRef.current };
+      if (was.y !== y || was.tall !== tall || was.x !== x || was.shownAt !== shownAt) {
+        // (The stage is a little larger under a page: the picture begins where it was in the window.)
+        const [at, k] = [was.at(), was.shownAt / shownAt];
+        glideRef.current = { was: { x: (at.x - w / 2) * k + w / 2, y: (at.y - h / 2) * k + h / 2, tall: at.tall * k }, from: timeRef.current, by: was.page !== page ? (page ? INTO : BACK).film : null };
+      }
     } else glideRef.current = null;
-    wasRef.current = { w, h, scale, x, y, tall, at: placed };
+    wasRef.current = { w, h, scale, x, y, tall, shownAt, page, at: placed };
     fit();
     if (still) {
       // Stopped on the way: then you are there. Stopped where you are: not a hair moves.
@@ -279,7 +292,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       if (opens && left) stageRef.current.resumes(left.at, timeRef.current);
       stageRef.current.draw(timeRef.current);
     }
-  }, [ready, scene, unit, still, w, h, scale, x, y, tall]);
+  }, [ready, scene, unit, still, w, h, scale, x, y, tall, shownAt, page]);
 
   // It opens: the empty room; everything that takes long, while nothing moves; and then it begins.
   const begin = () => {
@@ -387,9 +400,14 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         stageRef.current.thrift(gives.thrift);
         stageRef.current.shadows(gives.shadows);
       }
-      if (glideRef.current) stageRef.current.look(placedRef.current());
+      if (glideRef.current) {
+        glideRef.current.began ??= now;
+        stageRef.current.look(placedRef.current());
+      }
       stageRef.current.leans(flightRef.current.lean);
-      stageRef.current.calms(flightRef.current.calm);
+      // (To a page it goes quiet once it has landed; back from it, it has its colours as it goes.)
+      const moves = glideRef.current?.by;
+      if (moves !== INTO.film || now - glideRef.current.began > moves.waits + moves.lands) stageRef.current.calms(flightRef.current.calm, moves === BACK.film);
       stageRef.current.points(flightRef.current.point);
       if (!perf) return void stageRef.current.draw(timeRef.current);
       const between = lasted ? (now - lasted) / 1000 : 0;

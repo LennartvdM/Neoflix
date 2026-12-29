@@ -4,7 +4,6 @@
 /* While a page is open the stage is only its picture, in the place the page leaves it (Travelling.jsx: `beside`). */
 .trv.reads .trv-stage { border-radius: 0; }
 .trv.reads { padding: 0; } /* (all over the window: no edge in the picture) */
-.trv.reads .trv-stage > :not(.trv-film):not(.trv-opening):not(.trv-ground):not(.trv-haze) { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.25s !important; }
 
 .trv-pg {
   --edge: clamp(20px, 5vw, 64px); /* the white beside the text, and beside everything that stands in line with it (the owner: “plenty of white space padding for a calm vibe”) */
@@ -12,11 +11,8 @@
   --highlighter: #b5ebf5; /* whatever is marked in a text, by us, by what one looked up or by one's own hand: the turquoise of the nurse in the film (the owner, 2026-12-29) */
   position: fixed; inset: 0; z-index: 60; overflow: hidden; overflow: clip; /* (not only hidden: that a browser may still scroll, for a word it found or a link it goes to, and all of the page stood a strip too high) */
   font: 17px/1.6 var(--text); color: var(--ink); text-align: left;
-  animation: trv-pg-in 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both;
 }
-@keyframes trv-pg-in { from { transform: translateY(70vh); opacity: 0.4; } }
-.trv-pg.goes { animation: trv-pg-out 0.45s cubic-bezier(0.5, 0, 0.8, 0.4) both; }
-@keyframes trv-pg-out { to { transform: translateY(80vh); opacity: 0; } }
+/* (How it comes and goes: into.js, into.css.) */
 .trv-pg *, .trv-pg *::before { box-sizing: border-box; min-width: 0; }
 .trv-pg :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
 .trv-pg :where(ul, ol) { list-style: none; }
@@ -440,6 +436,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg__tools a:hover, .trv-pg__tools a:focus-visible { color: var(--accent); text-decoration: underline; }
 .trv-pg__tools a.sheet { font-weight: 600; }
 .trv-pg__tools a i { display: block; font: 400 13px/1.4 var(--text); color: var(--soft); }
+.trv-pg__contents > .trv-pg__on { padding-inline: 0; }
 .trv-pg__contents > footer { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(28, 28, 110, 0.14); font-size: 15px; color: var(--soft); display: grid; gap: 8px; }
 
 @container leaf (max-width: 820px) {
@@ -565,7 +562,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .phone .trv-pg__tools .trv-pg__folds a { padding-block: 13px 14px; font-size: 17px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .trv-pg, .trv-pg.goes, .trv-pg__said, .trv-pg__leaf { animation: none !important; }
+  .trv-pg__said, .trv-pg__leaf { animation: none !important; }
   .trv-pg__said { transition: none !important; }
   .trv-pg__sheet-of-paper { transition: none; }
 }
