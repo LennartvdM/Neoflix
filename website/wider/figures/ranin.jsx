@@ -9,7 +9,7 @@ import { Head, Person, TONES } from './people';
 export const LINE = '#8b9ac2';
 export const Stroke = ({ d, w = 4, c = LINE, ...more }) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" {...more} />;
 export const Hand = ({ x, y, as, r = 6.4 }) => <circle cx={x} cy={y} r={r} fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.5" />;
-export const Screen = ({ x, y, k = 1, children }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-76" y="-44" width="152" height="88" rx="10" fill="#e4ebfb" stroke={LINE} strokeWidth={1.8 / k} />{children || <Recorded />}</g>;
+export const Screen = ({ x, y, k = 1, children }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-76" y="-44" width="152" height="88" rx="10" fill="#e4ebfb" stroke={LINE} strokeWidth={1.8 / k} />{children ? <g className="nfg-film">{children}</g> : <Recorded />}</g>;
 export const Paper = ({ x, y, w = 30, h = 38, turn = 0 }) => <g transform={`translate(${x} ${y}) rotate(${turn})`}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx="3" fill="#fff" stroke={LINE} strokeWidth="1.6" /><Stroke d={`M${-w / 2 + 6} ${-h / 2 + 9} h${w - 12} M${-w / 2 + 6} ${-h / 2 + 16} h${w - 12} M${-w / 2 + 6} ${-h / 2 + 23} h${(w - 12) * 0.6}`} w={2.2} c="#b9c8e4" /></g>;
 export const Back = ({ x, y, k, as }) => <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-24 46 Q-22 21 0 21 Q22 21 24 46 Z" fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.6" /><Head as={as} turned /></g>;
 export const Chair = ({ x, y = 124 }) => <><Stroke d={`M${x - 15} ${y} V${y - 28} M${x + 15} ${y} V${y - 28}`} w={4} /><rect x={x - 20} y={y - 33} width="40" height="8" rx="4" fill="#b9c8e4" stroke={LINE} strokeWidth="1.5" /></>;
@@ -59,7 +59,7 @@ const Online = () => (
   <>
     <Chair x={40} /><Chair x={100} /><Chair x={160} />
     <Person x={40} y={95} k={0.96} as="nurse" look={0.7} /><Person x={160} y={95} k={0.96} as="doctor" look={-0.7} />
-    <clipPath id="nfg-ran-a"><rect x="76" y="50" width="48" height="33" rx="3" /></clipPath><rect x="73" y="47" width="54" height="39" rx="5" fill="#dde6f3" stroke={LINE} strokeWidth="1.8" /><g clipPath="url(#nfg-ran-a)"><rect x="76" y="50" width="48" height="33" fill={real('wall')} /><path d="M80 90 Q82 78 100 78 Q118 78 120 90 Z" fill={real('doctor')} /><Head x={100} y={68} k={0.6} as="doctor" look={0.2} film /></g><path d="M68 86 H132 L128 91 H72 Z" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" strokeLinejoin="round" />
+    <clipPath id="nfg-ran-a"><rect x="76" y="50" width="48" height="33" rx="3" /></clipPath><rect x="73" y="47" width="54" height="39" rx="5" fill="#dde6f3" stroke={LINE} strokeWidth="1.8" /><g clipPath="url(#nfg-ran-a)" className="nfg-film"><rect x="76" y="50" width="48" height="33" fill={real('wall')} /><path d="M80 90 Q82 78 100 78 Q118 78 120 90 Z" fill={real('doctor')} /><Head x={100} y={68} k={0.6} as="doctor" look={0.2} film /></g><path d="M68 86 H132 L128 91 H72 Z" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" strokeLinejoin="round" />
   </>
 );
 /** Where one always stands for a moment: at the coffee. */

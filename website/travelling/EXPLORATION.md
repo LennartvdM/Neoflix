@@ -590,6 +590,11 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 384. The page stood a strip too high (2026-12-29)
+
+Looking at the drawings with footage in them (washed as well now, by the illustration session; a little more here, `saturate(0.3)`), two pictures had the whole page 28 and 52 px up, its bar cut off. My script had asked the browser to bring
+something into view, and `overflow: hidden` only hides: a browser may still scroll it, and does for "find on page" and for a link one tabs to. `overflow: clip` can't be scrolled. `travelling-pages.mjs` tries it.
+
 ### 383. Warm only where one looks (2026-12-29)
 
 The owner: "The 'warm' footage needs extra muting as it's already a spot colour that only works if it's the focus of the story."

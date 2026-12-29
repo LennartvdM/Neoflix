@@ -26,7 +26,7 @@ const Weekly = () => (
 const Whole = () => (
   <>
     <clipPath id="nfg-grew-a"><rect x="44" y="5" width="168" height="84" rx="8" /></clipPath>
-    <g clipPath="url(#nfg-grew-a)">
+    <g clipPath="url(#nfg-grew-a)" className="nfg-film">
       <rect x="44" y="5" width="168" height="84" fill={real('wall')} /><rect x="44" y="62" width="168" height="27" fill={real('floorLit')} /><rect x="44" y="59" width="168" height="3" fill={real('low')} opacity="0.6" />
       <Person x={104} y={70} k={0.6} as="nurse" look={0.5} film hands={[]} /><Person x={150} y={70} k={0.6} as="doctor" look={-0.5} film hands={[]} />
       <Stroke d="M108 66 V84 M146 66 V84" w={3} c={edge('steel')} /><rect x="98" y="60" width="58" height="7" rx="3.5" fill={real('sheet')} stroke={edge('sheet')} strokeWidth="1.2" /><Child x={127} y={53} k={0.56} film />

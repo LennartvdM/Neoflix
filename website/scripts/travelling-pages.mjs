@@ -52,6 +52,15 @@ const inWindow = async (name, viewport, phone) => {
       if (!end && (top < 0 || top > 90)) fault(slug, `the door to ${doors.at(-1).to} lands at ${Math.round(top)} px`);
     }
   }
+  // Whatever a browser brings into view (a word it found, a link one tabs to): only the text goes there, never the page itself.
+  await page.goto(`${base}/questions/${ORDER.at(-1)}/`);
+  await page.waitForSelector('.trv-pg h1');
+  const slips = await page.evaluate(() => {
+    [...document.querySelectorAll('.trv-pg__part')].at(-1).scrollIntoView({ block: 'center' });
+    [...document.querySelectorAll('.trv-pg__scroll a')].at(-1).focus();
+    return [...document.querySelectorAll('html, body, .trv, .trv-stage, .trv-pg, .trv-pg__leaf, .trv-pg__band')].filter((x) => x.scrollTop || x.scrollLeft).map((x) => `${x.className || x.tagName} ${Math.round(x.scrollTop)}`);
+  });
+  if (slips.length) fault(ORDER.at(-1), `the page itself scrolls with its text (${slips.join(', ')} px)`);
   // On to the next from a page, and back to the film.
   await page.goto(`${base}/questions/${ORDER[0]}/`);
   await page.waitForSelector('.trv-pg h1');

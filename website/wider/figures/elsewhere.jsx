@@ -9,7 +9,7 @@ import { Head, Person } from './people';
 
 const Stroke = ({ d, w = 4, c = edge('steel') }) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
 const Hand = ({ x, y, as, r = 6.4 }) => <circle cx={x} cy={y} r={r} fill={real(`${as}Skin`)} stroke={edge(as)} strokeWidth="1.5" />;
-const Room = ({ children, floor = 104 }) => <><rect width="260" height="152" fill={real('wall')} /><rect y={floor} width="260" height={152 - floor} fill={real('floorLit')} /><rect y={floor - 4} width="260" height="4" fill={real('low')} opacity="0.6" />{children}</>;
+const Room = ({ children, floor = 104 }) => <g className="nfg-film"><rect width="260" height="152" fill={real('wall')} /><rect y={floor} width="260" height={152 - floor} fill={real('floorLit')} /><rect y={floor - 4} width="260" height="4" fill={real('low')} opacity="0.6" />{children}</g>;
 /** A grown-up on a trolley, the head on the left. */
 const Lying = ({ x, y, k = 1, as = 'partner', cover = 'sheet' }) => (
   <g transform={`translate(${x} ${y}) scale(${k})`}>
@@ -76,7 +76,7 @@ export function Fields({ part, line }) {
         const It = FIELDS[field];
         return (
           <li key={field}>
-            {It ? <svg viewBox="0 0 260 152" aria-hidden="true"><clipPath id={`${id}${n}`}><rect width="260" height="152" rx="9" /></clipPath><g clipPath={`url(#${id}${n})`}><It /></g><path d="M10 22 V10 H22 M238 10 H250 V22 M250 130 V142 H238 M22 142 H10 V130" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" /></svg> : null}
+            {It ? <svg viewBox="0 0 260 152" aria-hidden="true"><clipPath id={`${id}${n}`}><rect width="260" height="152" rx="9" /></clipPath><g clipPath={`url(#${id}${n})`}><rect width="260" height="152" fill="#eef2fb" /><It /></g><path d="M10 22 V10 H22 M238 10 H250 V22 M250 130 V142 H238 M22 142 H10 V130" fill="none" stroke="#8b9ac2" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" /></svg> : null}
             <h3>{field}</h3><p>{line(what)} <small>({study})</small></p>
           </li>
         );

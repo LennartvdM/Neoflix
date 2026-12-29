@@ -9,7 +9,7 @@
 .trv-pg {
   --edge: clamp(20px, 5vw, 64px); /* the white beside the text, and beside everything that stands in line with it (the owner: “plenty of white space padding for a calm vibe”) */
   --soft: var(--ink-soft);
-  position: fixed; inset: 0; z-index: 60; overflow: hidden;
+  position: fixed; inset: 0; z-index: 60; overflow: hidden; overflow: clip; /* (not only hidden: that a browser may still scroll, for a word it found or a link it goes to, and all of the page stood a strip too high) */
   font: 17px/1.6 var(--text); color: var(--ink); text-align: left;
   animation: trv-pg-in 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both;
 }

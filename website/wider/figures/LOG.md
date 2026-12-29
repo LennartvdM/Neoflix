@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 77 · The film steps back (2026-12-29)
+
+- The owner, passed on by the story's session: "The 'warm' footage needs extra muting as it's already a spot colour that only works if it's the focus of the story." So whatever is on a recording is washed at rest (`.nfg-film`: `Recorded`, and every room
+  drawn on a screen), and gets its colours when one points at the piece it belongs to, or when a word in a walk does. *Kept.* Where a drawing is about the recording itself it keeps them: the views, what is missing from one, its settings and sound, On the
+  day, the two ways of looking, and the gloves.
+- It made the three rounds better than they were: the one column that matters is now the only warm one. A new drawing with footage in it: put it in `<g className="nfg-film">`, on a pale ground if what is behind it is dark.
+- On a phone there is nothing to point with, so there it stays washed; and on paper.
+
 ### 76 · The same eight, twice (2026-12-29)
 
 - Two ways of looking had eleven dots and an eye, and one had to know the idea to read it. Now eight moments of a recording, twice: with a magnifying glass on the one in which something falls and the others gone pale, and all eight in their colours, with

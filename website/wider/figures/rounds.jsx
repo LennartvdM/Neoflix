@@ -6,7 +6,7 @@ import React, { useId } from 'react';
 import { edge, real } from '../../travelling/film/palette.js';
 import { Child, Recorded } from './child';
 
-const At = ({ children }) => <><rect x="-75" y="-43" width="150" height="86" fill={real('wall')} /><rect x="-75" y="-19" width="150" height="62" fill={real('air')} />{children}</>;
+const At = ({ children }) => <g className="nfg-film"><rect x="-75" y="-43" width="150" height="86" fill={real('wall')} /><rect x="-75" y="-19" width="150" height="62" fill={real('air')} />{children}</g>;
 const Hand = ({ x, y, r = 0, d }) => <g transform={`translate(${x} ${y}) rotate(${r})`} fill="none" strokeLinecap="round"><path d={d} stroke={edge('doctor')} strokeWidth="23" /><path d={d} stroke={real('doctor')} strokeWidth="20.6" /><ellipse rx="13" ry="10.6" fill={real('gloves')} stroke={edge('gloves')} strokeWidth="1.4" /></g>;
 /** From close by, whoever does it at the head end. */
 const Tube = () => (

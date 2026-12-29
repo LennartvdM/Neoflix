@@ -10,7 +10,7 @@ import { Head, Person, TONES } from './people';
 const LINE = '#8b9ac2';
 const Stroke = ({ d, w = 4, c = LINE }) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
 /** A screen round (x, y), 152 by 88 times `k`. */
-const Screen = ({ x, y, k = 1, children }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-76" y="-44" width="152" height="88" rx="10" fill="#e4ebfb" stroke={LINE} strokeWidth={1.8 / k} />{children || <Recorded />}</g>;
+const Screen = ({ x, y, k = 1, children }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-76" y="-44" width="152" height="88" rx="10" fill="#e4ebfb" stroke={LINE} strokeWidth={1.8 / k} />{children ? <g className="nfg-film">{children}</g> : <Recorded />}</g>;
 /** Whoever sits there, from behind. */
 const Row = ({ y, k, of }) => of.map(([as, x]) => <g key={x} transform={`translate(${x} ${y}) scale(${k})`}><path d="M-24 46 Q-22 21 0 21 Q22 21 24 46 Z" fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.6" /><Head as={as} turned /></g>);
 const Hand = ({ x, y, as, r = 7 }) => <circle cx={x} cy={y} r={r} fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.6" />;

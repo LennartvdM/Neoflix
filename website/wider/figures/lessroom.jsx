@@ -35,7 +35,7 @@ const Six = () => (
 /** Whichever recording one takes. */
 const Same = () => (
   <>
-    {[[42, 34, 0.7], [104, 34, -0.5], [42, 88, -0.7], [104, 88, 0.4]].map(([x, y, look], n) => <g key={n}><clipPath id={`nfg-room-${n}`}><rect x={x - 27} y={y - 22} width="54" height="44" rx="5" /></clipPath><g clipPath={`url(#nfg-room-${n})`}><rect x={x - 27} y={y - 22} width="54" height="44" fill={real('wall')} /><rect x={x - 27} y={y + 13} width="54" height="9" fill={real('floorLit')} /><Person x={x + look * 8} y={y + 18} k={0.48} as="doctor" look={look} film /></g><rect x={x - 27} y={y - 22} width="54" height="44" rx="5" fill="none" stroke={LINE} strokeWidth="1.6" /></g>)}
+    {[[42, 34, 0.7], [104, 34, -0.5], [42, 88, -0.7], [104, 88, 0.4]].map(([x, y, look], n) => <g key={n}><clipPath id={`nfg-room-${n}`}><rect x={x - 27} y={y - 22} width="54" height="44" rx="5" /></clipPath><g clipPath={`url(#nfg-room-${n})`} className="nfg-film"><rect x={x - 27} y={y - 22} width="54" height="44" fill={real('wall')} /><rect x={x - 27} y={y + 13} width="54" height="9" fill={real('floorLit')} /><Person x={x + look * 8} y={y + 18} k={0.48} as="doctor" look={look} film /></g><rect x={x - 27} y={y - 22} width="54" height="44" rx="5" fill="none" stroke={LINE} strokeWidth="1.6" /></g>)}
     <Person x={166} y={124} k={1.04} as="nurse" look={-0.8} />
   </>
 );
