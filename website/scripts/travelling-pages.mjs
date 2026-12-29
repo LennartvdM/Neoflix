@@ -517,6 +517,13 @@ const byEnds = async () => {
   await is('and the key again', first, 'end', '');
   await page.click('.trv-pg__leaf:not(.goes) .trv-pg__before');
   await page.waitForSelector('#trv-lookup', { timeout: 8000 }).catch(() => faults.push('ends: before the first page there is no contents'));
+  await page.waitForTimeout(900);
+  await page.evaluate(() => { const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll'); el.scrollTop = el.scrollHeight; });
+  await page.waitForTimeout(700);
+  await turns(1, 100);
+  if (!(await page.$('.trv-pg__leaf:not(.goes) .trv-pg__on .ready'))) await turns(1, 100);
+  await turns(1, 100);
+  await is('on from the end of the contents', first, 'top', '');
   await context.close();
 };
 // Every section of a page is met where it begins, by whoever turns the wheel, on and back (travelling/sections.js; the owner, 2026-12-29: "a subtle scroll snap that the user can feel as a new distinct section").

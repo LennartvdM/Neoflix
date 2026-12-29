@@ -456,7 +456,7 @@ function Before({ slug, thread, does }) {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     if (stop) does.onAlong(thread, was, -1);
-    else does.onRead(to ?? CONTENTS_PAGE, to && pulled ? { end: true } : null);
+    else does.onRead(to ?? CONTENTS_PAGE, pulled ? { end: true } : null);
   };
   return <a className="trv-pg__before" href={to ? pageAddress(to) : '#contents'} onClick={onClick}><span>Before this</span><b>{stop ? stop.says : to ? PLACES[to].title : 'Contents'}</b></a>;
 }
@@ -675,6 +675,7 @@ function Contents({ does, side, thread }) {
       </ol>
       <Section kind="tools"><Tools does={does} /></Section>
       <footer><p>{WELCOME.who}</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p></footer>
+      {thread ? null : <nav className="trv-pg__on" aria-label="On from here"><Go to={`/questions/${ORDER[0]}`} does={does} className="next seen"><Seen slug={ORDER[0]} /><span>From the beginning</span>{PLACES[ORDER[0]].title}</Go></nav>}
     </article>
   );
 }

@@ -54,6 +54,8 @@ This has no end point and nobody checks in on it. The owner gives a steer now an
 - **Verbatim passages, film subtitles and the units' answers are not rewritten.** Text from papers with a publisher's licence is not copied.
 - **Movement**: once, when it comes into view, or under the pointer; nothing loops, nothing turns by itself. With `prefers-reduced-motion` and on paper it stands finished. Every figure has
   its content in words too (a text alternative, or the table folded under it).
+- **Words that are marked** get one marker everywhere: a crisp stroke in the turquoise of the nurse (`--highlighter`, `travelling/page.css`; the owner, 2026-12-29: "the text highlighter should carry the turquoise of this
+  nurse. The grey smudge doesn't work"). In a walk that goes by itself (`.nfg-marker`); elsewhere `.nfg-stroke`, with `.on`. No blur, no other colour.
 - **Light**: SVG, HTML and CSS, drawn from data. No chart library, no second WebGL canvas (the film is already running beside the page), no images from outside, no fonts from outside, no
   cookies. In its own lazy chunk.
 - It has to be good at **1026 by 712** (the owner's window) first, then at 1440 by 900, and it may not break on a phone 384 wide or in print.

@@ -17,9 +17,9 @@ export function Nine({ part }) {
   const kinds = [['yes', 4, 'require consent'], ['out', 2, 'don’t, but families can opt out'], ['none', 3, 'don’t']];
   return (
     <div className="nfg-card nfg-nine">
-      <p>{words.map((w) => (about(w) ? <span key={w} className="nfg-says" onPointerEnter={() => setOn(about(w))} onPointerLeave={() => setOn(null)}>{w}</span> : w))}</p>
+      <p>{words.map((w) => (about(w) ? <span key={w} className={`nfg-says nfg-stroke${on && (on.of ? on.of === w : about(w).includes(on[0])) ? ' on' : ''}`} onPointerEnter={() => setOn(Object.assign(about(w), { of: w }))} onPointerLeave={() => setOn(null)}>{w}</span> : w))}</p>
       {/* (The sentence above says all of it.) */}
-      <div aria-hidden="true">{kinds.map(([kind, n, what]) => <span key={kind} className={on && !on.includes(kind) ? 'dim' : ''}><span aria-hidden="true">{Array.from({ length: n }, (_, k) => <Form key={k} kind={kind} />)}</span><small>{what}</small></span>)}</div>
+      <div aria-hidden="true">{kinds.map(([kind, n, what]) => <span key={kind} className={on && !on.includes(kind) ? 'dim' : ''} onPointerEnter={() => setOn([kind])} onPointerLeave={() => setOn(null)}><span aria-hidden="true">{Array.from({ length: n }, (_, k) => <Form key={k} kind={kind} />)}</span><small>{what}</small></span>)}</div>
       <p className="key" aria-hidden="true">One parent for each hospital.</p>
     </div>
   );

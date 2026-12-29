@@ -592,6 +592,11 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 419. The contents leads on as well (2026-12-29)
+
+Since 415 one can scroll up out of the first page, to the contents; from there scrolling on went nowhere. At its end there is a card now, "From the beginning: We already debrief", that lights up and goes as on any page, and who comes from the first page comes in at that end.
+So all 22 pages are one row, both ways. With a hospital or a subject chosen it isn't there: then the contents has other ways on. Also in: the illustration session's round 111, the turquoise marker for two more drawings.
+
 ### 418. Real footage: three shots that move, and nothing hung on them (2026-12-29)
 
 The first round of the footage session, merged. Seven became three (`offer`, `peer`, `yours`), all of them film; four were single frames posing as shots. They're there at once, whole and out of focus, and find their focus: no fade, soft edge or zoom.

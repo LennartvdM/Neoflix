@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 111 · One marker (2026-12-29)
+
+The owner's highlighter (turquoise, crisp; passed on by the story's session) was in the walks already. Two figures outside a walk marked words in their own way.
+
+- **In the United States** (`consent.jsx`, `Nine`): pointing at words dimmed the parents they aren't about, and the words themselves showed nothing. Now they get the marker, and it goes the other way as well: point at
+  the two who can opt out, and both places in the sentence that are about them light up.
+- **What there is to decide** (`desk.jsx`): the whole row went grey-blue; now the name gets the marker.
+- For the next one: `.nfg-stroke` round the words, with `.on` (BRIEF.md).
+- The paper of round 110 is whole: the story's session took its half, and measures 164 sheets too.
+
 ### 110 · On paper (2026-12-29)
 
 All pages printed (A4, margins of 14 mm) and looked at. The drawings are right, also the new ones, but it wasted paper: 170 sheets for 21 pages, many of them half empty.
