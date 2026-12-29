@@ -116,3 +116,10 @@ The owner: don't carry along what the other sessions make, "it's going to burn a
 
 The owner added the record; it worked at once, certificate and all, without publishing again. Seen on that address, 19:31 UTC: the film plays; the contents and the pages at 1440 without errors (one of them, a-mistake, failed to connect in the browser and answers 200 when asked again); canonical, sitemap and sharing name the new address; no cookies.
 **No badge, and no "Edit content" button** there: that one is only on framer.app. It has to stay live until the winners are announced (15 February 2027), so the plan has to run until then.
+
+## 9 · The CMS goes along (2026-12-29)
+
+`cms-in-framer.js`: brings Pages and Parts up to date by slug, in place, and says what it did. Tried dry against the project, with the version that is in it: nothing new, nothing gone, no field different, except that a page linked twice on end was counted differently on the two sides (evened out since, not run again; not yet run for real).
+**The newer texts link to a part by its name** (`/questions/<page>#<name>`, 85 times, says the story's session). `placeOf` in `engine/anchors.js` turns that into its address here, in the CMS and in the code. Framer keeps such a link in a text (tried in the CMS, and taken away again).
+
+**Waiting:** the story's session has merged everything (claude/vigilant-gates-7qrzzs, 62dd21e). It goes in when the owner says so. Whatever stills or videos are new in it have to be uploaded first; `in-framer.js` names them and stops.

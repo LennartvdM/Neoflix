@@ -6,7 +6,7 @@
  *   Parts   what a page has under its answer: each a name, its text as Framer's own rich text, its source, and the number of its drawing.
  * So on a page in Framer both are Framer's: its text styles, its layout, its lists. Only the film above and the drawings beside are code.
  */
-import { HELD as LATER, anchorOf, numbered } from './engine/anchors.js';
+import { HELD as LATER, anchorOf, numbered, placeOf } from './engine/anchors.js';
 import { homeOf, ORDER, placeAtHome } from './order.mjs';
 import { SOURCES, STORY, UNITS, answerOf } from '../travelling/places.js';
 import { SCENES, addressOf, storyAddress } from '../travelling/world.js';
@@ -23,7 +23,7 @@ export const OLD = 'https://neoflix.care';
 export const address = (to) => {
   const [, sheet] = /^\/sheets\/([\w-]+)$/.exec(to) || [];
   if (sheet && sheetHome(sheet)) return `/questions/${sheetHome(sheet)}`;
-  return /^\/questions(\/|$)/.test(to) || !to.startsWith('/') ? to : OLD + to;
+  return /^\/questions(\/|$)/.test(to) || !to.startsWith('/') ? placeOf(to) : OLD + to;
 };
 const line = (text) => cut(text).map((bit) => (bit.to ? `<a href="${esc(address(bit.to))}">${esc(bit.words)}</a>` : esc(bit))).join('');
 const prose = (text) => paragraphs(text).map((p) => `<p>${line(p)}</p>`).join('');

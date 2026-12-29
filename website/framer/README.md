@@ -12,7 +12,7 @@ node framer/push.mjs --dry               # the whole way, nobody at the other en
 FRAMER_PROJECT=… FRAMER_API_KEY=… node framer/push.mjs   # into the project. Never publishes.
 ```
 
-A newer version of the site drops in by running `build` and `push` again. Nothing of the site is copied or forked; the few swaps are listed at the top of `build.mjs`.
+A newer version of the site drops in by running `build` and `push` again; without a key: `build`, `stand-in` to look, `send`, upload `code.json` and `content.json`, run `in-framer.js` and `cms-in-framer.js` with those addresses, publish. Nothing of the site is copied or forked; the few swaps are listed at the top of `build.mjs`.
 
 ## What is native, what is code (to say so in the entry)
 

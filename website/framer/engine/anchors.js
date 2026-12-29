@@ -14,3 +14,12 @@ export function anchorOf(page, to) {
   const n = sheet ? its.length + (PLACES[page]?.sheets || []).indexOf(sheet) : nr ? its.indexOf(MORE[page]?.[nr]) : to?.part ? its.findIndex(({ name }) => name === to.part) : -1;
   return n < 0 || (sheet && n < its.length) ? null : numbered(page, n);
 }
+/** An address in a text, as it is here: the site writes a part by its name (/questions/<page>#<the part's name>). A part that isn't here leaves the page. */
+export function placeOf(to) {
+  const [, page, name] = /^\/questions\/([\w-]+)#(.+)$/.exec(to) || [];
+  if (!page) return to;
+  let part = name;
+  try { part = decodeURIComponent(name); } catch { /* (it is written out) */ }
+  const at = new RegExp(`^${page}-\\d+$`).test(part) ? part : anchorOf(page, { part }) || anchorOf(page, part);
+  return `/questions/${page}${at ? `#${at}` : ''}`;
+}

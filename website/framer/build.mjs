@@ -92,8 +92,8 @@ const result = await build({
       b.onResolve({ filter: /^(react|react-dom|react\/jsx-runtime|react-router-dom)$/ }, ({ path }) => ({ path, namespace: 'given' }));
       b.onLoad({ filter: /.*/, namespace: 'given' }, ({ path }) => {
         if (path === 'react-router-dom') {
-          return { resolveDir: site, loader: 'jsx', contents: `import React from 'react';
-            export const Link = ({ to, ...rest }) => { const ours = /^\\/questions(\\/|$)/.test(to); return <a {...rest} href={ours ? to : ${JSON.stringify(SITE_URL)} + to} {...(ours ? {} : { target: '_blank', rel: 'noopener' })} />; };` };
+          return { resolveDir: site, loader: 'jsx', contents: `import React from 'react'; import { placeOf } from ${JSON.stringify(resolve(here, 'engine/anchors.js'))};
+            export const Link = ({ to, ...rest }) => { const ours = /^\\/questions(\\/|$)/.test(to); return <a {...rest} href={ours ? placeOf(to) : ${JSON.stringify(SITE_URL)} + to} {...(ours ? {} : { target: '_blank', rel: 'noopener' })} />; };` };
         }
         const given = GIVEN[path];
         return { contents: `const it = globalThis.__NEOFLIX.${given}; export default it; ${NAMES[given].map((name) => `export const ${name} = it.${name};`).join(' ')}` };
