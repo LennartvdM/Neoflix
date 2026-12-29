@@ -12,6 +12,8 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 - Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). All seven have been read from top to bottom once (round 28). What is left: the walks themselves at a reader's pace, and the first screen of each page.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
+- Seen on 2026-12-29, not done yet: *What there is to decide* (to-decide, `desk.jsx`) has everything on one desk over seven rows that no longer line up with it, as *Who you need* had (round 106).
+
 ## For the owner
 
 ## Together
@@ -57,7 +59,7 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ### 108 · Two ways, beside each other (2026-12-29)
 
-Six more pages read whole in the owner's window; with these, all of them have been. *We already debrief* was the weakest.
+Nine more pages looked at whole in the owner's window (the scrollytells aside, which these photographs leave out); with these, all of them have been. *We already debrief* was the weakest.
 
 - **What you get from each** (`tables.jsx`, `Ways`): a comparison whose two sides stood under each other at 836, five times over, without the two pictures. Now they stay beside each other down to a phone, each under
   its picture, and what it is about goes over the two. *Better, and shorter.* It says it is a table by its roles, because a row laid out as a grid may no longer be one to a screen reader.
