@@ -86,7 +86,7 @@ const inSize = async (size) => { // (each its own page, side by side)
     for (let t = 0; t <= UNTIL; t += EVERY) {
       if (t) {
         if (!NUMBERS && t === EVERY) await page.evaluate(() => { window.painting = true; }); // (what the film keeps of its last picture is of these)
-        await go(EVERY - 16, 17);
+        await go(EVERY - 16, WHOLE ? 34 : 17);
         if (!NUMBERS && (FRAMES || t % (2 * EVERY) === 0)) await page.evaluate(() => { window.painting = true; });
         await go(16, 16);
       }
@@ -94,6 +94,7 @@ const inSize = async (size) => { // (each its own page, side by side)
       if (!NUMBERS && (FRAMES || t % (2 * EVERY) === 0)) shots.push([t, (await page.screenshot({ type: 'jpeg', quality: 85 })).toString('base64')]);
       if (!WHOLE) await page.evaluate(() => { window.painting = false; });
     }
+    await page.evaluate(() => { window.painting = false; });
     const names = Object.keys(rows[0][1]);
     console.log(`\n${size} ${name}  (left, top, width or for the film its height, % to be seen)\n${['ms', ...names].map((x) => x.padEnd(20)).join('')}`);
     let last = '';
