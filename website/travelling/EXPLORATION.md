@@ -592,6 +592,12 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 420. From the film into the text: the film makes way, then the page assembles (2026-12-29)
+
+The first round of the session for it, merged (`INTO-THE-TEXT.md` has the times and the reasons). What was wrong could be measured: the film took 1.6 s and began slowly, while the page came over it as one plate in 0.7 s. Now the film goes to its place in
+0.48 s, and in the room it leaves come the paper, the page's name, the answer, the film's own words, and last what helps. Back is the reverse; there was nothing there before. Looked at every 60 ms at 1185: nothing covers the people on their way. (In the
+quick strips the film seems to go pale at 640 ms: that is the photographing. `--frames` paints everything.)
+
 ### 419. The contents leads on as well (2026-12-29)
 
 Since 415 one can scroll up out of the first page, to the contents; from there scrolling on went nowhere. At its end there is a card now, "From the beginning: We already debrief", that lights up and goes as on any page, and who comes from the first page comes in at that end.
