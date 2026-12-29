@@ -237,10 +237,6 @@
 .nfg-ways i.yes { background: var(--doctor); } .nfg-ways i.some { background: linear-gradient(90deg, var(--doctor) 50%, transparent 50%); } .nfg-ways i.no { box-shadow: inset 0 0 0 2px #c3cfe8; }
 
 /* Two ways of looking. */
-.nfg-looking .nfg-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 48px; padding-top: 22px; }
-.nfg-looking svg { width: min(100%, 360px); }
-.nfg-looking h3 { font: 500 18px/1.25 var(--display); margin: 2px 0 8px; }
-.nfg-looking dl { display: grid; gap: 6px; } .nfg-looking dt { font-size: 13.5px; line-height: 1.35; color: var(--soft); } .nfg-looking dd { font-size: 15px; line-height: 1.4; }
 
 
 /* Steps with a picture where the number stood. */
@@ -290,7 +286,6 @@
   .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
   .nfg-melbourne li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0; } .nfg-melbourne li > svg { width: 190px; margin-left: -18px; }
-  .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); }
   .nfg-asks .nfg-card { grid-template-columns: minmax(0, 1fr); gap: 8px; } .nfg-asks dl { gap: 14px; } .nfg-asks dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-asks .nfg-card > svg { justify-self: start; width: 48px; }
   .nfg-ways :is(table, tbody, tr, th, td) { display: block; } .nfg-ways thead { display: none; } .nfg-ways tbody tr > * { border: 0; padding: 3px 0; } .nfg-ways tbody tr { padding: 10px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-ways tbody td::before { content: attr(data-head); display: block; font-weight: 600; color: var(--teal); }
  
@@ -786,6 +781,11 @@
 @container (max-width: 480px) { .nfg .nfg-grew-of li { display: block; } .nfg .nfg-grew-of svg { justify-self: start; max-width: 300px; } .nfg-grew-of b { margin-top: 11px; } }
 
 .nfg-ways thead th { vertical-align: bottom; } .nfg-ways thead th svg { display: block; width: 116px; height: auto; margin: 0 0 8px; }
+
+/* Two ways of looking (looking.jsx): the same eight moments, twice. */
+.nfg-looking-of { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; max-width: 980px; } .nfg-looking-of section { break-inside: avoid; } .nfg .nfg-looking-of svg { display: block; width: 100%; height: auto; border-radius: 14px; background: #edf2fc; }
+.nfg-looking-of h3 { margin: 16px 0 0; font: 500 19px/1.3 var(--display); color: var(--brand); text-wrap: balance; } .nfg-looking-of dl { margin: 10px 0 0; display: grid; gap: 11px; } .nfg-looking-of dt { font-size: 13px; font-weight: 600; color: #4a5a8c; } .nfg-looking-of dd { margin: 1px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+@container (max-width: 480px) { .nfg-looking-of { grid-template-columns: minmax(0, 1fr); } }
 
 /* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
 @media print {
