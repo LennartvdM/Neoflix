@@ -213,6 +213,7 @@ The team has learned from it too. After parents had told them what they had need
 Not everything held the first time. Twenty-five points came back on a later recording and needed another round, as with the gloves further down this page. [Watching together with Vienna](/questions/two-units) led to a few more changes, in both units.`,
     open: 'Whether the changes made a difference to the babies.',
     from: ['Paper 3', 'Paper 6'],
+    sheets: ['points'],
   },
   'like-ours': {
     title: 'How the four compare',

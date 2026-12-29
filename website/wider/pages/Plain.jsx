@@ -11,6 +11,7 @@ import { GROUPS, LINKS, NAMES, PLACES, WELCOME, bare, paragraphs } from '../cont
 import { NOTES } from '../content/notes';
 import { WORD } from '../content/own-sheets';
 import { SHEETS } from '../content/sheets';
+import Figure, { sheetMark } from '../figures/Figure';
 
 function Source({ name }) {
   const to = LINKS[name] || SOURCES[name].to;
@@ -18,7 +19,7 @@ function Source({ name }) {
   return <Way to={to}>{title}</Way>;
 }
 /** What a toolbox page is called, from its address: …/11.3-tasks-of-the-chair is “Tasks of the chair”. */
-const called = (f) => f.replace(/\/README$/, '').split('/').pop().replace(/^[\d.]+-/, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const called = (f) => f.replace(/\/README$/, '').split('/').pop().replace(/^[\d.]+-/, '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/^Nicu in (\w)(\w+).*/, (_, c, rest) => `The unit in ${c.toUpperCase()}${rest}`);
 const leads = (text) => (text.length > 0 ? text.split(/(?<=[.?!])\s/)[0] : '');
 
 export function Contents() {
@@ -81,14 +82,15 @@ export function Sheet({ id }) {
         <h1>{title}</h1>
         <p>{use}</p>
         {WORD.includes(id) ? <p className="wd-small wd-noprint"><a href={assetUrl(`/sheets/${id}.docx`)} download>As a Word file</a>, to write in and to change.</p> : null}
-        {parts.map((part) => (
+        {parts.map((part, n) => (
           <section key={part.name}>
+            <Figure {...sheetMark(id, n)} part={{ sheet: id, n }} />
             <h2>{part.name}</h2>
             {part.lines ? <ul className={ticks ? 'ticks' : undefined}>{part.lines.map((l) => <li key={l}>{l}</li>)}</ul> : <dl>{part.fill.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
           </section>
         ))}
         <p className="wd-small">{note}</p>
-        <p className="wd-small wd-noprint">Reworded from the toolbox: {from.map((f, i) => <React.Fragment key={f}>{i ? ', ' : ''}<Way to={`/toolbox/${f.replace(/\/README$/, '')}`}>{called(f)}</Way></React.Fragment>)}.</p>
+        <p className="wd-small wd-noprint">Reworded from the old toolbox: {from.map((f, i) => <React.Fragment key={f}>{i ? ', ' : ''}<Way to={`/toolbox/${f.replace(/\/README$/, '')}`}>{called(f)}</Way></React.Fragment>)}.</p>
       </article>
       <nav className="wd-on" aria-label="On from here"><Link to={`/questions/${back}`}><span>Goes with</span> {PLACES[back].title}</Link></nav>
     </div>

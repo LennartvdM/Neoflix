@@ -525,7 +525,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'On your own ward',
-      text: 'You don’t need 120 points. After a session, take one that somebody would like to do something about, and write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again.\n\nThat last one is easily forgotten, and it’s how Leiden found out about the gloves. The advice is ours.',
+      text: 'You don’t need 120 points. After a session, take one that somebody would like to do something about, and write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again. There’s [a form for it](/sheets/points).\n\nThat last one is easily forgotten, and it’s how Leiden found out about the gloves. The advice is ours.',
       from: ['Paper 3'],
     },
   ],
