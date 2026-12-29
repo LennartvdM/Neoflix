@@ -106,3 +106,15 @@ export const Rehearsed = () => (
     <path d="M100 58 h40 q6 0 6 6 v16 q0 6 -6 6 h-25 l-9 9 v-9 h-6 q-6 0 -6 -6 v-16 q0 -6 6 -6 z" fill="#fff" stroke={TEAL} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M111 72 l5.6 5.6 l11.6 -13" w={3.2} c={TEAL} />
   </Scene>
 );
+
+/** Whose a recording is (How long do you keep it?): it has a label, and nothing on it yet. A parent, the hospital and a colleague stand round it, none nearer than another: the publications don't agree. */
+export const Whose = () => (
+  <Scene>
+    <g transform="translate(0 -12)"><path d="M84 84 V32 H136 V84 Z" fill="#fff" stroke={LINE} strokeWidth="1.9" strokeLinejoin="round" /><path d="M100 32 V18 H120 V32" fill="#c9d3fb" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M110 21 v8 M106 25 h8" w={2.4} c={BLUE} />{[44, 60].flatMap((y) => [92, 105.5, 119].map((x) => <rect key={`${x}${y}`} x={x} y={y} width="9" height="9" rx="1.8" fill="#dbe4f6" />))}</g>
+    <Shade x={30} w={26} /><Shade x={190} w={26} /><Shade x={110} w={44} />
+    <Person x={30} y={FLOOR} k={1.12} as="partner" look={0.8} /><Person x={190} y={FLOOR} k={1.12} as="doctor" look={-0.8} />
+    <Stroke d="M78 170 V198 M142 170 V198" w={4.6} /><rect x="66" y="162" width="88" height="9" rx="4.5" fill="#e4ebfb" stroke={LINE} strokeWidth="1.7" />
+    <rect x="77" y="116" width="66" height="45" rx="6" fill="#fff" stroke={LINE} strokeWidth="1.9" /><Child x={112} y={141} k={0.68} />
+    <g className="nfg-a-up"><path d="M110 119 q-4 -4 0 -8" fill="none" stroke={BLUE} strokeWidth="1.8" strokeLinecap="round" /><g transform="translate(110 97)"><path d="M-11 9 L-6 14 H6 L11 9 V-13 H-11 Z" fill="#fff" stroke={BLUE} strokeWidth="1.8" strokeLinejoin="round" /><circle cy="10" r="1.6" fill={BLUE} /><path d="M-3.2 -5.4 q0.4 -3.4 3.6 -3.4 q3.2 0 3.2 2.8 q0 1.8 -3.2 3.2" fill="none" stroke="#1c1c6e" strokeWidth="2" strokeLinecap="round" /><circle cx="0.4" cy="2.6" r="1.3" fill="#1c1c6e" /></g></g>
+  </Scene>
+);
