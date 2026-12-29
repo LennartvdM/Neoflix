@@ -11,6 +11,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
 - **The PowerPoint** compares care to Formula 1. Keep that?
+- **The people in the real clips**: do they agree to be seen on this site? New is a colleague with a mask, close by, in what the glasses recorded. And the shots that are still wanted: `travelling/film/REAL-FOOTAGE.md`.
 - **What is left in the old toolbox** and what each piece needs: `OLD-TOOLBOX.md`. Two are the owner's: what joining the network means, and who reads the legal lines of the sample protocol.
 
 ## Asked
@@ -29,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 132 · The real clips, cut
+
+The footage session's first pass merged (`travelling/film/REAL-FOOTAGE.md`). On "What do you record?" the three clips are shorter and light enough to play everywhere, the third one in the overview too. Its caption said "on another occasion": **mine, and wrong.**
+Looked at the film second by second: the clip on the phone at the end is Ruben putting on these very glasses. The new caption says so.
+
+- **Lesson:** watch a clip to its end before writing under it.
 
 ### 131 · The five by hand, and the desk
 
