@@ -579,6 +579,14 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 371. Small untidy things of the column (2026-12-29)
+
+Eight pages side by side, looked at as a visitor. In the contents the last subject fell out of the column at 1160 wide; "For a head of department" had a loose "›"; the last three marks stood on a line of
+their own. Now the hospitals stand two by two where there is room, in a low window the subjects too, and what still doesn't fit fades away at the foot; the story's marks have one line and the pages after it
+the next, at any width.
+
+**Kept.** What it taught: the checks look at each page by itself. Put a row of them side by side now and then.
+
 ### 370. What is offered beside a section (2026-12-29)
 
 Expected: a few places offered far too often, some never. Listed for all 96 sections (`scripts/travelling-near.mjs full`), it was worse: 27 of the 84 places were never offered, the gloves by the sink and
