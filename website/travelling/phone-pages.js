@@ -21,13 +21,13 @@ When ventilation was started, for instance, or who was talking to whom while you
 
 There’s some evidence that this helps.
 In one trauma centre, guideline adherence improved more after video review than after verbal feedback alone.
-In a small study of newborn resuscitations [the teamwork improved somewhat](/questions/does-it-work).
+In a small study of newborn resuscitations [the teamwork improved somewhat](/questions/does-it-work#What the studies found).
 
-But among new doctors in Sydney, who were learning to put on protective clothing, it made [no clear difference](/questions/elsewhere) whether they looked at a recording or only talked it over.
+But among new doctors in Sydney, who were learning to put on protective clothing, it made [no clear difference](/questions/elsewhere#Where it made little difference) whether they looked at a recording or only talked it over.
 
 A recording leaves things out as well.
 It doesn’t show how full the unit was, or what had been agreed in the corridor just before.
-So you’d still want [the people who were there](/questions/the-first-look) in the discussion.`,
+So you’d still want [the people who were there](/questions/the-first-look#From the recording to the session) in the discussion.`,
     parts: {
       'What people remember afterwards': `In Melbourne, 22 doctors and nurses were interviewed about looking back at resuscitations of newborns.
 
@@ -67,7 +67,7 @@ If somebody has had a hard time, that’s when you want to hear it, and not in t
 If one of them would rather not, you’ve still had your debriefing.`,
         `The people in the recording, with the chair.
 
-What was said at the debriefing is useful here. It tells you [what to look for](/questions/the-first-look).`,
+What was said at the debriefing is useful here. It tells you [what to look for](/questions/the-first-look#Three more questions, and why).`,
         `Then colleagues who weren’t there can learn from it as well, and say how they would do it.
 
 At a debriefing with only the team you wouldn’t hear that.`,
@@ -83,7 +83,7 @@ Then see whether it can be looked up anywhere, on the monitor for example.
 The time in the notes was written down by somebody who was busy too, so that may be off as well.
 
 If the answers are close together, you may not need a recording for it.
-If they’re far apart, and it can’t be looked up either, that would be [a good first thing to record](/questions/how-to-begin).
+If they’re far apart, and it can’t be looked up either, that would be [a good first thing to record](/questions/how-to-begin#Step by step).
 
 Keep it to the time something took, so that nobody has to feel they were wrong. This is our own suggestion.`,
     },

@@ -21,25 +21,14 @@ await Promise.all([0, 1, 2, 3].map(async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     await page.goto(`${base}/questions/${slug}/`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction((n) => { const all = [...document.querySelectorAll('.nfg:not(.nfg-glance, .nfg-mark)')]; return all.length === n && all.every((x) => x.childElementCount); }, Object.keys(WHERE[slug]).length, { timeout: 20000 });
-    // A scrollytell (Walk.jsx) is one picture that changes as one reads: here every stop has its own, over its words.
-    for (let w = 0; w < await page.locator('.nfg-walk').count(); w += 1) {
-      const walk = page.locator('.nfg-walk').nth(w);
-      const stops = [];
-      for (let n = 0; n < await walk.locator('.nfg-walk__stop').count(); n += 1) {
-        const stop = walk.locator('.nfg-walk__stop').nth(n);
-        // (More than once if need be: what is above it can still become higher.)
-        for (let again = 0; again < 20; again += 1) {
-          await stop.evaluate((el) => { const all = el.closest('.trv-pg__scroll'); all.scrollTop += el.getBoundingClientRect().top - all.getBoundingClientRect().top - all.clientHeight * 0.5; });
-          await page.waitForTimeout(150);
-          if (await stop.evaluate((el) => el.classList.contains('on'))) break;
-          if (again === 19) throw new Error(`${slug}: the picture doesn't come to stop ${n + 1}`);
-        }
-        stops.push(await stop.evaluate((el) => {
-          const picture = [...el.closest('.nfg-walk').querySelectorAll('.nfg-walk__picture svg')].find((svg) => !svg.matches('.nfg-walk__beyond') && !svg.parentNode.closest('svg'));
-          return `<figure>${picture.outerHTML}<div>${[...el.children].filter((x) => x.matches('h3, p')).map((x) => x.outerHTML).join('')}</div></figure>`;
-        }));
-      }
-      await walk.evaluate((el, html) => { el.dataset.stops = html; }, stops.join(''));
+    // A scrollytell (Walk.jsx) is one picture that changes as one reads: in a low window every stop has its own, over its words.
+    if (await page.locator('.nfg-walk').count()) {
+      await page.setViewportSize({ width: 1440, height: 300 });
+      await page.waitForFunction(() => { const all = [...document.querySelectorAll('.nfg-walk__stop')]; return all.length && all.every((stop) => stop.querySelector('.nfg-walk__still svg')); }, null, { timeout: 20000 });
+      await page.waitForTimeout(600);
+      await page.evaluate(() => document.querySelectorAll('.nfg-walk').forEach((walk) => {
+        walk.dataset.stops = [...walk.querySelectorAll('.nfg-walk__stop')].map((stop) => `<figure>${stop.querySelector('.nfg-walk__still svg').outerHTML}<div>${[...stop.querySelectorAll('h3, p')].filter((x) => !x.closest('.nfg-walk__still')).map((x) => x.outerHTML).join('')}</div></figure>`).join('');
+      }));
     }
     await page.evaluate(() => document.querySelectorAll('[data-stops]').forEach((el) => { const all = document.createElement('div'); all.className = 'sheet-stops'; all.innerHTML = el.dataset.stops; el.replaceWith(all); }));
     got[slug] = await page.evaluate(() => { document.querySelectorAll('.nfg').forEach((el) => el.classList.add('in')); return [...document.querySelectorAll('.nfg')].filter((el) => el.querySelector('*') && !el.matches('.nfg-mark') && !(el.matches('.nfg-glance') && !el.querySelector('svg'))).map((el) => ({ small: !!el.closest('.nfg-beside, article.open, .trv-pg__units'), name: el.closest('.nfg-part, .nfg-beside')?.querySelector('h2')?.textContent || el.closest('.trv-pg__units article')?.querySelector('button')?.textContent || '', html: el.outerHTML })); });

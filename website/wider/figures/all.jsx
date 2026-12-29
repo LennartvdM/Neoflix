@@ -35,14 +35,13 @@ import { FirstLook } from './first';
 import { Filled } from './forms';
 import { Mark } from './glance';
 import { Glance } from './glances';
-import { Hours } from './hours';
 import { HowLong } from './keeps';
 import { Looking } from './looking';
 import { Mistake } from './mistake';
 import { OnTheDay } from './onday';
 import { Road } from './road';
 import { Recorded } from './recorded';
-import { Afterwards, OfThem, Sessions, WhoComes } from './room';
+import { OfThem, Sessions } from './room';
 import { WhoSees } from './sees';
 import { Acted, Alike, Alone, Beyond, Curtain, Knowing, Later, Narrow, Patient, Speaks } from './sides';
 import { Melbourne } from './steps';
@@ -51,7 +50,6 @@ import { HoldsBack } from './survey';
 import { Asks, Ways } from './tables';
 import { Takes } from './takes';
 import { Talk } from './talk';
-import { Kept } from './time';
 import { Together } from './together';
 import { ToKnow } from './toknow';
 import { Moved } from './two';
@@ -65,7 +63,6 @@ import { Works } from './works';
 export default {
   ...SCENES,
   acted: Acted,
-  afterwards: Afterwards,
   alike: Alike,
   again: Again,
   alone: Alone,
@@ -85,7 +82,6 @@ export default {
   decide: Decide,
   decides: Decides,
   discomfort: Discomfort,
-  eleven: Hours,
   'family-asked': Asked,
   fields: Fields,
   filled: Filled,
@@ -95,7 +91,6 @@ export default {
   grew: Grew,
   'holds-back': HoldsBack,
   'how-long': HowLong,
-  kept: Kept,
   later: Later,
   'less-room': LessRoom,
   knowing: Knowing,
@@ -143,7 +138,6 @@ export default {
   views: Views,
   watched: WatchedTogether,
   ways: Ways,
-  'who-comes': WhoComes,
   'who-sees': WhoSees,
   worries: Worries,
   works: Works,
