@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 62 · What stayed (2026-12-29)
+
+- And some that stayed: the six differences between Leiden and Vienna that neither gave up, as six pairs of things: stitches and strips, one syringe and two, a hand on the drape and a hand in a bag. *Kept, in place of the table*, with all its words.
+  At the owner's window the six fit on one screen. One colour for both units and no arrow, unlike Seven differences above it: there somebody moved.
+- Things from close by are a kind of picture I hadn't used. For whoever knows them they are read faster than the words.
+
 ### 61 · Under what one saw (2026-12-29)
 
 - How a point is followed up: nine months as three rows of three, so the same procedure comes back in the same column, and the gloves go from the sink to the sterile table down the last one. *Kept*, after the steps: the text says "look again",

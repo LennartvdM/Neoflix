@@ -105,6 +105,7 @@ export const WHERE = {
       figure: 'moved', how: 'instead', whole: true, high: 900,
       holds: ['They noted nineteen relevant differences, of which seven led to a change or a new insight. In the other cases both kept doing what they did.', 'Vienna uses it more often.', 'One of the two took over the other’s. The paper isn’t consistent about which.', 'Leiden has trained its staff in comfort measures, since January 2024.', 'Leiden cuts the cord differently, so that the clamp stays out of the field. Vienna added the draping to its checklist.', 'Vienna trains junior staff in ultrasound, and has made a guideline.', 'Both use ultrasound more often.', 'Leiden is including Vienna’s set-up in its own plans.'],
     },
+    'And some that stayed': { figure: 'stayed', how: 'instead', whole: true, high: 900, holds: ['Sutured', 'Adhesive strips', 'Fentanyl and vecuronium', 'Muscle tone and the reflex of the toes', 'If the baby is more than a day old', 'In a sterile bag', 'After three minutes at the earliest', 'After two minutes at the earliest'] },
   },
   'a-session': {
     'Half an hour, from beginning to end': { figure: 'along', how: 'instead', words: 'The five moments in short', high: 5200 },
