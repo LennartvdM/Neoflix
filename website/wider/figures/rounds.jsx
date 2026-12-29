@@ -56,6 +56,7 @@ export const Rounds = () => {
               <span>{kind}{k === 2 ? <strong>{says}</strong> : null}</span>
             </div>
           ))}
+          {n === 0 ? <p className="kinds">Stabilisation at birth, intubation or MIST, line insertion</p> : null}<p className="says">{says}</p>
         </li>
       ))}
     </ol>

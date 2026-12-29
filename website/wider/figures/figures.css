@@ -714,7 +714,7 @@
 @container (min-width: 480px) and (max-width: 640px) {
   .nfg-pairs { gap: 46px; } .nfg-pairs section { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 12px 10px; } .nfg-pairs .to { width: 20px; margin: 48px 0 0; rotate: none; } .nfg-pairs p { margin-top: 10px; font-size: 15.5px; }
   .nfg-week tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 26px; padding: 20px 22px; } .nfg-week tbody th { grid-column: 1 / -1; } .nfg-week :is(td, td + td) { margin-top: 0; padding: 0; }
-  .nfg-questions > div { grid-template-columns: 200px minmax(0, 1fr); }
+  .nfg-questions > div { grid-template-columns: 236px minmax(0, 1fr); gap: 24px; }
   .nfg .nfg-asks .nfg-card, .nfg-asks .nfg-card { grid-template-columns: 58px minmax(0, 1fr); gap: 18px; } .nfg-asks .nfg-card > svg { width: 58px; align-self: end; } .nfg-asks dl > div { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 4px 14px; }
   .nfg-melbourne li { grid-template-columns: 160px minmax(0, 1fr); gap: 22px; padding: 20px 0; } .nfg-melbourne li > svg { width: 100%; margin-left: 0; }
   .nfg-nine svg { width: 45px; } .nfg-nine > div { gap: 20px 22px; } .nfg-nine small { max-width: 124px; }
@@ -726,8 +726,11 @@
 .nfg-rounds-of b { font: 500 16px/1.3 var(--display); color: var(--brand); grid-column: 1 / 3; align-self: end; } .nfg-rounds-of b:not(:has(+ em)) { grid-column: 1 / -1; } .nfg-rounds-of em { grid-column: 3; font-style: normal; font-size: 14px; line-height: 1.35; color: #1b7f85; padding-left: 12px; border-left: 2px solid #8fdbe0; align-self: end; }
 .nfg-rounds-of svg { display: block; width: 100%; height: auto; } .nfg-rounds-of .frame { fill: none; stroke: #8b9ac2; stroke-width: 1.4; } .nfg-rounds-of span { display: block; margin-top: 7px; font-size: 14px; line-height: 1.35; color: var(--ink); }
 .nfg-rounds-of > .nfg-rounds-of__clip { position: absolute; width: 0; height: 0; } .nfg-rounds-of strong { display: block; font-weight: 500; color: var(--brand); }
-.nfg-rounds-of li > div:not(:last-child) svg { opacity: 0.5; }
+.nfg-rounds-of li > div:not(:last-of-type) svg { opacity: 0.5; }
 .nfg-rounds-of .nfg-key { margin-top: 20px; }
+.nfg-rounds-of :is(.kinds, .says) { display: none; }
+/* (On a phone a third of the width is no room for words: they go under the three, over all of it.) */
+@container (max-width: 430px) { .nfg .nfg-rounds-of li { gap: 8px 8px; } .nfg-rounds-of li > div > span { display: none; } .nfg-rounds-of b, .nfg-rounds-of em, .nfg-rounds-of :is(.kinds, .says) { grid-column: 1 / -1; } .nfg-rounds-of :is(.kinds, .says) { display: block; margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ink); } .nfg-rounds-of .says { font-weight: 500; color: var(--brand); } }
 @media screen and (prefers-reduced-motion: no-preference) { .nfg-rounds-of li > div { opacity: 0; transition: opacity 0.5s ease calc(var(--n) * 110ms); } .in .nfg-rounds-of li > div { opacity: 1; } }
 
 /* What stayed as it was in both units (stayed.jsx): the two side by side, two of them in a row where there is room. */
