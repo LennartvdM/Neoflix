@@ -62,6 +62,7 @@ steps, the new scene and the stopwatch. All stand as meant. `scripts/travelling-
 
 - **Thrown out**: twelve drawings that were on no page (the first day's heads, squares and bars, seven years as a bar, eleven hours in squares, and eight scenes beside lists that have something better now), with their
   styles. `figures-check` fails from now on when a drawing is on no page.
+- `scripts/figures-sheet.mjs` (all figures on one page) no longer scrolls through a walk: in a low window every stop has a picture of its own, and it takes those.
 
 ### 103 · A scene for every step (2026-12-29)
 
