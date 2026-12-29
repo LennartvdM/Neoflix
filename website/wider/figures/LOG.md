@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 66 · What Leiden ran into (2026-12-29)
+
+- Seven rows with marks of a few pixels became seven scenes: a camera that nobody switched on, with a spider; a recording that is off to somewhere; a pile that somebody takes over half of. *Kept, in place of the marks*; the words are the same. A scene in
+  front of each row and no cards, because what went wrong and what they did belong together, and one reads them in turn.
+- The page is longer for it. Decide and When there's less room for it still have their marks.
+
 ### 65 · No more icons for teaching (2026-12-29)
 
 - For teaching stood there since the first day as six cards with an icon each. Now six scenes with the film's people: a full lecture room, two groups with a wall between them, the one on the screen who also sits before it, and the new ventilator with one who
