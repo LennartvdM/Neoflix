@@ -21,7 +21,7 @@
 .trv-pg__main :is(p, dd) a:not([class]):hover, .trv-pg__answer a:not([class]):hover { text-decoration-color: currentColor; }
 .trv-pg :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .trv-pg h1:focus { outline: none; }
-.trv-pg ::selection { background: var(--highlighter, #b5ebf5); color: var(--ink); }
+.trv-pg ::selection { background: rgba(107, 215, 235, 0.5); } /* (the highlighter's colour, and see-through: every word keeps its own) */
 :where(.trv-pg) button { font: inherit; color: inherit; cursor: pointer; } /* (a button's own look is always stronger than this) */
 
 /* The film's place: what is there is the stage itself, behind. It is always in the window: the wheel over it walks on, a press goes back into it. */
@@ -264,7 +264,6 @@
 .trv-pg__clips figure { border-radius: 16px; overflow: hidden; background: #fff; }
 .trv-pg__clip { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #dfe8f6; }
 .trv-pg__clip :is(video, img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
-.trv-pg__clip .behind { object-fit: cover; transform: scale(1.15); filter: blur(18px); opacity: 0.55; }
 .trv-pg__clip button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; background: none; cursor: pointer; }
 .trv-pg__clip button i { width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 18px rgba(20, 20, 58, 0.22); transition: transform 0.25s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.25s; }
 .trv-pg__clip button i::before { content: ''; display: block; width: 18px; height: 20px; margin: 19px 0 0 23px; background: var(--brand); clip-path: polygon(0 0, 100% 50%, 0 100%); }
@@ -421,7 +420,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg__found a b { font: 500 18px/1.25 var(--display); color: var(--brand); }
 .trv-pg__found a i { font: 500 13px/1.6 var(--text); color: var(--soft); text-align: right; }
 .trv-pg__found a span { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; color: var(--soft); }
-.trv-pg__found mark { background: var(--highlighter); color: var(--ink); border-radius: 4px; padding: 0 2px; }
+.trv-pg__found mark { background: var(--highlighter); mix-blend-mode: multiply; color: var(--ink); border-radius: 4px; padding: 0 2px; }
 .trv-pg__found a:hover, .trv-pg__found a:focus-visible { background: #f3f6fd; }
 .trv-pg__found a:hover b { color: var(--accent); }
 .trv-pg__storyhead { margin-top: clamp(26px, 4vw, 44px); }
@@ -588,9 +587,11 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__table tbody th { min-width: 0; font-size: 15px; }
   /* Nothing is cut in two by the edge of a sheet, and a heading stays with what it is the heading of. */
   .trv-pg h2, .trv-pg h3, .trv-pg__sheet > header { break-after: avoid; }
+  .trv-pg__main { display: block; } .trv-pg__main > * + :not([data-kind='sheet']) { margin-top: var(--apart); } /* (a browser moves a whole part of a grid on to the next sheet rather than break it) */
+  .trv-pg__history, .trv-pg__text { orphans: 3; widows: 3; }
   .trv-pg:not([data-prints]) .trv-pg__part[data-kind='sheet'] { break-before: page; } /* (a sheet to take along is a sheet of paper by itself, also with the whole page) */
   .trv-pg__units article, .trv-pg__table tr, .trv-pg__steps li, .trv-pg__list li, .trv-pg__number, .trv-pg__passage, .trv-pg__draw, .trv-pg__drawn, .trv-pg__clips figure,
-  .trv-pg__moments li, .trv-pg__said-there, .trv-pg__history, .trv-pg__text, .trv-pg__sheet > div > div, .trv-pg__aside { break-inside: avoid; }
+  .trv-pg__moments li, .trv-pg__said-there, .trv-pg__sheet > div > div, .trv-pg__aside { break-inside: avoid; }
   .trv-pg__clip button { display: none; }
   .trv-pg .trv-pg__unit { margin: 0; padding: 0; background: none; color: inherit; }
   .trv-pg__unit::before { display: none; }

@@ -8,7 +8,7 @@
  * · number { figure, what } · passage { text, who } · history { name, text } · text { name, text }
  * · dialogue { name, at, lines: [{ who, text }], note } (what was said, word for word; `at` is the second in the film it starts). Each has `from`: names of sources (places.js, NAMES).
  * Not part of PLACES on purpose: places.js is in the first chunk of every page (routeMeta.js), and this only belongs on its own page.
- * · clip { name, clips: [{ src, alt, what }] } (real clips out of the toolbox, by their address under /docs-assets/; each needs its picture in public/travelling/clips/<name>.webp)
+ * · clip { name, clips: [{ src, alt, what }] } (real clips out of the toolbox, cut by scripts/broll-cut.py into public/travelling/clips/, each with its picture, <name>.webp)
  * A part, or one step, may name a small living drawing beside it: `draw: 'changed/gloves1'` (the folder in public/wider/ and the act; travelling/Page.jsx draws it).
  * Links in a text are written as in places.js. A passage is verbatim, from the four open papers, the film's subtitles or the toolbox.
  * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
@@ -32,9 +32,9 @@ export const MORE = {
     {
       kind: 'clip', name: 'In use',
       clips: [
-        { src: '/docs-assets/gopro-aangezet-op-opvangkamer-geknipt.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind him.', what: 'The GoPro is switched on in the resuscitation room.' },
-        { src: '/docs-assets/ruben-zet-bril-op.mp4', alt: 'Ruben takes the glasses and a small recorder from a trolley, clips the recorder on and puts the glasses on.', what: 'Ruben puts on the eye-tracking glasses. The cable goes to a small recorder.' },
-        { src: '/docs-assets/opzetten-tobii-bril.mp4', alt: 'A room on the unit, first from the height of a table, then moving as the glasses are picked up. Somebody stands there with a phone.', what: 'What the glasses record themselves, on another occasion: first from the table, then as they’re picked up.' },
+        { src: '/travelling/clips/gopro.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind him.', what: 'The GoPro is switched on in the resuscitation room.' },
+        { src: '/travelling/clips/glasses-on.mp4', alt: 'Ruben takes the glasses and a small recorder from a trolley, clips the recorder on and puts the glasses on.', what: 'Ruben puts on the eye-tracking glasses. The cable goes to a small recorder.' },
+        { src: '/travelling/clips/through-the-glasses.mp4', alt: 'A room on the unit, first from the height of a table, then moving as the glasses are picked up. Somebody with a phone comes over and shows what was filmed on it.', what: 'What the glasses record themselves: first from the table, then as they’re picked up. At the end a colleague shows, on a phone, how they were put on.' },
       ],
       from: ['Toolbox 6'],
     },
@@ -1132,7 +1132,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'table', name: 'What there is to decide',
       heads: ['', 'What it comes down to', 'More about it'],
       rows: [
-        ['Assessment', 'Recordings aren’t used to assess anybody, and that is on paper before the first one.', '[Is your team all right with it?](/questions/the-staffs-say)'],
+        ['Assessment', 'That recordings aren’t used to assess anybody, on paper before the first one is made', '[Is your team all right with it?](/questions/the-staffs-say)'],
         ['Time', 'About eleven hours of staff time for a session, and more for the follow-up, at an hour when doctors and nurses can both come', '[What does it take?](/questions/what-it-costs)'],
         ['Patients and families', 'Consent, an opt-out or a waiver, together with your privacy officer', '[Is the family all right with it?](/questions/the-familys-say)'],
         ['Storage', 'Where, for how long, and who can open it', '[How long do you keep it?](/questions/kept-for)'],

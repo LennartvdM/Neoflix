@@ -277,8 +277,8 @@
 .nfg-walk__stop p + p { margin-top: 18px; }
 .nfg-says { border-radius: 4px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: #9fdfec; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background 0.45s, box-shadow 0.45s; }
 .nfg-says.lit { text-decoration-color: transparent; }
-.nfg-walk__stop { position: relative; isolation: isolate; }
-.nfg-marker { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.nfg-walk__stop { position: relative; }
+.nfg-marker { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; } /* (over the words, and their ink goes through it) */
 .nfg-marker i { position: absolute; margin: 0 -5px; padding: 0 5px; box-sizing: content-box !important; border-radius: 5px 7px 6px 8px; background: var(--highlighter, #b5ebf5); opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 0.2s, clip-path 0s 0.2s; } /* (drawn from left to right, as with a marker; gone it only fades) */
 .nfg-marker i.on { opacity: 1; clip-path: inset(0); transition: opacity 0.05s, clip-path 0.32s cubic-bezier(0.3, 0.7, 0.2, 1); }
 @media print { .nfg-marker { display: none; } } @media (prefers-reduced-motion: reduce) { .nfg-marker i { transition: none; } }
@@ -859,4 +859,10 @@
 }
 
 /* On paper a sheet by itself is one side of A4. With a mark beside every heading the longest part no longer fitted in a column whole (Melbourne's went to four), so a part may go on in the next one: never inside a line, and never right under its heading. */
+/* On paper a list or a table may go on over the page, but never in the middle of a row, and never with one row by itself: else it goes to the next sheet as a whole, and leaves half of this one empty. */
+@media print {
+  .nfg .nfg-card:is(.nfg-by-step, .nfg-in-cells, :has(> table), :has(> ul, > ol)), .nfg.nfg-uses .nfg-card { break-inside: auto; } .nfg.nfg-ways .nfg-card { break-inside: avoid; } /* (short, and its head has pictures, which a second sheet would repeat) */ .nfg .nfg-card tr { break-inside: avoid; } .nfg .nfg-card thead { break-after: avoid; }
+  .nfg .nfg-by-step { display: block; } .nfg .nfg-card > :has(~ :is(ul, ol, table)) { break-after: avoid; }
+  .nfg .nfg-card :is(li:first-child, tbody tr:first-child) { break-after: avoid; } .nfg .nfg-card :is(li:last-child, tbody tr:last-child) { break-before: avoid; }
+}
 @media print { .trv-pg[data-prints] .trv-pg__sheet > div > div { break-inside: auto; } .trv-pg[data-prints] .trv-pg__sheet :is(li, dl > div) { break-inside: avoid; } .trv-pg[data-prints] .trv-pg__sheet h3 { break-after: avoid; } }

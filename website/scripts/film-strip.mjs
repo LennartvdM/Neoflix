@@ -20,6 +20,8 @@
  * `--point fork:3@16,fork:-1@19`: the visitor points at the fourth thing there from second 16 on, and at none from 19.
  * `--over 220x195@14,-1x0@16`: the pointer is there in the picture from second 14 on, and nowhere from 16 (film/notice.js). Take `--step 0.05` with it.
  * `--step 0.08`: draws what lies between two pictures as well, that finely: for a scene that keeps count of its own time.
+ * Real footage that moves (broll.js) is wound to the second it should be at, for every picture: on the film's clock, not the machine's.
+ * `--from 5 --to 12 --every 0.1`: instead of `--at`, all of that stretch.
  * Units are 0 Leiden, 1 Vienna, 2 Philadelphia, 3 Melbourne. An `@` step
  * with the same scene and another unit is a step round the question.
  */
@@ -36,7 +38,9 @@ const opt = (name, other) => {
   const i = args.indexOf(`--${name}`);
   return i < 0 ? other : args.splice(i, 2)[1];
 };
-const at = opt('at', '0,0.6,1.2,1.8,2.4,3,3.6,4.2,5,6,7.5,9').split(',').map(Number);
+const [from, to, every] = [Number(opt('from', 0)), Number(opt('to', 0)), Number(opt('every', 0.1))];
+const given = opt('at', '0,0.6,1.2,1.8,2.4,3,3.6,4.2,5,6,7.5,9').split(',').map(Number);
+const at = to ? Array.from({ length: Math.round((to - from) / every) + 1 }, (_, i) => +(from + i * every).toFixed(3)) : given;
 const cols = Number(opt('cols', 4));
 const [w, h] = opt('size', '640x400').split('x').map(Number);
 const step = Number(opt('step', 0));
@@ -73,6 +77,22 @@ stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) s
       const frame = (p) => { if (!k) return; const { x, y, tall } = arrange(p.name, p.unit).film; stage.look({ x: x * k, y: y * k, tall: tall * k }); };
       // Photographs in it (broll.js) are fetched when they are to be seen: then the same moment once more.
       let loading = 0; DefaultLoadingManager.itemStart = ((was) => (u) => { loading += 1; was(u); })(DefaultLoadingManager.itemStart); DefaultLoadingManager.itemEnd = ((was) => (u) => { loading -= 1; was(u); })(DefaultLoadingManager.itemEnd);
+      // What moves plays by itself, in real time: here it is wound to where it should be, and handed over.
+      HTMLMediaElement.prototype.play = () => Promise.resolve();
+      const wind = async () => {
+        const moves = []; stage.world().traverse((o) => o.userData.clip?.video && moves.push(o.userData.clip));
+        let any = false;
+        for (const c of moves) {
+          const { video } = c;
+          for (let i = 0; (video.readyState < 2 || !c.texture()) && i < 100; i += 1) await new Promise((r) => setTimeout(r, 30));
+          const second = Math.min(Math.max(c.second, 0), video.duration - 0.02);
+          if (!(c.second > -0.3 && c.second < video.duration + 1) || Math.abs(video.currentTime - second) < 0.005) continue;
+          await new Promise((r) => { video.addEventListener('seeked', r, { once: true }); video.currentTime = second; setTimeout(r, 1500); });
+          any = true;
+          if (c.texture()) c.texture().needsUpdate = true;
+        }
+        return any;
+      };
       window.shoot = async (plan, times, points) => {
         const sheet = document.getElementById('sheet'); const c = sheet.getContext('2d');
         let next = 0; const took = [];
@@ -84,6 +104,7 @@ stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) s
           while (pointed < points.length && points[pointed].at <= t) { stage.picks(points[pointed].name, points[pointed].n); pointed += 1; }
           const over = ${JSON.stringify(overs)}.filter((o) => o.at <= t).pop(); stage.points(over && over.point[0] >= 0 ? over.point : null);
           const t0 = performance.now(); stage.draw(t); took.push(performance.now() - t0);
+          if (await wind()) stage.draw(t);
           const n = times.indexOf(t); if (n < 0) continue;
           for (let i = 0; loading > 0 && i < 40; i += 1) { await new Promise((r) => setTimeout(r, 50)); if (!loading) stage.draw(t); }
           const x = (n % ${cols}) * ${w}, y = Math.floor(n / ${cols}) * ${h};
@@ -107,7 +128,9 @@ const page = await browser.newPage({ viewport: { width: cols * w, height: Math.c
 const wrong = [];
 page.on('pageerror', (e) => wrong.push(e.message));
 page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader/i.test(m.text()) && wrong.push(m.text().slice(0, 600)));
-await page.route('http://film.test/**', (r) => { const file = resolve(site, 'public', new URL(r.request().url()).pathname.slice(1)); return existsSync(file) && file !== resolve(site, 'public') ? r.fulfill({ path: file }) : r.fulfill({ contentType: 'text/html', body: '' }); });
+await page.route('http://film.test/**', (r) => { const file = resolve(site, 'public', new URL(r.request().url()).pathname.slice(1)); const part = r.request().headers().range?.match(/bytes=(\d+)-(\d*)/);
+  if (part && existsSync(file)) { const all = readFileSync(file); const [a, b] = [Number(part[1]), Number(part[2] || all.length - 1)]; return r.fulfill({ status: 206, headers: { 'content-type': 'video/mp4', 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${b}/${all.length}` }, body: all.subarray(a, b + 1) }); }
+  return existsSync(file) && file !== resolve(site, 'public') ? r.fulfill({ path: file }) : r.fulfill({ contentType: 'text/html', body: '' }); });
 await page.goto('http://film.test/');
 await page.setContent(`<body style="margin:0"><canvas id="sheet" width="${cols * w}" height="${Math.ceil(at.length / cols) * h}"></canvas></body>`);
 await page.addScriptTag({ content: result.outputFiles[0].text });
