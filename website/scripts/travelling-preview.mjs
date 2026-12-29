@@ -55,8 +55,6 @@ for (const clip of Object.values(MORE).flat().flatMap((part) => (part.kind === '
 for (const name of readdirSync(resolve(site, 'public/travelling/places'))) take(`travelling/places/${name}`); // the story's places as pictures, in the contents
 for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`); // people of flesh and blood (film/broll.js)
 for (const name of ['phone', 'wide']) take(`videos/opening/${name}.webm`); // the first seconds of the film (film/Opening.jsx)
-// And those of the photographs that it takes from the session film.
-for (const [, still] of readFileSync(resolve(site, 'travelling/film/broll.js'), 'utf8').matchAll(/still: '([^']+)'/g)) take(`${still}.webp`);
 for (const name of ['inter-latin', 'space-grotesk-latin']) take(`fonts/${name}.woff2`);
 
 const shims = {
