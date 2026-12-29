@@ -7,7 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). Next: the phone, which only has them under a section; the old hand-made tags in `scripts/travelling-threads.mjs`.
+- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). A phone has them in the contents and under a section (369). Next: the old hand-made tags in `scripts/travelling-threads.mjs`.
 
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
@@ -578,6 +578,16 @@ The owner, with a picture of the thought: "We have to rethink that dirty black o
 slightly thicker but intruding on the asset itself will solve some of it." It does. The line was one pixel wide, where the edge itself is half a pixel of the thing and half of what is behind it, and nearly the ink's own
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
+
+### 369. The threads on a phone (2026-12-29)
+
+A phone has no column. It had the threads under a section, with what came before and after left and right of a name in the middle: restless on a narrow page. And the contents didn't have them at all.
+
+- **In the contents**: "By hospital" and "By subject", as buttons under the lookup. One of them opens the whole of it right there, side by side, and brings it into sight.
+- **Under a section**: at most two ways on, chosen as in the column (`elsewhere`), under each other, with the thread's name above them. The name opens all of it.
+- The strip of a thread over a section, and the end of the page that goes on along it, were good as they were.
+
+**Kept.** What it taught: what decides what one is offered (`elsewhere`) belongs in one place, and only its form differs per window. The first look showed the strip opening below the fold: a thing that opens has to be seen.
 
 ### 368. The end of a page goes on along what one follows (2026-12-29)
 

@@ -64,19 +64,25 @@
 }
 
 /* Threads (Thread.jsx): what runs through the pages. They stand between the sections and not in one, so here 100cqi is the page: a thread goes from edge to edge. */
-.trv-pg__crosses { display: grid; gap: 14px; margin-top: 34px; }
-.trv-pg__crosses > div { display: grid; grid-template-columns: fit-content(36%) minmax(18px, 1fr) auto minmax(18px, 1fr) fit-content(36%); gap: 0 14px; align-items: center; }
-.trv-pg__crosses i { height: 2px; border-radius: 2px; background: rgba(79, 99, 220, 0.3); }
-.trv-pg__crosses i.ends { background: none; }
-.trv-pg__crosses a { font: 500 15.5px/1.3 var(--text); color: var(--accent); text-decoration: none; text-wrap: balance; }
-.trv-pg__crosses a.next { text-align: right; }
-.trv-pg__crosses a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.trv-pg__crosses a span, .trv-pg__strand li span { display: block; font: 400 13px/1.35 var(--text); color: var(--ink-mute); }
-.trv-pg__crosses button { border: 0; border-radius: 99px; padding: 9px 18px 10px; background: #fff; box-shadow: 0 0 0 1.5px rgba(79, 99, 220, 0.4); font: 600 14.5px/1.2 var(--text); color: var(--brand); cursor: pointer; }
-.trv-pg__crosses button:hover { background: var(--brand); color: #fff; }
+.trv-pg__crosses { max-width: 460px; margin-top: 34px; }
+.trv-pg__crosses section + section { margin-top: 12px; }
+.trv-pg__crosses section > button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; padding: 7px 0; background: none; font: 600 14px/1.2 var(--text); color: var(--teal); text-align: left; cursor: pointer; }
+.trv-pg__crosses section > button::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: rgba(79, 99, 220, 0.24); }
+.trv-pg__crosses a { display: block; padding: 6px 0 8px; color: var(--ink); text-decoration: none; text-wrap: balance; }
+.trv-pg__crosses a b { display: block; font: 500 16px/1.35 var(--text); }
+.trv-pg__crosses a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.trv-pg__crosses a span, .trv-pg__strand li span { display: block; font: 400 13.5px/1.35 var(--text); color: var(--ink-mute); }
+.trv-pg__main > .trv-pg__crosses > p { margin: 12px 0 0; font: 400 13.5px/1.9 var(--text); color: var(--ink-mute); }
+.trv-pg__crosses > p button { margin: 0 14px 0 0; border: 0; padding: 4px 0; background: none; font: 500 15px/1.4 var(--text); color: var(--accent); cursor: pointer; }
+.trv-pg__threads { margin-top: 34px; }
+.trv-pg__threads h2 { margin: 0 0 10px; font: 500 21px/1.2 var(--display); color: var(--brand); }
+.trv-pg__threads > p { display: flex; flex-wrap: wrap; gap: 9px 8px; margin: 0 0 26px; }
+.trv-pg__threads > p button { border: 0; border-radius: 99px; padding: 10px 16px 11px; background: #fff; font: 500 15px/1.2 var(--text); color: var(--brand); cursor: pointer; }
+.trv-pg__threads > p button[aria-pressed='true'] { background: var(--brand); color: #fff; }
+.trv-pg__threads .trv-pg__strand { margin-block: 0 10px; }
 
 .trv-pg__strand { margin: var(--apart) calc(50% - 50cqi) calc(24px - var(--apart)); }
-.trv-pg__main > .trv-pg__strand > p { max-width: none; display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 0 max(var(--edge), 50cqi - 560px) 12px; font: 400 14.5px/1.3 var(--text); color: var(--ink-mute); }
+:is(.trv-pg__main, .trv-pg__threads) > .trv-pg__strand > p { max-width: none; display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 0 max(var(--edge), 50cqi - 560px) 12px; font: 400 14.5px/1.3 var(--text); color: var(--ink-mute); }
 .trv-pg__strand p b { font: 500 21px/1.2 var(--display); color: var(--accent); }
 .trv-pg__strand p button { margin-left: 4px; border: 0; padding: 6px 0; background: none; font: 500 14.5px/1.2 var(--text); color: var(--accent); cursor: pointer; }
 .trv-pg__strand ol { position: relative; display: flex; gap: 14px; margin: 0; padding: 12px max(var(--edge), 50cqi - 560px) 22px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(rgba(79, 99, 220, 0.28), rgba(79, 99, 220, 0.28)) 0 64px / 100% 2px no-repeat; }
@@ -90,11 +96,7 @@
 .trv-pg__marks.along button::before { background: #cfd7ee; box-shadow: none; }
 .trv-pg__marks.along button.lit::before { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 10px; rotate: none; background: var(--accent); }
 .trv-pg__marks.along button.is::before { width: 6px; height: 20px; margin: -10px 0 0 -3px; background: var(--brand); }
-@container leaf (max-width: 540px) {
-  .trv-pg__crosses > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 20px; } .trv-pg__crosses i { display: none; }
-  .trv-pg__crosses button { grid-column: 1 / 3; grid-row: 1; justify-self: center; }
-}
-@media print { .trv-pg__crosses, .trv-pg__strand { display: none; } }
+@media print { .trv-pg__crosses, .trv-pg__threads, .trv-pg__strand { display: none; } }
 
 /* Where one is: as much of it as there is room for. The page itself stays last, and gets shorter before anything lies over it. */
 .trv-pg__sheet-of-paper { container: paper / inline-size; }

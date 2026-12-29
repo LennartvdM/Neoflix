@@ -32,7 +32,7 @@ import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from 
 import Leads from './Leads.jsx';
 import Column from './Column.jsx';
 import './column.css';
-import { Crosses, Stop, Strand } from './Thread.jsx';
+import { Crosses, Stop, Strand, Threads } from './Thread.jsx';
 import { threadOf, through } from './threads.js';
 import { WHEEL, stepper } from './gesture.js';
 import './layout.css';
@@ -457,12 +457,11 @@ function Place({ slug, does, on, along, thread, side }) {
           <Drawings more={more}>{more?.map((part, n) => {
             const all = part.name && !side ? through(slug, part.name) : []; // (beside the film they stand in its column: `Column`)
             const here = lies >= 0 && all.find((x) => x.thread === strand && x.n === lies);
-            const rest = all.filter((x) => x !== here);
             return (
               <React.Fragment key={`${part.kind}${n}`}>
                 {here ? <Strand thread={strand} n={lies} came={along.n === lies ? along.d : 0} pictureOf={pictureOf} onGo={does.onAlong} onLeave={() => does.onAlong(null)} /> : null}
                 <Section kind={part.kind}><More part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} /></Section>
-                {rest.length ? <Crosses all={rest} onGo={does.onAlong} /> : null}
+                {all.length ? <Crosses slug={slug} part={part.name} but={here ? strand : null} onGo={does.onAlong} /> : null}
               </React.Fragment>
             );
           })}</Drawings>
@@ -558,12 +557,13 @@ function Tools({ does }) {
 /** All of it: a field to look something up, the story in pictures with the pages under each place, and what there is to use by the moment. */
 const LOOKS_UP = { id: 'look-up', name: 'Look something up' };
 const IN_CONTENTS = [{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }];
-function Contents({ does }) {
+function Contents({ does, side, thread }) {
   return (
     <article className="trv-pg__contents">
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
       <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
       <Section kind="lookup"><Lookup does={does} /></Section>
+      {side ? null : <Threads along={thread} pictureOf={pictureOf} onFollow={does.onFollow} onGo={does.onAlong} />}
       <Outline outline={IN_CONTENTS} />
       <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures</h2>
       <ol className="trv-pg__story">
@@ -694,7 +694,7 @@ function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }
   return (
     <div className={`trv-pg__leaf${goes ? ' goes' : comes ? ' comes' : ''}`} style={{ '--way': goes || comes || 0, '--wide': `${wide}px` }} inert={goes ? '' : undefined} aria-hidden={goes ? true : undefined}>
       <div className="trv-pg__scroll" ref={ref} onScroll={looks}>
-        <div>{isContents ? <Contents does={does} /> : <Place slug={slug} does={does} on={on} along={along} thread={thread} side={side} />}</div>
+        <div>{isContents ? <Contents does={does} side={side} thread={thread} /> : <Place slug={slug} does={does} on={on} along={along} thread={thread} side={side} />}</div>
       </div>
     </div>
   );
@@ -862,6 +862,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   // Along a thread: { id, n: the stop, d: from which side }. It stays while one goes on reading, until it is closed.
   const [along, setAlong] = useState(null);
   const [reads, setReads] = useState({ slug, part: null }); // the section one is reading
+  const showsStrand = () => requestAnimationFrame(() => { const el = paperRef.current.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__strand'); if (el) bring(el, calm() ? 'auto' : 'smooth'); });
   const goesAlong = (thread, n, d) => {
     if (!thread) return void setAlong(null);
     const stop = thread.stops[n];
@@ -869,9 +870,10 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
     if (d) setWalked(true);
     if (stop.page !== slug) does.onRead(stop.page, side ? { part: stop.part, u: thread.unit } : { thread: true, u: thread.unit }, false, d);
     else if (side) brings(anchorOf(slug, stop.part));
-    else requestAnimationFrame(() => { const el = paperRef.current.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__strand'); if (el) bring(el, calm() ? 'auto' : 'smooth'); });
+    else showsStrand();
     return undefined;
   };
+  const chooses = (thread) => { setAlong(thread && { id: thread.id, n: null, d: 0 }); if (thread) showsStrand(); }; // (chosen in the contents, without a column)
   const walksRef = useRef(walks);
   walksRef.current = walks;
   const paperRef = useRef(null);
@@ -936,7 +938,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
         </nav>
         <div className="trv-pg__leaves">
           {/* (The one that is there first: so the one that goes is not moved in the document, and stays where it was scrolled to.) */}
-          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onPast: setPast, onReads: (part_) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ ? was_ : { slug: leaf.slug, part: part_ })), onNamed: setGone }} />)}
+          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ ? was_ : { slug: leaf.slug, part: part_ })), onNamed: setGone }} />)}
         </div>
       </div>
     </div>

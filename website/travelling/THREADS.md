@@ -35,7 +35,7 @@ pressing matters"; "dynamic context sensitive interfaces".
 - **The end of a page** leads on along the thread one follows, by scrolling on as well; without one, in the order of the site (`On` in `Page.jsx`).
 - **The contents have all twelve there**: by hospital, or by subject.
 - **What is on the page** is one line in the bar: the section one is in, with the others under it.
-- On a phone there is no column: there a thread stands under the section (`Thread.jsx`).
+- On a phone there is no column: there one chooses a hospital or a subject in the contents, and under a section stand two ways on, chosen as in the column (`Thread.jsx`).
 
 For a CMS: a section has its hospitals and its subjects as fields, and per thread a line of its own if its name doesn't say it. All else follows from that; nobody makes a link by hand.
 `scripts/travelling-check.mjs` fails when a stop is a section that isn't there.

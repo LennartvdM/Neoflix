@@ -268,6 +268,14 @@ const inWindow = async (name, viewport, phone) => {
     await page.click('.trv-pg__drops > button', { timeout: 20000 }).catch(() => fault('at hand', 'no "On this page" in the bar'));
     const box = await page.locator('.trv-pg__drops .trv-pg__parts').boundingBox({ timeout: 3000 }).catch(() => null);
     if (!box || box.x < 0 || box.x + box.width > page.viewportSize().width) fault('at hand', `the list of parts stands at ${JSON.stringify(box)}`);
+    // There is no column here: a hospital or a subject is chosen in the contents, all of it comes into sight there, and it goes along to the page one takes from it, up to its end.
+    await page.goto(`${base}/questions/`);
+    await page.locator('.trv-pg__threads > p button', { hasText: 'Melbourne' }).click({ timeout: 20000 }).catch(() => fault('at hand', 'no hospitals in the contents'));
+    await page.waitForTimeout(1500);
+    const strand = await page.locator('.trv-pg__strand').boundingBox({ timeout: 3000 }).catch(() => null);
+    if (!strand || strand.y < 0 || strand.y + strand.height > page.viewportSize().height) fault('at hand', `what one chose in the contents stands at ${JSON.stringify(strand)}`);
+    await page.locator('.trv-pg__strand li a').nth(1).click({ timeout: 5000 }).catch(() => fault('at hand', 'no way on along it'));
+    if (!(await page.waitForFunction(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__strand li.is') && document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__on a.next').textContent.includes('Melbourne'), null, { timeout: 8000 }).catch(() => null))) fault('at hand', 'it doesn’t go along to the page');
   } else {
     // And the column beside the text goes along with it: other ways on at another section, the whole of a thread at its name, and along that to another page. The wheel over it is the text's.
     const says = () => page.evaluate(() => [...document.querySelectorAll('.trv-col a')].map((a) => a.textContent).join('|'));
