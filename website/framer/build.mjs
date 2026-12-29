@@ -1,0 +1,161 @@
+/**
+ * build.mjs — everything Framer needs, made out of the site's own source. One command, again whenever the site has a newer version:
+ *
+ *   node framer/build.mjs [--no-footage] [--no-mail]
+ *
+ * It copies nothing by hand and forks nothing: esbuild reads the source in website/travelling and website/wider, with these swaps, and each says so
+ * loudly when the source no longer looks the way it expects:
+ *   react, react-dom   whoever loads the engine hands them over (Framer's own React; never a second one)
+ *   assetUrl           from an address on Framer's own servers (media.json, filled by push.mjs)
+ *   Page.jsx           the pages are Framer's: opening one is going to its address (engine/leaves.jsx)
+ *   the scroll        of a page is the window's (engine/page.js), for the figures one reads along with
+ *   Link               an ordinary link: to a page here, or for the rest to neoflix.care
+ *   broll.js           only with --no-footage: then no person of flesh and blood is shown, fetched or uploaded
+ *
+ * Out, in framer/out/ (not in git):
+ *   code/        the code files, as they go into the project
+ *   media/       the pictures, letters and videos that the code files ask for
+ *   content.json the pages as data: what goes into Framer's CMS (content.mjs)
+ *   report.json  how large everything is
+ */
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, relative, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { QUESTIONS, STORY } from '../travelling/places.js';
+import { SITE_URL } from '../shared/routeMeta.js';
+import { content } from './content.mjs';
+import { anchorOf } from './engine/anchors.js';
+import { TOOLS } from '../wider/content/tools.js';
+import { PLACES } from '../wider/content/places.js';
+import { SHEETS } from '../wider/content/sheets.js';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const site = resolve(here, '..');
+const out = resolve(here, 'out');
+const footage = !process.argv.includes('--no-footage');
+rmSync(out, { recursive: true, force: true });
+for (const dir of ['code', 'media']) mkdirSync(resolve(out, dir), { recursive: true });
+
+// MEDIA. What the code may ask for, under its path on the site; a file's name in Framer says what it is and which version.
+const media = {};
+const take = (path) => {
+  const file = resolve(site, 'public', path);
+  if (!existsSync(file)) throw new Error(`not in public/: ${path}`);
+  const sha = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
+  const name = `${path.replace(/[^\w.]+/g, '-').replace(/\.(\w+)$/, '')}-${sha}.${path.split('.').pop()}`;
+  copyFileSync(file, resolve(out, 'media', name));
+  media[path] = { name, sha, size: statSync(file).size };
+};
+for (const name of ['phone', 'wide']) take(`videos/opening/${name}.webm`);
+for (const name of readdirSync(resolve(site, 'public/travelling/places')).filter((it) => !it.includes('-pale'))) take(`travelling/places/${name}`);
+for (const name of ['inter-latin', 'space-grotesk-latin']) take(`fonts/${name}.woff2`);
+if (footage) {
+  for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`);
+  for (const [, still] of readFileSync(resolve(site, 'travelling/film/broll.js'), 'utf8').matchAll(/still: '([^']+)'/g)) take(`${still}.webp`);
+  [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
+}
+
+// THE ENGINE.
+const GIVEN = { react: 'React', 'react-dom': 'ReactDOM', 'react/jsx-runtime': 'jsx' };
+const NAMES = { // what the source takes from them by name; a name that is missing here is an error of esbuild's, not a surprise in the browser
+  React: ['Children', 'Component', 'Fragment', 'PureComponent', 'Suspense', 'cloneElement', 'createContext', 'createElement', 'createRef', 'forwardRef', 'isValidElement', 'lazy', 'memo', 'startTransition', 'useCallback', 'useContext', 'useDeferredValue', 'useEffect', 'useId', 'useImperativeHandle', 'useInsertionEffect', 'useLayoutEffect', 'useMemo', 'useReducer', 'useRef', 'useState', 'useSyncExternalStore', 'useTransition'],
+  ReactDOM: ['createPortal', 'flushSync'],
+  jsx: ['Fragment', 'jsx', 'jsxs'],
+};
+const swapped = new Set();
+/** A swap of a line in the source: it has to be there, exactly once. */
+const swap = (file, from, to) => {
+  const text = readFileSync(resolve(site, file), 'utf8');
+  if (text.split(from).length !== 2) throw new Error(`${file} no longer has, once: ${from}`);
+  swapped.add(file);
+  return { contents: text.replace(from, () => to), resolveDir: dirname(resolve(site, file)), loader: file.endsWith('x') ? 'jsx' : 'js' };
+};
+const result = await build({
+  entryPoints: { engine: resolve(here, 'engine/index.js') },
+  bundle: true,
+  minify: true,
+  charset: 'utf8',
+  format: 'esm',
+  splitting: true,
+  jsx: 'automatic',
+  outdir: resolve(out, 'raw'),
+  chunkNames: '[name]-[hash]',
+  metafile: true,
+  legalComments: 'none',
+  target: 'es2020',
+  define: { 'process.env.NODE_ENV': '"production"' },
+  plugins: [{
+    name: 'framer',
+    setup(b) {
+      b.onResolve({ filter: /^(react|react-dom|react\/jsx-runtime|react-router-dom)$/ }, ({ path }) => ({ path, namespace: 'given' }));
+      b.onLoad({ filter: /.*/, namespace: 'given' }, ({ path }) => {
+        if (path === 'react-router-dom') {
+          return { resolveDir: site, loader: 'jsx', contents: `import React from 'react'; import { placeOf } from ${JSON.stringify(resolve(here, 'engine/anchors.js'))};
+            export const Link = ({ to, ...rest }) => { const ours = /^\\/questions(\\/|$)/.test(to); return <a {...rest} href={ours ? placeOf(to) : ${JSON.stringify(SITE_URL)} + to} {...(ours ? {} : { target: '_blank', rel: 'noopener' })} />; };` };
+        }
+        const given = GIVEN[path];
+        return { contents: `const it = globalThis.__NEOFLIX.${given}; export default it; ${NAMES[given].map((name) => `export const ${name} = it.${name};`).join(' ')}` };
+      });
+      b.onLoad({ filter: /utils\/assetUrl\.js$/ }, () => ({
+        contents: `const NOT = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; // (nothing to be seen: what isn't here in this version)
+          export const assetUrl = (from) => globalThis.__NEOFLIX.media[from.replace(/^\\//, '')] || NOT;`,
+      }));
+      b.onResolve({ filter: /\/Page\.jsx$/ }, ({ importer }) => (/Travelling\.jsx$/.test(importer) ? { path: resolve(here, 'engine/leaves.jsx') } : null));
+      // What is read along with moves the page: here that is the window (engine/page.js).
+      b.onLoad({ filter: /wider\/figures\/(Walk|along)\.jsx$/ }, ({ path }) => {
+        const text = readFileSync(path, 'utf8');
+        const [from, to] = [/([\w.]+)\.closest\('\.trv-pg__scroll'\)/g, "($1.closest('.trv-pg__scroll') || pageScroll())"];
+        if (!from.test(text)) throw new Error(`${path} no longer looks for the scroll of the page the way it did`);
+        return { contents: `import { pageScroll } from ${JSON.stringify(resolve(here, 'engine/page.js'))};\n${text.replace(from, to)}`, resolveDir: dirname(path), loader: 'jsx' };
+      });
+      if (!footage) b.onLoad({ filter: /film\/broll\.js$/ }, () => swap('travelling/film/broll.js', 'export const real = { k: 1 };', 'export const real = { get k() { return 0; }, set k(k) {} };'));
+    },
+  }],
+});
+if (!footage && !swapped.has('travelling/film/broll.js')) throw new Error('the footage is not switched off');
+
+// Its files as code files. Framer's names: letters and figures; one that is asked for by another is asked for by that name.
+const files = readdirSync(resolve(out, 'raw')).filter((name) => name.endsWith('.js'));
+const called = Object.fromEntries(files.map((name) => [name, name === 'engine.js' ? 'NeoflixEngine.tsx' : `engine/${name.replace(/\.js$/, '').replace(/[^\w]/g, '_')}.tsx`]));
+const NOTE = '// Made by website/framer/build.mjs out of the source of neoflix.care. Change it there, not here.\n// @ts-nocheck\n';
+// One sheet, each of the source's own in it once (esbuild gives every door a copy of what they share), in the order the source asks for them.
+const sheets = [...new Set(Object.values(result.metafile.outputs).flatMap(({ inputs }) => Object.keys(inputs)).filter((path) => path.endsWith('.css')))].map((path) => resolve(path));
+const { outputFiles: [{ text: css }] } = await build({ stdin: { contents: sheets.map((path) => `@import ${JSON.stringify(path)};`).join('\n'), loader: 'css', resolveDir: site }, bundle: true, minify: true, write: false });
+const put = (name, text) => { mkdirSync(dirname(resolve(out, 'code', name)), { recursive: true }); writeFileSync(resolve(out, 'code', name), text); };
+for (const name of files) {
+  const text = readFileSync(resolve(out, 'raw', name), 'utf8').replace(/(["'])\.\/([\w.-]+\.js)\1/g, (all, quote, to) => {
+    if (!called[to]) return all;
+    const path = relative(dirname(`/${called[name]}`), `/${called[to]}`);
+    return `${quote}${path.startsWith('.') ? path : `./${path}`}${quote}`;
+  });
+  put(called[name], NOTE + text);
+}
+// What there is to use, by what it is called on the contents: the address of that very part (code/NeoflixUse.tsx).
+const sheetPage = (id) => Object.keys(PLACES).find((slug) => PLACES[slug].sheets?.includes(id));
+put('engine/tools.tsx', `${NOTE}export default ${JSON.stringify(Object.fromEntries(TOOLS.flatMap(({ of }) => of).map(({ page, part, sheet, as }) => {
+  const on = page || sheetPage(sheet);
+  const at = anchorOf(on, sheet ? `sheet-${sheet}` : { part });
+  if (!at) throw new Error(`"What there is to use" would lead nowhere: ${part || sheet}`);
+  return [as || part || SHEETS[sheet].title, `/questions/${on}#${at}`];
+})), null, 1)};\n`);
+put('engine/styles.tsx', `${NOTE}export default ${JSON.stringify(css)};\n`);
+put('NeoflixMedia.tsx', `${NOTE}// Where each file is on Framer's servers: filled by push.mjs, once they are there.\nexport default ${JSON.stringify(Object.fromEntries(Object.keys(media).map((path) => [path, `__MEDIA__/${media[path].name}`])), null, 1)};\n`);
+for (const name of readdirSync(resolve(here, 'code'))) {
+  const text = readFileSync(resolve(here, 'code', name), 'utf8');
+  put(name, footage ? text.replace(/^\.trv-words__film .*\n/m, '') : text);
+}
+rmSync(resolve(out, 'raw'), { recursive: true });
+
+writeFileSync(resolve(out, 'media.json'), JSON.stringify(media, null, 1));
+const pages = content({ mail: !process.argv.includes('--no-mail') });
+writeFileSync(resolve(out, 'content.json'), JSON.stringify(pages, null, 1));
+const all = [];
+const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(resolve(dir, e.name)) : all.push([relative(out, resolve(dir, e.name)), statSync(resolve(dir, e.name)).size])));
+walk(resolve(out, 'code')); walk(resolve(out, 'media'));
+all.sort((a, b) => b[1] - a[1]);
+const sum = (from) => Math.round(all.filter(([name]) => name.startsWith(from)).reduce((n, [, size]) => n + size, 0) / 1024);
+const report = { footage, code: { files: all.filter(([n]) => n.startsWith('code/')).length, kB: sum('code/') }, media: { files: Object.keys(media).length, kB: sum('media/') }, pages: pages.pages.length, parts: pages.parts.length, held: pages.held, largest: all.slice(0, 8).map(([name, size]) => `${name} ${Math.round(size / 1024)} kB`) };
+writeFileSync(resolve(out, 'report.json'), JSON.stringify(report, null, 1));
+console.log(report);
