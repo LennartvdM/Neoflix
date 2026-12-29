@@ -19,6 +19,31 @@ export const WHEEL = { threshold: 40, gap: 160, line: 16, aim: 8, window: 60, re
 /** The text that is being moved, and by whom: two of them at once never (sections.js, wider/figures/beats.js). */
 export const busy = new WeakMap();
 
+/**
+ * How a text goes to a place by itself, gently (the owner, 2026-12-29, of the snap: it "should be gentler so it doesn't bumrush the reader"). It goes on at the speed the text already had and only slows down
+ * from there, so there is no push and no hesitation; standing still it sets off softly. `speed` in px per ms, that way; answers how far it is (0 to 1) at `k` of the time.
+ */
+export const glides = (far, takes, speed = 0) => {
+  const s = Math.min(3, Math.max(0.8, (Math.max(0, speed) * takes) / Math.max(1, Math.abs(far))));
+  return (k) => s * k * (1 - k) ** 2 + k * k * (3 - 2 * k);
+};
+/** How long that may take, in ms. */
+export const lasts = (far) => Math.min(980, 440 + 1.5 * Math.abs(far));
+
+/** The speed of a text that is being scrolled, in px per ms (below zero: up). */
+export function paceOf(root) {
+  let seen = [];
+  const looks = () => { seen = [...seen.slice(-3), [performance.now(), root.scrollTop]]; };
+  root.addEventListener('scroll', looks, { passive: true });
+  return {
+    now: () => {
+      const [a, b] = [seen[0], seen.at(-1)];
+      return seen.length > 1 && performance.now() - b[0] < 60 && b[0] - a[0] > 4 ? (b[1] - a[1]) / (b[0] - a[0]) : 0;
+    },
+    done: () => root.removeEventListener('scroll', looks),
+  };
+}
+
 /** Feed it each wheel event in px; it answers [x, y] when a step is due. */
 export function stepper() {
   let last = -Infinity;

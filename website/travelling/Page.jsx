@@ -40,7 +40,7 @@ import { ABOUT, threadOf, through } from './threads.js';
 import { WHEEL, stepper } from './gesture.js';
 import './layout.css';
 import Picture from './Picture.jsx';
-import { sections } from './sections.js';
+import { dawns, sections } from './sections.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
@@ -718,14 +718,17 @@ function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread
   useEffect(() => {
     if (goes || isContents) return undefined;
     const el = ref.current;
-    return sections(el, () => {
+    const named = '.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"])';
+    const places = (which) => {
       const top = el.getBoundingClientRect().top - el.scrollTop + airIn(el);
-      const at = (part) => part.getBoundingClientRect().top - top;
-      const all = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"]):not(:has(.nfg-walk))')].map(at);
+      const at = (part) => [part, part.getBoundingClientRect().top - top];
+      const all = [...el.querySelectorAll(which)].map(at);
       const aside = el.querySelector('.trv-pg__read > .trv-pg__aside'); // (beside the answer, or at the end where there is no room for that)
-      if (aside && all.length && at(aside) > all.at(-1)) all.push(at(aside));
+      if (aside && all.length && at(aside)[1] > all.at(-1)[1]) all.push(at(aside));
       return all;
-    });
+    };
+    const done = [sections(el, () => places(`${named}:not(:has(.nfg-walk))`).map(([, y]) => y)), dawns(el, () => places(named))];
+    return () => done.forEach((it) => it());
   }, [goes, slug]);
   const looks = () => {
     const el = ref.current;

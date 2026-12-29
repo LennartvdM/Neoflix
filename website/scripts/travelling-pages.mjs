@@ -495,7 +495,7 @@ const bySections = async () => {
     let last = null;
     for (let k = 0; k < 120; k += 1) {
       await page.mouse.wheel(0, by);
-      await page.waitForTimeout(700);
+      await page.waitForTimeout(1150);
       last = await looks();
       if (last.at >= 0) met.add(last.at);
       if (by > 0 ? last.end : last.top) break;

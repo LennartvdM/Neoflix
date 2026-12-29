@@ -11,7 +11,7 @@ is laid out by what it is and never by hand: `Page.jsx` puts each in the same fr
 3. **Cards fill their row**, however many there are: three in a row or one by one, four in a row or two and two, five as two and three. Cards of different lengths are columns and not a grid.
 4. **Short or long, it holds.** Nothing has a height, a long word breaks, and a figure that needs room asks for it.
 
-Between two sections there is a fifth of the window (`--apart`), and a new one is caught where it begins (`sections.js`): that goes by the part having a name, so a section a CMS sends has it by itself.
+Between two sections there is a fifth of the window (`--apart`), and a new one comes out of the faint and is caught, gently, where it begins (`sections.js`): that goes by the part having a name, so a section a CMS sends has it by itself.
 
 ## What a CMS would send
 

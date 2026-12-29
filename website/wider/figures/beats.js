@@ -16,25 +16,26 @@
  *     rest: () => …                  it is there, or somebody stopped it on its way
  *   stops()                          no more
  */
-import { WHEEL, busy, stepper } from '../../travelling/gesture.js';
+import { WHEEL, busy, glides, lasts, paceOf, stepper } from '../../travelling/gesture.js';
 
-const [NEAR, TAKES, READS, DRAG, QUIET] = [0.3, 680, 260, 24, 130]; // how near is nearly there (of what shows of the text); ms for a step, and to the end of what one reads; px a finger has to go; ms without movement
-const ease = (k) => 1 - (1 - k ** 1.5) ** 4;
+const [NEAR, READS, DRAG, QUIET] = [0.13, 260, 24, 130]; // how near is nearly there (of what shows of the text); ms to the end of what one reads; px a finger has to go; ms without movement
 const KEYS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
 
 export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
   if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
   let [frame, going, timer] = [0, null, 0]; // `going`: to which one
   const me = {};
+  const pace = paceOf(root);
   const others = () => busy.has(root) && busy.get(root) !== me;
   const stop = () => { cancelAnimationFrame(frame); if (busy.get(root) === me) busy.delete(root); const was = going; going = null; root.style.overflowY = ''; if (was !== null) rest(); };
   const moves = (to, takes) => {
     cancelAnimationFrame(frame);
     busy.set(root, me);
     const [y, t0] = [root.scrollTop, performance.now()];
+    const far = glides(to - y, takes, pace.now() * Math.sign(to - y));
     const step = (now) => {
       const k = Math.min(1, Math.max(0, (now - t0) / takes));
-      root.scrollTop = y + (to - y) * ease(k);
+      root.scrollTop = y + (to - y) * far(k);
       if (k < 1) frame = requestAnimationFrame(step);
       else stop();
     };
@@ -57,7 +58,7 @@ export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
     if (y > all[n].y + 2) return { n, y: all[n].y, reads: true };
     return n ? { n: n - 1, y: ends(n - 1) } : null;
   };
-  const go = ({ n, y }) => { going = n; goes(n); moves(y, TAKES); };
+  const go = ({ n, y }) => { going = n; goes(n); moves(y, lasts(y - root.scrollTop)); };
   /** On or back, also while it is on its way: then from where it goes. False: the page scrolls. */
   const asks = (way, by) => {
     const all = rests();
@@ -128,5 +129,5 @@ export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
 
   const on = [[root, 'wheel', onWheel, false], [root, 'keydown', onKey, false], [root, 'touchstart', onDown], [root, 'touchend', onUp], [root, 'touchcancel', onUp], [root, 'mousedown', onDown], [window, 'mouseup', onUp]];
   on.forEach(([el, name, f, passive = true]) => el.addEventListener(name, f, { passive }));
-  return () => { stop(); clearTimeout(timer); on.forEach(([el, name, f]) => el.removeEventListener(name, f)); };
+  return () => { stop(); pace.done(); clearTimeout(timer); on.forEach(([el, name, f]) => el.removeEventListener(name, f)); };
 }

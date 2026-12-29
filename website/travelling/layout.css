@@ -129,3 +129,4 @@
 .trv-pg__crumb > :is(a, span, button) { flex: none; white-space: nowrap; }
 .trv-pg__crumb > b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media print { .trv-pg__sheet-of-paper { container: none; } }
+@media print { .trv-pg__main > .trv-pg__part, .trv-pg__aside { opacity: 1 !important; } } /* (a section that hasn't come up yet is faint on the screen: sections.js, `dawns`) */

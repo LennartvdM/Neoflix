@@ -590,6 +590,19 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 401. The catch is gentler, and a section comes out of the faint (2026-12-29)
+
+The owner: "The scroll snap works but should be gentler so it doesn't bumrush the reader", and "maybe started slightly faded out so it comes into view and the reader doesn't feel gaslit about the sudden jump … so it increases to 100% while it comes into view".
+
+- **When.** It took hold with the next section still a third of the window away: the last lines of the one before stood there yet, and were pulled out from under one's eyes. Now at 13%, less than the room between two sections: by then those lines have
+  as good as gone.
+- **How fast.** 270 px in 0.27 s; now 170 px in 0.67 s. It goes on at the speed the text already had and only slows down from there (`glides`, gesture.js): no push, and no hesitation first either. A flick of a finger is slowed the same way.
+- **What one sees.** A section comes up at 30% and is all there at its place (`dawns`, sections.js), by where it is and not by the clock, so it holds for a wheel, a finger and the bar. Going back it stays. Who pauses with the next one already well in view gets it in
+  full after two seconds, slowly. **First** that came at once, after 0.9 s: a jump again, only in the light. On paper and with reduced motion everything is simply there.
+- The stops of a scrollytell move the same way (`beats.js`), and it takes the text above it in just as late.
+
+Also merged: a sum with the numbers of one's own ward on What does it take? (the illustration's session).
+
 ### 400. What one sees where a section is caught (2026-12-29)
 
 396 measured that every section is caught; this looked at what is then in view, for 27 of them on five pages at 1185 by 820, twelve with the film running. The heading stands at the same height every time, the one before it is gone, and a short
