@@ -166,6 +166,30 @@ const inWindow = async (name, viewport, phone) => {
     const asked = await page.inputValue('#trv-lookup').catch(() => null);
     if (asked !== 'GDPR') fault('contents', `Back from what was found is not the contents with the question still asked (${asked})`);
   }
+  // A hospital chosen: the list tells what each page says about it, and leads there. From page to page by what stands beside the text: Back is where one was reading, and then the contents as they were.
+  await page.locator(phone ? '.trv-pg__threads button' : '.trv-col__all button', { hasText: 'Melbourne' }).click();
+  const says = page.locator('.trv-pg__story a.says');
+  if ((await says.count()) < 8) fault('contents', `only ${await says.count()} lines about Melbourne in the list`);
+  await says.nth(1).click();
+  await page.waitForTimeout(1500);
+  if (!phone) {
+    const reads = () => page.evaluate(() => { const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll'); const part = [...el.querySelectorAll('.trv-pg__part')].filter((x) => x.getBoundingClientRect().top < 300).pop(); return [document.querySelector('.trv-pg__leaf:not(.goes) h1').textContent, part?.querySelector('h2')?.textContent, Math.round(part?.getBoundingClientRect().top)]; });
+    await page.evaluate(() => { document.querySelector('.trv-pg__scroll').scrollTop += 700; });
+    await page.waitForTimeout(700);
+    const before = await reads();
+    await page.locator('.trv-col a').last().click();
+    await page.waitForTimeout(1800);
+    if ((await reads())[0] === before[0]) fault('Back', 'the column beside the text leads to the same page');
+    await page.goBack();
+    await page.waitForTimeout(2200);
+    const after = await reads();
+    if (after[0] !== before[0] || after[1] !== before[1] || Math.abs(after[2] - before[2]) > 24) fault('Back', `one was at ${before.join(', ')} and comes back at ${after.join(', ')}`);
+  }
+  await page.goBack();
+  await page.waitForTimeout(1200);
+  if ((await says.count()) < 8) fault('Back', 'the contents are not as one left them, with Melbourne chosen');
+  await page.locator('.trv-pg__storyhead button').click({ timeout: 5000 }).catch(() => fault('contents', 'Melbourne cannot be put away at the list'));
+  if (await says.count()) fault('contents', 'Melbourne put away is still in the list');
   const lost = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__tools a')].length);
   if (lost < 25) fault('contents', `only ${lost} things to use`);
   for (const n of [1, 12, 22]) {

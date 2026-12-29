@@ -494,7 +494,7 @@ function To({ page, part, sheet, does, children, ...rest }) {
  * Looking something up: somebody with a question about GDPR doesn't read the story first (wider/find.js goes through all the pages and the sheets as one
  * types; nothing is fetched). What is found leads to that part of its page.
  */
-const kept = { asked: '', top: 0 }; // what was asked in the contents and how far down one was: still so when one comes back from a page
+const kept = { asked: '', top: 0, at: {} }; // what was asked in the contents and how far down one was: still so when one comes back from a page. And of each page, where one was on it (`at`), for the browser's Back
 function Lookup({ does }) {
   const [asked, ask] = useState(kept.asked);
   const setAsked = (words) => { kept.asked = words; ask(words); };
@@ -558,6 +558,9 @@ function Tools({ does }) {
 const LOOKS_UP = { id: 'look-up', name: 'Look something up' };
 const IN_CONTENTS = [{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }];
 function Contents({ does, side, thread }) {
+  // With a hospital or a subject chosen: what is said about it on each page, in place of what the page is about; the rest steps back.
+  const said = (slug) => (thread ? thread.stops.map((stop, n) => ({ ...stop, n })).filter((stop) => stop.page === slug) : []);
+  const quiet = (...slugs) => thread && !slugs.some((slug) => said(slug).length);
   return (
     <article className="trv-pg__contents">
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
@@ -565,10 +568,10 @@ function Contents({ does, side, thread }) {
       <Section kind="lookup"><Lookup does={does} /></Section>
       {side ? null : <Threads along={thread} pictureOf={pictureOf} onFollow={does.onFollow} onGo={does.onAlong} />}
       <Outline outline={IN_CONTENTS} />
-      <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures</h2>
+      <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures{thread ? <button type="button" onClick={() => does.onFollow(null)} title="All pages again">{thread.name}</button> : null}</h2>
       <ol className="trv-pg__story">
         {CONTENTS.map(({ s, pages }) => (
-          <li key={s} id={`place-${STORY[s].id}`} className={pages.length > 4 ? 'many' : undefined}>
+          <li key={s} id={`place-${STORY[s].id}`} className={[pages.length > 4 && 'many', quiet(...pages) && 'quiet'].filter(Boolean).join(' ') || undefined}>
             <button type="button" className="trv-pg__beat" onClick={() => does.onShut({ s })} title="To this place in the film">
               {/* The place as the film shows it (scripts/travelling-stills.mjs): the contents is the story, in pictures. */}
               <img src={media(`travelling/places/${STORY[s].id}.webp`)} alt="" loading="lazy" width="640" height="412" />
@@ -577,7 +580,10 @@ function Contents({ does, side, thread }) {
             </button>
             <ul>
               {pages.map((slug) => (
-                <li key={slug}><Go to={`/questions/${slug}`} does={does}><b>{PLACES[slug].title}</b><span>{leads(PLACES[slug].text)}</span></Go></li>
+                <li key={slug} className={quiet(slug) ? 'quiet' : undefined}>
+                  <Go to={`/questions/${slug}`} does={does}><b>{PLACES[slug].title}</b>{said(slug).length ? null : <span>{leads(PLACES[slug].text)}</span>}</Go>
+                  {said(slug).map((stop) => <Stop key={stop.part} className="says" stop={stop} onGo={() => does.onAlong(thread, stop.n, 1)}>{stop.says}</Stop>)}
+                </li>
               ))}
             </ul>
           </li>
@@ -637,6 +643,12 @@ function onward(el) {
   return () => on.forEach(([name, f]) => el.removeEventListener(name, f));
 }
 
+/** Brings a part where it has to stand: under the bar, or as far `below` the top as it was. */
+function stands(el, { to, below }) {
+  if (below === undefined) bring(to);
+  else el.scrollTop += to.closest('.trv-pg__part').getBoundingClientRect().top - el.getBoundingClientRect().top - below;
+}
+
 /** One text, with its own scroll. Where there is more of it, above or below, it fades away there. `goes`: it is on its way out, to that side. */
 function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }) {
   const ref = useRef(null);
@@ -661,18 +673,21 @@ function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }
     // (A quote or a drawing between two of them has no name: it goes with what is above it. Near the end of the page that line goes down to its foot, or the last ones would never have their turn.)
     const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"])')];
     const line = top + Math.max(el.clientHeight * READS, el.clientHeight - (el.scrollHeight - el.clientHeight - el.scrollTop));
-    const at = settles.current ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < line).pop();
+    const at = settles.current?.below === undefined && settles.current ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < line).pop();
     const nr = Number(at?.querySelector('[id^="part-"]')?.id.slice(5) ?? NaN);
+    const near = parts.filter((part) => part.getBoundingClientRect().top < top + 80).pop();
+    kept.at[slug] = near ? { id: near.querySelector('[id^="part-"]').id, below: near.getBoundingClientRect().top - top } : { top: el.scrollTop };
     const said = Number.isNaN(nr) ? null : MORE[slug].slice(0, nr + 1).map((part) => part.name).filter(Boolean).pop(); // (what has no name belongs to what is above it)
     does.onReads(said ?? null);
   };
   useLayoutEffect(() => {
     if (goes) return;
     const el = ref.current;
-    const to = anchor ? el.querySelector(`#${anchor}`) : null;
-    settles.current = to && { to, until: performance.now() + SETTLES };
-    if (to) bring(to);
-    else el.scrollTo({ top: isContents ? kept.top : 0 }); // (the contents: where one was in it)
+    const was = (anchor === 'back' && kept.at[slug]) || {}; // (with the browser's Back: as far from the top as it was)
+    const to = anchor ? el.querySelector(`#${was.id ?? anchor}`) : null;
+    settles.current = to && { to, below: was.below, until: performance.now() + SETTLES };
+    if (to) stands(el, settles.current);
+    else el.scrollTo({ top: isContents ? kept.top : was.top ?? 0 }); // (the contents: where one was in it)
     looks();
   }, [anchor]);
   // (It gets longer and shorter by itself: pictures that come, what is looked up, what opens.)
@@ -681,7 +696,7 @@ function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }
     const el = ref.current;
     const mine = () => { settles.current = null; };
     const sees = new ResizeObserver(() => {
-      if (settles.current && performance.now() < settles.current.until) bring(settles.current.to);
+      if (settles.current && performance.now() < settles.current.until) stands(el, settles.current);
       looks();
     });
     sees.observe(el);
@@ -829,7 +844,7 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
  */
 export default function Page({ slug, anchor: to, way, band, side, foot, said, is, does, leads }) {
   const isContents = slug === CONTENTS_PAGE;
-  const anchor = to?.thread ? 'thread' : to?.part ? anchorOf(slug, to.part) : to; // (by its name: who sends one there need not know how many come before it)
+  const anchor = to?.back ? 'back' : to?.thread ? 'thread' : to?.part ? anchorOf(slug, to.part) : to; // (by its name: who sends one there need not know how many come before it)
   const brings = (id) => {
     const el = paperRef.current.querySelector(`.trv-pg__leaf:not(.goes) #${id}`);
     if (el) bring(el, calm() ? 'auto' : 'smooth');

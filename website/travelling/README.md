@@ -292,7 +292,9 @@ pages. It has its own small stylesheet because those pages don't load
 ## The browser's Back
 
 From a question to the wall of eight, from there to where the visitor was in the story, and from there off the site (`backs.js`). Moving from
-slide to slide, or between questions and units, only changes the address and adds nothing to the history.
+slide to slide, or between questions and units, only changes the address and adds nothing to the history. Nor does walking on through the pages
+under the film. A page one asks for (a link in the text, the column beside it, the contents) does: Back is the page before, where one was reading
+it (`kept.at`, Page.jsx).
 
 ## Stepping back
 

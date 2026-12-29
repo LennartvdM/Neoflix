@@ -7,7 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). A phone has them in the contents and under a section (369). What is offered goes by what sections say (370). Next: the old hand-made tags in `scripts/travelling-threads.mjs`.
+- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). A phone has them in the contents and under a section (369). What is offered goes by what sections say (370). The list in the contents answers to the one chosen, and Back leads along the way one came (375).
 
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
@@ -578,6 +578,16 @@ The owner, with a picture of the thought: "We have to rethink that dirty black o
 slightly thicker but intruding on the asset itself will solve some of it." It does. The line was one pixel wide, where the edge itself is half a pixel of the thing and half of what is behind it, and nearly the ink's own
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
+
+### 375. The story as Melbourne tells it, and a Back that goes back (2026-12-29)
+
+A hospital chosen in the contents lay in the column, and the long list beside it took no notice. Now each page in the list says what it has about that hospital (or subject) and leads straight to it; a page
+without any is one quiet line. First those only faded, pictures and all: a window full of pale pictures with nothing to read. As lines one sees the whole thread nearly at once.
+
+Trying it, Back left the site. The pages counted as one stop in the browser's history, from when one only walked through them in order. With the threads one jumps, so a page one asks for is now a stop of its
+own, and Back returns to where one was reading on the page before, to the pixel. Walking on in the story still adds nothing.
+
+**Kept.** What it taught: a mesh of links needs a Back more than anything else it can offer. `travelling-pages.mjs` tries both now.
 
 ### 374. A strip of text on paper (2026-12-29)
 

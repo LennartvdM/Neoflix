@@ -1378,7 +1378,7 @@ export default function Travelling() {
   stateRef.current = state;
   // A PAGE UNDER THE PLACE (Page.jsx, site.js; the owner, 2026-12-27: "the entire site … flow out of this story, not as this
   // journey"). The film stays, as a band above; the page is an ordinary one, under it. It has its own address (/questions/<slug>; site.js), and one
-  // Back shuts it; going from page to page adds no stops, and the film walks to where each page is at home.
+  // Back shuts it; walking from page to page adds no stops, and the film walks to where each page is at home.
   const [reading, setReading] = useState(() => readAt(window.location));
   const [anchor, setAnchor] = useState(null);
   const [way, setWay] = useState(0); // which way one walked to it: on (1), back (-1), or neither
@@ -1406,14 +1406,13 @@ export default function Travelling() {
     try {
       const url = new URL(location.href);
       toPage(url, slug);
-      // From page to page is one stop (Back leads out of the pages). But out of the contents, where one looks things up, a page is a stop of its own:
-      // Back is the contents again, with what one had asked.
-      const fromContents = !walked && readRef.current === CONTENTS_PAGE && slug !== CONTENTS_PAGE;
-      if (readRef.current && !fromContents) history.replaceState({ ...history.state, read: slug }, '', url);
+      // Walking on through the story (`here` and `walked`) adds no stops. A page one asks for, by a link, along a thread or in the contents, is one of its own: Back is where one was reading.
+      const from = readRef.current;
+      if (from && (from === slug || (here && walked))) history.replaceState({ ...history.state, read: slug }, '', url);
       else {
         const { idx } = history.state || {};
-        if (!fromContents) openedAt.current = whereNow();
-        history.pushState({ ...history.state, idx: idx == null ? idx : idx + 1, key: `trv${Date.now()}`, read: slug, opened: fromContents ? undefined : true }, '', url);
+        if (!from) openedAt.current = whereNow();
+        history.pushState({ ...history.state, idx: idx == null ? idx : idx + 1, key: `trv${Date.now()}`, read: slug, opened: from ? undefined : true }, '', url);
       }
     } catch {
       // A sandboxed frame may refuse; the address is a convenience.
@@ -1480,7 +1479,7 @@ export default function Travelling() {
       const slug = readAt(window.location);
       walkedRef.current = 0;
       setReading(slug);
-      setAnchor(null);
+      setAnchor({ back: true }); // (where one was reading on it: Page.jsx, `kept`)
       setWay(0);
       if (slug && slug !== CONTENTS_PAGE) moveTo(homeOf(slug));
     };
