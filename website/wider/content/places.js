@@ -287,6 +287,7 @@ If you try it in your own field, we’d be interested to hear how it went.`,
 
 /** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */
 export const LINKS = {
+  'Toolbox 9.2': '/toolbox/level-2-in-action/9.-after-the-intervention/9.2-simple-video-editing',
   GDPR: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', 'Hollnagel 2015': 'https://www.england.nhs.uk/signuptosafety/wp-content/uploads/sites/16/2015/10/safety-1-safety-2-whte-papr.pdf',
   Leiden: '/sheets/leiden', Vienna: '/sheets/vienna', Philadelphia: '/sheets/philadelphia', Melbourne: '/sheets/melbourne', units: '/questions/like-ours', FAQ: '/toolbox/welcome/quick-start/faqs', 'Quick-start': '/toolbox/welcome/quick-start',
   'Paper 5': '/publications/driving-research',
@@ -330,6 +331,7 @@ export const LINKS = {
 
 /** What each of `from` is called: what it is, since a number says nothing to a visitor (and the toolbox has none any more, on the Studio's branch). */
 export const NAMES = {
+  'Toolbox 9.2': 'Advice in the old toolbox: simple editing',
   GDPR: 'The European privacy rules, GDPR (2016)', 'Hollnagel 2015': 'From Safety-I to Safety-II, Hollnagel (2015)',
   'Paper 1': 'Review of the literature (2022)', 'Paper 2': 'What staff make of it, interviews (2024)', 'Paper 3': 'Record, reflect and refine (2024)',
   'Paper 4': 'The guideline (2024)', 'Paper 5': 'The vocal cords (2024)', 'Paper 6': 'Leiden and Vienna together (2026)',
