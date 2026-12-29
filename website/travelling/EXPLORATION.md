@@ -590,13 +590,21 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 391. One page told for a phone (2026-12-29)
+
+A try, on "We already debrief", the first page under the story (`phone-pages.js`). Expected: the same facts, told as one would tell a colleague, read lighter than the large window's text cut at its sentences.
+The first version wasn't it: shorter sentences, each with the same white round it, and it droned. What makes it speech is that the pauses differ: sentences that belong together stand 15 px apart, and before the
+next thought there are 58. Every page that is told this way is held against the page itself: the numbers and the links are the same, or the build stops (`phoneFaults`, travelling-check.mjs).
+**Kept as a try**, for one page: the other twenty have the cut text still. It opens with "Keep doing that. A recording doesn't replace it.", which answers the title at once; the large window has that only in its fourth part.
+**For the owner:** does this page read better on the phone than for instance "Being recorded yourself"? Then the others follow, one or two a round.
+**Next:** if it holds, the pages that hang closest to the story first: being-recorded, a-session, how-to-begin.
+
 ### 390. The drawings on a phone (2026-12-29)
 
 I had written that the drawings beside a text come after it on a phone. They weren't there at all: under 520 px `layout.css` leaves them out, from the time a phone was a narrow window. Thirty-six of them, so a
 page there was words from top to bottom. Expected: over its section, small and in the middle, such a drawing is a beat without reading, and one knows what it is about before the heading says it.
 Looked at all 36 at 384 by 520. **Kept**, with one exception: the six that count something ("4 of the 8 that use it") are a riddle before the text, and stand under it. Print and narrow columns on a computer are as they were.
 Merged with it: the illustration session's own answer to the same words of the owner (every larger scene as wide as the text, one at a time, some 70 px before the next). The four units' cards got 36 px between them.
-**Next:** the pages' own prose on a phone, one page as a try, told the way the story is; and whether each page there has a first screen that says what one gets.
 
 ### 389. A scrollytell on a phone, one step to a window (2026-12-29)
 

@@ -7,6 +7,8 @@
 //
 //   node scripts/travelling-check.mjs
 import { MORE } from '../wider/content/more.js';
+import { PLACES } from '../wider/content/places.js';
+import { phoneFaults } from '../travelling/phone-pages.js';
 import { ORDER, PARTS, pageUnder } from '../travelling/site.js';
 import { ABOUT, THREADS } from '../travelling/threads.js';
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
@@ -223,6 +225,9 @@ for (const [page, id] of Object.entries(ABOUT)) {
   if (!ORDER.includes(page)) problems.push(`threads.js, ABOUT: there is no page ${page}`);
   else if (!thread?.stops.some((stop) => stop.page === page)) problems.push(`threads.js, ABOUT: ${page} is about ${id}, which doesn't come by there`);
 }
+
+// A page told for a phone (phone-pages.js) has the numbers and the links of the page itself.
+phoneFaults(PLACES, MORE).forEach((what) => problems.push(`phone-pages.js: ${what}`));
 
 if (problems.length) {
   console.error(`travelling-check: ${problems.length} problem${problems.length === 1 ? '' : 's'} on the map`);

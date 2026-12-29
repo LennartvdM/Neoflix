@@ -30,6 +30,7 @@ import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress, pageUnder } from './site.js';
 import { paced } from './phone.js';
+import { asPhone } from './phone-pages.js';
 import { STAGE } from './world.js';
 import Leads from './Leads.jsx';
 import Column from './Column.jsx';
@@ -79,7 +80,12 @@ function Go({ to, does, children, ...rest }) {
 }
 const Line = ({ text, does }) => cut(text).map((bit) => (bit.to ? <Go key={bit.to + bit.words} to={bit.to} does={does}>{bit.words}</Go> : bit));
 /** (On a phone a thought or two at a time, phone.js.) */
-const Prose = ({ text, does }) => paragraphs(text).flatMap((p) => (STAGE.phone ? paced(p) : p)).map((p) => <p key={p}><Line text={p} does={does} /></p>);
+// (`pauses`: the words have their own, phone-pages.js: a new line is a short one.)
+const Prose = ({ text, does }) => {
+  const pauses = STAGE.phone && /\S\n\S/.test(text);
+  const all = paragraphs(text).flatMap((p) => (pauses ? p.split('\n').map((bit, n) => ({ bit, goes: n > 0 })) : (STAGE.phone ? paced(p) : [p]).map((bit) => ({ bit }))));
+  return all.map(({ bit, goes }) => <p key={bit} className={pauses ? (goes ? 'goes-on' : 'begins') : undefined}><Line text={bit} does={does} /></p>);
+};
 
 /**
  * On the page of one of the eight a unit's name brings that unit on in the film, above or beside the text, and one reads on where one was. (It
@@ -279,7 +285,7 @@ function Part({ part, id, does, count }) {
     return (
       <section className={`trv-pg__steps${part.steps.every((step) => step.draw) ? ' panels' : ''}`}>
         {head}
-        <ol start={count + 1}>{part.steps.map((step, n) => <li key={step.title}>{step.draw ? <Drawing draw={step.draw} /> : null}<i aria-hidden="true">{count + n + 1}</i><b>{step.title}</b>{step.text ? <span><Line text={step.text} does={does} /></span> : null}</li>)}</ol>
+        <ol start={count + 1}>{part.steps.map((step, n) => <li key={step.title}>{step.draw ? <Drawing draw={step.draw} /> : null}<i aria-hidden="true">{count + n + 1}</i><b>{step.title}</b>{step.text ? <span>{STAGE.phone ? paragraphs(step.text).flatMap((p) => paced(p)).map((p) => <span key={p}><Line text={p} does={does} /></span>) : <Line text={step.text} does={does} />}</span> : null}</li>)}</ol>
         {foot}
       </section>
     );
@@ -448,8 +454,8 @@ function On({ slug, thread, does }) {
 const last = (slug) => (MORE[slug] || []).map((part) => part.name).filter((name) => name && through(slug, name).length).pop();
 
 function Place({ slug, does, on, along, thread, side }) {
-  const { title, text, open, from, sheets, moments } = PLACES[slug];
-  const more = MORE[slug];
+  const { title, open, from, sheets, moments } = PLACES[slug];
+  const { text, more } = useMemo(() => { const own = { text: PLACES[slug].text, more: MORE[slug] }; return STAGE.phone ? asPhone(slug, own) : own; }, [slug]);
   const home = homeOf(slug);
   // The threads through this page (threads.js), and the one that is being followed: over the section one came for, else over the first of its stops here.
   const strand = along?.n != null && !side && threadOf(along.id);

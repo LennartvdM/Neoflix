@@ -146,7 +146,8 @@ working in; they're short, and GitHub renders them when browsing too.
   and `travelling-sweep.mjs phone` checks it. It has its own words and pace
   there (`travelling/phone.js`; the owner, 2026-12-29: "it needs more space
   and beats, spacing it out"): one thought at a time, a swipe for the next.
-  A change to a sentence of the story goes in `places.js` and in `phone.js`.** For the rest:
+  A change to a sentence of the story goes in `places.js` and in `phone.js`; a page that
+  stands in `travelling/phone-pages.js` has its own words there too, held against the page by the build.** For the rest:
   **Mobile is out of scope for design work (owner's decision, 2026-11).**
   The phone trees stay as they are; new work is designed for desktop only
   and isn't adapted, checked or screenshotted for phones. Only keep phones
