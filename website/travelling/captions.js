@@ -176,11 +176,6 @@ export const ARRANGED = { story: Object.keys(STORY), questions: Object.keys(ANSW
 export const roomFor = (story) => (story ? { top: 70, foot: STAGE.h - 30 } : { top: VIEW.top, foot: VIEW.bottom - 8 });
 
 /**
- * While a page is open the film stands above it as a band, or beside it as a column (the owner, 2026-12-27: "maybe some scenes need more vertical
- * space and then the text block moves to the side"). These are the ones that are as high as they are wide.
- */
-const COLUMN = ['recorded', 'onfilm', 'together', 'packet'];
-/**
  * What there is to see in a scene, for the small film: [left, top, right, foot] in units of the room, from the middle of its picture (a whole one is
  * 8.7 by 5.6). The owner, 2026-12-28: "The small story needs to aim the camera better so it's better in frame … mainly the vertical positioning that's off,
  * and indeed it varies per scene". So it is aimed at the people and the things, and not at the middle of the room: that is mostly floor and wall.
@@ -212,35 +207,39 @@ export const AIM = {
   shown: [[-2.9, -1.5, 3.8, 1.8], [-1.9, -2, 3, 2.6], [-3.5, -1.1, 2.9, 1.7], [-3.3, -1.8, 2.8, 2.4]],
   changed: [[-3.7, -1.8, 3.9, 1.9], [-3.3, -1.4, 3.3, 1.2], [-3.5, -1.8, 3.5, 2], [-4.9, -1.7, 2.9, 2.1]],
 };
-const ASIDE = 300;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const aimOf = (scene, unit) => {
   const aim = AIM[scene] || [-4.3, -2.7, 4.3, 2.7];
   return Array.isArray(aim[0]) ? aim[unit] || aim[0] : aim;
 };
 /**
- * Where the film and the page are in a window of `W` by `H`: `film` { x, y, tall } in px, `band` its height above the page, or `side` its width beside it.
- * A window that lies low (a phone on its side) has only room beside.
+ * Where the film and the page are in a window of `W` by `H`: `film` { x, y, tall } in px; `side` the width of the column beside the text, the same on every page (the owner, 2026-12-28: "you have a clean
+ * slate to build the layout of your dreams"): the film at its top, down to `foot`, and under it where else it is about this (Column.jsx). A narrow window has the film above the page, `band` high; a window that
+ * lies low (a phone on its side) has only room for the film beside it.
  * It is small there: the text is what one is reading, and the film says where in the story that is (the owner, 2026-12-27: "the story has to be smaller and its strook
  * has to take up less space, it's mainly cosmetic and a bookmark/index").
- * `yields`: the column beside the text has come up into the strip (Page.jsx, `Loose`), and has the last `ASIDE` px of it.
  */
-export function besidePage(scene, unit, W, H, yields = false) {
+export function besidePage(scene, unit, W, H) {
   const low = H < 480 && W > H * 1.4;
-  const side = low || (COLUMN.includes(scene) && W >= 820) ? Math.round(clamp(W * 0.21, 190, 290)) : 0;
+  const column = !low && W >= 760 && H >= 560;
+  const side = low ? Math.round(clamp(W * 0.21, 190, 290)) : column ? Math.round(clamp(W * 0.27, 224, 340)) : 0;
   const band = side ? 0 : Math.round(clamp(H * 0.21, 124, 190));
-  // What is free there, [left, top, right, foot]: between the words and the marks, or beside the words and the way on (page.css).
+  const foot = column ? COLUMN.top + Math.round(Math.min(side * 0.74, H * 0.27)) : 0;
+  // What is free there, [left, top, right, foot]: between the words and the marks, or under the words (page.css).
   const edge = Math.max(20, W / 2 - 560);
-  const free = side
-    ? [W - side + 8, low ? 96 : 150, W - 8, H - (low ? 72 : 118)]
-    : W > 620 ? [edge + Math.min(W * 0.38, 360) + 8, 10, W - edge - (yields ? ASIDE : 172), band - 11] : [W * 0.47, 9, W - 9, band - 10];
-  const [left, top, right, foot] = aimOf(scene, unit);
-  const one = Math.min((free[2] - free[0]) / (right - left), (free[3] - free[1]) / (foot - top)); // px of a unit of the room
+  const free = column
+    ? [W - side + 12, COLUMN.top, W - 12, foot - 6]
+    : low ? [W - side + 8, 96, W - 8, H - 72]
+      : W > 620 ? [edge + Math.min(W * 0.38, 360) + 8, 10, W - edge - 172, band - 11] : [W * 0.47, 9, W - 9, band - 10];
+  const [left, top, right, floor] = aimOf(scene, unit);
+  const one = Math.min((free[2] - free[0]) / (right - left), (free[3] - free[1]) / (floor - top)); // px of a unit of the room
   // Room to spare beside it: that is mostly on the side of the words. Who comes or waits just outside of what is measured stood in them.
   const spare = free[2] - free[0] - (right - left) * one;
   return {
     side,
     band,
-    film: { x: free[0] + spare * (side ? 0.5 : 0.85) - left * one, y: (free[1] + free[3] - (top + foot) * one) / 2, tall: one * 5.6 },
+    foot,
+    film: { x: free[0] + spare * (side ? 0.5 : 0.85) - left * one, y: (free[1] + free[3] - (top + floor) * one) / 2, tall: one * 5.6 },
   };
 }
+const COLUMN = { top: 112 }; // px: the words over the film

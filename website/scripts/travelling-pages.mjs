@@ -257,7 +257,7 @@ const inWindow = async (name, viewport, phone) => {
   await page.waitForTimeout(1500);
   const took = await page.evaluate(() => window.tookMs ?? null);
   if (took == null || took > 700) fault('walking on', `the next text is there after ${took == null ? 'more than 1500' : Math.round(took)} ms`);
-  // What is on the page stays at hand however far one scrolls: beside the text it comes loose and goes up into the strip, else it is in the bar.
+  // What is on the page stays at hand however far one scrolls: in the bar.
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(`${base}/questions/how-to-begin/`);
   await page.waitForSelector('.trv-film[data-plays]', { state: 'attached', timeout: 60000 }).catch(() => fault('at hand', 'no film'));
@@ -269,16 +269,29 @@ const inWindow = async (name, viewport, phone) => {
     const box = await page.locator('.trv-pg__drops .trv-pg__parts').boundingBox({ timeout: 3000 }).catch(() => null);
     if (!box || box.x < 0 || box.x + box.width > page.viewportSize().width) fault('at hand', `the list of parts stands at ${JSON.stringify(box)}`);
   } else {
-    const where = () => page.evaluate(() => { const at = (x) => document.querySelector(x).getBoundingClientRect(); const [a, bar, film] = [at('.trv-pg__aside.floats'), at('.trv-pg__crumb'), at('.trv-pg__film')]; return { top: Math.round(a.top), foot: Math.round(a.bottom), left: a.left, bar: bar.bottom, off: (film.top + film.bottom) / 2 - at('.trv-pg__band').height / 2, now: document.querySelectorAll('.trv-pg__parts a[aria-current]').length }; });
-    const rests = await where();
-    await scrolls(60);
+    // And the column beside the text goes along with it: other ways on at another section, the whole of a thread at its name, and along that to another page. The wheel over it is the text's.
+    const says = () => page.evaluate(() => [...document.querySelectorAll('.trv-col a')].map((a) => a.textContent).join('|'));
+    const first = await says();
+    if (!first) fault('at hand', 'nothing in the column');
+    const reads = async (name) => {
+      await page.evaluate((x) => { const all = document.querySelector('.trv-pg__scroll'); const h = [...all.querySelectorAll('h2')].find((el) => el.textContent === x); all.scrollTop += h.getBoundingClientRect().top - 140; }, name);
+      if (!(await page.waitForFunction((x) => document.querySelector('.trv-pg__drops button').textContent === x, name, { timeout: 5000 }).catch(() => null))) fault('at hand', `at “${name}” the bar says “${await page.textContent('.trv-pg__drops button')}”`);
+    };
+    await reads('What holds other units back');
+    if ((await says()) === first) fault('at hand', 'the column doesn’t go along with the text');
+    const over = await page.locator('.trv-col').boundingBox();
+    const inText = () => page.evaluate(() => document.querySelector('.trv-pg__scroll').scrollTop);
+    const top = await inText();
+    await page.mouse.move(over.x + 60, over.y + 8);
+    await page.mouse.wheel(0, 120);
     await page.waitForTimeout(300);
-    const loose = await where();
-    if (Math.abs(rests.top - loose.top - 60) > 1) fault('at hand', `the column goes ${rests.top - loose.top} px along with 60 px of text`);
-    await scrolls(1800);
-    let there = await where();
-    for (let n = 0; n < 25 && (Math.abs(there.off) > 1.5 || there.foot > there.bar + 24 || there.now !== 1); n++) { await page.waitForTimeout(200); there = await where(); } // (a busy machine is slow with it)
-    if (Math.abs(there.off) > 1.5 || there.foot > there.bar + 24 || there.now !== 1) fault('at hand', `the column doesn't stay in the strip: ${JSON.stringify(there)}`);
+    if ((await inText()) <= top) fault('at hand', 'the wheel over the column does nothing');
+    await reads('What holds other units back');
+    await page.click('.trv-col__near section > button');
+    const now = await page.locator('.trv-col__whole a[aria-current]').count();
+    if (now !== 1) fault('at hand', `along a thread ${now} of its places are where one is`);
+    await page.click('.trv-col__whole li:has([aria-current]) + li a');
+    if (!(await page.waitForFunction(() => document.querySelector('.trv-pg__leaf:not(.goes) h1').textContent !== 'How do we start?' && document.querySelectorAll('.trv-col__whole a[aria-current]').length === 1, null, { timeout: 8000 }).catch(() => null))) fault('at hand', 'the next place of a thread doesn’t open');
   }
   errors.forEach((e) => fault('an error', e.slice(0, 200)));
   await context.close();

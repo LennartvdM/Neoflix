@@ -100,5 +100,4 @@
 .trv-pg__sheet-of-paper { container: paper / inline-size; }
 .trv-pg__crumb > :is(a, span, button) { flex: none; white-space: nowrap; }
 .trv-pg__crumb > b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@container paper (max-width: 800px) { .trv-pg__crumb:has(.trv-pg__drops) > button:not(.trv-pg__film), .trv-pg__crumb:has(.trv-pg__drops) > button + span { display: none; } }
 @media print { .trv-pg__sheet-of-paper { container: none; } }

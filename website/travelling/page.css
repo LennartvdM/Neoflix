@@ -112,13 +112,9 @@
 .trv-pg__crumb { pointer-events: none; }
 .trv-pg__crumb > * { pointer-events: auto; }
 .trv-pg__band em { transition: opacity 0.3s; }
-.trv-pg[data-docks] .trv-pg__band em { opacity: 0; }
 .trv-pg .trv-pg__film { flex: none; border: 0; padding: 9px 14px; border-radius: 999px; background: var(--night); color: #fff; font: 600 14px/1.4 var(--text); }
 .trv-pg .trv-pg__film:hover { background: var(--brand); color: #fff; text-decoration: none; }
 .trv-pg__crumb > .trv-pg__film { margin-left: auto; animation: trv-pg-said 0.3s backwards; }
-/* Where it is the head of what comes loose (Page.jsx, `Loose`), and rests against the top of the window with it. */
-.trv-pg__aside.floats > .trv-pg__film { position: relative; display: block; width: 100%; margin-bottom: 26px; }
-.trv-pg.struts .trv-pg__crumb > b { margin-right: 288px; }
 
 .trv-pg__read, .trv-pg__contents { max-width: calc(1120px + 2 * var(--edge)); margin: 0 auto; padding: clamp(24px, 4vw, 56px) var(--edge) 56px; }
 .trv-pg h1 { font: 500 clamp(34px, 5.4cqi, 60px)/1.04 var(--display); letter-spacing: -0.02em; color: var(--brand); text-wrap: balance; margin-bottom: clamp(22px, 3.4vw, 40px); }
@@ -145,23 +141,12 @@
 .trv-pg__answer p { line-height: 1.7; }
 .trv-pg__answer p + p { margin-top: 1.2em; }
 .trv-pg__aside { align-self: start; font-size: 15px; line-height: 1.5; }
-/* It comes loose (Page.jsx, `Loose`): a sheet of its own, that goes up with the text and stays in the strip of film. */
-.trv-pg__gap { align-self: start; }
-.trv-pg__aside.floats { position: absolute; top: 0; z-index: 4; padding: 0 12px; }
-.trv-pg__aside.floats::before { content: ''; position: absolute; inset: calc(var(--head, 24px) * -1) -16px -20px; border-radius: 18px; background: #fbfcff; box-shadow: 0 10px 30px rgba(20, 20, 90, 0.16); opacity: 0; transition: opacity 0.3s; }
-.trv-pg__aside.floats.loose::before { opacity: 1; }
-.trv-pg__aside.floats > div { position: relative; margin: 0 -10px; padding: 0 10px; overflow: hidden; transition: height 0.12s; }
-.trv-pg__aside.floats > div > div { transition: transform 0.25s; }
-.trv-pg__aside.floats:hover > div { transition: height 0.28s cubic-bezier(0.3, 0.9, 0.3, 1); }
-.trv-pg__aside.floats.folded > div { -webkit-mask: linear-gradient(#000 calc(100% - 30px), transparent); mask: linear-gradient(#000 calc(100% - 30px), transparent); }
-.trv-pg__aside.floats.folded.on > div { -webkit-mask: linear-gradient(transparent, #000 26px calc(100% - 30px), transparent); mask: linear-gradient(transparent, #000 26px calc(100% - 30px), transparent); }
 .trv-pg__parts ol { display: grid; gap: 1px; margin: 0 -10px; }
 .trv-pg__parts a { display: block; padding: 4px 10px 5px; border-radius: 9px; font-size: 14px; line-height: 1.35; text-decoration: none; color: var(--accent); }
 .trv-pg__parts a:hover { background: rgba(79, 99, 220, 0.1); }
 .trv-pg__parts a[aria-current] { background: var(--brand); color: #fff; }
 .trv-pg__parts a span { display: none; }
 .trv-pg__aside .trv-pg__parts li + li { margin: 0; }
-.trv-pg__aside.floats .trv-pg__parts a { padding: 5px 10px 6px; }
 /* And the same in the bar, for where there is no such column. */
 .trv-pg__drops { margin-left: auto; flex: none; }
 .trv-pg__drops > button { border: 0; padding: 8px 13px 9px; border-radius: 999px; background: #fff; color: var(--brand); font-weight: 600; font-size: 14px; }
@@ -172,14 +157,6 @@
 .trv-pg__drops + .trv-pg__film { margin-left: 0 !important; }
 .trv-pg__aside h2 { font: 600 14px/1.3 var(--text); letter-spacing: 0; margin: 0 0 6px; }
 .trv-pg__aside div + div > h2 { margin-top: 22px; }
-.trv-pg__notes { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 20px 40px; max-width: var(--measure); margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(49, 46, 129, 0.14); font-size: 15px; line-height: 1.5; }
-.trv-pg__notes h2 { font: 600 14px/1.3 var(--text); letter-spacing: 0; margin: 0 0 6px; }
-.trv-pg__notes li + li { margin-top: 9px; }
-.trv-pg__notes .trv-pg__small { margin-top: 10px !important; }
-.trv-pg__notes details { margin-top: 12px; font-size: 14px; }
-.trv-pg__notes summary { cursor: pointer; font-weight: 600; color: var(--brand); }
-.trv-pg__notes summary i { font-style: normal; font-weight: 500; color: var(--ink-mute); margin-left: 4px; }
-.trv-pg__notes details ul { margin-top: 8px; }
 .trv-pg__aside li + li { margin-top: 6px; }
 .trv-pg__aside .trv-pg__small { margin-top: 12px; }
 .trv-pg__aside details { margin-top: 22px; border-top: 1px solid rgba(28, 28, 110, 0.14); padding-top: 12px; }

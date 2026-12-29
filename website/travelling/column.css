@@ -1,0 +1,69 @@
+/* Beside the text, on every page: the film, and under it where else it is about this (Column.jsx, captions.js `besidePage`). `--foot`: where the film ends. */
+.trv-pg.column .trv-pg__band { container: column / inline-size; }
+.trv-pg.column .trv-pg__band::after { content: ''; position: absolute; inset: calc(var(--foot) - 34px) 0 0; background: linear-gradient(rgba(226, 234, 247, 0), #e3ebf8 46px, #dbe5f5); pointer-events: none; }
+.trv-pg.column .trv-pg__back { height: var(--foot); }
+/* (Until the film is there: the picture of the place. It takes a while on a machine without much of a graphics card.) */
+.trv-pg.column .trv-pg__back img { position: absolute; left: 0; bottom: 6px; width: 100%; height: calc(100% - 100px); object-fit: contain; object-position: 50% 100%; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); transition: opacity 0.6s; }
+.trv:has(.trv-film[data-plays]) .trv-pg__back img { opacity: 0; }
+.trv-pg.column .trv-pg__said { top: 24px; left: 22px; right: 18px; z-index: 1; }
+.trv-pg.column .trv-pg__said b { font-size: clamp(18px, 7.4cqi, 23px); }
+.trv-pg.column .trv-pg__band > .trv-pg__film { position: absolute; z-index: 1; left: 20px; top: calc(var(--foot) + 4px); padding: 8px 14px 9px; }
+.trv-pg.column .trv-pg__band em { z-index: 1; left: 162px; top: calc(var(--foot) + 9px); bottom: auto; padding-inline: 0; background: none; font-weight: 500; color: var(--ink-mute); }
+@container column (max-width: 290px) { .trv-pg.column .trv-pg__band em { display: none; } }
+.trv-pg.column .trv-pg__marks { z-index: 1; left: 17px; right: 8px; bottom: 14px; }
+.trv-pg.column .trv-pg__marks button { height: 20px; }
+
+.trv-col { position: absolute; z-index: 1; inset: calc(var(--foot) + 62px) 0 66px; font: 500 15px/1.3 var(--text); }
+.trv-col nav { height: 100%; animation: trv-col-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@keyframes trv-col-in { from { opacity: 0; transform: translateY(10px); } }
+.trv-col h2 { margin: 0; font: 500 18px/1.2 var(--display); color: var(--brand); }
+
+.trv-col [hidden] { display: none !important; }
+.trv-col a { position: relative; display: block; color: var(--ink); text-decoration: none; }
+.trv-col a b { display: block; font: 500 15px/1.3 var(--text); text-wrap: pretty; }
+.trv-col a > span { display: block; margin-top: 2px; font: 400 13px/1.35 var(--text); color: var(--ink-mute); }
+.trv-col a:hover b { color: var(--accent); }
+.trv-col img { display: block; width: 100%; height: auto; aspect-ratio: 640 / 260; object-fit: cover; object-position: 50% 62%; border-radius: 9px; margin-bottom: 9px; }
+
+/* What is nearest: a few, by the thread they are on. */
+.trv-col__near { padding: 0 18px 0 22px; overflow: hidden; }
+.trv-col__near section { margin-top: 15px; animation: trv-col-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.trv-col__near section > button { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; border: 0; padding: 3px 0 7px; background: none; font: 600 13px/1.2 var(--text); color: var(--teal, #0f766e); text-align: left; }
+.trv-col__near section > button::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: rgba(79, 99, 220, 0.24); }
+.trv-col__near section > button:hover { color: var(--accent); }
+.trv-col__near a { padding: 5px 0 9px; animation: trv-col-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+
+.trv-col__near > p { margin: 14px 0 0; padding-top: 11px; border-top: 2px solid rgba(79, 99, 220, 0.18); font: 400 13px/1.7 var(--text); color: var(--ink-mute); }
+.trv-col__near > p button { margin: 0 12px 0 0; border: 0; padding: 2px 0; background: none; font: 500 14px/1.4 var(--text); color: var(--accent); }
+.trv-col__near > p button:hover { color: var(--brand); }
+
+/* All of one: a line down the column, with a stop for every place. */
+.trv-col__whole { display: flex; flex-direction: column; }
+.trv-col__whole header { display: flex; align-items: baseline; justify-content: space-between; padding: 0 18px 10px 22px; }
+.trv-col__whole header button { border: 0; padding: 4px 0; background: none; font: 500 14px/1.2 var(--text); color: var(--accent); }
+.trv-col__whole ol { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 14px 20px 22px; scrollbar-width: none; -webkit-mask: linear-gradient(transparent, #000 12px calc(100% - 34px), transparent); mask: linear-gradient(transparent, #000 12px calc(100% - 34px), transparent); }
+.trv-col__whole li { display: flow-root; position: relative; padding-left: 20px; }
+.trv-col__whole li::before { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: rgba(79, 99, 220, 0.32); }
+.trv-col__whole li:first-child::before { top: 18px; } .trv-col__whole li:last-child::before { bottom: auto; height: 18px; }
+.trv-col__whole li::after { content: ''; position: absolute; left: 0; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: #e3ebf8; box-shadow: inset 0 0 0 2px var(--accent); }
+.trv-col__whole li:has(.is)::after { background: var(--accent); }
+.trv-col__whole a { padding: 8px 10px 10px; border-radius: 12px; }
+.trv-col__whole a.is { margin: 4px 0 6px; padding: 8px 8px 11px; background: #fff; }
+.trv-col__whole a.is :is(b, span) { padding: 0 4px; }
+
+/* In the contents: another way in. */
+.trv-col__all { padding: 0 18px 0 22px; overflow-y: auto; scrollbar-width: none; }
+.trv-col__all section + section { margin-top: 24px; }
+.trv-col__all h2 { margin-bottom: 8px; }
+.trv-col__all button { display: flex; justify-content: space-between; align-items: baseline; width: 100%; border: 0; border-top: 1px solid rgba(49, 46, 129, 0.13); padding: 8px 0 9px; background: none; font: 500 15px/1.3 var(--text); color: var(--accent); text-align: left; }
+.trv-col__all button i { font: 400 13px/1.3 var(--text); color: var(--ink-mute); }
+.trv-col__all button:hover { color: var(--brand); }
+
+/* What is on the page is one line in the bar: the section one is in. */
+.trv-pg.column .trv-pg__crumb > b, .trv-pg.column .trv-pg__crumb:has(.trv-pg__drops) > button + span { display: none; }
+.trv-pg.column .trv-pg__drops { flex: 0 1 auto; min-width: 0; }
+.trv-pg.column .trv-pg__drops > button { display: flex; align-items: center; max-width: 100%; }
+.trv-pg.column .trv-pg__drops > button::after { flex: none; }
+.trv-pg__drops > button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media print { .trv-col { display: none; } }
+@media (prefers-reduced-motion: reduce) { .trv-col :is(nav, section, a) { animation: none; } }

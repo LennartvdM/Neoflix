@@ -68,8 +68,6 @@ const OPENS = { eases: 2.4, by: 8, to: 0.52, grows: 1.32 };
  * has a weight and hangs in a spring: `stiff` (rad/s), and `rests`: under 1 it goes a little too far first (0.55: an eighth).
  */
 export const LEAN = { near: 1.05, side: 0.045, most: 2.2, stiff: 9, rests: 0.55 };
-/** Something comes to stand in the strip beside the scene, and the scene makes way (`yields`): the whole of it, so it is heavier, and goes a sixth too far first. */
-const YIELDS = { stiff: 5.5, rests: 0.5 };
 /** `it` { at, goes } on its way to `to` in that spring, `dt` seconds on. In small steps: a slow machine has the same spring. */
 function springs(it, to, dt, { stiff, rests } = LEAN) {
   const many = Math.ceil(dt * 120);
@@ -189,7 +187,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   let hurried = 0; // and how often they were
   const more = [hero, blind.touch, ...blind.ticks]; // what stands in every scene and is in none of them
   const lean = { to: null, k: 0, x: 0, y: 0, in: [0, 1, 2].map(() => ({ at: 0, goes: 0 })) }; // where the pointer is, and how far the picture has leaned
-  const way = { to: 0, at: 0, goes: 0, frame: null }; // how far the picture has made way, and for where
+
   let drew = null;
   let shaded = 9; // how many frames ago the shadows were drawn (`thrift`)
   let filmed = true; // and whether there was a picture in the picture to be drawn in the last one
@@ -255,13 +253,6 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       Object.assign(frame, at);
     },
     /** The pointer is there over the picture: [x, y] in units of the room from its middle, y down; null: nowhere. */
-    /** The picture makes way: `k` (0..1) of the way to where `at` has it ({ x, y, tall }, as in `size`). */
-    yields(k, at) {
-      way.to = at ? k : 0;
-      if (at) way.frame = at;
-    },
-    /** And is still under way. */
-    yielding: () => way.at !== way.to,
     leans(to) {
       lean.to = to ?? null;
     },
@@ -592,11 +583,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       }
       if (t - drew > 0.2) shaded = 9; // (taken up at another moment: with the shadows of that one)
       drew = t;
-      if (way.at !== way.to || way.goes) {
-        springs(way, way.to, dt, YIELDS);
-        if (Math.abs(way.at - way.to) < 0.002 && Math.abs(way.goes) < 0.02) Object.assign(way, { at: way.to, goes: 0 });
-      }
-      const base = way.at && way.frame ? { ...frame, x: mix(frame.x, way.frame.x, way.at), y: mix(frame.y, way.frame.y, way.at), tall: mix(frame.tall, way.frame.tall, way.at) } : frame;
+      const base = frame;
       const seen = { ...base, y: mix(base.y, frame.h * OPENS.to, opens), tall: base.tall * mix(1, OPENS.grows, opens) };
       if (lean.k) {
         // Larger about the pointer: what is under it stays there.

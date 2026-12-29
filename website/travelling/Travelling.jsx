@@ -1702,22 +1702,17 @@ export default function Travelling() {
   const inStage = (at, of, all) => (at - (all - of * shownAt) / 2) / shownAt;
   const framed = ({ film }) => ({ x: Math.round(inStage(film.x, stageW, window.innerWidth)), y: Math.round(inStage(film.y, stageH, window.innerHeight)), tall: Math.round(film.tall / shownAt) });
   const frame = beside ? framed(beside) : picture;
-  // And where it goes when the column beside the text comes up into the strip (`onAside`; stage.js, `yields`).
-  const yielding = beside?.band ? besidePage(scene, onStory ? 0 : u, window.innerWidth, window.innerHeight, true) : null;
-  flightRef.current.yields = yielding && framed(yielding);
-  const onAside = (k) => { flightRef.current.aside = k; };
   // What of the film the page leaves free, in px of the stage: no more is drawn (film/Film.jsx). (30: beside the paper's round corners one sees it as well.)
   flightRef.current.bare = beside && (beside.band || beside.side) ? (() => {
     const { innerWidth: W, innerHeight: H } = window;
     const [x, y] = [inStage(beside.side ? W - beside.side - 30 : 0, stageW, W), inStage(0, stageH, H)];
-    return { x, y, w: inStage(W, stageW, W) - x, h: inStage(beside.side ? H : beside.band + 30, stageH, H) - y };
+    return { x, y, w: inStage(W, stageW, W) - x, h: inStage(beside.foot ? beside.foot + 40 : beside.side ? H : beside.band + 30, stageH, H) - y };
   })() : null;
   const besideRef = useRef(null);
-  besideRef.current = { film: beside?.film, yielding: yielding?.film };
+  besideRef.current = { film: beside?.film };
   /** Where the pointer is over the film there, in units of the room from its middle: the picture leans in (stage.js, `leans`). */
   const onLean = (px, py) => {
-    const { film, yielding: aside } = besideRef.current;
-    const at = flightRef.current.aside > 0.5 && aside ? aside : film;
+    const { film: at } = besideRef.current;
     flightRef.current.lean = px == null || !at ? null : [((px - at.x) * 5.6) / at.tall, ((py - at.y) * 5.6) / at.tall];
   };
   // Where the pointer is on the film, wherever that is: over the words or a button it is on those. Who is there notices (film/notice.js); and what
@@ -1920,7 +1915,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onUnit: moveTo, onAside, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow }} leads={filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null} />
+          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} foot={beside?.foot ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onUnit: moveTo, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow }} leads={filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null} />
         </Suspense>
       ) : null}
     </div>

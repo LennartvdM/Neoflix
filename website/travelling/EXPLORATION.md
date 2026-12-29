@@ -7,7 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): two can be tried (366). Wait for what the owner says of it before there are more; then the contents by thread, and the end of a page that knows which thread one is on.
+- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all eleven are there, in the column beside the text (367). Next: the end of a page that knows which thread one is on; the phone, which only has them under a section.
 
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
@@ -578,6 +578,18 @@ The owner, with a picture of the thought: "We have to rethink that dirty black o
 slightly thicker but intruding on the asset itself will solve some of it." It does. The line was one pixel wide, where the edge itself is half a pixel of the thing and half of what is behind it, and nearly the ink's own
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
+
+### 367. The column knows what one is reading (2026-12-28)
+
+**The owner:** "The side bar is also up for grabs ... you have a clean slate to build the layout of your dreams"; "right now the side bar is an index of the page, but that valuable real estate can be used
+for more pressing matters"; "Yes, dynamic context sensitive interfaces".
+
+**Built:** one column on every page, the film at its top and under it the ways on that belong to the section one is reading (THREADS.md). Eleven threads: four hospitals, seven subjects.
+
+**Learned:** the film lost nothing by it: in the strip it was held by its height, in the column by its width, and at the owner's windows that is about the same size. The nearest section is not the most related one:
+what two sections have in common does better. And for the first seconds, or for much longer on a slow machine, there was an empty gap where the film was to come: the place's still stands there now.
+
+**Gone:** the strip above the text on a wide window, the list that came loose, and the scene that made way for it.
 
 ### 366. A thread one can follow (2026-12-28)
 

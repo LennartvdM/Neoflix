@@ -119,8 +119,9 @@ working in; they're short, and GitHub renders them when browsing too.
 - **One site, out of the story** → `website/ONE-SITE.md` (the owner, 2026-12-27: "the entire site … flow out of this
   story, not as this journey … the same story … finally it merges seamlessly into the toolbox but we may need a new toolbox
   as well"). Every place of the story has a page under it at `/questions/<slug>` (`travelling/Page.jsx`, the order in
-  `travelling/site.js`): the film stays in the window, above the text or beside it (`COLUMN`,
-  `travelling/captions.js`), and the text scrolls by itself; the wheel over the film walks on in the story and the text goes along at once. "On this page" comes loose from beside the text and stays in the strip of film. What is to use
+  `travelling/site.js`): beside the text there is one column, on every page: the film at its top, always in the window, and under it where else on the site it is
+  about what one is reading (`travelling/Column.jsx`, `threads.js`, `THREADS.md`; the owner, 2026-12-28: "dynamic context sensitive interfaces"). It goes along with the text; a hospital or a subject can be followed from page to page.
+  A phone has the film above the text. The text scrolls by itself; the wheel over the film walks on in the story and the text goes along at once. What is on the page is one line in the bar. What is to use
   stands whole on the page. What a page says is `wider/content/places.js`; its substance (tables, steps, numbers with their source,
   passages, real clips, small living drawings) is `wider/content/more.js`, one name per part. **The new toolbox is the
   contents** (`/questions`): a field to look something up (`wider/find.js`), the story in pictures

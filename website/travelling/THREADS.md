@@ -22,13 +22,21 @@ same time our information is poorly categorised. So the substance is okay but th
 
 Leiden is nearly everywhere, so as a thread it says little: it is the ground the others stand out against. The other three and the subjects tell more.
 
-## What there is to try (2026-12-28)
+## How it works now (2026-12-28)
 
-`threads.js` (Melbourne, eleven stops; Feeling safe, nine; they cross twice) and `Thread.jsx`. Under a section on a thread stands its name, with what comes before and after it. Pressed, the whole thread
-lies over the section from edge to edge. Going on along it, the page changes under it and the thread stays where it is; the marks over the page light up where it comes; and the film goes to that hospital's floor.
-The line at a stop is out of that section and nowhere else.
+The owner, after the first two threads: "you have a clean slate to build the layout of your dreams"; "right now the side bar is an index of the page, but that valuable real estate can be used for more
+pressing matters"; "dynamic context sensitive interfaces".
 
-Different from the sketch: the neighbours are cards in a strip and don't stand at both sides of the section. For that a section would have to get narrower the moment one follows a thread, and at the
-owner's window there is no room for it.
+- **One column beside the text, on every page** (`Column.jsx`, `captions.js` `besidePage`). The film at its top; under it "More about this": two to four sections on other pages about what one is reading
+  now. It goes along with the text. Before there were two layouts (a strip above, or a column) and a list of the page's own parts that came loose; both are gone.
+- **What comes first** (`elsewhere`, `threads.js`): the sections that have the most threads in common with this one, then the nearest. By the nearest alone, "Who comes, and how often" led to Vienna's
+  password. Where the hospitals are compared, the rows are about the subject and the hospitals are names under them.
+- **A thread's name opens all of it**, down the column, with where one is. Go along it and the page changes, the column stays, and the film goes to that hospital's floor. The marks light up where it comes.
+- **The contents have all eleven there**: by hospital, or by subject.
+- **What is on the page** is one line in the bar: the section one is in, with the others under it.
+- On a phone there is no column: there a thread stands under the section (`Thread.jsx`).
 
-Open, for the owner: whether this is how it should feel; the names and the number of the subjects; whether Leiden is a thread at all; whether the contents should be entered by thread as well.
+For a CMS: a section has its hospitals and its subjects as fields, and per thread a line of its own if its name doesn't say it. All else follows from that; nobody makes a link by hand.
+`scripts/travelling-check.mjs` fails when a stop is a section that isn't there.
+
+Open, for the owner: the names and the number of the subjects (seven, a draft; "On your own ward" was a heading on five pages already); whether the threads should have a colour or a drawing of their own.

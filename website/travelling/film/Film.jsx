@@ -344,7 +344,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       if (perf?.busy) return void (last = lasted = 0);
       // Beside a page somebody is reading, once everybody is where they were going and nobody points at them: fewer pictures a second will do. It keeps a phone cool.
       const { bare, lean, point } = flightRef.current;
-      const quiet = !!bare && !lean && !point && !stageRef.current.yielding() && !(flightRef.current.aside > 0 && flightRef.current.aside < 1) && now - bareRef.current.since > LIES && !glideRef.current && stageRef.current.arrived(timeRef.current);
+      const quiet = !!bare && !lean && !point && now - bareRef.current.since > LIES && !glideRef.current && stageRef.current.arrived(timeRef.current);
       if (quiet && last && now - last < 1000 / (isLight() ? QUIET.light : QUIET.else) - 6) return;
       // Time runs on by what was really there to see: not while the tab was away.
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
@@ -370,7 +370,6 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         stageRef.current.shadows(gives.shadows);
       }
       if (glideRef.current) stageRef.current.look(placedRef.current());
-      stageRef.current.yields(flightRef.current.aside || 0, flightRef.current.yields);
       stageRef.current.leans(flightRef.current.lean);
       stageRef.current.points(flightRef.current.point);
       if (!perf) return void stageRef.current.draw(timeRef.current);

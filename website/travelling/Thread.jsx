@@ -9,7 +9,7 @@ import { PLACES } from '../wider/content/places.js';
 import { pageAddress } from './site.js';
 
 /** A way to a stop: an ordinary address too, for a new tab. */
-function Stop({ stop, onGo, children, ...rest }) {
+export function Stop({ stop, onGo, children, ...rest }) {
   const onClick = (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
