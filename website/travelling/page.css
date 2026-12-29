@@ -20,6 +20,8 @@
 .trv-pg :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
 .trv-pg :where(ul, ol) { list-style: none; }
 .trv-pg a { color: var(--accent); text-underline-offset: 3px; }
+.trv-pg__main :is(p, dd) a:not([class]), .trv-pg__answer a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); } /* (in running text a link isn't told by its colour alone) */
+.trv-pg__main :is(p, dd) a:not([class]):hover, .trv-pg__answer a:not([class]):hover { text-decoration-color: currentColor; }
 .trv-pg :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .trv-pg h1:focus { outline: none; }
 .trv-pg button { font: inherit; color: inherit; cursor: pointer; }
@@ -606,3 +608,10 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg[data-prints] .trv-pg__printed { margin-bottom: 8px; }
 }
 @media print { .trv-pg__units .trv-pg__unit[aria-pressed='true'] { background: none; color: var(--teal); } } /* (the one that is on in the film is white on dark: on paper there is no film) */
+
+/* High contrast (Windows): the machine takes the paper and the edges away, and then the film lay behind the words and a button was only a word. */
+@media (forced-colors: active) {
+  .trv-pg__sheet-of-paper { background: Canvas; border-right: 1px solid CanvasText; }
+  .trv-pg :is(.trv-pg__film, .trv-pg__drops > button, .trv-pg__here a, .trv-pg__all) { border: 2px solid ButtonText; }
+  .trv-pg__leaf, .trv-pg__scroll { mask-image: none; -webkit-mask-image: none; }
+}

@@ -590,6 +590,12 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 406. For whoever sees less, or nothing (2026-12-29)
+
+The owner had the illustration session start on "alt text and accesibility features"; what is the page's own part of it is here. In high contrast the paper was see-through and the film lay behind the words: it is opaque now, and buttons have an edge. At 200%
+(a window of 640 by 400) the picture of a scrollytell stayed and left three lines to read: in a window that low every stop has its own picture beside it, as on paper (`LOW`, Walk.jsx). The words that point in a scrollytell are no longer "buttons" to a screen reader: several in
+every paragraph, and none did anything one could notice. Links in running text have a thin line under them: they were told by colour alone. And "the one in green" (the-room) is gone.
+
 ### 405. The first step waits for the film (2026-12-29)
 
 The owner: "The opening slide also needs scroll protection initially to avoid having the user scroll into next slides while the entire side is still loading the initial slide serves as a pacifier so they don't notice they're being stalled". Whoever scrolled at

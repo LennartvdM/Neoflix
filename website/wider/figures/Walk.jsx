@@ -64,6 +64,7 @@ function usePaper() {
   return paper;
 }
 
+const LOW = 520; // px: a window this low (one enlarged to 200%, a phone on its side) has no room for a picture that stays and words that go by: then every stop has its own, as on paper
 const HORIZON = 244; // where the floor begins in a drawing 560 wide (props.jsx, `Room`)
 // What there is to see at each stop of a picture, once measured.
 const SEEN = new Map();
@@ -75,7 +76,8 @@ export default function Walk({ stops, line, Picture }) {
   const [own, setOwn] = useState(null); // what the reader points at
   const [seen, setSeen] = useState(false);
   const lit = own || led;
-  const paper = usePaper(); // then every stop has the picture beside it, as it is there
+  const [low, setLow] = useState(false);
+  const paper = usePaper() || low; // then every stop has the picture beside it, as it is there
   const [first, setFirst] = useState(false); // on which side the picture begins: left? (Page.jsx, `LEFT`)
   const [turns, setTurns] = useState(false); // it is on its way to the other
   const now = useRef(0);
@@ -94,6 +96,7 @@ export default function Walk({ stops, line, Picture }) {
   /** Where each stop comes to rest, in px of the text. */
   const rests = () => {
     const el = ref.current;
+    if (el.dataset.lies === 'each') return [];
     const root = el.closest('.trv-pg__scroll');
     const [top, room] = [root.getBoundingClientRect().top - root.scrollTop, root.clientHeight];
     const name = el.closest('.nfg-part')?.querySelector('h2');
@@ -115,6 +118,7 @@ export default function Walk({ stops, line, Picture }) {
   /** Another window, or something above it that took another height: the same stop. The place on the page moved then and not the reader, who would find another text there. */
   const stays = () => {
     const el = ref.current;
+    if (el.dataset.lies === 'each') return false;
     const root = el.closest('.trv-pg__scroll');
     const where = [el.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop, root.clientHeight, el.clientWidth, el.dataset.lies === 'flow' ? 0 : el.offsetHeight].map(Math.round).join();
     if (where === moved.current.where) return false;
@@ -144,7 +148,9 @@ export default function Walk({ stops, line, Picture }) {
         const fit = above ? above >= 0.34 * wide : text + 2 * OVER <= fits;
         if (fit) { it = { lies: el.dataset.lies, wide, high: Math.min(high, fits), above, room }; break; }
       }
-      if (!it) { el.dataset.lies = 'flow'; delete el.dataset.small; }
+      const each = !it && window.innerHeight < LOW;
+      if (!it) { el.dataset.lies = each ? 'each' : 'flow'; delete el.dataset.small; }
+      setLow(each);
       const px = (name, v) => el.style.setProperty(name, `${Math.round(v)}px`);
       if (!it) px('--room', room - el.querySelector('.nfg-walk__picture').offsetHeight);
       if (it) {
@@ -200,10 +206,10 @@ export default function Walk({ stops, line, Picture }) {
       if (moved.current.going || stays()) return;
       const them = rests();
       const [y, room] = [root.scrollTop, root.clientHeight];
-      moved.current.within = y > them[0].y - 60 && y < them[them.length - 1].y + them[them.length - 1].long + 60;
-      if (y > them[0].y - 0.4 * room) setSeen(true);
+      moved.current.within = them.length > 0 && y > them[0].y - 60 && y < them[them.length - 1].y + them[them.length - 1].long + 60;
+      if (them.length && y > them[0].y - 0.4 * room) setSeen(true);
       // In a panel the nearest; where the words scroll, the one that has come up to where one reads.
-      const last = el.dataset.lies === 'flow'
+      const last = !them.length || el.dataset.lies === 'flow'
         ? all.findLastIndex((stop) => stop.getBoundingClientRect().top < root.getBoundingClientRect().top + 0.78 * room)
         : them.reduce((best, it, n) => (Math.abs(it.y - y) < Math.abs(them[best].y - y) ? n : best), 0);
       arrives(Math.max(0, last));
@@ -214,7 +220,7 @@ export default function Walk({ stops, line, Picture }) {
     return () => { done(); root.removeEventListener('scroll', looks); };
   }, []);
   /** Somebody goes through the links with the keys: then the words of that stop are there. */
-  const comes = (n) => { if (n === now.current || ref.current.dataset.lies === 'flow') return; ref.current.closest('.trv-pg__scroll').scrollTop = rests()[n].y; arrives(n); };
+  const comes = (n) => { if (n === now.current || ['flow', 'each'].includes(ref.current.dataset.lies)) return; ref.current.closest('.trv-pg__scroll').scrollTop = rests()[n].y; arrives(n); };
   useEffect(() => {
     setOwn(null);
     if (!seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -234,7 +240,7 @@ export default function Walk({ stops, line, Picture }) {
             <h3>{stop.at}</h3>
             {paragraphs(stop.text).flatMap((p) => (STAGE.phone && !paper ? paced(p) : [p])).map((p) => (
               <p key={p}>{bits(p).map((b, k) => (b.is
-                ? <span key={k} role="button" tabIndex={0} className={`nfg-says${n === at && lit === b.is ? ' lit' : ''}`} data-is={b.is} onPointerEnter={() => n === at && setOwn(b.is)} onPointerLeave={() => setOwn(null)} onFocus={() => n === at && setOwn(b.is)} onBlur={() => setOwn(null)} onClick={() => { arrives(n); setOwn(b.is); }}>{b.words}</span>
+                ? <span key={k} className={`nfg-says${n === at && lit === b.is ? ' lit' : ''}`} data-is={b.is} onPointerEnter={() => n === at && setOwn(b.is)} onPointerLeave={() => setOwn(null)} onClick={() => { arrives(n); setOwn(b.is); }}>{b.words}</span>
                 : <React.Fragment key={k}>{line(b)}</React.Fragment>))}</p>
             ))}
           </div>

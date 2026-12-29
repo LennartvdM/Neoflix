@@ -18,8 +18,9 @@ export function Nine({ part }) {
   return (
     <div className="nfg-card nfg-nine">
       <p>{words.map((w) => (about(w) ? <span key={w} className="nfg-says" onPointerEnter={() => setOn(about(w))} onPointerLeave={() => setOn(null)}>{w}</span> : w))}</p>
-      <div>{kinds.map(([kind, n, what]) => <span key={kind} className={on && !on.includes(kind) ? 'dim' : ''}><span aria-hidden="true">{Array.from({ length: n }, (_, k) => <Form key={k} kind={kind} />)}</span><small>{what}</small></span>)}</div>
-      <p className="key">One parent for each hospital.</p>
+      {/* (The sentence above says all of it.) */}
+      <div aria-hidden="true">{kinds.map(([kind, n, what]) => <span key={kind} className={on && !on.includes(kind) ? 'dim' : ''}><span aria-hidden="true">{Array.from({ length: n }, (_, k) => <Form key={k} kind={kind} />)}</span><small>{what}</small></span>)}</div>
+      <p className="key" aria-hidden="true">One parent for each hospital.</p>
     </div>
   );
 }

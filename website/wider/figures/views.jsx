@@ -77,8 +77,8 @@ export function Views({ part, line }) {
         <li key={name}>
           <svg viewBox="0 0 260 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="260" height="140" fill={real('wall')} />{VIEWS[name]}</svg>
           <h3>{name}</h3>
-          <p>{line(gets)}</p>
-          <p className="but">{line(but)}</p>
+          <p><span className="nfg-hear">{part.heads[1]}: </span>{line(gets)}</p>
+          <p className="but"><span className="nfg-hear">{part.heads[2]}: </span>{line(but)}</p>
         </li>
       ))}
     </ul>

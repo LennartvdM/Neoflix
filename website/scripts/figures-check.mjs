@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { ALT } from '../wider/figures/alt.js';
 import { MARKED, WHERE, keyOf } from '../wider/figures/where.js';
 import { REAL } from '../travelling/film/palette.js';
 
@@ -49,6 +50,24 @@ for (const [slug, more] of Object.entries(MORE)) for (const part of more) {
 }
 /** A footage colour that isn't in the film's palette stops every figure on the page, and nobody hears of it either. (Only names written out: `real('floor')`.) */
 for (const file of readdirSync(here).filter((f) => f.endsWith('.jsx'))) for (const [, name] of readFileSync(new URL(file, here), 'utf8').matchAll(/\b(?:real|edge)\('(\w+)'/g)) if (!REAL[name]) wrong.push(`${file}: there is no footage colour “${name}” (travelling/film/palette.js)`);
+/**
+ * For whoever can't see it (the owner, 2026-12-29). A drawing has a name (`role="img"` with an `aria-label`), or it is hidden on purpose (`aria-hidden`), because the words beside it say the same. Never neither: then a
+ * screen reader says "image", or reads loose letters out of it. (An <svg x=…> lies in another one, and goes with that.) And a scene beside a text always has its sentence, in alt.js or in the drawing.
+ */
+const sources = Object.fromEntries(readdirSync(here).filter((f) => f.endsWith('.jsx')).map((f) => [f, readFileSync(new URL(f, here), 'utf8')]));
+for (const [file, text] of Object.entries(sources)) for (const [tag] of text.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/<svg\b(?! x=)(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*>/g)) {
+  const [hidden, named] = [/aria-hidden/.test(tag), /role="img"/.test(tag) && /aria-label/.test(tag)];
+  if (hidden === named) wrong.push(`${file}: ${tag.slice(0, 90)} … ${hidden ? 'is hidden and has a name as well' : 'has no aria-label (with role="img"), and isn’t hidden (aria-hidden) either'}`);
+}
+{
+  const used = new Set(Object.values(WHERE).flatMap((at) => Object.values(at)).map((it) => it.figure));
+  const names = Object.fromEntries([...all.matchAll(/(?:'([\w-]+)'|(\w+)):\s*(\w+)/g)].map(([, a, b, component]) => [a || b, component]));
+  for (const figure of new Set(Object.values(WHERE).flatMap((at) => Object.values(at)).filter((it) => it.how === 'beside').map((it) => it.figure))) {
+    const own = Object.values(sources).some((text) => new RegExp(`export (?:const|function) ${names[figure]}\\b(?:(?!\\nexport )[\\s\\S])*?(?:role="img"|<Marks [^>]*name=)`).test(text));
+    if (own === !!ALT[figure]) wrong.push(`${figure}: ${own ? 'says itself what is in it, and so does alt.js' : 'nothing says what is in this scene (wider/figures/alt.js)'}`);
+  }
+  for (const figure of Object.keys(ALT)) if (!used.has(figure)) wrong.push(`alt.js: ${figure} stands on no page`);
+}
 /** Red well over blue, or nearly black. */
 for (const file of readdirSync(here).filter((f) => /\.(css|jsx?)$/.test(f))) {
   for (const [hex] of readFileSync(new URL(file, here), 'utf8').matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {

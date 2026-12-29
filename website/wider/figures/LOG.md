@@ -55,6 +55,35 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 97 · Accessibility, third round: without colour (2026-12-29)
+
+- Every figure that counts or compares seen in greys, as from a ward's printer. One failed, and completely: of the 48 in *Even with a stopwatch* the 44 and the 4 were the same grey. The four are open squares now. The rest has a
+  second sign already: light against dark, a dashed edge, an arrow, a word.
+- Headings go down one step at a time, every button and link in a figure has a name, nothing is too small to press, and nothing hidden can get the focus.
+- What one can point at with the mouse only (*Who you need*, the nine hospitals, the desk's things) only lights up what stands beside it. There is nothing in it that one misses, so it has no place in the tab order.
+
+### 96 · Accessibility, second round: the scrollytells and the tables (2026-12-29)
+
+- *The scrollytells:* all 111 stops read without their picture. Four lean on it. Mine was Melbourne ("the 28 and the 45 days are still there, at the same scale"); now it says what one sees: next to seven years, 28 or 45 days
+  is very little. The others ("the one in green", and twice "a dot for each") are with the sessions whose pages they are on.
+- *Tables on a phone* keep their rows and columns in what Chromium hands to a screen reader, although they are drawn as blocks. Not tried in Safari.
+- *The equipment:* each sentence says now whether it's what you get or what's difficult about it, as the two columns do.
+- *Nine hospitals:* the sentence says it all, so the marks under it aren't read out after it.
+- **Still to do:** 200 percent in a low window, together with the page itself; a real screen reader, which nobody here can try.
+
+### 95 · Alt text and accessibility, first round (2026-12-29)
+
+The owner's new line of work (`BRIEF.md`, at the end). All figures on the 21 pages gone through as a screen reader has them, for contrast, and in high contrast.
+
+- *Was already right:* no drawing was neither hidden nor named; most tables, lists and charts read well.
+- *Silent:* the 28 scenes that stand by themselves beside a text. Each has its sentence now, together in `alt.js`.
+- *Said too little:* the studies chart said "63 77". Now: "before 63 percent, after 77 percent".
+- *The sum:* its buttons were called "One more", and every press was read out twice. Now "One person more", and the result once, when one has stopped pressing.
+- *Too light:* one label under How a point is followed up (4.2 to 1), now 5.7.
+- *High contrast:* bars, squares and marks had gone altogether, and the labels in the flow were dark on black. Mended for all of them at once.
+- **Still to do:** the scrollytells stop by stop (does the text carry it by itself?); tables that become blocks on a phone, which may lose their rows and columns for a screen reader; 200 percent; what one can point at
+  with the mouse only (crew, nine); the old names in all.jsx that stand on no page.
+
 ### 94 · Fifty-eight sessions (2026-12-29)
 
 The last dark block with nothing but a number in it (How do you keep it going?). *Kept.* A dot for every session and a small frame for every recording: one sees that it was often, and about two recordings each time,

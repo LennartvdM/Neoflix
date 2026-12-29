@@ -4,6 +4,7 @@
  */
 import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { GLANCE, figureAt, sheetMark } from './where.js';
+import { ALT } from './alt.js';
 import './figures.css';
 
 export { GLANCE, figureAt, sheetMark };
@@ -24,5 +25,5 @@ export default function Figure({ figure, part, line, high = 240 }) {
   }, [figure, seen]);
   if (!figure) return null;
   const It = drawn?.[figure];
-  return <div ref={ref} className={`nfg nfg-${figure}${seen && It ? ' in' : ''}`} style={It ? undefined : { minHeight: high }}>{It ? <It part={part} line={line} /> : null}</div>;
+  return <div ref={ref} role={ALT[figure] ? 'img' : undefined} aria-label={ALT[figure]} className={`nfg nfg-${figure}${seen && It ? ' in' : ''}`} style={It ? undefined : { minHeight: high }}>{It ? <It part={part} line={line} /> : null}</div>;
 }

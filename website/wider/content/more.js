@@ -124,7 +124,7 @@ export const MORE = {
       kind: 'table', name: 'Who comes, and how often',
       // Read along with a picture (wider/figures/Walk.jsx): {name: these words} point at something in it.
       tells: [
-        { at: 'Leiden, in 2018', text: 'This is what an average session in Leiden looked like in 2018. There were {doctors: fourteen medical staff} and {nurse: one nurse}, the one in green. They held a session {often: three times a month}.' },
+        { at: 'Leiden, in 2018', text: 'This is what an average session in Leiden looked like in 2018. There were {doctors: fourteen medical staff} and {nurse: one nurse}. They held a session {often: three times a month}.' },
         { at: 'Leiden, in 2022', text: 'Then nurses were invited explicitly, and the session was held at a time when both could come. By 2022 there were {nurses: eight nurses} and {doctors: seven medical staff} on average, with {other: a student or researcher}.' },
         { at: 'And the time it takes', text: 'It’s {often: every other week} now, so there are fewer sessions than there were, and it takes {half: half an hour}. The people in the recording are invited as well.' },
         { at: 'Melbourne', text: 'Melbourne mostly keeps the two apart. Every square is a session: {doctors: 37 for junior doctors}, {nurses: nine for nurses}, and {mixed: eight for mixed groups}, such as junior doctors with consultants. The other {single: ten were one-to-one coaching}.\n\nThat makes 64 in about four and a half years, up to January 2024, or {often: a little more than one a month}.' },
@@ -648,7 +648,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         { at: 'Leiden, if you can recognise people', text: 'Here a recording is kept until {used: it has been used}, and then {gone: it’s deleted}. During the study that meant at the end of the project. Until then it’s on a protected server in the hospital, and named members of the team can open it.' },
         { at: 'Leiden, only the hands', text: 'When only the baby and the hands are in the picture, it’s different. Then the recording is part of {record: the medical record}, and stays in it. {parents: The parents} can ask for [a copy](/questions/the-family-sees-it).' },
         { at: 'Philadelphia', text: 'Both hospitals delete a recording after a fixed number of days. At the University hospital it’s {days28: 28 days}, and at the Children’s Hospital {days45: 45 days}. Keeping one longer is possible, {consent: with consent}.' },
-        { at: 'Melbourne', text: 'In Melbourne it’s {years: seven years}, because of the rules in Victoria. {small: The 28 and the 45 days} are still there, at the same scale.' },
+        { at: 'Melbourne', text: 'In Melbourne it’s {years: seven years}, because of the rules in Victoria. Next to that, {small: 28 or 45 days} is very little.' },
         { at: 'Vienna', text: 'Vienna keeps recordings on a computer with a password, without names, and {team: the study team} can open it. {unknown: How long} isn’t described, so we don’t know.' },
         { at: 'And on your own ward', text: 'What is right for you depends on your hospital and your country, and it’s good to have decided before the first recording. It comes down to two things: {when: when it’s deleted}, and {who: who does that}.\n\nAnd then tell {staff: your colleagues}, since they’ll probably [want to know as well](/questions/being-recorded).' },
       ],
