@@ -29,6 +29,8 @@ first, or it is done twice. No check should depend on what the words are or how 
 ## For the owner
 
 - **The film's panel (410):** the arrow with "As published", "a design study" and the 32 dots is gone on a computer. Do you miss any of it?
+- **The real footage has a session of its own** (2026-12-29: "pretty terribly handled ... effect debris ... many shots aren't the best ones"): branch `claude/neoflix-footage`, log in `film/REAL-FOOTAGE.md`. It keeps
+  the list of shots it needs from you. Until it is merged nobody else changes `broll.js`, the broll scripts, or the lines in scenes that place real footage.
 - **The three real clips on "What do you record?"** have sound of their own (the room), and the old player had a button for it. They're silent now, as all footage in the film is. Is that all right, or is there
   something in it people should hear?
 - **Hovering over the film above a page (303):** it leans in now. In, or rather out? And are these the right scenes for a column beside the text?
