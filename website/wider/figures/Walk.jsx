@@ -14,11 +14,14 @@
  *   beside  the words next to the picture, and at every stop the picture on the other side ("the image will have to travel horizontally for the next text to move into the new position first")
  *   under   a narrower page: the picture above, the words under it
  *   flow    a phone, or a window too low for a panel: there the words do scroll, under a picture that stays
+ *           (on a phone a stop has all the room under the picture to itself, and its text comes a thought or two at a time: travelling/phone.js)
  * In a panel a camera (frame.js) has what is to be seen at a stop large, and in the middle of its own part of it.
  * On arriving at a stop its words are gone through once, one after the other, so that one sees what belongs to what.
  */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { paced } from '../../travelling/phone.js';
+import { STAGE } from '../../travelling/world.js';
 import { paragraphs } from '../content/places.js';
 import { beats } from './beats.js';
 import { frame, seen as shows } from './frame.js';
@@ -104,8 +107,8 @@ export default function Walk({ stops, line, Picture }) {
     const picture = el.querySelector('.nfg-walk__picture').offsetHeight;
     return [...el.querySelectorAll('.nfg-walk__stop')].map((stop, n) => {
       const [from, to] = [stop.querySelector('h3').getBoundingClientRect().top - top, stop.lastElementChild.getBoundingClientRect().bottom - top];
-      const y = holds(Math.min(from - picture - 6, n ? Infinity : title));
-      return { y, long: Math.max(0, to + 26 - room - y) };
+      const y = holds(Math.min(from - picture - (STAGE.phone ? 26 : 6), n ? Infinity : title));
+      return { y, long: Math.max(0, to + (STAGE.phone ? 72 : 26) - room - y) };
     });
   };
   /** Another window, or something above it that took another height: the same stop. The place on the page moved then and not the reader, who would find another text there. */
@@ -142,6 +145,7 @@ export default function Walk({ stops, line, Picture }) {
       }
       if (!it) { el.dataset.lies = 'flow'; delete el.dataset.small; }
       const px = (name, v) => el.style.setProperty(name, `${Math.round(v)}px`);
+      if (!it) px('--room', room - el.querySelector('.nfg-walk__picture').offsetHeight);
       if (it) {
         px('--high', it.high);
         px('--above', it.above);
@@ -223,7 +227,7 @@ export default function Walk({ stops, line, Picture }) {
             <Marker names={named(stop.text)} lit={n === at ? lit : null} />
             {paper ? <div className="nfg-walk__still"><Picture at={n} lit={null} /></div> : null}
             <h3>{stop.at}</h3>
-            {paragraphs(stop.text).map((p) => (
+            {paragraphs(stop.text).flatMap((p) => (STAGE.phone && !paper ? paced(p) : [p])).map((p) => (
               <p key={p}>{bits(p).map((b, k) => (b.is
                 ? <span key={k} role="button" tabIndex={0} className={`nfg-says${n === at && lit === b.is ? ' lit' : ''}`} data-is={b.is} onPointerEnter={() => n === at && setOwn(b.is)} onPointerLeave={() => setOwn(null)} onFocus={() => n === at && setOwn(b.is)} onBlur={() => setOwn(null)} onClick={() => { arrives(n); setOwn(b.is); }}>{b.words}</span>
                 : <React.Fragment key={k}>{line(b)}</React.Fragment>))}</p>

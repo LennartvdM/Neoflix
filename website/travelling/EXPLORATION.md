@@ -590,11 +590,18 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 389. A scrollytell on a phone, one step to a window (2026-12-29)
+
+After 387 the scrollytells were the busiest thing left on a phone: a step's whole text at once, close under the picture, with the next step's heading already in sight. Expected: the same measures as the pages
+(a thought or two at a time, 34 px between) and all the room under the picture for one step is enough, without a swipe per sentence: that would make seventeen of them on one page.
+Looked at on being-recorded (384 by 700) and the-room (384 by 560). The first try stopped with the last lines of a longer step in what fades at the foot; it now goes 72 px further. In a low window the picture gives up some width.
+**Kept.** 111 steps, 269 thoughts; the words that light something up in the picture all came through whole. **Next:** the drawings beside a text: on a phone they come after it, where they no longer show what one is reading.
+
 ### 388. Under the paper the film rests (2026-12-29)
 
 387 left the film playing under the text of a page on a phone, for nobody. Expected: it can stop there without anyone seeing it. Counted in drawing calls per 2.5 s at 384 by 700: about 11,000 with the film in
 sight, 0 once the paper has gone over it, 11,000 again back at the top, where it goes on from where it was. Whoever is on their way to another scene gets there first (`covered` in Film.jsx, set by Page.jsx).
-**Kept.** What it does for the warmth and the battery of an A25 isn't measured. **Next:** the scrollytells and drawings on a phone, with "space and beats" in mind.
+**Kept.** What it does for the warmth and the battery of an A25 isn't measured.
 
 ### 387. A phone has its own words and its own pace (2026-12-29)
 
@@ -608,7 +615,6 @@ more space and beats, spacing it out". So the other way round: all the places ar
   sections, sources and "What we don't know" after the page instead of in the middle, one "More about this" at its end instead of under every section. Three plain words in the bar.
 **Kept.** Learnt: calm isn't less, it is less at once. Checks: `travelling-sweep.mjs phone` measures every beat, `beats` walks the whole story that way, `travelling-pages.mjs --only phone`.
 **Next:** the prose of the pages is still the large window's, only set with more room; a page at a time it could be told for a phone.
-Scrollytells and drawings on a phone have not had this look yet.
 
 ### 386. A strip out of a picture (2026-12-29)
 

@@ -40,8 +40,11 @@ const inWindow = async (name, viewport, phone) => {
       const wide = [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => !x.closest('.trv-pg__table > div, .nfg-walk__picture > div, .nfg-walk__probe, .trv-pg__clip > .behind') && x.getBoundingClientRect().right > window.innerWidth + (x.closest('svg') ? 12 : 1)).map((x) => `${x.tagName.toLowerCase()}.${x.getAttribute('class') || ''} in ${(x.closest('.nfg') || x.parentElement).getAttribute('class')}, ${Math.round(x.getBoundingClientRect().right)} px`);
       // (Somebody who comes into a drawing takes the first step from just outside it: that is within 12 px.)
       // On a phone the picture of a walk stays in view while its text goes by under it: so there has to be room under it.
+      // (By the time one is there the paper has gone over the film, Page.jsx `tucks`: so it is that room, and at most half of it.)
       const scroller = el.querySelector('.trv-pg__scroll');
-      const covers = [...el.querySelectorAll('.nfg-walk[data-lies="flow"] .nfg-walk__picture')].filter((x) => getComputedStyle(x).position === 'sticky' && x.offsetHeight > 0.7 * scroller.clientHeight).map((x) => `${x.offsetHeight} of ${scroller.clientHeight}`);
+      const up = el.matches('.phone') ? el.querySelector('.trv-pg__sheet-of-paper').getBoundingClientRect().top : 0;
+      const [room, most] = [scroller.clientHeight + up, up ? 0.5 : 0.7];
+      const covers = [...el.querySelectorAll('.nfg-walk[data-lies="flow"] .nfg-walk__picture')].filter((x) => getComputedStyle(x).position === 'sticky' && x.offsetHeight > most * room).map((x) => `${x.offsetHeight} of ${room}`);
       return { covers, named: document.title, title: el.querySelector('h1').textContent, wide: [...new Set(wide)].slice(0, 4), small: [...el.querySelectorAll('.trv-pg__sheet-of-paper *')].filter((x) => x.childElementCount === 0 && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 12).length };
     });
     if (got.covers.length) fault(slug, `the picture of a walk covers its text (${got.covers.join('; ')} px)`);
