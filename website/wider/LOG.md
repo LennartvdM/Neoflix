@@ -35,6 +35,9 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 The illustration session's round 106 merged and held against the text. *Side by side*: the new marks say what the table says, row by row. *Who you need*: beside their own words, except in a window of 1160, where the section is a little
 over 760 px wide and the five still stand on one floor above the rows. Told.
 
+Merged after it: the illustration's round 107 (a drawing for each step from a recording to a study; the ring of 93 percent now stands at the step that says it), and the story's: without a film the column stays, so the text no longer jumps
+wider, for a visitor either.
+
 - **Lesson:** a limit in px is worth trying at the widest window that still has the old layout.
 
 ### 128 · Why the check on pointing failed
