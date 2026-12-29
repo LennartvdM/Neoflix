@@ -64,6 +64,7 @@ this change.
 | `told.js` | What is to be seen at each place, in a sentence or two, for a screen reader. |
 | `world.js` | The rules, no drawing: where stations stand, the way in, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
 | `Travelling.jsx` | Draws it and listens: the way in, the camera, the pile, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
+| `into.js`, `into.css` | From the film into a page and back: who moves when, on one clock. Read `INTO-THE-TEXT.md`. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
 | `film/` | The film: `DIRECTION.md` (story, look, storyboards, what a scene is), the cast, the stage, one file per scene. |
 
