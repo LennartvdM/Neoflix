@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 117 · The hours for one's own ward
+
+Also from the illustration session: a small sum on "What does it take?", with the number of people and of sessions a month. Tried at the least and the most it takes, and at Leiden's seventeen: 10½ to 11½ hours, the page's "about eleven".
+**Kept.** One sentence longer: the people in the recording need time beforehand as well, which the page says nobody has measured.
+
 ### 116 · Something to try
 
 The illustration session made something to do for "We already debrief": guess how long thirty seconds is, while reading on. **Kept,** right before the advice to ask everybody how long something took. Two sentences of it changed: "And you

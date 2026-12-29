@@ -51,7 +51,7 @@ export function Sum() {
       </div>
       <Picture people={people} />
       <p className="nfg-sum__is" aria-live="polite"><b>{span(low, high)} hours</b> for a session{times > 1 ? <>, and <b>{span(low * times, high * times)} hours</b> a month</> : null}</p>
-      <p>A circle is an hour of somebody’s time, for one session. That’s half an hour for everybody who comes, and two to three hours for whoever chairs, as in Leiden. What has to be done with it afterwards comes on top.</p>
+      <p>A circle is an hour of somebody’s time, for one session. That’s half an hour for everybody who comes, and two to three hours for whoever chairs, as in Leiden. The people in the recording also need time to look at it beforehand, and what has to be done afterwards comes on top.</p>
     </div>
   );
 }
