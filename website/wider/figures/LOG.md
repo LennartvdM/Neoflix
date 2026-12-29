@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 75 · All of them on one floor (2026-12-29)
+
+- Who you need: five rows with small heads became one picture of everybody, in the order of the table under it, and whoever one reads about comes up. *Kept.* The same as the desk of round 68, for the same kind of table: a few things that belong
+  together. It says what each does and leaves the numbers of Leiden to the words.
+- Tidying up the old table took a constant with it that another one in the file used, and `/questions/we-debrief` had no page: the build doesn't hear that. The page check does, so read what it says before running it again.
+- Directly under it stand the seven scenes of What Leiden ran into. A row of scenes above a row of scenes would have been one long list.
+
 ### 74 · It got larger (2026-12-29)
 
 - How it grew in Leiden was the last one with a pale recording and loose heads. Now somebody at a laptop, a screen with mostly doctors before it, and the whole room with sound for a row of both; each picture is as wide as there is more in it. *Kept, in
