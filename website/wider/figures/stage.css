@@ -28,8 +28,3 @@
 .nfg-stage .thing.lit .gone-from { stroke: #5f76e6; }
 .nfg-stage .thing[data-is='unknown'] .long { fill: none; stroke: #b9c5de; stroke-width: 2.4; stroke-dasharray: 7 8; stroke-linecap: round; }
 .nfg-stage .thing.lit[data-is='unknown'] .long { stroke: #5f76e6; }
-/* The camera on this room (stage.jsx, `near`): it moves in while they walk to where they go. */
-.nfg-stage .nfg-nearer { transform-origin: 0 0; transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1); }
-/* Whoever isn't there, isn't there: nobody waits out of focus behind the words (the owner, 2026-12-28). */
-.nfg-room.nfg-stage .nfg-who.gone { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .nfg-stage .nfg-nearer { transition: none; } }
