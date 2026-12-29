@@ -592,6 +592,11 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 421. Merged: acted out on a bed, and four small pictures for what helps (2026-12-29)
+
+The illustration session's rounds 112 and 113: a colleague who plays the patient beside "In your own department", and "What helps, according to Leiden" with a picture for each line where there was one scene that also stood elsewhere. High contrast in Windows no longer shows
+the ground under a scrollytell. Looked at in 1185 and 384.
+
 ### 420. From the film into the text: the film makes way, then the page assembles (2026-12-29)
 
 The first round of the session for it, merged (`INTO-THE-TEXT.md` has the times and the reasons). What was wrong could be measured: the film took 1.6 s and began slowly, while the page came over it as one plate in 0.7 s. Now the film goes to its place in
