@@ -59,7 +59,7 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 - What the studies found, in a section just over 640: the scale was 55 px there, and before and after stood on top of each other. Under 760 it has a line of its own now, and under it what speaks against that study. At the owner's window it was right already;
   the gap was between two sizes. Whoever draws a scale says how narrow it may get.
-- On a phone Side by side and the studies have the room of the others (round 83).
+- On a phone Side by side, the studies and What you get from each have the room of the others (round 83), and no line over their first row.
 
 ### 83 · On a phone a drawing is a beat (2026-12-29)
 
