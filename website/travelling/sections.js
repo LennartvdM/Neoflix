@@ -1,97 +1,109 @@
 /**
  * sections.js — a new section of a page is felt when it comes (the owner, 2026-12-29): "I want more vertical space between the sections and a subtle scroll snap that the user can feel as a new distinct section".
  *
- * Within a section one scrolls as anywhere. Where the one before has as good as left and the next is nearly there (never while its last lines are still being read: "gentler so it doesn't bumrush the reader"), the same turn of the wheel takes it to its place, softly, and there it is held for a moment; whoever goes on, goes on.
- * Going back it is the same: at the start of a section it holds. So nothing is ever in one's way, no section is skipped by a flick, and there is no second movement after the first (the owner, 2026-12-28,
- * of a snap that waited until the scrolling was over: "There's a hesitant first twitch before it moves in at delay").
+ * Within a section one scrolls as anywhere. Where the next one has come up to halfway, the same turn of the wheel takes it to its place: quickly off, softly down. A section that one sees all of has nothing more to scroll to: from there one turn goes to the
+ * next. Whoever turns on meanwhile isn't held up: every click is added to where it is going (the owner, 2026-12-29: "the user's own scrolling has to be added to the motion and not be capped by it"). Only what is left of a flick isn't: a flick that would
+ * have ended a bit past the start of a section ends there, a harder one goes through. Going back it is the same.
+ *
+ * What it was before, and why not: held for a moment at every start (a brake for who is in a hurry); taken in only when nearly there ("it hits too late … the prior scrolling feels like a waste of scroll ticks").
  *
  * A scrollytell has stops of its own (wider/figures/beats.js) and is left to those: of the two only one moves the text (`busy`, gesture.js).
  *
  * And it comes up faint, and is all there when it is at its place (the owner, the same day: "so it increases to 100% while it comes into view" and "the reader doesn't feel gaslit about the sudden jump"): `dawns`.
  *
- *   const done = sections(root, () => [y, …])   the text with its own scroll, and where its sections begin, in px of it, from above to below
+ *   const done = sections(root, () => [y, …], () => [[y, y], …])   the text with its own scroll; where its sections begin, in px of it, from above to below; and where its scrollytells are
  */
-import { WHEEL, busy, glides, lasts, paceOf } from './gesture.js';
+import { WHEEL, busy, gait, glider, paceOf } from './gesture.js';
 
-const NEAR = { on: 0.13, back: 0.04 }; // of the height of the text: from there it is taken in. (Between two sections there is a fifth of it: `--apart`.)
-const HOLDS = 140; // ms it is held once it is there
-const TAIL = 16; // px: what is left of a flick by then doesn't move it again
-const [STILL, AS] = [450, 0.6]; // but fingers that are still pulling do: after so many ms a flick has faded to a quarter, and a pull hasn't
+const NEAR = { on: 0.36, back: 0.12 }; // of the height of the text: from there it is taken in
+const WHOLE = 0.78; // of that height: a section with no more than this to the next is in view as a whole
+const PAST = 0.5; // of that height: a flick that would have gone further past the start than this isn't stopped there
 const FLING = 400; // ms: so much further a text goes by itself that a finger lets go of, at the speed it had
+const LAGS = 250; // ms: after that the text is back under the fingers themselves
 const KEYS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
 
-export function sections(root, starts) {
+export function sections(root, starts, scrollytells = () => []) {
   if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
   const me = {};
-  const pace = paceOf(root);
-  let [pull, strong] = [0, 0]; // how hard the wheel turns now, evened out; and how hard when it arrived
-  let [frame, going, there, last, held] = [0, 0, -Infinity, -Infinity, false]; // `going`: which way it moves; when it arrived; when the wheel last turned; whether that gesture brought it here
+  const [pace, wheel] = [paceOf(root), gait()];
+  let [way, caught, free, left] = [0, null, 0, 0]; // which way it goes; the start it is going to or was brought to by this gesture; where that gesture would have got to without it; since when it goes on past one
   const stop = () => {
-    cancelAnimationFrame(frame);
-    going = 0;
+    glide.stop();
     root.style.overflowY = '';
     if (busy.get(root) === me) busy.delete(root);
   };
+  const glide = glider(root, () => stop());
   const others = () => busy.has(root) && busy.get(root) !== me;
-  const goes = (to, way, speed = pace.now() * way) => {
-    const [y, t0] = [root.scrollTop, performance.now()];
-    const takes = lasts(to - y);
-    const far = glides(to - y, takes, speed);
-    going = way;
-    busy.set(root, me);
-    const step = (now) => {
-      const k = Math.min(1, Math.max(0, (now - t0) / takes));
-      root.scrollTop = y + (to - y) * far(k);
-      if (k < 1) frame = requestAnimationFrame(step);
-      else { there = performance.now(); strong = pull; stop(); }
-    };
-    frame = requestAnimationFrame(step);
+  const most = () => root.scrollHeight - root.clientHeight;
+
+  /** The start of a section that a turn of `by` px from `y` leads to, or null. `rests`: it stands still there. */
+  const met = (y, by, rests) => {
+    const h = root.clientHeight;
+    const all = starts().map((at) => Math.min(at, most()));
+    const to = by > 0 ? all.find((at) => at > y + 2) : all.findLast((at) => at < y - 2);
+    if (to === undefined || scrollytells().some(([a, b]) => (by > 0 ? a > y && a < to : b < y && b > to))) return null;
+    if (by > 0 ? y + by > to - NEAR.on * h : y + by < to + NEAR.back * h) return to;
+    const here = rests && [0, ...all].find((at) => Math.abs(at - y) < 40);
+    return typeof here === 'number' && Math.abs(to - here) < WHOLE * h && Math.abs(y + by - here) > 24 ? to : null;
   };
-  /** The start of a section that a movement of `by` px comes near, or null. */
-  const met = (by) => {
-    const [y, h] = [root.scrollTop, root.clientHeight];
-    const all = starts().map((at) => Math.min(at, root.scrollHeight - h));
-    if (by > 0) {
-      const next = all.find((at) => at > y + 2);
-      return next !== undefined && y + by > next - NEAR.on * h ? next : null;
-    }
-    const before = all.findLast((at) => at < y - 2);
-    return before !== undefined && y + by < before + NEAR.back * h ? before : null;
+  const sets = (to, speed) => { busy.set(root, me); glide.goes(Math.max(0, Math.min(most(), to)), speed); };
+  const catches = (to, from, now, speed = pace.now()) => { [caught, free] = [to, from]; wheel.mark(now); sets(to, speed); };
+  /** On from `y` while it is under way. False: there is a scrollytell there, that has its own way (beats.js). */
+  const on = (y, by, now) => {
+    if (scrollytells().some(([a, b]) => (by > 0 ? a > y - 2 && a < y + by + NEAR.on * root.clientHeight : b < y + 2 && b > y + by - NEAR.on * root.clientHeight))) { stop(); caught = null; return false; }
+    const to = met(y, by, false);
+    if (to !== null) catches(to, to, now);
+    else { if (caught !== null) left = now; caught = null; sets(y + by); }
+    return true;
   };
 
   const onWheel = (event) => {
-    if (event.defaultPrevented || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     const by = event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? root.clientHeight : 1);
-    if (event.timeStamp - last > WHEEL.gap) { held = false; pull = Math.abs(by); }
-    last = event.timeStamp;
-    pull += (Math.abs(by) - pull) * 0.2;
-    if (others()) return void event.preventDefault();
-    if (going) {
-      if (Math.sign(by) === going) return void event.preventDefault();
-      stop(); // (the other way after all)
+    const now = event.timeStamp;
+    const { fresh, notch, pulls, speed } = wheel.feed(now, by);
+    if (others()) { caught = null; return; }
+    if (event.defaultPrevented) return;
+    const own = fresh || notch || pulls;
+    if (glide.on && Math.sign(by) === way) {
+      if (caught === null) {
+        if (!notch && now - left > LAGS) { stop(); return; }
+        if (on(glide.to, by, now)) event.preventDefault();
+        return;
+      }
+      free += by;
+      const past = (free - caught) * way > PAST * root.clientHeight;
+      if (!own && !past) event.preventDefault(); // (the rest of the flick that brought it)
+      else if (on(past && !own ? free - by : caught, by, now)) event.preventDefault();
       return;
     }
-    const since = performance.now() - there;
-    if (held && since > STILL && pull > strong * AS) held = false;
-    if (held && (since < HOLDS || Math.abs(by) < TAIL)) return void event.preventDefault();
-    const to = met(by);
+    if (glide.on) stop(); // (the other way after all)
+    else if (caught !== null && !own && Math.sign(by) === way) {
+      free += by;
+      if ((free - caught) * way < PAST * root.clientHeight) { event.preventDefault(); return; }
+    }
+    caught = null;
+    way = Math.sign(by);
+    const to = met(root.scrollTop, by, true);
     if (to === null) return;
     event.preventDefault();
-    held = true;
-    goes(to, Math.sign(by));
+    catches(to, root.scrollTop + by, now, way * Math.max(speed, pace.now() * way));
   };
 
   const onKey = (event) => {
-    const way = event.key === ' ' ? (event.shiftKey ? -1 : 1) : KEYS[event.key];
-    if (!way || event.defaultPrevented || others() || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, button, summary, [role="button"]')) return;
-    if (going) { if (going === way) event.preventDefault(); return; }
-    const to = met(way * (event.key.startsWith('Arrow') ? 40 : 0.9 * root.clientHeight));
-    if (to === null) return;
+    const to = event.key === ' ' ? (event.shiftKey ? -1 : 1) : KEYS[event.key];
+    if (!to || event.defaultPrevented || others() || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, button, summary, [role="button"]')) return;
+    const by = to * (event.key.startsWith('Arrow') ? 40 : 0.9 * root.clientHeight);
+    if (glide.on && to === way) { if (on(glide.to, by, event.timeStamp)) event.preventDefault(); return; }
+    if (glide.on) stop();
+    way = to;
+    const at = met(root.scrollTop, by, true);
+    if (at === null) return;
     event.preventDefault();
-    goes(to, way);
+    catches(at, at, event.timeStamp);
   };
 
-  // Under a finger the text goes with the finger; let go of, it goes on by itself, but not past the start of a section.
+  // Under a finger the text goes with the finger; let go of, it goes on by itself, to the start of a section if it would have ended about there.
   let finger = [];
   const onDown = ({ touches }) => { stop(); finger = touches.length === 1 ? [[performance.now(), touches[0].clientY]] : []; };
   const onMove = ({ touches }) => {
@@ -105,16 +117,17 @@ export function sections(root, starts) {
     if (!from || to[0] - from[0] < 8 || performance.now() - to[0] > 60 || others()) return;
     const speed = (from[1] - to[1]) / (to[0] - from[0]);
     const by = speed * FLING;
-    const at = Math.abs(by) > 20 ? met(by) : null;
-    if (at === null) return;
+    const at = Math.abs(by) > 20 ? met(root.scrollTop, by, false) : null;
+    if (at === null || (root.scrollTop + by - at) * Math.sign(by) > PAST * root.clientHeight) return;
     root.style.overflowY = 'hidden'; // (or it glides on under it by itself)
-    goes(at, Math.sign(by), Math.abs(speed));
+    way = Math.sign(by);
+    catches(at, at, performance.now(), speed);
   };
   const onGrab = (event) => { if (event.offsetX > root.clientWidth) stop(); }; // (the bar at the side)
 
-  const on = [['wheel', onWheel, false], ['keydown', onKey, false], ['touchstart', onDown], ['touchmove', onMove], ['touchend', onUp], ['mousedown', onGrab]];
-  on.forEach(([name, f, passive = true]) => root.addEventListener(name, f, { passive }));
-  return () => { stop(); pace.done(); on.forEach(([name, f]) => root.removeEventListener(name, f)); };
+  const all = [['wheel', onWheel, false], ['keydown', onKey, false], ['touchstart', onDown], ['touchmove', onMove], ['touchend', onUp], ['mousedown', onGrab]];
+  all.forEach(([name, f, passive = true]) => root.addEventListener(name, f, { passive }));
+  return () => { stop(); pace.done(); all.forEach(([name, f]) => root.removeEventListener(name, f)); };
 }
 
 const [FAINT, FROM] = [0.3, 0.62]; // how faint it begins; and how far from its place, of the height of the text

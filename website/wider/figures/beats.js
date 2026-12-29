@@ -16,31 +16,21 @@
  *     rest: () => …                  it is there, or somebody stopped it on its way
  *   stops()                          no more
  */
-import { WHEEL, busy, glides, lasts, paceOf, stepper } from '../../travelling/gesture.js';
+import { WHEEL, busy, gait, glider, paceOf, stepper } from '../../travelling/gesture.js';
 
-const [NEAR, READS, DRAG, QUIET] = [0.13, 260, 24, 130]; // how near is nearly there (of what shows of the text); ms to the end of what one reads; px a finger has to go; ms without movement
+const [NEAR, READS, MORE, DRAG, QUIET] = [0.36, 16, 240, 24, 130]; // how near is nearly there (of what shows of the text); how tight the spring is to the end of what one reads; px somebody turns on for a stop more; px a finger has to go; ms without movement
 const KEYS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
 
 export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
   if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
-  let [frame, going, timer] = [0, null, 0]; // `going`: to which one
+  let [going, timer, leaves] = [null, 0, 0]; // `going`: to which one; `leaves`: which way it goes out of it, past the last one, while it is still under way
   const me = {};
   const pace = paceOf(root);
   const others = () => busy.has(root) && busy.get(root) !== me;
-  const stop = () => { cancelAnimationFrame(frame); if (busy.get(root) === me) busy.delete(root); const was = going; going = null; root.style.overflowY = ''; if (was !== null) rest(); };
-  const moves = (to, takes) => {
-    cancelAnimationFrame(frame);
-    busy.set(root, me);
-    const [y, t0] = [root.scrollTop, performance.now()];
-    const far = glides(to - y, takes, pace.now() * Math.sign(to - y));
-    const step = (now) => {
-      const k = Math.min(1, Math.max(0, (now - t0) / takes));
-      root.scrollTop = y + (to - y) * far(k);
-      if (k < 1) frame = requestAnimationFrame(step);
-      else stop();
-    };
-    frame = requestAnimationFrame(step);
-  };
+  const stop = () => { glide.stop(); leaves = 0; if (busy.get(root) === me) busy.delete(root); const was = going; going = null; root.style.overflowY = ''; if (was !== null) rest(); };
+  const glide = glider(root, () => stop());
+  let quick = 0; // how fast somebody clicks on
+  const moves = (to, stiff) => { busy.set(root, me); const way = Math.sign(to - root.scrollTop); glide.goes(to, way * Math.max(quick, pace.now() * way), stiff); };
   /** Where one gets from `y`, that way: { n, y }; `reads`: within a long one, so far as it goes; null: that is no business of ours. */
   const next = (all, y, way, by = 0) => {
     if (!all.length) return null;
@@ -58,12 +48,19 @@ export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
     if (y > all[n].y + 2) return { n, y: all[n].y, reads: true };
     return n ? { n: n - 1, y: ends(n - 1) } : null;
   };
-  const go = ({ n, y }) => { going = n; goes(n); moves(y, lasts(y - root.scrollTop)); };
+  const go = ({ n, y }) => { going = n; goes(n); moves(y); };
+  /** Out of it, by so much more than where it was going: the page's own scrolling would be undone by the movement that is still under way. */
+  const out = (by) => {
+    if (going !== null) { going = null; rest(); }
+    leaves = Math.sign(by);
+    moves(Math.max(0, Math.min(root.scrollHeight - root.clientHeight, glide.to + by)));
+  };
   /** On or back, also while it is on its way: then from where it goes. False: the page scrolls. */
   const asks = (way, by) => {
     const all = rests();
     const from = going === null ? root.scrollTop : all[going].y + (way > 0 ? all[going].long : 0);
     const to = next(all, from, way, by);
+    if (!to && glide.on && Math.sign(glide.to - root.scrollTop) === way) { out(by); return true; }
     if (!to) return false;
     if (to.reads && going === null) {
       // As any text; but it doesn't run on over the end.
@@ -77,15 +74,30 @@ export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
 
   // ── the wheel ──
   const feed = stepper();
+  const wheel = gait();
+  let more = 0; // how far somebody has turned on since the last step: they aren't held up either (sections.js)
   let [last, ours, scrolls] = [-Infinity, false, false]; // when it last turned; whether this gesture has had its answer; whether it is scrolling the page
   const onWheel = (event) => {
     if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    if (others()) { event.preventDefault(); return; }
+    if (others()) return; // (who is moving it sees to it)
     const by = event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? root.clientHeight : 1);
     if (event.timeStamp - last > WHEEL.gap) [ours, scrolls] = [false, false];
     last = event.timeStamp;
-    const due = feed(event.timeStamp, 0, by);
-    if (ours && !due) { event.preventDefault(); return; } // the tail of what has been answered
+    const { notch, pulls, speed } = wheel.feed(event.timeStamp, by);
+    quick = speed;
+    if (leaves && Math.sign(by) === leaves) {
+      event.preventDefault();
+      if (notch || pulls) out(by);
+      return;
+    }
+    if (leaves) stop(); // (the other way after all)
+    let due = feed(event.timeStamp, 0, by);
+    if (ours && !due) {
+      more = notch || pulls ? more + Math.abs(by) : 0;
+      if (more < MORE) { event.preventDefault(); return; } // the tail of what has been answered, or not enough yet for one more
+      due = true;
+    }
+    if (due) { more = 0; wheel.mark(event.timeStamp); }
     if (!due && !scrolls) {
       // Not enough yet to know. (Where there will be something to answer it waits; elsewhere the page scrolls.)
       const to = going === null ? next(rests(), root.scrollTop, Math.sign(by), by) : {};

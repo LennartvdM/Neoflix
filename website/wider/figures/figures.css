@@ -793,11 +793,11 @@
 /* 139 mothers (counts.jsx, Pemba). */
 .nfg-mothers { max-width: 232px !important; } .nfg-mothers svg { display: block; width: 100%; height: auto; } .nfg-mothers svg .hair { fill: #aebcfa; } .nfg-mothers svg .one { fill: #1f9298; } .nfg-mothers svg .round { fill: none; stroke: #8fa1e8; stroke-width: 1; } .nfg-mothers li i { border-radius: 50% !important; } .nfg-mothers li .hair { background: #aebcfa; } .nfg-mothers li .one { background: #1f9298; } .nfg-mothers li .none { background: none; box-shadow: none; border: 1.5px dashed #aebbdb; }
 
-/* Footage is a spot colour, and works only where it is what one looks at (the owner, 2026-12-29): at rest it is in the colours of all the rest (filmed.js; never its own ones washed: "like old sepia film"), and it gets its own when one points at the piece it belongs to, or when a word does
+/* Footage is a spot colour, and works only where it is what one looks at (the owner, 2026-12-29): at rest it is in the colours of all the rest (filmed.js; never its own ones washed: "like old sepia film"), and it gets its own when one points at it (`data-forward`: it takes a step forward then, travelling/forward.js), or when a word does
    (`lit`). Only where a drawing is about the recording itself it always has them: the views, what is missing from one, its settings and its sound, the two ways of looking, and the gloves. */
 @property --film { syntax: '<number>'; inherits: true; initial-value: 1; }
 .nfg-film { --film: 0; transition: --film 0.35s; } .nfg-film .nfg-film { --film: inherit; transition: none; }
-:is(svg:hover, li:hover, tr:hover, article:not([class*='trv-pg']):hover, dl > div:hover, section:hover > svg, .nfg-beside:hover, .lit) .nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { --film: 1; }
+:is([data-forward], .lit) .nfg-film, [data-forward].nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { --film: 1; }
 
 /* What the studies found: a scale of a hundred needs some three hundred px, so until there is room for that beside its words it has a line of its own (63 and 77 stood on top of each other). */
 @media screen { @container (max-width: 760px) { .nfg-ba dl > div { grid-template-columns: minmax(0, 1fr); gap: 5px 0; padding: 15px 0; } .nfg-ba .nfg-track { margin-top: 4px; } .nfg-ba dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.07); } } }

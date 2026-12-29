@@ -590,6 +590,32 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 405. The first step waits for the film (2026-12-29)
+
+The owner: "The opening slide also needs scroll protection initially to avoid having the user scroll into next slides while the entire side is still loading the initial slide serves as a pacifier so they don't notice they're being stalled". Whoever scrolled at
+once was at the second place while the first was still being made, and there everything stood still. Now the first step waits until the film is here and the place after it is made (`stays`, Film.jsx; `walks`, Travelling.jsx). Asking does begin the heavy work
+at once, under the video; the picture gives eleven px under one's hand and comes back; who asked less than two seconds ago goes on by itself when it can, who asked earlier isn't moved any more. On a phone the sentences of the first place go on as they did: only the
+step to the next place waits. A link, the contents and a page go through. It lets go after 7 s if the film isn't here at all, after 14 s if it nearly is. **Not measured:** the A25 itself; the machine here is many times slower than either.
+
+### 404. What one points at takes a step forward (2026-12-29)
+
+The owner: "subtle hover animations for the illustrations would be nice. Some have it, like they coloration of the footage, but alone it's still too subtle … a small upward position or scale (or both if balanced against each other) matched with a simple … just
+pure tactile hover response". One rule for every illustration on a page, and nothing to be said about it where one is made (`forward.js`): some nine px higher, grown from its foot, a little past it and back, with a soft shadow. Footage gets its own colours in the
+same step, so no longer by pointing at the text beside it: one answer to pointing. In px and not in percent, or the table of the week jumps and a face doesn't move. **Learned:** a thing that goes up as a whole comes loose from the pointer at its lower edge
+and goes to and fro there; grown from its foot it can't (`--only pointing` tries that edge). While one scrolls nothing steps forward: only for a pointer that moves.
+
+### 403. The catch adds to one's scrolling, and never takes from it (2026-12-29)
+
+The owner, of 401: "Better but it can still have a stronger bezier and it hits too late so the user is scrolling a part that feels it should snap which then snaps and then the prior scrolling feels like a waste of scroll ticks", and "the scroll snap motion
+becomes a limiter on someone who wants to scroll through it faster. So the user's own scrolling has to be added to the motion and not be capped by it".
+
+So it is no animation with a length any more but a place to go to, on a spring that never swings past (`glider`, gesture.js): quickly off, softly down, and whoever scrolls on during it moves the place. A click is added to where it was going. What is left of a
+flick isn't, unless the flick would have ended half a window further. Nothing is held any more. And earlier: as soon as the next heading is halfway up the window; from a section one sees all of, one turn goes to the next. (One that would have ended just past
+a start still ends there.) The stops of a scrollytell go the same way: turning on goes to the next stop but one, where it used to wait.
+
+**Measured** (every kind of hand, `hands`): 30 quick clicks are good for 3000 px and take one 3669, and 3285 where a scrollytell is on the way (it was 2785 there, and 84 px back: the page and the glide both moved it. Past its last stop the clicks are now added too). 300 px to a section: a third in 0.15 s, nine tenths in 0.45 s. A slow pull is taken along and goes on at its own speed. **Learned:** 401 repaired "too rough" with
+later and slower, and both were wrong: what was rough was that it pulled at one, not when or how fast.
+
 ### 402. The catch under a trackpad (2026-12-29)
 
 401 was measured with the clicks of a wheel. A trackpad sends a stream: a flick that fades, or fingers that go on pulling. A flick was fine: it glides in and stays. A slow steady pull got stuck at every section until one lifted one's fingers, since all that is

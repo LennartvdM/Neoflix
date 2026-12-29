@@ -12,7 +12,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections`: one of them.)
+// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing`: one of them.)
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
@@ -476,6 +476,44 @@ const inColour = async () => {
   await context.close();
 };
 // Every section of a page is met where it begins, by whoever turns the wheel, on and back (travelling/sections.js; the owner, 2026-12-29: "a subtle scroll snap that the user can feel as a new distinct section").
+/** What one points at takes a step forward (forward.js), and stays there also when one points at its very edge: a piece that comes loose from the pointer goes to and fro. */
+const byPointing = async () => {
+  const context = await browser.newContext({ viewport: { width: 1185, height: 820 } });
+  const page = await context.newPage();
+  await page.route('**/assets/stage-*', (route) => route.abort());
+  let tried = 0;
+  for (const slug of ['we-debrief', 'a-mistake', 'a-session', 'two-units', 'what-is-recorded', 'the-staffs-say', 'like-ours', 'to-keep-going']) {
+    await page.goto(`${base}/questions/${slug}/`);
+    await page.waitForSelector('.trv-pg__main .trv-pg__part');
+    const many = await page.evaluate(async () => {
+      const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
+      for (let y = 0; y < el.scrollHeight; y += 500) { el.scrollTo({ top: y, behavior: 'instant' }); await new Promise((done) => setTimeout(done, 100)); }
+      const kinds = new Set();
+      window.pieces = [...el.querySelectorAll('.nfg svg')].filter((svg) => !svg.closest('.nfg-walk') && !svg.parentElement.closest('svg') && svg.getClientRects().length).filter((svg) => { const kind = `${svg.parentElement.className}${svg.closest('.nfg > *')?.className}`; return !kinds.has(kind) && kinds.add(kind); });
+      return window.pieces.length;
+    });
+    for (let k = 0; k < many; k += 1) {
+      await page.mouse.move(3, 3);
+      await page.evaluate((n) => window.pieces[n].scrollIntoView({ block: 'center', behavior: 'instant' }), k);
+      await page.waitForTimeout(700);
+      const box = await page.evaluate((n) => { const { left, top, width, bottom } = window.pieces[n].getBoundingClientRect(); return { x: left + width / 2, top, bottom, free: [8, 1.5].every((up) => window.pieces[n].contains(document.elementFromPoint(left + width / 2, bottom - up))) }; }, k);
+      if (!box.free) continue; // (out of the window, or under some text)
+      await page.mouse.move(box.x, box.bottom - 8);
+      await page.mouse.move(box.x, box.bottom - 1.5);
+      const seen = await page.evaluate(async (n) => {
+        const out = [];
+        for (const until = performance.now() + 700; performance.now() < until;) { await new Promise(requestAnimationFrame); out.push(Boolean(window.pieces[n].closest('[data-forward]'))); }
+        return { off: out.slice(4).filter((is) => !is).length, top: window.pieces[n].getBoundingClientRect().top };
+      }, k);
+      tried += 1;
+      if (seen.off) faults.push(`pointing: a drawing on ${slug} (nr ${k + 1}) lets go of the pointer at its lower edge`);
+      else if (box.top - seen.top < 1.5 || box.top - seen.top > 14) faults.push(`pointing: a drawing on ${slug} (nr ${k + 1}) steps ${Math.round(box.top - seen.top)} px forward`);
+    }
+  }
+  if (tried < 15) faults.push(`pointing: only ${tried} drawings found to point at`);
+  await context.close();
+};
+
 const bySections = async () => {
   const context = await browser.newContext({ viewport: { width: 1100, height: 900 } });
   const page = await context.newPage();
@@ -503,6 +541,14 @@ const bySections = async () => {
     if (!(by > 0 ? last.end : last.top)) faults.push(`sections: going ${way} by the wheel one doesn't get to the end`);
     if (met.size < last.many - 1) faults.push(`sections: going ${way} only ${met.size} of ${last.many} are met where they begin`); // (the last may be too near the end for that)
   }
+  // Whoever is in a hurry isn't held up: many quick clicks bring one at least as far as they would without it ("the user's own scrolling has to be added to the motion and not be capped by it").
+  const quick = await page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop);
+  for (let k = 0; k < 24; k += 1) { await page.mouse.wheel(0, 100); await page.waitForTimeout(70); }
+  await page.waitForTimeout(1200);
+  const far = (await page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop)) - quick;
+  if (far < 2300) faults.push(`sections: 24 quick clicks of 100 px bring one only ${Math.round(far)} px on`);
+  await page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(400);
   // Fingers that go on pulling (a trackpad) get past it as well: it rests, and lets go.
   const y = () => page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop);
   let [still, from, before] = [0, await y(), await y()];
@@ -522,6 +568,7 @@ await Promise.all([
   ['paper', onPaper],
   ['colour', inColour],
   ['sections', bySections],
+  ['pointing', byPointing],
 ].filter(([name]) => !only || name === only).map(([, part]) => part()));
 await browser.close();
 console.log(faults.length ? faults.map((f) => `✗ ${f}`).join('\n') : `[travelling-pages] ${ORDER.length + 1} pages in two windows and on paper, all good`);

@@ -31,6 +31,7 @@ const GLIDE = 1.6;
 const FIRST = 'moment'; // the scene that is in the video
 /** Of the first scene. `even`: so many pictures in a row that take as long as each other; `most`: it waits no longer for those, and `ever`: for all of it; `room`: so long the room is empty at least, fading in included (ms). */
 const OPENS = { even: 8, most: 1500, ever: 7000, room: 1500 };
+const STAYS = { comes: 7000, ready: 14000 }; // (ms) no longer than this does whoever wants to go on wait for that, from when they first asked: while it is still on its way over the line; once it is here and nearly done
 const BREATH = 100; // between one step of what is prepared and the next (ms)
 const SHADERS = 6000; // it waits no longer for those (ms): then they are waited for where they are needed, as before
 /**
@@ -131,8 +132,23 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     };
   }, []);
 
-  // Whoever goes on already is not looking at who comes in, but waiting for the film: then it begins at once.
+  // Whoever wants to go on while all of it is still being made stays for that moment (the owner, 2026-12-29: "scroll protection initially … the initial slide serves as a pacifier"): the film at the next place would have to be made while it moves, and stood
+  // still. What is heavy begins at once then, under the video, instead of when everybody is in. True: not yet. `opened`: now one can (Travelling.jsx, `walks`).
   const cameRef = useRef(scene);
+  const askedRef = useRef(0);
+  flightRef.current.stays = () => {
+    if (!opening || still || !shown || plays || scene !== cameRef.current) return false;
+    calmRef.current.says();
+    askedRef.current ||= performance.now();
+    return performance.now() - askedRef.current < (stageRef.current ? STAYS.ready : STAYS.comes);
+  };
+  useEffect(() => {
+    if (!plays) return undefined;
+    const id = requestAnimationFrame(() => flightRef.current.opened?.()); // (it has taken over from the video by then)
+    return () => cancelAnimationFrame(id);
+  }, [plays]);
+
+  // Whoever goes on already is not looking at who comes in, but waiting for the film: then it begins at once.
   useEffect(() => {
     if (scene !== cameRef.current) calmRef.current.says();
   }, [scene]);

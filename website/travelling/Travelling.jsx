@@ -79,6 +79,12 @@ import './travelling.css';
 import './page.css';
 
 // The page under a place of the story (ONE-SITE.md): only fetched when somebody opens one.
+const ASKED = 2000; // (ms) so long ago is only just
+/** It gives a little under one's hand, and comes back. */
+const gives = (el) => {
+  if (!el?.animate || el.getAnimations().some((it) => it.id === 'gives')) return;
+  el.animate([{ translate: '0 0' }, { translate: '0 -11px', offset: 0.3, easing: 'cubic-bezier(0.3, 0, 0.3, 1)' }, { translate: '0 0' }], { id: 'gives', duration: 620, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
+};
 const Page = lazy(() => import('./Page.jsx'));
 
 /**
@@ -1562,7 +1568,16 @@ export default function Travelling() {
     }
     walks(axis, d, here);
   };
+  // The very first step waits until the film is all there (Film.jsx, `stays`). Meanwhile the picture gives a little and comes back, so one feels it is heard; and who has only just asked goes on by itself as soon as it can. (Not who asked long ago: they are
+  // looking at something again.)
+  const waitsRef = useRef(null);
   const walks = (axis, d, here) => {
+    waitsRef.current = null;
+    if (d > 0 && here.s === 0 && !readRef.current && flightRef.current.stays?.()) {
+      waitsRef.current = { axis, d, at: performance.now() };
+      gives(stageRef.current);
+      return;
+    }
     if (here.s === CLOSING) {
       // On from the last place: its page comes up, and the site goes on from there.
       if (d < 0) toStory(FORK);
@@ -1583,6 +1598,11 @@ export default function Travelling() {
       if (next != null) go(next, here.u, 'on');
       else toStory(FORK);
     }
+  };
+  flightRef.current.opened = () => {
+    const asked = waitsRef.current;
+    waitsRef.current = null;
+    if (asked && performance.now() - asked.at < ASKED && stateRef.current.s === 0 && !idleRef.current) step1(asked.axis, asked.d, true);
   };
   /** From the fork: into one of the eight, or to what is yours. */
   const onPath = (n) => (n < QUESTIONS.length ? go(n, stateRef.current.u, 'on') : toStory(CLOSING));

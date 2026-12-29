@@ -40,6 +40,7 @@ import { ABOUT, threadOf, through } from './threads.js';
 import { WHEEL, stepper } from './gesture.js';
 import './layout.css';
 import Picture from './Picture.jsx';
+import { forward } from './forward.js';
 import { dawns, sections } from './sections.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
@@ -727,7 +728,7 @@ function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread
       if (aside && all.length && at(aside)[1] > all.at(-1)[1]) all.push(at(aside));
       return all;
     };
-    const done = [sections(el, () => places(`${named}:not(:has(.nfg-walk))`).map(([, y]) => y)), dawns(el, () => places(named))];
+    const done = [sections(el, () => places(`${named}:not(:has(.nfg-walk))`).map(([, y]) => y), () => places('.trv-pg__main > .trv-pg__part:has(.nfg-walk)').filter(([part]) => !part.matches('.trv-pg__aside')).map(([part, y]) => [y, y + part.offsetHeight])), dawns(el, () => places(named))];
     return () => done.forEach((it) => it());
   }, [goes, slug]);
   const looks = () => {
@@ -1003,6 +1004,8 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const walksRef = useRef(walks);
   walksRef.current = walks;
   const paperRef = useRef(null);
+  const pageRef = useRef(null);
+  useEffect(() => forward(pageRef.current), []); // (what one points at takes a step forward)
   // The window is called what the page is called (the address changed without the site's router: Travelling.jsx), and the story's name again after.
   useEffect(() => {
     const was = document.title;
@@ -1045,7 +1048,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const wides = useRef({});
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
-    <div className={`trv-pg${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
+    <div ref={pageRef} className={`trv-pg${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
       {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} leads={leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && !isContents ? pictureOf(slug) : null}>
         {foot ? <div className="trv-col"><Column slug={slug} part={part} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} /></div> : null}
       </Band> : null}
