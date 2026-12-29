@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 129 · Two drawings beside their text
+
+The illustration session's round 106 merged and held against the text. *Side by side*: the new marks say what the table says, row by row. *Who you need*: beside their own words, except in a window of 1160, where the section is a little
+over 760 px wide and the five still stand on one floor above the rows. Told.
+
+- **Lesson:** a limit in px is worth trying at the widest window that still has the old layout.
+
 ### 128 · Why the check on pointing failed
 
 Merged the illustration session's round 105 (words in the drawings large enough to read; the discomfort in Murray's trauma centre as two rows) and looked at it beside its text: it says the same.
