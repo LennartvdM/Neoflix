@@ -440,6 +440,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg__tools a:hover, .trv-pg__tools a:focus-visible { color: var(--accent); text-decoration: underline; }
 .trv-pg__tools a.sheet { font-weight: 600; }
 .trv-pg__tools a i { display: block; font: 400 13px/1.4 var(--text); color: var(--soft); }
+.trv-pg__contents > .trv-pg__on { padding-inline: 0; }
 .trv-pg__contents > footer { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(28, 28, 110, 0.14); font-size: 15px; color: var(--soft); display: grid; gap: 8px; }
 
 @container leaf (max-width: 820px) {

@@ -39,7 +39,7 @@ export function Decide({ part, line }) {
         <Hand x={402} y={171} as="guide" r={13} />
       </svg>
       <dl>
-        {part.rows.map(([what, does, more]) => <div key={what} className={lit === what ? 'lit' : undefined} {...at(what)} onFocus={() => setLit(what)} onBlur={() => setLit(null)}><Own>{THINGS[what]}</Own><dt>{what}</dt><dd>{line(does)}</dd><dd className="more">{line(more)}</dd></div>)}
+        {part.rows.map(([what, does, more]) => <div key={what} className={lit === what ? 'lit' : undefined} {...at(what)} onFocus={() => setLit(what)} onBlur={() => setLit(null)}><Own>{THINGS[what]}</Own><dt><span className={`nfg-stroke${lit === what ? ' on' : ''}`}>{what}</span></dt><dd>{line(does)}</dd><dd className="more">{line(more)}</dd></div>)}
       </dl>
     </div>
   );
