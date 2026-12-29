@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 88 · The first look and the day, close by; and nothing blurred behind the words (2026-12-29)
+
+Expected: that all of mine can look alike now. *Kept.*
+
+- **From the recording to the session**: those who watch are as large as in 85, and those who don't see it yet look round the corner of the picture on every width (they were three large blurred
+  heads behind the text). What each remembers stays inside their own cloud, over their own head.
+- **On the day**: the camera's view is as it was. Taking it off the device and the phone on a stand are larger, with one or two people from close by.
+- `Near` and `Others` are gone from `props.jsx`, with their CSS: nothing of mine lies out of focus behind the words any more.
+- *What the family is asked* stays as it was: there the distance is what it is about, and the rings need the room.
+
 ### 87 · Asked three times, close by (2026-12-29)
 
 Expected: the same as 85 and 86. *Kept.* At the bed, then from behind the three with the chair beside the recording, then the three in front of their colleagues. How often they have been

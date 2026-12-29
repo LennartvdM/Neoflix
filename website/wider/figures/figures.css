@@ -342,8 +342,6 @@
 .nfg-walk__picture > div { position: sticky; top: 46px; }
 .nfg-walk__picture svg { width: 100%; height: auto; }
 .nfg-walk__beyond, .nfg-walk__soft { display: none; }
-.nfg-near { display: none; opacity: 0; transform: translateX(-70px); transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.9s; pointer-events: none; } .nfg-near.on { opacity: 1; transform: none; } .nfg-near.leans { transform: translateX(84px); }
-@media (prefers-reduced-motion: reduce) { .nfg-near { transition: none; } }
 /* Wide enough for both: the room is as wide as the page, and the text stands in it (Walk.jsx, `Beyond`). */
 @container (min-width: 641px) {
   .nfg-walk { --part: 63%; grid-template-columns: 35.5% minmax(0, 1fr); gap: 0; }
@@ -359,8 +357,6 @@
   .nfg-walk .nfg-room > .title { text-anchor: end; transform: translateX(520px); }
   /* (`said`: the heading right beside it says the same. Others say more, "in percent", and stay.) */
   .nfg-walk .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
-  .nfg-peek { display: none; }
-  .nfg-near { display: inline; }
   .nfg-walk .nfg-who.gone { --cap: #a9bbee; --body: #a3b4ea; --line: #8b9fdc; opacity: calc(4 - var(--k)); transform: translate(calc(-78px - var(--k) * 92px), 372px) scale(1.75) !important; }
   .nfg-walk__soft { display: block; position: absolute; inset: 0 auto 0 0; width: 39.5%; background: rgba(246, 249, 255, 0.52); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask: linear-gradient(90deg, #fff 84%, transparent); mask: linear-gradient(90deg, #fff 84%, transparent); pointer-events: none; }
 }
@@ -382,7 +378,6 @@
   .nfg-part.left .nfg-walk__beyond .window { transform: translateX(560px) scaleX(-1); }
   .nfg-part.left .nfg-walk .nfg-room > .floor { x: -40px; }
   .nfg-part.left .nfg-walk .nfg-room > .title { text-anchor: start; transform: none; }
-  .nfg-part.left .nfg-near { transform: translateX(560px) scaleX(-1) translateX(-70px); } .nfg-part.left .nfg-near.on { transform: translateX(560px) scaleX(-1); } .nfg-part.left .nfg-near.leans { transform: translateX(560px) scaleX(-1) translateX(84px); }
   .nfg-part.left .nfg-walk .nfg-who.gone { transform: translate(calc(638px + var(--k) * 92px), 372px) scale(-1.75, 1.75) !important; }
   .nfg-part.left .nfg-walk__soft { inset: 0 0 0 auto; -webkit-mask: linear-gradient(270deg, #fff 84%, transparent); mask: linear-gradient(270deg, #fff 84%, transparent); }
 }

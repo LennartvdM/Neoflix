@@ -6,7 +6,7 @@
 import React, { useId } from 'react';
 import { Person, filmed } from './people';
 import Walk from './Walk';
-import { Bed, Folk, Near, Others, Rack, Recording, Room, Says, Set } from './props';
+import { Bed, Close, Folk, Over, Rack, Recording, Room, Says, Set } from './props';
 
 const [FRONT, BACK] = [314, 262];
 const at = (as, is, x, y, look) => ({ as, is, x, y, look });
@@ -17,8 +17,8 @@ const STOPS = [
   { title: 'Just before you begin', frame: WHOLE, view: true, runs: true, people: [at('nurse', 'says', 126, FRONT, 126), at('doctor', 'team', 236, BACK, 130), at('nurse', 'team', 340, BACK, 130)], tape: [0, 0.06] },
   { title: 'The preparation', frame: WHOLE, view: true, runs: true, people: [at('nurse', 'all', 186, BACK, 280), at('doctor', 'all', 284, BACK, 240), at('nurse', 'all', 382, BACK, 280)], tape: [0, 0.5] },
   { title: 'And when it goes differently', frame: WHOLE, view: true, runs: true, people: [at('nurse', 'comes', 216, BACK, 280), at('doctor', 'comes', 292, BACK, 250), at('nurse', 'comes', 126, FRONT, 280), at('doctor', 'comes', 428, FRONT, 280)], tape: [0, 1] },
-  { title: 'Afterwards', frame: [52, 128, 148, 96], server: true, people: [at('nurse', 'takes', 280, FRONT, 420)], tape: [0, 1] },
-  { title: 'Your ward', frame: [236, 62, 88, 156], phone: true, people: [at('nurse', 'who', 130, FRONT, 280), at('parent', 'it', 430, FRONT, 280)] },
+  { title: 'Afterwards', frame: [30, 96, 196, 128], server: true, people: [] },
+  { title: 'Your ward', frame: [220, 40, 120, 214], phone: true, people: [] },
 ];
 const THINGS = ['camera', 'front', 'sound', 'start', 'timeout', 'server', 'phone', 'button'];
 
@@ -29,17 +29,14 @@ function Day({ at: n, lit }) {
   const pause = n === 2 && lit === 'timeout';
   const people = now.people.map((p) => (pause ? { ...p, look: p.x } : p));
   const [x, y, wide, high] = now.frame;
-  const says = (k) => (n === 1 ? (k === 0 ? 'told' : lit === 'team' ? 'yes' : null) : n === 5 && k === 1 && lit === 'it' ? 'yes' : null);
+  const says = (k) => (n === 1 ? (k === 0 ? 'told' : lit === 'team' ? 'yes' : null) : null);
   const taken = n === 4 && lit !== 'takes';
   const [from, to] = late ? [0.45, 0.5] : now.tape || [0, 0];
   const folk = [0, 1, 2, 3].map((k) => <Folk key={k} k={k} p={people[k]} at={n} lit={lit} things={THINGS} />);
   return (
     <Room title={now.title}>
-      {/* In the room itself, on this side of the camera. */}
-      <Near on={n === 1}><Others them={[['nurse', -236, 470, 2.6], ['doctor', -96, 500, 2.9]]} /></Near>
-      <Near on={n === 4}><g opacity="0.7"><Rack x={-276} y={396} k={1.5} /><Rack x={-94} y={396} k={1.5} /></g></Near>
       <clipPath id={clip}><rect x="40" y="62" width="480" height="264" rx="12" /></clipPath>
-      <Set on={now.phone}><path d="M280 214 L256 330 M280 214 L304 330 M280 214 V318" className="leg" /></Set>
+      <Set on={now.phone}><path d="M280 250 L240 394 M280 250 L320 394 M280 250 V380" className="leg" /></Set>
       <g data-is={now.phone ? 'phone' : 'camera'} className={`nfg-has nfg-sees${lit === 'camera' || lit === 'phone' ? ' lit' : ''}`}>
         <rect className="box" style={{ x, y, width: wide, height: high, rx: 18 }} />
         <rect className="glass" style={{ x: x + 12, y: y + 12, width: wide - 24, height: high - 24, rx: 10 }} />
@@ -56,9 +53,9 @@ function Day({ at: n, lit }) {
         <g className={`nfg-runs${now.runs && !late ? ' on' : ''}`}><circle cx="62" cy="84" r="7" style={{ fill: filmed['--rec'] }} /><path d="M78 84 h34" /></g>
         <g data-is="sound" className={`nfg-level${lit === 'sound' ? ' lit' : ''}`}>{[9, 16, 24, 14, 20].map((h, k) => <rect key={k} x={458 + k * 10} y={96 - h} width="6" height={h} rx="3" style={{ '--n': k }} />)}</g>
       </Set>
-      <Set on={now.server} is="server" lit={lit}><Rack x={440} y={206} locked /></Set>
-      <Set on={now.phone} is="phone" lit={lit}><path d="M272 138 v-8 a8 8 0 0 1 16 0 v8" className="lock" /><rect x="267" y="137" width="26" height="21" rx="4" className="locked" /></Set>
-      <Recording x={taken ? 440 : 126} y={taken ? 168 : 176} k={0.9} on={n === 4} />
+      <Set on={now.server}><g data-is="server" className={`nfg-has${lit === 'server' ? ' lit' : ''}`}><Rack x={464} y={220} k={1.35} locked /></g><Close is="takes" lit={lit} them={[['nurse', 298, 0.6]]} k={1.9} y={402} /></Set>
+      <Set on={now.phone}><g data-is="phone" className={`nfg-has${lit === 'phone' ? ' lit' : ''}`} transform="translate(-140 -72) scale(1.5)"><path d="M272 138 v-8 a8 8 0 0 1 16 0 v8" className="lock" /><rect x="267" y="137" width="26" height="21" rx="4" className="locked" /></g><Close is="who" names={['it']} lit={lit} them={[['nurse', 116, 0.6]]} k={1.8} y={400} /><Close is="it" names={['who']} lit={lit} them={[['parent', 446, -0.6]]} k={1.8} y={400} /><Over x={446} y={400} k={1.8} says={lit === 'it' ? 'yes' : null} /></Set>
+      <Recording x={taken ? 464 : 128} y={taken ? 158 : 160} k={1.2} on={n === 4} />
       {[0, 1, 2].map((k) => <Says key={k} x={people[k]?.x ?? 0} y={people[k]?.y ?? FRONT} says={says(k)} />)}
       <Set on={!!now.tape}>
         <text x="20" y="384" className="many">The recording</text>
