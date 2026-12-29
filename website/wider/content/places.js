@@ -68,9 +68,9 @@ export const PLACES = {
     title: 'For a head of department',
     text: `What you’ll probably be asked for is a small trial: one procedure, a few volunteers, a phone or camera that belongs to the ward, and half an hour when both doctors and nurses are able to come.
 
-What it brings is mostly practical, such as differences between colleagues that can be passed on as tips. The [evidence for guideline adherence](/questions/does-it-work) is reasonable, while the effect on patients is still an open question.
+What it brings is mostly practical, such as differences between colleagues that can be passed on as tips. The [evidence for guideline adherence](/questions/does-it-work#What the studies found) is reasonable, while the effect on patients is still an open question.
 
-At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. In trauma centres in the United States, [staff and support were more of a problem](/questions/to-keep-going) than legal worries.
+At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. In trauma centres in the United States, [staff and support were more of a problem](/questions/to-keep-going#Where it stopped) than legal worries.
 
 The most important thing you can do beforehand is to agree that recordings will never be used to assess staff.`,
     open: 'What makes a neonatal unit stop, since the four on these pages all kept going.',
@@ -154,7 +154,7 @@ What you get to see depends a lot on where the camera is. More angles show more,
 
 It does take time: preparing a session costs the chair two to three hours, with this included, and on a busy unit it would be tempting to skip. The staff who were interviewed valued it, though, and you can see why if the alternative is watching yourself for the first time in front of a full room.
 
-Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia staff can open the recordings and look at them on their own, and in Melbourne somebody who led a resuscitation can go through it [with a senior doctor](/questions/other-uses) first.`,
+Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia staff can open the recordings and look at them on their own, and in Melbourne somebody who led a resuscitation can go through it [with a senior doctor](/questions/other-uses#Coaching in Melbourne) first.`,
     open: 'How much time it takes the people in the recording.',
     from: ['Paper 2', 'Paper 4', 'Weimar 2025', 'film', 'Philadelphia'],
     sheets: ['first-look'],
@@ -165,7 +165,7 @@ Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia 
 
 One of them [chairs](/sheets/chair), and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. The rules matter most when somebody is worried, as in the exchange from the film below. It’s about a procedure by Ruben, one of their colleagues. The senior nurse is asked to put it differently, and ends up with the same concern in a form that Ruben can answer.
 
-Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It needs [attention for as long as you go on](/questions/to-keep-going).`,
+Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It needs [attention for as long as you go on](/questions/to-keep-going#Once in a while, together).`,
     open: 'Whether mixed sessions work better than separate ones, which nobody has compared as far as we know.',
     from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'Leiden'],
     sheets: ['afterwards'],
@@ -190,7 +190,7 @@ The rules usually become stricter once people can be recognised, or when a recor
   },
   'kept-for': {
     title: 'How long do you keep it?',
-    text: `That differs a lot [between the units](/questions/like-ours), from until it has been used in a session to seven years. In Leiden it depends on whether people can be recognised, and whether the recording is part of the medical record. In Melbourne it follows from the rules of the state. It’s useful to have decided on it before you begin. Staff will probably want to know as well. After an incident it may be different, because a recording might then [have to be kept](/questions/a-mistake).
+    text: `That differs a lot [between the units](/questions/like-ours#Side by side), from until it has been used in a session to seven years. In Leiden it depends on whether people can be recognised, and whether the recording is part of the medical record. In Melbourne it follows from the rules of the state. It’s useful to have decided on it before you begin. Staff will probably want to know as well. After an incident it may be different, because a recording might then [have to be kept](/questions/a-mistake#To ask your legal department).
 
 Wherever you keep them, it’s best to use the hospital’s own systems and avoid USB sticks.`,
     open: 'How long Vienna keeps its recordings.',
@@ -200,7 +200,7 @@ Wherever you keep them, it’s best to use the hospital’s own systems and avoi
     title: 'Can the family see it too?',
     text: `In Leiden and Vienna they can. Melbourne and one of the hospitals in Philadelphia don’t show recordings to parents.
 
-If you’re concerned that it might lead to complaints, parents in Leiden who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if [something had gone wrong](/questions/a-mistake). It’s no way to prevent a complaint, though, and somebody who has one should hear where to go with it.
+If you’re concerned that it might lead to complaints, parents in Leiden who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if [something had gone wrong](/questions/a-mistake#If something goes wrong). It’s no way to prevent a complaint, though, and somebody who has one should hear where to go with it.
 
 The team has learned from it too. After parents had told them what they had needed during those minutes, later recordings showed more attention for them.`,
     open: 'What parents outside Leiden think of it, and what the other hospital in Philadelphia does.',
@@ -208,9 +208,9 @@ The team has learned from it too. After parents had told them what they had need
   },
   'what-changed': {
     title: 'What changed because of it?',
-    text: `Mostly small things, and a few that took months. Leiden wrote down what came up in the sessions, and after nine months that was 120 points. Seven in ten were colleagues doing the same thing in different ways, and those went round as tips. The rest led to training, a change in a protocol or equipment, or [a question for an expert](/questions/other-uses).
+    text: `Mostly small things, and a few that took months. Leiden wrote down what came up in the sessions, and after nine months that was 120 points. Seven in ten were colleagues doing the same thing in different ways, and those went round as tips. The rest led to training, a change in a protocol or equipment, or [a question for an expert](/questions/other-uses#From a recording to a study).
 
-Not everything held the first time. Twenty-five points came back on a later recording and needed another round, as with the gloves further down this page. [Watching together with Vienna](/questions/two-units) led to a few more changes, in both units.`,
+Not everything held the first time. Twenty-five points came back on a later recording and needed another round, as with the gloves further down this page. [Watching together with Vienna](/questions/two-units#Seven differences) led to a few more changes, in both units.`,
     open: 'Whether the changes made a difference to the babies.',
     from: ['Paper 3', 'Paper 6'],
     sheets: ['points'],
@@ -259,7 +259,7 @@ What needs attention again after a while is whether people still feel safe. Acco
 
 Melbourne has gone furthest with teaching. Highlights of their recordings are part of the hospital’s own resuscitation training, and most of their sessions are for junior doctors. In Leiden, examples of clear communication went into the newborn life support course.
 
-A recording that was made to improve care can’t simply be used for something else, though. When it leaves your own unit, or is going to be used for research, [families](/questions/the-familys-say) and staff usually have to be asked again, although the units differ in this. So it helps to think about this before you delete everything.`,
+A recording that was made to improve care can’t simply be used for something else, though. When it leaves your own unit, or is going to be used for research, [families](/questions/the-familys-say#What the units ask) and staff usually have to be asked again, although the units differ in this. So it helps to think about this before you delete everything.`,
     open: 'Whether babies are better off when staff have been taught with recordings.',
     from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 3', 'Paper 5'],
   },
@@ -277,7 +277,7 @@ The recordings were anonymised and only shared on screen, so they never left the
     title: 'Outside neonatology',
     text: `We can only speak from experience about neonatal units, since that’s what [all four of them](/questions/like-ours) are. Recording and review has been studied in other places as well, including trauma, obstetrics, paediatrics and resuscitation teams, and some of that work goes back to the 1960s.
 
-Much of what you’ll find here is about working with colleagues, such as [asking for their consent](/questions/the-staffs-say), [watching it with them first](/questions/the-first-look) and [discussing each other’s work](/questions/the-room), and we’d expect that to be much the same elsewhere. There’s [a trauma team that was asked about it](/questions/the-staffs-say) before and after they began. Consent from patients is different, because yours can often speak for themselves. Further down is what some of them said when they were asked.
+Much of what you’ll find here is about working with colleagues, such as [asking for their consent](/questions/the-staffs-say#Asking three times, as in Leiden), [watching it with them first](/questions/the-first-look#From the recording to the session) and [discussing each other’s work](/questions/the-room), and we’d expect that to be much the same elsewhere. There’s [a trauma team that was asked about it](/questions/the-staffs-say#In a team that was new to it) before and after they began. Consent from patients is different, because yours can often speak for themselves. Further down is what some of them said when they were asked.
 
 If you try it in your own field, we’d be interested to hear how it went.`,
     open: 'How it goes in a unit outside neonatal care that has begun with these pages.',

@@ -49,7 +49,7 @@ for (const [slug, more] of Object.entries(MORE)) {
     }
     for (const text of [x.text, x.what, x.note, ...(x.lines || []).map((l) => l.text || l), ...(x.rows || []).flat(), ...(x.steps || []).map((s) => s.text), ...(x.tells || []).map((t) => t.text)].filter(Boolean)) {
       for (const { to } of cut(text).filter((b) => b.to)) {
-        const [, kind, id] = to.split('/');
+        const [, kind, id] = to.split('#')[0].split('/');
         if ((kind === 'questions' && !PLACES[id]) || (kind === 'sheets' && !SHEETS[id])) no(`${to} is no page`);
       }
     }
@@ -73,6 +73,8 @@ if (!find('GDPR')[0].says.some(([w, found]) => found && w === 'GDPR')) wrong.pus
 const speaksOf = Object.fromEntries(Object.keys(PLACES).map((slug) => [slug, new Set([...JSON.stringify([PLACES[slug], MORE[slug] || []]).matchAll(/\]\(\/questions\/([\w-]+)/g)].map(([, to]) => to).filter((to) => to !== slug))]));
 for (const [slug, out] of Object.entries(speaksOf)) {
   for (const to of out) if (!PLACES[to]) wrong.push(`${slug}: /questions/${to} is no page`);
+  // A link to a section, by its name: the page would open at its top without a word if the section weren't there.
+  for (const [, to, part] of JSON.stringify([PLACES[slug], MORE[slug] || []]).matchAll(/\]\(\/questions\/([\w-]+)#([^)]+)\)/g)) if (!MORE[to]?.some((x) => x.name === part)) wrong.push(`${slug}: “${part}” isn't on ${to}`);
   const by = Object.values(speaksOf).filter((o) => o.has(slug)).length;
   if (out.size < 2) wrong.push(`${slug} leads on to ${out.size} other pages in its text`);
   if (by < 2) wrong.push(`${slug} is mentioned on ${by} other pages`);

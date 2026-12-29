@@ -41,7 +41,7 @@ const day = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'long', 
 const { metafile } = await build({
   stdin: {
     contents: `import React, { useEffect, useState } from 'react'; import { createRoot } from 'react-dom/client';
-      import './travelling/travelling.css'; import './travelling/page.css'; import Page from './travelling/Page.jsx'; // (in this order: the figures' own styles come last, as on the site)
+      import './travelling/travelling.css'; import './travelling/page.css'; import Page from './travelling/Page.jsx'; import { besidePage } from './travelling/captions.js'; // (in this order: the figures' own styles come last, as on the site)
       import { CONTENTS_PAGE, ORDER } from './travelling/site.js'; import { PLACES } from './wider/content/places.js';
       const all = [CONTENTS_PAGE, ...ORDER];
       // #a-mistake is a page, #sheet-agreement a sheet on its page.
@@ -51,6 +51,10 @@ const { metafile } = await build({
         useEffect(() => { const f = () => go((now) => { const to = here(); return now.slug === to.slug && !to.anchor ? now : to; }); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
         const read = (slug, anchor = null) => { go({ slug, anchor }); if (location.hash.slice(1) !== slug) location.hash = slug; };
         const n = all.indexOf(at.slug), none = () => {};
+        // The column beside the text, with where else it is about this, as wide as on the site; only the film over it isn't here (\`foot\`: the bar at the top, and the air under it).
+        const wide = () => { try { return besidePage(null, 0, innerWidth, innerHeight).side; } catch { return innerWidth >= 760 && innerHeight >= 560 ? Math.round(Math.min(340, Math.max(224, innerWidth * 0.27))) : 0; } };
+        const [side, setSide] = useState(wide);
+        useEffect(() => { const f = () => setSide(wide()); addEventListener('resize', f); return () => removeEventListener('resize', f); }, []);
         return (<>
           <header className="ov">
             <button type="button" disabled={!n} onClick={() => read(all[n - 1])} aria-label="The page before">‹</button>
@@ -60,8 +64,8 @@ const { metafile } = await build({
             <button type="button" disabled={n === all.length - 1} onClick={() => read(all[n + 1])} aria-label="The next page">›</button>
             <span>As it was on ${day}</span>
           </header>
-          <div className="trv"><Page slug={at.slug} anchor={at.anchor} band={0} side={0} said={null} is={{ s: null, q: null, u: null, slug: null }}
-            does={{ onRead: read, onShut: (to) => read(CONTENTS_PAGE), onLeave: none, onPlace: none, onUnit: none, onAside: none, onWalk: none, onLean: none }} /></div>
+          <div className="trv"><Page slug={at.slug} anchor={at.anchor} band={0} side={side} foot={side ? 80 : 0} said={{ tag: '', h: '' }} is={{ s: null, q: null, u: null, slug: null }}
+            does={{ onRead: read, onShut: (to) => read(CONTENTS_PAGE), onLeave: none, onPlace: none, onUnit: none, onAside: none, onWalk: (axis, d) => { const to = all[n + d]; if (to) read(to); }, onLean: none, onFollow: (lead) => read(lead.page, lead.sheet ? 'sheet-' + lead.sheet : { part: lead.part }), onNamed: none, onReads: none, onCalm: none, onTucks: none, onPast: none }} /></div>
         </>);
       }
       createRoot(document.getElementById('root')).render(<Overview />);`,
@@ -107,7 +111,8 @@ ${styles}
 .ov span { margin-left: auto; font-weight: 400; font-size: 13px; color: #b9c4e2; }
 @media (max-width: 620px) { .ov span { display: none; } .ov select { flex: 1; } }
 .trv-pg { top: 52px; }
-.trv-pg__film, .trv-pg__sheet header button { display: none; } /* there is no film here, and an artifact cannot print */
+.trv-pg__film, .trv-pg__sheet header button, .trv-pg__band > :is(.trv-pg__back, .trv-pg__said, .trv-pg__marks, em) { display: none !important; } /* there is no film here, and an artifact cannot print */
+.trv-pg.column .trv-col { top: 30px; bottom: 20px; } .trv-pg.column .trv-pg__band::after { inset: 0; background: #e3ebf8; }
 </style>
 </head>
 <body>

@@ -88,13 +88,13 @@ await check('every page behind the story is there, and so is what it leads to', 
     }
     for (const bit of paragraphs(PLACES[slug].text).flatMap(cut)) {
       if (typeof bit === 'string' && /\]\(/.test(bit)) throw new Error(`${slug}: a link that isn't one, in "${bit.slice(0, 60)}"`);
-      if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1)}/index.html`);
+      if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1).split("#")[0]}/index.html`);
     }
     for (const m of PLACES[slug].moments || []) await mustExist(`videos/session/${m.still}.webp`, 500);
     for (const id of PLACES[slug].sheets || []) if (!SHEETS[id]) throw new Error(`${slug}: no sheet "${id}"`);
   }
   const { CHANGED, OTHERS } = await import('../wider/content/what-changed.js');
-  for (const bit of [...CHANGED, ...OTHERS.units].flatMap((x) => cut(x.text))) if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1)}/index.html`);
+  for (const bit of [...CHANGED, ...OTHERS.units].flatMap((x) => cut(x.text))) if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1).split("#")[0]}/index.html`);
   for (const id of Object.keys(SHEETS)) await mustExist(`sheets/${id}/index.html`, 500);
   // Every page of the old toolbox leads on to one of them (or says why not).
   const { NOW } = await import('../wider/content/from-toolbox.js');

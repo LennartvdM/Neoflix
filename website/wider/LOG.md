@@ -30,6 +30,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 127 · In the new house
+
+The story's branch is on GitHub again (c4212c5) and merged: every section in one frame, a column beside the text with where else it is about this, and twelve threads. Their lines read beside our sections: they hold.
+
+- **Links to a section.** Asked for in round 114, there now: 85 of the 121 links in our texts go to the section they mean instead of the top of a page. The rest mean the whole page. `wider-more.mjs` fails when a section named in a link isn't
+  on that page. "We already debrief" still has five to a page: on a phone it has words of its own (`travelling/phone-pages.js`), and those have to change with it. Asked.
+- **The overview** has the column too, without the film: one can follow a subject there as on the site.
+- **Lesson:** a link that lands on the exact place shows at once whether it was right.
+
 ### 126 · The order after a day of adding
 
 Seven parts came in today, each where there was room. Read as a list ("On this page"), three pages had lost their line. **Now:** the examples of what changed stand together, then what happened when once wasn't enough, then how a point is
