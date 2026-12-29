@@ -7,7 +7,7 @@
  * Whether somebody comes in at the beginning is known by `public/travelling-start.js`: it says so on <html> (`trv-begins`). (No script in the page: the
  * site allows none, netlify.toml.)
  */
-import { STORY } from './places.js';
+import { PHONE } from './phone.js';
 
 const html = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -18,14 +18,12 @@ export const FIRST = {
 @media (max-width: 479px) and (max-aspect-ratio: 19/20), (max-width: 599px) and (max-aspect-ratio: 19/20) and (pointer: coarse) {
   #trv-first { background: radial-gradient(120% 90% at 70% 8%, #eef3fb 0%, #dfe7f3 58%, #d3deed 100%); }
   .trv-begins #trv-first-words { --k: min(100vw / 700, 100dvh / 1180); display: block; position: fixed; z-index: 1; left: calc(44 * var(--k)); top: calc(60dvh + 18 * var(--k)); width: calc(100vw - 88 * var(--k)); pointer-events: none; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  #trv-first-words p { margin: 0; }
-  .trv-begins .trv-words .trv-words__tag.on, .trv-begins .trv-words .trv-words__h.on { animation: none; }
-  #trv-first-words p:first-child { font: 600 calc(21 * var(--k))/1.2 'Inter', system-ui, sans-serif; letter-spacing: 0.11em; text-transform: uppercase; color: #0c6a70; }
-  #trv-first-words p:last-child { margin-top: calc(15 * var(--k)); font: 500 calc(50 * var(--k))/1.04 'Space Grotesk', 'Inter', system-ui, sans-serif; letter-spacing: -0.02em; text-wrap: balance; color: #1c1c6e; }
+  #trv-first-words p { margin: 0; font: 400 calc(42 * var(--k))/1.32 'Space Grotesk', 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; text-wrap: balance; color: #1c1c6e; }
+  .trv-begins .trv-words .trv-words__h.on { animation: none; }
 }
 </style>`,
   ground: '<div id="trv-first"></div>',
-  words: `<div id="trv-first-words"><p>${html(STORY[0].tag)}</p><p>${html(STORY[0].h)}</p></div>`,
+  words: `<div id="trv-first-words"><p>${html(PHONE.moment[0])}</p></div>`,
 };
 
 /** Its own words are there (`there`), or nobody is at the beginning any more: from one picture to the next, and those do not come up once more (`trv-begins`). */

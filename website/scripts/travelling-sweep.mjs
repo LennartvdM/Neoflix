@@ -9,6 +9,7 @@
 //
 //   bash build.sh && node website/scripts/travelling-sweep.mjs [desk | beside | tale | walk]
 
+import { PHONE } from '../travelling/phone.js';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
@@ -89,6 +90,7 @@ function measure(view) {
       if (there < 0.95) wrong.push(`only ${there} there: "${el.textContent}"`);
     });
     each(words, (node) => {
+      if (node.parentElement.matches('.beat:not(.on)')) return undefined; // (on a phone one beat at a time)
       if (seen(node.parentElement) < 0.15) return wrong.push(`never said: "${node.data.trim().slice(0, 40)}"`);
       for (const r of boxes(node)) {
         if (r.top < view.top - 8 || r.bottom > view.bottom + 8 || r.left < view.left + 8 || r.right > view.right - 8) return wrong.push(`outside the window: "${node.data.trim().slice(0, 40)}"`);
@@ -205,6 +207,12 @@ const jobs = SCREENS.map(({ some }) => QUESTIONS.flatMap((question, q) => UNITS.
 let visited = 0;
 
 /** All there is at a place, at once: set by hand on the map; where the film plays, by the space bar. */
+async function lastBeat(page) {
+  for (let n = 0; n < 6 && !(await page.locator('.trv-words:not(.gone) .beat:last-of-type.on').count()); n += 1) {
+    await page.keyboard.press('ArrowDown');
+    await page.waitForTimeout(500);
+  }
+}
 async function deepest(page) {
   const set = page.locator('.trv-console__depth button');
   if (!(await set.count())) {
@@ -239,14 +247,21 @@ async function visit(n) {
     const slides = () => !document.getAnimations().some((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations !== Infinity && a.effect.target?.closest?.('.trv-view .trv-sat, .trv-view .trv-st, .trv-words'));
     await page.waitForFunction(slides, null, { timeout: 15000 }).catch(() => found.push(`${at}: does not come to rest`));
     // The words come at the film's pace, and here that is a slow one.
-    const said = () => [...document.querySelectorAll('.trv-words:not(.gone) *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())).every((e) => {
+    const said = () => [...document.querySelectorAll('.trv-words:not(.gone) *')].filter((e) => !e.matches('.beat:not(.on)') && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())).every((e) => {
       let o = 1;
       for (let p = e; p && !p.classList.contains('trv-words'); p = p.parentElement) o *= +getComputedStyle(p).opacity;
       return o > 0.15;
     });
     await page.waitForFunction(said, null, { timeout: 12000 }).catch(() => {});
     const view = await windowOf(page);
-    for (const what of await page.evaluate(measure, { ...view, least: screen.least, film: screen.film !== false })) found.push(`${at}: ${what}`);
+    const beats = Math.max(1, await page.locator('.trv-words:not(.gone) .beat').count()); // (travelling/phone.js)
+    for (let beat = 0; beat < beats; beat += 1) {
+      if (beat) {
+        await page.keyboard.press('ArrowDown');
+        await page.waitForTimeout(2600);
+      }
+      for (const what of await page.evaluate(measure, { ...view, least: screen.least, film: screen.film !== false })) found.push(`${at}${beats > 1 ? `, beat ${beat + 1}` : ''}: ${what}`);
+    }
     for (const what of await clearOfSigns(page, screen, QUESTIONS.indexOf(question), UNITS.indexOf(unit))) found.push(`${at}: ${what}`);
     visited += 1;
     // Stepped back, once per question: every room, whole and in the window.
@@ -308,6 +323,7 @@ async function swipe() {
     const touch = await page.context().newCDPSession(page);
     const send = (type, ...at) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: at.length ? [{ x: at[0], y: at[1] }] : [] });
     for (const [dx, dy, to] of [[0, -1, addressOf(2, 0)], [-1, 0, addressOf(2, 1)], [0, 1, addressOf(1, 1)]]) {
+      if (dy < 0) await lastBeat(page); // (a swipe up is the next beat first)
       await send('touchStart', 190, 380);
       for (let k = 1; k <= 12; k += 1) await send('touchMove', 190 + dx * k * 14, 380 + dy * k * 14);
       await send('touchEnd');
@@ -335,11 +351,12 @@ async function swipe() {
     if ((await page.evaluate(() => window.location.search)) !== was) found.push('swipe: over the page as published it went somewhere');
     // And with a finger to a source and back: what leads back has to be on the screen there.
     await page.locator('.trv-console__switch button').first().tap();
-    await deepest(page);
-    await page.locator('.trv-words__under a[href^="/"]').first().tap({ timeout: 15000 });
-    await page.locator('.walk-card__back').tap({ timeout: 9000 }).catch(() => found.push('swipe: no way back from a source'));
+    // (What an answer rests on is on its page there, and the way to it comes with the last of its beats: phone.js.)
+    await lastBeat(page);
+    await page.locator('.trv-words__read').tap({ timeout: 15000 });
+    await page.locator('.trv-pg__film').first().tap({ timeout: 9000 }).catch(() => found.push('swipe: no way back from a page'));
     await page.waitForTimeout(1500);
-    if ((await page.evaluate(() => window.location.search)) !== was) found.push('swipe: back from a source is not where it left');
+    if ((await page.evaluate(() => window.location.search)) !== was) found.push('swipe: back from its page is not where it left');
   } catch (e) {
     found.push(`swipe: ${e.message.split('\n')[0]}`);
   }
@@ -403,9 +420,16 @@ async function tale(n) {
     await page.goto(base);
     await page.waitForSelector('.trv-film.shown[data-plays]');
     for (let k = 0; k < FORK; k += 1) {
+      // (On a phone a place has beats, travelling/phone.js: all of them first, and each is measured as well.)
+      if (k && screen.touch) {
+        for (let beat = 1; beat < PHONE[SCENES.story[k - 1] === 'onfilm' ? 'film' : SCENES.story[k - 1]].length; beat += 1) {
+          await page.keyboard.press('ArrowDown');
+          await said(`s:${k - 1}`);
+        }
+      }
       if (k) await on();
       // (At `wider` the first step is held once: the rooms nobody opened come forward.)
-      if (k === SCENES.story.indexOf('wider') + 1) {
+      if (!screen.touch && k === SCENES.story.indexOf('wider') + 1) {
         await page.waitForTimeout(1500);
         await on();
       }
@@ -467,6 +491,7 @@ if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), v
 if (!part || part === 'beside') await Promise.all([visit(2), visit(3), visit(4), visit(8), narrow()]);
 if (!part || part === 'phone') await Promise.all([visit(5), visit(6), visit(7), swipe()]);
 if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5, 6, 7, 8, 9].map(tale));
+if (part === 'beats') await Promise.all([5, 7].map(tale)); // (the story on a phone alone: travelling/phone.js)
 // These two are about time: not while the others keep the machine busy.
 if (!part || part === 'walk') await Promise.all([walk(), flick(true), flick(false)]);
 await browser.close();

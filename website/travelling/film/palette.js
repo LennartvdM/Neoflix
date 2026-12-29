@@ -38,7 +38,7 @@ export const REAL = {
   wall: ['#e0dae2', '#cfc2d3', '#bba7c3'],
   low: ['#b5abbb', '#8c7896', '#6f5780'],
   floor: ['#c6b1a8', '#a87d66', '#965c42'],
-  floorIn: ['#b3a8b9', '#8f7f9b', '#75628a'], // where they operate: the table is brown there, and brown on brown is nothing (the owner, 2026-12-28)
+  floorIn: ['#aaa8c2', '#807ea8', '#625f94'], // where they operate: the table is brown there, and brown on brown is nothing (the owner, 2026-12-28; and then: "floor should also be colder hue")
   floorLit: ['#d9cbc8', '#c39c89', '#b07a62'], // where the floor is only what is behind everybody: no light of its own falls on it
   under: ['#f5f1f5', '#f6eef3', '#f2e4ec'], // under words that stand in it: its floor, much lighter
   ceiling: ['#ebe6ec', '#e5dce8', '#dacbe0'],
@@ -70,5 +70,18 @@ export const REAL = {
   line: ['#574a66', '#4d3a5c', '#40294f'], // round things
 };
 export const real = (name) => REAL[name][DEGREE];
+/**
+ * The same things in the colours of all the rest: beside a text one reads, until one points at it (footage.js, `colours`; in the drawings wider/figures/filmed.js). The owner, 2026-12-29: "just do the muted
+ * parts in full site palette, that's less confusing".
+ */
+export const PALE = {
+  doctor: '#8296f0', nurse: '#74bcc6', other: '#b9c8e4', guide: '#93a0c8', learner: '#a5b4f5', family: '#eef3fc',
+  doctorSkin: '#f3f5ff', nurseSkin: '#f3fafb', otherSkin: '#f8faff', guideSkin: '#f5f7fd', colleagueSkin: '#e2e8f6', learnerSkin: '#f4f6ff', familySkin: '#fbfcff',
+  dark: '#6f7fae', fair: '#a9b8de', grey: '#c3cfe8', gown: '#dcebf6', mask: '#a4dce6', gloves: '#97e0e5', glovesThin: '#d3f1f4',
+  baby: '#fbfdff', towel: '#f1f5fd', hat: '#8fdbe0', heart: '#8fdbe0',
+  wall: '#dfe8f8', low: '#bccaf0', floor: '#aebfe2', floorIn: '#aebfe3', floorLit: '#c9d6f1', under: '#f6f9fe', ceiling: '#d3dff5', white: '#ffffff', sheet: '#f6f8fd', wood: '#aab9f3', deepWood: '#c6d2f6',
+  steel: '#b9c8e4', iron: '#8b9ac2', daylight: '#e6fbf6', lamp: '#f3f8ff', sign: '#8fdbe0', glass: '#74bcc6', leafLight: '#8fdbe0', leaf: '#8fc9cf', berry: '#8ea0ee', straw: '#c8d3fb', paper: '#f9fbff', ink: '#3b5bdb',
+  rec: '#8296f0', screen: '#8fa0cc', shade: '#9aa8d0', sun: '#ffffff', sky: '#f2f7ff', ground: '#a9bbdd', cool: '#dbe6ff', air: '#dfe8f8', line: '#5f6fae',
+};
 /** The line round it, where it is drawn flat (wider/figures): its own colour, a good deal deeper. */
 export const edge = (name, k = 0.64) => `#${[1, 3, 5].map((i) => Math.round(parseInt(real(name).slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')}`;

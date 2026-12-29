@@ -21,6 +21,7 @@
  * is *on*, a tablet or a phone, is ours.) Their names lie on the floor before them (`captions.js`).
  */
 import * as THREE from 'three';
+import { leads } from '../pointing.js';
 import { ON, crowded } from '../outline.js';
 import { HAIR, HEAD, INK, PALM, ROLE, beside, capGeometry, hair, clamp, clay, ease, mesh, mix, onBody, person, pill, seg, slab, span } from '../kit.js';
 import { gives } from '../notice.js';
@@ -186,7 +187,7 @@ export default function units({ scene }) {
   group.add(place);
   const photo = broll('ward', { h: 1.9 }); // one of the four, as it really is
   const [tablet, pc, phone] = [TABLET, PC, PHONE].map(({ x, y, z, s, turn = 0, rx = 0, take }) => {
-    const o = gives(new THREE.Group(), 'rocks');
+    const o = leads(gives(new THREE.Group(), 'rocks'), 'screen');
     const screen = screenOf(film, take);
     screen.position.z = -0.55; // its own middle in the middle
     o.add(screen);

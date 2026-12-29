@@ -9,7 +9,7 @@
 .trv-pg {
   --edge: clamp(20px, 5vw, 64px); /* the white beside the text, and beside everything that stands in line with it (the owner: “plenty of white space padding for a calm vibe”) */
   --soft: var(--ink-soft);
-  position: fixed; inset: 0; z-index: 60; overflow: hidden;
+  position: fixed; inset: 0; z-index: 60; overflow: hidden; overflow: clip; /* (not only hidden: that a browser may still scroll, for a word it found or a link it goes to, and all of the page stood a strip too high) */
   font: 17px/1.6 var(--text); color: var(--ink); text-align: left;
   animation: trv-pg-in 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both;
 }
@@ -20,9 +20,11 @@
 .trv-pg :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
 .trv-pg :where(ul, ol) { list-style: none; }
 .trv-pg a { color: var(--accent); text-underline-offset: 3px; }
+.trv-pg__main :is(p, dd) a:not([class]), .trv-pg__answer a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); } /* (in running text a link isn't told by its colour alone) */
+.trv-pg__main :is(p, dd) a:not([class]):hover, .trv-pg__answer a:not([class]):hover { text-decoration-color: currentColor; }
 .trv-pg :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .trv-pg h1:focus { outline: none; }
-.trv-pg button { font: inherit; color: inherit; cursor: pointer; }
+:where(.trv-pg) button { font: inherit; color: inherit; cursor: pointer; } /* (a button's own look is always stronger than this) */
 
 /* The film's place: what is there is the stage itself, behind. It is always in the window: the wheel over it walks on, a press goes back into it. */
 .trv-pg__band { position: absolute; left: 0; right: 0; top: 0; height: var(--band); touch-action: none; }
@@ -66,6 +68,7 @@
 .trv-pg.beside .trv-pg__back { background: linear-gradient(#e9f0fa 96px, rgba(233, 240, 250, 0) 190px); }
 .trv-pg.beside .trv-pg__said { left: 28px; right: 24px; top: 30px; translate: none; width: auto; }
 .trv-pg.beside .trv-pg__band em { left: 28px; right: auto; bottom: 76px; }
+@media (max-height: 500px) { .trv-pg.beside .trv-pg__band em { display: none; } } /* (a phone on its side: there it would lie over the film) */
 .trv-pg.beside .trv-pg__marks { left: 23px; right: 0; bottom: 18px; }
 .trv-pg.beside .trv-pg__marks button { width: 10.5px; }
 .trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; clip-path: inset(-100vh 0 0 0); border-radius: 20px 20px 0 0; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); }
@@ -74,9 +77,25 @@
 
 /* The text scrolls by itself, under the bar. Where there is more of it, it goes over into the paper. */
 .trv-pg__leaves { position: relative; flex: 1; min-height: 0; }
-.trv-pg__leaf { position: absolute; inset: 0 auto 0 0; width: var(--wide, 100%); container-type: inline-size; }
+.trv-pg__leaf { position: absolute; inset: 0 auto 0 0; width: var(--wide, 100%); container: leaf / inline-size; }
 .trv-pg__scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .trv-pg__scroll > div { padding-bottom: 48px; }
+/* The bar at its side: a thin line and nothing round it, no track and no arrows (the owner, 2026-12-28: "design a more minimal scroll bar"). It is easier to take hold of than it looks.
+   (`!important`: index.css hides every scroll bar of the site that way. Here one needs it: it says how long the text is. The preview has no index.css, so there it was the browser's own.) */
+@media (hover: hover) {
+.trv-pg :is(.trv-pg__scroll, .trv-pg__parts) {
+  scrollbar-width: auto !important;
+  &::-webkit-scrollbar { display: block !important; width: 12px !important; height: 12px !important; background: transparent !important; }
+  &::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  &::-webkit-scrollbar-track { background: transparent; margin: 10px 0 14px; }
+  &::-webkit-scrollbar-thumb { min-height: 48px; border: 4px solid transparent; border-radius: 99px; background: rgba(95, 118, 230, 0.3) content-box; }
+  &:hover::-webkit-scrollbar-thumb { background-color: rgba(95, 118, 230, 0.46); }
+  &::-webkit-scrollbar-thumb:is(:hover, :active) { border-width: 3px; background-color: rgba(76, 97, 206, 0.8); }
+}
+  /* (It lies in the white beside the text, and doesn't take from it: what is on the page ends where the bar over it ends.) */
+  .trv-pg__scroll { overflow-x: hidden; } .trv-pg__scroll > div { width: 100cqi; }
+}
+@supports not selector(::-webkit-scrollbar) { .trv-pg :is(.trv-pg__scroll, .trv-pg__parts) { scrollbar-width: thin !important; scrollbar-color: rgba(95, 118, 230, 0.4) transparent; } }
 .trv-pg__leaf::before, .trv-pg__leaf::after { content: ''; position: absolute; left: 0; right: 14px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
 .trv-pg__leaf::before { top: 0; height: 34px; background: linear-gradient(#f6f9fe, rgba(246, 249, 254, 0)); }
 .trv-pg__leaf::after { bottom: 0; height: clamp(64px, 14vh, 110px); background: linear-gradient(0deg, #eaf0f9 8%, rgba(234, 240, 249, 0)); }
@@ -96,29 +115,25 @@
 .trv-pg__crumb { pointer-events: none; }
 .trv-pg__crumb > * { pointer-events: auto; }
 .trv-pg__band em { transition: opacity 0.3s; }
-.trv-pg[data-docks] .trv-pg__band em { opacity: 0; }
 .trv-pg .trv-pg__film { flex: none; border: 0; padding: 9px 14px; border-radius: 999px; background: var(--night); color: #fff; font: 600 14px/1.4 var(--text); }
 .trv-pg .trv-pg__film:hover { background: var(--brand); color: #fff; text-decoration: none; }
 .trv-pg__crumb > .trv-pg__film { margin-left: auto; animation: trv-pg-said 0.3s backwards; }
-/* Where it is the head of what comes loose (Page.jsx, `Loose`), and rests against the top of the window with it. */
-.trv-pg__aside.floats > .trv-pg__film { position: relative; display: block; width: 100%; margin-bottom: 26px; }
-.trv-pg.struts .trv-pg__crumb > b { margin-right: 288px; }
 
 .trv-pg__read, .trv-pg__contents { max-width: calc(1120px + 2 * var(--edge)); margin: 0 auto; padding: clamp(24px, 4vw, 56px) var(--edge) 56px; }
 .trv-pg h1 { font: 500 clamp(34px, 5.4cqi, 60px)/1.04 var(--display); letter-spacing: -0.02em; color: var(--brand); text-wrap: balance; margin-bottom: clamp(22px, 3.4vw, 40px); }
-.trv-pg h2 { font: 500 clamp(22px, 2.4vw, 27px)/1.15 var(--display); letter-spacing: -0.01em; color: var(--brand); margin-bottom: 20px; }
+.trv-pg h2 { font: 500 clamp(22px, 2.7cqi, 27px)/1.15 var(--display); letter-spacing: -0.01em; color: var(--brand); margin-bottom: 20px; }
 .trv-pg h3 { font: 600 15px/1.3 var(--text); color: var(--brand); margin-bottom: 6px; }
-.trv-pg p { max-width: 64ch; }
+.trv-pg p { max-width: var(--measure); }
 .trv-pg__small { font-size: 14px; line-height: 1.6; color: var(--soft); }
 
 .trv-pg__read { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 0 clamp(28px, 5vw, 70px); }
 .trv-pg__read > h1 { grid-column: 1 / -1; }
 /* Beside the answer: what isn't known and where it is from. Under them, as wide as the page: what there is to use. */
-.trv-pg__main { grid-column: 1 / -1; display: grid; gap: clamp(52px, 7vw, 88px); align-content: start; margin-top: clamp(48px, 6.4vw, 80px); }
+.trv-pg__main { grid-column: 1 / -1; display: grid; gap: var(--apart); align-content: start; margin-top: var(--apart); }
 .trv-pg__main:empty { display: none; }
 .trv-pg__printed { display: none; }
 /* What is on the page, by name: a row of small doors under the answer. */
-.trv-pg__here { grid-column: 1 / -1; margin-top: clamp(32px, 4.4vw, 52px); padding-top: 24px; border-top: 1px solid rgba(49, 46, 129, 0.14); }
+.trv-pg__here { grid-column: 1 / -1; margin-top: clamp(32px, 5cqi, 52px); padding-top: 24px; border-top: 1px solid rgba(49, 46, 129, 0.14); }
 .trv-pg__here h2 { font: 600 13px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal, #0f766e); margin: 0 0 10px; }
 .trv-pg__here ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .trv-pg__here a { display: block; padding: 7px 13px 8px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 15px; line-height: 1.3; text-decoration: none; }
@@ -126,28 +141,15 @@
 .trv-pg__here a.sheet { background: none; box-shadow: inset 0 0 0 1px rgba(49, 46, 129, 0.3); }
 .trv-pg__here a.sheet:hover, .trv-pg__here a.sheet:focus-visible { background: var(--ink); }
 .trv-pg__here a span { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; margin-right: 7px; }
-.trv-pg__here + .trv-pg__main { margin-top: clamp(44px, 5.4vw, 68px); }
-.trv-pg__main > :is(.trv-pg__history, .trv-pg__passage, .trv-pg__number, .trv-pg__said-there, .trv-pg__steps, .trv-pg__list, .trv-pg__text) { max-width: 760px; }
 .trv-pg__answer p { line-height: 1.7; }
 .trv-pg__answer p + p { margin-top: 1.2em; }
 .trv-pg__aside { align-self: start; font-size: 15px; line-height: 1.5; }
-/* It comes loose (Page.jsx, `Loose`): a sheet of its own, that goes up with the text and stays in the strip of film. */
-.trv-pg__gap { align-self: start; }
-.trv-pg__aside.floats { position: absolute; top: 0; z-index: 4; padding: 0 12px; }
-.trv-pg__aside.floats::before { content: ''; position: absolute; inset: calc(var(--head, 24px) * -1) -16px -20px; border-radius: 18px; background: #fbfcff; box-shadow: 0 10px 30px rgba(20, 20, 90, 0.16); opacity: 0; transition: opacity 0.3s; }
-.trv-pg__aside.floats.loose::before { opacity: 1; }
-.trv-pg__aside.floats > div { position: relative; margin: 0 -10px; padding: 0 10px; overflow: hidden; transition: height 0.12s; }
-.trv-pg__aside.floats > div > div { transition: transform 0.25s; }
-.trv-pg__aside.floats:hover > div { transition: height 0.28s cubic-bezier(0.3, 0.9, 0.3, 1); }
-.trv-pg__aside.floats.folded > div { -webkit-mask: linear-gradient(#000 calc(100% - 30px), transparent); mask: linear-gradient(#000 calc(100% - 30px), transparent); }
-.trv-pg__aside.floats.folded.on > div { -webkit-mask: linear-gradient(transparent, #000 26px calc(100% - 30px), transparent); mask: linear-gradient(transparent, #000 26px calc(100% - 30px), transparent); }
 .trv-pg__parts ol { display: grid; gap: 1px; margin: 0 -10px; }
 .trv-pg__parts a { display: block; padding: 4px 10px 5px; border-radius: 9px; font-size: 14px; line-height: 1.35; text-decoration: none; color: var(--accent); }
 .trv-pg__parts a:hover { background: rgba(79, 99, 220, 0.1); }
 .trv-pg__parts a[aria-current] { background: var(--brand); color: #fff; }
 .trv-pg__parts a span { display: none; }
 .trv-pg__aside .trv-pg__parts li + li { margin: 0; }
-.trv-pg__aside.floats .trv-pg__parts a { padding: 5px 10px 6px; }
 /* And the same in the bar, for where there is no such column. */
 .trv-pg__drops { margin-left: auto; flex: none; }
 .trv-pg__drops > button { border: 0; padding: 8px 13px 9px; border-radius: 999px; background: #fff; color: var(--brand); font-weight: 600; font-size: 14px; }
@@ -158,23 +160,25 @@
 .trv-pg__drops + .trv-pg__film { margin-left: 0 !important; }
 .trv-pg__aside h2 { font: 600 14px/1.3 var(--text); letter-spacing: 0; margin: 0 0 6px; }
 .trv-pg__aside div + div > h2 { margin-top: 22px; }
-.trv-pg__notes { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 20px 40px; max-width: 64ch; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(49, 46, 129, 0.14); font-size: 15px; line-height: 1.5; }
-.trv-pg__notes h2 { font: 600 14px/1.3 var(--text); letter-spacing: 0; margin: 0 0 6px; }
-.trv-pg__notes li + li { margin-top: 9px; }
-.trv-pg__notes .trv-pg__small { margin-top: 10px !important; }
-.trv-pg__notes details { margin-top: 12px; font-size: 14px; }
-.trv-pg__notes summary { cursor: pointer; font-weight: 600; color: var(--brand); }
-.trv-pg__notes summary i { font-style: normal; font-weight: 500; color: var(--ink-mute); margin-left: 4px; }
-.trv-pg__notes details ul { margin-top: 8px; }
 .trv-pg__aside li + li { margin-top: 6px; }
 .trv-pg__aside .trv-pg__small { margin-top: 12px; }
 .trv-pg__aside details { margin-top: 22px; border-top: 1px solid rgba(28, 28, 110, 0.14); padding-top: 12px; }
 .trv-pg__aside summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); }
 .trv-pg__aside summary i { font-style: normal; font-weight: 500; color: var(--ink-mute); margin-left: 4px; }
 .trv-pg__aside details ul { margin-top: 10px; font-size: 14px; }
+/* Notes in the margin, and not a second text beside the first (the owner, 2026-12-29: "The index needs to be more separate from the main text, typographically, so I'd say smaller, and slightly less dark"):
+   a size smaller, one soft ink for all of it, and its links get their own colour only when one points at them. (On a phone it is the end of the page, and has a size of its own.) */
+.trv-pg:not(.phone) .trv-pg__aside { --note: #5f668f; font-size: 13px; line-height: 1.55; color: var(--note); }
+.trv-pg:not(.phone) .trv-pg__aside :is(p, li, .trv-pg__small, details ul) { font-size: 13px; line-height: 1.55; color: var(--note); }
+.trv-pg:not(.phone) .trv-pg__aside :is(h2, summary) { font: 600 12.5px/1.35 var(--text); color: var(--note); }
+.trv-pg:not(.phone) .trv-pg__aside h2 { margin-bottom: 4px; }
+.trv-pg:not(.phone) .trv-pg__aside li + li { margin-top: 3px; }
+.trv-pg:not(.phone) .trv-pg__aside a { color: #4f5ca6; text-decoration-color: rgba(79, 92, 166, 0.32); transition: color 0.2s; }
+.trv-pg:not(.phone) .trv-pg__aside :is(a:hover, a:focus-visible) { color: var(--accent); text-decoration-color: currentColor; }
+.trv-pg:not(.phone) .trv-pg__aside details { margin-top: 18px; border-top-color: rgba(28, 28, 110, 0.09); }
+@container leaf (min-width: 821px) { .trv-pg:not(.phone) .trv-pg__aside { padding-left: 20px; border-left: 1px solid rgba(49, 46, 129, 0.13); } }
 
 /* The four units side by side. */
-.trv-pg__units > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .trv-pg__units article { display: grid; align-content: start; gap: 12px; padding: 20px 18px 22px; border-radius: 16px; background: #fff; font-size: 15px; line-height: 1.55; }
 .trv-pg__units article.open { background: rgba(255, 255, 255, 0.5); }
 /* A unit's name brings that unit on in the film: a small triangle, and a full pill for the one that is on. */
@@ -190,7 +194,6 @@
 .trv-pg__units article { font-size: 16px; }
 .trv-pg__units .trv-pg__small { margin-top: 18px; }
 
-.trv-pg__moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .trv-pg__moments a { display: grid; gap: 8px; text-decoration: none; color: var(--ink); font-size: 15px; line-height: 1.45; }
 .trv-pg__moments img { display: block; width: 100%; aspect-ratio: 720 / 406; object-fit: cover; border-radius: 12px; }
 .trv-pg__moments b { margin-right: 8px; color: var(--teal); font-weight: 600; }
@@ -198,7 +201,7 @@
 .trv-pg__table > div { overflow-x: auto; border-radius: 16px; background: #fff; }
 .trv-pg__table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
 .trv-pg__table th, .trv-pg__table td { padding: 18px 20px; text-align: left; vertical-align: top; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.trv-pg__table thead th { border-top: 0; font: 600 12px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
+.trv-pg__table thead th { border-top: 0; font: 600 12px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
 .trv-pg__table tbody th { font: 500 17px/1.25 var(--display); color: var(--brand); min-width: 130px; }
 .trv-pg__table .trv-pg__small, .trv-pg__steps .trv-pg__small, .trv-pg__list .trv-pg__small { margin-top: 18px; }
 
@@ -211,11 +214,11 @@
 .trv-pg__steps li span { color: var(--ink); }
 
 .trv-pg__list ul { display: grid; gap: 15px; }
-.trv-pg__list li { position: relative; padding-left: 26px; max-width: 66ch; }
+.trv-pg__list li { position: relative; padding-left: 26px; }
 .trv-pg__list li::before { content: ''; position: absolute; left: 2px; top: 0.68em; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
 
-.trv-pg__number { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 34px; padding: 32px 36px; border-radius: 16px; background: var(--brand); color: #fff; }
-.trv-pg__number b { font: 500 clamp(40px, 6vw, 62px)/1 var(--display); letter-spacing: -0.02em; white-space: nowrap; }
+.trv-pg__number { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); align-items: center; gap: 10px 34px; padding: 32px 36px; border-radius: 16px; background: var(--brand); color: #fff; }
+.trv-pg__number b { font: 500 clamp(40px, 6cqi, 62px)/1 var(--display); letter-spacing: -0.02em; }
 .trv-pg__number figcaption { font-size: 16px; line-height: 1.6; }
 .trv-pg__number small { display: block; margin-top: 10px; font-size: 13px; opacity: 0.85; }
 .trv-pg__number a { color: #fff; }
@@ -236,26 +239,35 @@
 .trv-pg__draw:hover .wd-again, .trv-pg__draw .wd-again:focus-visible { opacity: 1; }
 @media (hover: none) { .trv-pg__draw .wd-again { opacity: 1; background: rgba(255, 255, 255, 0.78); } }
 /* With a part: beside it where that is a few lines; between the name and the body of a table or a list. */
-.trv-pg__drawn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 14px 26px; align-items: center; max-width: 1000px; }
-.trv-pg__drawn.left { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); } .trv-pg__drawn.left > .trv-pg__draw { order: -1; }
+.trv-pg__drawn.left > .trv-pg__draw { order: -1; }
 :is(.trv-pg__table, .trv-pg__steps, .trv-pg__list) > .trv-pg__draw { width: min(100%, 520px); margin-bottom: 18px; }
 .trv-pg__table > .trv-pg__draw { aspect-ratio: 1100 / 430; width: min(100%, 760px); }
 .trv-pg__table > .trv-pg__draw :is(img, canvas) { object-position: 50% 52%; }
 /* Steps that each have their drawing are a strip: one panel a step. */
-.trv-pg__main > .trv-pg__steps.panels { max-width: none; }
-.trv-pg__steps.panels ol { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
 .trv-pg__steps.panels li, .trv-pg__steps.panels li:first-child, .trv-pg__steps.panels li:last-child { grid-template-columns: 28px minmax(0, 1fr); gap: 10px 12px; align-content: start; padding: 0 26px 28px; border-radius: 16px; overflow: hidden; }
-/* (Four are two and two: three and one looks as if something is missing.) */
-@media (min-width: 861px) { .trv-pg__steps.panels ol:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .trv-pg__steps.panels li > .trv-pg__draw { grid-column: 1 / -1; margin: 0 -26px 14px; border-radius: 0; }
 .trv-pg__steps.panels li > i { position: static; }
 .trv-pg__steps.panels li > b { align-self: center; }
 .trv-pg__steps.panels li > span { grid-column: 1 / -1; }
 
 /* Real clips out of the toolbox, each with a line under it. */
-.trv-pg__clips > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
 .trv-pg__clips figure { border-radius: 16px; overflow: hidden; background: #fff; }
-.trv-pg__clips :is(video, img) { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #dfe8f6; }
+.trv-pg__clip { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #dfe8f6; }
+.trv-pg__clip :is(video, img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.trv-pg__clip .behind { object-fit: cover; transform: scale(1.15); filter: blur(18px); opacity: 0.55; }
+.trv-pg__clip button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; background: none; cursor: pointer; }
+.trv-pg__clip button i { width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 18px rgba(20, 20, 58, 0.22); transition: transform 0.25s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.25s; }
+.trv-pg__clip button i::before { content: ''; display: block; width: 18px; height: 20px; margin: 19px 0 0 23px; background: var(--brand); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.trv-pg__clip button:hover i { transform: scale(1.08); }
+.trv-pg__clip button:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+.trv-pg__clip.plays button i { opacity: 0; } .trv-pg__clip.plays button:is(:hover, :focus-visible) i { opacity: 0.8; }
+.trv-pg__clip.plays button i::before { width: 16px; margin-left: 21px; clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+.trv-pg__clip::after { content: ''; position: absolute; inset: auto 0 0; height: 4px; background: #fff; transform: scaleX(var(--at, 0)); transform-origin: 0 50%; transition: transform 0.25s linear; }
+.trv-pg__clip.still::after { opacity: 0; transition: none; }
+.trv-pg__clip .large { inset: auto 10px 14px auto; width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); opacity: 0; transition: opacity 0.25s; }
+.trv-pg__clip .large::before { content: ''; width: 14px; height: 14px; background: linear-gradient(var(--brand) 0 0) 0 0 / 6px 2px, linear-gradient(var(--brand) 0 0) 0 0 / 2px 6px, linear-gradient(var(--brand) 0 0) 100% 100% / 6px 2px, linear-gradient(var(--brand) 0 0) 100% 100% / 2px 6px; background-repeat: no-repeat; }
+.trv-pg__clip:hover .large, .trv-pg__clip.held .large, .trv-pg__clip .large:focus-visible { opacity: 1; }
+@media (hover: none) { .trv-pg__clip .large { opacity: 1; } }
 .trv-pg__clips figcaption { padding: 16px 18px 20px; font-size: 15px; line-height: 1.45; color: var(--ink); }
 .trv-pg__clips figcaption small { display: block; margin-top: 3px; font-size: 13px; color: var(--soft); }
 .trv-pg__clips .trv-pg__small { margin-top: 10px; }
@@ -270,18 +282,14 @@
 
 /* What to take along: a sheet of its own on the page, whole. */
 .trv-pg__sheet { border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(20, 20, 58, 0.05), 0 10px 30px rgba(20, 20, 58, 0.07); overflow: hidden; }
-.trv-pg__sheet > header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: end; padding: 28px 34px 24px; background: #e9eefb; }
+.trv-pg__sheet > header { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(46%); gap: 2px 16px; align-items: end; padding: 28px 34px 24px; background: #e9eefb; }
 .trv-pg__sheet > header span { grid-column: 1 / -1; font: 600 12px/1.3 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
 .trv-pg__sheet > header h2 { grid-column: 1 / -1; margin: 0 0 4px; }
 .trv-pg__sheet > header p { font-size: 15px; line-height: 1.45; color: var(--soft); }
-.trv-pg__sheet > header button { border: 0; border-radius: 999px; padding: 7px 14px; background: #fff; font-size: 14px; font-weight: 600; color: var(--brand); white-space: nowrap; }
-.trv-pg__sheet > header button:hover { background: var(--brand); color: #fff; }
-.trv-pg__sheet > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px 44px; padding: 30px 34px 34px; font-size: 15px; line-height: 1.6; }
-/* From four parts on: two columns, read down, as on paper. (In rows the fourth and fifth stood under the first two, with half a sheet of nothing beside them.) */
-@media screen and (min-width: 861px) {
-  .trv-pg__sheet > div:has(> div:nth-child(4)) { display: block; columns: 2; column-gap: 48px; padding-bottom: 4px; }
-  .trv-pg__sheet > div:has(> div:nth-child(4)) > div { break-inside: avoid; padding-bottom: 30px; }
-}
+.trv-pg__takes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.trv-pg .trv-pg__takes > * { border: 0; border-radius: 999px; padding: 7px 14px; background: #fff; font: 600 14px/1.45 var(--text); color: var(--brand); text-decoration: none; }
+.trv-pg .trv-pg__takes > :hover { background: var(--brand); color: #fff; }
+.trv-pg__sheet > div { padding: 30px 34px 4px; font-size: 15px; line-height: 1.6; }
 .trv-pg__sheet li { position: relative; padding-left: 18px; }
 .trv-pg__sheet li + li { margin-top: 11px; }
 .trv-pg__sheet li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); }
@@ -291,17 +299,34 @@
 .trv-pg__sheet dt { font-weight: 600; color: var(--brand); }
 .trv-pg__sheet dd { color: var(--soft); }
 .trv-pg__sheet > .trv-pg__small { padding: 0 34px 30px; max-width: none; }
+/* One sees its beginning, and all of it for who asks (Page.jsx, `Sheet`). What is cut is what it says, never its head, however long that is. On paper it is always whole. */
+@media screen {
+  .trv-pg__sheet.closed { position: relative; padding-bottom: 74px; }
+  .trv-pg__sheet.closed > div { columns: auto; max-height: 200px; overflow: hidden; mask-image: linear-gradient(#000 38%, transparent 96%); }
+  .trv-pg__sheet.closed > .trv-pg__small { display: none; }
+}
+.trv-pg__all { position: absolute; z-index: 1; left: 34px; bottom: 22px; border: 0; border-radius: 99px; padding: 9px 18px 10px; background: #e9eefb; font: 600 15px/1.3 var(--text); color: var(--brand); }
+.trv-pg__all:hover { background: var(--brand); color: #fff; }
 
 /* On: the page before and the next, as the story goes. */
-.trv-pg__on { max-width: calc(1120px + 2 * var(--edge)); margin: 0 auto; padding: 28px var(--edge) 0; display: grid; grid-template-columns: 5fr 7fr; gap: 12px; }
-.trv-pg__on a { display: block; padding: 18px 22px 20px; border-radius: 18px; background: #fff; color: var(--brand); font: 500 21px/1.25 var(--display); text-decoration: none; }
-.trv-pg__on a.next { background: var(--brand); color: #fff; }
+.trv-pg__on { max-width: calc(1120px + 2 * var(--edge)); margin: 0 auto; padding: 28px var(--edge) 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.trv-pg__on a { display: block; padding: 18px 22px 20px; border-radius: 18px; background: #fff; color: var(--brand); font: 500 clamp(18px, 2.4cqi, 21px)/1.25 var(--display); text-decoration: none; }
+.trv-pg__on a.next { position: relative; transition: background-color 0.22s, color 0.22s, transform 0.42s cubic-bezier(0.3, 1.7, 0.5, 1), box-shadow 0.3s; }
+/* At the end of the page it lights up, and says what one more scroll does (Page.jsx, `onward`). */
+.trv-pg__on a.next::after { content: 'Scroll on'; position: absolute; right: 20px; bottom: 16px; padding: 4px 12px 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); font: 500 13px/1.4 var(--text); opacity: 0; transform: translateY(-7px); transition: opacity 0.2s, transform 0.36s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.trv-pg__on a.next.ready { background: var(--brand); color: #fff; transform: translateY(-4px); box-shadow: 0 14px 30px rgba(49, 46, 129, 0.22); }
+.trv-pg__on a.next.ready::after { opacity: 1; transform: none; }
+@media (pointer: coarse) { .trv-pg__on a.next::after { content: 'Swipe on'; } }
+@media (prefers-reduced-motion: reduce) { .trv-pg__on a.next, .trv-pg__on a.next::after { transition: none; } }
 .trv-pg__on a:hover { text-decoration: underline; }
+.trv-pg__on a { text-wrap: balance; }
 /* With the picture of where it leads: the story goes on there. */
-.trv-pg__on a.seen { display: grid; grid-template-columns: clamp(96px, 13vw, 150px) minmax(0, 1fr); column-gap: 16px; align-content: center; padding: 12px 20px 12px 12px; }
-.trv-pg__on a.seen img { grid-row: 1 / span 2; align-self: center; width: 100%; height: auto; border-radius: 10px; background: #dfe8f6; }
+.trv-pg__on a.seen { display: grid; grid-template-columns: clamp(76px, 13cqi, 150px) minmax(0, 1fr); column-gap: clamp(14px, 2cqi, 20px); align-content: center; padding: 12px 20px 12px 12px; }
+.trv-pg__on a.seen .trv-pic { grid-row: 1 / span 2; align-self: center; width: 100%; height: auto; border-radius: 10px; background: #dfe8f6; }
 .trv-pg__on a.seen span { align-self: end; }
-.trv-pg__on span { display: block; margin-bottom: 2px; font: 14px/1.6 var(--text); opacity: 0.85; }
+.trv-pg__on a.next.seen { padding-bottom: 46px; } /* (room for “Scroll on”: a title may be long) */
+.trv-pg__on span { display: block; margin-bottom: 2px; font: 14px/1.6 var(--text); opacity: 0.85; text-wrap: wrap; } .trv-pg__on span i { font-style: normal; }
+@container leaf (max-width: 760px) { .trv-pg__on span i { display: none; } } /* (no room for where it is as well: the title is enough) */
 
 /* The contents: the story down the side, the pages under each of its places. */
 .trv-pg__story { margin-top: clamp(26px, 4vw, 44px); display: grid; }
@@ -310,18 +335,15 @@
 .trv-pg__story > li:last-child::before { display: none; }
 .trv-pg__story > li::after { content: ''; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid var(--brand); }
 .trv-pg__beat { display: block; align-self: start; border: 0; background: none; padding: 0; text-align: left; font: 500 clamp(21px, 2.3vw, 26px)/1.15 var(--display) !important; letter-spacing: -0.01em; color: var(--brand) !important; text-wrap: balance; max-width: 15em; }
-.trv-pg__beat img { display: block; width: 100%; max-width: 330px; height: auto; margin-bottom: 12px; border-radius: 14px; background: #d9e3f1; transition: transform 0.25s; }
+.trv-pg__beat .trv-pic { display: block; width: 100%; max-width: 330px; height: auto; margin-bottom: 12px; border-radius: 14px; background: #d9e3f1; }
 .trv-pg__beat strong { display: block; font: inherit; }
 /* In a window: the picture, what it says beside it, and then its pages, so a place is no higher than its picture. */
-@media (min-width: 861px) {
+@container leaf (min-width: 861px) {
   .trv-pg__story > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 20px; }
   .trv-pg__beat { max-width: none; width: 100%; display: grid; grid-template-columns: 176px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 18px; font-size: 21px !important; line-height: 1.2 !important; }
-  .trv-pg__beat img { grid-row: 1 / 3; margin: 0; }
+  .trv-pg__beat .trv-pic { grid-row: 1 / 3; margin: 0; }
   .trv-pg__beat span { margin-top: 10px; }
-  .trv-pg__story > li.many ul { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; margin-top: 6px; }
 }
-button.trv-pg__beat:hover img { transform: scale(1.02); }
-@media (prefers-reduced-motion: reduce) { .trv-pg__beat img { transition: none; } }
 .trv-pg__beat span { display: block; margin-bottom: 6px; font: 600 12px/1.3 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); }
 button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg__story ul { display: grid; }
@@ -329,8 +351,51 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg__story ul a b { font: 500 19px/1.25 var(--display); color: var(--brand); }
 .trv-pg__story ul a span { margin-top: 5px; font-size: 15px; line-height: 1.55; color: var(--soft); }
 .trv-pg__story ul a:hover b { color: var(--accent); text-decoration: underline; }
+/* A hospital or a subject chosen: what each page says about it, and the rest steps back (it is there when one goes to it). */
+.trv-pg__story ul a.says { position: relative; margin: 0 0 3px; padding: 3px 0 6px 20px; border: 0; font-size: 16px; line-height: 1.4; color: var(--accent); text-wrap: balance; }
+.trv-pg__story ul a:has(+ .says) { padding-bottom: 5px; }
+.trv-pg__story ul a.says::before { content: ''; position: absolute; left: 2px; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.trv-pg__story ul a.says:hover { text-decoration: underline; }
+.trv-pg__story :is(.trv-pg__beat, ul li) { transition: opacity 0.35s; }
+.trv-pg__story > .quiet > .trv-pg__beat, .trv-pg__story ul .quiet { opacity: 0.55; }
+.trv-pg__story > .quiet { align-items: baseline; padding-bottom: 12px; }
+.trv-pg__story > .quiet::after { left: 3px; top: 10px; width: 10px; height: 10px; border-width: 2px; }
+.trv-pg__story > .quiet > .trv-pg__beat { display: block; font-size: 16px !important; line-height: 1.3 !important; }
+.trv-pg__story > .quiet > .trv-pg__beat :is(.trv-pic, span), .trv-pg__story ul .quiet a > span { display: none; }
+.trv-pg__story ul .quiet a { padding: 6px 0 7px; }
+.trv-pg__story ul .quiet a b { font-size: 16px; }
+.trv-pg__story > .quiet > .trv-pg__beat:is(:hover, :focus-visible), .trv-pg__story ul .quiet:is(:hover, :focus-within) { opacity: 1; }
+@container leaf (min-width: 521px) {
+  .trv-pg__story.along > li { padding-bottom: 16px; }
+  .trv-pg__story.along > li:not(.quiet) > .trv-pg__beat { max-width: none; width: 100%; display: grid; grid-template-columns: clamp(92px, 15cqi, 150px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; font-size: 18px !important; line-height: 1.22 !important; }
+  .trv-pg__story.along > li > .trv-pg__beat .trv-pic { grid-row: 1 / 3; margin: 0; border-radius: 10px; }
+  .trv-pg__story.along > li > .trv-pg__beat span { margin: 3px 0 4px; font-size: 11px; }
+}
+@container leaf (min-width: 521px) and (max-width: 760px) {
+  .trv-pg__story.along > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 22px; }
+  .trv-pg__story.along > li:not(.quiet) > .trv-pg__beat { grid-template-columns: 80px minmax(0, 1fr); column-gap: 12px; font-size: 16px !important; }
+}
+/* A place with many pages (the eight questions): they stand under it over the whole width, each with its own picture. One picture beside a list of eight left most of a window empty. */
+.trv-pg__story > li.many { grid-template-columns: minmax(0, 1fr); }
+.trv-pg__story > li.many ul { gap: 0 24px; margin-top: 10px; } .trv-pg__story > li.many ul a b { text-wrap: balance; }
+.trv-pg__story > li.many ul a:has(> .trv-pic) { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-content: start; }
+.trv-pg__story > li.many ul a > .trv-pic { grid-row: 1 / 3; width: 100%; height: auto; border-radius: 10px; background: #d9e3f1; }
+@container leaf (min-width: 521px) {
+  .trv-pg__story > li.many ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trv-pg__story > li.many:not(.quiet) > .trv-pg__beat { max-width: none; width: 100%; display: grid; grid-template-columns: 176px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 18px; }
+  .trv-pg__story > li.many > .trv-pg__beat .trv-pic { grid-row: 1 / 3; margin: 0; }
+  .trv-pg__story:not(.along) > li.many > .trv-pg__beat span { margin-top: 10px; }
+  .trv-pg__story > li.many ul a:has(> .trv-pic) { grid-template-columns: minmax(0, 1fr); padding: 0 0 22px; border: 0; }
+  .trv-pg__story > li.many ul a > .trv-pic { grid-row: auto; margin-bottom: 9px; }
+}
+@container leaf (min-width: 861px) {
+  .trv-pg__story:not(.along) > li.many ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .trv-pg__story > li.many ul a > .trv-pic { transition: none; } }
+.trv-pg__storyhead button { margin-left: 14px; border: 0; border-radius: 99px; padding: 6px 30px 7px 14px; vertical-align: 3px; background: var(--accent) no-repeat right 12px center / 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M1 1l7 7M8 1L1 8' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); font: 500 14px/1.3 var(--text); letter-spacing: 0; color: #fff; }
+.trv-pg__storyhead button:hover { background-color: var(--brand); }
 /* Looking something up, on the contents: a field, and what is found right under it. */
-.trv-pg__lookup { margin-top: clamp(22px, 3vw, 34px); max-width: 760px; }
+.trv-pg__lookup { margin-top: clamp(22px, 3cqi, 34px); max-width: var(--measure); }
 .trv-pg__lookup label { display: block; font: 600 13px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
 .trv-pg__lookup input { display: block; width: 100%; padding: 13px 18px 14px; border: 0; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(49, 46, 129, 0.22); font: 18px/1.3 var(--text); color: var(--ink); }
 .trv-pg__lookup input::placeholder { color: var(--ink-mute); }
@@ -354,7 +419,6 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 /* What there is to use, by the moment: the toolbox as a way into the pages. */
 .trv-pg__tools { margin-top: 10px; padding-top: clamp(24px, 3.4vw, 38px); border-top: 1px solid rgba(28, 28, 110, 0.14); }
 .trv-pg__tools > p { font-size: 16px; color: var(--soft); margin: -4px 0 18px; }
-.trv-pg__tools > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; align-items: start; }
 .trv-pg__tools > div > div { border-radius: 16px; background: #fff; padding: 16px 18px 10px; }
 .trv-pg__tools h3 { font: 600 13px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin: 0 0 6px; }
 .trv-pg__tools ul { list-style: none; margin: 0; padding: 0; }
@@ -365,10 +429,9 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg__tools a i { display: block; font: 400 13px/1.4 var(--text); color: var(--soft); }
 .trv-pg__contents > footer { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(28, 28, 110, 0.14); font-size: 15px; color: var(--soft); display: grid; gap: 8px; }
 
-@container (max-width: 820px) {
+@container leaf (max-width: 820px) {
   .trv-pg__read { grid-template-columns: minmax(0, 1fr); }
   .trv-pg__aside { margin-top: 40px; padding: 26px 28px 28px; border-radius: 16px; background: rgba(255, 255, 255, 0.6); }
-  .trv-pg__units > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* (A strip is low: what it says stands high in it, and the way on under that.) */
 @media (max-width: 860px) {
@@ -387,15 +450,13 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__crumb { font-size: 14px; gap: 7px; }
   .trv-pg__crumb > span, .trv-pg__crumb > b, .trv-pg__crumb > button:not(.trv-pg__film) { display: none; } /* (the contents and the film; the page's name is right under it) */
 }
-@container (max-width: 560px) {
+@container (max-width: 540px) {
   .trv-pg__found a { grid-template-columns: minmax(0, 1fr); }
   .trv-pg__found a i { text-align: left; line-height: 1.3; }
-  .trv-pg__tools > div { grid-template-columns: minmax(0, 1fr); }
   .trv-pg { font-size: 17px; }
-  .trv-pg__units > div { grid-template-columns: minmax(0, 1fr); }
   .trv-pg__on { grid-template-columns: minmax(0, 1fr); padding-inline: var(--edge); }
   .trv-pg__story > li { grid-template-columns: minmax(0, 1fr); padding-left: 28px; }
-  .trv-pg__sheet > header { grid-template-columns: minmax(0, 1fr); padding: 24px 22px 20px; }
+  .trv-pg__sheet > header { grid-template-columns: minmax(0, 1fr); padding: 24px 22px 20px; } .trv-pg__takes { margin-top: 12px; } .trv-pg__all { left: 22px; }
   .trv-pg__sheet > div { padding: 24px 22px 26px; } .trv-pg__sheet > .trv-pg__small { padding: 0 22px 24px; } .trv-pg__history { padding: 24px 22px 26px; }
   /* A table on a phone: every row a card, each cell under its column's name. */
   .trv-pg__table > div { overflow: visible; background: none; }
@@ -409,10 +470,87 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__said-there dl > div { grid-template-columns: minmax(0, 1fr); }
   .trv-pg__number { grid-template-columns: minmax(0, 1fr); padding: 26px 24px 28px; } /* (a long figure, and its text under it) */
   .trv-pg__number b { white-space: normal; }
-  .trv-pg__drawn, .trv-pg__drawn.left { grid-template-columns: minmax(0, 1fr); }
-  .trv-pg__drawn > .trv-pg__draw { order: -1; }
-  .trv-pg__steps.panels ol { grid-template-columns: minmax(0, 1fr); }
 }
+/* A PAGE ON A PHONE (phone.js; the owner, 2026-12-29: "it needs more space and beats, spacing it out"). The film stands over it, without words; as soon as one reads the paper goes over it and nothing
+   moves any more. The bar is three plain words. The text comes a thought or two at a time, every section has the room of a new page, and what it all rests on comes after it, not in between. */
+.trv-pg.phone { --edge: 26px; }
+.trv-pg.phone .trv-pg__band > :is(.trv-pg__said, em, .trv-pg__marks, .trv-leads), .trv-pg.phone .trv-pg__band::before { display: none; }
+.trv-pg.phone .trv-pg__sheet-of-paper { transition: top 0.7s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.7s; }
+.trv-pg.phone.tucks .trv-pg__sheet-of-paper { top: 0; border-radius: 0; }
+.trv-pg.phone .trv-pg__crumb { min-height: 60px; font-size: 15px; gap: 22px; }
+.trv-pg.phone .trv-pg__crumb > .trv-pg__film { order: -1; margin: 0; padding: 12px 0; background: none; color: var(--accent); font: 500 15px/1.3 var(--text); animation: none; }
+.trv-pg.phone .trv-pg__crumb > .trv-pg__film::before { content: '← '; }
+.trv-pg.phone .trv-pg__drops { flex: 0 1 auto; min-width: 0; }
+.trv-pg.phone .trv-pg__drops > button { display: flex; align-items: center; max-width: 100%; padding: 12px 0; background: none; font-weight: 500; font-size: 15px; animation: trv-pg-said 0.6s backwards; }
+.trv-pg.phone .trv-pg__drops > button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trv-pg.phone .trv-pg__drops > button::after { flex: none; }
+.phone .trv-pg__leaf { --apart: 150px; }
+@media screen {
+  .phone .trv-pg__leaf p + p.goes-on.goes-on { margin-top: 15px; }
+  .phone .trv-pg__leaf p + p.begins.begins { margin-top: 58px; }
+}
+@media screen { .phone .trv-pg__units > div { --gap: 36px; } .phone .trv-pg__steps li > span > span { display: block; } .phone .trv-pg__steps li > span > span + span { margin-top: 16px; } }
+/* What stands beside a text in a wide window opens it here: a small drawing over its heading, a moment without reading. What counts something (the ones with words
+   in them) says nothing before one has read what is counted: that comes after the text. */
+@media screen {
+  .phone .nfg-beside > .nfg { display: block; order: -1; position: static; width: min(100%, 230px); margin: 0 auto 40px; }
+  .phone .nfg-beside > .nfg:is(.nfg-trauma, .nfg-pemba, .nfg-cords, .nfg-attempt, .nfg-discomfort, .nfg-stopwatch) { order: 1; margin: 44px auto 0; }
+}
+@media screen { .phone .nfg-walk[data-lies='flow'] {
+  .nfg-walk__stop { min-height: var(--room); padding-bottom: 84px; }
+  .nfg-walk__stop h3 { margin-bottom: 26px; }
+  .nfg-walk__stop p { font-size: 18px; line-height: 1.68; }
+  .nfg-walk__stop p + p { margin-top: 34px; }
+  .nfg-walk__picture > div { max-width: max(280px, 52vh); }
+  .nfg-walk__picture { padding-bottom: 26px; background: linear-gradient(#f5f9fe calc(100% - 26px), rgba(244, 248, 254, 0)); }
+} }
+.trv-pg.phone { font-size: 18px; }
+.phone .trv-pg__scroll > div { padding-top: 22px; }
+.phone .trv-pg__leaf h1 { font-size: 34px; line-height: 1.12; margin-bottom: 44px; }
+.phone .trv-pg__leaf h2 { font-size: 25px; line-height: 1.24; margin-bottom: 32px; }
+.phone .trv-pg__leaf .trv-pg__sheet > header h2 { margin-bottom: 8px; } /* (its line is its subtitle, not the text that follows) */
+.phone :is(.trv-pg__answer, .trv-pg__text, .trv-pg__history) > p { line-height: 1.68; }
+.phone :is(.trv-pg__answer, .trv-pg__text, .trv-pg__history) > p + p { margin-top: 34px; }
+.phone .trv-pg__read > .trv-pg__aside { order: 3; margin-top: var(--apart); padding: 0; background: none; }
+.phone .trv-pg__aside > div:first-child { font-size: 18px; line-height: 1.68; }
+.phone .trv-pg__aside > div + div { margin-top: 56px; }
+.phone .trv-pg__aside .trv-pg__folds { margin: 0; padding: 0; border-block: 1px solid rgba(49, 46, 129, 0.12); font-size: 16px; }
+.phone .trv-pg__aside .trv-pg__folds > summary { font-size: 16px; } .phone .trv-pg__aside .trv-pg__folds ul { margin: 2px 0 26px; font-size: 16px; }
+.phone .trv-pg__aside .trv-pg__folds li + li { margin-top: 14px; }
+.phone .trv-pg__aside .trv-pg__small { margin-top: 18px; }
+.phone .trv-pg__here { margin-top: 72px; padding-top: 34px; }
+.phone .trv-pg__leaf .trv-pg__here h2 { font-size: 14px; margin-bottom: 14px; }
+.phone .trv-pg__here ol { display: grid; gap: 0; }
+.phone .trv-pg__here a, .phone .trv-pg__here a.sheet { padding: 14px 0 15px; border-radius: 0; background: none; box-shadow: none; font-size: 17px; }
+.phone .trv-pg__here li + li { border-top: 1px solid rgba(49, 46, 129, 0.09); }
+.phone .trv-pg__here a:is(:hover, :focus-visible) { background: none; color: var(--accent); }
+.phone .trv-pg__here a span { display: block; margin: 0 0 3px; }
+.phone .trv-pg__crosses { margin: 96px 26px 0; }
+.phone .trv-pg__on { padding-top: 96px; gap: 30px; }
+.phone .trv-pg__on a:not(.next) { display: block; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 17px; } .phone .trv-pg__on a:not(.next) .trv-pic { display: none; }
+/* The contents on a phone: one thing under another, with what is long folded up. */
+.trv-pg__folds > summary { display: flex; align-items: baseline; gap: 12px; padding: 19px 0 20px; list-style: none; cursor: pointer; color: var(--brand); }
+.trv-pg__folds > summary::-webkit-details-marker { display: none; }
+.trv-pg__folds > summary b { flex: 1; font: 500 19px/1.3 var(--display); }
+.trv-pg__folds > summary span { flex: 0 1 auto; max-width: 48%; overflow-wrap: anywhere; font: 400 14px/1.3 var(--text); color: var(--ink-mute); }
+.trv-pg__folds > summary::after { content: ''; flex: none; align-self: center; width: 8px; height: 8px; margin: -4px 3px 0 0; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.25s; }
+.trv-pg__folds[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.trv-pg__follows { margin-top: 44px; border-block: 1px solid rgba(49, 46, 129, 0.12); }
+.trv-pg__follows > summary { flex-wrap: wrap; row-gap: 2px; }
+.trv-pg__follows > summary b { flex: 1 0 80%; } .trv-pg__follows > summary span { order: 3; flex: 1 0 100%; max-width: none; }
+.trv-pg__follows > .trv-pg__threads { margin: 14px 0 20px; }
+.phone .trv-pg__lookup { margin-top: 56px; }
+.phone .trv-pg__story > li { padding-bottom: 84px; }
+.phone .trv-pg__story:not(.along) > li > ul { gap: 14px; margin-top: 10px; }
+.phone .trv-pg__story:not(.along) > li.many > ul { gap: 30px; margin-top: 26px; }
+.phone .trv-pg__story:not(.along) > li.many ul a { grid-template-columns: 96px minmax(0, 1fr); padding: 0; border: 0; align-items: center; }
+.phone .trv-pg__story:not(.along) > li.many ul a > .trv-pic { grid-row: 1; }
+.phone .trv-pg__story:not(.along) > li.many ul a > span { grid-column: 1 / -1; margin-top: 10px; }
+.phone .trv-pg__tools > div { columns: auto; margin-top: 30px; }
+.phone .trv-pg__tools .trv-pg__folds { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid rgba(49, 46, 129, 0.12); }
+.phone .trv-pg__tools .trv-pg__folds ul { padding-bottom: 34px; }
+.phone .trv-pg__tools .trv-pg__folds a { padding-block: 13px 14px; font-size: 17px; }
+
 @media (prefers-reduced-motion: reduce) {
   .trv-pg, .trv-pg.goes, .trv-pg__said, .trv-pg__leaf { animation: none !important; }
   .trv-pg__said { transition: none !important; }
@@ -424,11 +562,12 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg, .trv-pg__leaves, .trv-pg__leaf, .trv-pg__scroll { position: static; display: block; width: 100%; height: auto; overflow: visible; animation: none; }
   .trv-pg__leaf.goes, .trv-pg__leaf::before, .trv-pg__leaf::after { display: none; }
   .trv-pg { --edge: 20px; } /* (the paper has a margin of its own) */
+  .trv-pg, .trv-pg__leaf, .phone .trv-pg__leaf { --apart: 56px; }
   .trv-pg__scroll > div { padding-bottom: 0; }
   .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__here, .trv-pg__lookup { display: none; }
   .trv-pg__sheet-of-paper { display: block; position: static; overflow: visible; box-shadow: none; background: #fff; }
-  .trv-pg__sheet > header button { display: none; }
-  .trv-pg__read { display: block; }
+  .trv-pg__takes, .trv-pg__all { display: none; }
+  .trv-pg__read { display: block; padding-bottom: 0; } /* (its air at the foot made an empty last sheet) */
   .trv-pg__aside details { display: none; }
   .trv-pg__printed { display: block; margin: 0 0 14px; font: 500 12px/1.3 var(--text); letter-spacing: 0.04em; color: var(--soft); }
   /* On paper nothing scrolls: a wide table takes the sheet's width, whole. */
@@ -439,31 +578,42 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__table tbody th { min-width: 0; font-size: 15px; }
   /* Nothing is cut in two by the edge of a sheet, and a heading stays with what it is the heading of. */
   .trv-pg h2, .trv-pg h3, .trv-pg__sheet > header { break-after: avoid; }
+  .trv-pg:not([data-prints]) .trv-pg__part[data-kind='sheet'] { break-before: page; } /* (a sheet to take along is a sheet of paper by itself, also with the whole page) */
   .trv-pg__units article, .trv-pg__table tr, .trv-pg__steps li, .trv-pg__list li, .trv-pg__number, .trv-pg__passage, .trv-pg__draw, .trv-pg__drawn, .trv-pg__clips figure,
   .trv-pg__moments li, .trv-pg__said-there, .trv-pg__history, .trv-pg__text, .trv-pg__sheet > div > div, .trv-pg__aside { break-inside: avoid; }
-  .trv-pg__clips video::-webkit-media-controls { display: none !important; }
+  .trv-pg__clip button { display: none; }
   .trv-pg .trv-pg__unit { margin: 0; padding: 0; background: none; color: inherit; }
   .trv-pg__unit::before { display: none; }
   /* (one thing of the page by itself: Page.jsx, printOnly) */
-  .trv-pg[data-prints] .trv-pg__read > :not(.trv-pg__main), .trv-pg[data-prints] .trv-pg__main > :not(.prints) { display: none; }
+  .trv-pg[data-prints] .trv-pg__read > :not(.trv-pg__main), .trv-pg[data-prints] .trv-pg__part:not(:has(.prints)) { display: none; }
   .trv-pg[data-prints] .trv-pg__read > .trv-pg__printed { display: block; }
-  /* A sheet by itself is one sheet of paper: also the longest of them (as wider.css does for the sheet at its own address). A box that hides what
-     overflows is moved whole to the next sheet of paper and cut there, so on paper it does not. */
-  .trv-pg[data-prints] .trv-pg__sheet { overflow: visible; box-shadow: none; border-radius: 0; }
-  /* (and nothing of the page's own air round it: that was what sent the longest one to a second sheet of paper) */
+  /* What there is to take along, on paper: tighter than on a screen, and everything goes by one size, `--pt`. In the page that is 10 pt; by itself it is as large as still fits one sheet of paper
+     (`PAPER`, Page.jsx: measured, scripts/travelling-pages.mjs holds it to that), as wider.css does for the sheet at its own address. A box that hides what overflows is moved whole to the next
+     sheet of paper and cut there, so on paper it does not. */
+  .trv-pg__sheet { --pt: 10pt; overflow: visible; box-shadow: none; border-radius: 0; }
+  .trv-pg[data-prints] .trv-pg__sheet { --pt: var(--alone, 10pt); }
+  .trv-pg__sheet > header { padding: 12px 16px 10px; border-radius: 10px; }
+  .trv-pg__sheet > header h2 { font-size: calc(var(--pt) * 2); }
+  .trv-pg__sheet > header p { font-size: var(--pt); line-height: 1.4; }
+  /* (two columns that fill up evenly, not rows of a grid: a short part beside a long one leaves no hole) */
+  .trv-pg__sheet > div, .trv-pg__sheet > div:has(> div:nth-child(4)) { display: block; columns: 2; column-gap: 26px; padding: 12px 16px 8px; font-size: var(--pt); line-height: 1.4; }
+  .trv-pg__sheet > div > div, .trv-pg__sheet > div:has(> div:nth-child(4)) > div { margin-bottom: calc(var(--pt) * 0.9); padding-bottom: 0; }
+  .trv-pg__sheet h3 { font-size: calc(var(--pt) * 1.15); margin-bottom: calc(var(--pt) * 0.22); }
+  .trv-pg__sheet li + li { margin-top: calc(var(--pt) * 0.22); }
+  .trv-pg__sheet dl > div + div { margin-top: calc(var(--pt) * 0.3); }
+  .trv-pg__sheet dd { font-size: calc(var(--pt) * 0.95); }
+  .trv-pg__sheet > .trv-pg__small { padding: 4px 16px 0; font-size: calc(var(--pt) * 0.9); }
+  /* (and by itself nothing of the page's own air round it: that was what sent the longest one to a second sheet of paper) */
   .trv-pg[data-prints] .trv-pg__sheet-of-paper { min-height: 0; padding-bottom: 0; }
   .trv-pg[data-prints] .trv-pg__read { padding-block: 0; }
   .trv-pg[data-prints] .trv-pg__main { margin-top: 0; }
-  .trv-pg[data-prints] .trv-pg__sheet > header { padding: 12px 16px 10px; border-radius: 10px; }
-  .trv-pg[data-prints] .trv-pg__sheet > header h2 { font-size: 20pt; }
-  .trv-pg[data-prints] .trv-pg__sheet > header p { font-size: 10pt; line-height: 1.4; }
-  /* (two columns that fill up evenly, not rows of a grid: a short part beside a long one leaves no hole) */
-  .trv-pg[data-prints] .trv-pg__sheet > div { display: block; columns: 2; column-gap: 26px; padding: 12px 16px 8px; font-size: 10pt; line-height: 1.4; }
-  .trv-pg[data-prints] .trv-pg__sheet > div > div { margin-bottom: 12px; }
-  .trv-pg[data-prints] .trv-pg__sheet h3 { font-size: 11.5pt; margin-bottom: 3px; }
-  .trv-pg[data-prints] .trv-pg__sheet li + li { margin-top: 3px; }
-  .trv-pg[data-prints] .trv-pg__sheet dl > div + div { margin-top: 4px; }
-  .trv-pg[data-prints] .trv-pg__sheet dd { font-size: 9.5pt; }
-  .trv-pg[data-prints] .trv-pg__sheet > .trv-pg__small { padding: 4px 16px 0; font-size: 9pt; }
   .trv-pg[data-prints] .trv-pg__printed { margin-bottom: 8px; }
+}
+@media print { .trv-pg__units .trv-pg__unit[aria-pressed='true'] { background: none; color: var(--teal); } } /* (the one that is on in the film is white on dark: on paper there is no film) */
+
+/* High contrast (Windows): the machine takes the paper and the edges away, and then the film lay behind the words and a button was only a word. */
+@media (forced-colors: active) {
+  .trv-pg__sheet-of-paper { background: Canvas; border-right: 1px solid CanvasText; }
+  .trv-pg :is(.trv-pg__film, .trv-pg__drops > button, .trv-pg__here a, .trv-pg__all) { border: 2px solid ButtonText; }
+  .trv-pg__leaf, .trv-pg__scroll { mask-image: none; -webkit-mask-image: none; }
 }

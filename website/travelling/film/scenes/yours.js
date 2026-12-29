@@ -30,6 +30,8 @@
  * phone, once in a while, thinks about falling over. Never the same twice.
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { INK, ROLE, ball, clamp, clay, ease, glow, grow, mesh, mix, person, pill, rim, seg, slab, span, v3, wave, onBody } from '../kit.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { headcam } from '../headcam.js';
@@ -95,7 +97,7 @@ export default function yours({ scene }) {
 
   // The walls, that become the phone.
   const { w, h, d } = BOX;
-  const phone = new THREE.Group();
+  const phone = leads(gives(new THREE.Group(), 'rocks'), 'phone');
   const walls = rim(w, h, d, 0.11, clay('#eef3fb'), { r: 0.3 });
   const back = slab(w - 0.02, h - 0.02, 0.07, clay('#eef3fb'), { r: 0.3 });
   walls.scale.z = SCREEN_DEEP;

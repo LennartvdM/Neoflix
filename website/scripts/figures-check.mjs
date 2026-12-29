@@ -10,17 +10,17 @@ import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { ALT } from '../wider/figures/alt.js';
 import { MARKED, WHERE, keyOf } from '../wider/figures/where.js';
+import { REAL } from '../travelling/film/palette.js';
 
 const wrong = [];
 let count = 0;
 const here = new URL('../wider/figures/', import.meta.url);
 const all = ['all.jsx', 'aside.jsx'].map((f) => readFileSync(new URL(f, here), 'utf8').split(/export (?:default|const SCENES =)/)[1]).join();
-/** Without its links: `[words](/address)` counts as its words, on either side. */
-const plain = (text) => text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
 const strings = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []);
 for (const [slug, at] of Object.entries(WHERE)) {
   if (!PLACES[slug]) { wrong.push(`${slug}: no such page`); continue; }
-  const says = strings([MORE[slug], PLACES[slug]]);
+  const bare = (text) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'); // (a link in it doesn't change what it says)
+  const says = strings([MORE[slug], PLACES[slug]]).map(bare);
   for (const [key, it] of Object.entries(at)) {
     count += 1;
     const no = (what) => wrong.push(`${slug}, “${key}” (${it.figure}): ${what}`);
@@ -28,7 +28,7 @@ for (const [slug, at] of Object.entries(WHERE)) {
     if (!new RegExp(`['\\s{]${it.figure}['\\s:,]`).test(all)) no('there is no such figure in all.jsx');
     if (key !== 'top' && !['before', 'after', 'beside', 'instead'].includes(it.how)) no(`how does it stand there: ${it.how}?`);
     if (it.how === 'instead' && !it.whole && !it.words) no('nothing says what the words under it are called');
-    for (const words of it.holds || []) if (!says.some((text) => plain(text).includes(plain(words)))) no(`the page no longer says “${words}”, and the figure is drawn after it`);
+    for (const words of it.holds || []) if (!says.some((text) => text.includes(bare(words)))) no(`the page no longer says “${words}”, and the figure is drawn after it`);
   }
 }
 for (const [sheet, n] of Object.entries(MARKED)) if (SHEETS[sheet]?.parts.length !== n) wrong.push(`the sheet ${sheet} has ${SHEETS[sheet]?.parts.length ?? 'no'} parts, and marks for ${n} (where.js, MARKED; glance.jsx, MARKS)`);
@@ -53,6 +53,8 @@ for (const [slug, more] of Object.entries(MORE)) for (const part of more) {
   for (const [, name] of after.matchAll(/:\s*(\w+)/g)) if (!got.includes(name)) wrong.push(`all.jsx: ${name} is not imported, and then no figure comes at all`);
   for (const name of new Set(got)) if (got.filter((n) => n === name).length > 1) wrong.push(`all.jsx: ${name} is imported twice`);
 }
+/** A footage colour that isn't in the film's palette stops every figure on the page, and nobody hears of it either. (Only names written out: `real('floor')`.) */
+for (const file of readdirSync(here).filter((f) => f.endsWith('.jsx'))) for (const [, name] of readFileSync(new URL(file, here), 'utf8').matchAll(/\b(?:real|edge)\('(\w+)'/g)) if (!REAL[name]) wrong.push(`${file}: there is no footage colour “${name}” (travelling/film/palette.js)`);
 /**
  * For whoever can't see it (the owner, 2026-12-29). A drawing has a name (`role="img"` with an `aria-label`), or it is hidden on purpose (`aria-hidden`), because the words beside it say the same. Never neither: then a
  * screen reader says "image", or reads loose letters out of it. (An <svg x=…> lies in another one, and goes with that.) And a scene beside a text always has its sentence, in alt.js or in the drawing.

@@ -15,7 +15,8 @@
  * click; the old toolbox's pages on it; what nobody knows; where it is from; and on to the next, as the story goes.
  */
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { createPortal, flushSync } from 'react-dom';
+import { WORD } from '../wider/content/own-sheets.js'; // (which sheets are there to write in)
+import { PAPER } from './paper.js'; // (how large a sheet is printed by itself)
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { NOW } from '../wider/content/from-toolbox.js';
@@ -26,19 +27,33 @@ import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/c
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
-import Figure, { GLANCE, figureAt, sheetMark } from '../wider/figures/Figure';
+import Figure, { GLANCE, MOMENT, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
-import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
+import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress, pageUnder } from './site.js';
+import { paced } from './phone.js';
+import { asPhone } from './phone-pages.js';
+import { STAGE } from './world.js';
+import Leads from './Leads.jsx';
+import Column from './Column.jsx';
+import './column.css';
+import { Crosses, Stop, Strand, Threads } from './Thread.jsx';
+import { ABOUT, threadOf, through } from './threads.js';
 import { WHEEL, stepper } from './gesture.js';
+import './layout.css';
+import Picture from './Picture.jsx';
+import { forward } from './forward.js';
+import { dawns, sections } from './sections.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
-const AIR = 34; // px between the top of the text and a part one was brought to: as much as fades there (page.css, .trv-pg__leaf::before)
+/** px between the top of the text and a part that has come to its place: at least as much as fades there (page.css, .trv-pg__leaf::before). */
+const airIn = (all) => Math.max(34, Math.min(84, 0.1 * all.clientHeight));
 /** Brings `el` to the top of the text it is in. */
 const bring = (el, behavior = 'auto') => {
   const all = el.closest('.trv-pg__scroll');
-  all.scrollTo({ top: all.scrollTop + el.getBoundingClientRect().top - all.getBoundingClientRect().top - AIR, behavior });
+  el.dispatchEvent(new Event('brought')); // (a sheet opens for who comes for it)
+  all.scrollTo({ top: all.scrollTop + el.getBoundingClientRect().top - all.getBoundingClientRect().top - airIn(all), behavior });
 };
 const pageWith = (sheet) => ORDER.find((slug) => PLACES[slug].sheets?.includes(sheet));
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,21 +70,29 @@ const called = (path) => {
  * story's card comes along and leads back), or away.
  */
 function Go({ to, does, children, ...rest }) {
-  const [, kind, name] = to.match(/^\/(questions|sheets)\/([\w-]+)$/) || [];
+  const [, kind, name, part] = to.match(/^\/(questions|sheets)\/([\w-]+)(?:#(.+))?$/) || []; // (`#` a section of that page, by its name)
   const slug = kind === 'sheets' ? pageWith(name) : name;
   if (kind && PLACES[slug]) {
     const onClick = (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
-      does.onRead(slug, kind === 'sheets' ? `sheet-${name}` : null);
+      does.onRead(slug, kind === 'sheets' ? `sheet-${name}` : part ? { part } : null);
     };
-    return <a href={to} onClick={onClick} {...rest}>{children}</a>;
+    return <a href={to.split('#')[0]} onClick={onClick} {...rest}>{children}</a>;
   }
   if (to.startsWith('/')) return <Link to={to} onClick={does.onLeave} {...rest}>{children}</Link>;
   return <a href={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
 }
+/** Plain words, with the mail addresses in them to write to. */
+const Mailed = ({ text }) => text.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/).map((bit, n) => (n % 2 ? <a key={bit} href={`mailto:${bit}`}>{bit}</a> : bit));
 const Line = ({ text, does }) => cut(text).map((bit) => (bit.to ? <Go key={bit.to + bit.words} to={bit.to} does={does}>{bit.words}</Go> : bit));
-const Prose = ({ text, does }) => paragraphs(text).map((p) => <p key={p}><Line text={p} does={does} /></p>);
+/** (On a phone a thought or two at a time, phone.js.) */
+// (`pauses`: the words have their own, phone-pages.js: a new line is a short one.)
+const Prose = ({ text, does }) => {
+  const pauses = STAGE.phone && /\S\n\S/.test(text);
+  const all = paragraphs(text).flatMap((p) => (pauses ? p.split('\n').map((bit, n) => ({ bit, goes: n > 0 })) : (STAGE.phone ? paced(p) : [p]).map((bit) => ({ bit }))));
+  return all.map(({ bit, goes }) => <p key={bit} className={pauses ? (goes ? 'goes-on' : 'begins') : undefined}><Line text={bit} does={does} /></p>);
+};
 
 /**
  * On the page of one of the eight a unit's name brings that unit on in the film, above or beside the text, and one reads on where one was. (It
@@ -160,14 +183,32 @@ function Drawing({ draw }) {
     </div>
   );
 }
-/** One clip: its picture (public/travelling/clips/<name>.webp) until it plays. Where the clip itself is not there (the preview leaves out the heavy ones), the picture says so. */
+/**
+ * One clip: its picture (public/travelling/clips/<name>.webp) with a button on it. It plays once, without sound, and its picture comes back; a press holds it, another goes on.
+ * (Not the browser's own bar: that lies over the lower half of it, in black.) A tall one stands in front of itself, out of focus.
+ * Where the clip itself is not there (the preview leaves out the heavy ones), the picture says so.
+ */
 function Clip({ clip, does }) {
   const name = clip.src.split('/').pop().replace(/\.\w+$/, '');
   const src = useMemo(() => { try { return media(clip.src); } catch { return null; } }, [clip.src]);
   const poster = media(`travelling/clips/${name}.webp`);
+  const ref = useRef(null);
+  const [is, setIs] = useState('still'); // still, plays, held
+  const plays = () => { const el = ref.current; if (el.paused) el.play().catch(() => setIs('still')); else el.pause(); };
+  const passes = ({ currentTarget: el }) => el.parentNode.style.setProperty('--at', el.duration ? el.currentTime / el.duration : 0);
+  const ends = ({ currentTarget: el }) => { if (document.fullscreenElement === el.parentNode) document.exitFullscreen(); setIs('still'); el.load(); el.parentNode.style.setProperty('--at', 0); };
   return (
     <figure>
-      {src ? <video src={src} poster={poster} controls playsInline preload="none" aria-label={clip.alt} /> : <img src={poster} alt={clip.alt} loading="lazy" />}
+      <div className={`trv-pg__clip ${is}`}>
+        <img className="behind" src={poster} alt="" loading="lazy" />
+        {src ? (
+          <>
+            <video ref={ref} src={src} poster={poster} muted playsInline preload="none" aria-label={clip.alt} onPlay={() => setIs('plays')} onPause={(event) => !event.currentTarget.ended && setIs('held')} onTimeUpdate={passes} onEnded={ends} />
+            <button type="button" onClick={plays} aria-label={`${is === 'plays' ? 'Hold' : 'Play'}: ${clip.what}`}><i /></button>
+            {is !== 'still' && document.fullscreenEnabled ? <button type="button" className="large" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : ref.current.parentNode.requestFullscreen())} aria-label="On the whole screen, or back" /> : null}
+          </>
+        ) : <img src={poster} alt={clip.alt} loading="lazy" />}
+      </div>
       <figcaption><Line text={clip.what} does={does} />{src ? null : <small>The clip itself plays on the site.</small>}</figcaption>
     </figure>
   );
@@ -238,7 +279,7 @@ function Part({ part, id, does, count }) {
       <section className="trv-pg__table">
         {head}
         <div role="region" aria-label={name || part.label} tabIndex={0}>
-          <table>
+          <table style={{ '--longest': Math.max(...part.rows.map((row) => row[0].length)) }}>
             <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h}</th>)}</tr></thead>
             <tbody>{part.rows.map((row) => <tr key={row[0]}>{row.map((cell, n) => (n ? <td key={part.heads[n]} data-head={part.heads[n]}><Line text={cell} does={does} /></td> : <th key="0" scope="row">{asks && unitOf(cell) >= 0 ? <UnitName u={unitOf(cell)} does={does}>{cell}</UnitName> : cell}</th>))}</tr>)}</tbody>
           </table>
@@ -251,7 +292,7 @@ function Part({ part, id, does, count }) {
     return (
       <section className={`trv-pg__steps${part.steps.every((step) => step.draw) ? ' panels' : ''}`}>
         {head}
-        <ol start={count + 1}>{part.steps.map((step, n) => <li key={step.title}>{step.draw ? <Drawing draw={step.draw} /> : null}<i aria-hidden="true">{count + n + 1}</i><b>{step.title}</b>{step.text ? <span><Line text={step.text} does={does} /></span> : null}</li>)}</ol>
+        <ol start={count + 1}>{part.steps.map((step, n) => <li key={step.title}>{step.draw ? <Drawing draw={step.draw} /> : null}<i aria-hidden="true">{count + n + 1}</i><b>{step.title}</b>{step.text ? <span>{STAGE.phone ? paragraphs(step.text).flatMap((p) => paced(p)).map((p) => <span key={p}><Line text={p} does={does} /></span>) : <Line text={step.text} does={does} />}</span> : null}</li>)}</ol>
         {foot}
       </section>
     );
@@ -310,27 +351,42 @@ function printOnly(el) {
   window.print();
 }
 
-/** What somebody takes along, in full on the page it belongs to, and printed by itself. */
+const LITTLE = 330; // px: with less than this in it a sheet is not closed at all (closed one sees 200 of it: page.css)
+/** What somebody takes along, on the page it belongs to, and printed by itself. One sees its beginning; all of it for who asks, for who comes for it (`brought`), and on paper. */
 function Sheet({ id, does }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const opens = () => setOpen(true);
+    if (el.querySelector(':scope > div').scrollHeight < LITTLE) opens();
+    el.addEventListener('brought', opens);
+    return () => el.removeEventListener('brought', opens);
+  }, []);
   const { title, use, parts, note, ticks } = SHEETS[id];
+  const file = useMemo(() => { try { return WORD.includes(id) ? media(`/sheets/${id}.docx`) : null; } catch { return null; } }, [id]); // (to write in; the preview doesn't carry it)
   return (
-    <section className="trv-pg__sheet" id={`sheet-${id}`}>
+    <section ref={ref} className={`trv-pg__sheet${open ? '' : ' closed'}`} id={`sheet-${id}`} style={{ '--alone': `${PAPER[id] ?? 13}pt` }}>
       <header>
         <span>To take along</span>
         <h2>{title}</h2>
         <p>{use}</p>
-        <button type="button" onClick={(event) => printOnly(event.currentTarget.closest('.trv-pg__sheet'))}>Print this</button>
+        <div className="trv-pg__takes">
+          <button type="button" onClick={(event) => printOnly(event.currentTarget.closest('.trv-pg__sheet'))}>Print this</button>
+          {file ? <a href={file} download aria-label={`${title}, as a Word file`}>As a Word file</a> : null}
+        </div>
       </header>
       <div>
         {parts.map((part, n) => (
           <div key={part.name}>
             <Figure {...sheetMark(id, n)} part={{ sheet: id, n }} />
             <h3>{part.name}</h3>
-            {part.lines ? <ul className={ticks ? 'ticks' : undefined}>{part.lines.map((l) => <li key={l}>{l}</li>)}</ul> : <dl>{part.fill.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
+            {part.lines ? <ul className={ticks ? 'ticks' : undefined}>{part.lines.map((l) => <li key={l}><Mailed text={l} /></li>)}</ul> : <dl>{part.fill.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
           </div>
         ))}
       </div>
       {note ? <p className="trv-pg__small">{note}</p> : null}
+      {open ? null : <button type="button" className="trv-pg__all" onClick={() => setOpen(true)}>Read all of it</button>}
     </section>
   );
 }
@@ -350,8 +406,8 @@ function outlineOf({ home, more, sheets }, least = 4) {
 }
 /** The text that is there (and not the one that goes). */
 const textIn = (el) => el.closest('.trv-pg').querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
-/** `side`: in the column beside the text, where it says which part one is at; else a row under the answer. `onGo`: somebody went to a part. */
-function Outline({ outline, side, onGo }) {
+/** `side`: in the bar, where it says which part one is at (`now`); else a row under the answer. `onGo`: somebody went to a part. */
+function Outline({ outline, side, now, onGo }) {
   const to = (event, id) => {
     event.preventDefault();
     const el = textIn(event.currentTarget).querySelector(`#${id}`);
@@ -362,7 +418,7 @@ function Outline({ outline, side, onGo }) {
   return (
     <nav className={side ? 'trv-pg__parts' : 'trv-pg__here'} aria-label="On this page">
       <h2>On this page</h2>
-      <ol>{outline.map(({ id, name, sheet }) => <li key={id}><a href={`#${id}`} onClick={(event) => to(event, id)} className={sheet ? 'sheet' : undefined}>{sheet ? <span>To take along</span> : null}{name}</a></li>)}</ol>
+      <ol>{outline.map(({ id, name, sheet }) => <li key={id}><a href={`#${id}`} onClick={(event) => to(event, id)} className={sheet ? 'sheet' : undefined} aria-current={now === name ? 'true' : undefined}>{sheet ? <span>To take along</span> : null}{name}</a></li>)}</ol>
     </nav>
   );
 }
@@ -370,23 +426,51 @@ function Outline({ outline, side, onGo }) {
 /** The picture of where a page is at home: its place of the story, or its question's room in Leiden (scripts/travelling-stills.mjs). */
 const pictureOf = (slug) => {
   const home = homeOf(slug);
-  return media(`travelling/places/${home.q != null ? QUESTIONS[home.q].slug : STORY[home.s].id}.webp`);
+  const id = home.q != null ? QUESTIONS[home.q].slug : STORY[home.s].id;
+  return { id, src: media(`travelling/places/${id}.webp`) };
 };
-const Seen = ({ slug }) => <img src={pictureOf(slug)} alt="" loading="lazy" width="640" height="412" />;
+const Seen = ({ slug }) => <Picture {...pictureOf(slug)} />;
 
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
 
-function Place({ slug, does, floats, goes, host, on }) {
-  const { title, text, open, from, sheets, moments } = PLACES[slug];
-  const more = MORE[slug];
+/**
+ * The frame of every section of a page, whatever is in it: what is inside goes by the room this frame has, never by the window (layout.css, SECTIONS.md). A new section, out of a CMS one
+ * day, is laid out by being in it.
+ */
+const Section = ({ kind, children }) => <div className="trv-pg__part" data-kind={kind}>{children}</div>;
+
+/** On from here, at the end of a page: along the thread one follows, if there is one, and else in the order of the site. */
+function On({ slug, thread, does }) {
+  const at = ORDER.indexOf(slug);
+  const where = thread ? thread.stops.map((stop) => ORDER.indexOf(stop.page)) : [];
+  const [was, will] = [where.findLastIndex((x) => x < at), where.findIndex((x) => x > at)];
+  const [before, next] = [ORDER[at - 1], ORDER[at + 1]];
+  const along = (n, d) => {
+    const stop = thread.stops[n];
+    return <Stop stop={stop} onGo={() => does.onAlong(thread, n, d)} className={d > 0 ? 'next seen' : 'seen'}><Seen slug={stop.page} /><span>{d > 0 ? 'Next' : 'Before'} · {thread.name}</span>{stop.says}</Stop>;
+  };
+  const contents = (says, className) => <a href="#contents" className={className} onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>{says}</span>Contents</a>;
+  return (
+    <nav className="trv-pg__on" aria-label="On from here">
+      {was >= 0 ? along(was, -1) : before && !thread ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : contents('All of it')}
+      {will >= 0 ? along(will, 1) : next && !thread ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next<i> · {placeName(homeOf(next))}</i></span>{PLACES[next].title}</Go> : contents(thread ? `That was the last of ${thread.name}` : 'That was the last', 'next')}
+    </nav>
+  );
+}
+
+/** On a phone there is one “More about this” on a page, at its end: with the last of its sections that has one. */
+const last = (slug) => (MORE[slug] || []).map((part) => part.name).filter((name) => name && through(slug, name).length).pop();
+
+function Place({ slug, does, on, along, thread, side }) {
+  const { title, open, from, sheets, moments } = PLACES[slug];
+  const { text, more } = useMemo(() => { const own = { text: PLACES[slug].text, more: MORE[slug] }; return STAGE.phone ? asPhone(slug, own) : own; }, [slug]);
   const home = homeOf(slug);
+  // The threads through this page (threads.js), and the one that is being followed: over the section one came for, else over the first of its stops here.
+  const strand = along?.n != null && !side && threadOf(along.id);
+  const lies = strand ? (strand.stops[along.n].page === slug ? along.n : strand.stops.findIndex((stop) => stop.page === slug)) : -1;
   const old = Object.entries(NOW).filter(([path, to]) => to === slug && path);
-  const n = ORDER.indexOf(slug);
-  const before = ORDER[n - 1];
-  const next = ORDER[n + 1];
-  // (In a column of its own it costs the text nothing: there also a few are worth it.)
-  const outline = outlineOf({ home, more, sheets }, floats ? 2 : 4);
+  const outline = outlineOf({ home, more, sheets });
   const aside = (
     <>
       <div>
@@ -394,8 +478,10 @@ function Place({ slug, does, floats, goes, host, on }) {
         <p>{open}</p>
       </div>
       <div>
-        <h2>Where this is from</h2>
-        <ul>{from.map((name) => <li key={name}><From name={name} does={does} /></li>)}</ul>
+        {STAGE.phone ? null : <h2>Where this is from</h2>}
+        <Folds name="Where this is from" says={from.length === 1 ? 'one source' : `${from.length} sources`}>
+          <ul>{from.map((name) => <li key={name}><From name={name} does={does} /></li>)}</ul>
+        </Folds>
         <p className="trv-pg__small">The wording is ours, not the researchers’.</p>
         {old.length ? (
           <details>
@@ -416,22 +502,29 @@ function Place({ slug, does, floats, goes, host, on }) {
         <h1 tabIndex={-1}>{title}</h1>
         <div className="trv-pg__answer">
           <Prose text={text} does={does} />
-          {floats && outline ? <div className="trv-pg__notes">{aside}</div> : null}
         </div>
-        {floats ? <Loose does={does} goes={goes} host={host}>{outline ? <Outline outline={outline} side /> : aside}</Loose> : <aside className="trv-pg__aside">{aside}</aside>}
-        {outline && !floats ? <Outline outline={outline} /> : null}
+        <aside className="trv-pg__aside">{aside}</aside>
+        {outline ? <Outline outline={outline} /> : null}
         <div className="trv-pg__main">
-          <Figure {...figureAt(slug, 'top')} line={(text_) => <Line text={text_} does={does} />} />
-          {home.q != null ? <Units q={home.q} does={does} /> : null}
-          {moments ? <Moments moments={moments} /> : null}
-          <Drawings more={more}>{more?.map((part, n) => <More key={`${part.kind}${n}`} part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} />)}</Drawings>
-          {sheets?.map((id) => <Sheet key={id} id={id} does={does} />)}
+          {figureAt(slug, 'top') ? <Section kind="figure"><Figure {...figureAt(slug, 'top')} line={(text_) => <Line text={text_} does={does} />} /></Section> : null}
+          {home.q != null ? <Section kind="units"><Units q={home.q} does={does} /></Section> : null}
+          {moments ? <Section kind="moments"><Moments moments={moments} /></Section> : null}
+          <Drawings more={more}>{more?.map((part, n) => {
+            const all = part.name && !side ? through(slug, part.name) : []; // (beside the film they stand in its column: `Column`)
+            const here = lies >= 0 && all.find((x) => x.thread === strand && x.n === lies);
+            return (
+              <React.Fragment key={`${part.kind}${n}`}>
+                {here ? <Strand thread={strand} n={lies} came={along.n === lies ? along.d : 0} pictureOf={pictureOf} onGo={does.onAlong} onLeave={() => does.onAlong(null)} /> : null}
+                <Section kind={part.kind}><More part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} /></Section>
+                {all.length && !STAGE.phone ? <Crosses slug={slug} part={part.name} but={here ? strand : null} onGo={does.onAlong} /> : null}
+              </React.Fragment>
+            );
+          })}</Drawings>
+          {sheets?.map((id) => <Section key={id} kind="sheet"><Sheet id={id} does={does} /></Section>)}
         </div>
       </article>
-      <nav className="trv-pg__on" aria-label="On from here">
-        {before ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>All of it</span>Contents</a>}
-        {next ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next · {placeName(homeOf(next))}</span>{PLACES[next].title}</Go> : <a href="#contents" className="next" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>That was the last</span>Contents</a>}
-      </nav>
+      {STAGE.phone && !side ? <Crosses slug={slug} part={last(slug)} but={strand} onGo={does.onAlong} /> : null}
+      <On slug={slug} thread={thread} does={does} />
     </Playing.Provider>
   );
 }
@@ -457,7 +550,7 @@ function To({ page, part, sheet, does, children, ...rest }) {
  * Looking something up: somebody with a question about GDPR doesn't read the story first (wider/find.js goes through all the pages and the sheets as one
  * types; nothing is fetched). What is found leads to that part of its page.
  */
-const kept = { asked: '', top: 0 }; // what was asked in the contents and how far down one was: still so when one comes back from a page
+const kept = { asked: '', top: 0, at: {} }; // what was asked in the contents and how far down one was: still so when one comes back from a page. And of each page, where one was on it (`at`), for the browser's Back
 function Lookup({ does }) {
   const [asked, ask] = useState(kept.asked);
   const setAsked = (words) => { kept.asked = words; ask(words); };
@@ -493,6 +586,12 @@ function Lookup({ does }) {
   );
 }
 
+/** On a phone the contents open in layers: a line that says what is under it, and that opens there. In a larger window it all lies open (`head`: with this over it). */
+function Folds({ name, says, head = null, open, className, children }) {
+  if (!STAGE.phone) return head ? <div>{head}{children}</div> : children;
+  return <details className={['trv-pg__folds', className].filter(Boolean).join(' ')} open={open || undefined}><summary><b>{name}</b><span>{says}</span></summary>{children}</details>;
+}
+
 /** What there is to use, by the moment somebody needs it (wider/content/tools.js): the toolbox, as a way into the pages. */
 function Tools({ does }) {
   return (
@@ -501,8 +600,7 @@ function Tools({ does }) {
       <p>By the moment you need it. Each leads straight to that part of its page.</p>
       <div>
         {TOOLS.map((group) => (
-          <div key={group.name}>
-            <h3>{group.name}</h3>
+          <Folds key={group.name} name={group.name} says={`${group.of.length} things`} head={<><Figure {...MOMENT} part={group} /><h3>{group.name}</h3></>}>
             <ul>
               {group.of.map((tool) => (
                 <li key={tool.sheet || `${tool.page}:${tool.part}`}>
@@ -510,7 +608,7 @@ function Tools({ does }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </Folds>
         ))}
       </div>
     </section>
@@ -520,170 +618,125 @@ function Tools({ does }) {
 /** All of it: a field to look something up, the story in pictures with the pages under each place, and what there is to use by the moment. */
 const LOOKS_UP = { id: 'look-up', name: 'Look something up' };
 const IN_CONTENTS = [{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }];
-function Contents({ does }) {
+function Contents({ does, side, thread }) {
+  // With a hospital or a subject chosen: what is said about it on each page, in place of what the page is about; the rest steps back.
+  const said = (slug) => (thread ? thread.stops.map((stop, n) => ({ ...stop, n })).filter((stop) => stop.page === slug) : []);
+  const quiet = (...slugs) => thread && !slugs.some((slug) => said(slug).length);
   return (
     <article className="trv-pg__contents">
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
       <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
-      <Lookup does={does} />
+      <Section kind="lookup"><Lookup does={does} /></Section>
+      {side ? null : (
+        <Folds className="trv-pg__follows" open={Boolean(thread)} name="By hospital, or by subject" says="Follow one through all the pages">
+          <Threads along={thread} pictureOf={pictureOf} onFollow={does.onFollow} onGo={does.onAlong} />
+        </Folds>
+      )}
       <Outline outline={IN_CONTENTS} />
-      <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures</h2>
-      <ol className="trv-pg__story">
+      <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures{thread ? <button type="button" onClick={() => does.onFollow(null)} title="All pages again">{thread.name}</button> : null}</h2>
+      <ol className={`trv-pg__story${thread ? ' along' : ''}`}>
         {CONTENTS.map(({ s, pages }) => (
-          <li key={s} id={`place-${STORY[s].id}`} className={pages.length > 4 ? 'many' : undefined}>
+          <li key={s} id={`place-${STORY[s].id}`} className={[pages.length > 4 && 'many', quiet(...pages) && 'quiet'].filter(Boolean).join(' ') || undefined}>
             <button type="button" className="trv-pg__beat" onClick={() => does.onShut({ s })} title="To this place in the film">
               {/* The place as the film shows it (scripts/travelling-stills.mjs): the contents is the story, in pictures. */}
-              <img src={media(`travelling/places/${STORY[s].id}.webp`)} alt="" loading="lazy" width="640" height="412" />
+              <Picture src={media(`travelling/places/${STORY[s].id}.webp`)} />
               <span>{STORY[s].tag}</span>
               <strong>{STORY[s].h}</strong>
             </button>
             <ul>
               {pages.map((slug) => (
-                <li key={slug}><Go to={`/questions/${slug}`} does={does}><b>{PLACES[slug].title}</b><span>{leads(PLACES[slug].text)}</span></Go></li>
+                <li key={slug} className={quiet(slug) ? 'quiet' : undefined}>
+                  <Go to={`/questions/${slug}`} does={does}>{pages.length > 4 && !thread ? <Seen slug={slug} /> : null}<b>{PLACES[slug].title}</b>{said(slug).length ? null : <span>{leads(PLACES[slug].text)}</span>}</Go>
+                  {said(slug).map((stop) => <Stop key={stop.part} className="says" stop={stop} onGo={() => does.onAlong(thread, stop.n, 1)}>{stop.says}</Stop>)}
+                </li>
               ))}
             </ul>
           </li>
         ))}
       </ol>
-      <Tools does={does} />
+      <Section kind="tools"><Tools does={does} /></Section>
       <footer><p>{WELCOME.who}</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p></footer>
     </article>
   );
 }
 
-/**
- * The column beside the text comes loose as one scrolls, goes up with the text, over the edge of the paper, and stays at the top of the strip of film; and the
- * scene there makes way for it (the owner, 2026-12-28: "scrolling down the text should let the sidebar dislodge and scroll into the top so it gives the user some
- * ground, they scrolled something and at least part of it moved to what they expected. And then top scene readjusts smoothly and with some inertia, to the left
- * to make way for it"; and "anything navigation that should stay accessible regardless of where you scroll on the text"). So what is in it is
- * what is on the page (what isn't known, and the sources, stand under the answer then). What comes up under it in the text pushes it shut, as far as the strip
- * and the bar are high; pointed at it opens again.
- * "Back to the film" is its head (the owner, 2026-12-28: "it's better if the back to film is part of the sidebar that moves to the top, that also gives it a nice
- * comfortable strut against the top so the index doesn't scroll all the way to the top"), so nothing in the bar has to dodge it. Only where there is no such
- * column (the contents, a phone, a film beside the text) does it stand in the bar. There it "should sit at the vertical center of the strip", with "comfortable
- * headspace" and "comfortable space in between it and the index": the card reaches up to the top of the window, and as far down as the text fades.
- */
-const LOOSE = { foot: 14, air: 34, least: 6, under: 26, head: 24 }; // foot: how far into the text; air: to what comes up under it; under: the button; head: over it, on the way up
-const loosens = (high, wide) => high > 0 && wide > 820 && !calm();
-function Loose({ children, does, goes, host }) {
-  const roomRef = useRef(null); // the place it leaves open in the text
-  const ref = useRef(null);
-  const [open, setOpen] = useState(false);
-  const openRef = useRef(false);
-  openRef.current = open;
-  const placeRef = useRef(() => {});
-  useLayoutEffect(() => {
-    if (goes) return undefined;
-    const [room, el] = [roomRef.current, ref.current];
-    const all = host.parentNode.querySelector('.trv-pg__scroll');
-    const [page, film, folds] = [el.closest('.trv-pg'), ...el.children];
-    const inner = folds.firstElementChild;
-    let [at, runs, was] = [null, null, null];
-    const place = () => {
-      const st = Math.max(0, all.scrollTop);
-      const y = Math.max(at.dock, at.top - st);
-      if (!runs) el.style.transform = `translateY(${y}px)`;
-      // What comes up under it pushes it shut.
-      const shut = Math.min(at.full, Math.max(-at.dock + LOOSE.foot, at.next - st - LOOSE.air - y) - at.head);
-      const folded = shut < at.full - 4;
-      folds.style.height = `${openRef.current && folded ? Math.min(at.full, window.innerHeight - at.home - y - at.head - 40) : shut}px`;
-      el.classList.toggle('loose', st > LOOSE.least);
-      el.classList.toggle('folded', folded && !openRef.current);
-      if (y < 0) page.dataset.docks = '';
-      else delete page.dataset.docks;
-      const k = Math.max(0, Math.min(1, (y + at.bar) / (at.dock + at.bar)));
-      if (k !== was) {
-        does.onAside((was = k));
-        // (Up there the card goes on to the top of the window, and its round corners over it.)
-        el.style.setProperty('--head', `${LOOSE.head + (at.home + at.dock + 18 - LOOSE.head) * k}px`);
-      }
-      // Which part one is at: the last one that has come to the top third.
-      const links = [...inner.querySelectorAll('.trv-pg__parts a')];
-      const now = links.filter((a) => (at.parts[a.hash] ?? Infinity) - st < all.clientHeight * 0.33).pop();
-      const end = all.scrollHeight - all.clientHeight - st < 4 && links.length && st > 0 ? links[links.length - 1] : now;
-      links.forEach((a) => (a === end ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-      // (Folded, it shows the ones round where one is.)
-      const off = folded && !openRef.current && end ? Math.max(0, Math.min(at.full - shut + 26, end.offsetTop - shut / 2 + 12)) : 0;
-      inner.style.transform = `translateY(${-off}px)`;
-      el.classList.toggle('on', off > 4);
-    };
-    const measure = () => {
-      const head = film.offsetHeight + LOOSE.under;
-      room.style.height = `${head + inner.offsetHeight}px`;
-      const leaf = host.getBoundingClientRect();
-      const [own, bar, st] = [room.getBoundingClientRect(), page.querySelector('.trv-pg__crumb').offsetHeight, all.scrollTop];
-      const under = [...room.parentNode.children].slice([...room.parentNode.children].indexOf(room) + 1).find((x) => x.offsetHeight) || room.parentNode.nextElementSibling;
-      const down = (x) => x.getBoundingClientRect().top - leaf.top + st;
-      const high = page.querySelector('.trv-pg__band').offsetHeight;
-      was = null;
-      at = { head, home: bar + high, top: own.top - leaf.top + st, bar, dock: (high - film.offsetHeight) / 2 - bar - high, full: inner.offsetHeight, next: down(under), parts: {} };
-      inner.querySelectorAll('.trv-pg__parts a').forEach((a) => { const part = all.querySelector(a.hash); if (part) at.parts[a.hash] = down(part); });
-      Object.assign(el.style, { left: `${own.left - leaf.left}px`, width: `${own.width}px` });
-      // Where the browser can: exactly along with the text, also when the page itself is busy.
-      runs?.cancel();
-      runs = null;
-      const far = all.scrollHeight - all.clientHeight;
-      if (window.ScrollTimeline && far > 0) {
-        const to = Math.min(far, at.top - at.dock);
-        const [from, up] = [`translateY(${at.top}px)`, `translateY(${at.top - to}px)`];
-        runs = el.animate([{ transform: from, offset: 0 }, { transform: up, offset: to / far }, { transform: up, offset: 1 }], { timeline: new window.ScrollTimeline({ source: all, axis: 'block' }), fill: 'both' });
-      }
-      place();
-    };
-    placeRef.current = place;
-    measure();
-    const sees = new ResizeObserver(measure);
-    [all, all.firstElementChild, inner].forEach((x) => sees.observe(x));
-    all.addEventListener('scroll', place, { passive: true });
-    // (It stands beside the text now, not in it: the wheel over it is the text's.)
-    const onWheel = (event) => {
-      if (event.ctrlKey) return;
-      event.preventDefault();
-      all.scrollTop += event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? all.clientHeight : 1);
-    };
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => {
-      sees.disconnect();
-      all.removeEventListener('scroll', place);
-      el.removeEventListener('wheel', onWheel);
-      delete page.dataset.docks;
-      does.onAside(0);
-    };
-  }, [goes, host]);
-  useLayoutEffect(() => { if (!goes) placeRef.current(); }, [open]);
-  return (
-    <>
-      <div className="trv-pg__gap" ref={roomRef} />
-      {createPortal(
-        <aside className="trv-pg__aside floats" ref={ref} onPointerEnter={() => setOpen(true)} onPointerLeave={() => setOpen(false)} onFocus={(event) => event.target.matches(':focus-visible') && setOpen(true)} onBlur={() => setOpen(false)}>
-          <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>Back to the film</button>
-          <div><div>{children}</div></div>
-        </aside>,
-        host
-      )}
-    </>
-  );
-}
-
+const SETTLES = 1500; // ms
+const READS = 0.34; // of the height of the text: a section that begins above it is the one one is reading
 const NAME_GOES = 40; // px under the top of the text, where it fades (page.css): there the last line of the page's name is as good as gone
 
+const [READY, PULLS] = [450, 56]; // ms at the end of a page before it can go on; px a finger pulls there to go on
+let passed = 0; // the gesture that went on to another page: when it was last heard of. (Its tail is not for the page that comes.)
+/**
+ * At the end of a page (the owner, 2026-12-28): "Scrolling all the way down will first arm the 'next' pagination page and then one more tick moves the page to the next. Only works one way because it
+ * starts at the top but that's fine". Whoever comes to the end sees the way on light up; what is a new gesture then (gesture.js), a key pressed again, or one more pull of a finger, takes it.
+ */
+function onward(el) {
+  const feed = stepper();
+  let [since, finger, moved] = [0, null, false]; // since when it is ready; where a finger was when it came down at the end; whether anybody has scrolled here
+  const way = () => el.querySelector('.trv-pg__on a.next');
+  const ends = () => el.scrollHeight - el.clientHeight - el.scrollTop < 3;
+  const arms = (yes) => {
+    if (yes === !!since) return;
+    since = yes ? performance.now() : 0;
+    way()?.classList.toggle('ready', yes);
+  };
+  const goes = () => { if (!since || performance.now() - since < READY) return false; arms(false); way()?.click(); return true; };
+  const onScroll = () => { if (el.scrollTop > 2) moved = true; if (moved) arms(ends()); };
+  const onWheel = (event) => {
+    if (event.ctrlKey || !event.deltaY) return;
+    if (event.timeStamp - passed < WHEEL.gap) { passed = event.timeStamp; event.preventDefault(); event.stopImmediatePropagation(); return; }
+    const due = feed(event.timeStamp, 0, event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? el.clientHeight : 1));
+    if (!due || event.defaultPrevented) return;
+    if (due[1] < 0) { if (!ends()) arms(false); return; }
+    if (!ends()) return;
+    moved = true;
+    if (since) { if (goes()) passed = event.timeStamp; } else arms(true); // (a page that is all in sight at once: the first says so, the second goes)
+  };
+  const onKey = (event) => {
+    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !['ArrowDown', 'PageDown', ' '].includes(event.key) || event.shiftKey || event.target.closest('input, textarea, select, button, summary, [role="button"]')) return;
+    if (ends() && goes()) event.preventDefault();
+  };
+  const onDown = ({ touches }) => { finger = touches.length === 1 && ends() ? touches[0].clientY : null; };
+  const onUp = ({ changedTouches }) => {
+    if (finger === null || finger - changedTouches[0].clientY < PULLS) return;
+    finger = null;
+    moved = true;
+    if (since) goes(); else arms(true);
+  };
+  const on = [['scroll', onScroll, true], ['wheel', onWheel, false], ['keydown', onKey, false], ['touchstart', onDown, true], ['touchend', onUp, true]];
+  on.forEach(([name, f, passive]) => el.addEventListener(name, f, { passive }));
+  return () => on.forEach(([name, f]) => el.removeEventListener(name, f));
+}
+
+/** Brings a part where it has to stand: under the bar, or as far `below` the top as it was. */
+function stands(el, { to, below }) {
+  if (below === undefined) bring(to);
+  else el.scrollTop += to.closest('.trv-pg__part').getBoundingClientRect().top - el.getBoundingClientRect().top - below;
+}
+
 /** One text, with its own scroll. Where there is more of it, above or below, it fades away there. `goes`: it is on its way out, to that side. */
-function Leaf({ slug, anchor, comes, goes, wide, high, on, does }) {
+function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread, does }) {
   const ref = useRef(null);
-  const [host, setHost] = useState(null);
-  const [prints, setPrints] = useState(() => window.matchMedia('print').matches);
-  useEffect(() => {
-    const paper = window.matchMedia('print');
-    const turns = (yes) => () => flushSync(() => setPrints(yes ?? paper.matches));
-    const all = [[paper, 'change', turns()], [window, 'beforeprint', turns(true)], [window, 'afterprint', turns(false)]];
-    all.forEach(([on, name, f]) => on.addEventListener(name, f));
-    return () => all.forEach(([on, name, f]) => on.removeEventListener(name, f));
-  }, []);
-  // The column beside the text comes loose where there is one (page.css: from 820 px), and a strip of film above it to go to. (`had`: who goes keeps what it had.)
-  const had = useRef(false);
-  if (!goes) had.current = loosens(high, wide);
-  const floats = had.current && !prints && !!host;
+  const settles = useRef(null); // the part it was opened at, for as long as things above it may still find their place
+  const opened = useRef(false);
   const isContents = slug === CONTENTS_PAGE;
+  useEffect(() => (goes ? undefined : onward(ref.current)), [goes]);
+  // Where its sections begin (sections.js). A scrollytell has its own stops; a part without a name goes with what is above it.
+  useEffect(() => {
+    if (goes || isContents) return undefined;
+    const el = ref.current;
+    const named = '.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"])';
+    const places = (which) => {
+      const top = el.getBoundingClientRect().top - el.scrollTop + airIn(el);
+      const at = (part) => [part, part.getBoundingClientRect().top - top];
+      const all = [...el.querySelectorAll(which)].map(at);
+      const aside = el.querySelector('.trv-pg__read > .trv-pg__aside'); // (beside the answer, or at the end where there is no room for that)
+      if (aside && all.length && at(aside)[1] > all.at(-1)[1]) all.push(at(aside));
+      return all;
+    };
+    const done = [sections(el, () => places(`${named}:not(:has(.nfg-walk))`).map(([, y]) => y), () => places('.trv-pg__main > .trv-pg__part:has(.nfg-walk)').filter(([part]) => !part.matches('.trv-pg__aside')).map(([part, y]) => [y, y + part.offsetHeight])), dawns(el, () => places(named))];
+    return () => done.forEach((it) => it());
+  }, [goes, slug]);
   const looks = () => {
     const el = ref.current;
     if (!el || goes) return;
@@ -693,30 +746,62 @@ function Leaf({ slug, anchor, comes, goes, wide, high, on, does }) {
     // The row of parts has gone by: then they are in the bar (`Parts`).
     const row = el.querySelector('.trv-pg__here');
     const top = el.getBoundingClientRect().top;
+    if (el.scrollTop > 24) does.onTucks(true); // (on a phone: the paper goes over the film, and back at the very top it comes down again)
+    else if (el.scrollTop <= 0) does.onTucks(false);
     does.onPast(!!row && row.getBoundingClientRect().bottom < top);
     // The page's name is about to be gone: then it is in the film's place (`Band`), so that one never loses it.
     const name = el.querySelector('h1');
     if (name) does.onNamed(name.getBoundingClientRect().bottom < top + NAME_GOES ? slug : null);
+    // Which section one is reading: the one somebody was brought to, until they scroll; else the last that has come up to where one reads.
+    if (isContents) return;
+    // (A quote or a drawing between two of them has no name: it goes with what is above it. Near the end of the page that line goes down as far as the last one needs, or it would never have its turn.)
+    const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"])')];
+    const rest = el.scrollHeight - el.clientHeight - el.scrollTop;
+    const [reads, foot] = [el.clientHeight * READS, parts.length ? parts.at(-1).getBoundingClientRect().top - top - rest + 40 : 0]; // (`foot`: where the last one stands at the very end)
+    const line = top + reads + Math.max(0, foot - reads) * Math.max(0, 1 - rest / (el.clientHeight - reads));
+    const at = settles.current?.below === undefined && settles.current ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < line).pop();
+    const sheet = at?.querySelector('[id^="sheet-"]')?.id.slice(6);
+    const nr = sheet ? MORE[slug].length - 1 : Number(at?.querySelector('[id^="part-"]')?.id.slice(5) ?? NaN); // (a sheet: what stands beside it is still about the last part)
+    const near = parts.filter((part) => part.getBoundingClientRect().top < top + 80).pop();
+    kept.at[slug] = near ? { id: near.querySelector('[id^="part-"], [id^="sheet-"]').id, below: near.getBoundingClientRect().top - top } : { top: el.scrollTop };
+    const said = Number.isNaN(nr) ? null : MORE[slug].slice(0, nr + 1).map((part) => part.name).filter(Boolean).pop(); // (what has no name belongs to what is above it)
+    does.onReads(said ?? null, sheet ? SHEETS[sheet].title : null);
   };
   useLayoutEffect(() => {
     if (goes) return;
     const el = ref.current;
-    const to = anchor ? el.querySelector(`#${anchor}`) : null;
-    if (to) bring(to);
-    else el.scrollTo({ top: isContents ? kept.top : 0 }); // (the contents: where one was in it)
+    const was = (anchor === 'back' && kept.at[slug]) || {}; // (with the browser's Back: as far from the top as it was)
+    const to = anchor ? el.querySelector(`#${was.id ?? anchor}`) : null;
+    // Walking on in the story, on the same page: one sees the text go there (site.js, `PARTS`).
+    const seen = opened.current && glides && !calm() ? 'smooth' : null;
+    opened.current = true;
+    settles.current = to && !seen ? { to, below: was.below, until: performance.now() + SETTLES } : null;
+    if (seen) { if (to) bring(to, seen); else el.scrollTo({ top: 0, behavior: seen }); } else if (to) stands(el, settles.current);
+    else el.scrollTo({ top: isContents ? kept.top : was.top ?? 0 }); // (the contents: where one was in it)
     looks();
   }, [anchor]);
   // (It gets longer and shorter by itself: pictures that come, what is looked up, what opens.)
   useEffect(() => {
-    const sees = new ResizeObserver(looks);
-    sees.observe(ref.current);
-    sees.observe(ref.current.firstElementChild);
-    return () => sees.disconnect();
+    // (Opened at a part: the column beside the text comes loose only then, and what is above that part gets shorter. So it is brought there again, unless somebody has scrolled.)
+    const el = ref.current;
+    const mine = () => { settles.current = null; };
+    const sees = new ResizeObserver(() => {
+      if (settles.current && performance.now() < settles.current.until) stands(el, settles.current);
+      looks();
+    });
+    sees.observe(el);
+    sees.observe(el.firstElementChild);
+    sees.observe(el.querySelector('.trv-pg__answer') ?? el);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((name) => el.addEventListener(name, mine, { passive: true }));
+    return () => {
+      sees.disconnect();
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((name) => el.removeEventListener(name, mine));
+    };
   }, []);
   return (
-    <div ref={setHost} className={`trv-pg__leaf${goes ? ' goes' : comes ? ' comes' : ''}`} style={{ '--way': goes || comes || 0, '--wide': `${wide}px` }} inert={goes ? '' : undefined} aria-hidden={goes ? true : undefined}>
+    <div className={`trv-pg__leaf${goes ? ' goes' : comes ? ' comes' : ''}`} style={{ '--way': goes || comes || 0, '--wide': `${wide}px` }} inert={goes ? '' : undefined} aria-hidden={goes ? true : undefined}>
       <div className="trv-pg__scroll" ref={ref} onScroll={looks}>
-        <div>{isContents ? <Contents does={does} /> : <Place slug={slug} does={does} floats={floats} goes={!!goes} host={host} on={on} />}</div>
+        <div>{isContents ? <Contents does={does} side={side} thread={thread} /> : <Place slug={slug} does={does} on={on} along={along} thread={thread} side={side} />}</div>
       </div>
     </div>
   );
@@ -726,18 +811,20 @@ function Leaf({ slug, anchor, comes, goes, wide, high, on, does }) {
  * Where one is in the story, and the way to anywhere else in it (the owner, 2026-12-27, of the film beside the text: "it's mainly cosmetic and a
  * bookmark/index"). `is`: the place the film is at; `onOver(mark)`: what one points at is said where the place's own words are.
  */
-function Marks({ is, onOver, onPlace }) {
+function Marks({ is, along, onOver, onPlace }) {
   const now = (m) => (m.slug ? is.slug === m.slug : m.s != null ? is.s === m.s : is.s == null && is.q === m.q);
   const all = MARKS.flat();
   const at = all.findIndex(now);
+  // The places a thread one follows comes to: those light up.
+  const homes = new Set((along ? threadOf(along.id).stops : []).map(({ page }) => { const home = homeOf(page); return all.find((m) => (m.slug ? m.slug === page : home.q != null ? m.q === home.q : m.s === home.s)); }));
   return (
-    <nav className="trv-pg__marks" aria-label="The story" onPointerLeave={() => onOver(null)}>
+    <nav className={`trv-pg__marks${along ? ' along' : ''}`} aria-label="The story" onPointerLeave={() => onOver(null)}>
       {MARKS.map((part, n) => (
         <span key={n}>
           {part.map((m) => {
             const nr = all.indexOf(m);
             return (
-              <button key={nr} type="button" className={[nr === at && 'is', nr < at && 'past', m.fork && 'fork'].filter(Boolean).join(' ') || undefined} aria-label={`${m.tag}: ${m.h}`} aria-current={nr === at ? 'location' : undefined}
+              <button key={nr} type="button" className={[nr === at && 'is', nr < at && 'past', m.fork && 'fork', homes.has(m) && 'lit'].filter(Boolean).join(' ') || undefined} aria-label={`${m.tag}: ${m.h}`} aria-current={nr === at ? 'location' : undefined}
                 onPointerEnter={() => onOver(m)} onFocus={() => onOver(m)} onBlur={() => onOver(null)} onClick={() => { onOver(null); onPlace(m, nr > at ? 1 : -1); }} />
             );
           })}
@@ -748,7 +835,7 @@ function Marks({ is, onOver, onPlace }) {
 }
 
 /** What is on the page, in the bar that is always there: where the text has no column beside it (a phone, or the film stands there), once its row of parts has gone by. */
-function Parts({ outline }) {
+function Parts({ outline, now }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
@@ -759,8 +846,8 @@ function Parts({ outline }) {
   }, [open]);
   return (
     <div className="trv-pg__drops" ref={ref} onKeyDown={(event) => { if (event.key === 'Escape' && open) { event.stopPropagation(); event.nativeEvent.stopImmediatePropagation(); setOpen(false); } }}>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>On this page</button>
-      {open ? <Outline outline={outline} side onGo={() => setOpen(false)} /> : null}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} aria-label="On this page"><span>{now || 'On this page'}</span></button>
+      {open ? <Outline outline={outline} side now={now} onGo={() => setOpen(false)} /> : null}
     </div>
   );
 }
@@ -771,7 +858,7 @@ const outlineFor = (slug, least) => (slug === CONTENTS_PAGE ? [LOOKS_UP, ...IN_C
  * `name`: { tag, h }, the page's own; once it has scrolled away in the text (`named`) it comes up in the place of the film's words, and those duck away until one is
  * back at the top (the owner, 2026-12-28: "the user never loses sight of what page they're on. The movie caption is less important than the header").
  */
-function Band({ said, name, named, is, does, walked }) {
+function Band({ said, name, named, is, along, does, walked, leads, side, still, children }) {
   const ref = useRef(null);
   const [over, setOver] = useState(null);
   const says = over || said;
@@ -781,12 +868,27 @@ function Band({ said, name, named, is, does, walked }) {
   if (named) last.current = name;
   const doesRef = useRef(does);
   doesRef.current = does;
+  // In a column beside the text, what is on film goes quiet with the rest of it (column.css, `--lit`); above a text, on a phone, it doesn't.
+  const besideRef = useRef(false);
+  besideRef.current = !!children;
+  useEffect(() => {
+    doesRef.current.onCalm(besideRef.current ? 1 : 0);
+    return () => doesRef.current.onCalm(0);
+  }, [!!children]);
   useEffect(() => {
     const el = ref.current;
     const feed = stepper();
     // (React's own are passive and could not keep the wheel from scrolling something else.)
     const onWheel = (event) => {
       if (event.ctrlKey || window.visualViewport?.scale > 1.05) return;
+      // Over what stands under the film it is not the story that goes on, but the list there, or else the text it is about.
+      if (event.target.closest('.trv-col')) {
+        const list = event.target.closest('.trv-col ol');
+        if (list && list.scrollHeight > list.clientHeight + 2) return;
+        event.preventDefault();
+        textIn(el).scrollTop += event.deltaY * (event.deltaMode === 1 ? WHEEL.line : 1);
+        return;
+      }
       event.preventDefault();
       const unit = event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? window.innerHeight : 1;
       const sum = feed(event.timeStamp, event.deltaX * unit, event.deltaY * unit);
@@ -795,9 +897,9 @@ function Band({ said, name, named, is, does, walked }) {
       doesRef.current.onWalk(side ? 'round' : 'along', sum[side ? 0 : 1] > 0 ? 1 : -1);
     };
     let finger = null;
-    const onDown = ({ touches }) => { finger = touches.length === 1 ? [touches[0].clientX, touches[0].clientY] : null; };
+    const onDown = ({ touches, target }) => { finger = target.closest('.trv-col') ? null : touches.length === 1 ? [touches[0].clientX, touches[0].clientY] : null; };
     const onSwipe = (event) => {
-      if (event.touches.length > 1 || window.visualViewport?.scale > 1.05) return;
+      if (event.touches.length > 1 || window.visualViewport?.scale > 1.05 || event.target.closest('.trv-col')) return;
       event.preventDefault();
       if (!finger) return;
       const [x, y] = [finger[0] - event.touches[0].clientX, finger[1] - event.touches[0].clientY];
@@ -806,22 +908,33 @@ function Band({ said, name, named, is, does, walked }) {
       const side = Math.abs(x) > Math.abs(y);
       doesRef.current.onWalk(side ? 'round' : 'along', (side ? x : y) > 0 ? 1 : -1);
     };
-    const onMove = (event) => event.pointerType !== 'touch' && doesRef.current.onLean(event.clientX, event.clientY);
-    const onOut = () => doesRef.current.onLean(null);
+    const onMove = (event) => {
+      if (event.pointerType === 'touch') return;
+      if (event.target.closest('.trv-col')) doesRef.current.onLean(null);
+      else doesRef.current.onLean(event.clientX, event.clientY);
+      if (besideRef.current) doesRef.current.onCalm(event.target.closest('.trv-pg__back, .trv-leads') ? 0 : 0.85);
+    };
+    const onOut = () => {
+      doesRef.current.onLean(null);
+      doesRef.current.onCalm(besideRef.current ? 1 : 0);
+    };
     const all = [['wheel', onWheel, { passive: false }], ['touchstart', onDown, { passive: true }], ['touchmove', onSwipe, { passive: false }], ['pointermove', onMove], ['pointerleave', onOut]];
     all.forEach(([name, f, how]) => el.addEventListener(name, f, how));
     return () => {
       all.forEach(([name, f, how]) => el.removeEventListener(name, f, how));
-      onOut();
+      doesRef.current.onLean(null); // (and not onOut: that mutes what is on film again, just let go of above, and in the film it stayed that way)
     };
   }, []);
   return (
     <div ref={ref} className={`trv-pg__band${walked ? ' walked' : ''}`}>
-      <button type="button" className="trv-pg__back" onClick={() => does.onShut()} aria-label="Back to the film" />
+      <button type="button" className="trv-pg__back" onClick={() => does.onShut()} aria-label="Back to the film" tabIndex={side ? -1 : undefined}>{still ? <Picture {...still} lazy={false} /> : null}</button>
       {says ? <span key={says.h} className={`trv-pg__said${over ? ' over' : ''}${names ? ' ducks' : ''}`} aria-hidden={names || undefined}><i>{says.tag}</i><b>{says.h}</b></span> : null}
       <span className={`trv-pg__said name${names ? '' : ' waits'}`} aria-hidden="true"><i>{last.current.tag}</i><b>{last.current.h}</b></span>
-      <em className={walked ? 'gone' : undefined}>{window.matchMedia('(pointer: coarse)').matches ? 'Swipe here to walk on' : 'Scroll here to walk on'}</em>
-      <Marks is={is} onOver={setOver} onPlace={does.onPlace} />
+      {side ? <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>Back to the film</button> : null}
+      <em className={walked ? 'gone' : undefined}>{window.matchMedia('(pointer: coarse)').matches ? 'Swipe here to walk on' : children ? 'or scroll over it' : 'Scroll here to walk on'}</em>
+      {leads ? <Leads {...leads} live onLead={does.onFollow} /> : null}
+      <Marks is={is} along={along} onOver={setOver} onPlace={does.onPlace} />
+      {children}
     </div>
   );
 }
@@ -830,11 +943,24 @@ function Band({ said, name, named, is, does, walked }) {
  * `slug`: the page, or `contents`. `band`: how high the film stands above it, in pixels; `side`: how wide beside it (both 0: there is no film). `said`: the words
  * of the place the film is at, for beside the picture; `is` { s, q, slug }: which that is. `way`: 1 or -1, on or back, if somebody walked here; else it is the order
  * of the pages that says so. `does`: onRead(slug, anchor), onShut(place?) back to the film (at a place, or where it is), onLeave for a
- * link to elsewhere on this site, onPlace(mark, d) to a place of the story and its text, onWalk(axis, d) a step in the story, onLean(x, y) where the pointer is over the film (null: it isn't), onAside(k)
- * how far the column beside the text has come up into the strip (0..1).
+ * link to elsewhere on this site, onPlace(mark, d) to a place of the story and its text, onWalk(axis, d) a step in the story, onLean(x, y) where the pointer is over the film (null: it isn't), onCalm(k) how quiet what is on film is, 0 to 1,
+ * onFollow(lead) from a thing in the picture to its part. `leads`: { scene, unit, flightRef }, once the film has
+ * arrived: what there is to follow (Leads.jsx). `anchor`: the part to open at, an id or { part: its name }.
  */
-export default function Page({ slug, anchor, way, band, side, said, is, does }) {
+export default function Page({ slug, anchor: to, way, band, side, foot, said, is, does, leads }) {
   const isContents = slug === CONTENTS_PAGE;
+  const anchor = to?.back ? 'back' : to?.thread ? 'thread' : to?.part ? anchorOf(slug, to.part) : to; // (by its name: who sends one there need not know how many come before it)
+  const brings = (id) => {
+    const el = paperRef.current.querySelector(`.trv-pg__leaf:not(.goes) #${id}`);
+    if (el) bring(el, calm() ? 'auto' : 'smooth');
+  };
+  /** From a thing in the strip of film to its part of the text: if that is on this page, the text goes there and one sees it go. */
+  const follows = (lead) => {
+    const id = lead.sheet ? `sheet-${lead.sheet}` : anchorOf(lead.page, lead.part);
+    const el = lead.page === slug && id && paperRef.current.querySelector(`.trv-pg__leaf:not(.goes) #${id}`);
+    if (el) bring(el, calm() ? 'auto' : 'smooth');
+    else does.onFollow(lead);
+  };
   // The one that is there, and while they change the one that goes.
   const [leaves, setLeaves] = useState({ nr: 0, slug, comes: 0, was: null });
   if (leaves.slug !== slug) {
@@ -848,16 +974,44 @@ export default function Page({ slug, anchor, way, band, side, said, is, does }) 
   }, [leaves.nr]);
   const [walked, setWalked] = useState(false);
   const [past, setPast] = useState(false);
+  const [tucks, setTucks] = useState(false);
   const [gone, setGone] = useState(null); // the page whose name has scrolled away
+  // Once the paper has gone over the film there is nothing of it to see, and it rests (Film.jsx). Before the paper comes down again it plays.
+  const covers = STAGE.phone && !side && tucks;
+  useEffect(() => {
+    if (!covers) return undefined;
+    const { onCovers } = does;
+    const id = setTimeout(() => onCovers(true), 800);
+    return () => { clearTimeout(id); onCovers(false); };
+  }, [covers]);
   // (Beside the film the row of parts is under the first screen, so there the bar has them from the start.)
-  const parts = side ? outlineFor(slug, 3) : past ? outlineFor(slug) : null;
+  // (On a phone they are there once the page's name has gone, under that name: so one never loses that either.)
+  const phone = STAGE.phone && !side;
+  const parts = side ? outlineFor(slug, 3) : (phone ? gone === slug : past) ? outlineFor(slug) : null;
   const walks = (axis, d) => {
     setWalked(true);
     does.onWalk(axis, d);
   };
+  // Along a thread: { id, n: the stop, d: from which side }. It stays while one goes on reading, until it is closed.
+  const [along, setAlong] = useState(null);
+  const [reads, setReads] = useState({ slug, part: null }); // the section one is reading
+  const showsStrand = () => requestAnimationFrame(() => { const el = paperRef.current.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__strand'); if (el) bring(el, calm() ? 'auto' : 'smooth'); });
+  const goesAlong = (thread, n, d) => {
+    if (!thread) return void setAlong(null);
+    const stop = thread.stops[n];
+    setAlong({ id: thread.id, n, d });
+    if (d) setWalked(true);
+    if (stop.page !== slug) does.onRead(stop.page, side ? { part: stop.part, u: thread.unit } : { thread: true, u: thread.unit }, false, d);
+    else if (side) brings(anchorOf(slug, stop.part));
+    else showsStrand();
+    return undefined;
+  };
+  const chooses = (thread) => { setAlong(thread && { id: thread.id, n: null, d: 0 }); if (thread) showsStrand(); }; // (chosen in the contents, without a column)
   const walksRef = useRef(walks);
   walksRef.current = walks;
   const paperRef = useRef(null);
+  const pageRef = useRef(null);
+  useEffect(() => forward(pageRef.current), []); // (what one points at takes a step forward)
   // The window is called what the page is called (the address changed without the site's router: Travelling.jsx), and the story's name again after.
   useEffect(() => {
     const was = document.title;
@@ -887,20 +1041,34 @@ export default function Page({ slug, anchor, way, band, side, said, is, does }) 
     return () => document.removeEventListener('keydown', onKey);
   }, [band || side]);
   const home = isContents ? null : homeOf(slug);
-  const name = isContents ? { tag: 'Contents', h: WELCOME.title } : { tag: placeName(home), h: PLACES[slug].title };
+  const name = isContents ? { tag: 'Contents', h: WELCOME.title } : { tag: is.s != null && pageUnder({ s: is.s }) === slug ? STORY[is.s].tag : placeName(home), h: PLACES[slug].title }; // (where two or three places share a page: the one the film is at)
   const { nr, comes, was } = leaves;
   // How wide the paper is going to be: the text is laid out for that at once, and the paper moves over it. The one that goes keeps what it had.
   const wide = window.innerWidth - side;
-  const struts = !isContents && loosens(side ? 0 : band, wide); // (the way back to the film is the head of what comes loose: `Loose`)
+  // Along a thread, where one is on it: the section one is reading; else the stop one went to, or the first on this page.
+  const strand = along && threadOf(along.id);
+  const about = threadOf(ABOUT[slug]);
+  const part = reads.slug === slug ? reads.part : null;
+  const here = strand ? [strand.stops.findIndex((stop) => stop.page === slug && stop.part === part), strand.stops[along.n]?.page === slug ? along.n : -1, strand.stops.findIndex((stop) => stop.page === slug)].find((n) => n >= 0) ?? null : null;
+  const goes = (thread, n) => goesAlong(thread, n, here == null || strand !== thread ? (ORDER.indexOf(thread.stops[n].page) > ORDER.indexOf(slug) ? 1 : -1) : Math.sign(n - here));
   const wides = useRef({});
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
-    <div className={`trv-pg${side ? ' beside' : ''}${struts ? ' struts' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px` }}>
-      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} walked={walked} does={{ ...does, onWalk: walks }} /> : null}
+    <div ref={pageRef} className={`trv-pg${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
+      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} leads={leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && !isContents ? pictureOf(slug) : null}>
+        {foot ? <div className="trv-col"><Column slug={slug} part={part} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} /></div> : null}
+      </Band> : null}
       <div className="trv-pg__sheet-of-paper" ref={paperRef}>
         <nav className="trv-pg__crumb" aria-label="Where you are">
           <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}>{isContents ? 'Neoflix' : 'Contents'}</a>
-          {home ? (
+          {/* Beside the column: what the page is about, and all there is on that. Without one: where it is in the story. */}
+          {foot && about ? (
+            <>
+              <span aria-hidden="true">›</span>
+              <button type="button" className="trv-pg__about" aria-pressed={strand === about} onClick={() => setAlong(strand === about ? null : { id: about.id, n: null, d: 0 })} title={`${about.name}, on all pages`}>{about.name}</button>
+            </>
+          ) : null}
+          {home && !foot ? (
             <>
               <span aria-hidden="true">›</span>
               <button type="button" onClick={() => does.onShut(home.s != null ? { s: home.s } : { s: STORY.findIndex((beat) => beat.id === 'fork') })} title="To this place in the film">{placeName(home)}</button>
@@ -908,12 +1076,12 @@ export default function Page({ slug, anchor, way, band, side, said, is, does }) 
               <b aria-current="page">{PLACES[slug].title}</b>
             </>
           ) : null}
-          {parts ? <Parts key={slug} outline={parts} /> : null}
-          {struts ? null : <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>Back to the film</button>}
+          {parts ? <Parts key={slug} outline={parts} now={side ? (reads.slug === slug && reads.sheet) || part : phone ? name.h : null} /> : null}
+          {side ? null : <button type="button" className="trv-pg__film" onClick={() => does.onShut()} aria-label="Back to the film">{phone ? 'Film' : 'Back to the film'}</button>}
         </nav>
         <div className="trv-pg__leaves">
           {/* (The one that is there first: so the one that goes is not moved in the document, and stays where it was scrolled to.) */}
-          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} high={side ? 0 : band} on={band || side ? is : null} does={{ ...does, onPast: setPast, onNamed: setGone }} />)}
+          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} glides={way !== 0} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone, onTucks: setTucks }} />)}
         </div>
       </div>
     </div>

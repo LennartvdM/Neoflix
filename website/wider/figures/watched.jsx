@@ -4,7 +4,7 @@
  * Four of the children had died; at that stop nothing is pointed at and nothing changes, and nowhere on this walk does anybody walk, hop or wave (figures.css).
  */
 import React from 'react';
-import { real } from '../../travelling/film/palette.js';
+import { real } from './filmed.js';
 import { Child, Recorded } from './child';
 import Walk from './Walk';
 import { Close, Room, Says, Set } from './props';

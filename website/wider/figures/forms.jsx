@@ -45,7 +45,7 @@ function Forms({ at, lit }) {
   return (
     <svg viewBox={`0 0 ${W} 400`} className="nfg-room nfg-forms" aria-hidden="true">
       <rect width={W} height="400" rx="16" className="card" />
-      <text x="20" y="36" className="title">{stop.title}</text>
+      <text x="20" y="36" className={`title${stop.yours ? ' said' : ''}`}>{stop.title}</text>
       <g className={`nfg-forms__all${stop.yours ? ' gone' : ''}`}>
         {HEADS.map((head) => {
           const { xy: [x, y], is, as = '' } = place(head, stop.yours ? 4 : at, not || 'better');

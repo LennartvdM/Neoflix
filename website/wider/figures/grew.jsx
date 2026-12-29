@@ -3,7 +3,7 @@
  * a count: “mostly with doctors” in the second, and doctors and nurses in the third.
  */
 import React from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Child, Recorded } from './child';
 import { Person } from './people';
 import { Back, LINE, Screen, Stroke } from './ranin';

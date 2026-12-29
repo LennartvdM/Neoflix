@@ -236,15 +236,15 @@ export const STORY = [
     h: "Now it’s in more heads than yours.",
     turn: "What else is still only in there?",
     parts: ["Agree on it first.", "A routine procedure.", "A phone will do."],
-    leads: { to: "/toolbox/welcome/quick-start", label: "How to start, step by step" },
+    leads: { to: "/questions/how-to-begin", label: "How to start, step by step" },
   },
 ];
 
 export const UNITS = [
-  { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands" },
-  { id: "V", slug: "vienna", name: "Vienna", where: "Austria", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria" },
-  { id: "P", slug: "philadelphia", name: "Philadelphia", where: "USA", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa" },
-  { id: "M", slug: "melbourne", name: "Melbourne", where: "Australia", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia" },
+  { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands", page: "/sheets/leiden" },
+  { id: "V", slug: "vienna", name: "Vienna", where: "Austria", page: "/sheets/vienna" },
+  { id: "P", slug: "philadelphia", name: "Philadelphia", where: "USA", page: "/sheets/philadelphia" },
+  { id: "M", slug: "melbourne", name: "Melbourne", where: "Australia", page: "/sheets/melbourne" },
 ];
 
 export const QUESTIONS = [
@@ -259,7 +259,7 @@ export const QUESTIONS = [
         parts: ["Hands, monitor, room and sound in one picture: what we did, and what it did for the baby.", "Or hands only: then nobody can be recognised. All of it stays on our own server."],
         from: ["own", "Paper 1"],
         // The owner's own thought, not Leiden's: it comes afterwards, and says so. (2026-12-24: "an afterthought in case people say 'wait a minute you're asking me to become a film director'".)
-        aside: { ask: "Wait, do I have to become a film director?", says: "No. Trimming and blurring is simple. AI can help put it together, as long as it runs on a computer of your own.", to: "/toolbox/level-2-in-action/9.-after-the-intervention/9.2-simple-video-editing", name: "Simple video editing" },
+        aside: { ask: "Wait, do I have to become a film director?", says: "No. Trimming and blurring is simple. AI can help put it together, as long as it runs on a computer of your own.", to: "/questions/the-first-look", part: "Cutting and blurring", name: "Cutting and blurring" },
         film: { frame: "p003", face: [0.49, 0.6], wide: 720, at: "0:05", who: "Ruben", line: "Yes, it’s working." },
       },
       {

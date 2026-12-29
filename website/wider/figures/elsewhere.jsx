@@ -3,7 +3,7 @@
  * corner. The words under them are the table's own. Nobody has seen these recordings, and none of the pictures is after one: they show the place, and what was looked for in it.
  */
 import React, { useId } from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Child } from './child';
 import { Head, Person } from './people';
 

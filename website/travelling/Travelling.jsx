@@ -5,12 +5,13 @@ import { prefersReducedMedia } from '../lib/utils/reducedMedia';
 import { setStill, useStill } from '../lib/stillness';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import Film from './film/Film.jsx';
-import WordsIn from './Words.jsx';
+import WordsIn, { beatsAt, saidAt } from './Words.jsx';
+import Leads from './Leads.jsx';
 import { arrange, besidePage } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
-import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
+import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
 import { firstGoes } from './first.js';
 import {
   LYING,
@@ -73,10 +74,17 @@ import {
 } from './world.js';
 import { toldOf } from './told.js';
 import { WHEEL, stepper } from './gesture.js';
+import { OPENS_AT } from './phone.js';
 import './travelling.css';
 import './page.css';
 
 // The page under a place of the story (ONE-SITE.md): only fetched when somebody opens one.
+const ASKED = 2000; // (ms) so long ago is only just
+/** It gives a little under one's hand, and comes back. */
+const gives = (el) => {
+  if (!el?.animate || el.getAnimations().some((it) => it.id === 'gives')) return;
+  el.animate([{ translate: '0 0' }, { translate: '0 -11px', offset: 0.3, easing: 'cubic-bezier(0.3, 0, 0.3, 1)' }, { translate: '0 0' }], { id: 'gives', duration: 620, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
+};
 const Page = lazy(() => import('./Page.jsx'));
 
 /**
@@ -207,6 +215,7 @@ const lift = (form, scale) => (/upright|lying/.test(form) ? 1 : Math.round(100 *
 function useFit() {
   const measure = () => {
     const phone = isPhone();
+    STAGE.phone = phone;
     const scale = phone ? shapeStage(window.innerWidth, window.innerHeight) : shapeStage(window.innerWidth - 32, window.innerHeight - 24);
     const flow = isList();
     return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : STAGE.lying ? ` lying${STAGE.w < LYING.tight ? ' tight' : ''}` : isSnug() ? ' snug' : ''}${phone ? ' pocket' : ''}${isTouch() ? ' touch' : ''}` };
@@ -990,7 +999,7 @@ const number = (i) => String(i + 1).padStart(2, '0');
  * and the way there. Said for the one answer you are at, because it is
  * not the same source for all of them (`from` in places.js).
  */
-function Provenance({ q, u, tab, onLeave }) {
+function Provenance({ q, u, tab, onLeave, onSheet }) {
   const cell = cellOf(q, u);
   const unit = UNITS[u];
   const from = (cell?.from || ['own']).map((name) =>
@@ -1002,7 +1011,7 @@ function Provenance({ q, u, tab, onLeave }) {
       {from.map(({ to, says, title }, i) => (
         <React.Fragment key={to}>
           {i ? ' and ' : null}
-          <Link to={to} title={title} tabIndex={tab} onClick={onLeave}>
+          <Link to={to} title={title} tabIndex={tab} onClick={(event) => { if (to !== unit.page || !onSheet || event.metaKey || event.ctrlKey || event.shiftKey) { onLeave?.(event); return; } event.preventDefault(); onSheet(unit.slug); }}>
             {says}
           </Link>
         </React.Fragment>
@@ -1031,7 +1040,7 @@ function Provenance({ q, u, tab, onLeave }) {
  * Where the film plays there is no depth to set: what comes up by staying is two lines and two signs then, and
  * "Next door / Further on / Underneath" told a visitor nothing. (Space still brings it now.)
  */
-function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, films, asks, children }) {
+function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, onSheet, films, asks, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   // One line, until you ask for the rest of it.
@@ -1070,7 +1079,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, d
           </span>
         ) : null}
       </div>
-      <Provenance q={q} u={u} tab={tab} onLeave={onLeave} />
+      <Provenance q={q} u={u} tab={tab} onLeave={onLeave} onSheet={onSheet} />
       <div className="trv-console__units" role="group" aria-label="Unit">
         {UNITS.map((unit, j) => (
           <button
@@ -1173,7 +1182,7 @@ function Route({ q, u, asked, ahead, shown, onGo, onAll, onNext }) {
         <i>{UNITS[u].name}</i>
       </span>
       <button type="button" className="trv-route__on" onClick={onNext} tabIndex={shown ? 0 : -1} aria-label={ahead == null ? 'That was all eight: back to the questions' : `Next: ${QUESTIONS[ahead].question}`}>
-        {ahead == null ? 'All eight' : 'Next'}
+        <span>{ahead == null ? 'All eight' : 'Next'}</span>
         <i aria-hidden="true">↑</i>
       </button>
     </nav>
@@ -1375,9 +1384,22 @@ export default function Travelling() {
 
   const stateRef = useRef(state);
   stateRef.current = state;
+  // How far one is in what a phone tells at a place (phone.js): which beat of it.
+  const [beats, setBeats] = useState(null);
+  const beatsRef = useRef(beats);
+  beatsRef.current = beats;
+  const beatNow = (name) => (beatsRef.current?.last ? beatsAt(name) - 1 : beatsRef.current?.name === name ? beatsRef.current.n : 0);
+  const beat = STAGE.phone ? beatNow(nameOf(state)) : 0;
+  const opensAt = STAGE.phone && s != null ? OPENS_AT[STORY[s].id]?.[beat] ?? null : null;
+  useEffect(() => {
+    if (opensAt == null) return undefined;
+    const at = sceneOf(s);
+    flightRef.current.picks?.(at, opensAt);
+    return () => flightRef.current.picks?.(at, -1);
+  }, [s, opensAt]);
   // A PAGE UNDER THE PLACE (Page.jsx, site.js; the owner, 2026-12-27: "the entire site … flow out of this story, not as this
   // journey"). The film stays, as a band above; the page is an ordinary one, under it. It has its own address (/questions/<slug>; site.js), and one
-  // Back shuts it; going from page to page adds no stops, and the film walks to where each page is at home.
+  // Back shuts it; walking from page to page adds no stops, and the film walks to where each page is at home.
   const [reading, setReading] = useState(() => readAt(window.location));
   const [anchor, setAnchor] = useState(null);
   const [way, setWay] = useState(0); // which way one walked to it: on (1), back (-1), or neither
@@ -1405,14 +1427,13 @@ export default function Travelling() {
     try {
       const url = new URL(location.href);
       toPage(url, slug);
-      // From page to page is one stop (Back leads out of the pages). But out of the contents, where one looks things up, a page is a stop of its own:
-      // Back is the contents again, with what one had asked.
-      const fromContents = !walked && readRef.current === CONTENTS_PAGE && slug !== CONTENTS_PAGE;
-      if (readRef.current && !fromContents) history.replaceState({ ...history.state, read: slug }, '', url);
+      // Walking on through the story (`here` and `walked`) adds no stops. A page one asks for, by a link, along a thread or in the contents, is one of its own: Back is where one was reading.
+      const from = readRef.current;
+      if (from && (from === slug || (here && walked))) history.replaceState({ ...history.state, read: slug }, '', url);
       else {
         const { idx } = history.state || {};
-        if (!fromContents) openedAt.current = whereNow();
-        history.pushState({ ...history.state, idx: idx == null ? idx : idx + 1, key: `trv${Date.now()}`, read: slug, opened: fromContents ? undefined : true }, '', url);
+        if (!from) openedAt.current = whereNow();
+        history.pushState({ ...history.state, idx: idx == null ? idx : idx + 1, key: `trv${Date.now()}`, read: slug, opened: from ? undefined : true }, '', url);
       }
     } catch {
       // A sandboxed frame may refuse; the address is a convenience.
@@ -1420,7 +1441,7 @@ export default function Travelling() {
     setReading(slug);
     setAnchor(to);
     setWay(walked);
-    if (slug !== CONTENTS_PAGE && !here) moveTo(homeOf(slug));
+    if (slug !== CONTENTS_PAGE && !here) moveTo(to?.u != null ? { ...homeOf(slug), u: to.u } : homeOf(slug)); // (`u`: along a hospital's thread, to its floor)
   };
   /**
    * With a page open the story goes on as well (the owner, 2026-12-27): a step over the film is a step in it, and the text goes with it at once: "the
@@ -1428,13 +1449,15 @@ export default function Travelling() {
    * that it waited until one stood still). `walkedRef`: which way somebody has just walked, until the text has gone along.
    */
   const walkedRef = useRef(0);
+  /** Where on its page a place's text begins (site.js, `PARTS`): two or three places have one page between them, and the text goes along to the next part of it. */
+  const atPart = (where) => (partUnder(where) ? { part: partUnder(where) } : null);
   useLayoutEffect(() => {
     const d = walkedRef.current;
     if (!d || !readRef.current) return;
     const { s: at, q: asks } = stateRef.current;
     // (At the wall of questions the text is the contents, at the eight.)
-    const [slug, to] = at === FORK ? [CONTENTS_PAGE, `place-${STORY[FORK].id}`] : [pageUnder(at != null ? { s: at } : { q: asks }), null];
-    if (slug && (slug !== readRef.current || to)) read(slug, to, true, d);
+    const [slug, to] = at === FORK ? [CONTENTS_PAGE, `place-${STORY[FORK].id}`] : [pageUnder(at != null ? { s: at } : { q: asks }), atPart({ s: at })];
+    if (slug) read(slug, to, true, d);
     walkedRef.current = 0;
   }, [state.s, state.q]);
   /** To a place of the story by its mark (Page.jsx, `Marks`): the film rides there, and the text is the one under that place. */
@@ -1442,8 +1465,10 @@ export default function Travelling() {
     if (slug) return void read(slug, null, false, d);
     moveTo(at != null ? { s: at } : { q: asks });
     if (at === FORK) read(CONTENTS_PAGE, `place-${STORY[FORK].id}`, true, d);
-    else read(pageUnder({ s: at, q: asks }) ?? CONTENTS_PAGE, null, true, d);
+    else read(pageUnder({ s: at, q: asks }) ?? CONTENTS_PAGE, atPart({ s: at }), true, d);
   };
+  /** From a thing in the picture (leads.js) to its part of the text. The film stays where it is, and Back is where one was. */
+  const follow = ({ page, part, sheet }) => read(page, sheet ? `sheet-${sheet}` : { part }, true);
   const walk = (axis, d) => {
     // The last place has a few pages: those first, one after another.
     if (stateRef.current.s === CLOSING) {
@@ -1456,6 +1481,22 @@ export default function Travelling() {
     step1(axis, d, true);
   };
   /** Back to the film: where it is, or at `to`. */
+  // Back from a page one is where one left off, also with the keyboard: at the door to that page, once it is there again.
+  const wasReading = useRef(null);
+  useEffect(() => {
+    const was = wasReading.current;
+    wasReading.current = reading;
+    if (!was || reading) return undefined;
+    let tries = 0;
+    const finds = window.setInterval(() => {
+      tries += 1;
+      if (document.activeElement && document.activeElement !== document.body) { window.clearInterval(finds); return; }
+      const door = [...document.querySelectorAll('.trv-wayin__more, .trv-words__more, .trv-words__read')].find((el) => el.getClientRects().length && !el.closest('[inert]'));
+      door?.focus({ preventScroll: true });
+      if (door || tries > 40) window.clearInterval(finds);
+    }, 150);
+    return () => window.clearInterval(finds);
+  }, [reading]);
   const shut = (to) => {
     walkedRef.current = 0;
     const { history, location } = window;
@@ -1477,7 +1518,7 @@ export default function Travelling() {
       const slug = readAt(window.location);
       walkedRef.current = 0;
       setReading(slug);
-      setAnchor(null);
+      setAnchor({ back: true }); // (where one was reading on it: Page.jsx, `kept`)
       setWay(0);
       if (slug && slug !== CONTENTS_PAGE) moveTo(homeOf(slug));
     };
@@ -1496,6 +1537,7 @@ export default function Travelling() {
     else leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${here.s != null ? storyAddress(here.s) : addressOf(here.q, here.u)}` });
   };
   const go = (nq, nu, way) => {
+    setBeats(null);
     headingRef.current = null;
     // Moving on while the tracks are still being laid: they are simply there.
     setArriving(false);
@@ -1503,6 +1545,7 @@ export default function Travelling() {
     dispatch({ type: 'go', q: nq, u: nu, way, landed: litRef.current });
   };
   const toStory = (k) => {
+    setBeats(null);
     headingRef.current = null;
     setArriving(false);
     setPublished(false);
@@ -1525,11 +1568,32 @@ export default function Travelling() {
       return;
     }
     // Where there is something to look at yourself, the first step on only points that out.
-    if (d > 0 && !sure && here.s != null && here.s !== CLOSING && flightRef.current.holds?.(sceneOf(here.s))) return;
+    if (d > 0 && !sure && !STAGE.phone && here.s != null && here.s !== CLOSING && flightRef.current.holds?.(sceneOf(here.s))) return;
     take(axis, d, here);
     headingRef.current = heading;
   };
   const take = (axis, d, here) => {
+    // On a phone a place is told in beats (phone.js): those first, and back the way they came. (Beside its text there are none: a step there is a place.)
+    if (STAGE.phone && axis === 'along' && !readRef.current) {
+      const name = nameOf(here);
+      const to = beatNow(name) + d;
+      if (to >= 0 && to < beatsAt(name)) return void setBeats({ name, n: to });
+      walks(axis, d, here);
+      if (d < 0 && here.s !== 0) setBeats({ last: true }); // (back: to the last thing said there)
+      return;
+    }
+    walks(axis, d, here);
+  };
+  // The very first step waits until the film is all there (Film.jsx, `stays`). Meanwhile the picture gives a little and comes back, so one feels it is heard; and who has only just asked goes on by itself as soon as it can. (Not who asked long ago: they are
+  // looking at something again.)
+  const waitsRef = useRef(null);
+  const walks = (axis, d, here) => {
+    waitsRef.current = null;
+    if (d > 0 && here.s === 0 && !readRef.current && flightRef.current.stays?.()) {
+      waitsRef.current = { axis, d, at: performance.now() };
+      gives(stageRef.current);
+      return;
+    }
     if (here.s === CLOSING) {
       // On from the last place: its page comes up, and the site goes on from there.
       if (d < 0) toStory(FORK);
@@ -1550,6 +1614,11 @@ export default function Travelling() {
       if (next != null) go(next, here.u, 'on');
       else toStory(FORK);
     }
+  };
+  flightRef.current.opened = () => {
+    const asked = waitsRef.current;
+    waitsRef.current = null;
+    if (asked && performance.now() - asked.at < ASKED && stateRef.current.s === 0 && !idleRef.current) step1(asked.axis, asked.d, true);
   };
   /** From the fork: into one of the eight, or to what is yours. */
   const onPath = (n) => (n < QUESTIONS.length ? go(n, stateRef.current.u, 'on') : toStory(CLOSING));
@@ -1699,22 +1768,17 @@ export default function Travelling() {
   const inStage = (at, of, all) => (at - (all - of * shownAt) / 2) / shownAt;
   const framed = ({ film }) => ({ x: Math.round(inStage(film.x, stageW, window.innerWidth)), y: Math.round(inStage(film.y, stageH, window.innerHeight)), tall: Math.round(film.tall / shownAt) });
   const frame = beside ? framed(beside) : picture;
-  // And where it goes when the column beside the text comes up into the strip (`onAside`; stage.js, `yields`).
-  const yielding = beside?.band ? besidePage(scene, onStory ? 0 : u, window.innerWidth, window.innerHeight, true) : null;
-  flightRef.current.yields = yielding && framed(yielding);
-  const onAside = (k) => { flightRef.current.aside = k; };
   // What of the film the page leaves free, in px of the stage: no more is drawn (film/Film.jsx). (30: beside the paper's round corners one sees it as well.)
   flightRef.current.bare = beside && (beside.band || beside.side) ? (() => {
     const { innerWidth: W, innerHeight: H } = window;
     const [x, y] = [inStage(beside.side ? W - beside.side - 30 : 0, stageW, W), inStage(0, stageH, H)];
-    return { x, y, w: inStage(W, stageW, W) - x, h: inStage(beside.side ? H : beside.band + 30, stageH, H) - y };
+    return { x, y, w: inStage(W, stageW, W) - x, h: inStage(beside.foot ? beside.foot + 40 : beside.side ? H : beside.band + 30, stageH, H) - y };
   })() : null;
   const besideRef = useRef(null);
-  besideRef.current = { film: beside?.film, yielding: yielding?.film };
+  besideRef.current = { film: beside?.film };
   /** Where the pointer is over the film there, in units of the room from its middle: the picture leans in (stage.js, `leans`). */
   const onLean = (px, py) => {
-    const { film, yielding: aside } = besideRef.current;
-    const at = flightRef.current.aside > 0.5 && aside ? aside : film;
+    const { film: at } = besideRef.current;
     flightRef.current.lean = px == null || !at ? null : [((px - at.x) * 5.6) / at.tall, ((py - at.y) * 5.6) / at.tall];
   };
   // Where the pointer is on the film, wherever that is: over the words or a button it is on those. Who is there notices (film/notice.js); and what
@@ -1828,7 +1892,8 @@ export default function Travelling() {
             </div>
           ) : null}
           {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
-          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug) => read(slug, null, true)} />}
+          {flow || noFilm ? null : <WordsIn name={place} beat={beat} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug, to = null) => read(slug, to, true)} />}
+          {flow || noFilm || STAGE.phone ? null : <Leads scene={scene} unit={onStory ? 0 : u} live={filmed && lit && !reading} flightRef={flightRef} tells onLead={follow} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
@@ -1838,7 +1903,7 @@ export default function Travelling() {
 
           {/* On the way in the stage has no controls: a name, a way past, and how to move. */}
           {flow ? null : (
-            <div className={`trv-wayin${onStory ? ' shown' : ''}${closing ? ' closing' : ''}`} inert={onStory ? undefined : ''}>
+            <div className={`trv-wayin${onStory ? ' shown' : ''}${STAGE.phone && onStory && beat < beatsAt(nameOf(state)) - 1 ? ' tells' : ''}${closing ? ' closing' : ''}`} inert={onStory ? undefined : ''}>
               {/* The name is the door to all of it, wherever one is: the contents, with the story in pictures (and so the way back to its start). */}
               <button type="button" className="trv-wayin__brand" onClick={() => read(CONTENTS_PAGE, null, true)} title="Contents: everything on these pages, and looking something up">
                 <svg viewBox="0 0 44 8" aria-hidden="true">
@@ -1851,16 +1916,17 @@ export default function Travelling() {
               {/* Everything there is, and looking something up: one door, in the same spot at every place of the way in. (Upright there is only room for it at the wall.) */}
               <button type="button" className={`trv-wayin__all${s === FORK ? ' fork' : ''}`} onClick={() => read(CONTENTS_PAGE, null, true)} title="Everything on these pages, and looking something up">Contents</button>
               {noFilm ? null : <Moves />}
-              {s === FORK ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
+              {s === FORK || STAGE.phone ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
                 {closing ? 'Back to the questions' : 'Skip to the questions'}
               </button>}
               {/* The page under this place: the same thing, in full (site.js). */}
               {closing || !under ? null : (
-                <button type="button" className={`trv-wayin__more${lit ? '' : ' later'}`} onClick={() => read(under, null, true)}>
+                <button type="button" className={`trv-wayin__more${lit ? '' : ' later'}`} onClick={() => read(under, onStory ? atPart({ s }) : null, true)}>
                   <span>Read more</span>
-                  {titleOf(under)}
+                  {STAGE.phone ? null : (onStory && partUnder({ s })) || titleOf(under)}
                 </button>
               )}
+              {STAGE.phone && !closing ? <span className="trv-wayin__stops" aria-hidden="true">{STORY.slice(0, CLOSING).map((at, k) => <i key={at.id} className={k === s ? 'here' : k < s ? 'been' : undefined} style={k === s ? { '--of': beatsAt(`s:${k}`), '--n': beat + 1 } : undefined} />)}</span> : null}
               {closing && under ? (
                 <button type="button" className={`trv-wayin__on first${lit ? '' : ' later'}`} onClick={() => read(under, null, true)}>
                   <span>{STORY[CLOSING].leads.label}</span>
@@ -1872,8 +1938,8 @@ export default function Travelling() {
                   <i aria-hidden="true">→</i>
                 </Link>
               ) : (
-                <button type="button" className={`trv-wayin__on${step === 0 && s !== FORK ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
-                  <span>{step === 0 && s !== FORK ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'How to start' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].question}` : 'Or take them in order') : STORY[s]?.on || 'Go on'}</span>
+                <button type="button" className={`trv-wayin__on${step === 0 && !beat && s !== FORK ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
+                  <span>{step === 0 && !beat && s !== FORK ? (STAGE.phone ? 'Swipe up' : isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'How to start' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].question}` : 'Or take them in order') : STORY[s]?.on || 'Go on'}</span>
                   <i aria-hidden="true">{isTouch() ? '↑' : '↓'}</i>
                 </button>
               )}
@@ -1883,6 +1949,7 @@ export default function Travelling() {
           <Console
             away={onStory && !flow}
             onLeave={onLeave}
+            onSheet={flow || noFilm ? undefined : (sheet) => follow({ page: 'like-ours', sheet })}
             q={q}
             u={u}
             narrow={flow}
@@ -1909,14 +1976,15 @@ export default function Travelling() {
           <Route q={q} u={u} asked={asked} ahead={ahead} shown={!onStory} onGo={go} onAll={() => toStory(FORK)} onNext={() => step1('along', 1, true)} />
 
           <div className="trv-sr" aria-live="polite">
-            {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].question} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
-            {filmed ? ` In the picture: ${toldOf(sceneOf(s, q), u)}` : null}
+            {/* (While one is reading a page the film says nothing: the page's own title is what is new.) */}
+            {reading ? null : onStory ? (STAGE.phone && saidAt(nameOf(state)).beats[beat]) || `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].question} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
+            {filmed && !reading ? ` In the picture: ${toldOf(sceneOf(s, q), u)}` : null}
           </div>
         </div>
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onPlace: toMark, onUnit: moveTo, onAside, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean }} />
+          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} foot={beside?.foot ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onCalm: (k) => { flightRef.current.calm = k; }, onCovers: (is) => { flightRef.current.covered = is; }, onPlace: toMark, onUnit: moveTo, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow }} leads={filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null} />
         </Suspense>
       ) : null}
     </div>

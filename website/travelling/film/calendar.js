@@ -10,6 +10,7 @@
  *                                 `on`: since the counting stopped; or `since(j)`: for how long leaf `j` has been off, when they do not go at one speed
  */
 import * as THREE from 'three';
+import { leads } from './pointing.js';
 import { INK, clamp, clay, ease, mesh, mix, rnd, slab } from './kit.js';
 import { pill } from './light.js';
 import { gives } from './notice.js';
@@ -20,7 +21,7 @@ const LIES = 9; // so many leaves are seen at most, in the air and on the floor
 const FALLS = 1.5;
 
 export function makeCalendar({ word = '', heads = [''], y = 2.45, size = 82, marks = () => false } = {}) {
-  const g = gives(new THREE.Group(), 'rocks');
+  const g = leads(gives(new THREE.Group(), 'rocks'), 'calendar', { from: y - H / 2 });
   const n = heads.length;
   const cols = Math.ceil(Math.sqrt(n));
   const rows = Math.ceil(n / cols);

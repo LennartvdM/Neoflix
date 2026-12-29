@@ -16,6 +16,81 @@
  */
 export const WHEEL = { threshold: 40, gap: 160, line: 16, aim: 8, window: 60, rest: 300, again: 2, fresh: 24 };
 
+/** The text that is being moved, and by whom: two of them at once never (sections.js, wider/figures/beats.js). */
+export const busy = new WeakMap();
+
+/**
+ * How a text goes to a place by itself: it sets off quickly and lands softly, as something heavy on a spring that never swings past. It has no length of its own, only a place to go to, and that may move while it is under way: so whoever
+ * scrolls on during it gets there sooner and further (the owner, 2026-12-29: "the user's own scrolling has to be added to the motion and not be capped by it").
+ *
+ *   const glide = glider(root, () => …)      it has arrived
+ *   glide.goes(to, speed, stiff)             where to, in px of the text; the speed it already had, in px per ms; how tight the spring is
+ */
+export function glider(root, arrives) {
+  let [frame, x, v, to, t, w] = [0, 0, 0, 0, 0, 10];
+  const step = (now) => {
+    const dt = Math.max(0, now - t) / 1000;
+    t = Math.max(t, now);
+    const [d, e] = [x - to, Math.exp(-w * dt)];
+    const c = v + w * d;
+    x = to + (d + c * dt) * e;
+    v = (v - w * c * dt) * e;
+    const there = Math.abs(to - x) < 0.6 && Math.abs(v) < 20;
+    root.scrollTop = there ? to : x;
+    frame = there ? 0 : requestAnimationFrame(step);
+    if (there) arrives();
+  };
+  return {
+    goes: (target, speed = 0, stiff = 10) => {
+      [to, w] = [target, stiff];
+      if (frame) { // (under way: a looser spring, or a place nearer by, would swing past it and come back)
+        const far = to - x;
+        if (v * far > 0) v = Math.sign(far) * Math.min(Math.abs(v), Math.abs(far) * w);
+        return;
+      }
+      [x, t] = [root.scrollTop, performance.now()];
+      v = Math.sign(to - x) * Math.min(Math.abs(to - x) * w, Math.max(0, speed * 1000 * Math.sign(to - x)));
+      frame = requestAnimationFrame(step);
+    },
+    stop: () => { cancelAnimationFrame(frame); frame = 0; },
+    get on() { return frame !== 0; },
+    get to() { return to; },
+  };
+}
+
+/**
+ * What kind of turn of the wheel this is. `fresh`: after a pause, so a gesture of its own. `notch`: a click of a mouse's wheel. `pulls`: of a trackpad, fingers that go on pulling; what is left of a flick only fades (measured since `mark`). `speed`: how fast such clicks follow each other, in px per ms.
+ */
+export function gait() {
+  let [last, was, pull, most, at] = [-Infinity, 0, 0, 0, -Infinity];
+  return {
+    feed: (t, by) => {
+      const [size, gap] = [Math.abs(by), t - last];
+      const fresh = gap > WHEEL.gap;
+      const notch = size >= 40 && (gap >= 35 || size === was);
+      pull = fresh ? size : pull + (size - pull) * 0.2;
+      most = Math.max(most, pull);
+      [last, was] = [t, size];
+      return { fresh, notch, pulls: !fresh && t - at > 250 && pull > 0.75 * most, speed: notch && !fresh ? Math.min(3, size / Math.max(16, gap)) : 0 };
+    },
+    mark: (t) => { [at, most] = [t, 0]; },
+  };
+}
+
+/** The speed of a text that is being scrolled, in px per ms (below zero: up). */
+export function paceOf(root) {
+  let seen = [];
+  const looks = () => { seen = [...seen.slice(-3), [performance.now(), root.scrollTop]]; };
+  root.addEventListener('scroll', looks, { passive: true });
+  return {
+    now: () => {
+      const [a, b] = [seen[0], seen.at(-1)];
+      return seen.length > 1 && performance.now() - b[0] < 60 && b[0] - a[0] > 4 ? (b[1] - a[1]) / (b[0] - a[0]) : 0;
+    },
+    done: () => root.removeEventListener('scroll', looks),
+  };
+}
+
 /** Feed it each wheel event in px; it answers [x, y] when a step is due. */
 export function stepper() {
   let last = -Infinity;
