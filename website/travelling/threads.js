@@ -201,35 +201,3 @@ export const THREADS = [
 export const threadOf = (id) => THREADS.find((thread) => thread.id === id);
 /** The threads through one section: [{ thread, n }], `n` which of its stops that is. */
 export const through = (page, part) => THREADS.map((thread) => ({ thread, n: thread.stops.findIndex((stop) => stop.page === page && (!part || stop.part === part)) })).filter(({ n }) => n >= 0);
-const isHospital = ({ thread }) => thread.unit != null;
-const on = (thread, page) => thread.stops.filter((stop) => stop.page === page).length;
-/**
- * What there is elsewhere about what one is reading: { rows, hospitals }. `rows`: { thread, stops }, together up to `most` stops, each on another page. The ones that have most in common with this section
- * come first (the threads they share), then the nearest, on from here before back. Where the hospitals stand side by side it is not about one of them: there they are only names to follow (`hospitals`, that have the room of `names` stops), and
- * the rows are the subject's. A section without a thread has those of its page, the ones it says most about first.
- */
-export function elsewhere(page, part, order, most, names = 1) {
-  const own = part ? through(page, part) : [];
-  const ofPage = through(page).sort((a, b) => on(b.thread, page) - on(a.thread, page));
-  const all = own.length ? own : ofPage;
-  const compares = all.filter(isHospital).length > 2;
-  const subjects = all.filter((x) => !isHospital(x));
-  const few = compares ? (subjects.length ? subjects : ofPage.filter((x) => !isHospital(x))) : own.length ? [...all].sort((a, b) => a.thread.stops.length - b.thread.stops.length) : all;
-  const at = order.indexOf(page);
-  const far = (stop) => { const d = order.indexOf(stop.page) - at; return d > 0 ? d : 0.5 - d * 1.5; };
-  const common = (stop) => through(stop.page, stop.part).filter(({ thread }) => all.some((x) => x.thread === thread)).length;
-  const rows = few.slice(0, 3).map(({ thread }) => ({ thread, stops: [], left: thread.stops.map((stop, n) => ({ ...stop, n })).filter((stop) => stop.page !== page).sort((a, b) => common(b) - common(a) || far(a) - far(b)) }));
-  const taken = new Set();
-  let room = Math.max(1, compares ? most - names : most);
-  for (let turn = 0; turn < 3; turn += 1) {
-    rows.forEach((row) => {
-      const stop = room > 0 && row.left.find((x) => !taken.has(x.page));
-      if (!stop) return;
-      row.left.splice(row.left.indexOf(stop), 1);
-      taken.add(stop.page);
-      row.stops.push(stop);
-      room -= 1;
-    });
-  }
-  return { rows: rows.filter((row) => row.stops.length).map(({ thread, stops: some }) => ({ thread, stops: some.sort((a, b) => a.n - b.n) })), hospitals: compares ? all.filter(isHospital).map(({ thread }) => thread) : [] };
-}

@@ -7,8 +7,8 @@
  */
 import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import { PLACES } from '../wider/content/places.js';
-import { ORDER } from './site.js';
-import { THREADS, elsewhere } from './threads.js';
+import { elsewhere } from './near.js';
+import { THREADS } from './threads.js';
 import { Stop } from './Thread.jsx';
 
 /** One way on: what it says there, and on which page. `still`: with the picture of that place. */
@@ -45,7 +45,7 @@ function Whole({ thread, n, onGo, onLeave, pictureOf }) {
 /** `slug`, `part`: the page and the section one is reading; `along`: { id } of the thread one follows; `n`: its stop there; `room`: px there are. `onFollow(thread)`, `onGo(thread, n)`, `onLeave()`. */
 export default function Column({ slug, part, along, n, room, contents, pictureOf, onFollow, onGo, onLeave }) {
   const most = Math.max(1, Math.min(4, Math.floor((room - 150) / 78)));
-  const { rows, hospitals } = useMemo(() => (contents ? { rows: [], hospitals: [] } : elsewhere(slug, part, ORDER, most, room > 480 ? 1 : 2)), [contents, slug, part, most, room]);
+  const { rows, hospitals } = useMemo(() => (contents ? { rows: [], hospitals: [] } : elsewhere(slug, part, most, room > 480 ? 1 : 2)), [contents, slug, part, most, room]);
   // Whole or not at all: what doesn't fit goes, from the last one on; the first stays, without its picture if need be.
   const near = useRef(null);
   useLayoutEffect(() => {

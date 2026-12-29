@@ -590,7 +590,7 @@ function Contents({ does, side, thread }) {
 }
 
 const SETTLES = 1500; // ms
-const READS = 0.45; // of the height of the text: a section that begins above it is the one one is reading
+const READS = 0.34; // of the height of the text: a section that begins above it is the one one is reading
 const NAME_GOES = 40; // px under the top of the text, where it fades (page.css): there the last line of the page's name is as good as gone
 
 const [READY, PULLS] = [450, 56]; // ms at the end of a page before it can go on; px a finger pulls there to go on
@@ -658,8 +658,10 @@ function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }
     if (name) does.onNamed(name.getBoundingClientRect().bottom < top + NAME_GOES ? slug : null);
     // Which section one is reading: the one somebody was brought to, until they scroll; else the last that has come up to where one reads.
     if (isContents) return;
-    const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part')];
-    const at = settles.current ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < top + el.clientHeight * READS).pop();
+    // (A quote or a drawing between two of them has no name: it goes with what is above it. Near the end of the page that line goes down to its foot, or the last ones would never have their turn.)
+    const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"])')];
+    const line = top + Math.max(el.clientHeight * READS, el.clientHeight - (el.scrollHeight - el.clientHeight - el.scrollTop));
+    const at = settles.current ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < line).pop();
     const nr = Number(at?.querySelector('[id^="part-"]')?.id.slice(5) ?? NaN);
     const said = Number.isNaN(nr) ? null : MORE[slug].slice(0, nr + 1).map((part) => part.name).filter(Boolean).pop(); // (what has no name belongs to what is above it)
     does.onReads(said ?? null);

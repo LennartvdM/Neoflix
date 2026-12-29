@@ -7,7 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). A phone has them in the contents and under a section (369). Next: the old hand-made tags in `scripts/travelling-threads.mjs`.
+- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). A phone has them in the contents and under a section (369). What is offered goes by what sections say (370). Next: the old hand-made tags in `scripts/travelling-threads.mjs`.
 
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
@@ -578,6 +578,20 @@ The owner, with a picture of the thought: "We have to rethink that dirty black o
 slightly thicker but intruding on the asset itself will solve some of it." It does. The line was one pixel wide, where the edge itself is half a pixel of the thing and half of what is behind it, and nearly the ink's own
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
+
+### 370. What is offered beside a section (2026-12-29)
+
+Expected: a few places offered far too often, some never. Listed for all 96 sections (`scripts/travelling-near.mjs full`), it was worse: 27 of the 84 places were never offered, the gloves by the sink and
+"If you're the only one so far" among them, one was offered 18 times, and several sections in a row had the same three beside them. The choice went by shared threads and then by what is nearest.
+
+- **What two sections have in common in words** counts first now (`near.js`; rare words most), then the threads they share, and what has been offered already gives way. For the whole site at once, so that
+  a section always has the same beside it. "How much sedation is needed" now leads to what Leiden learned about comfort from Vienna; the budget to "With hardly any means".
+- 2 places never offered now, none more than 7 times. The build fails when one in ten is never offered, or a section has nothing beside it: for the day a CMS fills this.
+
+- **The page forgot where one was** at a quote or a drawing without a name, and then offered what belongs to the page as a whole; and a short section lost to the next one too soon. Now the nameless ones go
+  with what is above them, a section is read when its top is in the upper third, and near the foot of a page that line goes down with it.
+
+**Kept.** What it taught: read all of a list like this once from beginning to end. Section by section each choice had looked reasonable.
 
 ### 369. The threads on a phone (2026-12-29)
 

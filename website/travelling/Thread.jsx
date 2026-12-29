@@ -7,7 +7,8 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { PLACES } from '../wider/content/places.js';
 import { ORDER, pageAddress } from './site.js';
-import { THREADS, elsewhere } from './threads.js';
+import { elsewhere } from './near.js';
+import { THREADS } from './threads.js';
 
 /** A way to a stop: an ordinary address too, for a new tab. */
 export function Stop({ stop, onGo, children, ...rest }) {
@@ -21,7 +22,7 @@ export function Stop({ stop, onGo, children, ...rest }) {
 
 /** Under a section: where else it is about this, chosen as in the column (`elsewhere`), fewer of them. `but`: the thread that lies over it already. */
 export function Crosses({ slug, part, but, onGo }) {
-  const { rows, hospitals } = elsewhere(slug, part, ORDER, 2, 1);
+  const { rows, hospitals } = elsewhere(slug, part, 2, 1);
   const [some, names] = [rows.filter(({ thread }) => thread !== but), hospitals.filter((thread) => thread !== but)];
   const at = (thread) => thread.stops.findIndex((stop) => stop.page === slug && stop.part === part);
   if (!some.length && !names.length) return null;

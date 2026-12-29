@@ -29,7 +29,7 @@ pressing matters"; "dynamic context sensitive interfaces".
 
 - **One column beside the text, on every page** (`Column.jsx`, `captions.js` `besidePage`). The film at its top; under it "More about this": two to four sections on other pages about what one is reading
   now. It goes along with the text. Before there were two layouts (a strip above, or a column) and a list of the page's own parts that came loose; both are gone.
-- **What comes first** (`elsewhere`, `threads.js`): the sections that have the most threads in common with this one, then the nearest. By the nearest alone, "Who comes, and how often" led to Vienna's
+- **What comes first** (`near.js`, 370): the sections that have most in common with this one in words, then in threads, and not what has been offered all the time already (`node scripts/travelling-near.mjs full` lists it all). By the nearest alone, "Who comes, and how often" led to Vienna's
   password. Where the hospitals are compared, the rows are about the subject and the hospitals are names under them.
 - **A thread's name opens all of it**, down the column, with where one is. Go along it and the page changes, the column stays, and the film goes to that hospital's floor. The marks light up where it comes.
 - **The end of a page** leads on along the thread one follows, by scrolling on as well; without one, in the order of the site (`On` in `Page.jsx`).
