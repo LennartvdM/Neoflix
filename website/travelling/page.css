@@ -69,7 +69,9 @@
 @media (max-height: 500px) { .trv-pg.beside .trv-pg__band em { display: none; } } /* (a phone on its side: there it would lie over the film) */
 .trv-pg.beside .trv-pg__marks { left: 23px; right: 0; bottom: 18px; }
 .trv-pg.beside .trv-pg__marks button { width: 10.5px; }
-.trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; clip-path: inset(-100vh 0 0 0); border-radius: 20px 20px 0 0; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); }
+.trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; clip-path: inset(-100vh 0 0 0); border-radius: 20px 20px 0 0; }
+/* The paper itself, under all that is on it: it is laid by itself (into.js). (A little longer than it has to be: it goes a hair past its place.) */
+.trv-pg__ground { position: absolute; inset: 0 0 -12px; border-radius: inherit; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); pointer-events: none; }
 
 .trv-pg.beside .trv-pg__sheet-of-paper { border-radius: 0 20px 20px 0; }
 
@@ -567,6 +569,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__sheet-of-paper { transition: none; }
 }
 @media print {
+  .trv-pg__ground { display: none; }
   .trv.reads { position: static; overflow: visible; background: #fff; display: block; padding: 0; }
   .trv.reads .trv-fit { display: none; }
   .trv-pg, .trv-pg__leaves, .trv-pg__leaf, .trv-pg__scroll { position: static; display: block; width: 100%; height: auto; overflow: visible; animation: none; }
@@ -625,6 +628,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 
 /* High contrast (Windows): the machine takes the paper and the edges away, and then the film lay behind the words and a button was only a word. */
 @media (forced-colors: active) {
+  .trv-pg__ground { background: Canvas; }
   .trv-pg__sheet-of-paper { background: Canvas; border-right: 1px solid CanvasText; }
   .trv-pg :is(.trv-pg__film, .trv-pg__drops > button, .trv-pg__here a, .trv-pg__all) { border: 2px solid ButtonText; }
   .trv-pg__leaf, .trv-pg__scroll { mask-image: none; -webkit-mask-image: none; }

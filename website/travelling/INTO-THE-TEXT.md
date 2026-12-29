@@ -15,25 +15,33 @@ The times are in `into.js` (`INTO`, `BACK`), what the stage does is in `into.css
 - Going quiet, what is on film goes over from one picture into the next. While the film moved one saw it twice.
 - **Back** there was nothing: the page was gone from one picture to the next (its way out was written, but never switched on), and then the film grew for 1.6 s.
 
+## The first round, and why it went
+
+The film first, and then everything came up out of nothing where it belongs, with 14 to 32 px of movement. The owner, the same day: "I don't like the fade appearances for the assembly. Fading is allowed but it can't be what carries it."
+The film's own move and the order stayed. How the parts come is new.
+
 ## What it is
 
-In ms from the moment the page is there. One clock (`into.js`), also for the film.
+**Nothing comes out of thin air.** Everything comes from behind an edge that is really there, and goes back behind it. What one reads comes up from the foot of the window, what frames it comes down from the top. Look at it with
+`--unfaded`: without any fading it has to read just as well.
 
-| from | until | what | how | because |
+In ms from the moment the page is there. One clock and one way of moving (`into.js`), also for the film.
+
+| from | there at | what | how | because |
 |---|---|---|---|---|
 | 0 | 480 | the film | to its place in one move, evenly larger or smaller, a hair (1%) past it and back | it acts, everything else answers |
-| 0 | 160 | the film's sentence and buttons | the sentence goes up 14 px and away; the buttons are gone | it has been said; the page's name comes after it the same way |
-| 110 | 350 | the paper, and the ground of the column | comes up out of the wall, where it is | ground doesn't fly. It waits until the people are out from where it comes |
-| 170 | 590 | the page's name, or the part one is brought to | up 32 px into its place | it is what one came to read |
-| +55 each | 865 at most | the answer, what stands beside it, the parts one sees | the same | from above to below, as one reads. After the sixth they come together |
-| 260 | 520 | the film's words in the column | come up where they are | they belong to the film, so they are there when it is |
-| 370 | 630 | the bar, "Before this", "Back to the film", the column's ways on, the marks | the same | they are there to help, and that is last |
+| 0 | 220 | the film's buttons at the top | out over the edge | |
+| 90 | 570 | the paper, and the ground of the column | laid upwards, just behind the film's feet, as the film withdraws. The film's sentence stays where it is, and goes under it | it takes the room the film gives, and no more |
+| 105 | 585 | the page's name, or the part one is brought to | up with the paper's edge | it takes over from the sentence |
+| +50 each | 835 at most | the answer, what stands beside it, the parts one sees | each a little later than the one above it: they start apart, and come to lie against each other | that is the assembling |
+| 190, 240, 290 | 620 to 720 | in the column: "Back to the film", the ways on, the marks | the same, against the film | they belong to it, and are there to help |
+| 335 | 625 | the bar, "Before this", the film's words in the column | down from the top | they frame it, and are last |
 | 480 | 900 | what is on film goes quiet | | only once it lies still |
 
-One can read after about 0.3 s.
+What still fades: what the film says at the things in its picture (for the picture leaves those), and what of the stage no paper comes over.
 
-**Back** (`BACK`): what helps goes first (110 ms), the text sinks 18 px and is gone (170), the ground clears (50 to 260). The film goes from 70 and is there at 550, with its colours. Its sentence comes down into its place from 200, the
-buttons from 360. The film's buttons can be pressed from the first moment.
+**Back** (`BACK`): the bar goes up and out, the last part goes down first, then the ones above it, and the paper after them (from 45). The film goes from 70 and is there at 550, with its colours. Its sentence isn't brought back: it lies there, and
+the paper uncovers it. The buttons at the top come down last (280 to 620).
 
 Nothing waits for it. What moves is only shown lower than it is, so a turn of the wheel, a click or Escape works at once. Whoever shuts it halfway sees it go from where it had come.
 
@@ -43,14 +51,15 @@ Nothing waits for it. What moves is only shown lower than it is, so a turn of th
 - **At a part of a page** (most doors in the story, and a thing one presses in the film): the parts one sees come up; the page's own name is in the column then.
 - **From the contents button, or with the browser's Back and Forward:** the same as by a door.
 - **From page to page:** as it was, to the side.
-- **A narrow window, a phone:** the same clock; the film goes up into the strip and the text comes under it. A phone opened at a part has the paper over the film from the start.
-- **No film (no WebGL):** the same order, 110 ms sooner, for nobody has to make way.
+- **A narrow window, a phone:** the same clock; the film goes up into the strip and the paper follows it; the bar is the head of the paper there, and comes with it. On a phone opened at a part the paper goes on over the film.
+- **No film (no WebGL):** the same order, 90 ms sooner, for nobody has to make way.
 - **Reduced motion:** everything is there, and gone, at once.
 
 ## For whoever changes it
 
-- Only `translate` and `opacity`. The paper gets its place once. The canvas keeps its size: only the frame in it moves.
-- Whoever measures where something in the text is while it comes in, takes off `lifted(el)`.
+- Only `translate`. The paper is a layer by itself (`.trv-pg__ground`), under all that is on it. The paper gets its place once. The canvas keeps its size: only the frame in it moves.
+- Whoever measures where something in the text is while it comes in, takes off `lifted(el)`, or asks `topOf(el)`.
+- Back, everything goes equally far: when each went only as far as the foot of the window, they came to lie over each other there.
 - The page stays in the document for 640 ms after it is shut (`.trv-pg.clears`), out of reach of pointer, keys and screen readers.
 - Its code is fetched while the film stands still, so the first page isn't late.
 - The focus goes to the page's name, and back to what one had pressed.
@@ -58,9 +67,8 @@ Nothing waits for it. What moves is only shown lower than it is, so a turn of th
 
 ## Considered and left out
 
-- The paper sliding up, shorter or with a soft edge: still a plate over the film.
+- Every part coming from under a line of its own, where it stands: a dozen small edges that aren't there otherwise.
 - The film's sentence turning into the page's name: they are different sentences, and it would be a trick.
-- A longer way for what stands lower: it reads as a wave, and says nothing.
 
 ## Not solved
 
