@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 82 · The thing over its arrow (2026-12-29)
+
+- Seven differences was the last large block of words: now the thing each row is about stands over its arrow, a detector, a mask, a clamp, as in And some that stayed below it. *Kept.* And in a section of 480 to 640 the two units stand beside each other;
+  under each other the arrow had nothing to point at.
+- Weighed: all the figures together are 222 KB, 61 over the wire, in the chunk that comes after the page; a full page has some 1,500 nodes of drawing. Room enough, but no reason to grow for its own sake.
+- Not on any page any more: afterwards, eleven, kept, who-comes. They stay until the story's branch is here, which may use one.
+
 ### 81 · Thirty-one small ones (2026-12-29)
 
 - At the foot of each unit's card, on all eight question pages and near the top of them, stood icons of 46 px: a camera, a plus, a monitor. Now a scene of 200 by 96, by the same people as everywhere (`glances.jsx`), and the four in a row still are the
