@@ -1,13 +1,11 @@
 /**
- * crew.jsx — who you need (How do we start?): the five of the table on one floor, in its order, and whoever one reads about comes up a little (as in desk.jsx). They show what each of them does; how
- * many there were in Leiden is in the words.
+ * crew.jsx — who you need (How do we start?): the five of the table, each beside their own words (over them on a phone). They show what each of them does; how many there were in Leiden is in the words.
  */
-import React, { useState } from 'react';
+import React from 'react';
 import { Recorded } from './child';
 import { Person } from './people';
 import { Hand, LINE, Stroke } from './ranin';
 
-const FLOOR = 176;
 /** A few people who go first: one step before the others, with the camera. */
 const First = () => (
   <>
@@ -44,23 +42,12 @@ const Three = () => (
     <g transform="translate(26 -28)"><path d="M-7 -9 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="#6c7aa8" strokeWidth="3.2" /><rect x="-12" y="-10" width="24" height="19" rx="4" fill="#8fa1f4" stroke="#5f76e6" strokeWidth="1.8" /><circle cy="-2" r="2.6" fill="#fff" /></g><Hand x={13} y={-24} as="doctor" r={7} />
   </>
 );
-const THEM = { 'A few people who go first': [90, First], 'Somebody to chair': [262, Chair], 'A small group behind it': [428, Group], Management: [598, Management], 'Legal, privacy and IT': [744, Three] };
+const THEM = { 'A few people who go first': First, 'Somebody to chair': Chair, 'A small group behind it': Group, Management, 'Legal, privacy and IT': Three };
 
-/** On a phone everybody stands over their own words. */
-const Own = ({ children: it }) => { if (!it) return null; const It = it[1]; return <svg className="own" viewBox="-92 -156 184 166" aria-hidden="true"><It /></svg>; };
-
-export function Need({ part, line }) {
-  const [lit, setLit] = useState(null);
-  const at = (who) => ({ onPointerEnter: () => setLit(who), onPointerLeave: () => setLit(null) });
-  return (
-    <div className={`nfg-desk-of nfg-crew-of${lit ? ' is-lit' : ''}`}>
-      <svg viewBox="0 0 820 196" aria-hidden="true">
-        <path d={`M8 ${FLOOR + 8} H812`} stroke="#d3dcf0" strokeWidth="2" strokeLinecap="round" />
-        {part.rows.map(([who]) => { const it = THEM[who]; if (!it) return null; const [x, It] = it; return <g key={who} transform={`translate(${x} ${FLOOR})`}><g className={`thing${lit === who ? ' lit' : ''}`} {...at(who)}><rect x="-76" y="-150" width="152" height="156" fill="transparent" /><It /></g></g>; })}
-      </svg>
-      <dl>
-        {part.rows.map(([who, what, leiden]) => <div key={who} className={lit === who ? 'lit' : undefined} {...at(who)}><Own>{THEM[who]}</Own><dt>{who}</dt><dd>{line(what)}</dd><dd className="more"><b>{part.heads[2]}</b> {line(leiden)}</dd></div>)}
-      </dl>
-    </div>
-  );
-}
+export const Need = ({ part, line }) => (
+  <div className="nfg-desk-of nfg-crew-of">
+    <dl>
+      {part.rows.map(([who, what, leiden]) => { const Them = THEM[who]; return <div key={who}>{Them ? <svg className="own" viewBox="-92 -156 184 166" aria-hidden="true"><Them /></svg> : null}<dt>{who}</dt><dd>{line(what)}</dd><dd className="more"><b>{part.heads[2]}</b> {line(leiden)}</dd></div>; })}
+    </dl>
+  </div>
+);

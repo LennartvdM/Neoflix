@@ -66,8 +66,8 @@ Six more pages read whole in the owner's window.
 
 Three more pages read whole in the owner's window.
 
-- **Who you need** (`crew.jsx`): five on one floor over five columns, but at 836 those columns are rows, and the five stood on top of all of them. In a section of up to 760 everybody stands beside their own words
-  now, as on a phone they stood over them. The one floor stays where there is room for it.
+- **Who you need** (`crew.jsx`): five on one floor over five columns, but at 836 those columns are rows, and the five stood on top of all of them. Everybody stands beside their own words
+  now, as on a phone they stood over them. At first the floor stayed in a wide window, but the words are rows there too (the wider site's session saw it), so it is gone.
 - **Side by side** (`compare.jsx`): three of the seven rows had no mark, so the eye skipped them: what they record, parents, and what they find difficult. Now all have one, except where nothing is told or measured.
   A waiver is a balloon that isn't there.
 
