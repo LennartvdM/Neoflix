@@ -590,6 +590,12 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 400. What one sees where a section is caught (2026-12-29)
+
+396 measured that every section is caught; this looked at what is then in view, for 27 of them on five pages at 1185 by 820, twelve with the film running. The heading stands at the same height every time, the one before it is gone, and a short
+section has only its own end or a glimpse of the next under it. Nothing to change. (A line across the page in the contact sheet was the shrinking, not the page: look at the full size before repairing something.) New, from the
+illustration's session: "How long is thirty seconds?" on We already debrief, the first thing on these pages one does instead of reads.
+
 ### 399. The mouse on the text (2026-12-29)
 
 Found by the illustration's session: `article:hover` gives a drawing its real colours, and the page's text is an `<article>` too, so with the mouse anywhere on the text every drawing was in full colour. Their fix is in, in the new way of muting; what is
