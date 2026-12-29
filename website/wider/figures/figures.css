@@ -853,6 +853,10 @@
   .nfg-in-cells:not(.nfg-by-row) td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 18px; align-items: center; } .nfg-in-cells:not(.nfg-by-row) td::before { grid-column: 2; align-self: end; } .nfg .nfg-in-cells:not(.nfg-by-row) td svg { grid-area: 1 / 1 / span 2; margin: 0; } .nfg-in-cells:not(.nfg-by-row) td span { align-self: start; }
 }
 
+/* At the head of each list under What there is to use (moments.jsx). */
+.nfg-moment { margin: -4px 0 14px; } .nfg .nfg-moment svg, .nfg-moment svg { display: block; width: 100%; max-width: 230px; height: auto; }
+@media print { .nfg-moment { display: none; } }
+
 /* Windows' high contrast (forced colours): every background goes, and with it bars, squares and marks. So those keep their colours, a drawing stands on a light plate of its own as a photograph would, a button
    has an edge, and what is pointed at has a line round it. (2026-12-29) */
 @media (forced-colors: active) {

@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 102 · Five moments, and what the picture doesn't show (2026-12-29)
+
+Expected: that somebody on the contents finds the right list under *What there is to use* before reading one.
+
+- **What there is to use**: five long lists, with nothing to look at. A small scene at the head of each (`moments.jsx`), by the moment: reading a plan together, the camera on its tripod, four people before a
+  recording, a list with one thing left to do, a shelf. They only repeat the name under them, so a screen reader passes over them, and paper leaves them out. *Ready, not placed yet*: it takes one line in
+  `Page.jsx`, which is the story's; tried there at 836 and taken out again. The check fails when a list gets a name without a picture.
+- **What you can’t tell from the picture** (what-is-recorded, new from the own-parts session): the same baby on two recordings, one with a question mark, one with the monitor in it. *Kept*, with its sentence.
+
 ### 101 · When once wasn't enough (2026-12-29)
 
 Four new parts of the own-parts session.

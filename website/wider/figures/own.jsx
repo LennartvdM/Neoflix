@@ -4,6 +4,7 @@
  */
 import React from 'react';
 import { FLOOR, Hand, LINE, Scene, Shade, Sheet } from './aside';
+import { Child } from './child';
 import { Head, Person, TONES } from './people';
 import { Stroke } from './ranin';
 
@@ -81,5 +82,14 @@ export const Newcomer = () => (
     {[114, 134, 154].map((x) => <circle key={x} cx={x} cy="103" r="5" fill="#e4ebfb" stroke={LINE} strokeWidth="1.6" />)}
     <path d="M96 118 H172 V127 H96 Z" fill="#a9b8f6" /><g transform="translate(134 122)" fill="#c9d3fb" stroke={BLUE} strokeWidth="1.8" strokeLinejoin="round"><path d="M0 0 C-8 -16 -26 -14 -22 -2 C-20 6 -8 6 0 0 Z" /><path d="M0 0 C8 -16 26 -14 22 -2 C20 6 8 6 0 0 Z" /><circle r="4.6" /></g>
     <g transform="translate(194 178)"><rect x="-20" y="-6" width="40" height="28" rx="3" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M-20 0 h40 M-20 6 h40 M-20 12 h40 M-20 17 h40" stroke="#c3cfe8" strokeWidth="1.6" /><path d="M-22 -14 h42 q4 0 4 4 v4 h-46 z" fill="#8fa1f4" stroke={BLUE} strokeWidth="1.6" strokeLinejoin="round" /></g>
+  </Scene>
+);
+/** What do you record: the same child twice. How it is doing can't be told from the one; beside the other is the monitor. */
+export const Unseen = () => (
+  <Scene>
+    <Shade x={112} w={34} />
+    <rect x="8" y="22" width="92" height="66" rx="8" fill="#fff" stroke={LINE} strokeWidth="1.9" /><Child x={53} y={64} k={0.94} /><g transform="translate(54 38)"><circle r="11" fill="#eef2fb" stroke={BLUE} strokeWidth="1.6" /><Stroke d="M-3.4 -2.6 q0.6 -3.4 3.8 -3.4 q3.4 0 3.4 2.9 q0 1.9 -3.3 3.3" w={2} c="#1c1c6e" /><circle cx="0.5" cy="4.8" r="1.3" fill="#1c1c6e" /></g>
+    <rect x="118" y="22" width="92" height="66" rx="8" fill="#fff" stroke={LINE} strokeWidth="1.9" /><Child x={163} y={41} k={0.84} /><path d="M119 60 H209 V80 q0 7 -7 7 H126 q-7 0 -7 -7 Z" fill="#26325c" /><Stroke d="M124 75 h12 l4 -9 l5 15 l4 -6 h16 l4 -9 l5 15 l4 -6 h22" w={2.4} c="#9fdde3" />
+    <Person x={112} y={FLOOR} k={1.28} as="guide" look={0.7} hands={[[-22.4, -18.7]]} /><g className="nfg-a-up"><Hand x={150} y={106} as="guide" r={8} /></g>
   </Scene>
 );
