@@ -4,6 +4,7 @@
  * somebody is holding this while doing something else.
  * `lines` are things to do or ask; `fill` are gaps the hospital fills in itself, with what to think of.
  */
+import { OWN_SHEETS } from './own-sheets.js';
 import { UNIT_SHEETS } from './units.js';
 
 export const SHEETS = {
@@ -88,7 +89,7 @@ export const SHEETS = {
       ] },
       { name: 'For us to fill in', fill: [['Who can open a recording', 'names or roles, IT included'], ['When it is deleted', 'a moment that everybody can check'], ['After an incident', 'who decides whether it’s kept, agreed with the legal department'], ['Who to go to', 'to say no in private, or if this agreement isn’t kept'], ['Signed by', 'the head of department, the nurse manager and somebody on behalf of the staff'], ['We look at it again on', 'a date']] },
     ],
-    note: 'It builds on the guideline from Leiden and on the toolbox, but much of it is ours. Have your legal department read it, and ask whether the works council or a union has to agree.',
+    note: 'It builds on the guideline from Leiden and on the old toolbox, but much of it is ours. Have your legal department read it, and ask whether the works council or a union has to agree.',
     from: ['level-1-fundamentals/3.-safe-simple-and-small/3.1-safe', 'level-2-in-action/5.-preparation-and-consent/5.3-privacy-considerations', 'level-2-in-action/11.-lets-neoflix/11.2-a-safe-learning-environment'],
   },
   parents: {
@@ -120,8 +121,9 @@ export const SHEETS = {
       { name: 'For us to fill in', fill: [['Procedure', 'one we do often and know well'], ['For how long', 'and when we decide about going on'], ['When we stop', 'for instance if a recording is used for anything else, or if nobody volunteers any more'], ['Who starts', 'names, from more than one profession'], ['Who chairs, and the time for it', 'two to three hours per session in Leiden'], ['Equipment', 'a camera, or a phone that IT has set up for this: locked, nothing to the cloud, and emptied after each transfer']] },
       { name: 'To settle with legal, privacy and IT', fill: [['Patients and families', 'on what legal ground do we record, do we need consent, and what if they can be recognised?'], ['Privacy', 'do we have to assess the risks first? In the EU you probably do (a DPIA)'], ['Where recordings are kept', 'and who can open them'], ['When they are deleted', 'and whether they are part of the medical record'], ['An incident on a recording', 'do we have to keep it?'], ['Other uses', 'teaching and research have rules of their own']] },
     ],
-    note: 'The toolbox has a longer example. Dutch rules are behind some of what it says about consent, so don’t copy that part without checking.',
+    note: 'After an example that Leiden made for asking permission for a trial, shortened. What that said about consent followed Dutch rules, so here it’s left open, for you to settle.',
     from: ['level-1-fundamentals/2.-planning-your-initiative/2.3-tips-and-tricks', 'welcome/quick-start/README'],
   },
+  ...OWN_SHEETS, // after a census of what the old toolbox was still needed for (own-sheets.js)
   ...UNIT_SHEETS, // how each of the four units does it (units.js)
 };
