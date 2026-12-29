@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### From the owner, by way of the story's session (2026-12-29)
+
+- **Footage is not washed any more.** Washed colours looked "like old sepia film" and like "a colour blind mode"; "the muted parts in full site palette". So a recording that isn't pointed at has the site's own colours,
+  and its real ones when it is the focus. In the story's session's version: `edge` and `real` from `./filmed` (not `palette.js`), footage still in `<g className="nfg-film">`, no opacity or filter, and no sums with
+  what `real()` gives. Until that is on GitHub this branch still has the washed ones: nothing to repair here, theirs replaces it.
+- "The horizon is cool for the image but a nuisance in the text": the floor of a scrollytell thins out before the words (Walk.jsx, theirs). `.floor` in `Room` stays at y 244: it is read for where the floor is.
+
 ### 90 · A camera on the stage (2026-12-29)
 
 Expected: that what 85 to 88 did by hand can be done for the walks on `stage.jsx` (How do we start?, For a head of department, What if a mistake is on it?, Being recorded yourself, What does it take?, Does it
