@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 73 · Five short lists (2026-12-29)
+
+- Since the scenes beside a text are there at the owner's window (round 64), the short lists that had nothing were worth one: a nurse whose list of questions lies on the floor, a lawyer behind the books, half an hour held up on a stopwatch, the same day every
+  week, a tally. *Kept*, all five; no page got longer. Nothing in them counts anything.
+- Of all parts only the quotes, the stories of our own advice ("On your own ward") and a number here and there now stand without a picture. That is as it should be: a page needs places where one only reads.
+
 ### 72 · A phone, and a trolley (2026-12-29)
 
 - What to put in a budget: the table is still a table, and its two columns have a picture for a head: somebody with a phone on a stand, and somebody behind a trolley with all that the other column names. *Kept.* That the two aren't the same size is

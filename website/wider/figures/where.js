@@ -33,6 +33,7 @@ export const WHERE = {
     'What people said afterwards': { figure: 'filled', how: 'instead', words: 'All of it in a table', high: 2700, holds: ['There were 297 attendances'] },
   },
   'does-it-work': {
+    'What seems to matter': beside('again'),
     'Knowing you’re recorded': beside('knowing'),
     'What we know so far': { figure: 'works', how: 'instead', words: 'In short', high: 3300, holds: ['42 births from 2012 and 2013, compared with 170 from 2016', 'from 196 to 144 seconds', 'Nineteen recordings from the first half of nine months', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'from 63 to 77 percent'] },
     'What the studies found': {
@@ -71,6 +72,7 @@ export const WHERE = {
     'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
   },
   'to-keep-going': {
+    'What you could keep count of': beside('tally'),
     'When there’s less room for it': { figure: 'less-room', how: 'instead', whole: true, high: 330, holds: ['Skip a session, rather than the first look', 'Show five minutes of one recording in a meeting you already have.', 'Six sessions a year is also a rhythm.', 'Stop collecting new ones for a while, and finish two.'] },
     'What helps, according to Leiden': beside('chair'),
     'Once in a while, together': beside('few'),
@@ -84,6 +86,7 @@ export const WHERE = {
     'Coaching in Melbourne': beside('two'),
   },
   'a-mistake': {
+    'To ask your legal department': beside('legal'),
     'If it ended badly': beside('later'),
     'If something goes wrong': { figure: 'mistake', how: 'instead', words: 'In short', high: 3300, holds: ['{most: 84 of them} were about colleagues doing the same thing in different ways'] },
     'Two ways of looking': { figure: 'looking', how: 'instead', whole: true, high: 390 },
@@ -98,7 +101,7 @@ export const WHERE = {
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
     'Doing both': beside('memory'),
   },
-  'being-recorded': { 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
+  'being-recorded': { 'What you could ask first': beside('ask-first'), 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
     'What Leiden got out of it': { figure: 'got', how: 'instead', whole: true, high: 480, holds: ['They saw things they did without realising.', 'They noticed how they acted towards each other.', 'They found out how long something had really taken.', 'They heard why a nurse, or a doctor, does it the way they do.'] } },
   'what-changed': { 'How much sedation is needed': { ...beside('speaks'), holds: ['the nurse knows the baby best'] },
     'How a point is followed up': { figure: 'rounds', how: 'after', high: 460, holds: ['Leiden reviewed one kind of procedure a month and three in turn, so each came round after three months.', 'the gloves were still by the sink', 'So it was said once more, this time in the newsletter.', 'after nine months that was 120 points'] } },
@@ -130,6 +133,7 @@ export const WHERE = {
     'What a family will want to know': { figure: 'to-know', how: 'instead', whole: true, high: 620 },
   },
   'what-it-costs': {
+    'What keeps it small': beside('small'),
     'What to put in a budget': { figure: 'budget', how: 'instead', whole: true, high: 620, holds: ['A phone or tablet that belongs to the ward, and a stand', 'An action camera, separate microphones, or fixed cameras.', 'Software that can put several recordings side by side', 'Connecting the monitor’s data'] },
     'The hours in Leiden': { figure: 'takes', how: 'instead', words: 'All of it in a table', high: 3300, holds: ['Seventeen times half an hour is {together: eight and a half hours}', '2 to 3 hours for each session, with the first look included', 'Half an hour, with seventeen people on average'] },
   },
