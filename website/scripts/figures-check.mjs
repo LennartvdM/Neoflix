@@ -36,6 +36,10 @@ for (const [sheet, n] of Object.entries(MARKED)) if (SHEETS[sheet]?.parts.length
   const drawn = [...readFileSync(new URL('moments.jsx', here), 'utf8').matchAll(/^  (?:'([^']+)'|(\w+)): \(/gm)].map(([, a, b]) => a || b);
   for (const { name } of TOOLS) if (!drawn.includes(name)) wrong.push(`moments.jsx has no picture for the list “${name}” (content/tools.js)`);
 }
+{ // a drawing that is on no page any more goes; `mark` and `glance` come through Figure.jsx
+  const used = readFileSync(new URL('where.js', here), 'utf8');
+  for (const [, a, b] of all.matchAll(/(?:^|[{,\s])(?:'([\w-]+)'|(\w+)): [A-Z]\w+(?=,| \})/g)) if (!used.includes(`'${a || b}'`)) wrong.push(`${a || b}: drawn, and on no page (all.jsx or aside.jsx)`);
+}
 // What a walk says (`tells` in more.js, read by Walk.jsx): its links lead somewhere, its words that point are written whole, and no two stops have one name.
 for (const [slug, more] of Object.entries(MORE)) for (const part of more) {
   if (!part.tells) continue;
