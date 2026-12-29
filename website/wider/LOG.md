@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 116 · Something to try
+
+The illustration session made something to do for "We already debrief": guess how long thirty seconds is, while reading on. **Kept,** right before the advice to ask everybody how long something took. Two sentences of it changed: "And you
+were only reading." caught people out, on a page that wants nobody to feel they were wrong; and the one for a good guess now says what the interviews say. My own first version of that said "much harder under stress", which they don't.
+
+- **Lesson:** a sentence sent to another session needs the same look at the source as one on a page.
+
 ### 115 · Told twice
 
 Looked up fifteen subjects that keep coming back (being nervous, the chair's hours, no assessment, saying no, the 120 points …) and laid the sentences side by side. **Expected:** things to take out. **Found:** between pages mostly one
