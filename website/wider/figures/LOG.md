@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 113 · The last two (2026-12-29)
+
+- **In your own department** (elsewhere, `own.jsx`, `Rehearsed`): the last named part that was only text. A colleague plays the patient, and says that it's all right: that is what the text is about, consent that you
+  can simply ask.
+- **What helps, according to Leiden** (to-keep-going, `helps.jsx`): it had the chair that changes hands, and so has *What had to be adjusted* on another page. The chair stays there. Here each of the four lines has a
+  picture of its own, laid out as the camera settings: the chair, one switch, a newsletter with a tick, and the same recording some months on.
+- What still has none on purpose: quotes, word for word, and the parts where the wider site's session has a drawing of its own.
+
 ### 112 · High contrast, once more (2026-12-29)
 
 A standing rule, so after a day of new figures: names, contrast, the tree a screen reader gets, and Windows' high contrast (forced colours), with today's six new or changed figures and five walks looked at.

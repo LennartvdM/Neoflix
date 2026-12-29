@@ -93,3 +93,16 @@ export const Unseen = () => (
     <Person x={112} y={FLOOR} k={1.28} as="guide" look={0.7} hands={[[-22.4, -18.7]]} /><g className="nfg-a-up"><Hand x={150} y={106} as="guide" r={8} /></g>
   </Scene>
 );
+
+/** Acting it out where it would happen: whoever plays the patient is a colleague, and says so. */
+export const Rehearsed = () => (
+  <Scene>
+    <Shade x={30} w={28} /><Shade x={126} w={50} /><Shade x={198} w={18} />
+    <path d="M198 116 L186 198 M198 116 L212 198 M198 116 V190" stroke={LINE} strokeWidth="3.6" strokeLinecap="round" /><rect x="188" y="84" width="20" height="34" rx="4.5" fill="#5d698a" /><circle cx="193.5" cy="91" r="2.6" fill="#dbe4f6" />
+    <Person x={28} y={FLOOR} k={1.2} as="doctor" look={0.8} hands={[]} />
+    <Head x={101} y={129} k={0.88} as="nurse" look={0.5} /><path d="M114 147 Q119 128 140 131 Q164 135 173 148 V154 H112 Z" fill="#fff" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" />
+    <rect x="74" y="153" width="104" height="10" rx="5" fill="#e4ebfb" stroke={LINE} strokeWidth="1.7" /><Stroke d="M88 164 V198 M164 164 V198" w={4.6} />
+    <Hand x={70} y={150} as="doctor" /><g className="nfg-a-up"><Hand x={138} y={112} as="nurse" r={8} /></g>
+    <path d="M100 58 h40 q6 0 6 6 v16 q0 6 -6 6 h-25 l-9 9 v-9 h-6 q-6 0 -6 -6 v-16 q0 -6 6 -6 z" fill="#fff" stroke={TEAL} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M111 72 l5.6 5.6 l11.6 -13" w={3.2} c={TEAL} />
+  </Scene>
+);

@@ -35,6 +35,7 @@ export const ALT = {
   three: 'Somebody holds a card with three things on it: a recording, a colleague, and a date.',
   write: 'Somebody writes at a table, and a letter is on its way already.',
   cases: 'Somebody opens a drawer in a wall of files. There are only two folders in it.',
+  rehearsed: 'A colleague lies on a bed, plays the patient and says that all is well. A doctor stands beside it, and a phone on a stand records it.',
   unseen: 'Somebody points at a recording with the monitor in it. On the other recording there is only the baby, with a question mark above it.',
   which: 'Somebody points at one recording out of five.',
   newcomer: 'A nurse in front of a new device that still has a ribbon round it. Beside it lies a very thick manual.',
