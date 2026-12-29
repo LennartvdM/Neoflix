@@ -118,7 +118,7 @@ The people who attend are mostly positive about it. In Leiden nearly all of the 
 
 For equipment you can start with a phone that belongs to the ward.`,
     open: 'What it costs in money for a unit like Leiden’s, whether the chair’s hours are paid time, and who covers the beds during a session.',
-    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'units'],
+    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Philadelphia'],
   },
   'a-mistake': {
     title: 'What if a mistake is on it?',
@@ -138,7 +138,7 @@ People there saw things they did without being aware of it, and some took away a
 
 If you’ve never been to a session, and there aren’t any where you work yet, [the film](/questions/a-session) shows what one is like.`,
     open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves.',
-    from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'units'],
+    from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'Leiden'],
   },
   'what-is-recorded': {
     title: 'What do you record?',
@@ -146,7 +146,7 @@ If you’ve never been to a session, and there aren’t any where you work yet, 
 
 What you get to see depends a lot on where the camera is. More angles show more, but they also take more time to set up, which is why Leiden kept it to one or two. Sound is worth the trouble, because a lot of what you’d want to discuss is in how people talk to each other.`,
     open: 'An easy way to combine the picture with the monitor’s data without special software.',
-    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Toolbox 8.2', 'units'],
+    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Toolbox 8.2', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
   },
   'the-first-look': {
     title: 'Who sees it first?',
@@ -167,7 +167,7 @@ One of them [chairs](/sheets/chair), and opens with a few ground rules: be speci
 
 Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It needs [attention for as long as you go on](/questions/to-keep-going).`,
     open: 'Whether mixed sessions work better than separate ones, which nobody has compared as far as we know.',
-    from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'units'],
+    from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'Leiden'],
     sheets: ['afterwards'],
   },
   'the-staffs-say': {
@@ -176,7 +176,7 @@ Nearly everybody who filled in the questionnaire felt safe enough to speak. When
 
 How staff are asked differs, from three times in Leiden to being informed in one of the hospitals in Philadelphia. There’s [an agreement](/sheets/agreement) to put on paper what recordings won’t be used for, and [a separate page](/questions/being-recorded) for colleagues who have been asked themselves.`,
     open: 'Whether people feel free to say no, and how this goes in a neonatal unit that has never been recorded.',
-    from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3', 'units'],
+    from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3', 'Leiden', 'Philadelphia'],
     sheets: ['agreement'],
   },
   'the-familys-say': {
@@ -185,7 +185,7 @@ How staff are asked differs, from three times in Leiden to being informed in one
 
 The rules usually become stricter once people can be recognised, or when a recording is going to be used for research or for teaching elsewhere. Your privacy officer will know what applies. It helps to have this arranged beforehand, because in an acute situation there’s hardly ever time to ask. There are [a few sentences](/sheets/parents) you could use at the bedside.`,
     open: 'How this goes in practice when the patient is an adult who can speak for themselves. What some of them said about it is under “Outside neonatology”.',
-    from: ['units', 'Toolbox 3.1', 'FAQ'],
+    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Toolbox 3.1', 'FAQ'],
     sheets: ['parents'],
   },
   'kept-for': {
@@ -194,7 +194,7 @@ The rules usually become stricter once people can be recognised, or when a recor
 
 Wherever you keep them, it’s best to use the hospital’s own systems and avoid USB sticks.`,
     open: 'How long Vienna keeps its recordings.',
-    from: ['units', 'Toolbox 3.2', 'Toolbox 9'],
+    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Toolbox 3.2', 'Toolbox 9'],
   },
   'the-family-sees-it': {
     title: 'Can the family see it too?',
@@ -204,7 +204,7 @@ If you’re concerned that it might lead to complaints, parents in Leiden who ha
 
 The team has learned from it too. After parents had told them what they had needed during those minutes, later recordings showed more attention for them.`,
     open: 'What parents outside Leiden think of it, and what the other hospital in Philadelphia does.',
-    from: ['den Boer 2021', 'Toolbox 3.1', 'Paper 3', 'Paper 2', 'units'],
+    from: ['den Boer 2021', 'Toolbox 3.1', 'Paper 3', 'Paper 2', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
   },
   'what-changed': {
     title: 'What changed because of it?',
@@ -212,23 +212,24 @@ The team has learned from it too. After parents had told them what they had need
 
 Not everything held the first time. Twenty-five points came back on a later recording and needed another round, as with the gloves further down this page. [Watching together with Vienna](/questions/two-units) led to a few more changes, in both units.`,
     open: 'Whether the changes made a difference to the babies.',
-    from: ['Paper 3', 'Paper 6', 'units'],
+    from: ['Paper 3', 'Paper 6'],
   },
   'like-ours': {
     title: 'How the four compare',
     text: `They have each arranged it differently, although all four are academic centres, so we can’t say much about how this would work in a smaller hospital.
 
-[Melbourne](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia) works with a single action camera. Over four and a half years they recorded 108 resuscitations and formally reviewed 37 of them, mostly with junior doctors, and used the highlights for a 45-minute film that is now part of their resuscitation training.
+[Melbourne](/sheets/melbourne) works with a single action camera. Over four and a half years they recorded 108 resuscitations and formally reviewed 37 of them, mostly with junior doctors, and used the highlights for a 45-minute film that is now part of their resuscitation training.
 
-In [Leiden](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands), doctors and nurses review their daily work together, with recordings in which people can be seen and heard. Because of that a lot of attention goes into consent and preparation. Most of the studies on this site come from there, so it’s also the easiest one to read up on.
+In [Leiden](/sheets/leiden), doctors and nurses review their daily work together, with recordings in which people can be seen and heard. Because of that a lot of attention goes into consent and preparation. Most of the studies on this site come from there, so it’s also the easiest one to read up on.
 
-[Philadelphia](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa) is really two hospitals. Both have cameras in their resuscitation rooms, include it in the consent on admission, and delete recordings after a fixed number of days.
+[Philadelphia](/sheets/philadelphia) is really two hospitals. Both have cameras in their resuscitation rooms, include it in the consent on admission, and delete recordings after a fixed number of days.
 
-[Vienna](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria) records the widest range of procedures, from respiratory support to lumbar punctures and surgery, partly with eye-tracking glasses.
+[Vienna](/sheets/vienna) records the widest range of procedures, from respiratory support to lumbar punctures and surgery, partly with eye-tracking glasses.
 
-If you’d like to ask one of them, there’s a contact on each of their pages.`,
+Further down each of them has a page of its own, with everything they say about how they do it and an address to write to.`,
     open: 'How a small hospital holds sessions for its own staff.',
-    from: ['units', 'Paper 4'],
+    sheets: ['leiden', 'vienna', 'philadelphia', 'melbourne'],
+    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4'],
   },
   'how-to-begin': {
     title: 'How do we start?',
@@ -259,7 +260,7 @@ Melbourne has gone furthest with teaching. Highlights of their recordings are pa
 
 A recording that was made to improve care can’t simply be used for something else, though. When it leaves your own unit, or is going to be used for research, [families](/questions/the-familys-say) and staff usually have to be asked again, although the units differ in this. So it helps to think about this before you delete everything.`,
     open: 'Whether babies are better off when staff have been taught with recordings.',
-    from: ['units', 'Paper 3', 'Paper 5', 'Toolbox 14', 'Toolbox 15'],
+    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 3', 'Paper 5', 'Toolbox 14', 'Toolbox 15'],
   },
   'two-units': {
     title: 'Can two units watch together?',
@@ -285,7 +286,7 @@ If you try it in your own field, we’d be interested to hear how it went.`,
 
 /** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */
 export const LINKS = {
-  units: '/toolbox/level-1-fundamentals/4.-learning-from-success-stories', FAQ: '/toolbox/welcome/quick-start/faqs', 'Quick-start': '/toolbox/welcome/quick-start',
+  Leiden: '/sheets/leiden', Vienna: '/sheets/vienna', Philadelphia: '/sheets/philadelphia', Melbourne: '/sheets/melbourne', units: '/questions/like-ours', FAQ: '/toolbox/welcome/quick-start/faqs', 'Quick-start': '/toolbox/welcome/quick-start',
   'Paper 5': '/publications/driving-research',
   'Root 2019': 'https://doi.org/10.3389/fped.2019.00294',
   'den Boer 2018': 'https://doi.org/10.1136/archdischild-2017-314191', 'den Boer 2021': 'https://doi.org/10.1136/archdischild-2020-320059',
@@ -340,7 +341,7 @@ export const NAMES = {
   'Odongkara 2020': 'Practising in Uganda, Odongkara (2020)', 'Othman 2026': 'Trauma teams, a review, Othman (2026)',
   'Olson 2022': 'Recording in Uganda and Vietnam, Olson (2022)',
   'Hor 2014': 'An open ward in Sydney, Hor (2014)', 'Wyer 2024': 'A protocol acted out, Wyer (2024)', 'Wyer 2021': 'Protective clothing, Wyer (2021)',
-  units: 'The units’ own pages', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
+  Leiden: 'Leiden about itself', Vienna: 'Vienna about itself', Philadelphia: 'Philadelphia about itself', Melbourne: 'Melbourne about itself', units: 'The four units about themselves', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
   'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',
   'Toolbox 3.1': 'Toolbox: making it safe', 'Toolbox 3.2': 'Toolbox: keeping it simple', 'Toolbox 3.3': 'Toolbox: starting small', 'Toolbox 5.1': 'Toolbox: asking for consent', 'Toolbox 5.3': 'Toolbox: privacy', 'Toolbox 6': 'Toolbox: recording equipment', 'Toolbox 7.2': 'Toolbox: clear audio', 'Toolbox 8.1': 'Toolbox: where the camera goes', 'Toolbox 8.2': 'Toolbox: camera settings', 'Toolbox 8.3': 'Toolbox: during the recording', 'Toolbox 9': 'Toolbox: after the recording',
   'Toolbox 13': 'Toolbox: what to do with a point', 'Toolbox 13.1': 'Toolbox: the example of the gloves', 'Toolbox 13.3': 'Toolbox: learning from variety', 'Toolbox 13.2': 'Toolbox: a question for research', 'Toolbox 13.4': 'Toolbox: training that came out of it',

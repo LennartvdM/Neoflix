@@ -27,7 +27,7 @@ export const MORE = {
         ['The respiratory function monitor', 'Pressures and flows during ventilation, next to what people were doing.', 'The recordings have to be synchronised, and not every unit has one.'],
       ],
       note: 'The glasses are the only item the toolbox gives a price for, and it doesn’t mention the currency.',
-      from: ['Toolbox 6', 'Paper 5', 'Paper 6', 'units'],
+      from: ['Toolbox 6', 'Paper 5', 'Paper 6', 'Melbourne'],
     },
     {
       kind: 'clip', name: 'In use',
@@ -60,7 +60,7 @@ export const MORE = {
         ['Melbourne', 'One GoPro with an extra wide lens, fixed to the resuscitator with magnets, for the whole room and with the monitor in the picture as well', 'Not described', 'The baby, and the staff by their voices; of them you see hands and arms'],
       ],
       note: 'As the units describe it themselves. Models will have changed since.',
-      from: ['units', 'Paper 6'],
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 6'],
     },
     {
       kind: 'passage',
@@ -84,7 +84,7 @@ export const MORE = {
         { title: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. A complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake).' },
         { title: 'Take it off the device', text: 'In Leiden this is the first thing that happens after a recording, and then it’s stored on a protected server. Agree with IT on how. [How long it’s kept](/questions/kept-for) after that differs a lot between the units.' },
       ],
-      from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9', 'Paper 4', 'units', 'Quick-start'],
+      from: ['Toolbox 8.1', 'Toolbox 8.3', 'Toolbox 9', 'Paper 4', 'Leiden', 'Philadelphia', 'Quick-start'],
     },
     {
       kind: 'steps', name: 'What gets missed',
@@ -95,7 +95,7 @@ export const MORE = {
         { title: 'A good view', text: 'Their mobile set-up is hard to get into place quickly, and doesn’t always give a good view. The glasses take time to set up and to analyse.' },
       ],
       note: 'In Philadelphia they describe a missing beginning or end as rare.',
-      from: ['Paper 2', 'Paper 4', 'units'],
+      from: ['Paper 2', 'Paper 4', 'Philadelphia'],
     },
     {
       kind: 'steps', name: 'The sound in Leiden',
@@ -143,7 +143,7 @@ export const MORE = {
         ['Leiden and Vienna together', 'Eleven people from Leiden and five from Vienna on average, online', 'Five sessions in fifteen months, each 30 to 60 minutes'],
       ],
       note: 'The Children’s Hospital in Philadelphia doesn’t describe its sessions separately. On the page the two hospitals share, the multidisciplinary ones are said to be very well attended.',
-      from: ['Paper 4', 'Paper 6', 'units'],
+      from: ['Paper 4', 'Paper 6', 'Philadelphia', 'Melbourne'],
     },
     {
       kind: 'history', name: 'What had to be adjusted',
@@ -175,7 +175,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'passage',
       text: 'Everyone in the room and on the video is smart, well-trained, trying their best, wants to improve, and everything in the session is confidential.',
-      who: 'What everybody signs for in Melbourne', from: ['units'],
+      who: 'What everybody signs for in Melbourne', from: ['Melbourne'],
     },
     {
       kind: 'history', name: 'What staff in Melbourne said',
@@ -241,7 +241,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Philadelphia, Children’s Hospital', 'Those who have permission from the audiovisual committee', 'Not described'],
         ['Melbourne', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked. For the consultants there’s a standing consent.'],
       ],
-      from: ['units', 'Paper 4', 'Weimar 2025'],
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4', 'Weimar 2025'],
     },
   ],
   // The toolbox's quick-start, its fourteen steps in its own four parts, in our words (the story's session made these); then what Leiden ran into.
@@ -460,7 +460,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'history', name: 'Where it took a lot of time',
       text: 'Philadelphia calls video review time-consuming, and mentions the eye-tracking glasses in particular, both setting them up and analysing the recordings. When Leiden and Vienna reviewed together, organising it took so much time that it stayed at five meetings, and fewer nurses from Vienna could come.',
-      from: ['units', 'Paper 6'],
+      from: ['Philadelphia', 'Paper 6'],
     },
   ],
   'what-changed': [
@@ -563,7 +563,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         { title: 'Afterwards', text: 'The people in the recording look at it [with the chair](/questions/the-first-look), and say whether it can be used.' },
         { title: 'Before a session', text: 'Ask again, because it’s then about showing it to everybody. Somebody who agreed earlier can still say no.' },
       ],
-      from: ['Toolbox 5.1', 'Toolbox 2.3', 'units', 'Quick-start'],
+      from: ['Toolbox 5.1', 'Toolbox 2.3', 'Leiden', 'Quick-start'],
     },
     {
       kind: 'list', name: 'If somebody says no',
@@ -613,7 +613,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['For research', 'A separate application to the ethics committee', 'Melbourne'],
       ],
       note: 'The advice for your own ward is ours.',
-      from: ['units', 'Paper 6', 'FAQ'],
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 6', 'FAQ'],
     },
     {
       kind: 'list', name: 'What a family will want to know',
@@ -661,7 +661,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Philadelphia, Children’s Hospital', '45 days, longer with consent', 'A secure server with a login', 'Those with permission from the audiovisual committee'],
         ['Melbourne', 'Seven years, because of the rules in Victoria', 'A secure location with a password', 'Not described'],
       ],
-      from: ['units', 'Paper 4', 'Toolbox 3.2'],
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4', 'Toolbox 3.2'],
     },
     {
       kind: 'list', name: 'To arrange with IT',
@@ -834,7 +834,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['The baby and the hands', 'Yes, it’s in the medical record', 'Yes, or a still from it'],
         ['The first minutes after birth, with people recognisable', 'Yes, with the team, which also wants to hear how it was for them', 'They can ask for one, according to Leiden’s page, which doesn’t say whether that includes these. They’re [deleted after use](/questions/kept-for).'],
       ],
-      from: ['units'],
+      from: ['Leiden'],
     },
   ],
   'being-recorded': [
@@ -857,7 +857,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         { title: 'You come along', text: 'To tell the others what isn’t in the picture, and to ask what you’d like to know from them.' },
         { title: 'It’s deleted', text: 'After it has been used. You can ask when that will be: during the study it was at the end of the project.' },
       ],
-      from: ['Paper 4', 'Paper 2', 'Toolbox 5.1', 'units', 'film', 'Weimar 2025'],
+      from: ['Paper 4', 'Paper 2', 'Toolbox 5.1', 'Leiden', 'film', 'Weimar 2025'],
     },
     {
       kind: 'list', name: 'What you could ask first',
@@ -939,7 +939,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['You’re thinking of procedures on the unit, not only of births', '[Vienna](/questions/what-is-recorded). From lines and lumbar punctures to surgery, partly with eye-tracking glasses.', 'Getting approval for privacy, and arranging the consent.'],
       ],
       note: 'The division is ours. You can also take the camera from one and the consent from another, as long as your own hospital agrees to it.',
-      from: ['units', 'Paper 4'],
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4'],
     },
     {
       kind: 'table', name: 'Side by side',
@@ -954,7 +954,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['What they find difficult', 'Not everything is recorded, because it’s voluntary', 'Privacy approval and consent', 'Sometimes the beginning is missing, at one of the two', 'The camera overheats'],
       ],
       note: 'In short, so without the exceptions. Those are on the pages about [the cameras](/questions/what-is-recorded), [the staff](/questions/the-staffs-say), [the family](/questions/the-familys-say) and [how long it’s kept](/questions/kept-for).',
-      from: ['units', 'Paper 6'],
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 6'],
     },
     {
       kind: 'history', name: 'With hardly any means',
@@ -963,8 +963,8 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'If you write to one of them',
-      text: 'Each of the four has an address [on its page](/toolbox/level-1-fundamentals/4.-learning-from-success-stories), and they say themselves that you can ask them. It helps if you tell them in a few lines what your ward is like: how many of you there are, what you’d want to record, and where you’re stuck.\n\nWhat isn’t on any of these pages is how the first months went. You could ask who was against it and what happened then, what they would do differently now, and whether you may see the papers they used, such as the form for staff or the letter to the hospital. Those are our suggestions. Here you’ll find an example of [what you can agree with the staff](/sheets/agreement), and of [a proposal for the hospital](/sheets/proposal).',
-      from: ['units'],
+      text: 'All four say themselves that you can ask them: [Leiden](mailto:neoflix@lumc.nl), [Vienna](mailto:michael.b.wagner@meduniwien.ac.at), [Philadelphia](mailto:herrickh@chop.edu) and [Melbourne](mailto:doug.blank@monash.edu). What each of them already tells about itself is further down this page, so you can read that first. It helps if you tell them in a few lines what your ward is like: how many of you there are, what you’d want to record, and where you’re stuck.\n\nWhat isn’t on any of these pages is how the first months went. You could ask who was against it and what happened then, what they would do differently now, and whether you may see the papers they used, such as the form for staff or the letter to the hospital. Those are our suggestions. Here you’ll find an example of [what you can agree with the staff](/sheets/agreement), and of [a proposal for the hospital](/sheets/proposal).',
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
     },
   ],
   'a-session': [
@@ -1135,7 +1135,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['A recording has been used for something else', 'Stop, tell everybody, and agree on it again before you go on.'],
       ],
       note: 'These are our own suggestions. Apart from Philadelphia’s rhythm, no source says how to do this.',
-      from: ['units'],
+      from: ['Philadelphia'],
     },
     {
       kind: 'list', name: 'What you could keep count of',
@@ -1176,7 +1176,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Trainees who record themselves', 'For instance an elective intubation, to look at afterwards with a specialist and each other', 'Suggested in the toolbox'],
         ['Something new on the unit', 'Sessions about a new ventilator, for as long as people had questions about it', 'Leiden'],
       ],
-      from: ['units', 'Paper 3', 'Toolbox 13.4', 'Toolbox 1.2'],
+      from: ['Melbourne', 'Paper 3', 'Toolbox 13.4', 'Toolbox 1.2'],
     },
     {
       kind: 'steps', name: 'From a recording to a study',
