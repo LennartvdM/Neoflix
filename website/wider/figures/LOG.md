@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 89 · Recordings were in full colour whenever the mouse was on the page (2026-12-29)
+
+- The owner asked for footage to be muted unless it's the focus. It is washed until pointed at, by rule; but `article:hover`, meant for a unit's card, also matched the page itself, which is an `<article>`. So with a
+  mouse anywhere on the text everything was in full colour. Fixed (`article:not([class*='trv-pg'])`). My photographs had missed it, because in most of them the mouse was nowhere. **Photograph with
+  the mouse on the text as well.**
+- `.watched` round a recording: here it is the focus, so it keeps its colour. Used where people are watching it (the parents, the first look, *The recording* in the half hour) and for the bend in the catheter.
+
 ### 88 · The first look and the day, close by; and nothing blurred behind the words (2026-12-29)
 
 Expected: that all of mine can look alike now. *Kept.*
@@ -62,6 +69,7 @@ Expected: that all of mine can look alike now. *Kept.*
 - **From the recording to the session**: those who watch are as large as in 85, and those who don't see it yet look round the corner of the picture on every width (they were three large blurred
   heads behind the text). What each remembers stays inside their own cloud, over their own head.
 - **On the day**: the camera's view is as it was. Taking it off the device and the phone on a stand are larger, with one or two people from close by.
+- (The story's session, after merging: in the wide panel a picture isn't cropped at its own sides, so nothing can count on that edge. Those who look round the corner now have a wall for it, theirs.)
 - `Near` and `Others` are gone from `props.jsx`, with their CSS: nothing of mine lies out of focus behind the words any more.
 - *What the family is asked* stays as it was: there the distance is what it is about, and the rings need the room.
 
