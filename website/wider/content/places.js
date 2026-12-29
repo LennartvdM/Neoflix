@@ -128,7 +128,7 @@ That doesn’t settle the legal side entirely. In some countries recordings for 
 
 In practice, error is a smaller part of it than you might expect. Mostly it’s about colleagues who do the same thing in different ways.`,
     open: 'Whether a recording can be used in court where you work, and how it went when there really was a serious incident on one.',
-    from: ['den Boer 2018', 'Paper 1', 'Paper 2', 'Paper 3', 'FAQ'],
+    from: ['Paper 4', 'den Boer 2018', 'Paper 1', 'Paper 2', 'Paper 3', 'FAQ'],
   },
   'being-recorded': {
     title: 'Being recorded yourself',
