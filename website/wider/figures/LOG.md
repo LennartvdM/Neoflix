@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 103 · A scene for every step (2026-12-29)
+
+Measured again, at 836 by 975: the longest stretch without anything to look at is now, on nearly every page, the list of sources at the end, and that may stay quiet. The longest that is really read was
+*How they went about it* (two-units): one small scene at the top, and then five steps beside an empty column.
+
+- **Six steps, six scenes** (`together.jsx`), the two units in two colours: a tube both know, two recordings that look alike, two guidelines that become one list, the patient's data covered, four people before two
+  screens, and the notes home. *Kept, in place of the list, which it is itself*: numbered, every word and link as it was. First there was an equals sign between the two recordings, but the text says "as alike as
+  possible"; and the lists at home were ticked off, while they only "wrote down what became of it".
+- The scene that stood there (`Shared`) is gone; the fourth and fifth step say it now.
+
 ### 102 · Five moments, and what the picture doesn't show (2026-12-29)
 
 Expected: that somebody on the contents finds the right list under *What there is to use* before reading one.
