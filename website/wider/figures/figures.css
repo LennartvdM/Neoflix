@@ -812,5 +812,5 @@
 .nfg-guess__card p { margin-top: 10px; min-height: 4.8em; font-size: 16px; line-height: 1.6; color: var(--ink); } .nfg-guess__card p b { font-weight: 600; color: var(--brand); }
 .nfg-guess__card button { margin-top: 10px; min-width: 120px; padding: 11px 22px; border: 0; border-radius: 99px; background: var(--brand); color: #fff; font: 600 15px var(--text); cursor: pointer; }
 .nfg-guess__card button:hover { background: #3f57cf; } .nfg-guess__card button:focus-visible { outline: 3px solid #8fa1f4; outline-offset: 3px; }
-@container (max-width: 480px) { .nfg-guess__card { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px 24px; } .nfg .nfg-guess__card svg { width: 210px; } }
+@container (max-width: 480px) { .nfg-guess__card { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px 24px; } .nfg .nfg-guess__card svg { width: 210px; } .nfg-guess__card p { min-height: 8em; } }
 @media print { .nfg-guess { display: none; } }

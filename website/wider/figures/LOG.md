@@ -61,6 +61,7 @@ A kind not tried before: something to do. We already debrief says that how long 
 sooner after having been wrong oneself, while only reading. *Kept, to be judged by the owner.*
 
 - One presses, reads on below, and presses again when one thinks thirty seconds have gone by. While it runs the watch is out of sight: a figure that ticks along would give it away, and draw the eye.
+- The wider site's session took a jab out of the words ("And you were only reading"): the page itself asks that nobody has to feel they were wrong. *Humour in the picture, not at the reader's cost.*
 - Nothing is kept or sent. It isn't on paper. The words are ours, and there is no number in them that isn't the reader's own.
 
 ### From the owner, by way of the story's session (2026-12-29)
