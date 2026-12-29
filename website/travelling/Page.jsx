@@ -262,7 +262,7 @@ function Part({ part, id, does, count }) {
       <section className="trv-pg__table">
         {head}
         <div role="region" aria-label={name || part.label} tabIndex={0}>
-          <table>
+          <table style={{ '--longest': Math.max(...part.rows.map((row) => row[0].length)) }}>
             <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h}</th>)}</tr></thead>
             <tbody>{part.rows.map((row) => <tr key={row[0]}>{row.map((cell, n) => (n ? <td key={part.heads[n]} data-head={part.heads[n]}><Line text={cell} does={does} /></td> : <th key="0" scope="row">{asks && unitOf(cell) >= 0 ? <UnitName u={unitOf(cell)} does={does}>{cell}</UnitName> : cell}</th>))}</tr>)}</tbody>
           </table>

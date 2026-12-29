@@ -581,6 +581,14 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 378. Tables with room for their words (2026-12-29)
+
+Three more pages read to their end: "We already debrief", "What does it take?" and "Can two units watch together?". What was cramped was the plain table: names of one word had a third of the width, and beside them the
+text broke every three words. **Built**, for all of them: at full width the names get what the longest needs; in a narrow section (430 to 640 px) with two or more columns of words the name stands over them, and each
+column says what it is. "What to put in a budget", "Which one looks like yours?" and "Where the 120 points went" have twice the room for a line now. **Kept.**
+
+What it taught: a width with a % and px together (`min(31%, …px)`) does nothing in a table cell, and no check says so. The columns had been exact thirds. In widths of the section (`cqi`) it works.
+
 ### 377. The real clips, without the browser's bar (2026-12-29)
 
 Three more pages read to their end. On "What do you record?" the three real clips had the browser's own control bar over their lower half, a black band with "0:00" in it, and the tall one stood alone in an empty box.

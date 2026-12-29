@@ -18,7 +18,7 @@ is laid out by what it is and never by hand: `Page.jsx` puts each in the same fr
 | `text`, `history` | `name`, `text` (paragraphs, with links as in more.js) | text; or on a white card |
 | `list` | `name`, `lines[]` | a list |
 | `steps` | `name`, `steps[] { title, text, draw? }` | numbered; a strip of panels where every step has a drawing |
-| `table` | `name`, `heads[]`, `rows[][]` | a table; on a phone a card per row |
+| `table` | `name`, `heads[]`, `rows[][]` | a table, the names as wide as the longest needs; with two or more columns of words in a narrow section each name stands over its cells; on a phone a card per row |
 | `number` | `figure`, `what` | one large figure with what it says |
 | `passage` | `text`, `who`, `from` | a quote, word for word |
 | `dialogue` | `name`, `lines[] { who, text }`, `at` | who said what |
