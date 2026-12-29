@@ -55,6 +55,17 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 70 · Six recordings (2026-12-29)
+
+- Where else it has been done: the last large set of icons is gone. All six are about recordings, so each is one, whole, in the colours of the footage, with grown-ups on the trolley. *Kept.* On a page where nobody has seen a thing yet it is the most
+  colour of all pages; they are pictures of the place, not after the study, and the file says so.
+- `real('…')` with a name it doesn't have takes down every figure on every page, and neither the build nor figures-check hears it. Look at a page after every new name.
+
+### 69 · Room for longer words (2026-12-29)
+
+- The story's layout check fills every text with longer ones, for a CMS later. Two of mine were squeezed: the captions under the three rounds on a phone (now under the three, over the whole width), and the parents' questions in a section of 480 to 640
+  (their column is wider). A caption of a third of a phone is never enough.
+
 ### 68 · The desk (2026-12-29)
 
 - What there is to decide: one picture instead of six marks. The desk of a head of department, the six things on it in the order of the table, and two who have come to ask. Whatever row one is at, that thing comes up a little, and the other way round.

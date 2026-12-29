@@ -8,6 +8,7 @@ import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { MARKED, WHERE, keyOf } from '../wider/figures/where.js';
+import { REAL } from '../travelling/film/palette.js';
 
 const wrong = [];
 let count = 0;
@@ -46,6 +47,8 @@ for (const [slug, more] of Object.entries(MORE)) for (const part of more) {
   for (const [, name] of after.matchAll(/:\s*(\w+)/g)) if (!got.includes(name)) wrong.push(`all.jsx: ${name} is not imported, and then no figure comes at all`);
   for (const name of new Set(got)) if (got.filter((n) => n === name).length > 1) wrong.push(`all.jsx: ${name} is imported twice`);
 }
+/** A footage colour that isn't in the film's palette stops every figure on the page, and nobody hears of it either. (Only names written out: `real('floor')`.) */
+for (const file of readdirSync(here).filter((f) => f.endsWith('.jsx'))) for (const [, name] of readFileSync(new URL(file, here), 'utf8').matchAll(/\b(?:real|edge)\('(\w+)'/g)) if (!REAL[name]) wrong.push(`${file}: there is no footage colour “${name}” (travelling/film/palette.js)`);
 /** Red well over blue, or nearly black. */
 for (const file of readdirSync(here).filter((f) => /\.(css|jsx?)$/.test(f))) {
   for (const [hex] of readFileSync(new URL(file, here), 'utf8').matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {
