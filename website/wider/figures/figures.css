@@ -744,6 +744,11 @@
 /* On a phone a drawing is a beat (the owner, 2026-12-29: "it needs more space and beats, spacing it out"): as wide as the text, one at a time, and room before the next. And where many stand in one picture,
    each stands over its own words there. */
 .nfg-desk-of .own { display: none; }
+/* Two ways in a narrow section: still beside each other, or there is nothing to compare; what it is about goes over the two. */
+@container (min-width: 431px) and (max-width: 640px) {
+  .nfg.nfg-ways thead { display: block; } .nfg.nfg-ways tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; } .nfg.nfg-ways thead td { display: none; } .nfg.nfg-ways thead th { display: block; padding: 0 0 14px; font-size: 18px; }
+  .nfg.nfg-ways tbody tr { padding: 16px 0 20px; } .nfg.nfg-ways tbody th { grid-column: 1 / -1; } .nfg.nfg-ways tbody td::before { content: none; }
+}
 /* Who one needs (crew.jsx): everybody beside their own words, and on a phone over them. */
 .nfg-crew-of .own { display: block; border-radius: 12px; background: #edf2fc; overflow: hidden; }
 @container (min-width: 431px) {

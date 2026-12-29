@@ -85,18 +85,6 @@ const Glass = () => (
   </Scene>
 );
 
-/** What each of two remembers of the same moment. */
-const Memory = () => (
-  <Scene>
-    <Shade x={62} /><Shade x={160} />
-    <Person x={62} y={FLOOR} k={1.3} as="doctor" look={0.7} /><Person x={160} y={FLOOR} k={1.3} as="nurse" look={-0.7} />
-    <g className="nfg-a-up">{[[62, 'doctor'], [160, 'nurse']].map(([x, as]) => <g key={x}><rect x={x - 40} y="24" width="80" height="54" rx="20" fill="#fff" stroke={TONES[as].line} strokeWidth="1.8" /><circle cx={x + (x < 100 ? 10 : -10)} cy="87" r="4.5" fill="#fff" stroke={TONES[as].line} strokeWidth="1.6" /></g>)}
-      <circle cx="62" cy="51" r="17" fill="#eef3fb" stroke={LINE} strokeWidth="1.8" /><path d="M62 40 V51 H70" fill="none" stroke={TONES.doctor.line} strokeWidth="3" strokeLinecap="round" />
-      <circle cx="160" cy="51" r="17" fill="#eef3fb" stroke={LINE} strokeWidth="1.8" /><path d="M160 40 V51 L151 59" fill="none" stroke={TONES.nurse.line} strokeWidth="3" strokeLinecap="round" />
-    </g>
-  </Scene>
-);
-
 /** Two chairs too many this time, and it goes on. */
 const Few = () => (
   <Scene>
@@ -157,5 +145,5 @@ export const SCENES = {
   beforehand: Beforehand, deleted: Deleted,
   presented: Presented,
   known: Known,
-  blur: Blur, glass: Glass, memory: Memory, few: Few,
+  blur: Blur, glass: Glass, few: Few,
   cover: Cover, behind: Behind, chair: Chair, two: Two };
