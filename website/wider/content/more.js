@@ -217,6 +217,20 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 4', 'Paper 1', 'Toolbox 11.3'],
     },
     {
+      kind: 'table', name: 'Cutting and blurring',
+      heads: ['', 'When you’d want it', 'How'],
+      rows: [
+        ['Showing only a part', 'Nearly always. In half an hour there’s room for about fifteen minutes of recording.', 'Write down the times, and go straight to them while you show it. Then there’s nothing to edit, and no second copy to look after.'],
+        ['Cutting something off', 'If nothing happens at the beginning or the end, or if there’s something on it that isn’t for the group.', 'Many simple programs can do this. Ask IT which one you may use.'],
+        ['A few words in the picture', 'If people need to see the time, or what is being given.', 'The same kind of program can do it. You can also just say it.'],
+        ['Blurring a face', 'If it goes to people outside your own team, such as [another hospital](/questions/two-units). In a session of your own the people in it have agreed that they can be recognised.', 'This takes more time, because the blur has to follow whoever moves. Look at the whole recording afterwards: a second in between is enough to recognise somebody.'],
+        ['What else gives somebody away', 'In the same case: voices, a name on the bed or the monitor, a date.', 'Leave out the sound or change the voices, and cover what can be read.'],
+        ['Where you do it', 'Always', 'On a computer of the hospital, and not on a website, because then the recording leaves the hospital. A copy is a recording as well, so it goes when the original is [deleted](/questions/kept-for).'],
+      ],
+      note: 'That one can cut, add words and blur is advice from the old toolbox, and Leiden and Vienna did blur what could identify a patient before they watched together. How to go about it is mostly our own suggestion. Blurring doesn’t take the place of asking: for a new use, people are [asked again](/questions/other-uses).',
+      from: ['Toolbox 9.2', 'Paper 6', 'Toolbox 11.3'],
+    },
+    {
       kind: 'table', name: 'Three more questions, and why',
       heads: ['', 'What it brings up'],
       rows: [
@@ -1201,7 +1215,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       lines: [
         'Ask the staff and the family for consent for this use, also if they agreed to the first.',
         'For research, go to the ethics committee before you collect anything.',
-        'Blur faces and change voices where you can, bearing in mind that somebody may still be recognised.',
+        '[Blur faces and change voices](/questions/the-first-look) where you can, bearing in mind that somebody may still be recognised.',
         'Decide who keeps it, and [for how long](/questions/kept-for).',
       ],
       from: ['Melbourne', 'Philadelphia', 'Paper 6', 'Toolbox 15'],

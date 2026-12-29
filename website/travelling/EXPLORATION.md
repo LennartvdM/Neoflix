@@ -597,6 +597,8 @@ so with you" couldn't be changed until now. The preview doesn't carry the files,
 
 - **A button's own look never quite applied:** `.trv-pg button` was stronger than any one class, so "Read all of it" had been larger and paler than it was drawn, for days. Two buttons side by side showed it.
   The general rule is now `:where(.trv-pg) button`: weaker than whatever a button says of itself. For a CMS that matters more than the two buttons.
+- **With rounds 5 and 6** (what came out of a session, as a sheet; cutting and blurring): the film's "do I have to become a film director?" opens that part right under it, where it sent people to the old toolbox.
+- `travelling-pages.mjs` times the next text twice before it calls it late: a hiccup in a long run isn't slowness (seen by the wider site's session: 794 ms, and nine times about 200).
 
 ### 407. The first parts of our own (2026-12-29)
 

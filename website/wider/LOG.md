@@ -30,6 +30,14 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 120 · The four units, on pages of our own
+
+A new session (`claude/neoflix-own-parts`, asked for by the owner) gives the site its own parts for what still pointed at the old toolbox. Its first round: a sheet for each unit (`content/units.js`), and under every part the unit by
+name instead of "the units' own pages". **Read beside the originals,** line by line: no mistakes, and four things left out, now in (Melbourne's rules at the door and its study of coaching; Leiden's safe setting; the view of
+Philadelphia's mobile set-up). "408 people attended" became 408 participants: like the 179 forms, that is how often, not how many people.
+
+- **Lesson:** a count of people in a source is worth one question: could somebody be in it twice?
+
 ### 119 · Without the picture
 
 The illustration session went through all 111 stops of the scrollytells for ones that need their picture to make sense. Five of mine explained the drawing ("a dot for each", "every square is a session", "the one in green") where they

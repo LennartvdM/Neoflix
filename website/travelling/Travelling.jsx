@@ -999,7 +999,7 @@ const number = (i) => String(i + 1).padStart(2, '0');
  * and the way there. Said for the one answer you are at, because it is
  * not the same source for all of them (`from` in places.js).
  */
-function Provenance({ q, u, tab, onLeave }) {
+function Provenance({ q, u, tab, onLeave, onSheet }) {
   const cell = cellOf(q, u);
   const unit = UNITS[u];
   const from = (cell?.from || ['own']).map((name) =>
@@ -1011,7 +1011,7 @@ function Provenance({ q, u, tab, onLeave }) {
       {from.map(({ to, says, title }, i) => (
         <React.Fragment key={to}>
           {i ? ' and ' : null}
-          <Link to={to} title={title} tabIndex={tab} onClick={onLeave}>
+          <Link to={to} title={title} tabIndex={tab} onClick={(event) => { if (to !== unit.page || !onSheet || event.metaKey || event.ctrlKey || event.shiftKey) { onLeave?.(event); return; } event.preventDefault(); onSheet(unit.slug); }}>
             {says}
           </Link>
         </React.Fragment>
@@ -1040,7 +1040,7 @@ function Provenance({ q, u, tab, onLeave }) {
  * Where the film plays there is no depth to set: what comes up by staying is two lines and two signs then, and
  * "Next door / Further on / Underneath" told a visitor nothing. (Space still brings it now.)
  */
-function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, films, asks, children }) {
+function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, onSheet, films, asks, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   // One line, until you ask for the rest of it.
@@ -1079,7 +1079,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, d
           </span>
         ) : null}
       </div>
-      <Provenance q={q} u={u} tab={tab} onLeave={onLeave} />
+      <Provenance q={q} u={u} tab={tab} onLeave={onLeave} onSheet={onSheet} />
       <div className="trv-console__units" role="group" aria-label="Unit">
         {UNITS.map((unit, j) => (
           <button
@@ -1876,7 +1876,7 @@ export default function Travelling() {
             </div>
           ) : null}
           {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
-          {flow || noFilm ? null : <WordsIn name={place} beat={beat} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug) => read(slug, null, true)} />}
+          {flow || noFilm ? null : <WordsIn name={place} beat={beat} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug, to = null) => read(slug, to, true)} />}
           {flow || noFilm || STAGE.phone ? null : <Leads scene={scene} unit={onStory ? 0 : u} live={filmed && lit && !reading} flightRef={flightRef} tells onLead={follow} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
@@ -1933,6 +1933,7 @@ export default function Travelling() {
           <Console
             away={onStory && !flow}
             onLeave={onLeave}
+            onSheet={flow || noFilm ? undefined : (sheet) => follow({ page: 'like-ours', sheet })}
             q={q}
             u={u}
             narrow={flow}

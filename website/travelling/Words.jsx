@@ -225,7 +225,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         <p className="trv-words__aside">
           <b>{aside.ask}</b>
           {aside.says}
-          <small>Our own note, not {UNITS[said.unit].name}’s. <Link to={aside.to} onClick={onLeave}>{aside.name}</Link></small>
+          <small>Our own note, not {UNITS[said.unit].name}’s. <Link to={aside.to} onClick={(event) => { if (!onRead || event.metaKey || event.ctrlKey || event.shiftKey) { onLeave?.(event); return; } event.preventDefault(); onRead(readOf(aside.to), { part: aside.part }); }}>{aside.name}</Link></small>
         </p>
       ) : null}
       {said.film && !aside && (said.story ? cue >= 2 : deep) ? <Moment film={said.film} /> : null}
