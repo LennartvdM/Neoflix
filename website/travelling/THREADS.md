@@ -32,6 +32,7 @@ pressing matters"; "dynamic context sensitive interfaces".
 - **What comes first** (`elsewhere`, `threads.js`): the sections that have the most threads in common with this one, then the nearest. By the nearest alone, "Who comes, and how often" led to Vienna's
   password. Where the hospitals are compared, the rows are about the subject and the hospitals are names under them.
 - **A thread's name opens all of it**, down the column, with where one is. Go along it and the page changes, the column stays, and the film goes to that hospital's floor. The marks light up where it comes.
+- **The end of a page** leads on along the thread one follows, by scrolling on as well; without one, in the order of the site (`On` in `Page.jsx`).
 - **The contents have all twelve there**: by hospital, or by subject.
 - **What is on the page** is one line in the bar: the section one is in, with the others under it.
 - On a phone there is no column: there a thread stands under the section (`Thread.jsx`).

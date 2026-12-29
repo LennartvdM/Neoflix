@@ -292,6 +292,9 @@ const inWindow = async (name, viewport, phone) => {
     if (now !== 1) fault('at hand', `along a thread ${now} of its places are where one is`);
     await page.click('.trv-col__whole li:has([aria-current]) + li a');
     if (!(await page.waitForFunction(() => document.querySelector('.trv-pg__leaf:not(.goes) h1').textContent !== 'How do we start?' && document.querySelectorAll('.trv-col__whole a[aria-current]').length === 1, null, { timeout: 8000 }).catch(() => null))) fault('at hand', 'the next place of a thread doesn’t open');
+    // And at the end of the page the way on is along that thread as well.
+    const [follows, stops] = await page.evaluate(() => [document.querySelector('.trv-col__whole h2').textContent, document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__on a.next').textContent]);
+    if (!stops.includes(follows)) fault('at hand', `along ${follows}, the way on says “${stops}”`);
   }
   errors.forEach((e) => fault('an error', e.slice(0, 200)));
   await context.close();

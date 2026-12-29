@@ -7,7 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). Next: the end of a page that knows which thread one is on; the phone, which only has them under a section.
+- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). Next: the phone, which only has them under a section; the old hand-made tags in `scripts/travelling-threads.mjs`.
 
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
@@ -578,6 +578,18 @@ The owner, with a picture of the thought: "We have to rethink that dirty black o
 slightly thicker but intruding on the asset itself will solve some of it." It does. The line was one pixel wide, where the edge itself is half a pixel of the thing and half of what is behind it, and nearly the ink's own
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
+
+### 368. The end of a page goes on along what one follows (2026-12-29)
+
+Expected: whoever follows Melbourne and scrolls to the end of a page wants Melbourne's next page, not the site's.
+
+- **The two ways on at the end of a page** are the thread's as long as one follows it ("Next · Melbourne"), by scrolling on as well, and lead to that section. After its last page: the contents.
+  Without a thread it is the order of the site, as it was. Tried by scrolling alone: ten pages of Melbourne, from "We already debrief" to "How long do you keep it?".
+- A thread's lines are longer than a page's title: "Scroll on" lay over the last words. It has its own room now.
+- **Twelve threads**: the session of the texts had put all sections in threads without seeing mine. We agreed on most; seven stops came from its list, and one thread, "Other departments".
+- **A link can go to a section**, by its name: `/questions/two-units#Its name`. A sheet to take along starts on a page of its own on paper.
+
+**Kept.** What it taught: a second list, made without seeing the first, is a quick way to find what is in the wrong place.
 
 ### 367. The column knows what one is reading (2026-12-28)
 

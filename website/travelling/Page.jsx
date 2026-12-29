@@ -32,7 +32,7 @@ import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from 
 import Leads from './Leads.jsx';
 import Column from './Column.jsx';
 import './column.css';
-import { Crosses, Strand } from './Thread.jsx';
+import { Crosses, Stop, Strand } from './Thread.jsx';
 import { threadOf, through } from './threads.js';
 import { WHEEL, stepper } from './gesture.js';
 import './layout.css';
@@ -390,7 +390,26 @@ const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
  */
 const Section = ({ kind, children }) => <div className="trv-pg__part" data-kind={kind}>{children}</div>;
 
-function Place({ slug, does, on, along, side }) {
+/** On from here, at the end of a page: along the thread one follows, if there is one, and else in the order of the site. */
+function On({ slug, thread, does }) {
+  const at = ORDER.indexOf(slug);
+  const where = thread ? thread.stops.map((stop) => ORDER.indexOf(stop.page)) : [];
+  const [was, will] = [where.findLastIndex((x) => x < at), where.findIndex((x) => x > at)];
+  const [before, next] = [ORDER[at - 1], ORDER[at + 1]];
+  const along = (n, d) => {
+    const stop = thread.stops[n];
+    return <Stop stop={stop} onGo={() => does.onAlong(thread, n, d)} className={d > 0 ? 'next seen' : 'seen'}><Seen slug={stop.page} /><span>{d > 0 ? 'Next' : 'Before'} · {thread.name}</span>{stop.says}</Stop>;
+  };
+  const contents = (says, className) => <a href="#contents" className={className} onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>{says}</span>Contents</a>;
+  return (
+    <nav className="trv-pg__on" aria-label="On from here">
+      {was >= 0 ? along(was, -1) : before && !thread ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : contents('All of it')}
+      {will >= 0 ? along(will, 1) : next && !thread ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next · {placeName(homeOf(next))}</span>{PLACES[next].title}</Go> : contents(thread ? `That was the last of ${thread.name}` : 'That was the last', 'next')}
+    </nav>
+  );
+}
+
+function Place({ slug, does, on, along, thread, side }) {
   const { title, text, open, from, sheets, moments } = PLACES[slug];
   const more = MORE[slug];
   const home = homeOf(slug);
@@ -398,9 +417,6 @@ function Place({ slug, does, on, along, side }) {
   const strand = along?.n != null && !side && threadOf(along.id);
   const lies = strand ? (strand.stops[along.n].page === slug ? along.n : strand.stops.findIndex((stop) => stop.page === slug)) : -1;
   const old = Object.entries(NOW).filter(([path, to]) => to === slug && path);
-  const n = ORDER.indexOf(slug);
-  const before = ORDER[n - 1];
-  const next = ORDER[n + 1];
   const outline = outlineOf({ home, more, sheets });
   const aside = (
     <>
@@ -453,10 +469,7 @@ function Place({ slug, does, on, along, side }) {
           {sheets?.map((id) => <Section key={id} kind="sheet"><Sheet id={id} does={does} /></Section>)}
         </div>
       </article>
-      <nav className="trv-pg__on" aria-label="On from here">
-        {before ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>All of it</span>Contents</a>}
-        {next ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next · {placeName(homeOf(next))}</span>{PLACES[next].title}</Go> : <a href="#contents" className="next" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>That was the last</span>Contents</a>}
-      </nav>
+      <On slug={slug} thread={thread} does={does} />
     </Playing.Provider>
   );
 }
@@ -625,7 +638,7 @@ function onward(el) {
 }
 
 /** One text, with its own scroll. Where there is more of it, above or below, it fades away there. `goes`: it is on its way out, to that side. */
-function Leaf({ slug, anchor, comes, goes, wide, side, on, along, does }) {
+function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }) {
   const ref = useRef(null);
   const settles = useRef(null); // the part it was opened at, for as long as things above it may still find their place
   const isContents = slug === CONTENTS_PAGE;
@@ -681,7 +694,7 @@ function Leaf({ slug, anchor, comes, goes, wide, side, on, along, does }) {
   return (
     <div className={`trv-pg__leaf${goes ? ' goes' : comes ? ' comes' : ''}`} style={{ '--way': goes || comes || 0, '--wide': `${wide}px` }} inert={goes ? '' : undefined} aria-hidden={goes ? true : undefined}>
       <div className="trv-pg__scroll" ref={ref} onScroll={looks}>
-        <div>{isContents ? <Contents does={does} /> : <Place slug={slug} does={does} on={on} along={along} side={side} />}</div>
+        <div>{isContents ? <Contents does={does} /> : <Place slug={slug} does={does} on={on} along={along} thread={thread} side={side} />}</div>
       </div>
     </div>
   );
@@ -923,7 +936,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
         </nav>
         <div className="trv-pg__leaves">
           {/* (The one that is there first: so the one that goes is not moved in the document, and stays where it was scrolled to.) */}
-          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} does={{ ...does, onAlong: goesAlong, onPast: setPast, onReads: (part_) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ ? was_ : { slug: leaf.slug, part: part_ })), onNamed: setGone }} />)}
+          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onPast: setPast, onReads: (part_) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ ? was_ : { slug: leaf.slug, part: part_ })), onNamed: setGone }} />)}
         </div>
       </div>
     </div>
