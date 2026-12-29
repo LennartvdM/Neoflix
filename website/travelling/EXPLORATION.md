@@ -590,6 +590,12 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 388. Under the paper the film rests (2026-12-29)
+
+387 left the film playing under the text of a page on a phone, for nobody. Expected: it can stop there without anyone seeing it. Counted in drawing calls per 2.5 s at 384 by 700: about 11,000 with the film in
+sight, 0 once the paper has gone over it, 11,000 again back at the top, where it goes on from where it was. Whoever is on their way to another scene gets there first (`covered` in Film.jsx, set by Page.jsx).
+**Kept.** What it does for the warmth and the battery of an A25 isn't measured. **Next:** the scrollytells and drawings on a phone, with "space and beats" in mind.
+
 ### 387. A phone has its own words and its own pace (2026-12-29)
 
 The owner: "Mobile site still feels quite hectic. And im starting to think that maybe it needs its own prose and cadence". Counted: six to eight things to look at on each of sixteen screens, and pages of
@@ -601,7 +607,7 @@ more space and beats, spacing it out". So the other way round: all the places ar
 - **The pages:** the film stands over them without words, and as soon as one reads the paper goes over it. The same text, cut at its sentences into a thought or two at a time (`paced`; never what is quoted), 112 px between
   sections, sources and "What we don't know" after the page instead of in the middle, one "More about this" at its end instead of under every section. Three plain words in the bar.
 **Kept.** Learnt: calm isn't less, it is less at once. Checks: `travelling-sweep.mjs phone` measures every beat, `beats` walks the whole story that way, `travelling-pages.mjs --only phone`.
-**Next:** under the paper the film is still being drawn (warmth, battery): it could stand still there. The prose of the pages is still the large window's, only set with more room; a page at a time it could be told for a phone.
+**Next:** the prose of the pages is still the large window's, only set with more room; a page at a time it could be told for a phone.
 Scrollytells and drawings on a phone have not had this look yet.
 
 ### 386. A strip out of a picture (2026-12-29)

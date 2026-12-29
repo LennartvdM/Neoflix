@@ -934,6 +934,14 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const [past, setPast] = useState(false);
   const [tucks, setTucks] = useState(false);
   const [gone, setGone] = useState(null); // the page whose name has scrolled away
+  // Once the paper has gone over the film there is nothing of it to see, and it rests (Film.jsx). Before the paper comes down again it plays.
+  const covers = STAGE.phone && !side && tucks;
+  useEffect(() => {
+    if (!covers) return undefined;
+    const { onCovers } = does;
+    const id = setTimeout(() => onCovers(true), 800);
+    return () => { clearTimeout(id); onCovers(false); };
+  }, [covers]);
   // (Beside the film the row of parts is under the first screen, so there the bar has them from the start.)
   // (On a phone they are there once the page's name has gone, under that name: so one never loses that either.)
   const phone = STAGE.phone && !side;

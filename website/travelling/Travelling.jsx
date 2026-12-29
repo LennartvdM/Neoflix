@@ -1946,7 +1946,7 @@ export default function Travelling() {
       </div>
       {reading ? (
         <Suspense fallback={null}>
-          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} foot={beside?.foot ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onCalm: (k) => { flightRef.current.calm = k; }, onPlace: toMark, onUnit: moveTo, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow }} leads={filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null} />
+          <Page slug={reading} anchor={anchor} way={way} band={beside?.band ?? 0} side={beside?.side ?? 0} foot={beside?.foot ?? 0} said={onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h }} is={{ s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null }} does={{ onCalm: (k) => { flightRef.current.calm = k; }, onCovers: (is) => { flightRef.current.covered = is; }, onPlace: toMark, onUnit: moveTo, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow }} leads={filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null} />
         </Suspense>
       ) : null}
     </div>

@@ -342,6 +342,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
       if (perf?.busy) return void (last = lasted = 0);
+      // On a phone the text lies over the whole of it (Page.jsx, `tucks`): whoever was on their way gets there, and then nothing is drawn until it is to be seen again.
+      if (flightRef.current.covered && !glideRef.current && stageRef.current.arrived(timeRef.current)) return void (last = lasted = 0);
       // Beside a page somebody is reading, once everybody is where they were going and nobody points at them: fewer pictures a second will do. It keeps a phone cool.
       const { bare, lean, point } = flightRef.current;
       const quiet = !!bare && !lean && !point && now - bareRef.current.since > LIES && !glideRef.current && stageRef.current.arrived(timeRef.current);
