@@ -46,10 +46,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 - **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
-- **The researcher's film as a file** (an .mp4): then its own shots can be used,
-  moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
-  counted from the stills, so roughly: the corridor with the word on its wall (0:40, p017); the camera starts, "it's working" (0:05, p003); two before a screen (1:23, p034);
-  the next session on the wall (0:30, p013); round the table (5:13, p126).
+- **The researcher's film as a file** (an .mp4): then its own shots can be used, moving. The shot list, with times: `film/REAL-FOOTAGE.md`.
 - **"A yes can still be taken back later"** (Leiden, "Your team"): from the toolbox (3.1, consent may be withdrawn at any time), not from Leiden's own page. Do they stand behind it?
 - **"Wait, do I have to become a film director?"** (Leiden, "What do you record?") is our own note, on your remark about AI on a computer of one's own. It says so.
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
@@ -594,6 +591,12 @@ But definitely the warm footage."
 veil as well: too much, and it is gone. The film's last pass now washes only what is warm (`calm`, `film/cel.js`), so the cartoon stays as it was and the recordings in it, on a screen or all over, go quiet.
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
+
+### 418. Real footage: three shots that move, and nothing hung on them (2026-12-29)
+
+The first round of the footage session, merged. Seven became three (`offer`, `peer`, `yours`), all of them film; four were single frames posing as shots. They're there at once, whole and out of focus, and find their focus: no fade, soft edge or zoom.
+At `peer` there is a real moment now of two people looking at a recording together. The three clips on "What do you record?" are 6 MB instead of 67. Looked at frame by frame at 1185: they stand clear of the words and of everybody. The rules and the
+list of shots the owner may have are in `film/REAL-FOOTAGE.md`.
 
 ### 417. Fewer sheets of paper, and less white on them (2026-12-29)
 

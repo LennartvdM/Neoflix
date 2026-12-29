@@ -185,7 +185,7 @@ function Drawing({ draw }) {
 }
 /**
  * One clip: its picture (public/travelling/clips/<name>.webp) with a button on it. It plays once, without sound, and its picture comes back; a press holds it, another goes on.
- * (Not the browser's own bar: that lies over the lower half of it, in black.) A tall one stands in front of itself, out of focus.
+ * (Not the browser's own bar: that lies over the lower half of it, in black.) A tall one stands on the plain ground.
  * Where the clip itself is not there (the preview leaves out the heavy ones), the picture says so.
  */
 function Clip({ clip, does }) {
@@ -200,7 +200,6 @@ function Clip({ clip, does }) {
   return (
     <figure>
       <div className={`trv-pg__clip ${is}`}>
-        <img className="behind" src={poster} alt="" loading="lazy" />
         {src ? (
           <>
             <video ref={ref} src={src} poster={poster} muted playsInline preload="none" aria-label={clip.alt} onPlay={() => setIs('plays')} onPause={(event) => !event.currentTarget.ended && setIs('held')} onTimeUpdate={passes} onEnded={ends} />
