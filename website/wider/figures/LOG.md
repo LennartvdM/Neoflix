@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 65 · No more icons for teaching (2026-12-29)
+
+- For teaching stood there since the first day as six cards with an icon each. Now six scenes with the film's people: a full lecture room, two groups with a wall between them, the one on the screen who also sits before it, and the new ventilator with one who
+  has the manual. *Kept, in place of the icons.* The words are the same; it is longer than it was. The heads count nothing; 380 and 37 against 9 are in the words.
+- Round 64 had broken paper: the scenes are not there in print, but their column was, and the text stood in a strip of a few words. The page check counts and didn't see it; a printed page did. Whoever changes a grid prints a page.
+- Next of this kind: When there's less room for it, and What Leiden ran into. They still have marks of a few pixels.
+
 ### 64 · Thirty-one that nobody saw (2026-12-29)
 
 - Every scene beside a text was hidden in a section under 900 px. That was a phone's rule, from before the film stood beside every page; at the owner's usual window not one of them was there. Now they are gone only under 520, and between that and 900
