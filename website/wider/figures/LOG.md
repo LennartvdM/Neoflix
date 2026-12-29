@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 85 · Watching together, close by (2026-12-29)
+
+Expected: that the most intimate walk of all is better from close by. It was three small people low in an empty panel under a small grey screen, on every width.
+
+- All scrollytells photographed on a phone (384), stop by stop: they read well there; this was the weak one.
+- **How it was for parents in Leiden** is two shots now, as in a film: from behind the parents while they watch, large, then from where the screen is, with the still in their hands. *Kept.*
+  In full colour as long as they watch; when the text goes on to what it gave them, the recording steps back. Still nothing walks, hops or waves, and at "Four of the children" nothing changes.
+
 ### 84 · 63 and 77 (2026-12-29)
 
 - What the studies found, in a section just over 640: the scale was 55 px there, and before and after stood on top of each other. Under 760 it has a line of its own now, and under it what speaks against that study. At the owner's window it was right already;
