@@ -222,6 +222,17 @@ export const ABOUT = {
   'to-keep-going': 'time-and-money',
   'to-decide': 'time-and-money',
 };
+/**
+ * What stands beside a section that lies on no thread, where the likeness of the words (near.js, `likest`) got it wrong: [page, section]: [[thread, page, section], …]. Read through on 2026-12-29 by the wider
+ * site's session: ten of the fifteen were right by themselves, these five had a neighbour with the same words about something else.
+ */
+export const BESIDE = [
+  ['what-changed', 'How much sedation is needed', [['vienna', 'two-units', 'What a guideline doesn’t show']]],
+  ['what-is-recorded', 'Settings', [['who-sees-it', 'kept-for', 'To arrange with IT']]],
+  ['what-is-recorded', 'What you can’t tell from the picture', [['does-it-help', 'we-debrief', 'What you get from each']]],
+  ['other-uses', 'Introducing something new', [['other-departments', 'elsewhere', 'A protocol that was acted out first'], ['doctors-and-nurses', 'what-changed', 'How it came to a time-out']]],
+  ['other-uses', 'From a recording to a study', [['does-it-help', 'does-it-work', 'What we know so far'], ['asking-first', 'the-familys-say', 'What the units ask']]],
+];
 export const threadOf = (id) => THREADS.find((thread) => thread.id === id);
 /** The threads through one section: [{ thread, n }], `n` which of its stops that is. */
 export const through = (page, part) => THREADS.map((thread) => ({ thread, n: thread.stops.findIndex((stop) => stop.page === page && (!part || stop.part === part)) })).filter(({ n }) => n >= 0);

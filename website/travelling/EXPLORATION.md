@@ -593,6 +593,11 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 414. Merged: "Doing both", "Who you need", and the two ways side by side (2026-12-29)
+
+From the illustration session (rounds 107 and 108): a scene for each of the four steps of "Doing both", everybody beside their own words at "Who you need" at every width, and "What you get from each" keeps its two columns beside each other in
+a narrow section. Looked at in 1185, 836 and 384. Nothing changed on the way in.
+
 ### 413. A section without a thread gets what is most like it (2026-12-29)
 
 Looking at the new drawings of "From a recording to a study" (illustration: a scene for each of the five steps) the column beside them said **Melbourne: Under stress you see little more than your own task**. The piece is
@@ -602,6 +607,7 @@ Leiden learned about comfort from Vienna, "Three more questions, and why" to wha
 
 - Tried first: a hospital only where the section names it, and the subjects in the order of their likeness. That kept the wrong place away and brought nothing better: a subject may fit while the stop it offers doesn't.
   So the places are chosen, and the thread is only the heading over them. Words alone are a coarse measure (below 0.09 it is noise); a thread given by hand still goes before it.
+- The wider site's session read all fifteen: ten right, five with the same words about something else. Those five are given by hand now (`BESIDE` in `threads.js`; the build checks that they exist).
 
 ### 412. Without the film the column stays (2026-12-29)
 
