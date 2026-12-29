@@ -1,0 +1,21 @@
+/* From the film into a page, and back (into.js, INTO-THE-TEXT.md): what the stage itself does. The times are of the same clock as those in into.js. */
+
+/* The stage is only its picture then. Its sentence goes up, the way the page's name comes; its buttons are simply gone. */
+.trv.reads .trv-stage > :not(.trv-film):not(.trv-opening):not(.trv-ground):not(.trv-haze) { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+.trv.reads .trv-stage > :not(.trv-film):not(.trv-opening):not(.trv-ground):not(.trv-haze) { transition: opacity 0.14s !important; }
+.trv.reads .trv-stage > .trv-words { translate: 0 -14px; transition: opacity 0.16s, translate 0.2s cubic-bezier(0.5, 0, 0.8, 0.4) !important; }
+
+/* Back: once the page has cleared, the sentence comes down into its place again, and then what one can do there. */
+.trv.returns .trv-stage > .trv-words:not(.gone) { animation: trv-into-words 0.34s 0.2s cubic-bezier(0.16, 0.84, 0.3, 1) backwards; }
+.trv.returns .trv-stage > :not(.trv-film, .trv-opening, .trv-ground, .trv-haze, .trv-words) { animation: trv-into-helps 0.26s 0.36s backwards; }
+}
+@keyframes trv-into-words { from { opacity: 0; translate: 0 -14px; } }
+@keyframes trv-into-helps { from { opacity: 0; } }
+
+/* While it comes the paper is laid out once, and is where it has to be. */
+.trv-pg[data-enters] .trv-pg__sheet-of-paper { transition: none; }
+.trv-pg.clears { pointer-events: none; }
+
+/* “The whole story”, under an answer, is a button since it opens a page here: the words let a pointer through to the film, and it went through the button as well. */
+.trv-words__more { pointer-events: auto; }
