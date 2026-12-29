@@ -61,6 +61,7 @@ A kind not tried before: something to do. We already debrief says that how long 
 sooner after having been wrong oneself, while only reading. *Kept, to be judged by the owner.*
 
 - One presses, reads on below, and presses again when one thinks thirty seconds have gone by. While it runs the watch is out of sight: a figure that ticks along would give it away, and draw the eye.
+- The wider site's session took a jab out of the words ("And you were only reading"): the page itself asks that nobody has to feel they were wrong. *Humour in the picture, not at the reader's cost.*
 - Nothing is kept or sent. It isn't on paper. The words are ours, and there is no number in them that isn't the reader's own.
 
 ### From the owner, by way of the story's session (2026-12-29)
@@ -70,16 +71,13 @@ sooner after having been wrong oneself, while only reading. *Kept, to be judged 
   what `real()` gives. Until that is on GitHub this branch still has the washed ones: nothing to repair here, theirs replaces it.
 - "The horizon is cool for the image but a nuisance in the text": the floor of a scrollytell thins out before the words (Walk.jsx, theirs). `.floor` in `Room` stays at y 244: it is read for where the floor is.
 
-### 90 · A camera on the stage (2026-12-29)
+### 90 · A camera on the stage: made, and taken out again (2026-12-29)
 
-Expected: that what 85 to 88 did by hand can be done for the walks on `stage.jsx` (How do we start?, For a head of department, What if a mistake is on it?, Being recorded yourself, What does it take?, Does it
-work?) without touching their pictures or words.
-
-- *Kept.* `near` in `stage.jsx` works out how much room there is round whoever and whatever is there at a stop, and moves in on it, up to 1.75 times. People walk to their place as before, and
-  the camera goes along. A new thing on the stage says in `box` how much room it takes; without one the whole room stays in sight.
-- Bars have none, on purpose: from stop to stop they have one scale.
-- Nobody waits out of focus behind the words any more on these either.
-- The story's session turned out to have a camera of its own already (frame.js, Walk.jsx, not on GitHub yet). Where the two meet, theirs stays. *Ask before working in a file that isn't mine, and wait for the answer there.*
+- `near` in `stage.jsx` moved in on whoever and whatever is there at a stop. It worked, but the story's session already had a camera for every scrollytell (`frame.js`, not on GitHub yet): it measures what shows in a
+  drawing and lets that fill the picture's box, between 0.78 and 1.6 times. Theirs stays, mine is out.
+- So **draw a stop at the normal 560 by 360 or 400, without a camera of one's own**, and give whatever isn't there at a stop `.gone`, or no `.on`: that is what theirs goes by.
+- Until it can be fetched: leave `stage.jsx`, `stage.css`, `people.jsx`, `props.jsx`, `comes.jsx`, `Walk.jsx`, `beats.js` and `frame.js` alone.
+- Bars that have one scale from stop to stop (What does it take?) must not be enlarged; they are looking at that. And: ask before working in a file that isn't mine, and wait for the answer there.
 
 ### 89 · Recordings were in full colour whenever the mouse was on the page (2026-12-29)
 
