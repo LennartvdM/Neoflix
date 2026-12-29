@@ -588,6 +588,7 @@ But definitely the warm footage."
 **Built** with one number, `--lit` (0, 0.5, 1; `column.css`): every colour in the column is mixed from its own and one washed blue-grey, which is 4.9 to 1 on that ground. The black button is a pale one until one is on it. First the film had a
 veil as well: too much, and it is gone. The film's last pass now washes only what is warm (`calm`, `film/cel.js`), so the cartoon stays as it was and the recordings in it, on a screen or all over, go quiet.
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
+**After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
 ### 381. What a page is about (2026-12-29)
 

@@ -269,7 +269,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     /** What is on film goes quiet, 0 to 1 (cel.js): beside a text one reads. It gets there in a third of a second or so. */
     calms(to = 0) {
       const now = performance.now();
-      const step = 1 - Math.exp(-Math.min(0.1, (now - (calmed || now)) / 1000) * 9);
+      const step = calmed ? 1 - Math.exp(-Math.min(0.1, (now - calmed) / 1000) * 9) : 1; // (at once in its first picture: with reduced motion that is all there is)
       calmed = now;
       cel.calm += (to - cel.calm) * step;
       if (Math.abs(to - cel.calm) < 0.004) cel.calm = to;
