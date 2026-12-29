@@ -24,6 +24,8 @@ node scripts/system-check.mjs
 # What stands under the answers of the second layer: passages word for word,
 # sources that lead somewhere, tables that are square
 node scripts/wider-more.mjs
+# And no words on them send somebody to the old site for what they need
+node scripts/own-parts.mjs
 # The figures on those pages: each stands at a part that is there, and is drawn after words that still are
 node scripts/figures-check.mjs
 # The travelling map is laid out by rules: nothing on it may overlap, and

@@ -428,7 +428,7 @@ const onPaper = async () => {
       for (const format of ['A4', 'Letter']) {
         const paper = await page.pdf({ format, margin: { top: '14mm', bottom: '14mm', left: '14mm', right: '14mm' } });
         const sheets = (paper.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-        if (sheets !== 1) faults.push(`paper: ${slug}: "${id}" by itself takes ${sheets} sheets of ${format} (its size: PAPER, Page.jsx)`);
+        if (sheets !== 1) faults.push(`paper: ${slug}: "${id}" by itself takes ${sheets} sheets of ${format} (run travelling-paper.mjs, and build again)`);
       }
       await page.evaluate((id) => { document.getElementById(id).classList.remove('prints'); delete document.querySelector('.trv-pg').dataset.prints; }, id);
     }

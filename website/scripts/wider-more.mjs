@@ -43,7 +43,7 @@ for (const [slug, more] of Object.entries(MORE)) {
     if (x.kind === 'dialogue') for (const l of x.lines) if (!flat(QUOTED.film()).includes(flat(l.text))) no(`“${l.text.slice(0, 40)}…” is not a subtitle`);
     if (x.kind === 'passage') {
       const [from] = x.from;
-      const source = from.startsWith('Toolbox') || from === 'units' || from === 'FAQ' ? docs('docs-content') : QUOTED[from]?.();
+      const source = from.startsWith('Toolbox') || ['units', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'FAQ'].includes(from) ? docs('docs-content') : QUOTED[from]?.();
       if (!source) no(`${from} may not be quoted`);
       else if (!flat(source).includes(flat(x.text))) no('not word for word in its source');
     }

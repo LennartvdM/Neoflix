@@ -15,6 +15,7 @@
  * click; the old toolbox's pages on it; what nobody knows; where it is from; and on to the next, as the story goes.
  */
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { PAPER } from './paper.js'; // (how large a sheet is printed by itself)
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { NOW } from '../wider/content/from-toolbox.js';
@@ -81,6 +82,8 @@ function Go({ to, does, children, ...rest }) {
   if (to.startsWith('/')) return <Link to={to} onClick={does.onLeave} {...rest}>{children}</Link>;
   return <a href={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
 }
+/** Plain words, with the mail addresses in them to write to. */
+const Mailed = ({ text }) => text.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/).map((bit, n) => (n % 2 ? <a key={bit} href={`mailto:${bit}`}>{bit}</a> : bit));
 const Line = ({ text, does }) => cut(text).map((bit) => (bit.to ? <Go key={bit.to + bit.words} to={bit.to} does={does}>{bit.words}</Go> : bit));
 /** (On a phone a thought or two at a time, phone.js.) */
 // (`pauses`: the words have their own, phone-pages.js: a new line is a short one.)
@@ -347,8 +350,6 @@ function printOnly(el) {
   window.print();
 }
 
-/** How large each is printed by itself, in points: as large as fits one sheet of paper, A4 or Letter, with half a point to spare (page.css, `--pt`). Most are 13; these have more on them. */
-const PAPER = { overview: 12, agreement: 12, parents: 12.5, proposal: 9.5 };
 const LITTLE = 330; // px: with less than this in it a sheet is not closed at all (closed one sees 200 of it: page.css)
 /** What somebody takes along, on the page it belongs to, and printed by itself. One sees its beginning; all of it for who asks, for who comes for it (`brought`), and on paper. */
 function Sheet({ id, does }) {
@@ -375,7 +376,7 @@ function Sheet({ id, does }) {
           <div key={part.name}>
             <Figure {...sheetMark(id, n)} part={{ sheet: id, n }} />
             <h3>{part.name}</h3>
-            {part.lines ? <ul className={ticks ? 'ticks' : undefined}>{part.lines.map((l) => <li key={l}>{l}</li>)}</ul> : <dl>{part.fill.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
+            {part.lines ? <ul className={ticks ? 'ticks' : undefined}>{part.lines.map((l) => <li key={l}><Mailed text={l} /></li>)}</ul> : <dl>{part.fill.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
           </div>
         ))}
       </div>

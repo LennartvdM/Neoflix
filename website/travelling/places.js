@@ -236,15 +236,15 @@ export const STORY = [
     h: "Now it’s in more heads than yours.",
     turn: "What else is still only in there?",
     parts: ["Agree on it first.", "A routine procedure.", "A phone will do."],
-    leads: { to: "/toolbox/welcome/quick-start", label: "How to start, step by step" },
+    leads: { to: "/questions/how-to-begin", label: "How to start, step by step" },
   },
 ];
 
 export const UNITS = [
-  { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-leiden-the-netherlands" },
-  { id: "V", slug: "vienna", name: "Vienna", where: "Austria", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-vienna-austria" },
-  { id: "P", slug: "philadelphia", name: "Philadelphia", where: "USA", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa" },
-  { id: "M", slug: "melbourne", name: "Melbourne", where: "Australia", page: "/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia" },
+  { id: "L", slug: "leiden", name: "Leiden", where: "the Netherlands", page: "/sheets/leiden" },
+  { id: "V", slug: "vienna", name: "Vienna", where: "Austria", page: "/sheets/vienna" },
+  { id: "P", slug: "philadelphia", name: "Philadelphia", where: "USA", page: "/sheets/philadelphia" },
+  { id: "M", slug: "melbourne", name: "Melbourne", where: "Australia", page: "/sheets/melbourne" },
 ];
 
 export const QUESTIONS = [

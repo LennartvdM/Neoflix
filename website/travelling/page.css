@@ -507,6 +507,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .phone .trv-pg__scroll > div { padding-top: 22px; }
 .phone .trv-pg__leaf h1 { font-size: 34px; line-height: 1.12; margin-bottom: 44px; }
 .phone .trv-pg__leaf h2 { font-size: 25px; line-height: 1.24; margin-bottom: 32px; }
+.phone .trv-pg__leaf .trv-pg__sheet > header h2 { margin-bottom: 8px; } /* (its line is its subtitle, not the text that follows) */
 .phone :is(.trv-pg__answer, .trv-pg__text, .trv-pg__history) > p { line-height: 1.68; }
 .phone :is(.trv-pg__answer, .trv-pg__text, .trv-pg__history) > p + p { margin-top: 34px; }
 .phone .trv-pg__read > .trv-pg__aside { order: 3; margin-top: var(--apart); padding: 0; background: none; }

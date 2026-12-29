@@ -60,6 +60,10 @@ export const TOOLS = [
     of: [
       { page: 'like-ours', part: 'Which one looks like yours?', as: 'Which of the four units looks like yours' },
       { page: 'like-ours', part: 'Side by side', as: 'The four units side by side' },
+      { sheet: 'leiden' },
+      { sheet: 'vienna' },
+      { sheet: 'philadelphia' },
+      { sheet: 'melbourne' },
       { page: 'like-ours', part: 'If you write to one of them', as: 'What to ask one of the four units' },
       { page: 'does-it-work', part: 'What the studies found' },
       { page: 'what-it-costs', part: 'The hours in Leiden' },

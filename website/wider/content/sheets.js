@@ -4,6 +4,8 @@
  * somebody is holding this while doing something else.
  * `lines` are things to do or ask; `fill` are gaps the hospital fills in itself, with what to think of.
  */
+import { UNIT_SHEETS } from './units.js';
+
 export const SHEETS = {
   overview: {
     title: 'The whole of it on one page',
@@ -121,4 +123,5 @@ export const SHEETS = {
     note: 'The toolbox has a longer example. Dutch rules are behind some of what it says about consent, so don’t copy that part without checking.',
     from: ['level-1-fundamentals/2.-planning-your-initiative/2.3-tips-and-tricks', 'welcome/quick-start/README'],
   },
+  ...UNIT_SHEETS, // how each of the four units does it (units.js)
 };

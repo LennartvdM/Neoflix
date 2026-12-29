@@ -590,6 +590,17 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 407. The first parts of our own (2026-12-29)
+
+The owner asked for a session that replaces what still leads to the old neoflix.care with parts of the site's own, "adopt the utility", not the parts. It is there
+(`wider/OWN-PARTS.md`, branch `claude/neoflix-own-parts`), and its first round came back within a quarter of an hour: a sheet for each of the four units, with everything that unit wrote about itself under
+the same nine headings. **Mine with it:** the film leads there too (`UNITS[].page`), its last way on goes to our own "How do we start?", and a mail address on a sheet can be written to.
+
+- **All four took two pages on paper** at the ordinary size, and only the check saw it. How large a sheet is printed was a number set by hand; now `scripts/travelling-paper.mjs` measures it for
+  every sheet (`travelling/paper.js`), since from now on more of them come in than anybody will try out by hand.
+- **Smaller type isn't always shorter:** two columns with parts that don't break; at 10.5 Philadelphia once took more paper than at 11. So a size counts only when half a point less fits as well.
+- Still leading out from the film: the sources (`SOURCES`) and the aside about blurring. They follow when that session has a part for them.
+
 ### 406. For whoever sees less, or nothing (2026-12-29)
 
 The owner had the illustration session start on "alt text and accesibility features"; what is the page's own part of it is here. In high contrast the paper was see-through and the film lay behind the words: it is opaque now, and buttons have an edge. At 200%
