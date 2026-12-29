@@ -592,6 +592,11 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 424. A page can be shut from the moment one sees it (2026-12-29)
+
+With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
+illustration session's round 114: at "Asking three times" the heads of the front row no longer lie across the words, and the four small pictures of "What helps" stand two and two where a full row doesn't fit.
+
 ### 423. The assembly moves, and doesn't fade (2026-12-29)
 
 The second round of the transition, merged, on the owner's "fading is allowed but it can't be what carries it". Nothing on the page fades in any more. The paper is laid upwards right behind the film's feet as that withdraws, over the film's sentence; the name, the answer and what stands

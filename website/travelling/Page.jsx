@@ -1088,7 +1088,8 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
     if (shuts) return;
     paperRef.current.querySelector('.trv-pg__leaf:not(.goes) h1')?.focus({ preventScroll: true });
   }, [leaves.nr, anchor, shuts]);
-  useEffect(() => {
+  // (Before it is painted: whoever sees the page can shut it.)
+  useLayoutEffect(() => {
     if (shuts) return undefined;
     const onKey = (event) => {
       if (event.key === 'Escape') does.onShut();
