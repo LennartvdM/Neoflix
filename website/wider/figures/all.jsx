@@ -1,4 +1,5 @@
 /** all.jsx — the figures themselves, in one chunk of their own (Figure.jsx asks for it). A figure gets the part it stands for, and reads its numbers there. */
+import { Got } from './got';
 import { Stayed } from './stayed';
 import { Rounds } from './rounds';
 import { Along } from './along';
@@ -70,6 +71,7 @@ export default {
   filled: Filled,
   'first-look': FirstLook,
   glance: Glance,
+  got: Got,
   grew: Grew,
   'holds-back': HoldsBack,
   'how-long': HowLong,
