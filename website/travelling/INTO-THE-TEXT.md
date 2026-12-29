@@ -22,6 +22,8 @@ The film's own move and the order stayed. How the parts come is new.
 
 ## What it is
 
+(The second round. The owner, of the recording of it beside the first: "yes that's much better".)
+
 **Nothing comes out of thin air.** Everything comes from behind an edge that is really there, and goes back behind it. What one reads comes up from the foot of the window, what frames it comes down from the top. Look at it with
 `--unfaded`: without any fading it has to read just as well.
 
@@ -59,7 +61,7 @@ Nothing waits for it. What moves is only shown lower than it is, so a turn of th
 
 - Only `translate`. The paper is a layer by itself (`.trv-pg__ground`), under all that is on it. The paper gets its place once. The canvas keeps its size: only the frame in it moves.
 - Whoever measures where something in the text is while it comes in, takes off `lifted(el)`, or asks `topOf(el)`.
-- Back, everything goes equally far: when each went only as far as the foot of the window, they came to lie over each other there.
+- Everything in a row goes equally far, there and back: when each went only as far as the foot of the window, they lay over each other on the way.
 - The page stays in the document for 640 ms after it is shut (`.trv-pg.clears`), out of reach of pointer, keys and screen readers.
 - Its code is fetched while the film stands still, so the first page isn't late.
 - The focus goes to the page's name, and back to what one had pressed.
