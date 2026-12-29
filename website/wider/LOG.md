@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 119 · Without the picture
+
+The illustration session went through all 111 stops of the scrollytells for ones that need their picture to make sense. Five of mine explained the drawing ("a dot for each", "every square is a session", "the one in green") where they
+could just say the number. Changed. Whoever hears the page now gets the same, and whoever sees it loses nothing: the words that point at the drawing still do.
+
 ### 118 · In words, for whoever can't see it
 
 The illustration session wrote a sentence for each of the 28 scenes beside a text. Laid beside the pictures: all plain, and all but two said what is there (who holds the recording at the legal department; the colleague outside the
