@@ -100,6 +100,7 @@ export const WHERE = {
     'What people remember afterwards': { ...beside('narrow'), holds: ['they sometimes see little more than their own task'] },
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
     'Doing both': beside('memory'),
+    'On your own ward': { figure: 'guess', how: 'before', foot: false, high: 230 },
   },
   'being-recorded': { 'What you could ask first': beside('ask-first'), 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
     'What Leiden got out of it': { figure: 'got', how: 'instead', whole: true, high: 480, holds: ['They saw things they did without realising.', 'They noticed how they acted towards each other.', 'They found out how long something had really taken.', 'They heard why a nurse, or a doctor, does it the way they do.'] } },

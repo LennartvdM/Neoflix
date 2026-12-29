@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 91 · How long is thirty seconds? (2026-12-29)
+
+A kind not tried before: something to do. We already debrief says that how long something took is especially hard to tell, and advises to ask everybody before it is looked up. Expected: that one believes it
+sooner after having been wrong oneself, while only reading. *Kept, to be judged by the owner.*
+
+- One presses, reads on below, and presses again when one thinks thirty seconds have gone by. While it runs the watch is out of sight: a figure that ticks along would give it away, and draw the eye.
+- Nothing is kept or sent. It isn't on paper. The words are ours, and there is no number in them that isn't the reader's own.
+
 ### From the owner, by way of the story's session (2026-12-29)
 
 - **Footage is not washed any more.** Washed colours looked "like old sepia film" and like "a colour blind mode"; "the muted parts in full site palette". So a recording that isn't pointed at has the site's own colours,

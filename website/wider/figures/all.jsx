@@ -11,6 +11,7 @@ import { RanInto } from './ranin';
 import { Teach } from './teach';
 import { Got } from './got';
 import { Stayed } from './stayed';
+import { Guess } from './guess';
 import { Rounds } from './rounds';
 import { Along } from './along';
 import { SCENES } from './aside';
@@ -109,6 +110,7 @@ export default {
   pemba: Pemba,
   'ran-into': RanInto,
   road: Road,
+  guess: Guess,
   rounds: Rounds,
   recorded: Recorded,
   settings: Settings,
