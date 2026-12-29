@@ -8,7 +8,8 @@
  */
 import { homeOf, ORDER, placeAtHome } from './order.mjs';
 import { SOURCES, STORY, UNITS, answerOf } from '../travelling/places.js';
-import { SCENES } from '../travelling/world.js';
+import { SCENES, addressOf, storyAddress } from '../travelling/world.js';
+import { CONTENTS } from '../travelling/site.js';
 import { MORE } from '../wider/content/more.js';
 import { LINKS, NAMES, PLACES, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
@@ -43,21 +44,18 @@ const KINDS = {
   dialogue: ({ lines, at }) => `${lines.map(({ who, text }) => `<p><strong>${esc(who)}</strong> ${esc(text)}</p>`).join('')}<p>Word for word, from the film’s subtitles${at != null ? `, from ${clock(at)}` : ''}.</p>`,
   history: ({ text }) => prose(text),
   text: ({ text }) => prose(text),
-  clip: null, // real people: not before the owner has settled that (README.md, "Rights")
+  clip: null, // not yet: the videos themselves have to be taken along first (build.mjs reports it as held)
 };
 
-/** Not in the first version, until the owner has settled it (README.md, "Rights"): mail addresses of people at the four hospitals. Clips: see KINDS. */
+/** With `mail: false` the parts that have the units' mail addresses stay out. (They are public: in the old toolbox, where the units invite one to write.) */
 const HELD = /[\w.]+@[\w-]+\.\w+/;
-export function content({ settled = false } = {}) {
+export function content({ mail = true } = {}) {
   const [parts, held] = [[], []];
   const pages = ORDER.map((slug, n) => {
     const { title, text, open, from, sheets } = PLACES[slug];
     const home = homeOf(slug);
     let count = 0;
     const add = (part) => parts.push({ slug: `${slug}-${String(parts.filter((p) => p.page === slug).length + 1).padStart(2, '0')}`, page: slug, order: parts.length, name: '', from: '', figure: -1, says: false, ...part });
-    if (home.q != null) {
-      add({ name: 'The four units, in short', kind: 'units', body: UNITS.map((unit, u) => { const { h, b } = answerOf(home.q, u); return `<h3>${esc(unit.name)}</h3><p><strong>${esc(h)}</strong> ${esc(b)}</p>`; }).join(''), from: 'In each unit’s own voice, but paraphrased by us from its page and the papers.' });
-    }
     (MORE[slug] || []).forEach((part, at) => {
       if (!(part.kind in KINDS)) throw new Error(`content.mjs has no way to write a part of kind "${part.kind}" (${slug}, ${part.name})`);
       if (!KINDS[part.kind]) return void held.push(`${slug}: ${part.name || part.kind}`);
@@ -65,7 +63,7 @@ export function content({ settled = false } = {}) {
       const body = KINDS[part.kind](part, count + 1);
       if (part.kind === 'steps') count += part.steps.length;
       const foot = [part.note ? line(part.note) : '', part.from ? `From: ${froms(part.from)}.` : ''].filter(Boolean).join(' ');
-      if (!settled && HELD.test(JSON.stringify(part))) return void held.push(`${slug}: ${part.name || part.kind}`);
+      if (!mail && HELD.test(JSON.stringify(part))) return void held.push(`${slug}: ${part.name || part.kind}`);
       add({ name: part.name || '', kind: part.kind, body, from: foot, figure: figureAt(slug, part) ? at : -1, says: figureAt(slug, part)?.how === 'instead' }); // `says`: the drawing holds the words as well, so the text is not set under it once more
     });
     (sheets || []).forEach((id) => {
@@ -80,8 +78,12 @@ export function content({ settled = false } = {}) {
       answer: prose(text),
       unknown: `<p>${line(open)}</p>`,
       sources: `<ul>${from.map((name) => `<li><p>${sourceOf(name)}</p></li>`).join('')}</ul>`,
+      // The four units side by side: a field each, so that in Framer they are four cards of its own.
+      units: home.q != null ? UNITS.map((unit, u) => { const { h, b } = answerOf(home.q, u); return { name: unit.name, body: `<p><strong>${esc(h)}</strong> ${esc(b)}</p>` }; }) : null,
+      chapter: CONTENTS.find(({ pages: its }) => its.includes(slug))?.pages.length > 1 ? (home.q != null ? 'Eight questions' : 'Your unit') : 'The story',
       place, still: placeAtHome(home),
-      previous: ORDER[n - 1] || '', next: ORDER[n + 1] || '',
+      film: `/${home.q != null ? addressOf(home.q, 0) : storyAddress(home.s)}`, // back into the film, where this page is at home
+      previous: ORDER[n - 1] || '', previousTitle: PLACES[ORDER[n - 1]]?.title || '', next: ORDER[n + 1] || '', nextTitle: PLACES[ORDER[n + 1]]?.title || '',
     };
   });
   return { pages, parts, held };

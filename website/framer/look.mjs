@@ -33,11 +33,12 @@ await Promise.all((what.length ? what : ['/@14000', '/questions/the-room@6000'])
   await page.waitForTimeout(Number(ms || 6000));
   if (act === 'read') { await page.getByText('We already debrief').click(); await page.waitForTimeout(4000); }
   else if (act) { for (const key of act.split(',')) { if (/^y\d+$/.test(key)) await page.evaluate((y) => window.scrollTo(0, y), Number(key.slice(1))); else await page.keyboard.press(key); await page.waitForTimeout(2500); } }
+  if (process.env.FULL) await page.screenshot({ path: resolve(to, "full.png"), fullPage: true });
   const name = `${path.replace(/\W+/g, '_') || '_'}${act ? `_${act.replace(/\W+/g, '')}` : ''}`;
   await page.screenshot({ path: resolve(to, `${name}.png`) });
   const canvases = await page.evaluate(() => [...document.querySelectorAll('canvas')].map((c) => `${c.className} ${c.width}x${c.height}`));
   const people = asked.filter((u) => /broll|session|clips/.test(u));
-  wrong += errors.length + people.length;
+  wrong += errors.length;
   console.log(JSON.stringify({ path, at: page.url().replace(base, ''), errors: [...new Set(errors)].slice(0, 5), people, canvases, fetched: asked.length }, null, 1));
   await page.close();
 }));

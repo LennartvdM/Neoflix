@@ -25,13 +25,21 @@ A newer version of the site drops in by running `build` and `push` again. Nothin
 `NeoflixFrame` stands between the two; `NeoflixEngine` and `engine/` are three.js and our own source, bundled. The engine is handed Framer's React.
 Planned, not made yet: the pages and the text styles in the project itself.
 
-## Rights: out until the owner says otherwise
+## The pages in Framer
 
-- People of flesh and blood in the film (`--footage` puts them in). Without it nothing of them is shown, fetched or uploaded.
-- The toolbox's real clips on "What do you record?", and the stills on "We already debrief".
-- Parts with mail addresses of people at the four hospitals (`--settled`). (The engine's own code still holds that text, unseen.)
+`stand-in.mjs` draws them as they are to be made there; its CSS is the measure.
 
-In, and to be confirmed: the units' and researchers' names, the first name of a colleague in lines from the session film, and passages word for word from the papers and the film. There is no hospital logo.
+- `/` is `NeoflixStory`, all of the window.
+- `/questions`: the collection Pages as three lists by Chapter (The story, Eight questions, Your unit): Picture, Tag, Title.
+- `/questions/<slug>`, the page of the collection Pages. Left, the text: Title, Answer with Not known and Sources beside it; where Has units is on, four cards (Leiden, Vienna, Philadelphia, Melbourne), each with `NeoflixFigure`, Unit 0 to 3; then
+  the collection Parts, filtered on Page, by Order: Name, Text beside `NeoflixFigure` (Figure is its Part; Text only where Says all is off), From. Right, 340 wide and sticky: `NeoflixScene` with Place, "Back to the film" (Film address), before and next.
+- Text styles: Space Grotesk 500 at 58, 30 and 18; Inter at 17, 15 and 13; labels Inter 600 at 12, wide, #0c6a70. Ink #16163a, headings #1c1c6e, links #3b5bdb, ground #dfe7f3.
+
+## Rights
+
+The owner, 2026-12-29: "Everything on the site is copyright to either Veerle or me … she owns the rights, but the design is all mine … outside of us there's no copyrighted work." So copyright holds nothing back. Veerle's yes to entering it is
+the owner's to get. And: "The movie is public. And the old version of the site is
+public." So the footage in the film, the stills of the session film and the units' mail addresses are in; `--no-footage` and `--no-mail` leave them out. The toolbox's three clips aren't taken along yet. There is no hospital logo. Going live stays the owner's yes.
 
 ## The key
 

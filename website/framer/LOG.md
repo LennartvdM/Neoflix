@@ -29,3 +29,18 @@ Newest at the bottom. "Seen" is what was run here; "read" is what Framer's pages
 **Not good yet.** The pages have no layout in Framer. The film is cut off at the top in a low band. The contents (`/questions`) isn't there, though the story's button goes to it. A sheet can't be printed by itself. The branch this starts from is older than the story's newest work.
 
 **For the owner.** Account, connector, plan, domain, key, rights.
+
+## 2 · The newest version through the bridge, and the pages as they will look (2026-12-29)
+
+**The newest version** (c4212c5) merged; `build.mjs` took it without a line changed: 31 code files, 2.1 MB. The bridge is repeatable.
+
+**The pages.** Matched to the site's own: the film in a column on the right that stays, notes beside the answer, the four units as four cards. For that the units are four fields of Pages, not one text in Parts. The contents (`/questions`) is there: 21 pages with
+their pictures, so the story's button leads somewhere. Seen in the stand-in: 23 pages, six looked at, no errors.
+
+**The owner:** the extension in Chrome "can also do a lot". Seen: this session has no Chrome tools, no computer linked, and no Framer connector yet. So it is prompts to paste (`BROWSER.md`).
+**The owner on rights:** it is all Veerle's or theirs (README.md, "Rights").
+
+**Not good yet.** Nothing of this has been in Framer. "Look something up" and "What there is to use" aren't on the contents. Some drawings that are read along with (Walk) leave tall gaps in this column. A mail address is still in the engine's code, unseen.
+
+**And then:** "The movie is public. And the old version of the site is public. But this is such a substantial rehaul that it's a new site for all intents and purposes." Checked: the three clips and the four units' mail addresses are on neoflix.care's toolbox now. So
+both are in by default. The real footage is small and stays as light as on the site: 1.2 MB of video, only fetched when it is to be seen.

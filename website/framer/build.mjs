@@ -1,7 +1,7 @@
 /**
  * build.mjs — everything Framer needs, made out of the site's own source. One command, again whenever the site has a newer version:
  *
- *   node framer/build.mjs [--footage] [--settled]     (--settled: also the mail addresses; both only when the owner has said so)
+ *   node framer/build.mjs [--no-footage] [--no-mail]
  *
  * It copies nothing by hand and forks nothing: esbuild reads the source in website/travelling and website/wider, with these swaps, and each says so
  * loudly when the source no longer looks the way it expects:
@@ -9,7 +9,7 @@
  *   assetUrl           from an address on Framer's own servers (media.json, filled by push.mjs)
  *   Page.jsx           the pages are Framer's: opening one is going to its address (engine/leaves.jsx)
  *   Link               an ordinary link: to a page here, or for the rest to neoflix.care
- *   broll.js           without --footage no person of flesh and blood is shown, fetched or uploaded: a right the owner has to settle first
+ *   broll.js           only with --no-footage: then no person of flesh and blood is shown, fetched or uploaded
  *
  * Out, in framer/out/ (not in git):
  *   code/        the code files, as they go into the project
@@ -29,7 +29,7 @@ import { content } from './content.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, '..');
 const out = resolve(here, 'out');
-const footage = process.argv.includes('--footage');
+const footage = !process.argv.includes('--no-footage');
 rmSync(out, { recursive: true, force: true });
 for (const dir of ['code', 'media']) mkdirSync(resolve(out, dir), { recursive: true });
 
@@ -44,7 +44,7 @@ const take = (path) => {
   media[path] = { name, sha, size: statSync(file).size };
 };
 for (const name of ['phone', 'wide']) take(`videos/opening/${name}.webm`);
-for (const name of readdirSync(resolve(site, 'public/travelling/places'))) take(`travelling/places/${name}`);
+for (const name of readdirSync(resolve(site, 'public/travelling/places')).filter((it) => !it.includes('-pale'))) take(`travelling/places/${name}`);
 for (const name of ['inter-latin', 'space-grotesk-latin']) take(`fonts/${name}.woff2`);
 if (footage) {
   for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`);
@@ -129,7 +129,7 @@ for (const name of readdirSync(resolve(here, 'code'))) {
 rmSync(resolve(out, 'raw'), { recursive: true });
 
 writeFileSync(resolve(out, 'media.json'), JSON.stringify(media, null, 1));
-const pages = content({ settled: process.argv.includes('--settled') });
+const pages = content({ mail: !process.argv.includes('--no-mail') });
 writeFileSync(resolve(out, 'content.json'), JSON.stringify(pages, null, 1));
 const all = [];
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(resolve(dir, e.name)) : all.push([relative(out, resolve(dir, e.name)), statSync(resolve(dir, e.name)).size])));
