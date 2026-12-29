@@ -64,3 +64,15 @@ letters one by one. `push.mjs` with a key does the same and is still the one com
 
 **Dead end:** `api.store` doesn't hold between programs; read ids back from the tree.
 **To mend:** `push.mjs` has other fields than what stands in the project now (Shows text, Has figure, Sheet, Page slug): bring them together before it is used.
+
+## 4 · It runs in Framer (2026-12-29)
+
+The owner's yes: "Publish to framer.app". https://beloved-apartment-780989.framer.app
+
+**First time:** pages, text and interface were there; the film fell back to the map, and Framer's optimiser failed. Cause: the largest file had been written first, as a test, before the small one it asks for existed. Framer then compiles that import as `!missing/./chunk….tsx`, says nothing
+about it (no diagnostics), and everything built on it inherits it. **A file goes in after all it asks for**, as `push.mjs` does. Mended by writing it and all that depends on it again, in order.
+
+**Second time:** the optimiser says ready. Seen on the live address: the film plays; walking on works; "Read more" goes to the page and "Back to the film" to that place of the film; before and next; drawings draw; tablet not looked at, phone fits its width; no errors in the browser; no cookies. The text is in the page as the server
+sends it.
+
+**Not good yet:** the drawings one reads along with leave large gaps; the film loads some four seconds on a machine without a graphics card; Framer's analytics script (`events.framer.com`) is on; the badge goes with a paid plan (read, not seen); the search and "What there is to use" are missing from the contents.
