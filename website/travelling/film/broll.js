@@ -18,7 +18,7 @@
  *
  * The cuts are made by scripts/broll-cut.py. Look at them with scripts/film-strip.mjs (every picture) and
  * scripts/footage-look.mjs (on the page). A clip is fetched some seconds before it is to be seen; if it isn't there in time it is
- * left out that visit. Who wants less motion or has a slow line gets its one picture, as a photograph.
+ * left out that visit. For who wants less motion or has a slow line the film stands still; where that is during a shot, it is its one picture.
  */
 import * as THREE from 'three';
 import { clamp } from './kit.js';

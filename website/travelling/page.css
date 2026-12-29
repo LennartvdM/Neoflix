@@ -69,7 +69,9 @@
 @media (max-height: 500px) { .trv-pg.beside .trv-pg__band em { display: none; } } /* (a phone on its side: there it would lie over the film) */
 .trv-pg.beside .trv-pg__marks { left: 23px; right: 0; bottom: 18px; }
 .trv-pg.beside .trv-pg__marks button { width: 10.5px; }
-.trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; clip-path: inset(-100vh 0 0 0); border-radius: 20px 20px 0 0; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); }
+.trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; clip-path: inset(-100vh 0 0 0); border-radius: 20px 20px 0 0; }
+/* The paper itself, under all that is on it: it is laid by itself (into.js). (A little longer than it has to be: it goes a hair past its place.) */
+.trv-pg__ground { position: absolute; inset: 0 0 -12px; border-radius: inherit; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); pointer-events: none; }
 
 .trv-pg.beside .trv-pg__sheet-of-paper { border-radius: 0 20px 20px 0; }
 
@@ -322,7 +324,7 @@
 .trv-pg__on a { display: block; padding: 18px 22px 20px; border-radius: 18px; background: #fff; color: var(--brand); font: 500 clamp(18px, 2.4cqi, 21px)/1.25 var(--display); text-decoration: none; }
 .trv-pg__on a.next { position: relative; transition: background-color 0.22s, color 0.22s, transform 0.42s cubic-bezier(0.3, 1.7, 0.5, 1), box-shadow 0.3s; }
 /* At the end of the page it lights up, and says what one more scroll does (Page.jsx, `onward`). */
-.trv-pg__on a.next::after { content: 'Scroll on'; position: absolute; right: 20px; bottom: 16px; padding: 4px 12px 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); font: 500 13px/1.4 var(--text); opacity: 0; transform: translateY(-7px); transition: opacity 0.2s, transform 0.36s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.trv-pg__on a.next::after { content: 'Scroll on'; position: absolute; right: 12px; top: 10px; padding: 3px 12px 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); font: 500 13px/1.4 var(--text); opacity: 0; transform: translateY(7px); transition: opacity 0.2s, transform 0.36s cubic-bezier(0.3, 1.7, 0.5, 1); }
 .trv-pg__on a.next.ready { background: var(--brand); color: #fff; transform: translateY(-4px); box-shadow: 0 14px 30px rgba(49, 46, 129, 0.22); }
 .trv-pg__on a.next.ready::after { opacity: 1; transform: none; }
 @media (pointer: coarse) { .trv-pg__on a.next::after { content: 'Swipe on'; } }
@@ -333,7 +335,7 @@
 .trv-pg__on a.seen { display: grid; grid-template-columns: clamp(76px, 13cqi, 150px) minmax(0, 1fr); column-gap: clamp(14px, 2cqi, 20px); align-content: center; padding: 12px 20px 12px 12px; }
 .trv-pg__on a.seen .trv-pic { grid-row: 1 / span 2; align-self: center; width: 100%; height: auto; border-radius: 10px; background: #dfe8f6; }
 .trv-pg__on a.seen span { align-self: end; }
-.trv-pg__on a.next.seen { padding-bottom: 46px; } /* (room for “Scroll on”: a title may be long) */
+.trv-pg__on a.next.ready i { visibility: hidden; } /* (“Scroll on” comes there: so the card needs no room for it, and lies as high as the one beside it) */
 .trv-pg__on span { display: block; margin-bottom: 2px; font: 14px/1.6 var(--text); opacity: 0.85; text-wrap: wrap; } .trv-pg__on span i { font-style: normal; }
 @container leaf (max-width: 760px) { .trv-pg__on span i { display: none; } } /* (no room for where it is as well: the title is enough) */
 
@@ -567,6 +569,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__sheet-of-paper { transition: none; }
 }
 @media print {
+  .trv-pg__ground { display: none; }
   .trv.reads { position: static; overflow: visible; background: #fff; display: block; padding: 0; }
   .trv.reads .trv-fit { display: none; }
   .trv-pg, .trv-pg__leaves, .trv-pg__leaf, .trv-pg__scroll { position: static; display: block; width: 100%; height: auto; overflow: visible; animation: none; }
@@ -625,6 +628,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 
 /* High contrast (Windows): the machine takes the paper and the edges away, and then the film lay behind the words and a button was only a word. */
 @media (forced-colors: active) {
+  .trv-pg__ground { background: Canvas; }
   .trv-pg__sheet-of-paper { background: Canvas; border-right: 1px solid CanvasText; }
   .trv-pg :is(.trv-pg__film, .trv-pg__drops > button, .trv-pg__here a, .trv-pg__all) { border: 2px solid ButtonText; }
   .trv-pg__leaf, .trv-pg__scroll { mask-image: none; -webkit-mask-image: none; }

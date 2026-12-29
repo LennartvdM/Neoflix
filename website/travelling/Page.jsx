@@ -41,7 +41,7 @@ import { Crosses, Stop, Strand, Threads } from './Thread.jsx';
 import { ABOUT, threadOf, through } from './threads.js';
 import { WHEEL, gait, stepper } from './gesture.js';
 import './layout.css';
-import { assembles, clears, lifted } from './into.js';
+import { assembles, clears, lifted, topOf } from './into.js';
 import Picture from './Picture.jsx';
 import { forward } from './forward.js';
 import { dawns, sections } from './sections.js';
@@ -781,7 +781,7 @@ function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread
     const named = '.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"])';
     const places = (which) => {
       const top = el.getBoundingClientRect().top - el.scrollTop + airIn(el);
-      const at = (part) => [part, part.getBoundingClientRect().top - top];
+      const at = (part) => [part, topOf(part) - top];
       const all = [...el.querySelectorAll(which)].map(at);
       const aside = el.querySelector('.trv-pg__read > .trv-pg__aside'); // (beside the answer, or at the end where there is no room for that)
       if (aside && all.length && at(aside)[1] > all.at(-1)[1]) all.push(at(aside));
@@ -801,22 +801,22 @@ function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread
     const top = el.getBoundingClientRect().top;
     if (el.scrollTop > 24) does.onTucks(true); // (on a phone: the paper goes over the film, and back at the very top it comes down again)
     else if (el.scrollTop <= 0) does.onTucks(false);
-    does.onPast(!!row && row.getBoundingClientRect().bottom < top);
+    does.onPast(!!row && topOf(row) + row.offsetHeight < top);
     // The page's name is about to be gone: then it is in the film's place (`Band`), so that one never loses it.
     const name = el.querySelector('h1');
-    if (name) does.onNamed(name.getBoundingClientRect().bottom < top + NAME_GOES ? slug : null);
+    if (name) does.onNamed(topOf(name) + name.offsetHeight < top + NAME_GOES ? slug : null);
     // Which section one is reading: the one somebody was brought to, until they scroll; else the last that has come up to where one reads.
     if (isContents) return;
     // (A quote or a drawing between two of them has no name: it goes with what is above it. Near the end of the page that line goes down as far as the last one needs, or it would never have its turn.)
     const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"])')];
     const rest = el.scrollHeight - el.clientHeight - el.scrollTop;
-    const [reads, foot] = [el.clientHeight * READS, parts.length ? parts.at(-1).getBoundingClientRect().top - top - rest + 40 : 0]; // (`foot`: where the last one stands at the very end)
+    const [reads, foot] = [el.clientHeight * READS, parts.length ? topOf(parts.at(-1)) - top - rest + 40 : 0]; // (`foot`: where the last one stands at the very end)
     const line = top + reads + Math.max(0, foot - reads) * Math.max(0, 1 - rest / (el.clientHeight - reads));
-    const at = settles.current?.to && settles.current.below === undefined ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < line).pop();
+    const at = settles.current?.to && settles.current.below === undefined ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => topOf(part) < line).pop();
     const sheet = at?.querySelector('[id^="sheet-"]')?.id.slice(6);
     const nr = sheet ? MORE[slug].length - 1 : Number(at?.querySelector('[id^="part-"]')?.id.slice(5) ?? NaN); // (a sheet: what stands beside it is still about the last part)
-    const near = parts.filter((part) => part.getBoundingClientRect().top < top + 80).pop();
-    kept.at[slug] = near ? { id: near.querySelector('[id^="part-"], [id^="sheet-"]').id, below: near.getBoundingClientRect().top - top } : { top: el.scrollTop };
+    const near = parts.filter((part) => topOf(part) < top + 80).pop();
+    kept.at[slug] = near ? { id: near.querySelector('[id^="part-"], [id^="sheet-"]').id, below: topOf(near) - top } : { top: el.scrollTop };
     const said = Number.isNaN(nr) ? null : MORE[slug].slice(0, nr + 1).map((part) => part.name).filter(Boolean).pop(); // (what has no name belongs to what is above it)
     does.onReads(said ?? null, sheet ? SHEETS[sheet].title : null);
   };
@@ -1120,6 +1120,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
         {foot ? <div className="trv-col"><Column slug={slug} part={part} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} /></div> : null}
       </Band> : null}
       <div className="trv-pg__sheet-of-paper" ref={paperRef}>
+        <div className="trv-pg__ground" />
         <nav className="trv-pg__crumb" aria-label="Where you are">
           <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}>{isContents ? 'Neoflix' : 'Contents'}</a>
           {/* Beside the column: what the page is about, and all there is on that. Without one: where it is in the story. */}
