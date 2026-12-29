@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 130 · What stands beside a section without a subject
+
+The story's 413 merged: fifteen of our sections lie on no thread, and beside those now stands what says the most like it. All fifteen read beside their section. Ten are good or at least at home there. Five have a neighbour with the same words and
+another subject ("How much sedation is needed" with the hours in Leiden). For those I know better places by hand: sent to the story's session.
+
+- **Lesson:** likeness of words finds a neighbour, not always a reason.
+
 ### 129 · Two drawings beside their text
 
 The illustration session's round 106 merged and held against the text. *Side by side*: the new marks say what the table says, row by row. *Who you need*: beside their own words, except in a window of 1160, where the section is a little
