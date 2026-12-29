@@ -9,13 +9,14 @@ import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import { PLACES } from '../wider/content/places.js';
 import { elsewhere } from './near.js';
 import { THREADS } from './threads.js';
+import Picture from './Picture.jsx';
 import { Stop } from './Thread.jsx';
 
 /** One way on: what it says there, and on which page. `still`: with the picture of that place. */
 function Way({ stop, still, is, onGo, pictureOf }) {
   return (
     <Stop stop={stop} onGo={onGo} className={is ? 'is' : undefined} aria-current={is ? 'location' : undefined}>
-      {still ? <img src={pictureOf(stop.page)} alt="" width="640" height="412" /> : null}
+      {still ? <Picture src={pictureOf(stop.page)} lazy={false} /> : null}
       <b>{stop.says}</b>
       <span>{PLACES[stop.page].title}</span>
     </Stop>

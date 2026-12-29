@@ -86,10 +86,10 @@ export function drawn(renderer) {
         return vec2(e,any(greaterThan(abs(b),vec4(lim)))?1.:0.);
       }
       float lined(vec2 o){ float a=texture2D(map,vU+o*px).a; return a>.95?smoothstep(${LINED.toFixed(4)}*sure,${(LINED * 0.96).toFixed(4)},1.-a):0.; }
-      // What is on film is the only warm thing there is: beside a text one reads, only that is washed. (The owner, 2026-12-29: "Not the film. But definitely the warm footage.")
+      // What is on film is the only warm thing there is: beside a text one reads, only that is washed. (The owner, 2026-12-29: "Not the film. But definitely the warm footage", and then: "extra muting as it's already a spot colour that only works if it's the focus of the story". The small pictures do the same: Picture.jsx.)
       vec3 calms(vec3 c,float a){
-        float warm=smoothstep(.0,.14,c.r-c.b)*calm;
-        return mix(c,mix(mix(dot(c,vec3(.3,.59,.11))*vec3(.98,.96,1.07),c,.45),vec3(.89,.9,.95)*a,.5),warm);
+        float warm=clamp((c.r-c.b)*9.,0.,1.)*calm;
+        return mix(c,dot(c,vec3(.3,.59,.11))*vec3(.40,.43,.53)+c*.06+vec3(.445,.45,.475)*a,warm);
       }
       void main(){
         vec4 c=texture2D(map,vU);

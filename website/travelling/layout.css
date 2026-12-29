@@ -113,7 +113,7 @@
 .trv-pg__strand li { flex: 0 0 clamp(168px, 21cqi, 216px); margin: 0; }
 .trv-pg__strand li a { display: block; height: 100%; padding: 0 0 13px; border-radius: 14px; overflow: hidden; background: #fff; font: 500 15px/1.3 var(--text); color: var(--ink); text-decoration: none; transition: translate 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.2s; }
 .trv-pg__strand li a > span { padding: 10px 14px 2px; } .trv-pg__strand li b { display: block; padding: 0 14px; font: inherit; }
-.trv-pg__strand li img { display: block; width: 100%; height: 88px; object-fit: cover; object-position: 50% 62%; background: #dde6f7; }
+.trv-pg__strand li .trv-pic { display: block; width: 100%; height: 88px; object-fit: cover; object-position: 50% 62%; background: #dde6f7; }
 .trv-pg__strand li:not(.is) a { opacity: 0.78; }
 .trv-pg__strand li a:hover { opacity: 1; translate: 0 -3px; box-shadow: 0 10px 26px rgba(40, 50, 130, 0.12); }
 .trv-pg__strand li.is a { box-shadow: 0 0 0 2.5px var(--accent), 0 10px 26px rgba(40, 50, 130, 0.12); }

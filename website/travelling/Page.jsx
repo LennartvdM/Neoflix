@@ -36,6 +36,7 @@ import { Crosses, Stop, Strand, Threads } from './Thread.jsx';
 import { ABOUT, threadOf, through } from './threads.js';
 import { WHEEL, stepper } from './gesture.js';
 import './layout.css';
+import Picture, { Cools } from './Picture.jsx';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
@@ -409,7 +410,7 @@ const pictureOf = (slug) => {
   const home = homeOf(slug);
   return media(`travelling/places/${home.q != null ? QUESTIONS[home.q].slug : STORY[home.s].id}.webp`);
 };
-const Seen = ({ slug }) => <img src={pictureOf(slug)} alt="" loading="lazy" width="640" height="412" />;
+const Seen = ({ slug }) => <Picture src={pictureOf(slug)} />;
 
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
@@ -604,7 +605,7 @@ function Contents({ does, side, thread }) {
           <li key={s} id={`place-${STORY[s].id}`} className={[pages.length > 4 && 'many', quiet(...pages) && 'quiet'].filter(Boolean).join(' ') || undefined}>
             <button type="button" className="trv-pg__beat" onClick={() => does.onShut({ s })} title="To this place in the film">
               {/* The place as the film shows it (scripts/travelling-stills.mjs): the contents is the story, in pictures. */}
-              <img src={media(`travelling/places/${STORY[s].id}.webp`)} alt="" loading="lazy" width="640" height="412" />
+              <Picture src={media(`travelling/places/${STORY[s].id}.webp`)} />
               <span>{STORY[s].tag}</span>
               <strong>{STORY[s].h}</strong>
             </button>
@@ -855,7 +856,7 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
       if (event.pointerType === 'touch') return;
       if (event.target.closest('.trv-col')) doesRef.current.onLean(null);
       else doesRef.current.onLean(event.clientX, event.clientY);
-      if (besideRef.current) doesRef.current.onCalm(event.target.closest('.trv-pg__back, .trv-leads') ? 0 : 0.5);
+      if (besideRef.current) doesRef.current.onCalm(event.target.closest('.trv-pg__back, .trv-leads') ? 0 : 0.85);
     };
     const onOut = () => {
       doesRef.current.onLean(null);
@@ -870,7 +871,7 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
   }, []);
   return (
     <div ref={ref} className={`trv-pg__band${walked ? ' walked' : ''}`}>
-      <button type="button" className="trv-pg__back" onClick={() => does.onShut()} aria-label="Back to the film" tabIndex={side ? -1 : undefined}>{still ? <img src={still} alt="" /> : null}</button>
+      <button type="button" className="trv-pg__back" onClick={() => does.onShut()} aria-label="Back to the film" tabIndex={side ? -1 : undefined}>{still ? <Picture src={still} lazy={false} /> : null}</button>
       {says ? <span key={says.h} className={`trv-pg__said${over ? ' over' : ''}${names ? ' ducks' : ''}`} aria-hidden={names || undefined}><i>{says.tag}</i><b>{says.h}</b></span> : null}
       <span className={`trv-pg__said name${names ? '' : ' waits'}`} aria-hidden="true"><i>{last.current.tag}</i><b>{last.current.h}</b></span>
       {side ? <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>Back to the film</button> : null}
@@ -985,6 +986,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
     <div className={`trv-pg${side ? ' beside' : ''}${foot ? ' column' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
+      <Cools />
       {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} leads={leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && !isContents ? pictureOf(slug) : null}>
         {foot ? <div className="trv-col"><Column slug={slug} part={part} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} /></div> : null}
       </Band> : null}

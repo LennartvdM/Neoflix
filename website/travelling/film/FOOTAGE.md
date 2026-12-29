@@ -127,4 +127,5 @@ the table, and every skin went blue-grey in the shade. Its shaded side is warmer
 ## Beside a text (2026-12-29)
 
 The owner: "the sidebar shouldn't be louder than the text ... Not the film. But definitely the warm footage." In the column beside a page the film keeps its colours, and what is warm in it (red over blue, so whatever is on film)
-is washed: `calm` in `cel.js`, in the last pass over the whole window, never in a picture itself. 1 beside the text, a half with the pointer over the column, 0 over the film; in the story and on a phone always 0.
+is washed: `calm` in `cel.js`, in the last pass over the whole window, never in a picture itself. 1 beside the text, 0.85 with the pointer over the column, 0 over the film; in the story and on a phone always 0.
+The same day: "the 'warm' footage needs extra muting as it's already a spot colour that only works if it's the focus of the story". So washed is all but without colour now, and the small pictures of places (in the column, the contents, under a page) do the same until one points at them: `Picture.jsx`, `--warm`.

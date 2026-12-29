@@ -590,6 +590,13 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 383. Warm only where one looks (2026-12-29)
+
+The owner: "The 'warm' footage needs extra muting as it's already a spot colour that only works if it's the focus of the story."
+**Built.** Beside a text the footage is all but without colour, also with the pointer elsewhere over the column (0.85); on the film itself it comes back whole. The small pictures were faded as a whole, warm and cool alike; now each has a washed
+copy over it of what is warm in it and nothing else (`Picture.jsx`, one svg filter with the sum of `calm` in `cel.js`), and that goes when one points at it. Also in the contents and under a page: nine small brown spots under each other were
+nine times "look here". **Kept.** Left as they are: the story, the real clips, and the drawings in the text (those are the illustration session's; told).
+
 ### 381. What a page is about (2026-12-29)
 
 Over every page stood "Contents › On film", "› An idea", "› On the calendar": scenes of the film, and they stand over the film already. As a sort they say nothing, and the owner had said it: "our information is poorly categorised".

@@ -9,6 +9,7 @@ import { PLACES } from '../wider/content/places.js';
 import { ORDER, pageAddress } from './site.js';
 import { elsewhere } from './near.js';
 import { THREADS } from './threads.js';
+import Picture from './Picture.jsx';
 
 /** A way to a stop: an ordinary address too, for a new tab. */
 export function Stop({ stop, onGo, children, ...rest }) {
@@ -74,7 +75,7 @@ export function Strand({ thread, n, came, pictureOf, onGo, onLeave }) {
         {thread.stops.map((stop, k) => (
           <li key={stop.page + stop.part} className={k === n ? 'is' : undefined}>
             <Stop stop={stop} onGo={() => onGo(thread, k, n == null ? 1 : Math.sign(k - n))} aria-current={k === n ? 'location' : undefined}>
-              <img src={pictureOf(stop.page)} alt="" loading="lazy" width="640" height="412" />
+              <Picture src={pictureOf(stop.page)} />
               <span>{PLACES[stop.page].title}</span>
               <b>{stop.says}</b>
             </Stop>
