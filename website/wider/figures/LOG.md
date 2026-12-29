@@ -12,8 +12,6 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 - Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). All seven have been read from top to bottom once (round 28). What is left: the walks themselves at a reader's pace, and the first screen of each page.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
-- Seen on 2026-12-29, not done yet: *What there is to decide* (to-decide, `desk.jsx`) has everything on one desk over seven rows that no longer line up with it, as *Who you need* had (round 106).
-
 ## For the owner
 
 ## Together
@@ -56,6 +54,11 @@ one behind a colleague could come out at "some nurses suggested that a nurse cou
 the pages get longer; that was the reason for the folding, and it no longer counts for more than the reading.
 
 ## Rounds
+
+### 109 · Found back beside the words (2026-12-29)
+
+- **What there is to decide** (`desk.jsx`): six things on one desk, and six rows under it that don't line up with them. Unlike the floor of *Who you need*, the desk is a picture that says something as a whole: whoever
+  sits behind it can only just look over it. So it stays, and each thing stands once more, small, beside its own row, at every width.
 
 ### 108 · Two ways, beside each other (2026-12-29)
 
