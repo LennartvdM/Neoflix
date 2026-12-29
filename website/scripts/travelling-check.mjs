@@ -10,7 +10,7 @@ import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { phoneFaults } from '../travelling/phone-pages.js';
 import { ORDER, PARTS, pageUnder } from '../travelling/site.js';
-import { ABOUT, THREADS } from '../travelling/threads.js';
+import { ABOUT, BESIDE, THREADS, through } from '../travelling/threads.js';
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
 import { ARRANGED, arrange, roomFor } from '../travelling/captions.js';
 import { toldOf } from '../travelling/told.js';
@@ -214,6 +214,11 @@ for (const [id, part] of Object.entries(PARTS)) {
   const page = pageUnder({ s: STORY.findIndex((beat) => beat.id === id) });
   if (!(MORE[page] || []).some((x) => x.name === part)) problems.push(`site.js, PARTS: there is no “${part}” under ${id}, on ${page}`);
 }
+BESIDE.forEach(([page, part, all]) => {
+  if (!MORE[page]?.some((x) => x.name === part)) problems.push(`threads.js, BESIDE: ${page} has no section ${part}`);
+  else if (through(page, part).length) problems.push(`threads.js, BESIDE: ${page}, ${part} lies on a thread itself by now`);
+  all.forEach(([id, to, name]) => { if (!THREADS.find((x) => x.id === id)?.stops.some((stop) => stop.page === to && stop.part === name)) problems.push(`threads.js, BESIDE: ${id} doesn't come by ${to}, ${name}`); });
+});
 // What runs through the pages (threads.js): every stop is a section that is there, in the order of the site.
 for (const { id, stops } of THREADS) {
   const at = stops.map(({ page, part }) => ORDER.indexOf(page) * 100 + (MORE[page] || []).findIndex((x) => x.name === part));

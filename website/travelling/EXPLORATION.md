@@ -607,6 +607,7 @@ Leiden learned about comfort from Vienna, "Three more questions, and why" to wha
 
 - Tried first: a hospital only where the section names it, and the subjects in the order of their likeness. That kept the wrong place away and brought nothing better: a subject may fit while the stop it offers doesn't.
   So the places are chosen, and the thread is only the heading over them. Words alone are a coarse measure (below 0.09 it is noise); a thread given by hand still goes before it.
+- The wider site's session read all fifteen: ten right, five with the same words about something else. Those five are given by hand now (`BESIDE` in `threads.js`; the build checks that they exist).
 
 ### 412. Without the film the column stays (2026-12-29)
 
