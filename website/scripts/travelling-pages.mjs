@@ -325,6 +325,9 @@ const onPaper = async () => {
     if (got.wide) faults.push(`paper: ${slug}: ${got.wide} table(s) wider than the sheet`);
     if (!got.from || !got.from.includes(`/questions/${slug}`)) faults.push(`paper: ${slug}: the sheet doesn't say where it is from`);
     if (got.bar) faults.push(`paper: ${slug}: the bar prints`);
+    // A text never stands in a strip on paper, as it did beside a scene that isn't printed but whose column was.
+    const strips = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__part')].filter((part) => { const text = part.querySelector('.trv-pg__history, .trv-pg__steps, .nfg-beside > section, .trv-pg__said-there, .nfg-beside > *:not(.nfg)'); const w = text?.getBoundingClientRect().width; return w && w < 300; }).map((part) => part.querySelector('h2')?.textContent || part.textContent.slice(0, 30)));
+    if (strips.length) faults.push(`paper: ${slug}: a strip of text in ${strips.join(', ')}`);
     // A scrollytell has on paper, at every stop, its picture beside the text (Walk.jsx, `paper`): it once printed as a strip of text without any, and an empty sheet after it.
     const tells = await page.evaluate(() => {
       window.dispatchEvent(new Event('beforeprint'));

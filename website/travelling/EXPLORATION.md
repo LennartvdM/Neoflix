@@ -579,6 +579,13 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 374. A strip of text on paper (2026-12-29)
+
+With 372 a text beside a scene came out of the printer in a strip: the scene isn't printed, and its column still was. The illustration session saw it by printing; our check on paper said all was well. It is
+one column on paper now, and the check fails on a text narrower than 300 px there (tried without the repair: it says so).
+
+**Kept.** What it taught: hiding a thing doesn't hide its column. And a new check first has to fail once.
+
 ### 373. What else drops out in a narrower window (2026-12-29)
 
 After 372 every page was laid at 1440 and then at 836, and everything that was there first and not after was listed. Nearly all of it is a table's heading that comes back in every row. One was a loss: in

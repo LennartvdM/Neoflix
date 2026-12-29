@@ -102,6 +102,7 @@
 .trv-pg__marks.along button.lit::before { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 10px; rotate: none; background: var(--accent); }
 .trv-pg__marks.along button.is::before { width: 6px; height: 20px; margin: -10px 0 0 -3px; background: var(--brand); }
 @media print { .trv-pg__crosses, .trv-pg__threads, .trv-pg__strand { display: none; } }
+@media print { .trv-pg__part > .nfg-beside { display: block; } } /* (the scene isn't printed, so there is no column for it either) */
 
 /* Where one is: as much of it as there is room for. The page itself stays last, and gets shorter before anything lies over it. */
 .trv-pg__sheet-of-paper { container: paper / inline-size; }
