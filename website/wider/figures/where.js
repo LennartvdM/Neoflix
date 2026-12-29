@@ -150,6 +150,7 @@ export const WHERE = {
     'The hours in Leiden': { figure: 'takes', how: 'instead', words: 'All of it in a table', high: 3300, holds: ['Seventeen times half an hour is {together: eight and a half hours}', '2 to 3 hours for each session, with the first look included', 'Half an hour, with seventeen people on average'] },
   },
   'what-is-recorded': {
+    'What you can’t tell from the picture': beside('unseen'),
     'What the units use': {
       figure: 'uses', how: 'instead', words: 'With what exactly, unit by unit', high: 430,
       holds: ['A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Fixed cameras, among them a GoPro, and glasses', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'for the whole room and with the monitor in the picture as well', 'the staff by their voices; of them you see hands and arms'],
@@ -164,6 +165,9 @@ export const WHERE = {
 
 /** At the foot of each unit's card, under one of the eight questions (glances.jsx). */
 export const GLANCE = { figure: 'glance', high: 96 };
+
+/** At the head of each list under What there is to use, on the contents (moments.jsx); its part is the list, { name }. */
+export const MOMENT = { figure: 'moment', high: 104 };
 
 /** A small mark at the head of a sheet's part (marks.jsx): how many parts of it have one. They float beside the lines, so a sheet stays one sheet of paper. */
 export const MARKED = { overview: 4, proposal: 5, chair: 4, 'first-look': 4, parents: 3, agreement: 2, team: 3, points: 3, leiden: 9, vienna: 9, philadelphia: 9, melbourne: 9 };
