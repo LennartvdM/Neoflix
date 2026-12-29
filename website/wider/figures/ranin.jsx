@@ -27,8 +27,8 @@ const Forgot = () => (
 const Where = () => (
   <>
     <Person x={56} y={124} k={1.24} as="nurse" look={0.85} hands={[[-22.4, -18.7], [28, -34]]} />
-    <g transform="translate(172 54) rotate(7)"><rect x="-31" y="-20" width="62" height="40" rx="6" fill="#e4ebfb" stroke={LINE} strokeWidth="1.6" /><svg x="-30" y="-19" width="60" height="38" viewBox="-60 -36 118 74" preserveAspectRatio="xMidYMid slice"><Recorded who={false} line={false} /></svg></g>
-    <Stroke d="M122 46 h12 M116 56 h16 M121 66 h11" w={2.6} c="#b9c8e4" />
+    <g transform="translate(163 54) rotate(7)"><rect x="-31" y="-20" width="62" height="40" rx="6" fill="#e4ebfb" stroke={LINE} strokeWidth="1.6" /><svg x="-30" y="-19" width="60" height="38" viewBox="-60 -36 118 74" preserveAspectRatio="xMidYMid slice"><Recorded who={false} line={false} /></svg></g>
+    <Stroke d="M112 46 h12 M106 56 h16 M111 66 h11" w={2.6} c="#b9c8e4" />
   </>
 );
 /** Looking in first, from the door. */

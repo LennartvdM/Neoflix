@@ -46,6 +46,9 @@ const Three = () => (
 );
 const THEM = { 'A few people who go first': [90, First], 'Somebody to chair': [262, Chair], 'A small group behind it': [428, Group], Management: [598, Management], 'Legal, privacy and IT': [744, Three] };
 
+/** On a phone everybody stands over their own words. */
+const Own = ({ children: it }) => { if (!it) return null; const It = it[1]; return <svg className="own" viewBox="-92 -156 184 166" aria-hidden="true"><It /></svg>; };
+
 export function Need({ part, line }) {
   const [lit, setLit] = useState(null);
   const at = (who) => ({ onPointerEnter: () => setLit(who), onPointerLeave: () => setLit(null) });
@@ -56,7 +59,7 @@ export function Need({ part, line }) {
         {part.rows.map(([who]) => { const it = THEM[who]; if (!it) return null; const [x, It] = it; return <g key={who} transform={`translate(${x} ${FLOOR})`}><g className={`thing${lit === who ? ' lit' : ''}`} {...at(who)}><rect x="-76" y="-150" width="152" height="156" fill="transparent" /><It /></g></g>; })}
       </svg>
       <dl>
-        {part.rows.map(([who, what, leiden]) => <div key={who} className={lit === who ? 'lit' : undefined} {...at(who)}><dt>{who}</dt><dd>{line(what)}</dd><dd className="more"><b>{part.heads[2]}</b> {line(leiden)}</dd></div>)}
+        {part.rows.map(([who, what, leiden]) => <div key={who} className={lit === who ? 'lit' : undefined} {...at(who)}><Own>{THEM[who]}</Own><dt>{who}</dt><dd>{line(what)}</dd><dd className="more"><b>{part.heads[2]}</b> {line(leiden)}</dd></div>)}
       </dl>
     </div>
   );
