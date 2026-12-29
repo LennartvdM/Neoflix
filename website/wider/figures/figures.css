@@ -210,6 +210,7 @@
 /* At the head of a sheet's part: beside its lines. */
 .nfg-mark { float: right; width: 76px; margin: -2px 0 4px 12px; }
 .nfg-mark svg { width: 76px; height: 42px; }
+.nfg-mark:has(~ dl) { margin: -15px 0 -60px 12px; } /* (beside a form it takes no room: its first line would be shorter than the others, and the columns wouldn't stand under each other) */
 
 /* Six fields. */
 

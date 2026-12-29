@@ -290,7 +290,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'table', name: 'Who you need',
       heads: ['', 'What for', 'In Leiden'],
       rows: [
-        ['A few people who go first', 'To be recorded, and to explain it to the others. It helps if colleagues trust them, and if they aren’t all from one profession.', 'Five people, whom the toolbox introduces by name'],
+        ['A few people who go first', 'To be recorded, and to explain it to the others. It helps if colleagues trust them, and if they aren’t all from one profession.', 'Five people, whom the old toolbox introduces by name'],
         ['Somebody to chair', 'To prepare a session and to lead it. The whole unit has to be able to trust them.', 'Five trained chairs, doctors and nurses, who take turns'],
         ['A small group behind it', 'To look at how the sessions are going, and change what doesn’t work.', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety, who met every two weeks'],
         ['Management', 'To give permission, and to tell the staff about it themselves.', 'Not described'],
@@ -525,7 +525,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'On your own ward',
-      text: 'You don’t need 120 points. After a session, take one that somebody would like to do something about, and write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again.\n\nThat last one is easily forgotten, and it’s how Leiden found out about the gloves. The advice is ours.',
+      text: 'You don’t need 120 points. After a session, take one that somebody would like to do something about, and write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again. There’s [a form for it](/sheets/points).\n\nThat last one is easily forgotten, and it’s how Leiden found out about the gloves. The advice is ours.',
       from: ['Paper 3'],
     },
   ],

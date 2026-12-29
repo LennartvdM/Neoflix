@@ -23,6 +23,7 @@ const Screen = ({ x, y = 23, children, off }) => <g transform={`translate(${x} $
 /** The same with a recording on it, in its colours (travelling/film/FOOTAGE.md); `play`: it can be played. */
 const Film = ({ x, y = 25, who = false, play }) => <g transform={`translate(${x} ${y})`}><svg x="-26" y="-17" width="52" height="34" viewBox="-68 -44 136 88"><Recorded who={who} /></svg><rect x="-26" y="-17" width="52" height="34" rx="5" fill="none" stroke={L} strokeWidth="1.7" />{play ? <><circle r="10" fill="#fff" opacity="0.92" /><path d="M-3 -5.4 L6 0 L-3 5.4 Z" fill={BLUE} /></> : null}</g>;
 
+const Letter = ({ x, y = 24, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-21" y="-14" width="42" height="28" rx="4" fill="#fff" stroke={L} strokeWidth="1.8" /><path d="M-20 -11 L0 4 L20 -11" {...line} stroke={BLUE} strokeWidth="2.4" /></g>;
 /** How each of the four does it (content/units.js): the same nine parts on every sheet, so the same nine marks, and two sheets side by side can be compared at a glance. A mark names the subject and not the
  * answer, since that differs: whether parents can see a recording is a question here, and what everybody has is a camera and sound. */
 const UNIT = [
@@ -34,10 +35,21 @@ const UNIT = [
   <><Film x={42} y={18} who /><Heads x={20} y={38} of={['doctor', 'nurse', 'doctor']} gap={22} /></>,
   <><Laptop x={26} /><Lock x={68} /></>,
   <><Ask x={22} says="yes" /><Ask x={60} says="told" /></>,
-  <><rect x="38" y="10" width="42" height="28" rx="4" fill="#fff" stroke={L} strokeWidth="1.8" /><path d="M39 13 L59 28 L79 13" {...line} stroke={BLUE} strokeWidth="2.4" /></>,
+  <Letter x={59} />,
 ];
 /** The sheets, part by part: 84 by 46. */
 export const MARKS = {
+  // What you can tell the team, and what came out of a session (content/own-sheets.js).
+  team: [
+    <><Letter x={18} k={0.8} /><Heads of={['doctor', 'nurse']} x={50} y={27} gap={22} /></>,
+    <><Head x={13} y={27} k={0.46} as="nurse" look={0.7} /><Ask x={41} y={20} says="told" /><Head x={70} y={27} k={0.46} as="doctor" look={-0.7} /></>,
+    <><Heads of={['doctor', 'nurse']} x={13} y={27} gap={22} /><Ask x={67} y={20} /></>,
+  ],
+  points: [
+    <><Film x={28} who /><Paper x={67} y={23} /></>,
+    <><Paper x={20} tick /><path d="M74 25 a13 13 0 1 1 -5 -10 m0 -7 v8 h-8" {...line} stroke={BLUE} strokeWidth="2.4" /></>,
+    <><path d="M16 23 C40 23 40 6 66 6 M16 23 C40 23 44 17.5 66 17.5 M16 23 C40 23 44 29 66 29 M16 23 C40 23 40 40.5 66 40.5" {...line} stroke="#b9c8e4" strokeWidth="2.4" /><circle cx="14" cy="23" r="6.5" fill={BLUE} />{[6, 17.5, 29, 40.5].map((y) => <circle key={y} cx="70" cy={y} r="4.4" fill="#fff" stroke={TEAL} strokeWidth="2" />)}</>,
+  ],
   leiden: UNIT, vienna: UNIT, philadelphia: UNIT, melbourne: UNIT,
   // Nothing in these two but who is there: the words are for a bedside, and for signing.
   parents: [

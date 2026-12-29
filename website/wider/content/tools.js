@@ -48,6 +48,7 @@ export const TOOLS = [
   {
     name: 'Afterwards',
     of: [
+      { sheet: 'points' },
       { page: 'what-changed', part: 'How a point is followed up' },
       { page: 'to-keep-going', part: 'Once in a while, together', as: 'How are we doing? Questions for once in a while' },
       { page: 'to-keep-going', part: 'When there’s less room for it', as: 'What to do when there’s less time for it' },
