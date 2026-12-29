@@ -101,17 +101,6 @@
 .nfg-axis span:first-child { translate: 0; } .nfg-axis span:last-child { translate: -100%; }
 
 /* How it grew: three times, one after another. */
-.nfg-steps3 ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 22px; }
-.nfg-steps3 li { position: relative; padding-top: 20px; }
-.nfg-steps3 li::before { content: ''; position: absolute; left: 0; right: -22px; top: 6px; height: 3px; background: #c9d4ee; }
-.nfg-steps3 li:last-child::before { right: 0; background: linear-gradient(90deg, #c9d4ee 60%, rgba(201, 212, 238, 0)); }
-.nfg-steps3 li::after { content: ''; position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--doctor); }
-.nfg-steps3 li > b { display: block; font: 500 19px/1.3 var(--display); }
-.nfg-steps3 li > div { display: flex; align-items: flex-end; gap: 10px; margin: 8px 0; }
-.nfg-steps3 li > div > svg { width: 112px; }
-.nfg-steps3 li > div span { display: grid; grid-template-columns: repeat(2, 26px); gap: 2px; }
-.nfg-steps3 p { font-size: 15px; line-height: 1.45; }
-.nfg-steps3 small { display: block; font-size: 14px; color: var(--soft); }
 
 /* From 95 to nine. */
 .nfg-survey > svg { width: 100%; height: auto; }
@@ -289,7 +278,7 @@
 .nfg-talk > .trv-pg__small { margin-top: 20px; }
 
 @container (max-width: 560px) {
-  .nfg-ba dl > div, .nfg-long dl > div, .nfg-survey dl > div, .nfg-steps3 ol, .nfg-ba ul, .nfg-eleven { grid-template-columns: minmax(0, 1fr); }
+  .nfg-ba dl > div, .nfg-long dl > div, .nfg-survey dl > div, .nfg-ba ul, .nfg-eleven { grid-template-columns: minmax(0, 1fr); }
   .nfg-long dt { grid-row: auto; } .nfg-long .who { grid-column: 1; }
   .nfg .nfg-axis { margin-left: 0; }
   .nfg-survey > svg { display: none; }
@@ -772,6 +761,13 @@
   .nfg-budget-of :is(th, td), .nfg-budget-of thead th:last-child { width: auto; padding: 0; } .nfg-budget-of thead td { display: none; } .nfg-budget-of tbody th { grid-column: 1 / -1; margin-bottom: 3px; } .nfg-budget-of svg { height: auto; width: 100%; margin-bottom: 10px; }
 }
 @container (max-width: 430px) { .nfg-budget-of tr { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 16px; } .nfg-budget-of :is(th, td) { font-size: 15px; } }
+
+/* How it grew in Leiden (grew.jsx): each picture as wide as there is more in it, all of them as high. */
+.nfg .nfg-grew-of { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 156fr 192fr 256fr; gap: 0 30px; max-width: 980px; } .nfg .nfg-grew-of li { margin: 0; padding: 0; break-inside: avoid; } .nfg .nfg-grew-of li::before { content: none; }
+.nfg .nfg-grew-of svg { overflow: hidden; display: block; width: 100%; height: auto; border-radius: 14px; background: #edf2fc; } .nfg-grew-of b { display: block; margin-top: 13px; font: 500 19px/1.3 var(--display); color: var(--brand); }
+.nfg-grew-of p { margin: 4px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); } .nfg-grew-of small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--soft); }
+@container (max-width: 640px) { .nfg .nfg-grew-of { grid-template-columns: minmax(0, 1fr); gap: 28px; } .nfg .nfg-grew-of li { display: grid; grid-template-columns: 270px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; gap: 0 24px; } .nfg .nfg-grew-of svg { grid-row: 1 / -1; justify-self: end; } .nfg-grew-of li > :is(b, p, small) { grid-column: 2; } .nfg-grew-of b { grid-row: 2; margin: 0; } .nfg-grew-of p { grid-row: 3; } .nfg-grew-of small { grid-row: 4; } .nfg-grew-of li:nth-child(1) svg { width: 61%; } .nfg-grew-of li:nth-child(2) svg { width: 75%; } }
+@container (max-width: 480px) { .nfg .nfg-grew-of li { display: block; } .nfg .nfg-grew-of svg { justify-self: start; max-width: 300px; } .nfg-grew-of b { margin-top: 11px; } }
 
 /* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
 @media print {
