@@ -59,6 +59,8 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 - Six marks for the own-parts session's two new sheets. *Kept.* The best one is *Where each kind goes*: one point that goes to one of four. The marks show at `/sheets/…` too now.
 - Beside a form a mark made the first line shorter than the others, so the columns didn't stand under each other, on the older sheets as well. It takes no room there any more.
+- With its nine marks Melbourne's sheet went to four sides of paper when printed from its page; I had only looked at its own address. The wider site's session mended it. All thirteen sheets are one side now, printed
+  either way. *A sheet is printed in two ways: look at both.*
 - *Afterwards* (the form for after a session) has none on purpose: nothing beside a question about how it was for you.
 
 ### 98 · Nine marks for the four units' sheets (2026-12-29)
