@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 94 · Fifty-eight sessions (2026-12-29)
+
+The last dark block with nothing but a number in it (How do you keep it going?). *Kept.* A dot for every session and a small frame for every recording: one sees that it was often, and about two recordings each time,
+without that being said. Nothing ties a frame to a dot, because how many there were in one session isn't known.
+
 ### 93 · What people were hesitant about, from close by (2026-12-29)
 
 The last of my own with small people in a lot of white. *Kept.* Each of the four worries is one thing now: a nurse behind the camera, the only place it can't see; two in front of a closed door; a consultant between the
@@ -80,6 +85,7 @@ sooner after having been wrong oneself, while only reading. *Kept, to be judged 
 - **Footage is not washed any more.** Washed colours looked "like old sepia film" and like "a colour blind mode"; "the muted parts in full site palette". So a recording that isn't pointed at has the site's own colours,
   and its real ones when it is the focus. In the story's session's version: `edge` and `real` from `./filmed` (not `palette.js`), footage still in `<g className="nfg-film">`, no opacity or filter, and no sums with
   what `real()` gives. Until that is on GitHub this branch still has the washed ones: nothing to repair here, theirs replaces it.
+- A section comes up faint and is all there once it is at its place (`sections.js`, `dawns`, theirs). So a drawing needs no entrance of its own.
 - "The horizon is cool for the image but a nuisance in the text": the floor of a scrollytell thins out before the words (Walk.jsx, theirs). `.floor` in `Room` stays at y 244: it is read for where the floor is.
 
 ### 90 · A camera on the stage: made, and taken out again (2026-12-29)
