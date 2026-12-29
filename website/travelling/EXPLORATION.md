@@ -590,6 +590,12 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 402. The catch under a trackpad (2026-12-29)
+
+401 was measured with the clicks of a wheel. A trackpad sends a stream: a flick that fades, or fingers that go on pulling. A flick was fine: it glides in and stays. A slow steady pull got stuck at every section until one lifted one's fingers, since all that is
+small was taken for the end of a flick. What tells them apart is that a flick fades: still as strong 450 ms after it arrived, it is a pull, and goes on (`STILL`, sections.js). Measured: it slows down before the section, rests for half a second, and goes on at
+its own speed. (The places of the sections move by some 300 px while the drawings below come in: measure after one has scrolled through once.) The stops of a scrollytell are left as they are: there one gesture is one step.
+
 ### 401. The catch is gentler, and a section comes out of the faint (2026-12-29)
 
 The owner: "The scroll snap works but should be gentler so it doesn't bumrush the reader", and "maybe started slightly faded out so it comes into view and the reader doesn't feel gaslit about the sudden jump … so it increases to 100% while it comes into view".

@@ -16,6 +16,7 @@ import { WHEEL, busy, glides, lasts, paceOf } from './gesture.js';
 const NEAR = { on: 0.13, back: 0.04 }; // of the height of the text: from there it is taken in. (Between two sections there is a fifth of it: `--apart`.)
 const HOLDS = 140; // ms it is held once it is there
 const TAIL = 16; // px: what is left of a flick by then doesn't move it again
+const [STILL, AS] = [450, 0.6]; // but fingers that are still pulling do: after so many ms a flick has faded to a quarter, and a pull hasn't
 const FLING = 400; // ms: so much further a text goes by itself that a finger lets go of, at the speed it had
 const KEYS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
 
@@ -23,6 +24,7 @@ export function sections(root, starts) {
   if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
   const me = {};
   const pace = paceOf(root);
+  let [pull, strong] = [0, 0]; // how hard the wheel turns now, evened out; and how hard when it arrived
   let [frame, going, there, last, held] = [0, 0, -Infinity, -Infinity, false]; // `going`: which way it moves; when it arrived; when the wheel last turned; whether that gesture brought it here
   const stop = () => {
     cancelAnimationFrame(frame);
@@ -41,7 +43,7 @@ export function sections(root, starts) {
       const k = Math.min(1, Math.max(0, (now - t0) / takes));
       root.scrollTop = y + (to - y) * far(k);
       if (k < 1) frame = requestAnimationFrame(step);
-      else { there = performance.now(); stop(); }
+      else { there = performance.now(); strong = pull; stop(); }
     };
     frame = requestAnimationFrame(step);
   };
@@ -60,15 +62,18 @@ export function sections(root, starts) {
   const onWheel = (event) => {
     if (event.defaultPrevented || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     const by = event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? root.clientHeight : 1);
-    if (event.timeStamp - last > WHEEL.gap) held = false;
+    if (event.timeStamp - last > WHEEL.gap) { held = false; pull = Math.abs(by); }
     last = event.timeStamp;
+    pull += (Math.abs(by) - pull) * 0.2;
     if (others()) return void event.preventDefault();
     if (going) {
       if (Math.sign(by) === going) return void event.preventDefault();
       stop(); // (the other way after all)
       return;
     }
-    if (held && (performance.now() - there < HOLDS || Math.abs(by) < TAIL)) return void event.preventDefault();
+    const since = performance.now() - there;
+    if (held && since > STILL && pull > strong * AS) held = false;
+    if (held && (since < HOLDS || Math.abs(by) < TAIL)) return void event.preventDefault();
     const to = met(by);
     if (to === null) return;
     event.preventDefault();

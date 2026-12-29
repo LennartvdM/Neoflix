@@ -503,6 +503,17 @@ const bySections = async () => {
     if (!(by > 0 ? last.end : last.top)) faults.push(`sections: going ${way} by the wheel one doesn't get to the end`);
     if (met.size < last.many - 1) faults.push(`sections: going ${way} only ${met.size} of ${last.many} are met where they begin`); // (the last may be too near the end for that)
   }
+  // Fingers that go on pulling (a trackpad) get past it as well: it rests, and lets go.
+  const y = () => page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop);
+  let [still, from, before] = [0, await y(), await y()];
+  for (const until = Date.now() + 14000; Date.now() < until;) {
+    await page.mouse.wheel(0, 14);
+    await page.waitForTimeout(14);
+    const now = await y();
+    if (now !== before) [before, from] = [now, Date.now()];
+    else if (from > 1e6) still = Math.max(still, Date.now() - from);
+  }
+  if (before < 1200 || still > 2500) faults.push(`sections: a steady pull on a trackpad gets stuck (at ${Math.round(before)} px, ${still} ms without moving)`);
   await context.close();
 };
 await Promise.all([
