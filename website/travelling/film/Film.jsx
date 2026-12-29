@@ -371,6 +371,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       }
       if (glideRef.current) stageRef.current.look(placedRef.current());
       stageRef.current.leans(flightRef.current.lean);
+      stageRef.current.calms(flightRef.current.calm);
       stageRef.current.points(flightRef.current.point);
       if (!perf) return void stageRef.current.draw(timeRef.current);
       const between = lasted ? (now - lasted) / 1000 : 0;

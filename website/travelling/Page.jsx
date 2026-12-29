@@ -811,6 +811,13 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
   if (named) last.current = name;
   const doesRef = useRef(does);
   doesRef.current = does;
+  // In a column beside the text, what is on film goes quiet with the rest of it (column.css, `--lit`); above a text, on a phone, it doesn't.
+  const besideRef = useRef(false);
+  besideRef.current = !!children;
+  useEffect(() => {
+    doesRef.current.onCalm(besideRef.current ? 1 : 0);
+    return () => doesRef.current.onCalm(0);
+  }, [!!children]);
   useEffect(() => {
     const el = ref.current;
     const feed = stepper();
@@ -844,8 +851,16 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
       const side = Math.abs(x) > Math.abs(y);
       doesRef.current.onWalk(side ? 'round' : 'along', (side ? x : y) > 0 ? 1 : -1);
     };
-    const onMove = (event) => event.pointerType !== 'touch' && (event.target.closest('.trv-col') ? doesRef.current.onLean(null) : doesRef.current.onLean(event.clientX, event.clientY));
-    const onOut = () => doesRef.current.onLean(null);
+    const onMove = (event) => {
+      if (event.pointerType === 'touch') return;
+      if (event.target.closest('.trv-col')) doesRef.current.onLean(null);
+      else doesRef.current.onLean(event.clientX, event.clientY);
+      if (besideRef.current) doesRef.current.onCalm(event.target.closest('.trv-pg__back, .trv-leads') ? 0 : 0.5);
+    };
+    const onOut = () => {
+      doesRef.current.onLean(null);
+      doesRef.current.onCalm(besideRef.current ? 1 : 0);
+    };
     const all = [['wheel', onWheel, { passive: false }], ['touchstart', onDown, { passive: true }], ['touchmove', onSwipe, { passive: false }], ['pointermove', onMove], ['pointerleave', onOut]];
     all.forEach(([name, f, how]) => el.addEventListener(name, f, how));
     return () => {
@@ -871,7 +886,7 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
  * `slug`: the page, or `contents`. `band`: how high the film stands above it, in pixels; `side`: how wide beside it (both 0: there is no film). `said`: the words
  * of the place the film is at, for beside the picture; `is` { s, q, slug }: which that is. `way`: 1 or -1, on or back, if somebody walked here; else it is the order
  * of the pages that says so. `does`: onRead(slug, anchor), onShut(place?) back to the film (at a place, or where it is), onLeave for a
- * link to elsewhere on this site, onPlace(mark, d) to a place of the story and its text, onWalk(axis, d) a step in the story, onLean(x, y) where the pointer is over the film (null: it isn't),
+ * link to elsewhere on this site, onPlace(mark, d) to a place of the story and its text, onWalk(axis, d) a step in the story, onLean(x, y) where the pointer is over the film (null: it isn't), onCalm(k) how quiet what is on film is, 0 to 1,
  * onFollow(lead) from a thing in the picture to its part. `leads`: { scene, unit, flightRef }, once the film has
  * arrived: what there is to follow (Leads.jsx). `anchor`: the part to open at, an id or { part: its name }.
  */

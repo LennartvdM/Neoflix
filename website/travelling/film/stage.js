@@ -133,6 +133,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   renderer.localClippingEnabled = true;
   renderer.light = light; // (a phone: headcam.js)
   const cel = drawn(renderer);
+  let calmed = 0;
 
   const built = {};
   const on = (name) => {
@@ -265,6 +266,14 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     /** Where that thing is now, in pixels of the canvas: [left, top, right, foot]; or null. */
     leadBox: (name, t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.box(name, seenLast) : null),
     leadCrowd: (t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.crowd(seenLast) : []),
+    /** What is on film goes quiet, 0 to 1 (cel.js): beside a text one reads. It gets there in a third of a second or so. */
+    calms(to = 0) {
+      const now = performance.now();
+      const step = 1 - Math.exp(-Math.min(0.1, (now - (calmed || now)) / 1000) * 9);
+      calmed = now;
+      cel.calm += (to - cel.calm) * step;
+      if (Math.abs(to - cel.calm) < 0.004) cel.calm = to;
+    },
     /** It is pointed at, or has the focus: it answers (notice.js). Null: none. */
     leads(name) {
       led = name ?? null;

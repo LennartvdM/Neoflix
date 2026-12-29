@@ -71,3 +71,34 @@
 .trv-pg__drops > button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media print { .trv-col { display: none; } }
 @media (prefers-reduced-motion: reduce) { .trv-col :is(nav, section, a) { animation: none; } }
+
+/*
+ * How loud it is (the owner, 2026-12-29: "the sidebar shouldn't be louder than the text ... muted colour versions, still readable but washed").
+ * `--lit`: 0 at rest, half as soon as one is over the column, 1 for the one thing one points at. Every colour in the column is made of its own and the washed one, by `--lit`; so what is new here takes
+ * its colour as `--own` and is quiet by itself. The film keeps its colours, but for what is on film in it: that is warm, and is washed by the film itself (film/cel.js, `calm`, told by Page.jsx). A phone has the film above the text and no column: nothing of this.
+ */
+@property --lit { syntax: '<number>'; inherits: true; initial-value: 1; }
+.trv-pg.column .trv-pg__band { --lit: 0; --wash: #586089; }
+.trv-pg.column .trv-pg__band:is(:hover, :has(:focus-visible)) { --lit: 0.5; }
+.trv-pg.column .trv-pg__band :is(.trv-pg__back, .trv-pg__said, .trv-pg__film, em, .trv-pg__marks, .trv-col :is(h2, button, li, p)), .trv-col__near a { transition: --lit 0.45s; }
+.trv-pg.column .trv-pg__band :is(.trv-pg__film, .trv-pg__marks, .trv-col :is(button, li)):is(:hover, :focus-visible, :has(:focus-visible)), .trv-col__near a:is(:hover, :focus-visible),
+.trv-pg.column .trv-pg__band:has(> :is(.trv-pg__back, .trv-leads):is(:hover, :has(:hover), :focus-visible)) :is(.trv-pg__back, .trv-pg__said) { --lit: 1; transition-duration: 0.18s; }
+
+.trv-pg.column .trv-pg__band :is(.trv-pg__said, .trv-pg__said :is(i, b), em, .trv-col :is(h2, a, a b, a > span, p, button, button i)) { color: color-mix(in srgb, var(--own) calc(var(--lit) * 100%), var(--wash)); }
+.trv-pg.column .trv-pg__band :is(.trv-pg__said b, .trv-col h2) { --own: var(--brand); }
+.trv-pg.column .trv-pg__band .trv-pg__said i, .trv-col__near section > button { --own: var(--teal); }
+.trv-pg.column .trv-pg__band .trv-pg__said.over b, .trv-pg.column .trv-col button { --own: var(--accent); }
+.trv-pg.column .trv-col__near section > button:not(:hover) { --own: var(--teal); }
+.trv-pg.column .trv-col a b { --own: var(--ink); }
+.trv-pg.column .trv-col a:hover b { --own: var(--accent); }
+.trv-pg.column .trv-pg__band :is(em, .trv-col :is(p, a > span, button i)) { --own: var(--ink-mute); }
+
+.trv-pg.column .trv-pg__band > .trv-pg__film { background: color-mix(in srgb, #b9c8ea calc(var(--lit) * 100%), #d0dbf0); color: color-mix(in srgb, var(--brand) calc(var(--lit) * 100%), var(--wash)); }
+.trv-pg.column .trv-pg__band > .trv-pg__film:is(:hover, :focus-visible) { background: var(--night); color: #fff; transition: --lit 0.18s, background-color 0.18s, color 0.18s; }
+.trv-pg.column .trv-pg__marks { opacity: calc(0.5 + 0.5 * var(--lit)); }
+.trv-col img { opacity: calc(0.5 + 0.5 * var(--lit)); filter: saturate(calc(0.45 + 0.55 * var(--lit))); }
+.trv-col__near section > button::after { opacity: calc(0.5 + 0.5 * var(--lit)); }
+.trv-col__whole li::before { opacity: 0.55; }
+.trv-col__whole li::after { --dot: color-mix(in srgb, var(--accent) calc(var(--lit) * 100%), #9aa8d4); box-shadow: inset 0 0 0 2px var(--dot); }
+.trv-col__whole li:has(.is)::after { background: var(--dot); }
+.trv-col__whole a.is { background: rgba(255, 255, 255, calc(0.5 + 0.5 * var(--lit))); }

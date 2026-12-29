@@ -581,6 +581,14 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 382. The column speaks more softly than the text (2026-12-29)
+
+The owner: "the sidebar shouldn't be louder than the text so create muted colour versions, still readable but washed", half of the colour with the pointer over it and all of it for the one thing one points at. And meanwhile: "Not the film.
+But definitely the warm footage."
+**Built** with one number, `--lit` (0, 0.5, 1; `column.css`): every colour in the column is mixed from its own and one washed blue-grey, which is 4.9 to 1 on that ground. The black button is a pale one until one is on it. First the film had a
+veil as well: too much, and it is gone. The film's last pass now washes only what is warm (`calm`, `film/cel.js`), so the cartoon stays as it was and the recordings in it, on a screen or all over, go quiet.
+**Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
+
 ### 381. What a page is about (2026-12-29)
 
 Over every page stood "Contents › On film", "› An idea", "› On the calendar": scenes of the film, and they stand over the film already. As a sort they say nothing, and the owner had said it: "our information is poorly categorised".

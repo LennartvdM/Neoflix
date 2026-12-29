@@ -123,3 +123,8 @@ the table, and every skin went blue-grey in the shade. Its shaded side is warmer
 
 - **Which degree?** Built in the middle one, "warm and rich" (since round 6: browns beside calm purples, on the owner's word). Another is one number (`DEGREE` in `palette.js`).
 - **The thought at the end in colour:** assumed yes.
+
+## Beside a text (2026-12-29)
+
+The owner: "the sidebar shouldn't be louder than the text ... Not the film. But definitely the warm footage." In the column beside a page the film keeps its colours, and what is warm in it (red over blue, so whatever is on film)
+is washed: `calm` in `cel.js`, in the last pass over the whole window, never in a picture itself. 1 beside the text, a half with the pointer over the column, 0 over the film; in the story and on a phone always 0.
