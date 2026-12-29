@@ -30,12 +30,20 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 129 · Two drawings beside their text
+
+The illustration session's round 106 merged and held against the text. *Side by side*: the new marks say what the table says, row by row. *Who you need*: beside their own words, except in a window of 1160, where the section is a little
+over 760 px wide and the five still stand on one floor above the rows. Told.
+
+- **Lesson:** a limit in px is worth trying at the widest window that still has the old layout.
+
 ### 128 · Why the check on pointing failed
 
 Merged the illustration session's round 105 (words in the drawings large enough to read; the discomfort in Murray's trauma centre as two rows) and looked at it beside its text: it says the same.
 
 "Lets go of the pointer" on "We already debrief" failed now and then since the column came. It isn't the drawing and not the step forward. The check leaves the film out, so after a moment the column beside the text goes, and the text
-goes from 865 to 1185 px wide while the pointer rests on the drawing. The check has to wait for that. It is the story's script: told.
+goes from 865 to 1185 px wide while the pointer rests on the drawing. The check has to wait for that. It is the story's script: told. (Its newer version waits until the page stands still and points
+again when nothing took the pointer: three runs of three good.) The links on "We already debrief" go to their section now too, on a phone as well.
 
 - **Lesson:** a check that fails now and then is worth writing out frame by frame once.
 
