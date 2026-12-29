@@ -579,6 +579,13 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 372. The scenes beside a text, also in the owner's window (2026-12-29)
+
+Thirty-one sections have a small scene beside them, and at 836 wide none of those showed: the rule left them out under 760. The illustration session noticed. They now stand there down to a section of 520,
+smaller (28 percent, at least 168), and go along with the reading. The text beside it is about 355 wide.
+
+**Kept.** What it taught: "leave it out when there's no room" is a decision about what the owner sees, too. Look at what a rule hides in the window that counts.
+
 ### 371. Small untidy things of the column (2026-12-29)
 
 Eight pages side by side, looked at as a visitor. In the contents the last subject fell out of the column at 1160 wide; "For a head of department" had a loose "›"; the last three marks stood on a line of

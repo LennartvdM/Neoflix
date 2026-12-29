@@ -55,6 +55,11 @@
   .trv-pg__part :is(.trv-pg__history, .trv-pg__number, .trv-pg__said-there, .trv-pg__steps) { max-width: none; }
 }
 @container part (max-width: 760px) {
+  .nfg-beside { grid-template-columns: minmax(0, 1fr) minmax(168px, 28%); gap: 0 24px; }
+  .nfg-beside.left { grid-template-columns: minmax(168px, 28%) minmax(0, 1fr); }
+  .nfg-beside > .trv-pg__history { padding-inline: 20px 16px; }
+}
+@container part (max-width: 520px) {
   .nfg-beside, .nfg-beside.left { grid-template-columns: minmax(0, 1fr); }
   .nfg-beside > .nfg { display: none; }
 }

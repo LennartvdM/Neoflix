@@ -271,6 +271,7 @@ const inWindow = async (name, viewport, phone) => {
     // There is no column here: a hospital or a subject is chosen in the contents, all of it comes into sight there, and it goes along to the page one takes from it, up to its end.
     await page.goto(`${base}/questions/`);
     await page.locator('.trv-pg__threads > p button', { hasText: 'Melbourne' }).click({ timeout: 20000 }).catch(() => fault('at hand', 'no hospitals in the contents'));
+    await page.locator('.trv-pg__strand').waitFor({ timeout: 20000 }).catch(() => null); // (a busy machine takes its time)
     await page.waitForTimeout(1500);
     const strand = await page.locator('.trv-pg__strand').boundingBox({ timeout: 3000 }).catch(() => null);
     if (!strand || strand.y < 0 || strand.y + strand.height > page.viewportSize().height) fault('at hand', `what one chose in the contents stands at ${JSON.stringify(strand)}`);

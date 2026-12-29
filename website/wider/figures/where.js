@@ -33,6 +33,7 @@ export const WHERE = {
     'What people said afterwards': { figure: 'filled', how: 'instead', words: 'All of it in a table', high: 2700, holds: ['There were 297 attendances'] },
   },
   'does-it-work': {
+    'Knowing you’re recorded': beside('knowing'),
     'What we know so far': { figure: 'works', how: 'instead', words: 'In short', high: 3300, holds: ['42 births from 2012 and 2013, compared with 170 from 2016', 'from 196 to 144 seconds', 'Nineteen recordings from the first half of nine months', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'from 63 to 77 percent'] },
     'What the studies found': {
       figure: 'studies', how: 'instead', words: 'The twelve studies in full, with what to bear in mind', high: 720,
@@ -40,6 +41,7 @@ export const WHERE = {
     },
   },
   'how-to-begin': {
+    'Ask the trauma bay': { ...beside('trauma'), holds: ['Four of the eight programmes that do use it, have it elsewhere in the hospital too, in the trauma bay for instance. Of the 44 that don’t, only three do.'] },
     'If you’re the only one so far': beside('alone'),
     'Step by step': { figure: 'begins', how: 'instead', words: 'All of it in a list', high: 4200 },
     'What Leiden ran into': { figure: 'ran-into', how: 'instead', whole: true, high: 400 },
