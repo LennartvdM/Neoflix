@@ -810,6 +810,8 @@
   .nfg-desk-of dt { font-size: 19px; } .nfg-desk-of dd { margin-top: 6px; font-size: 17px; line-height: 1.6; } .nfg-desk-of .more { margin-top: 12px; }
   .nfg-budget-of tr { padding: 26px 0; }
   .nfg-compare tbody tr { padding: 34px 0 !important; } .nfg-compare tbody td { padding: 0 !important; margin-top: 18px; font-size: 16.5px; } .nfg-compare tbody td::before { display: block; } .nfg-compare tbody th { font-size: 19px !important; }
+  .nfg-ways tbody tr { padding: 30px 0 !important; } .nfg-ways tbody th { padding: 0 0 4px !important; font-size: 19px !important; } .nfg-ways tbody td { padding: 0 !important; margin-top: 16px; font-size: 16.5px; line-height: 1.55; } .nfg-ways tbody td::before { display: block; margin-bottom: 2px; }
+  :is(.nfg-ways, .nfg-compare) tbody tr:first-child { border-top: 0 !important; padding-top: 6px !important; } :is(.nfg-ways, .nfg-compare) tbody tr:last-child { padding-bottom: 8px !important; }
   .nfg-ba dl > div { padding: 24px 0; } .nfg-ba ul { gap: 28px; font-size: 16px; line-height: 1.55; } .nfg-ba section + section { margin-top: 34px; padding-top: 34px; }
 } }
 
