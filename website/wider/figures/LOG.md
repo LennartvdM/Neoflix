@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 112 · High contrast, once more (2026-12-29)
+
+A standing rule, so after a day of new figures: names, contrast, the tree a screen reader gets, and Windows' high contrast (forced colours), with today's six new or changed figures and five walks looked at.
+
+- **The walks**: since the camera of 2026-12-28 what a walk says of its floor, its soft edges and what may stick out went before what is said here for high contrast. Under the words of the family's walk lay a white
+  circle on a grey ground. Now it goes first again: the picture is a pale plate, and the words stand on the reader's own ground.
+- **Side by side**: the line between doctors and nurses, who have separate sessions in Melbourne, was gone. Back.
+- **The marker** (`.nfg-stroke`) is an outline there, as in a walk.
+- Good as it was: the table of two ways is a table with its heads, the steps are lists, and no drawing is read out twice.
+
 ### 111 · One marker (2026-12-29)
 
 The owner's highlighter (turquoise, crisp; passed on by the story's session) was in the walks already. Two figures outside a walk marked words in their own way.

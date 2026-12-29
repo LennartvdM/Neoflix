@@ -597,6 +597,8 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 The first round of the session for it, merged (`INTO-THE-TEXT.md` has the times and the reasons). What was wrong could be measured: the film took 1.6 s and began slowly, while the page came over it as one plate in 0.7 s. Now the film goes to its place in
 0.48 s, and in the room it leaves come the paper, the page's name, the answer, the film's own words, and last what helps. Back is the reverse; there was nothing there before. Looked at every 60 ms at 1185: nothing covers the people on their way. (In the
 quick strips the film seems to go pale at 640 ms: that is the photographing. `--frames` paints everything.)
+**The owner on it, the same evening:** "I don't like the fade appearances for the assembly. Fading is allowed but it can't be what carries it." So the parts have to arrive by moving, each in a way that says what it is; back to the session for a second round. The test: with
+every fade taken out it must still read.
 
 ### 419. The contents leads on as well (2026-12-29)
 
