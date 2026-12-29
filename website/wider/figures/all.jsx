@@ -1,4 +1,5 @@
 /** all.jsx — the figures themselves, in one chunk of their own (Figure.jsx asks for it). A figure gets the part it stands for, and reads its numbers there. */
+import { Again, AskFirst, Legal, Small, Tally } from './lists';
 import { Budget } from './budget';
 import { Yours } from './yours';
 import { Fields } from './elsewhere';
@@ -57,7 +58,9 @@ export default {
   acted: Acted,
   afterwards: Afterwards,
   alike: Alike,
+  again: Again,
   alone: Alone,
+  'ask-first': AskFirst,
   along: Along,
   'asked-thrice': AskedThrice,
   asks: Asks,
@@ -87,6 +90,7 @@ export default {
   later: Later,
   'less-room': LessRoom,
   knowing: Knowing,
+  legal: Legal,
   looking: Looking,
   mark: Mark,
   melbourne: Melbourne,
@@ -108,11 +112,13 @@ export default {
   sound: Sound,
   shared: Shared,
   speaks: Speaks,
+  small: Small,
   stayed: Stayed,
   stopped: Stopped,
   stopwatch: Stopwatch,
   studies: Studies,
   takes: Takes,
+  tally: Tally,
   talk: Talk,
   teach: Teach,
   'to-know': ToKnow,
