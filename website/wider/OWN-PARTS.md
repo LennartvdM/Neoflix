@@ -53,6 +53,14 @@ What a source is for: to check who says it. A reader who follows "Toolbox: makin
 What `OLD-TOOLBOX.md` left behind on purpose stays behind. Links from the film (`travelling/places.js`: `SOURCES`, `UNITS[].page`, "How to start, step by step", the aside about
 blurring) belong to the story's session: asked in the log.
 
+## Where it stands (2026-12-29, after round 8)
+
+Everything in the census that is worth having has its place. No words on the pages lead to the old site. 57 sources still do, all of them called advice, answers or studies "in the old toolbox"; 4 of the 113 parts rest on nothing else, and say whose advice or count it is.
+The heartbeats are off. What is left isn't this session's to do:
+
+- **The story's session** (asked): the Word file beside "Print this"; the film's own links to the old site (`travelling/places.js`: `UNITS[].page`, "How to start, step by step", the aside about editing); a sheet of three parts in two columns; a mail address on a sheet as a link.
+- **The owner and Veerle:** the PowerPoint, joining the network, the legal lines, whether the four addresses hold, and how long the old toolbox stays beside the new pages. If it goes, the 57 sources need another home first.
+
 ## Log
 
 Newest first.
