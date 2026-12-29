@@ -277,7 +277,7 @@
 .nfg-talk .chair dd { background: var(--brand); color: #fff; }
 .nfg-talk > .trv-pg__small { margin-top: 20px; }
 
-@container (max-width: 560px) {
+@container (max-width: 640px) {
   .nfg-ba dl > div, .nfg-long dl > div, .nfg-survey dl > div, .nfg-ba ul, .nfg-eleven { grid-template-columns: minmax(0, 1fr); }
   .nfg-long dt { grid-row: auto; } .nfg-long .who { grid-column: 1; }
   .nfg .nfg-axis { margin-left: 0; }
