@@ -109,6 +109,10 @@ The owner: don't carry along what the other sessions make, "it's going to burn a
 **Seen live** (framer.app): five parts opened at their address, at three widths, and one by way of the contents, all within 10 px of where they should be; 21 pages, home, contents and 404 without errors at 390. At 810 and 1440 the round before these changes: nothing too wide, no errors.
 
 **Open:**
-- Framer's "Edit content" button (a black pencil) is there for a visitor who isn't signed in, on framer.app. See whether it is on story.neoflix.care; if so, switch it off, or hide `#__framer-editorbar-container`.
 - In the browser most pages get the description of the whole site; what the server sends is right, so search and sharing are too.
 - Looking something up on the contents. The toolbox's clip. Safari, and a real phone.
+
+## 8 · Live on story.neoflix.care (2026-12-29)
+
+The owner added the record; it worked at once, certificate and all, without publishing again. Seen on that address, 19:31 UTC: the film plays; the contents and the pages at 1440 without errors (one of them, a-mistake, failed to connect in the browser and answers 200 when asked again); canonical, sitemap and sharing name the new address; no cookies.
+**No badge, and no "Edit content" button** there: that one is only on framer.app. It has to stay live until the winners are announced (15 February 2027), so the plan has to run until then.
