@@ -11,30 +11,31 @@ import { SHEETS } from './content/sheets.js';
 /** What people type, and what it's called here. Only words that a visitor uses and the pages don't, or not everywhere. */
 const ALSO = [
   ['film', 'video', 'recording', 'footage'], ['privacy', 'gdpr', 'confidential'], ['parent', 'family', 'families', 'mother', 'father'], ['cost', 'price', 'money', 'budget', 'cheap', 'expensive'],
-  ['gopro', 'action camera'], ['tobii', 'eye-tracking', 'glasses'], ['lawyer', 'legal', 'court'], ['error', 'mistake', 'incident', 'complication', 'blame'], ['permission', 'consent'],
+  ['gopro', 'action camera'], ['tobii', 'eye-tracking', 'glasses'], ['lawyer', 'legal', 'court'], ['error', 'mistake', 'incident', 'complication', 'blame'], ['permission', 'consent', 'sign', 'signature'],
   ['store', 'storage', 'server', 'kept', 'keep'], ['delete', 'erase'], ['sound', 'audio', 'microphone'], ['evidence', 'study', 'studies', 'proof', 'proven'], ['phone', 'smartphone', 'mobile'],
   ['facilitator', 'moderator', 'chair'], ['safe', 'safety'], ['teach', 'teaching', 'training', 'education'], ['questionnaire', 'form', 'forms', 'survey', 'evaluation'], ['surfactant', 'mist', 'lisa'], ['residents', 'fellows', 'trainees'], ['template', 'sheet', 'proposal', 'agreement'], ['overview', 'summary', 'flowchart', 'guideline', 'whole'],
-  ['colleagues', 'staff'], ['refuse', 'objection', 'object'], ['mortality', 'survival', 'outcomes'], ['monash', 'melbourne'], ['stillbirth', 'death', 'died'],
+  ['colleagues', 'staff'], ['refuse', 'objection', 'object'], ['mortality', 'survival', 'outcomes', 'lives'], ['monash', 'melbourne'], ['stillbirth', 'death', 'died', 'dies', 'die'], ['boss', 'manager', 'management', 'director', 'leadership'], ['shame', 'ashamed', 'embarrassed', 'embarrassing', 'awkward', 'uncomfortable', 'discomfort'], ['punished', 'punish', 'fired', 'disciplinary', 'blame', 'assess'], ['hierarchy', 'hierarchical', 'senior', 'authority'], ['belongs', 'owns', 'owner', 'ownership'],
 ];
 /** What a page is about, where its title and its text don't say so in the words somebody would type. */
 const ABOUT = {
-  'we-debrief': 'debriefing', 'being-recorded': 'nervous refuse filmed colleagues', 'a-mistake': 'legal court incident error complication lawyer', 'does-it-work': 'evidence effect results outcomes research',
-  'what-it-costs': 'cost price money time hours budget', 'a-session': 'meeting film example', 'two-units': 'vienna network multicentre', elsewhere: 'surgery trauma adults other another specialties departments',
-  'like-ours': 'leiden vienna philadelphia melbourne compare tanzania africa low resource', 'what-is-recorded': 'camera equipment gopro glasses phone sound microphone settings', 'the-first-look': 'preview', 'the-room': 'safe safety feedback rules nurses doctors chair psychological',
-  'the-staffs-say': 'consent staff permission refuse filmed colleagues', 'the-familys-say': 'consent parents family patients permission privacy refuse', 'kept-for': 'store storage delete keep access server usb watches video', 'the-family-sees-it': 'parents watch copy',
-  'what-changed': 'improvement protocol results tips', 'how-to-begin': 'start begin steps first barriers obstacles', 'to-decide': 'management manager head', 'to-keep-going': 'continue sustain', 'other-uses': 'teaching research education study training',
+  'we-debrief': 'debriefing', 'being-recorded': 'nervous refuse filmed colleagues shame embarrassed punished', 'a-mistake': 'legal court incident error complication lawyer punished consequences', 'does-it-work': 'evidence effect results outcomes research lives saves mortality patients',
+  'what-it-costs': 'cost price money time hours budget', 'a-session': 'meeting film example session length minutes', 'two-units': 'vienna network multicentre', elsewhere: 'surgery trauma adults other another specialties departments',
+  'like-ours': 'leiden vienna philadelphia melbourne compare tanzania africa low resource', 'what-is-recorded': 'camera equipment gopro glasses phone sound microphone settings', 'the-first-look': 'preview', 'the-room': 'safe safety feedback rules nurses doctors chair psychological hierarchy senior',
+  'the-staffs-say': 'consent staff permission refuse filmed colleagues', 'the-familys-say': 'consent parents family patients permission privacy refuse sign', 'kept-for': 'store storage delete keep access server usb watches video owns', 'the-family-sees-it': 'parents watch copy',
+  'what-changed': 'improvement protocol results tips', 'how-to-begin': 'start begin steps first barriers obstacles', 'to-decide': 'management manager boss head', 'to-keep-going': 'continue sustain', 'other-uses': 'teaching research education study training',
 };
 /** The same for one part of a page or a sheet: `page|part`, or the sheet's name. */
 const PART_ABOUT = {
-  'a-mistake|If it ended badly': 'death died dying outcome emotional distress upsetting grief stress support', 'how-to-begin|If you’re the only one so far': 'alone nobody colleagues resistance reluctant enthusiasm against interested', 'elsewhere|A protocol that was acted out first': 'simulation simulate simulated rehearse practise without patient mannequin', 'elsewhere|If your patient can speak for themselves': 'adult patients consent operation surgery operating room theatre', 'elsewhere|In your own department': 'simulation practise without patient another other department ward specialty',
-  'we-debrief|What people remember afterwards': 'tunnel vision memory recall stress', 'we-debrief|Even with a stopwatch': 'documentation charting notes accurate times duration', 'other-uses|On your own ward': 'new colleagues newcomers introduction students', 'like-ours|If you write to one of them': 'contact email address ask visit',
+  'a-mistake|If it ended badly': 'baby death died dies dying outcome emotional distress upsetting grief stress support', 'how-to-begin|If you’re the only one so far': 'alone nobody colleagues resistance reluctant enthusiasm against interested', 'elsewhere|A protocol that was acted out first': 'simulation simulate simulated rehearse practise without patient mannequin', 'elsewhere|If your patient can speak for themselves': 'adult patients consent operation surgery operating room theatre', 'elsewhere|In your own department': 'simulation practise without patient another other department ward specialty',
+  'we-debrief|What people remember afterwards': 'tunnel vision memory recall stress', 'we-debrief|Even with a stopwatch': 'documentation charting notes accurate times duration', 'kept-for|Who does it belong to?': 'owns owner ownership property rights copyright', 'other-uses|On your own ward': 'new colleagues newcomers introduction students', 'like-ours|If you write to one of them': 'contact email address ask visit',
   'like-ours|Which one looks like yours?': 'hospital like mine small choose', 'what-is-recorded|What you can’t tell from the picture': 'monitor vital signs parameters colour apgar saturation limits', 'what-changed|When once wasn’t enough': 'relapse again repeat persistent sustain stick oximeter diaphanoscope transillumination', 'other-uses|Introducing something new': 'implement implementation introduce device ventilator equipment change practice', 'the-first-look|Which recording to show': 'choose select selection pick case cases video suitable', 'the-first-look|Cutting and blurring': 'edit editing editor trim cut software program anonymise anonymous blur face unrecognisable annotate', points: 'action list minutes notes follow-up write down form actions', team: 'announce announcement introduce inform message email handover presentation explain staff colleagues', proposal: 'manager management convince', 'two-units|On your own ward': 'another hospital compare guidelines',
 };
 const flat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'");
 const SMALL = new Set(['a', 'an', 'the', 'of', 'to', 'in', 'on', 'is', 'are', 'do', 'does', 'we', 'i', 'you', 'it', 'and', 'or', 'for', 'how', 'what', 'who', 'when', 'can', 'my', 'our', 'with', 'if', 'be', 'no', 'not', 'say', 'says', 'there', 'they', 'them', 'this', 'that', 'should', 'have', 'has', 'get', 'which', 'where', 'why',
-  'someone', 'somebody', 'something', 'anyone', 'want', 'wants', 'need', 'needs', "don't", "doesn't", "won't", "can't", 'dont', 'make', 'makes', 'take', 'takes', 'much', 'many', 'long', 'use', 'used', 'will', 'would', 'did', 'was', 'were', 'at', 'by', 'from', 'about', 'any', 'their', 'your', 'me', 'us']);
+  'whether', 'happens', 'happen', 'someone', 'somebody', 'something', 'anyone', 'want', 'wants', 'need', 'needs', "don't", "doesn't", "won't", "can't", 'dont', 'make', 'makes', 'take', 'takes', 'much', 'many', 'long', 'use', 'used', 'will', 'would', 'did', 'was', 'were', 'at', 'by', 'from', 'about', 'any', 'their', 'your', 'me', 'us']);
 /** Without its ending, so that “recordings” finds “recorded”; short words stay whole. */
 const stem = (w) => {
+  if (w === 'owns') return w; // (not “own”)
   const s = w.replace(/(ings?|ed|es|s)$/, '');
   return s.length >= 5 ? s : w.length > 3 ? w.replace(/s$/, '') : w;
 };
@@ -50,7 +51,7 @@ const EVERY = [
 /** At the beginning of a word; a very short one (“AI”, “usb”) has to be the whole word. */
 const starts = (text, w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[^a-z0-9 -]/g, '.')}${w.length < 4 ? '(?![a-z0-9])' : ''}`).test(text);
 export function find(asked, most = 12) {
-  const typed = flat(asked).split(/[^a-z0-9'-]+/).filter(Boolean);
+  const typed = flat(asked).replace(/\b(gdpr|privacy)[- ]proof\b/g, '$1').split(/[^a-z0-9'-]+/).filter(Boolean);
   const words = typed.filter((w) => !SMALL.has(w) && w.length > 1);
   if (!words.length) return [];
   const ways = words.map((w) => {
@@ -70,6 +71,7 @@ export function find(asked, most = 12) {
       if (!best && (without += 1) > missing) return null;
       points += best + Math.min(2, x.low.filter((row) => at(row, 1)).length * 0.4);
     }
+    if (!x.part && !x.sheet) points += 0.5; // (of two as good, the answer itself before a part of a page)
     const i = seen.indexOf(Math.max(...seen));
     return { x, points, row: x.rows[i] || '' };
   }).filter(Boolean).sort((a, b) => b.points - a.points).slice(0, most);
