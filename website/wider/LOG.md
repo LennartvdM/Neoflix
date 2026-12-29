@@ -30,6 +30,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 118 · In words, for whoever can't see it
+
+The illustration session wrote a sentence for each of the 28 scenes beside a text. Laid beside the pictures: all plain, and all but two said what is there (who holds the recording at the legal department; the colleague outside the
+camera's view has a coffee, and isn't busy). Both put right. The 58 sessions and 113 recordings have a mark each.
+
+- **Lesson:** reading an alt text isn't enough to judge it; it has to be read beside the picture.
+
 ### 117 · The hours for one's own ward
 
 Also from the illustration session: a small sum on "What does it take?", with the number of people and of sessions a month. Tried at the least and the most it takes, and at Leiden's seventeen: 10½ to 11½ hours, the page's "about eleven".
