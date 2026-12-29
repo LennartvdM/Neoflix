@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 68 · The desk (2026-12-29)
+
+- What there is to decide: one picture instead of six marks. The desk of a head of department, the six things on it in the order of the table, and two who have come to ask. Whatever row one is at, that thing comes up a little, and the other way round.
+  *Kept, over the table*, which has all its words and links and stands without the picture. The same trick as in a walk (the words point), in something one looks up in.
+- With this the small marks are gone everywhere but on the sheets, in Fields and at the foot of a unit's card.
+
 ### 67 · Less room (2026-12-29)
 
 - When there's less room for it: the same as round 66, six scenes in place of six rows of squares. One nurse on three chairs with snow outside; four recordings of one person. *Kept.* The six sessions a year are every other month on a calendar; which
