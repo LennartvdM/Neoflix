@@ -128,6 +128,18 @@
 
 .trv-pg__read { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 0 clamp(28px, 5vw, 70px); }
 .trv-pg__read > h1 { grid-column: 1 / -1; }
+/* The way back, over the name of the page: quiet, there for who looks for it. Scrolled to the top it lights up as `next` does at the end (Page.jsx, `onward`; the owner, 2026-12-29), and says what the next turn of the wheel does. */
+.trv-pg__before { grid-column: 1 / -1; justify-self: start; display: flex; align-items: baseline; gap: 10px; max-width: 100%; margin: -14px 0 16px -14px; padding: 7px 16px 8px 14px; border-radius: 12px; font: 15px/1.4 var(--text); text-decoration: none; transition: background-color 0.22s, color 0.22s, transform 0.42s cubic-bezier(0.3, 1.7, 0.5, 1), box-shadow 0.3s; }
+.trv-pg .trv-pg__before { color: var(--soft); }
+.trv-pg__before::before { content: ''; flex: none; width: 7px; height: 7px; margin-right: -1px; border: solid; border-width: 0 0 1.8px 1.8px; transform: translateY(-1px) rotate(45deg); }
+.trv-pg__before span { flex: none; } .trv-pg__before b { font-weight: 500; color: var(--brand); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trv-pg__before::after { content: 'Scroll up'; flex: none; margin-left: 4px; padding: 1px 11px 2px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); font: 500 13px/1.5 var(--text); opacity: 0; transform: translateY(7px); transition: opacity 0.2s, transform 0.36s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.trv-pg__before:hover b { text-decoration: underline; }
+.trv-pg .trv-pg__before.ready { background: var(--brand); color: #fff; transform: translateY(2px); box-shadow: 0 10px 24px rgba(49, 46, 129, 0.2); } .trv-pg__before.ready b { color: #fff; }
+.trv-pg__before.ready::after { opacity: 1; transform: none; }
+@media (pointer: coarse) { .trv-pg__before::after { content: 'Swipe down'; } }
+.phone .trv-pg__before::after { display: none; } .phone .trv-pg__before b { white-space: normal; } /* (no room for it: that it lights up is enough) */
+@media (prefers-reduced-motion: reduce) { .trv-pg__before, .trv-pg__before::after { transition: none; } }
 /* Beside the answer: what isn't known and where it is from. Under them, as wide as the page: what there is to use. */
 .trv-pg__main { grid-column: 1 / -1; display: grid; gap: var(--apart); align-content: start; margin-top: var(--apart); }
 .trv-pg__main:empty { display: none; }
@@ -564,7 +576,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg { --edge: 20px; } /* (the paper has a margin of its own) */
   .trv-pg, .trv-pg__leaf, .phone .trv-pg__leaf { --apart: 56px; }
   .trv-pg__scroll > div { padding-bottom: 0; }
-  .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__here, .trv-pg__lookup { display: none; }
+  .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__before, .trv-pg__here, .trv-pg__lookup { display: none; }
   .trv-pg__sheet-of-paper { display: block; position: static; overflow: visible; box-shadow: none; background: #fff; }
   .trv-pg__takes, .trv-pg__all { display: none; }
   .trv-pg__read { display: block; padding-bottom: 0; } /* (its air at the foot made an empty last sheet) */
