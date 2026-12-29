@@ -262,13 +262,6 @@
 .nfg-looking h3 { font: 500 18px/1.25 var(--display); margin: 2px 0 8px; }
 .nfg-looking dl { display: grid; gap: 6px; } .nfg-looking dt { font-size: 13.5px; line-height: 1.35; color: var(--soft); } .nfg-looking dd { font-size: 15px; line-height: 1.4; }
 
-/* When there is less room. */
-.nfg-decide .nfg-card { padding-block: 16px; }
-.nfg-decide dl > div { display: grid; grid-template-columns: 76px minmax(0, 5fr) minmax(0, 8fr); gap: 6px 28px; align-items: center; padding: 15px 0; }
-.nfg-decide dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-decide svg { width: 76px; } .nfg-decide dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } .nfg-decide dd { font-size: 15px; line-height: 1.55; }
-
-.nfg-decide dl > div { grid-template-columns: 76px minmax(0, 4fr) minmax(0, 8fr) minmax(0, 5fr); } .nfg-decide .more { text-align: right; }
 
 /* Steps with a picture where the number stood. */
 .nfg-melbourne ol { border-radius: 16px; background: #fff; padding: 10px 28px 10px 22px; } .nfg-further { opacity: 0.55; filter: blur(1.2px); }
@@ -317,8 +310,7 @@
   .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
   .nfg-melbourne li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0; } .nfg-melbourne li > svg { width: 190px; margin-left: -18px; }
-  .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } .nfg-decide dl > div { grid-template-columns: 60px minmax(0, 1fr); } .nfg-decide dl > div > svg { width: 60px; } .nfg-decide dd { grid-column: 2; }
-  .nfg-decide .more { text-align: left; }
+  .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); }
   .nfg-asks .nfg-card { grid-template-columns: minmax(0, 1fr); gap: 8px; } .nfg-asks dl { gap: 14px; } .nfg-asks dl > div, .nfg-need dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-asks .nfg-card > svg { justify-self: start; width: 48px; }
   .nfg-need .nfg-key { display: none; } .nfg-need .there::before { content: 'In Leiden'; display: block; font-weight: 600; color: var(--teal); }
   .nfg-ways :is(table, tbody, tr, th, td) { display: block; } .nfg-ways thead { display: none; } .nfg-ways tbody tr > * { border: 0; padding: 3px 0; } .nfg-ways tbody tr { padding: 10px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-ways tbody td::before { content: attr(data-head); display: block; font-weight: 600; color: var(--teal); }
@@ -781,6 +773,15 @@
 .nfg-ran-of dt { grid-row: 2; font: 500 17px/1.3 var(--display); color: var(--brand); text-wrap: balance; } .nfg-ran-of dd { grid-row: 3; margin: 5px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
 @container (max-width: 900px) { .nfg-ran-of { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
 @container (max-width: 430px) { .nfg-ran-of { gap: 32px; } .nfg-ran-of > div { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .nfg .nfg-ran-of svg { grid-row: auto; max-width: 240px; margin-bottom: 12px; } .nfg-ran-of :is(dt, dd) { grid-row: auto; } }
+
+/* What there is to decide (desk.jsx): the desk, and the table under it. Where one reads, that thing comes up a little. */
+.nfg .nfg-desk-of > svg { display: block; width: 100%; max-width: 820px; height: auto; margin: 6px 0 18px; } .nfg-desk-of dl { margin: 0; max-width: 900px; }
+.nfg-desk-of dl > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 4fr); gap: 4px 28px; align-items: baseline; padding: 15px 0; background: linear-gradient(rgba(28, 28, 110, 0.1), rgba(28, 28, 110, 0.1)) 0 0 / 100% 1px no-repeat; } .nfg-desk-of dl > div:first-child { background: none; }
+.nfg-desk-of dt { font: 500 17px/1.3 var(--display); color: var(--brand); } .nfg-desk-of dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); } .nfg-desk-of dl > .lit, .nfg-desk-of dl > .lit:first-child { background: #e3eafc; box-shadow: -12px 0 #e3eafc, 12px 0 #e3eafc; }
+.nfg-desk-of .thing { transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.35s; } .nfg-desk-of.is-lit .thing { opacity: 0.45; } .nfg-desk-of.is-lit .thing.lit { opacity: 1; transform: translateY(-7px); }
+@container (max-width: 640px) { .nfg-desk-of dl > div { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); } .nfg-desk-of .more { grid-column: 2; } }
+@container (max-width: 430px) { .nfg-desk-of dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-desk-of .more { grid-column: 1; } }
+@media (prefers-reduced-motion: reduce) { .nfg-desk-of .thing { transition: none; } .nfg-desk-of.is-lit .thing.lit { transform: none; } }
 
 /* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
 @media print {
