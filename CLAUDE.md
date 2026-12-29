@@ -131,12 +131,15 @@ working in; they're short, and GitHub renders them when browsing too.
   toolbox's pages lead on to their new page (`wider/OLD-TOOLBOX.md` says where each went and what still waits for the owner).
   On a page the film's short unit answers open the unit's text; they are headlines only in the film.
   **How a section is laid out is decided once** (`travelling/layout.css`, `travelling/SECTIONS.md`; the owner, 2026-12-28, with a CMS in mind): by the room its own frame has, never by the window;
-  `scripts/travelling-layout.mjs` tries every page in seven widths with short and long texts.
+  `scripts/travelling-layout.mjs` tries every page in nine widths with short and long texts.
   `scripts/travelling-pages.mjs` opens every page in two windows and on paper, looks something up and follows it (it needs
   `dist/` served; it is not in `build.sh`).
 - **The second layer** → `website/wider/` (read `SHAPE.md`, then `LOG.md`): behind a
   question of the story, a page like a comic, with the same characters in small acts.
   The first is `/questions/what-changed`.
+- **Our own parts** → `website/wider/OWN-PARTS.md`: what the old toolbox was used for, and where the new site does that itself; `scripts/own-parts.mjs` (in `build.sh`)
+  counts what still leans on it. A sheet's size on paper is measured (`scripts/travelling-paper.mjs`, needs `dist/` served, then build again), and its Word file is made by the build.
+- **The site in Framer** → `website/framer/` on `claude/neoflix-framer`, for the Framer Awards (2026-12-29): a bridge that takes this site as it is; never a fork.
 - **Illustration for those pages** → `website/wider/figures/` (read `BRIEF.md`, then `LOG.md`): charts, flows, diagrams and small
   drawings that take the place of reading, with a session of its own since 2026-12-28.
 - **Two surfaces** → each of Home/Neoflix/Publications renders a

@@ -41,7 +41,6 @@ import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, strides } from '../carry.js';
 import { LONG } from '../building.js';
 import { MONITOR, SEAT, office } from '../office.js';
-import { AGAIN, broll } from '../broll.js';
 import { thinker } from '../thinker.js';
 import { STOOL, TEAM } from '../meeting.js';
 import { glances, settles } from '../improv.js';
@@ -290,7 +289,6 @@ const IN_OFFICE = ['rounds', 'desk', 'notes', 'peer'];
 
 export default function plan({ scene }) {
   const group = new THREE.Group();
-  const real = broll('plans', { h: 1.75 }); // half behind the calendar: somebody real, who writes the next session on the wall
   const inner = headcam(scene);
   const lens = { ...inner, of: 'plan', on: false, whole: false };
   const who = thinker(scene);
@@ -400,7 +398,6 @@ export default function plan({ scene }) {
   let way = null; // were they up for coffee just now, then first back to the desk (coffee.js)
   const late = () => way?.takes ?? 0;
 
-  group.add(real);
   return {
     group,
     lens,
@@ -422,8 +419,6 @@ export default function plan({ scene }) {
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
       const rests = now > DONE;
-      real.plays(again ? e - AGAIN : now - 2.3, 1 - clamp(out * 4), !!left);
-      real.position.set(-2.75 + (left ? 0 : away), 3.45, -1.5);
       const life = lives(now - DONE);
       const here = left ? 0 : away;
       // Left behind, the calendar rolls off on its wheels, and what was still in the air is where it belongs.

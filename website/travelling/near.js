@@ -8,7 +8,7 @@
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { ORDER } from './site.js';
-import { THREADS, through } from './threads.js';
+import { BESIDE, THREADS, threadOf, through } from './threads.js';
 
 const isHospital = ({ thread }) => thread.unit != null;
 const on = (thread, page) => thread.stops.filter((stop) => stop.page === page).length;
@@ -33,7 +33,7 @@ const weighed = () => {
   }));
 };
 
-/** The threads whose stops are offered at a section, and the hospitals that are only names there: where they stand side by side it is not about one of them. A section without a thread has those of its page. */
+/** The threads whose stops are offered at a section, and the hospitals that are only names there: where they stand side by side it is not about one of them. A page has all of its own; a section without a thread: `likest`. */
 function rowsAt(page, part) {
   const own = part ? through(page, part) : [];
   const ofPage = through(page).sort((a, b) => on(b.thread, page) - on(a.thread, page));
@@ -55,6 +55,8 @@ function rank() {
     [null, ...(MORE[page] || []).map((part) => part.name).filter(Boolean)].forEach((part) => {
       const id = idOf(page, part);
       const { all, few } = rowsAt(page, part);
+      const alone = part && !through(page, part).length ? likest(page, part, alike) : [];
+      if (alone.length) { ranked.set(id, alone); return; }
       const points = (stop) => {
         const to = idOf(stop.page, stop.part);
         const shared = through(stop.page, stop.part).filter(({ thread }) => all.some((x) => x.thread === thread)).length;
@@ -69,6 +71,27 @@ function rank() {
       ranked.set(id, lists);
     });
   });
+}
+
+/**
+ * Beside a section without a thread of its own: the places that say the most like it, wherever they are, each under a thread it lies on, a subject before a hospital. (The threads of its
+ * page stood there first: beside a study in Leiden that was Melbourne, because of another section on that page.) What is much less like it than the first isn't offered: rather two than four. Where nothing is really like it, it has its page's threads after all. By hand goes first (threads.js, `BESIDE`).
+ */
+function likest(page, part, alike) {
+  const given = BESIDE.find(([on_, name]) => on_ === page && name === part)?.[2];
+  if (given) return given.map(([id, to, name]) => { const thread = threadOf(id); const n = thread.stops.findIndex((stop) => stop.page === to && stop.part === name); return [thread, [{ ...thread.stops[n], n }]]; });
+  const may = (stop) => through(stop.page, stop.part).sort((a, b) => isHospital(a) - isHospital(b));
+  const found = PLACED.map((id) => { const [to, name] = id.split('|'); return { page: to, part: name, v: alike(idOf(page, part), id) }; })
+    .filter((stop) => stop.page !== page && stop.v > 0.09).sort((a, b) => b.v - a.v);
+  const rows = new Map();
+  const pages = new Set();
+  found.forEach((stop) => {
+    if (pages.has(stop.page) || pages.size > 3 || (pages.size && stop.v < found[0].v * 0.62)) return;
+    pages.add(stop.page);
+    const { thread, n } = may(stop).find((x) => rows.has(x.thread)) || may(stop)[0];
+    rows.set(thread, [...(rows.get(thread) || []), { ...thread.stops[n], n }]);
+  });
+  return [...rows];
 }
 
 /** What there is elsewhere about what one is reading: { rows: [{ thread, stops }], hospitals }. Together up to `most` stops, each on another page; the names of the hospitals have the room of `names` of them. */

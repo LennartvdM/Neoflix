@@ -12,7 +12,7 @@ import { Teach } from './teach';
 import { Got } from './got';
 import { Stayed } from './stayed';
 import { Guess } from './guess';
-import { Cases, Guidelines, Keep, Newcomer, Three, Unseen, Which, Write } from './own';
+import { Cases, Guidelines, Keep, Newcomer, Rehearsed, Three, Unseen, Which, Write } from './own';
 import { Moment } from './moments';
 import { Edits, Twice } from './twice';
 import { Sum } from './sum';
@@ -28,30 +28,30 @@ import { Settings } from './settings';
 import { ThisWeek } from './thisweek';
 import { Missed, Sound } from './gaps';
 import { Discomfort, Nine } from './consent';
-import { Attempt, Cords, Pemba, Stopped, Stopwatch, Trauma } from './counts';
+import { Attempt, Pemba, Stopped, Stopwatch, Trauma } from './counts';
 import { Decides } from './decides';
 import { Asked } from './family';
 import { FirstLook } from './first';
 import { Filled } from './forms';
 import { Mark } from './glance';
 import { Glance } from './glances';
-import { Hours } from './hours';
+import { Helps } from './helps';
 import { HowLong } from './keeps';
 import { Looking } from './looking';
 import { Mistake } from './mistake';
 import { OnTheDay } from './onday';
 import { Road } from './road';
 import { Recorded } from './recorded';
-import { Afterwards, OfThem, Sessions, WhoComes } from './room';
+import { OfThem, Sessions } from './room';
 import { WhoSees } from './sees';
-import { Acted, Alike, Alone, Beyond, Curtain, Knowing, Later, Narrow, Patient, Shared, Speaks } from './sides';
+import { Acted, Alike, Alone, Beyond, Curtain, Knowing, Later, Narrow, Patient, Speaks } from './sides';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
 import { Asks, Ways } from './tables';
 import { Takes } from './takes';
 import { Talk } from './talk';
-import { Kept } from './time';
+import { Both, Study, Together } from './together';
 import { ToKnow } from './toknow';
 import { Moved } from './two';
 import { Uses } from './uses';
@@ -64,7 +64,6 @@ import { Works } from './works';
 export default {
   ...SCENES,
   acted: Acted,
-  afterwards: Afterwards,
   alike: Alike,
   again: Again,
   alone: Alone,
@@ -79,12 +78,10 @@ export default {
   comes: Comes,
   budget: Budget,
   compare: Compare,
-  cords: Cords,
   curtain: Curtain,
   decide: Decide,
   decides: Decides,
   discomfort: Discomfort,
-  eleven: Hours,
   'family-asked': Asked,
   fields: Fields,
   filled: Filled,
@@ -93,8 +90,8 @@ export default {
   got: Got,
   grew: Grew,
   'holds-back': HoldsBack,
+  helps: Helps,
   'how-long': HowLong,
-  kept: Kept,
   later: Later,
   'less-room': LessRoom,
   knowing: Knowing,
@@ -116,7 +113,7 @@ export default {
   'ran-into': RanInto,
   road: Road,
   guess: Guess,
-  keep: Keep, guidelines: Guidelines, three: Three, write: Write, cases: Cases, which: Which, newcomer: Newcomer, unseen: Unseen,
+  keep: Keep, guidelines: Guidelines, three: Three, write: Write, cases: Cases, which: Which, newcomer: Newcomer, unseen: Unseen, rehearsed: Rehearsed,
   moment: Moment,
   twice: Twice, edits: Edits,
   sum: Sum,
@@ -124,7 +121,6 @@ export default {
   recorded: Recorded,
   settings: Settings,
   sound: Sound,
-  shared: Shared,
   speaks: Speaks,
   small: Small,
   stayed: Stayed,
@@ -136,13 +132,13 @@ export default {
   talk: Talk,
   teach: Teach,
   'to-know': ToKnow,
+  together: Together, study: Study, 'doing-both': Both,
   trauma: Trauma,
   uses: Uses,
   'this-week': ThisWeek,
   views: Views,
   watched: WatchedTogether,
   ways: Ways,
-  'who-comes': WhoComes,
   'who-sees': WhoSees,
   worries: Worries,
   works: Works,

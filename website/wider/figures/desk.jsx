@@ -22,7 +22,7 @@ const Tape = () => <><path d="M-14 0 L-6 -14 H6 L14 0 Z" fill="#b9c8e4" stroke={
 const Tray = () => <>{[0, 1, 2, 3, 4].map((n) => <rect key={n} x={-27 + [1, -2, 3, 0, 2][n]} y={-16 - n * 7} width="54" height="7" rx="1.8" fill={n === 4 ? '#74cdd4' : '#fff'} stroke={n === 4 ? '#1f9298' : LINE} strokeWidth="1.4" />)}<path d="M-36 -20 V-3 Q-36 0 -33 0 H33 Q36 0 36 -3 V-20 H30 V-8 H-30 V-20 Z" fill="#dbe4f6" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /></>;
 const THINGS = { Assessment: [62, Agreement], Time: [156, Clock], 'Patients and families': [252, Family], Storage: [352, Safe], 'An incident': [452, Tape], 'Follow-up': [552, Tray] };
 
-/** On a phone each thing stands over its own words, on its own piece of the desk. */
+/** And once more, small, beside its own words (on a phone over them, and without the desk): on its own piece of it. */
 const Own = ({ children: it }) => { if (!it) return null; const It = it[1]; return <svg className="own" viewBox="-92 -84 184 106" aria-hidden="true"><rect x="-100" y="0" width="200" height="13" fill="#fff" stroke={LINE} strokeWidth="1.6" /><It /></svg>; };
 
 export function Decide({ part, line }) {
@@ -39,7 +39,7 @@ export function Decide({ part, line }) {
         <Hand x={402} y={171} as="guide" r={13} />
       </svg>
       <dl>
-        {part.rows.map(([what, does, more]) => <div key={what} className={lit === what ? 'lit' : undefined} {...at(what)} onFocus={() => setLit(what)} onBlur={() => setLit(null)}><Own>{THINGS[what]}</Own><dt>{what}</dt><dd>{line(does)}</dd><dd className="more">{line(more)}</dd></div>)}
+        {part.rows.map(([what, does, more]) => <div key={what} className={lit === what ? 'lit' : undefined} {...at(what)} onFocus={() => setLit(what)} onBlur={() => setLit(null)}><Own>{THINGS[what]}</Own><dt><span className={`nfg-stroke${lit === what ? ' on' : ''}`}>{what}</span></dt><dd>{line(does)}</dd><dd className="more">{line(more)}</dd></div>)}
       </dl>
     </div>
   );

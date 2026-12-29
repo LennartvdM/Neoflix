@@ -28,6 +28,11 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
+- **The film's panel (410):** the arrow with "As published", "a design study" and the 32 dots is gone on a computer. Do you miss any of it?
+- **From the film into the text has a session of its own** (2026-12-29: "clunky and inhumane"; the page has to assemble, swiftly and with care, in deference to the film that made way): branch
+  `claude/neoflix-into-the-text`, notes in `travelling/INTO-THE-TEXT.md`. Until it is merged nobody else changes how a page opens and shuts.
+- **The real footage has a session of its own** (2026-12-29: "pretty terribly handled ... effect debris ... many shots aren't the best ones"): branch `claude/neoflix-footage`, log in `film/REAL-FOOTAGE.md`. It keeps
+  the list of shots it needs from you. Until it is merged nobody else changes `broll.js`, the broll scripts, or the lines in scenes that place real footage.
 - **The three real clips on "What do you record?"** have sound of their own (the room), and the old player had a button for it. They're silent now, as all footage in the film is. Is that all right, or is there
   something in it people should hear?
 - **Hovering over the film above a page (303):** it leans in now. In, or rather out? And are these the right scenes for a column beside the text?
@@ -41,10 +46,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 - **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
-- **The researcher's film as a file** (an .mp4): then its own shots can be used,
-  moving. From here the player's page is refused. Longer cuts asked for (139), four to six seconds, a second extra before and after, no sound. Times are
-  counted from the stills, so roughly: the corridor with the word on its wall (0:40, p017); the camera starts, "it's working" (0:05, p003); two before a screen (1:23, p034);
-  the next session on the wall (0:30, p013); round the table (5:13, p126).
+- **The researcher's film as a file** (an .mp4): then its own shots can be used, moving. The shot list, with times: `film/REAL-FOOTAGE.md`.
 - **"A yes can still be taken back later"** (Leiden, "Your team"): from the toolbox (3.1, consent may be withdrawn at any time), not from Leiden's own page. Do they stand behind it?
 - **"Wait, do I have to become a film director?"** (Leiden, "What do you record?") is our own note, on your remark about AI on a computer of one's own. It says so.
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
@@ -589,6 +591,116 @@ But definitely the warm footage."
 veil as well: too much, and it is gone. The film's last pass now washes only what is warm (`calm`, `film/cel.js`), so the cartoon stays as it was and the recordings in it, on a screen or all over, go quiet.
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
+
+### 424. A page can be shut from the moment one sees it (2026-12-29)
+
+With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
+illustration session's round 114: at "Asking three times" the heads of the front row no longer lie across the words, and the four small pictures of "What helps" stand two and two where a full row doesn't fit.
+
+### 423. The assembly moves, and doesn't fade (2026-12-29)
+
+The second round of the transition, merged, on the owner's "fading is allowed but it can't be what carries it". Nothing on the page fades in any more. The paper is laid upwards right behind the film's feet as that withdraws, over the film's sentence; the name, the answer and what stands
+beside it start apart and come to lie against each other; what frames it comes down from the top, last. Back, the paper sinks and uncovers the sentence, which had never left. Looked at every 60 ms, there and back, at 1185: with every fade taken out it reads the same.
+**The owner, on the recording of it: "yes that's much better".** The merge had missed its last fix (at 927 the box under the answer lay over the answer's last lines on the way up); that came in just after round 424.
+
+### 422. The two cards at the end of a page are alike (2026-12-29)
+
+"Next" had an empty strip at its foot, kept for "Scroll on", so it stood askew beside "Before this". The badge comes in the corner at the top now, where it says what place the page belongs to; that steps aside for it.
+
+### 421. Merged: acted out on a bed, and four small pictures for what helps (2026-12-29)
+
+The illustration session's rounds 112 and 113: a colleague who plays the patient beside "In your own department", and "What helps, according to Leiden" with a picture for each line where there was one scene that also stood elsewhere. High contrast in Windows no longer shows
+the ground under a scrollytell. Looked at in 1185 and 384.
+
+### 420. From the film into the text: the film makes way, then the page assembles (2026-12-29)
+
+The first round of the session for it, merged (`INTO-THE-TEXT.md` has the times and the reasons). What was wrong could be measured: the film took 1.6 s and began slowly, while the page came over it as one plate in 0.7 s. Now the film goes to its place in
+0.48 s, and in the room it leaves come the paper, the page's name, the answer, the film's own words, and last what helps. Back is the reverse; there was nothing there before. Looked at every 60 ms at 1185: nothing covers the people on their way. (In the
+quick strips the film seems to go pale at 640 ms: that is the photographing. `--frames` paints everything.)
+**The owner on it, the same evening:** "I don't like the fade appearances for the assembly. Fading is allowed but it can't be what carries it." So the parts have to arrive by moving, each in a way that says what it is; back to the session for a second round. The test: with
+every fade taken out it must still read.
+
+### 419. The contents leads on as well (2026-12-29)
+
+Since 415 one can scroll up out of the first page, to the contents; from there scrolling on went nowhere. At its end there is a card now, "From the beginning: We already debrief", that lights up and goes as on any page, and who comes from the first page comes in at that end.
+So all 22 pages are one row, both ways. With a hospital or a subject chosen it isn't there: then the contents has other ways on. Also in: the illustration session's round 111, the turquoise marker for two more drawings.
+
+### 418. Real footage: three shots that move, and nothing hung on them (2026-12-29)
+
+The first round of the footage session, merged. Seven became three (`offer`, `peer`, `yours`), all of them film; four were single frames posing as shots. They're there at once, whole and out of focus, and find their focus: no fade, soft edge or zoom.
+At `peer` there is a real moment now of two people looking at a recording together. The three clips on "What do you record?" are 6 MB instead of 67. Looked at frame by frame at 1185: they stand clear of the words and of everybody. The rules and the
+list of shots the owner may have are in `film/REAL-FOOTAGE.md`.
+
+### 417. Fewer sheets of paper, and less white on them (2026-12-29)
+
+From the illustration session (round 110), who printed all 21 pages: 170 sheets, many of them half empty. A section was moved on to the next sheet as a whole, because the text is a grid and a browser doesn't break those, and because the cards refused to
+be broken. On paper it is one column of blocks now, and lists and tables break between rows. Their count with both halves: 164 sheets. A sheet to take along still begins on one of its own.
+
+### 416. The highlighter is a marker, in turquoise (2026-12-29)
+
+The owner, with a picture of the nurse: "the text highlighter should carry the turquoise of this nurse. The grey smudge doesn't work". The words that light up with the drawing in a scrollytell had a patch of thin indigo behind them, with a blur (2026-12-28: "more
+subtle"): on white that is grey. Now it is a stroke with an edge, in her colour, drawn from left to right in a third of a second, with a little room at the sides. It lies over the words and multiplies (the owner: "the text on top of it should multiply through the marker"), so ink, a line under it and the marker mix as on paper. The line under those words is the same colour, and so is what one selects
+oneself and what the lookup found: one highlighter for all of it (`--highlighter`, page.css).
+
+### 415. Back, as well as on (2026-12-29)
+
+The owner: "Scrolling down arms the 'next' button and then once scrolled it flips to the next chapter with no recourse. But that's because there's no 'back' button at the top as well. That way you can have the inverse, scrolling towards
+the top arms the 'back' button." So over the name of every page there is a quiet line now, "Before this", with the page before (the first one has the contents before it; along a thread it is the stop before). At the top it lights up, and the next
+turn of the wheel, key or pull of a finger takes it. It opens the page before **at its end**: whoever went on by accident is back where they were with two turns up, and the site reads as one long text, both ways. Pressed, it opens at the beginning.
+
+- Up isn't quite down in a mirror: many people spin to the top, and spin on a bit when they're there. So clicks that come one after another never go back, only one after a pause (`PAUSE`, 240 ms), and it takes a little longer to be ready.
+- It waits for somebody to scroll: a page that has just been opened is at its top already, and nothing is lit up then.
+- `travelling-pages.mjs --only ends` goes back and forth.
+- The illustration session's six small things from the desk beside their own rows ("What there is to decide") came in with it.
+
+### 414. Merged: "Doing both", "Who you need", and the two ways side by side (2026-12-29)
+
+From the illustration session (rounds 107 and 108): a scene for each of the four steps of "Doing both", everybody beside their own words at "Who you need" at every width, and "What you get from each" keeps its two columns beside each other in
+a narrow section. Looked at in 1185, 836 and 384. Nothing changed on the way in.
+
+### 413. A section without a thread gets what is most like it (2026-12-29)
+
+Looking at the new drawings of "From a recording to a study" (illustration: a scene for each of the five steps) the column beside them said **Melbourne: Under stress you see little more than your own task**. The piece is
+about a study in Leiden. Fifteen of the hundred and one sections lie on no thread, and those got the threads of their page: Melbourne, because of the coaching further up. **Now** such a section gets the places that
+say the most like it, wherever they are, up to four, and none that is much less like it than the first; only where nothing is, its page's threads as before. "How much sedation is needed" leads to what
+Leiden learned about comfort from Vienna, "Three more questions, and why" to what somebody got out of it, "Doing both" to where it made little difference.
+
+- Tried first: a hospital only where the section names it, and the subjects in the order of their likeness. That kept the wrong place away and brought nothing better: a subject may fit while the stop it offers doesn't.
+  So the places are chosen, and the thread is only the heading over them. Words alone are a coarse measure (below 0.09 it is noise); a thread given by hand still goes before it.
+- The wider site's session read all fifteen: ten right, five with the same words about something else. Those five are given by hand now (`BESIDE` in `threads.js`; the build checks that they exist).
+
+### 412. Without the film the column stays (2026-12-29)
+
+The wider site's session followed that check frame by frame and found the cause: it keeps the film from loading, and when the film gave up the column went with it, so the text beside it went from 865 to 1185 px wide
+and everything moved under the pointer. (I had blamed the browser, and let the check try three times. That is out again: a check that has to try again is telling something.) **A visitor whose film fails got the
+same jump,** in the middle of a sentence; and a browser without WebGL never had the column, so no "More about this" either. **Now** the column stays, with the picture of the place that already stood in for the film
+while it loads, and the button says "Back to the story". In a window too narrow for a column it is as it was. The same check sees to it.
+
+- **And the layout check had been measuring the wrong widths.** It also runs without the film, so every page it looked at was wider than what a visitor has. With the column there it found, in windows of 1000 to 1250:
+  "To arrange with IT" as five strips of 117 px, the first ten lines long; "Recording" broken in two in the budget; and, only with longer texts, the first column of four tables, a name in a dialogue and the places in the contents.
+  All have their room now, and the check looks at nine widths instead of seven, the new ones where the column is at its widest for the window.
+- With it: larger letters in the drawings, mostly on a phone, and everybody beside their own words at "Who you need" (illustration). At "Who sees it first?" the film leads to "From recording to session" instead of
+  "Cutting and blurring", which is about files (the wider site's remark, and right).
+
+### 411. A link goes to the section it means (2026-12-29)
+
+From the wider site: 85 links in the texts now open at the section they are about, instead of at the top of a page. The first page had to wait for its words on a phone, which must have the same links; now it has
+them too. Three threads got a stop: "When once wasn’t enough" (Does it help?), "Cutting and blurring" (Who can see it), and at Vienna "A form with which parents can say no" instead of the consent to watch together,
+which Leiden asks as well. Twelve drawings that were on no page are gone (illustration).
+
+- The check on pointing failed there four times out of five. What I made of it here was wrong; see 412.
+
+### 410. The film leads to our own parts (2026-12-29)
+
+The pages had their own parts by now, and the film still sent people to the old toolbox: at each of the eight questions two links under the answer, "Recording equipment, Toolbox 6". **Now** they are two
+parts of our own pages, by what one gets there ("What gets missed", "If somebody says no", "A session, minute by minute"), and they open under the film, at that part. Where an answer comes from stays said in
+the panel; what the page rests on stays on the page. The build fails when a part is no longer called that.
+
+- **"As published" is gone from the film's panel:** the old toolbox's tree, to compare with, was for us and not for a visitor. What was left under the arrow was then a caption ("a design study") and 32 dots, and
+  stepping back shows those better. So on a larger screen the arrow is gone and the panel is one line. On a phone the arrow opens whose words these are, in a fold two thirds as high.
+- The map (a browser without WebGL) still has all of it.
+- Merged with it: six small scenes for "How they went about it" (illustration), and three pages in a better order (wider site).
+- **Seen on the way:** the entry for the Framer Awards has its own session and folder, `website/framer/`.
 
 ### 409. Where one is, without seeing it (2026-12-29)
 

@@ -40,7 +40,7 @@ export const THREADS = [
       ['what-is-recorded', 'What the units use', 'Fixed cameras, and glasses'],
       ['the-first-look', 'How the units arrange it', 'On a computer with a password'],
       ['the-room', 'Who comes, and how often', 'Part of the weekly routine'],
-      ['the-familys-say', 'What the units ask', 'Consent, to watch with another hospital'],
+      ['the-familys-say', 'What the units ask', 'A form with which parents can say no'],
       ['kept-for', 'How long, where, and for whom', 'Without names'],
     ),
   },
@@ -115,6 +115,7 @@ export const THREADS = [
       ['a-mistake', 'What courts have said'],
       ['what-is-recorded', 'What the units use', 'Who can be recognised, by hospital'],
       ['the-first-look', 'From the recording to the session'],
+      ['the-first-look', 'Cutting and blurring'],
       ['the-familys-say', 'In the United States', 'Asking parents, in the United States'],
       ['kept-for', 'How long, where, and for whom'],
       ['kept-for', 'To arrange with IT'],
@@ -163,6 +164,7 @@ export const THREADS = [
       ['elsewhere', 'Where else it has been done'],
       ['what-changed', 'Where the 120 points went'],
       ['what-changed', 'The gloves by the sink'],
+      ['what-changed', 'When once wasn’t enough'],
       ['what-changed', 'How a point is followed up'],
       ['to-keep-going', 'What you could keep count of'],
     ),
@@ -220,6 +222,17 @@ export const ABOUT = {
   'to-keep-going': 'time-and-money',
   'to-decide': 'time-and-money',
 };
+/**
+ * What stands beside a section that lies on no thread, where the likeness of the words (near.js, `likest`) got it wrong: [page, section]: [[thread, page, section], …]. Read through on 2026-12-29 by the wider
+ * site's session: ten of the fifteen were right by themselves, these five had a neighbour with the same words about something else.
+ */
+export const BESIDE = [
+  ['what-changed', 'How much sedation is needed', [['vienna', 'two-units', 'What a guideline doesn’t show']]],
+  ['what-is-recorded', 'Settings', [['who-sees-it', 'kept-for', 'To arrange with IT']]],
+  ['what-is-recorded', 'What you can’t tell from the picture', [['does-it-help', 'we-debrief', 'What you get from each']]],
+  ['other-uses', 'Introducing something new', [['other-departments', 'elsewhere', 'A protocol that was acted out first'], ['doctors-and-nurses', 'what-changed', 'How it came to a time-out']]],
+  ['other-uses', 'From a recording to a study', [['does-it-help', 'does-it-work', 'What we know so far'], ['asking-first', 'the-familys-say', 'What the units ask']]],
+];
 export const threadOf = (id) => THREADS.find((thread) => thread.id === id);
 /** The threads through one section: [{ thread, n }], `n` which of its stops that is. */
 export const through = (page, part) => THREADS.map((thread) => ({ thread, n: thread.stops.findIndex((stop) => stop.page === page && (!part || stop.part === part)) })).filter(({ n }) => n >= 0);

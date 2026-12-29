@@ -34,6 +34,8 @@
  *           still is laid, so that the face is in the part of the card
  *           that shows. The quote must never stand by somebody else.
  * `under` = where one can read more about the question (not what an answer rests on: that is `from`), as [source, what it is]. What it is, is what one reads and clicks; the number only says where it stands.
+ *           Since 2026-12-29 only on the map (a browser without WebGL). In the film it is `parts`: two parts of our own pages, as [page, the part's name there, how it is
+ *           said in the film]; they open under the film. smoke-check.mjs fails when a part is not there under that name.
  * `question` stands over every answer to it, so an answer (`h`) may be as short as somebody says it: "No, not here."
  *           (Until 2026-12-26 there was a line of ours over it, `lead`: "There's one more audience.")
  * `edge`  = what nobody has said. Not shown since 2026-12-23 (the owner: "like a riddle or
@@ -276,6 +278,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Paper 1", "Narrative review"], ["Toolbox 6", "Recording equipment"]],
+    parts: [["what-is-recorded", "The equipment", "What it takes"], ["what-is-recorded", "What gets missed", "What gets missed"]],
     edge: "Outside a neonatal unit. No one has described theirs.",
     pages: ["w-quick", "c3.3", "c5.2", "c6", "u-P", "u-V", "u-M", "u-L"],
   },
@@ -301,6 +304,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Toolbox 10.1", "Seven questions to ask"], ["Paper 4", "The guideline"]],
+    parts: [["the-first-look", "Which recording to show", "Which one to show"], ["the-first-look", "From the recording to the session", "From recording to session"]],
     edge: "Whether people do anything differently after coaching.",
     pages: ["c10", "c10.1", "u-P", "u-M"],
   },
@@ -331,6 +335,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Paper 4", "The guideline"], ["Toolbox 11.1", "Running a session"]],
+    parts: [["the-room", "When somebody is worried", "When somebody is worried"], ["a-session", "Half an hour, from beginning to end", "A session, minute by minute"]],
     edge: "Together or apart. No one has compared.",
     pages: ["c2.3", "c11.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
@@ -363,6 +368,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Paper 2", "What staff make of it"], ["Paper 4", "The guideline"]],
+    parts: [["the-staffs-say", "What people were hesitant about", "What makes people hesitate"], ["the-staffs-say", "If somebody says no", "If somebody says no"]],
     edge: "Whether three opportunities to opt out are what fills the room.",
     pages: ["c2.3", "c3.1", "c5", "c5.1", "c5.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
@@ -389,6 +395,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Toolbox 3.1", "Making it safe"], ["FAQ", "No time to ask?"]],
+    parts: [["the-familys-say", "What a family will want to know", "What a family will ask"], ["the-familys-say", "What the units ask", "How the units ask"]],
     edge: "Where the patient is an adult, and awake.",
     pages: ["c3.1", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
@@ -418,6 +425,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Toolbox 3.2", "Keeping it simple"], ["den Boer 2018", "Ethical dilemmas"]],
+    parts: [["kept-for", "How long, where, and for whom", "How long, where, for whom"], ["kept-for", "To arrange with IT", "To arrange with IT"]],
     edge: "Whether a recording can be used in court.",
     pages: ["c3.2", "c9.1", "c9.3", "w-faq", "u-P", "u-M", "u-L"],
   },
@@ -444,6 +452,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["den Boer 2021", "Parents who watched"], ["Toolbox 13.3", "Parents’ view"]],
+    parts: [["the-family-sees-it", "How it was for parents in Leiden", "How it was for parents"], ["the-family-sees-it", "To agree on before you offer it", "Before you offer it"]],
     edge: "What Vienna’s parents said.",
     pages: ["c3.1", "c13.3", "w-faq", "u-P", "u-V", "u-M", "u-L"],
   },
@@ -479,6 +488,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Paper 3", "Record, reflect, refine"], ["Paper 6", "Two units"]],
+    parts: [["what-changed", "The gloves by the sink", "The gloves by the sink"], ["what-changed", "When once wasn’t enough", "When once wasn’t enough"]],
     edge: "Which way of doing it lasts.",
     pages: ["c12", "c13", "c13.3", "c18"],
   },

@@ -76,7 +76,7 @@ const SMALL = 0.38; // how large a thought is when four people have it
 const FOOT = 0.17;
 const OVER = 0.67; // how far it tips: until its corner is on the floor
 const ON = 7.2; // the second its light comes on
-const REAL = 2.95; // the second at which the clip begins: they let go of it together
+const REAL = 7.45; // the second at which the clip begins: the phone stands, its light is on; they let go of it together
 const DONE = 12.4;
 const after = improv({ offers: [15, 17.5], nudge: [3.4, 4.4], nods: [2.4, 3.2], draws: [3.6, 5.4], leans: [3, 4.6], slips: [4.8, 6], us: [2.4, 3.2] }, { seed: 17, pause: [2.2, 6], first: 'offers' });
 /** Where the pale one stands with it: before all the rest, and wholly in the picture (on the left are the words). */
@@ -107,7 +107,7 @@ export default function yours({ scene }) {
   // What it films is what they see: the same picture as over their head.
   const film = who.filmed(((w - 0.2) * PHONE.w) / ((h - 0.2) * PHONE.h));
   film.scale.set(w - 0.2, h - 0.2, 1);
-  const real = broll('setup', { h: 1, round: 0.1 });
+  const real = broll('setup', { h: 1, on: true });
   real.scale.set((w - 0.2) / (640 / 336), h - 0.2, 1);
   real.renderOrder = 6;
   front.add(pane, film, real);

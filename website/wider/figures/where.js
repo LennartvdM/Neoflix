@@ -20,6 +20,7 @@ export const WHERE = {
     'A protocol that was acted out first': { ...beside('acted'), holds: ['six times in all'] },
     'Where it made little difference': { ...beside('alike'), holds: ['there was no clear difference between them'] },
     'If your patient can speak for themselves': { ...beside('patient'), holds: ['whether they can see it'] },
+    'In your own department': { ...beside('rehearsed'), holds: ['act it out in the room where it would happen, and record that'] },
     'Where else it has been done': { figure: 'fields', how: 'instead', whole: true, high: 330 },
   },
   'the-room': {
@@ -78,14 +79,14 @@ export const WHERE = {
     '58 sessions': { figure: 'sessions-of', how: 'instead', whole: true, high: 260, holds: ['with 113 recordings of nine different procedures'] },
     'What you could keep count of': beside('tally'),
     'When there’s less room for it': { figure: 'less-room', how: 'instead', whole: true, high: 330, holds: ['Skip a session, rather than the first look', 'Show five minutes of one recording in a meeting you already have.', 'Six sessions a year is also a rhythm.', 'Stop collecting new ones for a while, and finish two.'] },
-    'What helps, according to Leiden': beside('chair'),
+    'What helps, according to Leiden': { figure: 'helps', how: 'instead', whole: true, high: 420, holds: ['More than one person who leads it', 'a camera that only has to be switched on', 'Telling everybody what came out of it', 'Recording the same procedure again after a few months'] },
     'Once in a while, together': beside('few'),
     'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
   },
   'other-uses': {
     'Introducing something new': beside('newcomer'),
     'For teaching': { figure: 'teach', how: 'instead', whole: true, high: 330 },
-    'From a recording to a study': { ...beside('cords'), holds: ['In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation.'] },
+    'From a recording to a study': { figure: 'study', how: 'instead', whole: true, high: 1000, holds: ['Something keeps coming back', 'It becomes a question', 'You look at it properly', 'There’s an answer', 'And you can look again', 'In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation.'] },
     'Something they hadn’t known': { ...beside('attempt'), holds: ['An attempt took 65 seconds on average, while the guideline there says 30.'] },
     'Before any other use': beside('blur'),
     'Coaching in Melbourne': beside('two'),
@@ -106,7 +107,7 @@ export const WHERE = {
     'Even with a stopwatch': { ...beside('stopwatch'), holds: ['In 44 the recording showed a longer time than the form'] },
     'What people remember afterwards': { ...beside('narrow'), holds: ['they sometimes see little more than their own task'] },
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
-    'Doing both': beside('memory'),
+    'Doing both': { figure: 'doing-both', how: 'instead', whole: true, high: 760, holds: ['Debrief as you always do', 'Ask whether the recording can be used', 'Look at it together', 'Bring it to a session'] },
     'On your own ward': { figure: 'guess', how: 'before', foot: false, high: 230 },
   },
   'being-recorded': { 'What you could ask first': beside('ask-first'), 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
@@ -116,7 +117,7 @@ export const WHERE = {
     'How much sedation is needed': { ...beside('speaks'), holds: ['the nurse knows the baby best'] },
     'How a point is followed up': { figure: 'rounds', how: 'after', high: 460, holds: ['Leiden reviewed one kind of procedure a month and three in turn, so each came round after three months.', 'the gloves were still by the sink', 'So it was said once more, this time in the newsletter.', 'after nine months that was 120 points'] } },
   'two-units': {
-    'How they went about it': { ...beside('shared'), holds: ['they shared the screen, not the file'] },
+    'How they went about it': { figure: 'together', how: 'instead', whole: true, high: 1100, holds: ['they shared the screen, not the file', 'Choose a procedure', 'Find a recording on each side', 'Make a checklist from both guidelines', 'Take out what identifies somebody', 'Watch both, with a chair from each unit', 'Take it home'] },
     'What a guideline doesn’t show': beside('beyond'),
     'On your own ward': beside('guidelines'),
     'Seven differences': {

@@ -76,6 +76,8 @@ await check('every source and way on of the travelling interface has a page', as
 await check('every page behind the story is there, and so is what it leads to', async () => {
   const { GROUPS, LINKS, NAMES, PLACES, cut, paragraphs } = await import('../wider/content/places.js');
   const { SHEETS } = await import('../wider/content/sheets.js');
+  const { MORE } = await import('../wider/content/more.js');
+  for (const [page, part] of QUESTIONS.flatMap((q) => q.parts)) if (!MORE[page]?.some((x) => x.name === part)) throw new Error(`the film leads to "${part}" on ${page}, and there is no part of that name`);
   const listed = GROUPS.flatMap((g) => g.places);
   for (const slug of new Set([...listed, ...Object.keys(PLACES), ...QUESTIONS.map((q) => q.slug)])) {
     if (!PLACES[slug] || !listed.includes(slug)) throw new Error(`"${slug}" has no text, or is in no group`);
@@ -88,13 +90,13 @@ await check('every page behind the story is there, and so is what it leads to', 
     }
     for (const bit of paragraphs(PLACES[slug].text).flatMap(cut)) {
       if (typeof bit === 'string' && /\]\(/.test(bit)) throw new Error(`${slug}: a link that isn't one, in "${bit.slice(0, 60)}"`);
-      if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1)}/index.html`);
+      if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1).split("#")[0]}/index.html`);
     }
     for (const m of PLACES[slug].moments || []) await mustExist(`videos/session/${m.still}.webp`, 500);
     for (const id of PLACES[slug].sheets || []) if (!SHEETS[id]) throw new Error(`${slug}: no sheet "${id}"`);
   }
   const { CHANGED, OTHERS } = await import('../wider/content/what-changed.js');
-  for (const bit of [...CHANGED, ...OTHERS.units].flatMap((x) => cut(x.text))) if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1)}/index.html`);
+  for (const bit of [...CHANGED, ...OTHERS.units].flatMap((x) => cut(x.text))) if (bit.to?.startsWith('/')) await mustExist(`${bit.to.slice(1).split("#")[0]}/index.html`);
   for (const id of Object.keys(SHEETS)) await mustExist(`sheets/${id}/index.html`, 500);
   // Every page of the old toolbox leads on to one of them (or says why not).
   const { NOW } = await import('../wider/content/from-toolbox.js');

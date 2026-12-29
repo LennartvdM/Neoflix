@@ -11,6 +11,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
 - **The PowerPoint** compares care to Formula 1. Keep that?
+- **The people in the real clips**: do they agree to be seen on this site? New is a colleague with a mask, close by, in what the glasses recorded. And the shots that are still wanted: `travelling/film/REAL-FOOTAGE.md`.
 - **What is left in the old toolbox** and what each piece needs: `OLD-TOOLBOX.md`. Two are the owner's: what joining the network means, and who reads the legal lines of the sample protocol.
 
 ## Asked
@@ -29,6 +30,83 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 134 · Every named part has its picture
+
+The illustration's round 113 merged and read beside the text: "What helps, according to Leiden" (four pictures, one a line) and "In your own department" (a colleague plays the patient). Both say what the text says. In a window of 1026 the four stand as
+three and one; two and two would be calmer. Told.
+
+### 133 · The first sentence on the contents
+
+The story's newest merged: the contents leads on to the first page. Read the contents from top to bottom: under every title stands the first sentence of its answer. Under "What does it take?" that was "Mostly time." and nothing else; now it says
+how much. The others say enough by themselves.
+
+- **Lesson:** a first sentence is read twice, and the first time without the second one.
+
+### 132 · The real clips, cut
+
+The footage session's first pass merged (`travelling/film/REAL-FOOTAGE.md`). On "What do you record?" the three clips are shorter and light enough to play everywhere, the third one in the overview too. Its caption said "on another occasion": **mine, and wrong.**
+Looked at the film second by second: the clip on the phone at the end is Ruben putting on these very glasses. The new caption says so.
+
+- **Lesson:** watch a clip to its end before writing under it.
+
+### 131 · The five by hand, and the desk
+
+The story's session took over all five places from round 130. The illustration's round 109: on "For a head of department" each thing on the desk stands once more beside its own row. One row there was a sentence of its own among five things to
+decide; now it is one of them.
+
+### 130 · What stands beside a section without a subject
+
+The story's 413 merged: fifteen of our sections lie on no thread, and beside those now stands what says the most like it. All fifteen read beside their section. Ten are good or at least at home there. Five have a neighbour with the same words and
+another subject ("How much sedation is needed" with the hours in Leiden). For those I know better places by hand: sent to the story's session.
+
+- **Lesson:** likeness of words finds a neighbour, not always a reason.
+
+Merged after it: the illustration's round 108, on "We already debrief" (talking it over and the recording stand beside each other now, and "Doing both" has a drawing per step). Read beside the text: the same.
+
+**The real footage has a session of its own** (the owner asked, 2026-12-29): session_0192rgpAQ69VBuS5pMamtRCY, branch `claude/neoflix-footage`. Clips and stills on "What do you record?", "What does a session look like?" and "What changed
+because of it?" are its work; the words stay ours.
+
+### 129 · Two drawings beside their text
+
+The illustration session's round 106 merged and held against the text. *Side by side*: the new marks say what the table says, row by row. *Who you need*: beside their own words, except in a window of 1160, where the section is a little
+over 760 px wide and the five still stand on one floor above the rows. Told. (Now beside their own words at every width.)
+
+Merged after it: the illustration's round 107 (a drawing for each step from a recording to a study; the ring of 93 percent now stands at the step that says it), and the story's: without a film the column stays, so the text no longer jumps
+wider, for a visitor either.
+
+- **Lesson:** a limit in px is worth trying at the widest window that still has the old layout.
+
+### 128 · Why the check on pointing failed
+
+Merged the illustration session's round 105 (words in the drawings large enough to read; the discomfort in Murray's trauma centre as two rows) and looked at it beside its text: it says the same.
+
+"Lets go of the pointer" on "We already debrief" failed now and then since the column came. It isn't the drawing and not the step forward. The check leaves the film out, so after a moment the column beside the text goes, and the text
+goes from 865 to 1185 px wide while the pointer rests on the drawing. The check has to wait for that. It is the story's script: told. (Its newer version waits until the page stands still and points
+again when nothing took the pointer: three runs of three good.) The links on "We already debrief" go to their section now too, on a phone as well.
+
+- **Lesson:** a check that fails now and then is worth writing out frame by frame once.
+
+### 127 · In the new house
+
+The story's branch is on GitHub again (c4212c5) and merged: every section in one frame, a column beside the text with where else it is about this, and twelve threads. Their lines read beside our sections: they hold.
+
+- **Links to a section.** Asked for in round 114, there now: 85 of the 121 links in our texts go to the section they mean instead of the top of a page. The rest mean the whole page. `wider-more.mjs` fails when a section named in a link isn't
+  on that page. "We already debrief" still has five to a page: on a phone it has words of its own (`travelling/phone-pages.js`), and those have to change with it. Asked.
+- **The overview** has the column too, without the film: one can follow a subject there as on the site.
+- **Lesson:** a link that lands on the exact place shows at once whether it was right.
+
+### 126 · The order after a day of adding
+
+Seven parts came in today, each where there was room. Read as a list ("On this page"), three pages had lost their line. **Now:** the examples of what changed stand together, then what happened when once wasn't enough, then how a point is
+followed up; the first look has its questions right after the conversation, and then the choosing and the cutting; what a recording can't tell is the end of "What do you record?". No words changed.
+
+- **Lesson:** a part that is right on its page can still be in the wrong place on it. Read the list of parts after adding one.
+
+### 125 · What you can't tell from the picture
+
+The own-parts session read papers 1, 4 and 6 through as well, and found one thing: how a patient is doing is hard to judge from a recording alone (the review, after Oakley and Gelbart). On "What do you record?", checked, unchanged. Its
+work is done, and its heartbeats are off. The illustration session drew the parts of rounds 122 to 124.
 
 ### 124 · When once wasn't enough
 

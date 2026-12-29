@@ -316,19 +316,8 @@ someone claps, alone; the pale one, who thought of it, looks at us.
 
 ### Footage of real people (`broll.js`)
 
-Snippets of the researcher's film and of the toolbox's own clips, large,
-behind the actors, in their own colours, seen through a lens that finds its
-focus: a blur, sharp within the second, and out of focus again. The lens does that live, over the moving picture (`KEYS`),
-and only once in and once out: a cut has to fall while it is sharp and calm, at least half a second from either. (A blur baked into
-the clip as well, or a still of another moment under it, reads as a misplaced keyframe.) Never a slow
-fade, never a print: that is a memory, and this is happening. "Mainly there to
-prove that humans are already doing it": so only where someone in the scene
-does the very same thing, and in time with them. Each plays once a visit, and again the next time you come by, from
-either side (`AGAIN`); then it is gone for as long as you are there (the owner: "their job was to show evidence of real
-life people and that's all they ever had to do"), two to three seconds. Never sound, one to a
-scene. It is the only thing in the film that is not in its inks.
-At `offer`, `units`, `onfilm`, `peer`, `plan` and `together`; and on a screen at the end (`yours`) the phone shows who sets
-one up like that, seen from the camera.
+Three short shots, at `offer`, `peer` and `yours`: evidence that people already do this, while the drawn ones do the same. They move, come
+once a visit, one way in and one way out, and stand clear of everything. The rules, the stock-taking and what is still wanted: `REAL-FOOTAGE.md`.
 
 ### rounds: "Show what you see. No more looking at your back."
 - *Journey.* The thought goes back into the head; on the forehead is

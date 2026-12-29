@@ -9,7 +9,7 @@ import { CONTENTS_PAGE, ORDER } from '../travelling/site.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1].split(',') : null);
 const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
-const WIDTHS = (arg('--widths') || ['384', '620', '836', '1000', '1160', '1440', '1890']).map(Number);
+const WIDTHS = (arg('--widths') || ['384', '620', '836', '1000', '1100', '1185', '1250', '1440', '1890']).map(Number);
 const TEXTS = arg('--texts') || ['as-is', 'short', 'long'];
 const SLUGS = arg('--only') || [CONTENTS_PAGE, ...ORDER];
 

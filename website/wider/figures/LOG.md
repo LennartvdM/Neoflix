@@ -55,13 +55,118 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 114 · Nobody behind the words (2026-12-29)
+
+All 34 stops of six walks looked at in the real layout, at 836.
+
+- **Asking three times, the session itself** (`asked.jsx`): the front row was cut off by the edge of the card, and the camera (`frame.js`, `seen`) leaves out what is cut off. So in a panel with the words under it, five
+  large heads lay across them. Now the row stands there whole and smaller, on the floor. For a new walk: whatever may be cut off must be cut off by something that is drawn, such as a screen.
+- Then measured, in four windows, 368 stops: nothing else that can be seen lies under words.
+
+### 113 · The last two (2026-12-29)
+
+- **In your own department** (elsewhere, `own.jsx`, `Rehearsed`): the last named part that was only text. A colleague plays the patient, and says that it's all right: that is what the text is about, consent that you
+  can simply ask.
+- **What helps, according to Leiden** (to-keep-going, `helps.jsx`): it had the chair that changes hands, and so has *What had to be adjusted* on another page. The chair stays there. Here each of the four lines has a
+  picture of its own, laid out as the camera settings: the chair, one switch, a newsletter with a tick, and the same recording some months on.
+- (The wider site's session: in a window of 1026 the four stood as three and one. Two and two now, from one under the other to all in a row.)
+- What still has none on purpose: quotes, word for word, and the parts where the wider site's session has a drawing of its own.
+
+### 112 · High contrast, once more (2026-12-29)
+
+A standing rule, so after a day of new figures: names, contrast, the tree a screen reader gets, and Windows' high contrast (forced colours), with today's six new or changed figures and five walks looked at.
+
+- **The walks**: since the camera of 2026-12-28 what a walk says of its floor, its soft edges and what may stick out went before what is said here for high contrast. Under the words of the family's walk lay a white
+  circle on a grey ground. Now it goes first again: the picture is a pale plate, and the words stand on the reader's own ground.
+- **Side by side**: the line between doctors and nurses, who have separate sessions in Melbourne, was gone. Back.
+- **The marker** (`.nfg-stroke`) is an outline there, as in a walk.
+- Good as it was: the table of two ways is a table with its heads, the steps are lists, and no drawing is read out twice.
+
+### 111 · One marker (2026-12-29)
+
+The owner's highlighter (turquoise, crisp; passed on by the story's session) was in the walks already. Two figures outside a walk marked words in their own way.
+
+- **In the United States** (`consent.jsx`, `Nine`): pointing at words dimmed the parents they aren't about, and the words themselves showed nothing. Now they get the marker, and it goes the other way as well: point at
+  the two who can opt out, and both places in the sentence that are about them light up.
+- **What there is to decide** (`desk.jsx`): the whole row went grey-blue; now the name gets the marker.
+- For the next one: `.nfg-stroke` round the words, with `.on` (BRIEF.md).
+- The paper of round 110 is whole: the story's session took its half, and measures 164 sheets too.
+
+### 110 · On paper (2026-12-29)
+
+All pages printed (A4, margins of 14 mm) and looked at. The drawings are right, also the new ones, but it wasted paper: 170 sheets for 21 pages, many of them half empty.
+
+- **Why**: on paper `.trv-pg__main` is still a grid, and Chrome moves a whole section of a grid to the next sheet rather than break it; and every card of mine asked not to be broken either.
+- **Mine, done**: a list or a table may go on over the page between two rows, never with one row alone, and what stands over it stays with it. *What you get from each* stays whole: its head has pictures, and a second
+  sheet repeated them across the title.
+- **The story's, offered** (`page.css`): a block in place of the grid, and running text that may break with three lines on either side. Tried here with mine: 164 sheets, no heading alone, every sheet to take along
+  still on one, and the paper check passes. Mine without theirs is 171: one more, at *How the four compare*.
+
+### 109 · Found back beside the words (2026-12-29)
+
+- **What there is to decide** (`desk.jsx`): six things on one desk, and six rows under it that don't line up with them. Unlike the floor of *Who you need*, the desk is a picture that says something as a whole: whoever
+  sits behind it can only just look over it. So it stays, and each thing stands once more, small, beside its own row, at every width.
+
+### 108 · Two ways, beside each other (2026-12-29)
+
+Nine more pages looked at whole in the owner's window (the scrollytells aside, which these photographs leave out); with these, all of them have been. *We already debrief* was the weakest.
+
+- **What you get from each** (`tables.jsx`, `Ways`): a comparison whose two sides stood under each other at 836, five times over, without the two pictures. Now they stay beside each other down to a phone, each under
+  its picture, and what it is about goes over the two. *Better, and shorter.* It says it is a table by its roles, because a row laid out as a grid may no longer be one to a screen reader.
+- **Doing both**: four steps beside one drawing, as in rounds 103 and 107, and done the same way (`together.jsx`, `Both`): three who talk, a question, the few with the chair, and everybody. `memory` is gone.
+- For whoever adds a figure: its name becomes a class (`nfg-<name>`), so one that is already a class in figures.css puts the whole figure in that layout (`both` did).
+
+### 107 · The ring where its number is (2026-12-29)
+
+Six more pages read whole in the owner's window.
+
+- **From a recording to a study** (other-uses): the ring of 93 percent stood at the first of five steps, and its number is in the fourth. *Better*, in the manner of round 103 (`together.jsx`, `Study`): the same baby on
+  three recordings, a thought about the vocal cords, ultrasound, the ring round shut cords, and a recording once more. The caption in the ring is gone: the step beside it says it, median and eight babies included.
+
+### 106 · Everybody beside their own words (2026-12-29)
+
+Three more pages read whole in the owner's window.
+
+- **Who you need** (`crew.jsx`): five on one floor over five columns, but at 836 those columns are rows, and the five stood on top of all of them. Everybody stands beside their own words
+  now, as on a phone they stood over them. At first the floor stayed in a wide window, but the words are rows there too (the wider site's session saw it), so it is gone.
+- **Side by side** (`compare.jsx`): three of the seven rows had no mark, so the eye skipped them: what they record, parents, and what they find difficult. Now all have one, except where nothing is told or measured.
+  A waiver is a balloon that isn't there.
+
+### 105 · Small print (2026-12-29)
+
+Three pages read whole in the real layout, and then every word that is written inside a drawing measured as it is on the screen, in three windows and at every stop of every walk.
+
+- **Discomfort, 3 to 2** (`consent.jsx`): two people half over each other, with four labels that touched. Now a row for before and a row for a year later, over one scale. *Better.*
+- **Camera settings**: 1080p, 720p, 30 and 60 were 8.4 px beside their lines; now 12.
+- **On a phone** what is written in a walk was 8 to 9 px (a drawing of 560 in 330); now 10 to 11. Not larger: the longest label is as wide as its card.
+- Left alone: *How it came to a time-out*. Five steps under one drawing, but that drawing plays the time-out itself, and five more would only talk through it.
+
+### 104 · In the real layout, and what no page used any more (2026-12-29)
+
+The story's branch is on GitHub again (c4212c59) and merged, without a conflict: its stage, camera, columns and "More about this". Looked at in it, at 836 by 975: seven stops of my walks, *When once wasn't enough*, the six
+steps, the new scene and the stopwatch. All stand as meant. `scripts/travelling-layout.mjs` (22 pages, seven widths, texts too short and too long) finds nothing over, out of or cut off.
+
+- **Thrown out**: twelve drawings that were on no page (the first day's heads, squares and bars, seven years as a bar, eleven hours in squares, and eight scenes beside lists that have something better now), with their
+  styles. `figures-check` fails from now on when a drawing is on no page.
+- `scripts/figures-sheet.mjs` (all figures on one page) no longer scrolls through a walk: in a low window every stop has a picture of its own, and it takes those.
+
+### 103 · A scene for every step (2026-12-29)
+
+Measured again, at 836 by 975: the longest stretch without anything to look at is now, on nearly every page, the list of sources at the end, and that may stay quiet. The longest that is really read was
+*How they went about it* (two-units): one small scene at the top, and then five steps beside an empty column.
+
+- **Six steps, six scenes** (`together.jsx`), the two units in two colours: a tube both know, two recordings that look alike, two guidelines that become one list, the patient's data covered, four people before two
+  screens, and the notes home. *Kept, in place of the list, which it is itself*: numbered, every word and link as it was. First there was an equals sign between the two recordings, but the text says "as alike as
+  possible"; and the lists at home were ticked off, while they only "wrote down what became of it".
+- The scene that stood there (`Shared`) is gone; the fourth and fifth step say it now.
+
 ### 102 · Five moments, and what the picture doesn't show (2026-12-29)
 
 Expected: that somebody on the contents finds the right list under *What there is to use* before reading one.
 
 - **What there is to use**: five long lists, with nothing to look at. A small scene at the head of each (`moments.jsx`), by the moment: reading a plan together, the camera on its tripod, four people before a
-  recording, a list with one thing left to do, a shelf. They only repeat the name under them, so a screen reader passes over them, and paper leaves them out. *Ready, not placed yet*: it takes one line in
-  `Page.jsx`, which is the story's; tried there at 836 and taken out again. The check fails when a list gets a name without a picture.
+  recording, a list with one thing left to do, a shelf. They only repeat the name under them, so a screen reader passes over them, and paper leaves them out. *Kept*: the story's
+  session placed them; on a phone they stay out, because the lists are folded there. The check fails when a list gets a name without a picture.
 - **What you can’t tell from the picture** (what-is-recorded, new from the own-parts session): the same baby on two recordings, one with a question mark, one with the monitor in it. *Kept*, with its sentence.
 
 ### 101 · When once wasn't enough (2026-12-29)

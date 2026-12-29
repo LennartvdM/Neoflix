@@ -272,12 +272,12 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     leadCrowd: (t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.crowd(seenLast) : []),
     /**
      * What is on film goes quiet: beside a text one reads it has the colours of all the rest (footage.js, `colours`), and its own when it is pointed at. (The owner, 2026-12-29: it was washed first, half
-     * of its own colour, and that "looks like a colour blind mode rather than a muted palette".) From the one to the other the pictures go over into each other; before there is one, it is simply so.
+     * of its own colour, and that "looks like a colour blind mode rather than a muted palette".) From the one to the other the pictures go over into each other; before there is one, it is simply so. `atOnce`: too, where the picture moves (it would be there twice).
      */
-    calms(to = 0) {
+    calms(to = 0, atOnce = false) {
       const yes = to < 0.5;
       if (yes === inColour()) return;
-      if (seenLast && now) {
+      if (seenLast && now && !atOnce) {
         api.draw(second);
         cel.keeps(COLOURS);
       }

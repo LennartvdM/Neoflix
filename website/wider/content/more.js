@@ -8,7 +8,7 @@
  * · number { figure, what } · passage { text, who } · history { name, text } · text { name, text }
  * · dialogue { name, at, lines: [{ who, text }], note } (what was said, word for word; `at` is the second in the film it starts). Each has `from`: names of sources (places.js, NAMES).
  * Not part of PLACES on purpose: places.js is in the first chunk of every page (routeMeta.js), and this only belongs on its own page.
- * · clip { name, clips: [{ src, alt, what }] } (real clips out of the toolbox, by their address under /docs-assets/; each needs its picture in public/travelling/clips/<name>.webp)
+ * · clip { name, clips: [{ src, alt, what }] } (real clips out of the toolbox, cut by scripts/broll-cut.py into public/travelling/clips/, each with its picture, <name>.webp)
  * A part, or one step, may name a small living drawing beside it: `draw: 'changed/gloves1'` (the folder in public/wider/ and the act; travelling/Page.jsx draws it).
  * Links in a text are written as in places.js. A passage is verbatim, from the four open papers, the film's subtitles or the toolbox.
  * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
@@ -32,9 +32,9 @@ export const MORE = {
     {
       kind: 'clip', name: 'In use',
       clips: [
-        { src: '/docs-assets/gopro-aangezet-op-opvangkamer-geknipt.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind him.', what: 'The GoPro is switched on in the resuscitation room.' },
-        { src: '/docs-assets/ruben-zet-bril-op.mp4', alt: 'Ruben takes the glasses and a small recorder from a trolley, clips the recorder on and puts the glasses on.', what: 'Ruben puts on the eye-tracking glasses. The cable goes to a small recorder.' },
-        { src: '/docs-assets/opzetten-tobii-bril.mp4', alt: 'A room on the unit, first from the height of a table, then moving as the glasses are picked up. Somebody stands there with a phone.', what: 'What the glasses record themselves, on another occasion: first from the table, then as they’re picked up.' },
+        { src: '/travelling/clips/gopro.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind him.', what: 'The GoPro is switched on in the resuscitation room.' },
+        { src: '/travelling/clips/glasses-on.mp4', alt: 'Ruben takes the glasses and a small recorder from a trolley, clips the recorder on and puts the glasses on.', what: 'Ruben puts on the eye-tracking glasses. The cable goes to a small recorder.' },
+        { src: '/travelling/clips/through-the-glasses.mp4', alt: 'A room on the unit, first from the height of a table, then moving as the glasses are picked up. Somebody with a phone comes over and shows what was filmed on it.', what: 'What the glasses record themselves: first from the table, then as they’re picked up. At the end a colleague shows, on a phone, how they were put on.' },
       ],
       from: ['Toolbox 6'],
     },
@@ -74,16 +74,16 @@ export const MORE = {
         { at: 'Before the procedure', text: 'If {camera: the camera} is in place beforehand, it only has to be switched on. Check that {front: nobody will be standing in front of it}, and listen to {sound: a few seconds of sound}.' },
         { at: 'Say that it’s on', text: '{says: One sentence} before you begin is enough, as long as {team: everybody in the room} has heard it.' },
         { at: 'Start early', text: '{start: The preparation} and {timeout: the time-out} are part of it. At one of the hospitals in Philadelphia the beginning is sometimes missing, because {button: nobody pressed the button in time}.' },
-        { at: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. Then how {comes: everybody responded} is on it as well.\n\nA complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake).' },
-        { at: 'Take it off the device', text: 'In Leiden this is the first thing that happens after a recording: {takes: somebody takes it off}, and it goes to {server: a protected server}. [How long it’s kept](/questions/kept-for) there differs a lot between the units.' },
+        { at: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. Then how {comes: everybody responded} is on it as well.\n\nA complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake#If something goes wrong).' },
+        { at: 'Take it off the device', text: 'In Leiden this is the first thing that happens after a recording: {takes: somebody takes it off}, and it goes to {server: a protected server}. [How long it’s kept](/questions/kept-for#How long, where, and for whom) there differs a lot between the units.' },
         { at: 'And on your own ward', text: 'You can begin with {phone: a phone that belongs to the ward}, on a stand. Have {it: somebody from IT} set it up, so that it’s locked and nothing goes to the cloud.\n\nAnd agree on {who: who takes the recording off it}, so that it never stays there.' },
       ],
       steps: [
         { title: 'Prepare what you can', text: 'Put the camera in place before the procedure, so that it only has to be switched on. Check that nobody will be standing in front of it, and listen to a few seconds of sound.' },
         { title: 'Say that it’s on', text: 'One sentence before you begin is enough, as long as everybody in the room has heard it.' },
         { title: 'Start early', text: 'The preparation and the time-out are part of it.' },
-        { title: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. A complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake).' },
-        { title: 'Take it off the device', text: 'In Leiden this is the first thing that happens after a recording, and then it’s stored on a protected server. Agree with IT on how. [How long it’s kept](/questions/kept-for) after that differs a lot between the units.' },
+        { title: 'Leave it running', text: 'Also when things don’t go as planned, unless the recording gets in the way of care. A complication is reported as it always is, [whether it was recorded or not](/questions/a-mistake#If something goes wrong).' },
+        { title: 'Take it off the device', text: 'In Leiden this is the first thing that happens after a recording, and then it’s stored on a protected server. Agree with IT on how. [How long it’s kept](/questions/kept-for#How long, where, and for whom) after that differs a lot between the units.' },
       ],
       from: ['Paper 4', 'Paper 2', 'Toolbox 8.3', 'Leiden', 'Philadelphia', 'Quick-start'],
     },
@@ -99,12 +99,6 @@ export const MORE = {
       from: ['Paper 2', 'Paper 4', 'Philadelphia'],
     },
     {
-      kind: 'text', name: 'What you can’t tell from the picture',
-      text: 'How a patient is doing is hard to see on a recording alone. In a study of trauma in children it was difficult to judge that without the vital signs beside it. With newborns it’s the colour, the Apgar score and how much a baby was stimulated that people see differently.\n\nSo it helps to have the monitor in the picture or next to it, as in Leiden, Philadelphia and Melbourne. And [ask the people who were there](/questions/the-first-look), because something can be obvious to them that nobody else can see.',
-      note: 'Both studies are described in the literature review from Leiden. We haven’t read them ourselves.',
-      from: ['Paper 1', 'Leiden', 'Philadelphia', 'Melbourne'],
-    },
-    {
       kind: 'steps', name: 'The sound in Leiden',
       steps: [
         { title: 'No sound', text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound.' },
@@ -113,6 +107,12 @@ export const MORE = {
       ],
       note: 'People can be recognised by their voices. So the old toolbox advises asking staff for explicit consent for the sound, and deleting it afterwards if you don’t need it.',
       from: ['Paper 4', 'Toolbox 3.3'],
+    },
+    {
+      kind: 'text', name: 'What you can’t tell from the picture',
+      text: 'How a patient is doing is hard to see on a recording alone. In a study of trauma in children it was difficult to judge that without the vital signs beside it. With newborns it’s the colour, the Apgar score and how much a baby was stimulated that people see differently.\n\nSo it helps to have the monitor in the picture or next to it, as in Leiden, Philadelphia and Melbourne. And [ask the people who were there](/questions/the-first-look#From the recording to the session), because something can be obvious to them that nobody else can see.',
+      note: 'Both studies are described in the literature review from Leiden. We haven’t read them ourselves.',
+      from: ['Paper 1', 'Leiden', 'Philadelphia', 'Melbourne'],
     },
   ],
   'the-room': [
@@ -186,7 +186,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'history', name: 'What staff in Melbourne said',
-      text: 'In Melbourne eleven doctors and eleven nurses were interviewed about [the sessions there](/questions/a-session). All of them found them useful. Several said that they get to see too few resuscitations to feel competent, and that this way they see more of them.\n\nSome were afraid of being judged by their colleagues, junior nurses in particular, and [hesitated to be recorded](/questions/the-staffs-say) or to say something in the group. Some nurses suggested that a nurse could lead as well, since the sessions were all led by a doctor.\n\nHalf of them had been to a single session, and none of the nurses had gone through a recording of their own. Those who didn’t care for it may not have responded. And since the consultant who runs the sessions was one of the researchers, people may have been milder than they would otherwise be, although somebody else did the interviews.',
+      text: 'In Melbourne eleven doctors and eleven nurses were interviewed about [the sessions there](/questions/a-session#How it goes in Melbourne). All of them found them useful. Several said that they get to see too few resuscitations to feel competent, and that this way they see more of them.\n\nSome were afraid of being judged by their colleagues, junior nurses in particular, and [hesitated to be recorded](/questions/the-staffs-say#What people were hesitant about) or to say something in the group. Some nurses suggested that a nurse could lead as well, since the sessions were all led by a doctor.\n\nHalf of them had been to a single session, and none of the nurses had gone through a recording of their own. Those who didn’t care for it may not have responded. And since the consultant who runs the sessions was one of the researchers, people may have been milder than they would otherwise be, although somebody else did the interviews.',
       from: ['Weimar 2025'],
     },
   ],
@@ -207,20 +207,36 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'steps', name: 'From the recording to the session',
       tells: [
         { at: 'Before anybody else', text: '{them: The people in the recording} look at it with {chair: the chair}. {others: The others} see it later, and only if everybody in it agrees.' },
-        { at: 'What do you remember?', text: 'It’s a good question to begin with, {play: before you press play}. In the delivery room, what was written in the file afterwards turned out to [differ often](/questions/we-debrief) from what the recording showed, and {them: people remember} it each in their own way.' },
+        { at: 'What do you remember?', text: 'It’s a good question to begin with, {play: before you press play}. In the delivery room, what was written in the file afterwards turned out to [differ often](/questions/we-debrief#Even with a stopwatch) from what the recording showed, and {them: people remember} it each in their own way.' },
         { at: 'What the camera missed', text: 'Then you watch it. The recording doesn’t show {around: what was going on around it}: how busy it was, the time of day, what had happened just before. {them: They can say so}, and the group won’t know it otherwise.' },
         { at: 'Which part to show', text: 'For a session of half an hour {fifteen: about fifteen minutes} is enough, so that half of the time is left to talk. {cut: The beginning and the end}, where nothing happens, can go.' },
-        { at: 'Whether it can be shown', text: 'This is a separate question from whether it could be recorded, and {them: the answer can be different}. [If one of them says no](/questions/the-staffs-say), it isn’t shown.' },
+        { at: 'Whether it can be shown', text: 'This is a separate question from whether it could be recorded, and {them: the answer can be different}. [If one of them says no](/questions/the-staffs-say#If somebody says no), it isn’t shown.' },
         { at: 'And on your own ward', text: 'To begin with you can keep it smaller than {time: the two to three hours} in Leiden: one recording, the people who are in it, and {ask: one question}, for instance what went well.\n\nThere are more of them on [the sheet for a first look](/sheets/first-look).' },
       ],
       steps: [
         { title: 'Look at it together', text: 'The chair and the people in the recording, before anybody else.' },
         { title: 'Decide what it’s about', text: 'A theme such as communication, or an open discussion. Leiden lets it depend on how intensive the care was.' },
         { title: 'Choose the fragments', text: 'About fifteen minutes altogether, for a session of half an hour. Cut the beginning and the end where nothing happens.' },
-        { title: 'Ask whether it can be shown', text: 'This is a separate question from whether it could be recorded, and [the answer can be different](/questions/the-staffs-say).' },
+        { title: 'Ask whether it can be shown', text: 'This is a separate question from whether it could be recorded, and [the answer can be different](/questions/the-staffs-say#Asking three times, as in Leiden).' },
         { title: 'Invite them', text: 'The people in the recording can tell the others what isn’t in the picture.' },
       ],
       from: ['Paper 4', 'Paper 1', 'Toolbox 9', 'Toolbox 11.3'],
+    },
+    {
+      kind: 'table', name: 'Three more questions, and why',
+      heads: ['', 'What it brings up'],
+      rows: [
+        ['What went well?', 'Something to begin the session with.'],
+        ['Did you see anything you hadn’t noticed at the time?', 'What people did without realising it, or how long something really took.'],
+        ['What would you like to ask your colleagues?', 'A question of their own, so that the session is about something they want to know. In the film, Ruben’s was about the catheter, and it led to a tip that others could use.'],
+      ],
+      note: 'All the questions are on [the sheet for a first look](/sheets/first-look).',
+      from: ['Toolbox 10', 'Paper 2', 'film'],
+    },
+    {
+      kind: 'passage',
+      text: 'The viewing of a video with the participants prior to the session gave the necessary context and was considered a success factor and an important precondition for a safe learning environment.',
+      who: 'The team in Leiden', from: ['Paper 4'],
     },
     {
       kind: 'list', name: 'Which recording to show',
@@ -241,28 +257,12 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Showing only a part', 'Nearly always. In half an hour there’s room for about fifteen minutes of recording.', 'Write down the times, and go straight to them while you show it. Then there’s nothing to edit, and no second copy to look after.'],
         ['Cutting something off', 'If nothing happens at the beginning or the end, or if there’s something on it that isn’t for the group.', 'Many simple programs can do this. Ask IT which one you may use.'],
         ['A few words in the picture', 'If people need to see the time, or what is being given.', 'The same kind of program can do it. You can also just say it.'],
-        ['Blurring a face', 'If it goes to people outside your own team, such as [another hospital](/questions/two-units). In a session of your own the people in it have agreed that they can be recognised.', 'This takes more time, because the blur has to follow whoever moves. Look at the whole recording afterwards: a second in between can be enough to recognise somebody.'],
+        ['Blurring a face', 'If it goes to people outside your own team, such as [another hospital](/questions/two-units#How they went about it). In a session of your own the people in it have agreed that they can be recognised.', 'This takes more time, because the blur has to follow whoever moves. Look at the whole recording afterwards: a second in between can be enough to recognise somebody.'],
         ['What else gives somebody away', 'In the same case: voices, a name on the bed or the monitor, a date.', 'Leave out the sound or change the voices, and cover what can be read.'],
-        ['Where you do it', 'Always', 'On a computer of the hospital, and not on a website, because then the recording leaves the hospital. A copy is a recording as well, so it goes when the original is [deleted](/questions/kept-for).'],
+        ['Where you do it', 'Always', 'On a computer of the hospital, and not on a website, because then the recording leaves the hospital. A copy is a recording as well, so it goes when the original is [deleted](/questions/kept-for#How long, where, and for whom).'],
       ],
-      note: 'That one can cut, add words and blur is advice from the old toolbox, and Leiden and Vienna did blur what could identify a patient before they watched together. How to go about it is mostly our own suggestion. Blurring doesn’t take the place of asking: for a new use, people are [asked again](/questions/other-uses).',
+      note: 'That one can cut, add words and blur is advice from the old toolbox, and Leiden and Vienna did blur what could identify a patient before they watched together. How to go about it is mostly our own suggestion. Blurring doesn’t take the place of asking: for a new use, people are [asked again](/questions/other-uses#Before any other use).',
       from: ['Toolbox 9.2', 'Paper 6', 'Toolbox 11.3'],
-    },
-    {
-      kind: 'table', name: 'Three more questions, and why',
-      heads: ['', 'What it brings up'],
-      rows: [
-        ['What went well?', 'Something to begin the session with.'],
-        ['Did you see anything you hadn’t noticed at the time?', 'What people did without realising it, or how long something really took.'],
-        ['What would you like to ask your colleagues?', 'A question of their own, so that the session is about something they want to know. In the film, Ruben’s was about the catheter, and it led to a tip that others could use.'],
-      ],
-      note: 'All the questions are on [the sheet for a first look](/sheets/first-look).',
-      from: ['Toolbox 10', 'Paper 2', 'film'],
-    },
-    {
-      kind: 'passage',
-      text: 'The viewing of a video with the participants prior to the session gave the necessary context and was considered a success factor and an important precondition for a safe learning environment.',
-      who: 'The team in Leiden', from: ['Paper 4'],
     },
     {
       kind: 'table', name: 'How the units arrange it',
@@ -284,9 +284,9 @@ So the sessions changed along the way. They added a closing round, in which the 
       // Read along with a picture (wider/figures/begins.jsx): {name: these words} point at something in it.
       tells: [
         { at: 'Find a few who want to go first', text: 'Begin with {few: a few colleagues who don’t mind being recorded}. It helps if others trust them, and if they aren’t all from one profession. In Leiden there were five.\n\nYou’ll need them twice: to be in the first recording, and to explain it to the rest. You could {ask: ask it} like this: “We’d like to record something we do every day, and look at it together afterwards. Would you mind being in the first one?”' },
-        { at: 'Tell everybody', text: 'Then {team: the rest of the team}. Everybody who may be involved should hear about it before it begins, and in more than one meeting, because there’s always somebody who couldn’t be there.\n\nWhat they’ll want to {told: hear from you} is what it’s for, who gets to see a recording, and [how long it’s kept](/questions/kept-for). That it won’t be used to assess anybody can’t be said too often. There’s [a message you can send round](/sheets/team).' },
-        { at: 'Knock on three doors', text: '{head: Management} has to agree. A small trial is the easiest thing to ask for, and [this is what they tend to ask](/questions/to-decide).\n\n{privacy: Privacy or legal} can tell you what has to be asked of [families](/questions/the-familys-say) and of [staff](/questions/the-staffs-say). {it: IT} can set up the phone, and arrange how a recording gets from there to a protected place.\n\nIn an American survey, this is what held units back most when they wanted to begin, so it’s worth starting early.' },
-        { at: 'Choose something ordinary', text: 'Take {procedure: a procedure you do often and know well}, with little at stake, so that the first recording isn’t the difficult one. Keep it short.\n\n{phone: A phone that belongs to the ward} will do. Put it on a stand, with its notifications off, and look beforehand whether somebody will be standing in front of it. [What the four units use](/questions/what-is-recorded) can wait until later.' },
+        { at: 'Tell everybody', text: 'Then {team: the rest of the team}. Everybody who may be involved should hear about it before it begins, and in more than one meeting, because there’s always somebody who couldn’t be there.\n\nWhat they’ll want to {told: hear from you} is what it’s for, who gets to see a recording, and [how long it’s kept](/questions/kept-for#How long, where, and for whom). That it won’t be used to assess anybody can’t be said too often. There’s [a message you can send round](/sheets/team).' },
+        { at: 'Knock on three doors', text: '{head: Management} has to agree. A small trial is the easiest thing to ask for, and [this is what they tend to ask](/questions/to-decide#If they come to you).\n\n{privacy: Privacy or legal} can tell you what has to be asked of [families](/questions/the-familys-say#What the units ask) and of [staff](/questions/the-staffs-say#Asking three times, as in Leiden). {it: IT} can set up the phone, and arrange how a recording gets from there to a protected place.\n\nIn an American survey, this is what held units back most when they wanted to begin, so it’s worth starting early.' },
+        { at: 'Choose something ordinary', text: 'Take {procedure: a procedure you do often and know well}, with little at stake, so that the first recording isn’t the difficult one. Keep it short.\n\n{phone: A phone that belongs to the ward} will do. Put it on a stand, with its notifications off, and look beforehand whether somebody will be standing in front of it. [What the four units use](/questions/what-is-recorded#What the units use) can wait until later.' },
         { at: 'Record it', text: 'On the day itself you ask {them: everybody who will be in it}. If one of them would rather not, you don’t record, and you try again another time.\n\nWhen {on: it’s on}, say so once, and leave it running. Afterwards the recording goes from the phone to the place you agreed on with IT.' },
         { at: 'Look at it with those who were in it', text: 'Nobody else has seen it yet. {them: The people who were in it} look at it with you, and you begin with what went well.\n\nAt the end you ask whether {shown: it can be shown} to the others. That’s a new question, and the answer can be a different one. There are [a few questions for this first look](/sheets/first-look) that you can take along.' },
         { at: 'Half an hour with the team', text: 'Choose {time: half an hour in which both doctors and nurses can come}. {you: You} open it: it’s for learning, and thank you to {them: the people who let themselves be recorded}.\n\nThen a few rules for {team: everybody}. Be specific, describe without judging, and talk about what was done, not about who did it. The rest is mostly helping people say what they saw. [A list for the chair](/sheets/chair) goes from the week before to the last five minutes.' },
@@ -295,8 +295,8 @@ So the sessions changed along the way. They added a closing round, in which the 
       ],
       steps: [
       { title: 'Decide what you want from it', text: 'Getting better at one procedure, for instance, or seeing where a process stalls.' },
-      { title: 'Explain it to the team and to management', text: 'To everybody who will be involved, and in more than one meeting. Management has to agree, and [this is what they tend to ask](/questions/to-decide).' },
-      { title: 'Write down how you handle privacy', text: 'Consent of [staff](/questions/the-staffs-say) and [families](/questions/the-familys-say), where a recording is stored, who may see it and [how long it’s kept](/questions/kept-for).' },
+      { title: 'Explain it to the team and to management', text: 'To everybody who will be involved, and in more than one meeting. Management has to agree, and [this is what they tend to ask](/questions/to-decide#If they come to you).' },
+      { title: 'Write down how you handle privacy', text: 'Consent of [staff](/questions/the-staffs-say#Asking three times, as in Leiden) and [families](/questions/the-familys-say#What the units ask), where a recording is stored, who may see it and [how long it’s kept](/questions/kept-for#How long, where, and for whom).' },
       { title: 'Find a few people who want to go first', text: 'Colleagues who don’t mind being recorded and who can explain it to the others.' },
       { title: 'Choose something routine', text: 'A familiar procedure with little at stake, so that the first recording isn’t the difficult one. [What the four units record](/questions/what-is-recorded).' },
       { title: 'Keep the equipment simple', text: 'A phone that belongs to the ward will do. Have IT set it up, so that it’s locked and nothing goes to the cloud.' },
@@ -314,7 +314,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'If you’re the only one so far',
-      text: 'That may well be so at first. Ask what holds the others back before you explain it again. It may be [the camera itself](/questions/the-staffs-say), but it may also be the time, or something that happened with a recording before. Each of those asks for something else, and a better explanation doesn’t help with all of them.\n\nYou don’t need to win over the whole ward. For a first recording you need the people who are in it, and somebody to look at it with. You could show a few minutes of [the session film](/questions/a-session) in a break, or [act something out](/questions/elsewhere) and record that, so that there’s no patient in it.\n\nIf the answer is still no, leave it for a while. Nobody can be made to take part in this, and people who feel pushed aren’t likely to say much in a session. In the meantime you can ask somebody from [another hospital](/questions/like-ours) whether you may sit in on one of theirs.',
+      text: 'That may well be so at first. Ask what holds the others back before you explain it again. It may be [the camera itself](/questions/the-staffs-say#What people were hesitant about), but it may also be the time, or something that happened with a recording before. Each of those asks for something else, and a better explanation doesn’t help with all of them.\n\nYou don’t need to win over the whole ward. For a first recording you need the people who are in it, and somebody to look at it with. You could show a few minutes of [the session film](/questions/a-session) in a break, or [act something out](/questions/elsewhere#A protocol that was acted out first) and record that, so that there’s no patient in it.\n\nIf the answer is still no, leave it for a while. Nobody can be made to take part in this, and people who feel pushed aren’t likely to say much in a session. In the meantime you can ask somebody from [another hospital](/questions/like-ours#If you write to one of them) whether you may sit in on one of theirs.',
       note: 'We haven’t found anybody who describes how this goes, so these are our own suggestions.',
       from: ['Paper 2'],
     },
@@ -411,10 +411,10 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Trauma, in a team that was new to it (Murray, 2025)', 'A year after they had begun, people rated the communication and the leadership higher, and minded being recorded less', 'It’s what they thought of it themselves, and it may not have been the same people who answered both times.'],
         ['Cardiac arrest in the emergency department (Brooks, 2021)', 'Shorter interruptions for checking the pulse, and more of the time spent on chest compressions', 'It improved in the same period, which doesn’t show that it was because of the review. Whether more of them survived isn’t in the summary.'],
         ['Cardiac arrest in another emergency department (Rolston, 2020)', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'Mechanical chest compressions and a nurse leading the resuscitation were introduced together with the review. Survival went from 3 to 7 percent, a difference small enough to be chance.'],
-        ['Doctors in training (Robbrecht, 2025)', 'Knowledge, skills or behaviour, in most of eleven studies', 'They looked at a recording of themselves, mostly [with a supervisor](/questions/other-uses), so not in a session with the team. Most studies had no group to compare with. Only one looked at patients, and found that anaesthetic blocks worked better.'],
+        ['Doctors in training (Robbrecht, 2025)', 'Knowledge, skills or behaviour, in most of eleven studies', 'They looked at a recording of themselves, mostly [with a supervisor](/questions/other-uses#Coaching in Melbourne), so not in a session with the team. Most studies had no group to compare with. Only one looked at patients, and found that anaesthetic blocks worked better.'],
         ['Endoscopy (Raphael, 2019)', 'Doing the time-out before a procedure, from 70 to 95 percent, still so after nearly two years', 'One specific habit. They also gave somebody the lead and made the checklist shorter, and the recordings were audited from a distance, which is something else than colleagues looking back together.'],
         ['Practising on a mannequin in Uganda (Odongkara, 2020)', 'Knowledge and skills in resuscitating newborns, over the six months after a training: a score of 84 where recordings of the practice had been looked at, and 81 where they hadn’t', 'Which of the 26 health facilities got it was decided by drawing lots, and that makes it the fairest comparison here. They were practising, though, so it doesn’t tell how real births went. The difference is small as well.'],
-        ['New doctors in Sydney, putting on protective clothing (Wyer, 2021)', 'Nothing more than in the group that only talked it over. Both improved somewhat in the course of a year.', 'It was a small study: 72 began and 39 finished. The other group had the same discussions, only without the recording, and those may have helped too. [More about it](/questions/elsewhere) is on another page.'],
+        ['New doctors in Sydney, putting on protective clothing (Wyer, 2021)', 'Nothing more than in the group that only talked it over. Both improved somewhat in the course of a year.', 'It was a small study: 72 began and 39 finished. The other group had the same discussions, only without the recording, and those may have helped too. [More about it](/questions/elsewhere#Where it made little difference) is on another page.'],
         ['Trauma teams, a review of 28 studies (Othman, 2026)', 'How teams worked together, how well they kept to the protocol, and the time until important steps', 'There was little evidence that it lasts, or that patients are better off.'],
       ],
       note: 'The studies by Root, Skåre, Nadler and Odongkara are about newborns. We have read Root, Murray, Robbrecht, Odongkara and Wyer in full and part of Rolston, and the summaries of the others.',
@@ -425,7 +425,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       lines: [
         'Doing it regularly, for instance weekly and at a fixed time, because skills and knowledge fade.',
         'Combining it with skills training or a quality improvement programme.',
-        'Following up on what comes out of it, and looking again later whether it changed anything. [Leiden’s 120 points](/questions/what-changed) are an example.',
+        'Following up on what comes out of it, and looking again later whether it changed anything. [Leiden’s 120 points](/questions/what-changed#Where the 120 points went) are an example.',
       ],
       from: ['Paper 1'],
     },
@@ -450,11 +450,11 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'table', name: 'The hours in Leiden',
       tells: [
         { at: 'Whoever chairs', text: '{chair: The chair} needs {hours: two to three hours} for each session. That’s to watch the recording with {them: the people who are in it}, choose the fragments, and think about how to begin.\n\nIn Leiden five doctors and nurses have been trained for it, and they take turns, so it isn’t the same person every time.' },
-        { at: 'Everybody else', text: 'For {team: the others} it’s {half: half an hour}, every other week. On average there are [seventeen of them](/questions/the-room).\n\nThey try not to run over, because people have to fit it in around their shift.' },
+        { at: 'Everybody else', text: 'For {team: the others} it’s {half: half an hour}, every other week. On average there are [seventeen of them](/questions/the-room#Who comes, and how often).\n\nThey try not to run over, because people have to fit it in around their shift.' },
         { at: 'Added up', text: 'Seventeen times half an hour is {together: eight and a half hours}, and with {alone: the chair’s two to three} it comes to about eleven for one session. The sum is ours.\n\nIt will be more in practice, because what we don’t know the hours of isn’t in it.' },
         { at: 'What comes after', text: 'Somebody has to do something with what came up. In Leiden {group: a small group} met every two weeks to go through it. How long that took {unknown: isn’t described}.\n\nThey also had {researcher: a researcher}, who observed the sessions and worked out what came of them. How well it would run without one is difficult to say.' },
-        { at: 'The equipment', text: 'You can start with {phone: a phone that belongs to the ward}, on a stand. The more expensive things can wait until you know that you’ll go on.\n\n[What the four units use](/questions/what-is-recorded) is on another page, and further down here is what to put in a budget.' },
-        { at: 'What we can’t tell you', text: 'Whether the chair’s hours are paid time, and who looks after {beds: the beds} during that half hour. It isn’t written down anywhere we’ve looked.\n\nYou’ll probably [be asked](/questions/to-decide), so it’s good to have thought about {covers: who stays on the ward}.\n\nAbout money there’s only one figure we’ve found for the whole of it. A review of trauma teams mentions 9,000 to 40,000 dollars, and its summary doesn’t say what is in that. A phone and a stand cost a good deal less.' },
+        { at: 'The equipment', text: 'You can start with {phone: a phone that belongs to the ward}, on a stand. The more expensive things can wait until you know that you’ll go on.\n\n[What the four units use](/questions/what-is-recorded#What the units use) is on another page, and further down here is what to put in a budget.' },
+        { at: 'What we can’t tell you', text: 'Whether the chair’s hours are paid time, and who looks after {beds: the beds} during that half hour. It isn’t written down anywhere we’ve looked.\n\nYou’ll probably [be asked](/questions/to-decide#If they come to you), so it’s good to have thought about {covers: who stays on the ward}.\n\nAbout money there’s only one figure we’ve found for the whole of it. A review of trauma teams mentions 9,000 to 40,000 dollars, and its summary doesn’t say what is in that. A phone and a stand cost a good deal less.' },
         { at: 'On your own ward', text: 'It can be smaller. With {few: six people} a session is {three: three hours} together, and two to three for whoever chairs. That makes five to six, and for a trial you only need a few of those.\n\nThe hours after the session come on top of it here as well. Agree beforehand on who does that.' },
       ],
       heads: ['', 'How much', 'What isn’t known'],
@@ -473,7 +473,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       heads: ['', 'To begin with', 'Later on'],
       rows: [
         ['Recording', 'A phone or tablet that belongs to the ward, and a stand', 'An action camera, separate microphones, or fixed cameras. Eye-tracking glasses are 10,000 to 20,000. All of it needs maintenance.'],
-        ['Storage', 'A protected place on the hospital’s own network', 'More of it, depending on [how long you keep recordings](/questions/kept-for)'],
+        ['Storage', 'A protected place on the hospital’s own network', 'More of it, depending on [how long you keep recordings](/questions/kept-for#How long, where, and for whom)'],
         ['Editing', 'Something simple to cut the beginning and the end, that IT agrees with', 'Software that can put several recordings side by side'],
         ['IT', 'Help with getting recordings off the device safely', 'Connecting the monitor’s data usually has to be made to measure'],
       ],
@@ -523,23 +523,11 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'steps', name: 'How it came to a time-out', draw: 'changed/stop',
       steps: [
         { title: 'The same thing kept coming up', text: 'In several sessions people saw that an instruction hadn’t been clear, or that nobody had confirmed it.' },
-        { title: 'Good examples went into the training', text: 'There were recordings on which it did go well. Some of those were made into a film for the [newborn life support course](/questions/other-uses), which all the staff follow.' },
+        { title: 'Good examples went into the training', text: 'There were recordings on which it did go well. Some of those were made into a film for the [newborn life support course](/questions/other-uses#For teaching), which all the staff follow.' },
         { title: 'More came up', text: 'Later sessions showed that it helps to have settled a few things before you begin: who does what, for instance, and whether everything is there.' },
         { title: 'A checklist was drafted', text: 'For a moment of stopping together, just before a procedure. Doctors and nurses both commented on it.' },
         { title: 'They tried it on camera', text: 'They tried out the checklist and recorded that, looked at it in a session as well, and adjusted the list before it came into use. Introducing the checklist took up to six months.' },
       ],
-      from: ['Paper 3'],
-    },
-    {
-      kind: 'table', name: 'When once wasn’t enough',
-      heads: ['', 'What they did first', 'What they did next', 'And then'],
-      rows: [
-        ['Gloves by the sink', 'Changed the protocol, and told everybody', 'Told them again, in the newsletter', 'On later recordings the rule was followed.'],
-        ['A light that has to go into a sterile bag, and hardly fits', 'Shared tips on how to do it', 'Ordered larger bags, and made a short film with one', 'On later recordings the larger bags were used.'],
-        ['Connecting the pulse oximeter properly', 'Shared tips on how to do it', 'Gave it more attention in the training', 'It didn’t come up again.'],
-        ['Clear instructions', 'Showed good examples in the course', 'Made a time-out, with a checklist', 'It became part of ordinary care, and has been adjusted since.'],
-      ],
-      note: 'Of the 120 points 25 came back after something had been done about them, and these four are the ones the paper describes. So if a tip doesn’t help, saying it again may do, but it may also be the equipment or the training. That last sentence is ours.',
       from: ['Paper 3'],
     },
     {
@@ -556,6 +544,18 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'passage',
       text: 'For me the key takeaway is the catheter bend. I’ll definitely do that next time, you saw how much easier it made things.',
       who: 'Ruben, in the film, at the end of the session', from: ['film'],
+    },
+    {
+      kind: 'table', name: 'When once wasn’t enough',
+      heads: ['', 'What they did first', 'What they did next', 'And then'],
+      rows: [
+        ['Gloves by the sink', 'Changed the protocol, and told everybody', 'Told them again, in the newsletter', 'On later recordings the rule was followed.'],
+        ['A light that has to go into a sterile bag, and hardly fits', 'Shared tips on how to do it', 'Ordered larger bags, and made a short film with one', 'On later recordings the larger bags were used.'],
+        ['Connecting the pulse oximeter properly', 'Shared tips on how to do it', 'Gave it more attention in the training', 'It didn’t come up again.'],
+        ['Clear instructions', 'Showed good examples in the course', 'Made a time-out, with a checklist', 'It became part of ordinary care, and has been adjusted since.'],
+      ],
+      note: 'Of the 120 points 25 came back after something had been done about them, and these four are the ones the paper describes. So if a tip doesn’t help, saying it again may do, but it may also be the equipment or the training. That last sentence is ours.',
+      from: ['Paper 3'],
     },
     {
       kind: 'steps', name: 'How a point is followed up',
@@ -581,7 +581,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         { at: 'Not knowing what a session is like', text: 'If you’ve never been to one, it’s hard to know what you’re agreeing to.', then: 'Nurses in particular trusted it more after they had sat in on a few.' },
         { at: 'Recording a trainee', text: 'The consultants were somewhat hesitant about that.', then: 'The trainees saw it as one more chance to learn.' },
         { at: 'That it has to be perfect', text: 'Some were concerned about that, and it’s something to keep an eye on.', then: 'At each session the chair says that it’s for learning, and not an assessment.' },
-        { at: 'And your own colleagues', text: 'They may have the same concerns, or other ones. Ask about it before there’s a camera, so that there’s time to do something with what they say.\n\nAs long as you don’t have sessions of your own to sit in on, you could let them see [what one is like](/questions/a-session), from beginning to end.' },
+        { at: 'And your own colleagues', text: 'They may have the same concerns, or other ones. Ask about it before there’s a camera, so that there’s time to do something with what they say.\n\nAs long as you don’t have sessions of your own to sit in on, you could let them see [what one is like](/questions/a-session#Half an hour, from beginning to end), from beginning to end.' },
       ],
       heads: ['', 'Who mentioned it', 'What became of it'],
       rows: [
@@ -598,14 +598,14 @@ So the sessions changed along the way. They added a closing round, in which the 
       tells: [
         { at: 'Before you record', text: 'Before anything starts, {asks: somebody asks}. You say briefly what it’s for, and that it’s voluntary. In an emergency that may be one sentence, as long as {team: the whole team} has heard it.' },
         { at: 'If somebody would rather not', text: 'It can happen that {one: one of them} would rather not be recorded. {camera: Then you don’t record.} It has no consequences for whoever said so, and the procedure goes on as it would have.' },
-        { at: 'Afterwards', text: 'If there is a recording, the people in it look at it together with {chair: the chair}, [before anybody else does](/questions/the-first-look). Then {them: they say} whether it can be used.' },
+        { at: 'Afterwards', text: 'If there is a recording, the people in it look at it together with {chair: the chair}, [before anybody else does](/questions/the-first-look#From the recording to the session). Then {them: they say} whether it can be used.' },
         { at: 'Before a session', text: 'And {chair: the chair asks} once more, because now it’s about showing it to everybody. {late: Somebody who agreed earlier can still say no}, and then it isn’t shown.' },
         { at: 'The session itself', text: 'By the time {others: their colleagues} see it, {them: the people in the recording} have been asked three times. They’re invited as well, since they can tell the others what isn’t in the picture.' },
         { at: 'And on your own ward', text: 'Asking takes no equipment, so you can begin with it. What helps is {paper: an agreement on paper} that recordings won’t be used to assess anybody. There’s [one you can adapt](/sheets/agreement).\n\nAnd it’s easiest to start with {first: somebody who doesn’t mind going first}.' },
       ],
       steps: [
         { title: 'Before you record', text: 'Say briefly what it’s for, and that it’s voluntary. In an emergency that may be one sentence. If somebody in the team would rather not, you don’t record.' },
-        { title: 'Afterwards', text: 'The people in the recording look at it [with the chair](/questions/the-first-look), and say whether it can be used.' },
+        { title: 'Afterwards', text: 'The people in the recording look at it [with the chair](/questions/the-first-look#From the recording to the session), and say whether it can be used.' },
         { title: 'Before a session', text: 'Ask again, because it’s then about showing it to everybody. Somebody who agreed earlier can still say no.' },
       ],
       from: ['Leiden', 'Paper 4', 'Toolbox 5.1'],
@@ -633,7 +633,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'list', name: 'What people asked in Toronto',
-      lines: ['[What does it mean for my own privacy?](/questions/being-recorded)', '[How can we film vulnerable patients who haven’t agreed to it?](/questions/the-familys-say)', '[What are the recordings going to be used for?](/sheets/agreement)', '[How does it actually work?](/questions/a-session) Hardly anybody knew, although there had been several presentations.'],
+      lines: ['[What does it mean for my own privacy?](/questions/being-recorded)', '[How can we film vulnerable patients who haven’t agreed to it?](/questions/the-familys-say#What the units ask)', '[What are the recordings going to be used for?](/sheets/agreement)', '[How does it actually work?](/questions/a-session#Half an hour, from beginning to end) Hardly anybody knew, although there had been several presentations.'],
       note: 'Put as questions by us, after interviews with 35 people at a trauma centre in Toronto, just before it began there. They supported the idea, but there was unease about it as well. We have only read the summary. The links lead to what we have on each.',
       from: ['Dainty 2021'],
     },
@@ -652,7 +652,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       rows: [
         ['Only the baby and the hands', 'Parents aren’t asked separately. It’s part of the medical record, so they can see it.', 'Leiden'],
         ['Staff can be recognised, for improving care', 'Nothing beforehand. If family can be seen, they’re asked before it’s reviewed.', 'Leiden'],
-        ['To watch with another hospital', 'Consent before it was recorded, in Leiden also [for this use](/questions/two-units). Recordings of only the hands were an exception there', 'Leiden and Vienna, for their sessions together'],
+        ['To watch with another hospital', 'Consent before it was recorded, in Leiden also [for this use](/questions/two-units#How they went about it). Recordings of only the hands were an exception there', 'Leiden and Vienna, for their sessions together'],
         ['Longer than it’s normally kept', 'Consent again', 'Philadelphia, after 28 or 45 days'],
         ['For a conference, a case report or a publication', 'Consent, with the hospital’s own form', 'Melbourne'],
         ['For research', 'A separate application to the ethics committee', 'Melbourne'],
@@ -665,8 +665,8 @@ So the sessions changed along the way. They added a closing round, in which the 
       tells: [
         { at: 'What is it for?', text: 'For learning from how you work together. Their child will be in the picture, but it’s about you. It helps to say what you won’t use it for as well.' },
         { at: 'Who gets to see it?', text: 'The people who come to a session, and perhaps somebody from IT. If you’ve agreed on that beforehand, and on where it’s kept, everybody can give the same answer.' },
-        { at: 'How long do you keep it?', text: 'That differs a lot between units, so it’s good to know [how long it is with you](/questions/kept-for). They may also ask whether it can be deleted. Agree on who decides about that.' },
-        { at: 'Can we see it?', text: 'It’s best not to say no at the bedside, since parents may have a right to it. You can say that you’ll ask who can look at it with them. This is [how it was for parents in Leiden](/questions/the-family-sees-it).' },
+        { at: 'How long do you keep it?', text: 'That differs a lot between units, so it’s good to know [how long it is with you](/questions/kept-for#How long, where, and for whom). They may also ask whether it can be deleted. Agree on who decides about that.' },
+        { at: 'Can we see it?', text: 'It’s best not to say no at the bedside, since parents may have a right to it. You can say that you’ll ask who can look at it with them. This is [how it was for parents in Leiden](/questions/the-family-sees-it#How it was for parents in Leiden).' },
         { at: 'Who can we call?', text: 'Nobody has to decide or remember everything there and then. A name and a number on paper will do.\n\nFor the rest there are [sentences you could use](/sheets/parents), also for when it has already been recorded.' },
       ],
       lines: [
@@ -691,7 +691,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'table', name: 'How long, where, and for whom',
       tells: [
         { at: 'Leiden, if you can recognise people', text: 'Here a recording is kept until {used: it has been used}, and then {gone: it’s deleted}. During the study that meant at the end of the project. Until then it’s on a protected server in the hospital, and named members of the team can open it.' },
-        { at: 'Leiden, only the hands', text: 'When only the baby and the hands are in the picture, it’s different. Then the recording is part of {record: the medical record}, and stays in it. {parents: The parents} can ask for [a copy](/questions/the-family-sees-it).' },
+        { at: 'Leiden, only the hands', text: 'When only the baby and the hands are in the picture, it’s different. Then the recording is part of {record: the medical record}, and stays in it. {parents: The parents} can ask for [a copy](/questions/the-family-sees-it#What parents can see in Leiden).' },
         { at: 'Philadelphia', text: 'Both hospitals delete a recording after a fixed number of days. At the University hospital it’s {days28: 28 days}, and at the Children’s Hospital {days45: 45 days}. Keeping one longer is possible, {consent: with consent}.' },
         { at: 'Melbourne', text: 'In Melbourne it’s {years: seven years}, because of the rules in Victoria. Next to that, {small: 28 or 45 days} is very little.' },
         { at: 'Vienna', text: 'Vienna keeps recordings on a computer with a password, without names, and {team: the study team} can open it. {unknown: How long} isn’t described, so we don’t know.' },
@@ -731,11 +731,11 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'list', name: 'If something goes wrong',
       tells: [
         { at: 'Something goes wrong', text: 'Say {you: you} are being recorded, and something goes wrong. For {baby: the baby} you do what you would always do.\n\nAfterwards it’s {report: reported in the usual way}, just as it would be without a recording.' },
-        { at: 'Who looks at it first', text: 'In Leiden {them: the people who were in it} see a recording [before anybody else](/questions/the-first-look), and if one of them says no it isn’t shown.\n\nIn Melbourne there’s one more step. If a recording shows a serious departure from the usual care, or something that may be distressing for the team, such as a death, {director: the director of the unit} is asked about it before it’s shown in a session.' },
+        { at: 'Who looks at it first', text: 'In Leiden {them: the people who were in it} see a recording [before anybody else](/questions/the-first-look#From the recording to the session), and if one of them says no it isn’t shown.\n\nIn Melbourne there’s one more step. If a recording shows a serious departure from the usual care, or something that may be distressing for the team, such as a death, {director: the director of the unit} is asked about it before it’s shown in a session.' },
         { at: 'Can somebody else ask for it?', text: 'Perhaps this is what worries you. {court: Whether a court could ask for it} isn’t clear, and it differs by country. Until your legal department has said otherwise, you’d better assume that it can.\n\nIn Leiden it hasn’t led to any problems so far. What is known from courts in the United States is at the end of this page.' },
         { at: 'So ask beforehand', text: '{legal: Your legal department} can look into it before anything is recorded. There are {four: four questions}: whether a recording could be used in court, whether it has any protection, whether it has to be kept after an incident, and whether it’s part of the medical record.\n\nThey’re written out further down this page, so that you can send them on.' },
         { at: 'If it’s shown in a session', text: 'Then {chair: the chair} sees to it that nobody goes looking for somebody to blame. The question is {how: how it could come about}. How busy was it, what could you see from where you stood, who had just left?\n\nAn error is discussed, but as something that happened to people who were trying to do it well.' },
-        { at: 'Mostly it’s about something else', text: 'In nine months Leiden noted [120 points](/questions/what-changed). {most: 84 of them} were about colleagues doing the same thing in different ways, where what works best depends on the child and the situation.\n\n{rest: The other 36} were something to practise, something to change in a protocol or the equipment, or a question for somebody else.' },
+        { at: 'Mostly it’s about something else', text: 'In nine months Leiden noted [120 points](/questions/what-changed#Where the 120 points went). {most: 84 of them} were about colleagues doing the same thing in different ways, where what works best depends on the child and the situation.\n\n{rest: The other 36} were something to practise, something to change in a protocol or the equipment, or a question for somebody else.' },
         { at: 'On your own ward', text: 'Three things are good to have on paper before the first recording: that it {not: won’t be used to assess anybody}, {told: who is told} if there has been an incident, and whether the recording then {kept: has to be kept}.\n\nThey’re in [an agreement with the staff](/sheets/agreement) that you can adapt. If you’re the one who has been [asked to be recorded](/questions/being-recorded), you can ask for it.' },
       ],
       lines: [
@@ -748,7 +748,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'If it ended badly',
-      text: 'Sometimes nobody made a mistake, and the child died or did badly all the same. In interviews in Melbourne doctors and nurses talked about seeing such a recording, and they felt differently about it. Some said they couldn’t tell beforehand how they would take it, and would rather not see it. For others it would be less confronting than being there, and could have made them less afraid of it.\n\nMost of them did expect that recordings of resuscitations could be hard on colleagues, more than they had found it themselves. So it helps not to go by your own feeling in this.\n\nOn your own ward you could leave such a recording alone at first. The people who were there will often want [to talk about it](/questions/we-debrief) straight away, and that doesn’t take a recording. Later on you can ask each of them whether they’d want to look at it, by themselves or with one other person. If it’s ever shown to a group, say beforehand what is on it, so that anybody can stay away without having to explain.',
+      text: 'Sometimes nobody made a mistake, and the child died or did badly all the same. In interviews in Melbourne doctors and nurses talked about seeing such a recording, and they felt differently about it. Some said they couldn’t tell beforehand how they would take it, and would rather not see it. For others it would be less confronting than being there, and could have made them less afraid of it.\n\nMost of them did expect that recordings of resuscitations could be hard on colleagues, more than they had found it themselves. So it helps not to go by your own feeling in this.\n\nOn your own ward you could leave such a recording alone at first. The people who were there will often want [to talk about it](/questions/we-debrief#Doing both) straight away, and that doesn’t take a recording. Later on you can ask each of them whether they’d want to look at it, by themselves or with one other person. If it’s ever shown to a group, say beforehand what is on it, so that anybody can stay away without having to explain.',
       note: 'What you could do is our own suggestion. The sources only say that in Melbourne the director of the unit is asked first.',
       from: ['Weimar 2025'],
     },
@@ -795,7 +795,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'steps', name: 'How they went about it',
       steps: [
         { title: 'Choose a procedure', text: 'One that both units do often, such as an intubation. Each session was about one procedure.' },
-        { title: 'Find a recording on each side', text: 'As alike as possible, so that what differs is the way of working and not the baby. The people in it were [asked again](/questions/the-staffs-say), for this use, and could say no without any consequence. The parents had [given consent](/questions/the-familys-say) as well, in Leiden also for this use.' },
+        { title: 'Find a recording on each side', text: 'As alike as possible, so that what differs is the way of working and not the baby. The people in it were [asked again](/questions/the-staffs-say#Asking three times, as in Leiden), for this use, and could say no without any consequence. The parents had [given consent](/questions/the-familys-say#What the units ask) as well, in Leiden also for this use.' },
         { title: 'Make a checklist from both guidelines', text: 'They laid their guidelines side by side, and made one list of it: the baby and the reason for the procedure, the equipment, medication and comfort, the steps, how the result is checked. Everybody got it beforehand.' },
         { title: 'Take out what identifies somebody', text: 'The patient’s data went out of the picture. And they shared the screen, not the file, so that a recording never left its own hospital.' },
         { title: 'Watch both, with a chair from each unit', text: 'Each unit introduced its own case. They spoke English, and since the people on a recording speak their own language, somebody explained what was being said. What they noticed went onto the list.' },
@@ -805,7 +805,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'history', name: 'What a guideline doesn’t show',
-      text: 'One of the sessions was about giving surfactant through a thin catheter, while the baby breathes for itself. They had compared their guidelines beforehand, and there it hadn’t stood out. On the recordings it did: Vienna paid more attention to keeping the baby comfortable, with sucrose and by the way it was held, and gave a sedative only if that was needed. In Leiden propofol came fairly soon.\n\nLeiden took that home, and has trained its staff in comfort measures since January 2024. Whether babies are better off for it hasn’t been looked at. How comfortable a baby is had also come up in [Leiden’s own sessions](/questions/what-changed).',
+      text: 'One of the sessions was about giving surfactant through a thin catheter, while the baby breathes for itself. They had compared their guidelines beforehand, and there it hadn’t stood out. On the recordings it did: Vienna paid more attention to keeping the baby comfortable, with sucrose and by the way it was held, and gave a sedative only if that was needed. In Leiden propofol came fairly soon.\n\nLeiden took that home, and has trained its staff in comfort measures since January 2024. Whether babies are better off for it hasn’t been looked at. How comfortable a baby is had also come up in [Leiden’s own sessions](/questions/what-changed#How much sedation is needed).',
       from: ['Paper 6'],
     },
     {
@@ -844,7 +844,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'On your own ward',
-      text: 'It can begin without a recording. Ask somebody you know at another hospital for their guideline on one procedure, and lay it beside yours. What you notice then is already something to talk about, and it needs no consent and no equipment. If you don’t know anybody, you can write to one of [the four units on this site](/questions/like-ours).\n\nIn Leiden and Vienna some of them knew each other already, and both units had been reviewing their own recordings for years. The authors say themselves that it may go differently for units that are new to it. Beginning with the guidelines alone is our own suggestion.',
+      text: 'It can begin without a recording. Ask somebody you know at another hospital for their guideline on one procedure, and lay it beside yours. What you notice then is already something to talk about, and it needs no consent and no equipment. If you don’t know anybody, you can write to one of [the four units on this site](/questions/like-ours#If you write to one of them).\n\nIn Leiden and Vienna some of them knew each other already, and both units had been reviewing their own recordings for years. The authors say themselves that it may go differently for units that are new to it. Beginning with the guidelines alone is our own suggestion.',
       from: ['Paper 6'],
     },
   ],
@@ -878,7 +878,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       heads: ['', 'Can they watch it?', 'Can they have a copy?'],
       rows: [
         ['The baby and the hands', 'Yes, it’s in the medical record', 'Yes, or a still from it'],
-        ['The first minutes after birth, with people recognisable', 'Yes, with the team, which also wants to hear how it was for them', 'They can ask for one, according to Leiden’s page, which doesn’t say whether that includes these. They’re [deleted after use](/questions/kept-for).'],
+        ['The first minutes after birth, with people recognisable', 'Yes, with the team, which also wants to hear how it was for them', 'They can ask for one, according to Leiden’s page, which doesn’t say whether that includes these. They’re [deleted after use](/questions/kept-for#How long, where, and for whom).'],
       ],
       from: ['Leiden'],
     },
@@ -892,13 +892,13 @@ So the sessions changed along the way. They added a closing round, in which the 
         { at: 'You look at it', text: 'With {chair: the chair} and {others: the others who are in it}, before anybody else does. They’ll ask you what you remember, what went well, and what was going on that the camera didn’t catch.\n\nSeeing yourself can be uncomfortable. People in Melbourne who have done it say so too, and that it was worth it for what they learned.' },
         { at: 'You decide', text: 'You’re asked again, now about {shown: showing it to the others}. If you’d rather not, it isn’t used, even when {others: a colleague who was there} has no objection.\n\nIf you say yes you can still change your mind, until the session begins.' },
         { at: 'You come along', text: '{team: The others} see what the camera saw. {tell: You can tell them} what isn’t in the picture, and ask them what you’d like to know yourself.\n\nIn the film, Ruben wanted to know how others keep the catheter in place. During the session a colleague noticed the bend that Ruben had put in it, and that became a tip others could use.' },
-        { at: 'It’s deleted', text: 'After it has been used, {gone: the recording goes}. Ask when that will be, because it can take a while: during the study in Leiden it was at the end of the project.\n\nIn other hospitals it’s different. There it can be [a fixed number of days, or years](/questions/kept-for).' },
+        { at: 'It’s deleted', text: 'After it has been used, {gone: the recording goes}. Ask when that will be, because it can take a while: during the study in Leiden it was at the end of the project.\n\nIn other hospitals it’s different. There it can be [a fixed number of days, or years](/questions/kept-for#How long, where, and for whom).' },
         { at: 'If you’ve just been asked', text: 'You don’t have to answer straight away. {list: A few questions} that you could ask first are in the next part, and one of them is whether you can sit in on a session before you decide. In Leiden that helped, for nurses in particular.\n\nThere’s also [an agreement](/sheets/agreement) you can ask for, so that it’s on paper that you won’t be assessed on it.' },
       ],
       steps: [
         { title: 'Somebody asks you', text: 'Before the procedure. If you say no, it isn’t recorded.' },
         { title: 'You do your work', text: 'The camera is already in place, or one of you wears the glasses.' },
-        { title: 'You look at it', text: 'With the chair and the others who are in it, [before anybody else does](/questions/the-first-look).' },
+        { title: 'You look at it', text: 'With the chair and the others who are in it, [before anybody else does](/questions/the-first-look#From the recording to the session).' },
         { title: 'You decide', text: 'Whether it can be shown. You can change your mind until the session.' },
         { title: 'You come along', text: 'To tell the others what isn’t in the picture, and to ask what you’d like to know from them.' },
         { title: 'It’s deleted', text: 'After it has been used. You can ask when that will be: during the study it was at the end of the project.' },
@@ -909,8 +909,8 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'list', name: 'What you could ask first',
       lines: [
         'Has it been agreed that this won’t be used to assess me?',
-        'Who gets to see it, and [when is it deleted](/questions/kept-for)?',
-        'What if [something goes wrong](/questions/a-mistake)?',
+        'Who gets to see it, and [when is it deleted](/questions/kept-for#How long, where, and for whom)?',
+        'What if [something goes wrong](/questions/a-mistake#If something goes wrong)?',
         '[Can parents see it?](/questions/the-family-sees-it)',
         'Can I sit in on a session before I decide?',
       ],
@@ -921,7 +921,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       lines: [
         'They saw things they did without realising.',
         'They noticed how they acted towards each other.',
-        'They found out [how long something had really taken](/questions/we-debrief).',
+        'They found out [how long something had really taken](/questions/we-debrief#What people remember afterwards).',
         'They heard why a nurse, or a doctor, does it the way they do.',
       ],
       from: ['Paper 2'],
@@ -952,7 +952,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['How it was for people', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it'],
         ['What was going on around it', 'Somebody can say so', 'Mostly not in the picture either'],
         ['When', 'Straight after, with whoever was there', 'Two or three weeks later in the old toolbox’s example, with the whole unit invited'],
-        ['What it takes', 'What you spend on it now', '[Two to three hours](/questions/what-it-costs) for the chair, and half an hour for everybody'],
+        ['What it takes', 'What you spend on it now', '[Two to three hours](/questions/what-it-costs#The hours in Leiden) for the chair, and half an hour for everybody'],
       ],
       note: 'The comparison is ours, put together from these sources.',
       from: ['Paper 1', 'Paper 4', 'Toolbox 2.3'],
@@ -962,7 +962,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       steps: [
         { title: 'Debrief as you always do', text: 'Straight after the procedure, with whoever was there. A recording doesn’t replace that. If somebody has had a hard time, that’s when you want to hear it, and not in three weeks.' },
         { title: 'Ask whether the recording can be used', text: 'Those who were in it say so themselves. If one of them would rather not, you’ve still had your debriefing.' },
-        { title: 'Look at it together', text: 'The people in the recording, with the chair. What was said at the debriefing is useful here, because it tells you [what to look for](/questions/the-first-look).' },
+        { title: 'Look at it together', text: 'The people in the recording, with the chair. What was said at the debriefing is useful here, because it tells you [what to look for](/questions/the-first-look#Three more questions, and why).' },
         { title: 'Bring it to a session', text: 'Then colleagues who weren’t there can learn from it as well, and say how they would do it. At a debriefing with only the team you wouldn’t hear that.' },
       ],
       note: 'The first two steps are in the old toolbox’s sample protocol. What we say about the debriefing itself is our own.',
@@ -970,7 +970,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'On your own ward',
-      text: 'If your debriefings go well, there’s no need to change them. You could find out what they leave open, though. The next time, ask everybody how long one thing took, such as the time until the tube was in, before anybody looks it up. Then see whether it can be looked up anywhere, on the monitor for example. The time in the notes was written down by somebody who was busy too, so that may be off as well.\n\nIf the answers are close together, you may not need a recording for it. If they’re far apart, and it can’t be looked up either, that would be [a good first thing to record](/questions/how-to-begin). This is our own suggestion. Keep it to the time something took, so that nobody has to feel they were wrong.',
+      text: 'If your debriefings go well, there’s no need to change them. You could find out what they leave open, though. The next time, ask everybody how long one thing took, such as the time until the tube was in, before anybody looks it up. Then see whether it can be looked up anywhere, on the monitor for example. The time in the notes was written down by somebody who was busy too, so that may be off as well.\n\nIf the answers are close together, you may not need a recording for it. If they’re far apart, and it can’t be looked up either, that would be [a good first thing to record](/questions/how-to-begin#Step by step). This is our own suggestion. Keep it to the time something took, so that nobody has to feel they were wrong.',
       from: ['Weimar 2025', 'Olson 2022'],
     },
   ],
@@ -979,10 +979,10 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'table', name: 'Which one looks like yours?',
       heads: ['', 'Look at', 'What they ran into'],
       rows: [
-        ['You’re starting on your own, with hardly any time or equipment', '[Melbourne](/questions/what-is-recorded). One camera with a wide lens on the resuscitator, held by magnets, which has the monitor in view as well.', 'The camera overheats. And of the 108 recordings, 37 have been formally reviewed.'],
-        ['You’d like doctors and nurses to look back together', '[Leiden](/questions/the-room). Half an hour every other week, with everybody asked three times.', 'Because it’s voluntary, not everything is recorded. And [the preparation takes hours](/questions/what-it-costs).'],
-        ['Your hospital wants to arrange it for everybody at once', '[Philadelphia](/questions/the-familys-say). It’s part of the consent on admission, with a way to opt out, and recordings are deleted after 28 or 45 days.', 'Now and then, at one of the two hospitals, the beginning is missing or somebody forgets to press the button. And reviewing takes a lot of time there too.'],
-        ['You’re thinking of procedures on the unit, not only of births', '[Vienna](/questions/what-is-recorded). From lines and lumbar punctures to surgery, partly with eye-tracking glasses.', 'Getting approval for privacy, and arranging the consent.'],
+        ['You’re starting on your own, with hardly any time or equipment', '[Melbourne](/questions/what-is-recorded#What the units use). One camera with a wide lens on the resuscitator, held by magnets, which has the monitor in view as well.', 'The camera overheats. And of the 108 recordings, 37 have been formally reviewed.'],
+        ['You’d like doctors and nurses to look back together', '[Leiden](/questions/the-room#Who comes, and how often). Half an hour every other week, with everybody asked three times.', 'Because it’s voluntary, not everything is recorded. And [the preparation takes hours](/questions/what-it-costs#The hours in Leiden).'],
+        ['Your hospital wants to arrange it for everybody at once', '[Philadelphia](/questions/the-familys-say#What the units ask). It’s part of the consent on admission, with a way to opt out, and recordings are deleted after 28 or 45 days.', 'Now and then, at one of the two hospitals, the beginning is missing or somebody forgets to press the button. And reviewing takes a lot of time there too.'],
+        ['You’re thinking of procedures on the unit, not only of births', '[Vienna](/questions/what-is-recorded#What the units use). From lines and lumbar punctures to surgery, partly with eye-tracking glasses.', 'Getting approval for privacy, and arranging the consent.'],
       ],
       note: 'The division is ours. You can also take the camera from one and the consent from another, as long as your own hospital agrees to it.',
       from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4'],
@@ -999,7 +999,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['How long it’s kept', 'Until it has been used', 'Not described', '28 or 45 days', 'Seven years'],
         ['What they find difficult', 'Not everything is recorded, because it’s voluntary', 'Privacy approval and consent', 'Sometimes the beginning is missing, at one of the two', 'The camera overheats'],
       ],
-      note: 'In short, so without the exceptions. Those are on the pages about [the cameras](/questions/what-is-recorded), [the staff](/questions/the-staffs-say), [the family](/questions/the-familys-say) and [how long it’s kept](/questions/kept-for).',
+      note: 'In short, so without the exceptions. Those are on the pages about [the cameras](/questions/what-is-recorded#What the units use), [the staff](/questions/the-staffs-say), [the family](/questions/the-familys-say#What the units ask) and [how long it’s kept](/questions/kept-for#How long, where, and for whom).',
       from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 6'],
     },
     {
@@ -1017,13 +1017,13 @@ So the sessions changed along the way. They added a closing round, in which the 
     {
       kind: 'steps', name: 'Half an hour, from beginning to end',
       tells: [
-        { at: 'Beforehand', text: 'The people in the recording have watched it with the chair, [before anybody else](/questions/the-first-look), and agreed that it’s shown. They’re there themselves if they can be. Doctors and nurses are both invited, for a time when both can come.' },
+        { at: 'Beforehand', text: 'The people in the recording have watched it with the chair, [before anybody else](/questions/the-first-look#From the recording to the session), and agreed that it’s shown. They’re there themselves if they can be. Doctors and nurses are both invited, for a time when both can come.' },
         { at: 'The first minutes', text: 'The chair thanks those who let themselves be recorded, and says what it’s for: learning from how we work, and not an assessment. Then [the rules](/questions/the-room). In the film it goes like this:', said: [{ who: 'Chair', text: 'Great to see everyone here. Let’s get started with the Neoflix. Feel free to ask questions, please do, actually, but keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments.' }] },
         { at: 'The recording', text: 'About fifteen minutes of the half hour are for the recording, often in a few fragments. So half of the time is left to talk.' },
         { at: 'Talking about it', text: 'The chair begins with what went well, and asks people who haven’t spoken yet what they saw. Ruben was there, so he can tell what isn’t in the picture.', from: 177, said: [{ who: 'Colleague', text: 'Did you agree on when to say something if the saturations dropped?' }, { who: 'Ruben', text: 'No, we didn’t set a specific threshold.' }, { who: 'Ruben', text: 'But I did ask them to keep me updated on the baby’s condition. They did a great job at that.' }] },
         { at: 'Something others can use', text: 'Sometimes it’s about one small thing that somebody does differently.', from: 270, said: [{ who: 'Chair', text: 'Anyone have a question about this?' }, { who: 'Colleague', text: 'Yeah, I do. I noticed you used a curve, and it worked really well. Do you do that often?' }, { who: 'Ruben', text: 'Yeah, I’ve been doing it since then.' }, { who: 'Colleague', text: 'I wonder if others use that too.' }] },
         { at: 'What could be better', text: 'And this is how somebody can say that something wasn’t clear.', from: 309, said: [{ who: 'Colleague', text: 'Yeah, while we’re on the subject of communication, I think there could be more clarity about the exact dose.' }, { who: 'Ruben', text: 'Yeah, that wasn’t very clear, I realize that now.' }] },
-        { at: 'If it gets personal', text: 'It can happen that a remark is about the person, and not about what was done. Then the chair steps in straight away, and asks for it to be put as an observation or a question. It happens in the film as well, and you can read it at [Who is in the room?](/questions/the-room)' },
+        { at: 'If it gets personal', text: 'It can happen that a remark is about the person, and not about what was done. Then the chair steps in straight away, and asks for it to be put as an observation or a question. It happens in the film as well, and you can read it at [Who is in the room?](/questions/the-room#When somebody is worried)' },
         { at: 'The last five minutes', text: 'These are for what comes out of it. The chair sums up, asks what we can conclude, and agrees with the others on who takes each point further. Before they leave, everybody fills in [a few questions](/sheets/afterwards).' },
         { at: 'And on your own ward', text: 'For a first one you need somebody who chairs and dares to step in, a screen with sound you can hear, and half an hour in which doctors and nurses can both come.\n\nThe chair’s part is on [one page to take along](/sheets/chair).' },
       ],
@@ -1098,12 +1098,12 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Endoscopy', 'To check whether the time-out was done', 'Raphael, 2019'],
         ['Emergency department', 'To improve resuscitation during cardiac arrest', 'Brooks, 2021'],
       ],
-      note: 'After the literature review from Leiden and the old toolbox. We haven’t read the studies themselves in full. [What came of it](/questions/does-it-work), as far as it was measured, is on another page.',
+      note: 'After the literature review from Leiden and the old toolbox. We haven’t read the studies themselves in full. [What came of it](/questions/does-it-work#What the studies found), as far as it was measured, is on another page.',
       from: ['Paper 1', 'Toolbox 1.4'],
     },
     {
       kind: 'text', name: 'In your own department',
-      text: 'If recording patients is still a long way off where you work, you could begin as they did in New South Wales. Choose something you don’t do often but have to be able to do together, act it out in the room where it would happen, and record that. You need your colleagues’ consent for it, and no patient’s.\n\nYou’ll find out how it is to look at yourselves, and whether people would want to do it again. After that, [the first real recording](/questions/how-to-begin) is a smaller step. This is our own suggestion.',
+      text: 'If recording patients is still a long way off where you work, you could begin as they did in New South Wales. Choose something you don’t do often but have to be able to do together, act it out in the room where it would happen, and record that. You need your colleagues’ consent for it, and no patient’s.\n\nYou’ll find out how it is to look at yourselves, and whether people would want to do it again. After that, [the first real recording](/questions/how-to-begin#Step by step) is a smaller step. This is our own suggestion.',
       from: ['Wyer 2024'],
     },
   ],
@@ -1113,7 +1113,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       tells: [
         { at: 'What they ask', text: '{they: A few of your colleagues} would like to record one procedure, and look back at it together. {plan: What they need} for a trial is small: some volunteers, a phone or a camera that belongs to the ward, and half an hour now and then.\n\nYou don’t have to decide about more than the trial.' },
         { at: 'What it takes', text: 'Mostly time. In Leiden {everybody: seventeen people} come to a session on average, for half an hour each. {chair: Whoever chairs} needs two to three hours to prepare it.\n\nThat makes about eleven hours of staff time for one session, by our own sum, and following up what comes out of it is extra. [What it takes](/questions/what-it-costs) has the rest, and what we don’t know.' },
-        { at: 'What you get for it', text: 'In nine months Leiden noted 120 points. {tips: Most of them} were differences between colleagues that could be passed on as tips. {change: Ten} led to a change in a protocol or a piece of equipment, and {rest: the others} to training or a question for an expert.\n\nGuidelines are followed better in most studies. Whether patients do better [hasn’t been shown](/questions/does-it-work).' },
+        { at: 'What you get for it', text: 'In nine months Leiden noted 120 points. {tips: Most of them} were differences between colleagues that could be passed on as tips. {change: Ten} led to a change in a protocol or a piece of equipment, and {rest: the others} to training or a question for an expert.\n\nGuidelines are followed better in most studies. Whether patients do better [hasn’t been shown](/questions/does-it-work#What we know so far).' },
         { at: 'What only you can promise', text: 'That recordings {paper: will never be used to assess anybody}. Your colleagues can’t promise that themselves. There’s [an agreement](/sheets/agreement) that you can adapt.\n\nWithout it we wouldn’t start. We’d also be careful in a team where there’s an open conflict.' },
         { at: 'What is easier for you', text: 'In an American survey, nine units that wanted to begin were asked what held them back. Eight mentioned support from {legal: the legal department}, and seven the hospital’s own administration.\n\nSo it may help your colleagues a good deal if you call legal and privacy yourself, and {it: IT} for a safe way from the camera to the server.' },
         { at: 'What they need from you after that', text: '{time: Half an hour in the roster} at which both doctors and nurses can come, and hours for whoever chairs. It’s probably hard to keep going if people do it on top of everything else.\n\nAnd {say: a few words from you} to the staff about what it’s for, in more than one meeting. If somebody would rather not take part, that’s fine too, and it helps if you’re the one who says so.' },
@@ -1132,7 +1132,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'table', name: 'What there is to decide',
       heads: ['', 'What it comes down to', 'More about it'],
       rows: [
-        ['Assessment', 'Recordings aren’t used to assess anybody, and that is on paper before the first one.', '[Is your team all right with it?](/questions/the-staffs-say)'],
+        ['Assessment', 'That recordings aren’t used to assess anybody, on paper before the first one is made', '[Is your team all right with it?](/questions/the-staffs-say)'],
         ['Time', 'About eleven hours of staff time for a session, and more for the follow-up, at an hour when doctors and nurses can both come', '[What does it take?](/questions/what-it-costs)'],
         ['Patients and families', 'Consent, an opt-out or a waiver, together with your privacy officer', '[Is the family all right with it?](/questions/the-familys-say)'],
         ['Storage', 'Where, for how long, and who can open it', '[How long do you keep it?](/questions/kept-for)'],
@@ -1154,7 +1154,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         'More than one person who leads it, from more than one profession, so that it doesn’t depend on anybody in particular.',
         'As few steps as possible to make a recording, with a camera that only has to be switched on, for instance, and as few as possible to prepare a session.',
         'Telling everybody what came out of it, also those who weren’t there, and marking it when something has worked.',
-        'Recording the same procedure again after a few months, so that you can see [whether anything changed](/questions/what-changed).',
+        'Recording the same procedure again after a few months, so that you can see [whether anything changed](/questions/what-changed#How a point is followed up).',
       ],
       from: ['FAQ', 'Paper 3', 'Paper 4'],
     },
@@ -1251,8 +1251,8 @@ So the sessions changed along the way. They added a closing round, in which the 
       lines: [
         'Ask the staff and the family for consent for this use, also if they agreed to the first.',
         'For research, go to the ethics committee before you collect anything.',
-        '[Blur faces and change voices](/questions/the-first-look) where you can, bearing in mind that somebody may still be recognised.',
-        'Decide who keeps it, and [for how long](/questions/kept-for).',
+        '[Blur faces and change voices](/questions/the-first-look#Cutting and blurring) where you can, bearing in mind that somebody may still be recognised.',
+        'Decide who keeps it, and [for how long](/questions/kept-for#How long, where, and for whom).',
       ],
       from: ['Melbourne', 'Philadelphia', 'Paper 6', 'Toolbox 15'],
     },

@@ -64,6 +64,7 @@ this change.
 | `told.js` | What is to be seen at each place, in a sentence or two, for a screen reader. |
 | `world.js` | The rules, no drawing: where stations stand, the way in, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
 | `Travelling.jsx` | Draws it and listens: the way in, the camera, the pile, the stations, keys, wheel, the console, the matrix, the route, the "As published" control. |
+| `into.js`, `into.css` | From the film into a page and back: who moves when, on one clock. Read `INTO-THE-TEXT.md`. |
 | `travelling.css` | The look. Every class is prefixed `trv-`. |
 | `film/` | The film: `DIRECTION.md` (story, look, storyboards, what a scene is), the cast, the stage, one file per scene. |
 
@@ -283,6 +284,8 @@ The slips under a station (`under` in `places.js`) are links. `SOURCES`
 says where each is read: a page of this site, or the publisher's by DOI.
 A new name in `under` needs an entry there; `smoke-check.mjs` checks both.
 The pages listed under "As published" (`TOOLBOX_TREE`) open the same way.
+All of this is on the map only, for a browser without WebGL. With the film (since 2026-12-29) an answer goes on to two parts of our own pages (`parts` in
+`places.js`), which open under the film, and the panel is one line, without "As published".
 Leaving for a page of ours keeps the walk in memory (`walk.js`), and the
 browser's Back restores it. So does the card you left: `WalkCard.jsx`,
 mounted by `App.jsx` outside every page, shows it on toolbox and paper
