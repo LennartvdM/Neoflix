@@ -44,7 +44,7 @@ import { Road } from './road';
 import { Recorded } from './recorded';
 import { Afterwards, OfThem, Sessions, WhoComes } from './room';
 import { WhoSees } from './sees';
-import { Acted, Alike, Alone, Beyond, Curtain, Knowing, Later, Narrow, Patient, Shared, Speaks } from './sides';
+import { Acted, Alike, Alone, Beyond, Curtain, Knowing, Later, Narrow, Patient, Speaks } from './sides';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
@@ -52,6 +52,7 @@ import { Asks, Ways } from './tables';
 import { Takes } from './takes';
 import { Talk } from './talk';
 import { Kept } from './time';
+import { Together } from './together';
 import { ToKnow } from './toknow';
 import { Moved } from './two';
 import { Uses } from './uses';
@@ -124,7 +125,6 @@ export default {
   recorded: Recorded,
   settings: Settings,
   sound: Sound,
-  shared: Shared,
   speaks: Speaks,
   small: Small,
   stayed: Stayed,
@@ -136,6 +136,7 @@ export default {
   talk: Talk,
   teach: Teach,
   'to-know': ToKnow,
+  together: Together,
   trauma: Trauma,
   uses: Uses,
   'this-week': ThisWeek,
