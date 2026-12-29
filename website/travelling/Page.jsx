@@ -318,7 +318,7 @@ function printOnly(el) {
 
 /** How large each is printed by itself, in points: as large as fits one sheet of paper, A4 or Letter, with half a point to spare (page.css, `--pt`). Most are 13; these have more on them. */
 const PAPER = { overview: 12, agreement: 12, parents: 12.5, proposal: 9.5 };
-const [PEEK, LITTLE] = [430, 150]; // px: how much of a sheet one sees at first (page.css, `.closed`), and how much more there has to be to close it at all
+const LITTLE = 330; // px: with less than this in it a sheet is not closed at all (closed one sees 200 of it: page.css)
 /** What somebody takes along, on the page it belongs to, and printed by itself. One sees its beginning; all of it for who asks, for who comes for it (`brought`), and on paper. */
 function Sheet({ id, does }) {
   const [open, setOpen] = useState(false);
@@ -326,7 +326,7 @@ function Sheet({ id, does }) {
   useLayoutEffect(() => {
     const el = ref.current;
     const opens = () => setOpen(true);
-    if (el.scrollHeight < PEEK + LITTLE) opens();
+    if (el.querySelector(':scope > div').scrollHeight < LITTLE) opens();
     el.addEventListener('brought', opens);
     return () => el.removeEventListener('brought', opens);
   }, []);

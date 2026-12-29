@@ -585,7 +585,10 @@ colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.j
 lists, two sheets to print, written out. Now one sees a sheet's beginning and "Read all of it"; whoever comes for it (from the contents, a link, the list of what is on the page) finds it open, and on paper it is
 always whole. And the bar went on naming the last section while one read a sheet; it says the sheet's name now.
 
-**Kept.** What it taught: the end of a page is where nobody looks, us included.
+The first version cut the whole card at 430 px. With long texts in it the head took all of that and nothing of the sheet was left to see, so what is cut is its body, never its head.
+`travelling-layout` looks at the closed sheets for that, and then opens them, so that all their words are measured as before.
+
+**Kept.** What it taught: the end of a page is where nobody looks, us included. And a check whose output goes through `tail` says nothing about how it ended: this was committed once with its faults in it.
 
 ### 375. The story as Melbourne tells it, and a Back that goes back (2026-12-29)
 

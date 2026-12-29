@@ -93,6 +93,17 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     await page.waitForSelector('.trv-pg h1', { timeout: 20000 });
     await page.waitForFunction(() => [...document.querySelectorAll('.nfg')].every((x) => x.childElementCount) && document.fonts.status === 'loaded');
     if (text !== 'as-is') await page.evaluate(fill, text);
+    // A sheet to print shows its beginning (Page.jsx, `Sheet`): is there anything to read between its head and the button, in every width? Then open them, so that all their words are looked at.
+    for (const width of (await page.$('.trv-pg__sheet.closed')) ? WIDTHS : []) {
+      await page.setViewportSize({ width, height: 960 });
+      await page.waitForTimeout(120);
+      for (const what of await page.$$eval('.trv-pg__sheet.closed', (all) => all.map((el) => [el.id, Math.round(el.querySelector('.trv-pg__all').getBoundingClientRect().top - el.querySelector('header').getBoundingClientRect().bottom)]).filter(([, room]) => room < 60).map(([id, room]) => `${id} shows only ${room} px of itself while it is closed`))) {
+        const key = `${slug}: ${what}`;
+        faults.set(key, [...(faults.get(key) || []), `${text} ${width}`]);
+      }
+    }
+    await page.$$eval('.trv-pg__sheet.closed .trv-pg__all', (all) => all.forEach((el) => el.click()));
+    await page.waitForFunction(() => !document.querySelector('.trv-pg__sheet.closed'));
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 960 });
       await page.waitForTimeout(260);

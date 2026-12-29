@@ -269,9 +269,12 @@
 .trv-pg__sheet dt { font-weight: 600; color: var(--brand); }
 .trv-pg__sheet dd { color: var(--soft); }
 .trv-pg__sheet > .trv-pg__small { padding: 0 34px 30px; max-width: none; }
-/* One sees its beginning, and all of it for who asks (Page.jsx, `Sheet`). */
-.trv-pg__sheet.closed { position: relative; max-height: 430px; }
-.trv-pg__sheet.closed::after { content: ''; position: absolute; inset: auto 0 0; height: 176px; background: linear-gradient(rgba(255, 255, 255, 0), #fff 58%); pointer-events: none; }
+/* One sees its beginning, and all of it for who asks (Page.jsx, `Sheet`). What is cut is what it says, never its head, however long that is. On paper it is always whole. */
+@media screen {
+  .trv-pg__sheet.closed { position: relative; padding-bottom: 74px; }
+  .trv-pg__sheet.closed > div { columns: auto; max-height: 200px; overflow: hidden; mask-image: linear-gradient(#000 38%, transparent 96%); }
+  .trv-pg__sheet.closed > .trv-pg__small { display: none; }
+}
 .trv-pg__all { position: absolute; z-index: 1; left: 34px; bottom: 22px; border: 0; border-radius: 99px; padding: 9px 18px 10px; background: #e9eefb; font: 600 15px/1.3 var(--text); color: var(--brand); }
 .trv-pg__all:hover { background: var(--brand); color: #fff; }
 
@@ -408,7 +411,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg { font-size: 17px; }
   .trv-pg__on { grid-template-columns: minmax(0, 1fr); padding-inline: var(--edge); }
   .trv-pg__story > li { grid-template-columns: minmax(0, 1fr); padding-left: 28px; }
-  .trv-pg__sheet > header { grid-template-columns: minmax(0, 1fr); padding: 24px 22px 20px; }
+  .trv-pg__sheet > header { grid-template-columns: minmax(0, 1fr); padding: 24px 22px 20px; } .trv-pg__sheet > header button { margin-top: 12px; }
   .trv-pg__sheet > div { padding: 24px 22px 26px; } .trv-pg__sheet > .trv-pg__small { padding: 0 22px 24px; } .trv-pg__history { padding: 24px 22px 26px; }
   /* A table on a phone: every row a card, each cell under its column's name. */
   .trv-pg__table > div { overflow: visible; background: none; }
@@ -437,7 +440,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__scroll > div { padding-bottom: 0; }
   .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__here, .trv-pg__lookup { display: none; }
   .trv-pg__sheet-of-paper { display: block; position: static; overflow: visible; box-shadow: none; background: #fff; }
-  .trv-pg__sheet > header button, .trv-pg__all, .trv-pg__sheet.closed::after { display: none; } .trv-pg__sheet.closed { max-height: none; }
+  .trv-pg__sheet > header button, .trv-pg__all { display: none; }
   .trv-pg__read { display: block; padding-bottom: 0; } /* (its air at the foot made an empty last sheet) */
   .trv-pg__aside details { display: none; }
   .trv-pg__printed { display: block; margin: 0 0 14px; font: 500 12px/1.3 var(--text); letter-spacing: 0.04em; color: var(--soft); }
