@@ -701,7 +701,7 @@
 .nfg-desk-of dl > div { break-inside: avoid; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 4fr); gap: 4px 28px; align-items: baseline; padding: 15px 0; background: linear-gradient(rgba(28, 28, 110, 0.1), rgba(28, 28, 110, 0.1)) 0 0 / 100% 1px no-repeat; } .nfg-desk-of dl > div:first-child { background: none; }
 .nfg-desk-of dt { font: 500 17px/1.3 var(--display); color: var(--brand); } .nfg-desk-of dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); } .nfg-desk-of dl > .lit, .nfg-desk-of dl > .lit:first-child { background: #e3eafc; box-shadow: -12px 0 #e3eafc, 12px 0 #e3eafc; }
 .nfg-desk-of .thing { transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.35s; } .nfg-desk-of.is-lit .thing { opacity: 0.45; } .nfg-desk-of.is-lit .thing.lit { opacity: 1; transform: translateY(-7px); }
-.nfg .nfg-crew-of > svg { max-width: 900px; } .nfg-crew-of .more b { display: block; font-size: 13px; font-weight: 600; color: #4a5a8c; }
+.nfg-crew-of .more b { display: block; font-size: 13px; font-weight: 600; color: #4a5a8c; }
 @container (max-width: 640px) { .nfg-desk-of dl > div { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); } .nfg-desk-of .more { grid-column: 2; } }
 @container (max-width: 430px) { .nfg-desk-of dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-desk-of .more { grid-column: 1; } }
 @media (prefers-reduced-motion: reduce) { .nfg-desk-of .thing { transition: none; } .nfg-desk-of.is-lit .thing.lit { transform: none; } }
@@ -745,9 +745,10 @@
 /* On a phone a drawing is a beat (the owner, 2026-12-29: "it needs more space and beats, spacing it out"): as wide as the text, one at a time, and room before the next. And where many stand in one picture,
    each stands over its own words there. */
 .nfg-desk-of .own { display: none; }
-/* Too narrow for the five on one floor over their columns: everybody stands beside their own words. */
-@container (min-width: 431px) and (max-width: 760px) {
-  .nfg .nfg-crew-of > svg { display: none; } .nfg-crew-of .own { display: block; grid-row: 1 / span 3; width: 100%; height: auto; border-radius: 12px; background: #edf2fc; overflow: hidden; }
+/* Who one needs (crew.jsx): everybody beside their own words, and on a phone over them. */
+.nfg-crew-of .own { display: block; border-radius: 12px; background: #edf2fc; overflow: hidden; }
+@container (min-width: 431px) {
+  .nfg-crew-of .own { grid-row: 1 / span 3; width: 100%; height: auto; }
   .nfg-crew-of dl > div { grid-template-columns: minmax(0, 176px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 6px 26px; align-items: start; padding: 18px 0; } .nfg-crew-of :is(dt, dd, .more) { grid-column: 2; } .nfg-crew-of .more { margin-top: 4px; }
 }
 @media screen { @container (max-width: 480px) {
