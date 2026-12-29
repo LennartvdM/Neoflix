@@ -16,7 +16,7 @@ import { Stop } from './Thread.jsx';
 function Way({ stop, still, is, onGo, pictureOf }) {
   return (
     <Stop stop={stop} onGo={onGo} className={is ? 'is' : undefined} aria-current={is ? 'location' : undefined}>
-      {still ? <Picture src={pictureOf(stop.page)} lazy={false} /> : null}
+      {still ? <Picture {...pictureOf(stop.page)} lazy={false} /> : null}
       <b>{stop.says}</b>
       <span>{PLACES[stop.page].title}</span>
     </Stop>

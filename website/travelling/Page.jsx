@@ -28,7 +28,7 @@ import { find } from '../wider/find.js';
 import Figure, { GLANCE, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
-import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress } from './site.js';
+import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress, pageUnder } from './site.js';
 import Leads from './Leads.jsx';
 import Column from './Column.jsx';
 import './column.css';
@@ -408,9 +408,10 @@ function Outline({ outline, side, now, onGo }) {
 /** The picture of where a page is at home: its place of the story, or its question's room in Leiden (scripts/travelling-stills.mjs). */
 const pictureOf = (slug) => {
   const home = homeOf(slug);
-  return media(`travelling/places/${home.q != null ? QUESTIONS[home.q].slug : STORY[home.s].id}.webp`);
+  const id = home.q != null ? QUESTIONS[home.q].slug : STORY[home.s].id;
+  return { id, src: media(`travelling/places/${id}.webp`) };
 };
-const Seen = ({ slug }) => <Picture src={pictureOf(slug)} />;
+const Seen = ({ slug }) => <Picture {...pictureOf(slug)} />;
 
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
@@ -875,7 +876,7 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
   }, []);
   return (
     <div ref={ref} className={`trv-pg__band${walked ? ' walked' : ''}`}>
-      <button type="button" className="trv-pg__back" onClick={() => does.onShut()} aria-label="Back to the film" tabIndex={side ? -1 : undefined}>{still ? <Picture src={still} lazy={false} /> : null}</button>
+      <button type="button" className="trv-pg__back" onClick={() => does.onShut()} aria-label="Back to the film" tabIndex={side ? -1 : undefined}>{still ? <Picture {...still} lazy={false} /> : null}</button>
       {says ? <span key={says.h} className={`trv-pg__said${over ? ' over' : ''}${names ? ' ducks' : ''}`} aria-hidden={names || undefined}><i>{says.tag}</i><b>{says.h}</b></span> : null}
       <span className={`trv-pg__said name${names ? '' : ' waits'}`} aria-hidden="true"><i>{last.current.tag}</i><b>{last.current.h}</b></span>
       {side ? <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>Back to the film</button> : null}
@@ -976,7 +977,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
     return () => document.removeEventListener('keydown', onKey);
   }, [band || side]);
   const home = isContents ? null : homeOf(slug);
-  const name = isContents ? { tag: 'Contents', h: WELCOME.title } : { tag: placeName(home), h: PLACES[slug].title };
+  const name = isContents ? { tag: 'Contents', h: WELCOME.title } : { tag: is.s != null && pageUnder({ s: is.s }) === slug ? STORY[is.s].tag : placeName(home), h: PLACES[slug].title }; // (where two or three places share a page: the one the film is at)
   const { nr, comes, was } = leaves;
   // How wide the paper is going to be: the text is laid out for that at once, and the paper moves over it. The one that goes keeps what it had.
   const wide = window.innerWidth - side;

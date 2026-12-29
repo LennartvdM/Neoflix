@@ -590,6 +590,11 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 386. A strip out of a picture (2026-12-29)
+
+In the column every small picture was cut to the same strip out of its middle, right through a globe, a screen, a tablet. Now each has its own height for it (`AIMS` in `Picture.jsx`, 0 to 100); one that isn't named there keeps the middle. Tried on
+thirteen of them beside each other: every strip is a scene of its own. **Kept.** Also: with the film at "Your notes" the column called the page "Eight questions"; where places share a page it now says the one the film is at.
+
 ### 385. The text goes along within a page as well (2026-12-29)
 
 "A page for the desk, the notes and the colleague" stood on the list, since the three share "Who sees it first?". Looked at: that page has a part for each of them already, and three thin pages would only repeat it. What was missing is that the text stood

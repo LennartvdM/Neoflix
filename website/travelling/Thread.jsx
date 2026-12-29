@@ -75,7 +75,7 @@ export function Strand({ thread, n, came, pictureOf, onGo, onLeave }) {
         {thread.stops.map((stop, k) => (
           <li key={stop.page + stop.part} className={k === n ? 'is' : undefined}>
             <Stop stop={stop} onGo={() => onGo(thread, k, n == null ? 1 : Math.sign(k - n))} aria-current={k === n ? 'location' : undefined}>
-              <Picture src={pictureOf(stop.page)} />
+              <Picture {...pictureOf(stop.page)} />
               <span>{PLACES[stop.page].title}</span>
               <b>{stop.says}</b>
             </Stop>
