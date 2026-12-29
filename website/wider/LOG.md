@@ -35,7 +35,8 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 Merged the illustration session's round 105 (words in the drawings large enough to read; the discomfort in Murray's trauma centre as two rows) and looked at it beside its text: it says the same.
 
 "Lets go of the pointer" on "We already debrief" failed now and then since the column came. It isn't the drawing and not the step forward. The check leaves the film out, so after a moment the column beside the text goes, and the text
-goes from 865 to 1185 px wide while the pointer rests on the drawing. The check has to wait for that. It is the story's script: told.
+goes from 865 to 1185 px wide while the pointer rests on the drawing. The check has to wait for that. It is the story's script: told. (Its newer version waits until the page stands still and points
+again when nothing took the pointer: three runs of three good.) The links on "We already debrief" go to their section now too, on a phone as well.
 
 - **Lesson:** a check that fails now and then is worth writing out frame by frame once.
 
