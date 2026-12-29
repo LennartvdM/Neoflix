@@ -859,4 +859,10 @@
 }
 
 /* On paper a sheet by itself is one side of A4. With a mark beside every heading the longest part no longer fitted in a column whole (Melbourne's went to four), so a part may go on in the next one: never inside a line, and never right under its heading. */
+/* On paper a list or a table may go on over the page, but never in the middle of a row, and never with one row by itself: else it goes to the next sheet as a whole, and leaves half of this one empty. */
+@media print {
+  .nfg .nfg-card:is(.nfg-by-step, .nfg-in-cells, :has(> table), :has(> ul, > ol)), .nfg.nfg-uses .nfg-card { break-inside: auto; } .nfg.nfg-ways .nfg-card { break-inside: avoid; } /* (short, and its head has pictures, which a second sheet would repeat) */ .nfg .nfg-card tr { break-inside: avoid; } .nfg .nfg-card thead { break-after: avoid; }
+  .nfg .nfg-by-step { display: block; } .nfg .nfg-card > :has(~ :is(ul, ol, table)) { break-after: avoid; }
+  .nfg .nfg-card :is(li:first-child, tbody tr:first-child) { break-after: avoid; } .nfg .nfg-card :is(li:last-child, tbody tr:last-child) { break-before: avoid; }
+}
 @media print { .trv-pg[data-prints] .trv-pg__sheet > div > div { break-inside: auto; } .trv-pg[data-prints] .trv-pg__sheet :is(li, dl > div) { break-inside: avoid; } .trv-pg[data-prints] .trv-pg__sheet h3 { break-after: avoid; } }

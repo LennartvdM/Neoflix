@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 110 · On paper (2026-12-29)
+
+All pages printed (A4, margins of 14 mm) and looked at. The drawings are right, also the new ones, but it wasted paper: 170 sheets for 21 pages, many of them half empty.
+
+- **Why**: on paper `.trv-pg__main` is still a grid, and Chrome moves a whole section of a grid to the next sheet rather than break it; and every card of mine asked not to be broken either.
+- **Mine, done**: a list or a table may go on over the page between two rows, never with one row alone, and what stands over it stays with it. *What you get from each* stays whole: its head has pictures, and a second
+  sheet repeated them across the title.
+- **The story's, offered** (`page.css`): a block in place of the grid, and running text that may break with three lines on either side. Tried here with mine: 164 sheets, no heading alone, every sheet to take along
+  still on one, and the paper check passes. Mine without theirs is 171: one more, at *How the four compare*.
+
 ### 109 · Found back beside the words (2026-12-29)
 
 - **What there is to decide** (`desk.jsx`): six things on one desk, and six rows under it that don't line up with them. Unlike the floor of *Who you need*, the desk is a picture that says something as a whole: whoever

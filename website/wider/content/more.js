@@ -1132,7 +1132,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'table', name: 'What there is to decide',
       heads: ['', 'What it comes down to', 'More about it'],
       rows: [
-        ['Assessment', 'Recordings aren’t used to assess anybody, and that is on paper before the first one.', '[Is your team all right with it?](/questions/the-staffs-say)'],
+        ['Assessment', 'That recordings aren’t used to assess anybody, on paper before the first one is made', '[Is your team all right with it?](/questions/the-staffs-say)'],
         ['Time', 'About eleven hours of staff time for a session, and more for the follow-up, at an hour when doctors and nurses can both come', '[What does it take?](/questions/what-it-costs)'],
         ['Patients and families', 'Consent, an opt-out or a waiver, together with your privacy officer', '[Is the family all right with it?](/questions/the-familys-say)'],
         ['Storage', 'Where, for how long, and who can open it', '[How long do you keep it?](/questions/kept-for)'],
