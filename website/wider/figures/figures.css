@@ -750,6 +750,7 @@
 @media print {
   .nfg-part > h2, .nfg .nfg-key, .nfg .nfg-views__head { break-after: avoid; } .nfg-sound-of, .nfg-set-so, .nfg-uses .nfg-card, .nfg-views li, .nfg-both, .nfg-asks .nfg-card { break-inside: avoid; }
   .nfg .nfg-asks .nfg-card > svg, .nfg-asks .nfg-card > svg { width: 72px; margin: 0; }
+  .nfg-family-asked svg.nfg-room { overflow: hidden !important; } /* (the rings go on under a text on a screen; here every piece has its own) */
   .nfg-questions > .look { display: none; } /* (its top came out on the page before) */
   .nfg-road-of { grid-template-columns: minmax(0, 1fr); gap: 14px; } .nfg-road-of li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center; break-inside: avoid; } .nfg-road-of p { margin-top: 0; } .nfg-road-of p::before { display: none; }
   .nfg-along__strip { display: block; } .nfg-along__piece { padding-top: 14px; margin-bottom: 14px; } .nfg-along__piece svg { width: 70%; margin: 10px auto 0; } .nfg-along__piece svg.tall { margin-top: 92px; }
