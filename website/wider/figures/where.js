@@ -67,6 +67,7 @@ export const WHERE = {
     'What parents can see in Leiden': { figure: 'can-see', how: 'instead', whole: true, high: 330, holds: ['The first minutes after birth, with people recognisable'] },
     'How it was for parents in Leiden': { figure: 'watched', how: 'instead', words: 'The same in one piece', high: 2300, holds: ['when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.'] } },
   'like-ours': {
+    'If you write to one of them': beside('write'),
     'Which one looks like yours?': { figure: 'yours', how: 'instead', whole: true, high: 760, holds: ['You’re starting on your own, with hardly any time or equipment', 'You’d like doctors and nurses to look back together', 'Your hospital wants to arrange it for everybody at once', 'You’re thinking of procedures on the unit, not only of births'] },
     'Side by side': { figure: 'compare', how: 'instead', whole: true, high: 640, holds: ['Two fixed cameras, eye-tracking glasses', 'One action camera', 'Asked three times', 'Asked verbally', 'Informed, at one of the two hospitals', 'Asked before recording and before review', '28 or 45 days', 'Seven years', 'Mostly junior doctors, and nurses separately'] },
     'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
@@ -85,8 +86,10 @@ export const WHERE = {
     'Something they hadn’t known': { ...beside('attempt'), holds: ['An attempt took 65 seconds on average, while the guideline there says 30.'] },
     'Before any other use': beside('blur'),
     'Coaching in Melbourne': beside('two'),
+    'On your own ward': beside('keep'),
   },
   'a-mistake': {
+    'What courts have said': { ...beside('cases'), holds: ['found only two court cases'] },
     'To ask your legal department': beside('legal'),
     'If it ended badly': beside('later'),
     'If something goes wrong': { figure: 'mistake', how: 'instead', words: 'In short', high: 3300, holds: ['{most: 84 of them} were about colleagues doing the same thing in different ways'] },
@@ -105,11 +108,13 @@ export const WHERE = {
   },
   'being-recorded': { 'What you could ask first': beside('ask-first'), 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
     'What Leiden got out of it': { figure: 'got', how: 'instead', whole: true, high: 480, holds: ['They saw things they did without realising.', 'They noticed how they acted towards each other.', 'They found out how long something had really taken.', 'They heard why a nurse, or a doctor, does it the way they do.'] } },
-  'what-changed': { 'How much sedation is needed': { ...beside('speaks'), holds: ['the nurse knows the baby best'] },
+  'what-changed': { 'On your own ward': { ...beside('three'), holds: ['write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again'] },
+    'How much sedation is needed': { ...beside('speaks'), holds: ['the nurse knows the baby best'] },
     'How a point is followed up': { figure: 'rounds', how: 'after', high: 460, holds: ['Leiden reviewed one kind of procedure a month and three in turn, so each came round after three months.', 'the gloves were still by the sink', 'So it was said once more, this time in the newsletter.', 'after nine months that was 120 points'] } },
   'two-units': {
     'How they went about it': { ...beside('shared'), holds: ['they shared the screen, not the file'] },
     'What a guideline doesn’t show': beside('beyond'),
+    'On your own ward': beside('guidelines'),
     'Seven differences': {
       figure: 'moved', how: 'instead', whole: true, high: 900,
       holds: ['They noted nineteen relevant differences, of which seven led to a change or a new insight. In the other cases both kept doing what they did.', 'Vienna uses it more often.', 'One of the two took over the other’s. The paper isn’t consistent about which.', 'Leiden has trained its staff in comfort measures, since January 2024.', 'Leiden cuts the cord differently, so that the clamp stays out of the field. Vienna added the draping to its checklist.', 'Vienna trains junior staff in ultrasound, and has made a guideline.', 'Both use ultrasound more often.', 'Leiden is including Vienna’s set-up in its own plans.'],

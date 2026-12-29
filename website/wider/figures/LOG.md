@@ -55,10 +55,21 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 100 · On your own ward (2026-12-29)
+
+Expected: that the parts about the reader's own ward need a picture most, since there somebody has to see themselves doing it, and that they were the ones without. *Kept, all five* (`own.jsx`).
+
+- Two new colleagues who watch two minutes in which something goes well; two guidelines on one table, with one line that isn't the same; one point on a card, with its three things; a letter to one of the four. Who does it
+  is in grey: we don't know what the reader is.
+- And beside *What courts have said*: a wall of drawers with two folders in it.
+- Each has its sentence in `alt.js`. What has no picture now is quotations, real footage, what the story's session draws in 3D on What changed because of it?, and *In your own department*, where six recordings stand right above it.
+
 ### 99 · What you can tell the team, and what came out of a session (2026-12-29)
 
 - Six marks for the own-parts session's two new sheets. *Kept.* The best one is *Where each kind goes*: one point that goes to one of four. The marks show at `/sheets/…` too now.
 - Beside a form a mark made the first line shorter than the others, so the columns didn't stand under each other, on the older sheets as well. It takes no room there any more.
+- With its nine marks Melbourne's sheet went to four sides of paper when printed from its page; I had only looked at its own address. The wider site's session mended it. All thirteen sheets are one side now, printed
+  either way. *A sheet is printed in two ways: look at both.*
 - *Afterwards* (the form for after a session) has none on purpose: nothing beside a question about how it was for you.
 
 ### 98 · Nine marks for the four units' sheets (2026-12-29)
