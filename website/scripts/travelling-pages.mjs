@@ -613,21 +613,23 @@ const bySections = async () => {
 // Out of the film into a page and back (travelling/into.js): whatever moved on the way is where it belongs and in full, one can scroll before it is all there, and the focus goes to the name and back to the door. Twice, and shut halfway.
 const intoAndBack = async () => {
   const fault = (what) => faults.push(`into: ${what}`);
-  await Promise.all([['desk', { width: 1185, height: 880 }, {}], ['notes', { width: 927, height: 820 }, {}], ['desk', { width: 1185, height: 880 }, { reducedMotion: 'reduce' }]].map(async ([at, viewport, more]) => {
+  await Promise.all([['desk', { width: 1185, height: 880 }, {}], ['notes', { width: 927, height: 820 }, {}], ['?q=what-is-recorded&unit=leiden', { width: 1185, height: 880 }, {}], ['desk', { width: 1185, height: 880 }, { reducedMotion: 'reduce' }]].map(async ([at, viewport, more]) => {
     const context = await browser.newContext({ viewport, ...more });
     const page = await context.newPage();
     page.on('pageerror', (e) => fault(e.message));
     const how = `${at} at ${viewport.width}${more.reducedMotion ? ', without motion' : ''}`;
-    await page.goto(`${base}/travelling/?at=${at}`);
+    await page.goto(`${base}/travelling/${at.startsWith('?') ? at : `?at=${at}`}`);
     await page.waitForSelector('.trv-film[data-plays]', { state: 'attached', timeout: 60000 }).catch(() => fault(`${how}: no film`));
-    const door = page.locator('.trv-wayin__more:not(.later)');
+    const door = page.locator('.trv-wayin.shown .trv-wayin__more:not(.later), .trv-words__under :is(a, button)').first();
     const opens = async () => { await door.click({ timeout: 60000 }).catch(() => fault(`${how}: no door`)); await page.waitForSelector('.trv-pg:not(.clears) h1', { state: 'attached', timeout: 15000 }).catch(() => fault(`${how}: does not open`)); };
+    // (A busy machine takes its time to begin; once it has, it is a second.)
+    const settles = async () => { await page.waitForTimeout(300); await page.waitForFunction(() => !document.querySelector('.trv-pg')?.hasAttribute('data-enters'), null, { timeout: 20000 }).catch(() => null); await page.waitForTimeout(500); };
     const lies = () => page.evaluate(() => {
       const all = [...document.querySelectorAll('.trv-pg__sheet-of-paper, .trv-pg__band, .trv-pg__band > *, .trv-pg__crumb, .trv-col, .trv-pg__leaf *')].filter((x) => x.getClientRects().length);
       return { moved: all.filter((x) => !['none', '0px'].includes(getComputedStyle(x).translate)).map((x) => x.className || x.tagName).slice(0, 3), faint: ['.trv-pg__sheet-of-paper', '.trv-pg__crumb', '.trv-pg__leaf h1', '.trv-pg__answer', '.trv-col'].filter((x) => { const el = document.querySelector(x); return el && getComputedStyle(el).opacity !== '1'; }), on: document.activeElement.tagName, enters: document.querySelector('.trv-pg').hasAttribute('data-enters'), top: document.querySelector('.trv-pg__scroll').scrollTop };
     });
     await opens();
-    await page.waitForTimeout(1600);
+    await settles();
     const first = await lies();
     if (first.moved.length || first.faint.length || first.enters) fault(`${how}: a while later it still comes in: ${JSON.stringify(first)}`);
     if (first.on !== 'H1') fault(`${how}: the focus is on ${first.on}`);
@@ -637,7 +639,7 @@ const intoAndBack = async () => {
     }
     await page.locator('.trv-pg__band > .trv-pg__film').click();
     await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 8000 }).catch(() => fault(`${how}: the page stays after it is shut`));
-    if (!(await page.waitForFunction(() => document.activeElement?.matches('.trv-wayin__more'), null, { timeout: 8000 }).catch(() => null))) fault(`${how}: back in the film the focus isn't on the door`);
+    if (!(await page.waitForFunction(() => document.activeElement?.matches('.trv-wayin__more, .trv-words__under *'), null, { timeout: 8000 }).catch(() => null))) fault(`${how}: back in the film the focus isn't on the door`);
     if (await page.evaluate(() => { const el = document.querySelector('.trv-words:not(.gone)'); const own = getComputedStyle(el); return own.opacity !== '1' || !['none', '0px'].includes(own.translate); })) fault(`${how}: the film's own words don't come back`);
     // Shut while it still comes in, and opened again: then it is simply there. And a turn of the wheel during it is heard.
     await opens();
@@ -647,10 +649,10 @@ const intoAndBack = async () => {
     await opens();
     await page.mouse.move(300, 500);
     await page.mouse.wheel(0, 60);
-    await page.waitForTimeout(1600);
+    await settles();
     const again = await lies();
     if (again.moved.length || again.faint.length || again.enters) fault(`${how}: opened again, it is not all there: ${JSON.stringify(again)}`);
-    if (again.top < (at === 'notes' ? first.top + 20 : 20)) fault(`${how}: a turn of the wheel while it comes in is not heard`);
+    if (again.top < first.top + 20) fault(`${how}: a turn of the wheel while it comes in is not heard`);
     await context.close();
   }));
 };

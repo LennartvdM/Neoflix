@@ -27,7 +27,7 @@ In ms from the moment the page is there. One clock (`into.js`), also for the fil
 | 170 | 590 | the page's name, or the part one is brought to | up 32 px into its place | it is what one came to read |
 | +55 each | 865 at most | the answer, what stands beside it, the parts one sees | the same | from above to below, as one reads. After the sixth they come together |
 | 260 | 520 | the film's words in the column | come up where they are | they belong to the film, so they are there when it is |
-| 370 | 630 | the bar, "Back to the film", the column's ways on, the marks | the same | they are there to help, and that is last |
+| 370 | 630 | the bar, "Before this", "Back to the film", the column's ways on, the marks | the same | they are there to help, and that is last |
 | 480 | 900 | what is on film goes quiet | | only once it lies still |
 
 One can read after about 0.3 s.

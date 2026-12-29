@@ -77,6 +77,7 @@ import { toldOf } from './told.js';
 import { WHEEL, stepper } from './gesture.js';
 import { OPENS_AT } from './phone.js';
 import './travelling.css';
+import './into.css'; // (here, and not with the page: the stage needs it before there is one)
 import './page.css';
 
 // The page under a place of the story (ONE-SITE.md): only fetched when somebody opens one.
@@ -1822,6 +1823,10 @@ export default function Travelling() {
       document.documentElement.removeEventListener('pointerleave', nowhere);
     };
   }, []);
+  const asked = askedOf(seen);
+  const ahead = nextAsk(seen, onStory ? -1 : q); // the question that is next
+  const question = QUESTIONS[q];
+  const unit = UNITS[u];
   // The page that is open; and once it is shut, as it was, until it has cleared and the film's own words have taken over again (into.js).
   const sheetRef = useRef(null);
   const [, setCleared] = useState(null);
@@ -1853,10 +1858,6 @@ export default function Travelling() {
     const id = setTimeout(() => (window.requestIdleCallback ? window.requestIdleCallback(thePage, { timeout: 2000 }) : thePage()), 1500);
     return () => clearTimeout(id);
   }, [filmed, lit]);
-  const asked = askedOf(seen);
-  const ahead = nextAsk(seen, onStory ? -1 : q); // the question that is next
-  const question = QUESTIONS[q];
-  const unit = UNITS[u];
   const under = pageUnder(onStory ? { s } : { q });
   const cell = cellOf(q, u);
   const up = lift(form, scale);

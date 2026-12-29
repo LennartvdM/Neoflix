@@ -51,7 +51,7 @@ function inSight(root) {
   const sees = (el) => { const box = el.getBoundingClientRect(); return box.height > 0 && box.bottom > top && box.top < bottom; };
   const opens = (el) => (el.matches('article, .trv-pg__main, .trv-pg__story') ? [...el.children].filter(sees).flatMap(opens) : [el]);
   const at = (el) => el.getBoundingClientRect().top;
-  return [...scroll.firstElementChild.children].filter(sees).flatMap(opens).sort((a, b) => at(a) - at(b));
+  return [...scroll.firstElementChild.children].filter(sees).flatMap(opens).filter((el) => !el.matches('.trv-pg__before')).sort((a, b) => at(a) - at(b));
 }
 
 const parts = (root) => {
@@ -60,7 +60,7 @@ const parts = (root) => {
   return {
     ground: [...all('.trv-pg__sheet-of-paper', '.trv-pg__back').map((el) => [el]), ...(band ? [[band, '::before'], [band, '::after']] : [])],
     said: all('.trv-pg__said'),
-    helps: all('.trv-pg__crumb', '.trv-pg__band > .trv-pg__film', '.trv-pg__band > em', '.trv-pg__marks', '.trv-col'),
+    helps: all('.trv-pg__crumb', '.trv-pg__leaf:not(.goes) .trv-pg__before', '.trv-pg__band > .trv-pg__film', '.trv-pg__band > em', '.trv-pg__marks', '.trv-col'),
   };
 };
 

@@ -42,7 +42,6 @@ import { ABOUT, threadOf, through } from './threads.js';
 import { WHEEL, gait, stepper } from './gesture.js';
 import './layout.css';
 import { assembles, clears, lifted } from './into.js';
-import './into.css';
 import Picture from './Picture.jsx';
 import { forward } from './forward.js';
 import { dawns, sections } from './sections.js';
@@ -923,9 +922,11 @@ function Band({ said, name, named, is, along, does, walked, shuts, leads, side, 
   if (named) last.current = name;
   const doesRef = useRef(does);
   doesRef.current = does;
+  const clearsRef = useRef(false);
+  clearsRef.current = !!shuts;
   // In a column beside the text, what is on film goes quiet with the rest of it (column.css, `--lit`); above a text, on a phone, it doesn't.
   const besideRef = useRef(false);
-  besideRef.current = !!children;
+  besideRef.current = !!children && !shuts; // (once it is shut nothing is quiet any more, also when the pointer only then leaves it)
   useEffect(() => {
     if (shuts) return undefined; // (it has its colours again by then)
     doesRef.current.onCalm(besideRef.current ? 1 : 0);
@@ -965,7 +966,7 @@ function Band({ said, name, named, is, along, does, walked, shuts, leads, side, 
       doesRef.current.onWalk(side ? 'round' : 'along', (side ? x : y) > 0 ? 1 : -1);
     };
     const onMove = (event) => {
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch' || clearsRef.current) return;
       if (event.target.closest('.trv-col')) doesRef.current.onLean(null);
       else doesRef.current.onLean(event.clientX, event.clientY);
       if (besideRef.current) doesRef.current.onCalm(event.target.closest('.trv-pg__back, .trv-leads') ? 0 : 0.85);

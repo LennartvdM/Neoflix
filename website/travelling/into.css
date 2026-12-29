@@ -16,3 +16,6 @@
 /* While it comes the paper is laid out once, and is where it has to be. */
 .trv-pg[data-enters] .trv-pg__sheet-of-paper { transition: none; }
 .trv-pg.clears { pointer-events: none; }
+
+/* “The whole story”, under an answer, is a button since it opens a page here: the words let a pointer through to the film, and it went through the button as well. */
+.trv-words__more { pointer-events: auto; }
