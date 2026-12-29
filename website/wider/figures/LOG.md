@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 106 · Everybody beside their own words (2026-12-29)
+
+Three more pages read whole in the owner's window.
+
+- **Who you need** (`crew.jsx`): five on one floor over five columns, but at 836 those columns are rows, and the five stood on top of all of them. In a section of up to 760 everybody stands beside their own words
+  now, as on a phone they stood over them. The one floor stays where there is room for it.
+- **Side by side** (`compare.jsx`): three of the seven rows had no mark, so the eye skipped them: what they record, parents, and what they find difficult. Now all have one, except where nothing is told or measured.
+  A waiver is a balloon that isn't there.
+
 ### 105 · Small print (2026-12-29)
 
 Three pages read whole in the real layout, and then every word that is written inside a drawing measured as it is on the screen, in three windows and at every stop of every walk.

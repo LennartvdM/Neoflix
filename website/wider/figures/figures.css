@@ -745,6 +745,11 @@
 /* On a phone a drawing is a beat (the owner, 2026-12-29: "it needs more space and beats, spacing it out"): as wide as the text, one at a time, and room before the next. And where many stand in one picture,
    each stands over its own words there. */
 .nfg-desk-of .own { display: none; }
+/* Too narrow for the five on one floor over their columns: everybody stands beside their own words. */
+@container (min-width: 431px) and (max-width: 760px) {
+  .nfg .nfg-crew-of > svg { display: none; } .nfg-crew-of .own { display: block; grid-row: 1 / span 3; width: 100%; height: auto; border-radius: 12px; background: #edf2fc; overflow: hidden; }
+  .nfg-crew-of dl > div { grid-template-columns: minmax(0, 176px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 6px 26px; align-items: start; padding: 18px 0; } .nfg-crew-of :is(dt, dd, .more) { grid-column: 2; } .nfg-crew-of .more { margin-top: 4px; }
+}
 @media screen { @container (max-width: 480px) {
   .nfg .nfg-ran-of { gap: 72px; } .nfg .nfg-ran-of > div { display: block; } .nfg .nfg-ran-of svg { max-width: none; margin-bottom: 18px; } .nfg-ran-of dt { font-size: 19px; } .nfg-ran-of dd { margin-top: 8px; font-size: 17px; line-height: 1.6; } .nfg-yours-of dd p { margin-top: 16px !important; }
   .nfg .nfg-got-of, .nfg .nfg-teach-of { gap: 72px; } .nfg-got-of p, .nfg .nfg-teach-of p { font-size: 17px; line-height: 1.6; } .nfg-teach-of h3 { margin-top: 18px; font-size: 19px; } .nfg .nfg-teach-of p { margin-top: 8px; }
