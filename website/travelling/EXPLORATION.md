@@ -590,6 +590,19 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 409. Where one is, without seeing it (2026-12-29)
+
+**Expected:** a lot wrong on the page itself for a keyboard and a screen reader; the drawings had been done. **Found:** less than that. Every control has a name and a ring, a page opens at its title, and since
+long ago the film says what is in its picture. Three things were wrong, all of them about moving:
+
+- **Back in the film** the focus was nowhere, so the next Tab began at the top of the site. It is on the door to that page now ("Read more"), and the arrows walk on from there.
+- **While one reads the film kept quiet only to the eye:** its line was announced over the new page's title. Now it says nothing until one is back.
+- **The story had no headings.** Its line is one now. And the column's "More about this" isn't: it stood above the page's own title.
+- No link to skip to the text: whoever opens a page is there already. Not tried with a real screen reader, only by listing what it would get.
+
+**With it, rounds 7 and 8 of our own parts** (which recording to show; when once wasn't enough; introducing something new) and five scenes "On your own ward". A table of four columns gave its first one too little
+with long words: 24 hundredths of its width instead of 22 (`layout.css`), found by the look with long texts.
+
 ### 408. A sheet to write in (2026-12-29)
 
 **Mine with rounds 2 to 4 of our own parts** (what to tell the team; the papers as sources where the old toolbox stood; seven sheets as a Word file): the link beside "Print this". A sheet that says "change what isn't

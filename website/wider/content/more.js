@@ -217,13 +217,25 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 4', 'Paper 1', 'Toolbox 9', 'Toolbox 11.3'],
     },
     {
+      kind: 'list', name: 'Which recording to show',
+      lines: [
+        'One with picture and sound that are good enough to follow what happens.',
+        'One of the procedure that it’s about that month. Leiden took three kinds in turn.',
+        'One that can be discussed in half an hour, so not the most complicated.',
+        'One that somebody has asked to discuss, of their own. In Leiden those were often chosen.',
+        'And not always the same people, so that you see different colleagues do it.',
+      ],
+      note: 'This is how Leiden chose during the study. All 48 recordings were looked at with the people in them, but not all of them could be shown. If you’re only beginning, we’d take one that mostly went well. That is our own suggestion.',
+      from: ['Paper 3'],
+    },
+    {
       kind: 'table', name: 'Cutting and blurring',
       heads: ['', 'When you’d want it', 'How'],
       rows: [
         ['Showing only a part', 'Nearly always. In half an hour there’s room for about fifteen minutes of recording.', 'Write down the times, and go straight to them while you show it. Then there’s nothing to edit, and no second copy to look after.'],
         ['Cutting something off', 'If nothing happens at the beginning or the end, or if there’s something on it that isn’t for the group.', 'Many simple programs can do this. Ask IT which one you may use.'],
         ['A few words in the picture', 'If people need to see the time, or what is being given.', 'The same kind of program can do it. You can also just say it.'],
-        ['Blurring a face', 'If it goes to people outside your own team, such as [another hospital](/questions/two-units). In a session of your own the people in it have agreed that they can be recognised.', 'This takes more time, because the blur has to follow whoever moves. Look at the whole recording afterwards: a second in between is enough to recognise somebody.'],
+        ['Blurring a face', 'If it goes to people outside your own team, such as [another hospital](/questions/two-units). In a session of your own the people in it have agreed that they can be recognised.', 'This takes more time, because the blur has to follow whoever moves. Look at the whole recording afterwards: a second in between can be enough to recognise somebody.'],
         ['What else gives somebody away', 'In the same case: voices, a name on the bed or the monitor, a date.', 'Leave out the sound or change the voices, and cover what can be read.'],
         ['Where you do it', 'Always', 'On a computer of the hospital, and not on a website, because then the recording leaves the hospital. A copy is a recording as well, so it goes when the original is [deleted](/questions/kept-for).'],
       ],
@@ -510,6 +522,18 @@ So the sessions changed along the way. They added a closing round, in which the 
         { title: 'A checklist was drafted', text: 'For a moment of stopping together, just before a procedure. Doctors and nurses both commented on it.' },
         { title: 'They tried it on camera', text: 'They tried out the checklist and recorded that, looked at it in a session as well, and adjusted the list before it came into use. Introducing the checklist took up to six months.' },
       ],
+      from: ['Paper 3'],
+    },
+    {
+      kind: 'table', name: 'When once wasn’t enough',
+      heads: ['', 'What they did first', 'What they did next', 'And then'],
+      rows: [
+        ['Gloves by the sink', 'Changed the protocol, and told everybody', 'Told them again, in the newsletter', 'On later recordings the rule was followed.'],
+        ['A light that has to go into a sterile bag, and hardly fits', 'Shared tips on how to do it', 'Ordered larger bags, and made a short film with one', 'On later recordings the larger bags were used.'],
+        ['Connecting the pulse oximeter properly', 'Shared tips on how to do it', 'Gave it more attention in the training', 'It didn’t come up again.'],
+        ['Clear instructions', 'Showed good examples in the course', 'Made a time-out, with a checklist', 'It became part of ordinary care, and has been adjusted since.'],
+      ],
+      note: 'Of the 120 points 25 came back after something had been done about them, and these four are the ones the paper describes. So if a tip doesn’t help, saying it again may do, but it may also be the equipment or the training. That last sentence is ours.',
       from: ['Paper 3'],
     },
     {
@@ -1193,6 +1217,12 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Something new on the unit', 'Sessions about a new ventilator, for as long as people had questions about it', 'Leiden'],
       ],
       from: ['Melbourne', 'Paper 3', 'Toolbox 1.2'],
+    },
+    {
+      kind: 'text', name: 'Introducing something new',
+      text: 'When a new ventilator came to the unit in Leiden, the sessions were used to introduce it. They were about the ventilator then: how it went for people, and what they still wanted to know. On later recordings in which it was used nobody seemed to have trouble with it, and no more questions came up.\n\nYou could do the same with a device or a way of working that is new to you. Record it once people have practised, if everybody who is there agrees, and look at it with them. Then you see how it goes in your own room and with your own team, which a manual can’t tell you. Say beforehand that it’s about the device, because hardly anybody is at their best with something new.',
+      note: 'The second part is our own suggestion. The paper doesn’t compare this with an introduction without recordings.',
+      from: ['Paper 3'],
     },
     {
       kind: 'steps', name: 'From a recording to a study',

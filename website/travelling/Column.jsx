@@ -77,7 +77,7 @@ export default function Column({ slug, part, along, n, room, contents, pictureOf
   }
   return (
     <nav className="trv-col__near" ref={near} aria-label="More about this, on other pages">
-      <h2>More about this</h2>
+      <h2 role="presentation">More about this</h2>{/* (the column comes before the text: a heading here would stand above the page's own title) */}
       {/* (The same way on stays where it is when the section changes; what is new comes in.) */}
       {rows.map(({ thread, stops }, k) => (
         <section key={thread.id}>

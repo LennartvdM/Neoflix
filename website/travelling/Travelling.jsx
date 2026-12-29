@@ -1481,6 +1481,22 @@ export default function Travelling() {
     step1(axis, d, true);
   };
   /** Back to the film: where it is, or at `to`. */
+  // Back from a page one is where one left off, also with the keyboard: at the door to that page, once it is there again.
+  const wasReading = useRef(null);
+  useEffect(() => {
+    const was = wasReading.current;
+    wasReading.current = reading;
+    if (!was || reading) return undefined;
+    let tries = 0;
+    const finds = window.setInterval(() => {
+      tries += 1;
+      if (document.activeElement && document.activeElement !== document.body) { window.clearInterval(finds); return; }
+      const door = [...document.querySelectorAll('.trv-wayin__more, .trv-words__more, .trv-words__read')].find((el) => el.getClientRects().length && !el.closest('[inert]'));
+      door?.focus({ preventScroll: true });
+      if (door || tries > 40) window.clearInterval(finds);
+    }, 150);
+    return () => window.clearInterval(finds);
+  }, [reading]);
   const shut = (to) => {
     walkedRef.current = 0;
     const { history, location } = window;
@@ -1960,8 +1976,9 @@ export default function Travelling() {
           <Route q={q} u={u} asked={asked} ahead={ahead} shown={!onStory} onGo={go} onAll={() => toStory(FORK)} onNext={() => step1('along', 1, true)} />
 
           <div className="trv-sr" aria-live="polite">
-            {onStory ? (STAGE.phone && saidAt(nameOf(state)).beats[beat]) || `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].question} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
-            {filmed ? ` In the picture: ${toldOf(sceneOf(s, q), u)}` : null}
+            {/* (While one is reading a page the film says nothing: the page's own title is what is new.) */}
+            {reading ? null : onStory ? (STAGE.phone && saidAt(nameOf(state)).beats[beat]) || `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].question} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
+            {filmed && !reading ? ` In the picture: ${toldOf(sceneOf(s, q), u)}` : null}
           </div>
         </div>
       </div>

@@ -238,8 +238,8 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         {said.tag ? <span className={`trv-words__tag${on(1)}`}>{said.tag}</span> : null}
         {said.ask ? <p className={`trv-words__ask${on(1)}`}>{said.ask}</p> : null}
         {said.beats
-          ? said.beats.map((text, n) => <p key={text} className={`trv-words__h beat${n === beat ? on(1) : ''}`} aria-hidden={n !== beat}>{text}</p>)
-          : <p className={`trv-words__h${on(1)}`}>{whole(said.h)}</p>}
+          ? said.beats.map((text, n) => <p key={text} className={`trv-words__h beat${n === beat ? on(1) : ''}`} aria-hidden={n !== beat} role={n === beat && !gone ? 'heading' : undefined} aria-level={n === beat && !gone ? 1 : undefined}>{text}</p>)
+          : <p className={`trv-words__h${on(1)}`} role={gone ? undefined : 'heading'} aria-level={gone ? undefined : 1}>{whole(said.h)}</p>}
         {said.beats && said.more && beat === said.beats.length - 1 && cue >= 1 && onRead ? <button type="button" className="trv-words__read" onClick={() => onRead(readOf(said.more))}>Read more</button> : null}
         {at.turn ? null : turn}
         {said.parts && !labels ? (
