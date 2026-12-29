@@ -525,6 +525,18 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 3'],
     },
     {
+      kind: 'table', name: 'When once wasn’t enough',
+      heads: ['', 'What they did first', 'What they did next', 'And then'],
+      rows: [
+        ['Gloves by the sink', 'Changed the protocol, and told everybody', 'Told them again, in the newsletter', 'On later recordings the rule was followed.'],
+        ['A light that has to go into a sterile bag, and hardly fits', 'Shared tips on how to do it', 'Ordered larger bags, and made a short film with one', 'On later recordings the larger bags were used.'],
+        ['Connecting the pulse oximeter properly', 'Shared tips on how to do it', 'Gave it more attention in the training', 'It didn’t come up again.'],
+        ['Clear instructions', 'Showed good examples in the course', 'Made a time-out, with a checklist', 'It became part of ordinary care, and has been adjusted since.'],
+      ],
+      note: 'Of the 120 points 25 came back after something had been done about them, and these four are the ones the paper describes. So if a tip doesn’t help, saying it again may do, but it may also be the equipment or the training. That last sentence is ours.',
+      from: ['Paper 3'],
+    },
+    {
       kind: 'history', name: 'One command, two meanings', draw: 'changed/words',
       text: 'During intubation, not everybody understood the command to “lift” the laryngoscope in the same way. The team made a short film that shows what each command asks for, and in later sessions it didn’t come up again.',
       from: ['Paper 3'],
@@ -1205,6 +1217,12 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Something new on the unit', 'Sessions about a new ventilator, for as long as people had questions about it', 'Leiden'],
       ],
       from: ['Melbourne', 'Paper 3', 'Toolbox 1.2'],
+    },
+    {
+      kind: 'text', name: 'Introducing something new',
+      text: 'When a new ventilator came to the unit in Leiden, the sessions were used to introduce it. They were about the ventilator then: how it went for people, and what they still wanted to know. On later recordings in which it was used nobody seemed to have trouble with it, and no more questions came up.\n\nYou could do the same with a device or a way of working that is new to you. Record it once people have practised, if everybody who is there agrees, and look at it with them. Then you see how it goes in your own room and with your own team, which a manual can’t tell you. Say beforehand that it’s about the device, because hardly anybody is at their best with something new.',
+      note: 'The second part is our own suggestion. The paper doesn’t compare this with an introduction without recordings.',
+      from: ['Paper 3'],
     },
     {
       kind: 'steps', name: 'From a recording to a study',

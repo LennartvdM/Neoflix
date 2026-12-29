@@ -55,6 +55,8 @@ export const TOOLS = [
       { page: 'to-keep-going', part: 'Once in a while, together', as: 'How are we doing? Questions for once in a while' },
       { page: 'to-keep-going', part: 'When there’s less room for it', as: 'What to do when there’s less time for it' },
       { page: 'to-keep-going', part: 'What you could keep count of' },
+      { page: 'what-changed', part: 'When once wasn’t enough', as: 'What to try when a tip didn’t help' },
+      { page: 'other-uses', part: 'Introducing something new' },
       { page: 'other-uses', part: 'Before any other use', as: 'Before you use a recording for something else' },
       { page: 'two-units', part: 'How they went about it', as: 'Watching together with another unit, step by step' },
     ],
