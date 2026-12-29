@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 105 · Small print (2026-12-29)
+
+Three pages read whole in the real layout, and then every word that is written inside a drawing measured as it is on the screen, in three windows and at every stop of every walk.
+
+- **Discomfort, 3 to 2** (`consent.jsx`): two people half over each other, with four labels that touched. Now a row for before and a row for a year later, over one scale. *Better.*
+- **Camera settings**: 1080p, 720p, 30 and 60 were 8.4 px beside their lines; now 12.
+- **On a phone** what is written in a walk was 8 to 9 px (a drawing of 560 in 330); now 10 to 11. Not larger: the longest label is as wide as its card.
+- Left alone: *How it came to a time-out*. Five steps under one drawing, but that drawing plays the time-out itself, and five more would only talk through it.
+
 ### 104 · In the real layout, and what no page used any more (2026-12-29)
 
 The story's branch is on GitHub again (c4212c59) and merged, without a conflict: its stage, camera, columns and "More about this". Looked at in it, at 836 by 975: seven stops of my walks, *When once wasn't enough*, the six
