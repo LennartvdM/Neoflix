@@ -709,6 +709,11 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4'],
     },
     {
+      kind: 'text', name: 'Who does it belong to?',
+      text: 'Colleagues or parents may ask, and in what the four units have written we didn’t find an answer. It has been discussed for recordings of operations. A review from 2023 found eleven publications about it, and they don’t agree. Two say that the recording belongs to the patient. Four would put it in the medical record, which may make it the hospital’s, although one of them adds that this isn’t necessarily so for recordings made to improve care. Two don’t see a clear owner.\n\nTwo of the publications advise saying whose it will be when you ask for consent, and that would be useful here as well. You could ask [your legal department](/questions/a-mistake#To ask your legal department) what holds in your hospital, and put the answer in [the agreement with the staff](/sheets/agreement).',
+      from: ['Walsh 2023'],
+    },
+    {
       kind: 'list', name: 'To arrange with IT',
       lines: [
         'How a recording gets from the camera to the server, encrypted and over the hospital’s network, so not on a USB stick.',

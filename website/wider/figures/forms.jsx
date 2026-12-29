@@ -45,6 +45,7 @@ function Forms({ at, lit }) {
   return (
     <svg viewBox={`0 0 ${W} 400`} className="nfg-room nfg-forms" aria-hidden="true">
       <rect width={W} height="400" rx="16" className="card" />
+      {stop.yours ? <rect x="0" y="244" width={W} height="96" className="floor" /> : null}{/* (right under the card, or the walk doesn't see that there is one: it lets it run on under the words) */}
       <text x="20" y="36" className={`title${stop.yours ? ' said' : ''}`}>{stop.title}</text>
       <g className={`nfg-forms__all${stop.yours ? ' gone' : ''}`}>
         {HEADS.map((head) => {
@@ -61,7 +62,6 @@ function Forms({ at, lit }) {
           {[[-42, -42], [18, -42], [-42, 18]].map(([x, y]) => <path key={`${x}${y}`} d={`M${x} ${y} h24 v24 h-24 Z M${x + 8} ${y + 8} h8 v8 h-8 Z`} fillRule="evenodd" />)}
           {[[-8, -40], [2, -28], [-10, -12], [4, -6], [-38, -4], [-24, -8], [20, -6], [34, -10], [22, 10], [36, 6], [8, 18], [-6, 8], [22, 30], [34, 22], [-6, 32], [10, 36]].map(([x, y]) => <rect key={`${x}${y}`} x={x} y={y} width="7" height="7" />)}
         </g>
-        <rect x="0" y="244" width={W} height="96" className="floor" />
         <g data-is="moment">
           {[[150, 'nurse'], [236, 'doctor'], [322, 'nurse'], [408, 'doctor']].map(([x, as], n) => <g key={x} className={`nfg-fills${lit === 'moment' ? ' lit' : ''}`} style={{ '--n': n }}><Person x={x} y={318} k={1.15} as={as} look={(280 - x) / 260} hands={[[-15, -20], [15, -20]]} /><rect x={x - 9} y="284" width="18" height="25" rx="4" className="phone" /></g>)}
         </g>
