@@ -44,7 +44,7 @@ import { NEAR, balloon } from './asks.js';
 import { PAD, locked } from './kept-locked.js';
 import { blend, loop, melt, present } from './shown.js';
 import { gives } from '../notice.js';
-import { real } from '../palette.js';
+import { colour, inColour } from '../footage.js';
 
 /** What a recording was made of, once it lets go. */
 const WAS = ['towel', 'gloves', 'wood', 'baby', 'doctor', 'wall', 'nurse'];
@@ -285,8 +285,17 @@ export default function kept({ scene }) {
   [freed, freed2].forEach((o) => {
     o.material.dispose();
     o.material = stuff_;
-    for (let i = 0; i < FREE; i += 1) o.setColorAt(i, tint.set(real(WAS[Math.floor(rnd(i + 3) * WAS.length)])));
   });
+  let coloured = null;
+  const dyes = () => {
+    if (coloured === inColour()) return;
+    coloured = inColour();
+    [freed, freed2].forEach((o) => {
+      for (let i = 0; i < FREE; i += 1) o.setColorAt(i, tint.set(colour(WAS[Math.floor(rnd(i + 3) * WAS.length)])));
+      o.instanceColor.needsUpdate = true;
+    });
+  };
+  dyes();
   freed.castShadow = freed.receiveShadow = freed2.castShadow = freed2.receiveShadow = false;
   group.add(copy, double, freed, freed2);
 
@@ -421,6 +430,7 @@ export default function kept({ scene }) {
     still: JOURNEY + 13.8, // in its drawer; locked; 28 and 45; seven
     turn: (a, b) => (a > 1 || b > 1 ? 2.7 : 1.8), // who belongs to it walks on, or off
     update(now) {
+      dyes();
       const { t, unit, prev, since, clock, hero, cam } = now;
       const here = present(now);
       const run = (n) => AGAIN[n](loop(now, n, JOURNEY, 1.3));

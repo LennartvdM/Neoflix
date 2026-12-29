@@ -5,8 +5,9 @@
       at one of two edges.
    3  Cards that belong together fill their row, however many there are: four are four, two and two or one by one, and never three and one.
    4  Long or short, one line or ten: nothing has a height, and a long word breaks. scripts/travelling-layout.mjs fills every page with texts that are far too short and far too long, to hold it to that. */
-.trv-pg { --measure: 660px; --apart: clamp(52px, 8cqi, 88px); overflow-wrap: break-word; }
-.trv-pg__leaf { --apart: clamp(52px, 8cqi, 88px); }
+/* `--apart`: between one section and the next, by the height of the window: when one comes to its place the one before it is out of sight (sections.js; the owner, 2026-12-29: "more vertical space between the sections"). */
+.trv-pg { --measure: 660px; --apart: clamp(120px, 21vh, 210px); overflow-wrap: break-word; }
+.trv-pg__leaf { --apart: clamp(120px, 21vh, 210px); }
 .trv-pg__part { container: part / inline-size; }
 .trv-pg__part:empty { display: none; }
 

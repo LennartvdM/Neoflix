@@ -122,7 +122,7 @@ working in; they're short, and GitHub renders them when browsing too.
   `travelling/site.js`): beside the text there is one column, on every page: the film at its top, always in the window, and under it where else on the site it is
   about what one is reading (`travelling/Column.jsx`, `threads.js`, `THREADS.md`; the owner, 2026-12-28: "dynamic context sensitive interfaces"). It goes along with the text; a hospital or a subject can be followed from page to page.
   The column is never louder than the text (the owner, 2026-12-29): washed at rest, half its colour with the pointer over it, all of it for what one points at (`--lit`, `column.css`); the film keeps its colours, its warm footage doesn't.
-  A phone has the film above the text. The text scrolls by itself; the wheel over the film walks on in the story and the text goes along at once. What is on the page is one line in the bar. What is to use
+  What is on film is then painted in the site's own colours, not washed (`colours` in `film/footage.js`, `wider/figures/filmed.js`), and has its real ones when pointed at. A phone has the film above the text. The text scrolls by itself; a new section is caught where it begins (`travelling/sections.js`); the wheel over the film walks on in the story and the text goes along at once. What is on the page is one line in the bar. What is to use
   stands on the page (a sheet to print shows its beginning and opens there). What a page says is `wider/content/places.js`; its substance (tables, steps, numbers with their source,
   passages, real clips, small living drawings) is `wider/content/more.js`, one name per part. **The new toolbox is the
   contents** (`/questions`): a field to look something up (`wider/find.js`), the story in pictures

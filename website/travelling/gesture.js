@@ -16,6 +16,9 @@
  */
 export const WHEEL = { threshold: 40, gap: 160, line: 16, aim: 8, window: 60, rest: 300, again: 2, fresh: 24 };
 
+/** The text that is being moved, and by whom: two of them at once never (sections.js, wider/figures/beats.js). */
+export const busy = new WeakMap();
+
 /** Feed it each wheel event in px; it answers [x, y] when a step is due. */
 export function stepper() {
   let last = -Infinity;

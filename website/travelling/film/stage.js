@@ -21,6 +21,7 @@ import { makeBuilding } from './building.js';
 import { SCENES, roomOf } from '../world.js';
 import { RETURNS, clears, outOf } from './brings.js';
 import { drawn } from './cel.js';
+import { colours, inColour } from './footage.js';
 import { passer } from './passers.js';
 import { gloves } from './hands.js';
 import { hazed } from './haze.js';
@@ -76,6 +77,8 @@ function springs(it, to, dt, { stiff, rests } = LEAN) {
     it.at += it.goes * (dt / many);
   }
 }
+
+const COLOURS = 420; // what is on film gets its colours, or gives them back (ms)
 
 /** What takes long and is kept once it is made (whoever goes by in the building, by kind; the gloves): in turns, before there is a stage at all. */
 export const before = () => [['doctor', 'duo'], ['bed', 'drip'], ['wheelchair', 'rollator'], ['janitor', 'kids', 'visitor']].map((kinds) => () => kinds.forEach((kind) => passer(kind, clay('#ffffff')))).concat(gloves);
@@ -133,7 +136,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   renderer.localClippingEnabled = true;
   renderer.light = light; // (a phone: headcam.js)
   const cel = drawn(renderer);
-  let calmed = 0;
+  colours(true);
+  let second = 0; // the one it was drawn at last
 
   const built = {};
   const on = (name) => {
@@ -266,13 +270,18 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     /** Where that thing is now, in pixels of the canvas: [left, top, right, foot]; or null. */
     leadBox: (name, t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.box(name, seenLast) : null),
     leadCrowd: (t) => (seenLast && !renderer.covered && api.arrived(t) ? pointing.crowd(seenLast) : []),
-    /** What is on film goes quiet, 0 to 1 (cel.js): beside a text one reads. It gets there in a third of a second or so. */
+    /**
+     * What is on film goes quiet: beside a text one reads it has the colours of all the rest (footage.js, `colours`), and its own when it is pointed at. (The owner, 2026-12-29: it was washed first, half
+     * of its own colour, and that "looks like a colour blind mode rather than a muted palette".) From the one to the other the pictures go over into each other; before there is one, it is simply so.
+     */
     calms(to = 0) {
-      const now = performance.now();
-      const step = calmed ? 1 - Math.exp(-Math.min(0.1, (now - calmed) / 1000) * 9) : 1; // (at once in its first picture: with reduced motion that is all there is)
-      calmed = now;
-      cel.calm += (to - cel.calm) * step;
-      if (Math.abs(to - cel.calm) < 0.004) cel.calm = to;
+      const yes = to < 0.5;
+      if (yes === inColour()) return;
+      if (seenLast && now) {
+        api.draw(second);
+        cel.keeps(COLOURS);
+      }
+      colours(yes);
     },
     /** It is pointed at, or has the focus: it answers (notice.js). Null: none. */
     leads(name) {
@@ -523,6 +532,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     },
     draw(t) {
       if (!now) return;
+      second = t;
       notice.off();
       const s = on(now.name);
       if (now.next != null && t - now.since >= turnOf(now.name, now.prev, now.unit)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };

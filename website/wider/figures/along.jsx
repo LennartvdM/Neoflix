@@ -9,7 +9,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LINKS, paragraphs } from '../content/places.js';
 import { Person } from './people';
 import { Folk, Says, Screen, Sheet } from './props';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 
 const [H, FRONT, BACK] = [206, 194, 142];
 /** Everybody is set down over the whole width and drawn closer to the middle, so that they can be larger: no small people low in a lot of white (the owner, 2026-12-28). */

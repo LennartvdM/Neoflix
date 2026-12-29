@@ -97,14 +97,13 @@
 .trv-pg.column .trv-pg__band > .trv-pg__film:is(:hover, :focus-visible) { background: var(--night); color: #fff; transition: --lit 0.18s, background-color 0.18s, color 0.18s; }
 .trv-pg.column .trv-pg__marks { opacity: calc(0.5 + 0.5 * var(--lit)); }
 .trv-col .trv-pic { opacity: calc(0.55 + 0.45 * var(--lit)); }
-/* What is warm in a small picture (Picture.jsx): washed until one points at it, wherever on a page it stands; in the column by how loud that is, and at half of it still nearly all. */
-.trv-cools { position: absolute; }
+/* What is warm in a small picture (Picture.jsx) is so when one points at it, wherever on a page it stands; until then it is all in the colours of the site. Nothing in between but the moment it takes. */
 .trv-pic { position: relative; overflow: hidden; aspect-ratio: 640 / 412; --warm: 0; }
 .trv-pic > img { display: block; width: 100%; height: 100%; object-fit: inherit; object-position: inherit; }
-.trv-pic > .cool { position: absolute; inset: 0; filter: url(#trv-cool); opacity: min(1, 1.7 * (1 - var(--warm))); transition: opacity 0.3s; }
+.trv-pic > .pale { position: absolute; inset: 0; opacity: min(1, 2 * (1 - var(--warm))); transition: opacity 0.3s; }
 :is(a, button):is(:hover, :focus-visible) > .trv-pic { --warm: 1; }
 .trv-pg.column .trv-pg__band .trv-pic { --warm: var(--lit); }
-.trv-pg.column .trv-pg__band .trv-pic > .cool { transition: none; }
+.trv-pg.column .trv-pg__band .trv-pic > .pale { transition: none; }
 .trv-col__near section > button::after { opacity: calc(0.5 + 0.5 * var(--lit)); }
 .trv-col__whole li::before { opacity: 0.55; }
 .trv-col__whole li::after { --dot: color-mix(in srgb, var(--accent) calc(var(--lit) * 100%), #9aa8d4); box-shadow: inset 0 0 0 2px var(--dot); }

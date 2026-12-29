@@ -23,7 +23,7 @@ import { bake, together } from './scenes/changed-bits.js';
 import { jumps } from './handheld.js';
 import { KINDS, passer } from './passers.js';
 import { paint, portraits } from './portrait.js';
-import { HALLS, PASSERS, develops, real } from './footage.js';
+import { HALLS, PASSERS, colour, develops, inColour } from './footage.js';
 
 const D = 14; // from crossing to crossing
 const [W, H] = [1.75, 2.9]; // half the width; the height
@@ -138,7 +138,7 @@ export function corridors({ near, end }) {
   const window_ = slab(0.42, 0.62, 0.13, clay('#ffffff'), { r: 0.12, many: true });
   const leaves = many(leaf.geometry, clay('#ffffff'), TILES.length * doors.length);
   const panes = many(window_.geometry, glow('#e6fbf6', 0.45), TILES.length * doors.length);
-  const [plain, pale] = [new THREE.Color(real('wood')), new THREE.Color(real('deepWood'))];
+  const [plain, pale] = [new THREE.Color(), new THREE.Color()];
 
   const painted = paint();
   const hangs = portraits().map((geo) => many(geo, painted, 3));
@@ -273,6 +273,7 @@ export function corridors({ near, end }) {
   };
 
   let laid = '';
+  let coloured = null;
   const matrix = new THREE.Matrix4();
   const none = new THREE.Matrix4().makeScale(0, 0, 0);
   const turned = new THREE.Quaternion();
@@ -282,8 +283,10 @@ export function corridors({ near, end }) {
   const lay = (s, way) => {
     const n = node(Math.round(s / D));
     const key = `${n.x},${n.z},${way ? way.sd : ''}`;
-    if (key === laid) return;
-    laid = key;
+    if (key === laid && coloured === inColour()) return;
+    [laid, coloured] = [key, inColour()];
+    plain.set(colour('wood'));
+    pale.set(colour('deepWood'));
     let i = 0;
     TILES.forEach(([tx, tz], j) => {
       const [ox, oz] = [n.x + tx * D, n.z + tz * D];

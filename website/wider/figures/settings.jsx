@@ -3,7 +3,7 @@
  * movement twice as many pictures at sixty a second as at thirty. The lines are the part's own.
  */
 import React, { useId } from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Child, Recorded } from './child';
 import { Person } from './people';
 

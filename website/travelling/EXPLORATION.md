@@ -590,6 +590,40 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 398. The horizon stays with the picture (2026-12-29)
+
+The owner, with a stop of a scrollytell where the floor ran on under the words: "The horizon is cool for the image but a nuisance in the text, fade it out, but do it elegantly". The floor was part of the drawing, far wider than
+that; now it lies in the panel (`.nfg-walk__floor`, Walk.jsx: `ground`), on the horizon of the drawing as the camera has it. Its middle is at the outer edge, and toward the words it thins out in a curve. When the picture goes over to
+the other side the floor goes with it. **Tried first:** a strip with a fade at its ends: one saw an upright edge. With the words under the picture (a narrow page) it is as it was: there the line isn't in the text.
+
+### 397. The notes beside the text are in the margin (2026-12-29)
+
+The owner, of "What we don't know / Where this is from": "needs to be more separate from the main text, typographically, so I'd say smaller, and slightly less dark". 13 px instead of 15, one soft ink, the links in nearly that ink until one
+points at them, and a hair line between the two. On a phone it is the end of the page and has its own size (394).
+
+### 396. One feels a new section (2026-12-29)
+
+The owner: "I want more vertical space between the sections and a subtle scroll snap that the user can feel as a new distinct section". Between two sections there is now a fifth of the window (`--apart`: it was 52 to 88 px; 150 on a
+phone, was 112), so when one comes to its place the one before it is out of sight. And `sections.js`: within a section one scrolls as anywhere; where the next has come up to 44% of the window the same turn of the wheel takes it to its
+place and holds it for a moment, going back the same. No second movement after the first, which is what the owner disliked in the scrollytell's first snap. Under a finger: a flick doesn't go past the start of a section. Followed tick by tick on
+three pages: every section met, on and back (`travelling-pages.mjs --only sections` holds it to that), and with real touches on a phone page.
+
+### 395. What is muted is in the site's own colours (2026-12-29)
+
+The owner: "the 2D muting looks a bit grim, like old sepia film … the muting should lean towards the site's main scheme (but not the entire way)", and an hour later, of the film beside the text: "It looks like a colour blind mode rather than a muted
+palette. If the hybrids are too difficult just do the muted parts in full site palette, that's less confusing."
+
+**First:** a tint over the drawings, in three strengths. Better than grey, still a filter over warm colours. **Then what the owner says:** nothing is laid over anything any more. What is on film has two palettes (`film/palette.js`: `REAL` and `PALE`, by the same names)
+and is painted in one or the other:
+- the film: `colours(yes)` in `footage.js`; every scene that develops footage goes along by itself. Between the two the pictures go over into each other in 0.4 s (`cel.keeps`), in the window only;
+- the drawings: `wider/figures/filmed.js` gives both, and `--film` (0 or 1, it can be animated) says which;
+- the small pictures: two of each (`<place>.webp` and `<place>-pale.webp`, `travelling-stills.mjs`), and half of one over the other only in passing.
+The sum that washed warm pixels (`calms` in cel.js, `Cools` in Picture.jsx) is gone.
+
+### 394. The end of a page, calmer on a phone (2026-12-29)
+
+"What we don't know" is a text there like the others, the sources fold under one line, and the way back is a line and not a second card that touches the first.
+
 ### 393. The film gets its colours back (2026-12-29)
 
 The owner: "There's a bug in the movie which has absorbed the muted colours." True: beside a text what is on film is washed, and back in the film it stayed washed, on every screen, until the site was loaded again. When a page goes, one cleanup

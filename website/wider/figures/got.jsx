@@ -3,7 +3,7 @@
  * The lines are the part's own.
  */
 import React from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Recorded } from './child';
 import { Head, Person, TONES } from './people';
 

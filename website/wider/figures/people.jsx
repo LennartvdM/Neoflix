@@ -2,7 +2,7 @@
  * people.jsx — the film's people, flat: a very large head on a small body, a cap that is tied behind, no face, two hands that float beside it. Their build is the film's own (shape.js); the light
  * comes from the left above, as there. Outlines in their own colour. Everybody on every page is from here: never draw a head by hand.
  */
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import React, { useRef } from 'react';
 import { AT, BUN, NECK, PALM, R, TRUNK, behind, onHead, shade, shineAt } from './shape';
 

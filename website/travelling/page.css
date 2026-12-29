@@ -164,6 +164,17 @@
 .trv-pg__aside summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); }
 .trv-pg__aside summary i { font-style: normal; font-weight: 500; color: var(--ink-mute); margin-left: 4px; }
 .trv-pg__aside details ul { margin-top: 10px; font-size: 14px; }
+/* Notes in the margin, and not a second text beside the first (the owner, 2026-12-29: "The index needs to be more separate from the main text, typographically, so I'd say smaller, and slightly less dark"):
+   a size smaller, one soft ink for all of it, and its links get their own colour only when one points at them. (On a phone it is the end of the page, and has a size of its own.) */
+.trv-pg:not(.phone) .trv-pg__aside { --note: #5f668f; font-size: 13px; line-height: 1.55; color: var(--note); }
+.trv-pg:not(.phone) .trv-pg__aside :is(p, li, .trv-pg__small, details ul) { font-size: 13px; line-height: 1.55; color: var(--note); }
+.trv-pg:not(.phone) .trv-pg__aside :is(h2, summary) { font: 600 12.5px/1.35 var(--text); color: var(--note); }
+.trv-pg:not(.phone) .trv-pg__aside h2 { margin-bottom: 4px; }
+.trv-pg:not(.phone) .trv-pg__aside li + li { margin-top: 3px; }
+.trv-pg:not(.phone) .trv-pg__aside a { color: #4f5ca6; text-decoration-color: rgba(79, 92, 166, 0.32); transition: color 0.2s; }
+.trv-pg:not(.phone) .trv-pg__aside :is(a:hover, a:focus-visible) { color: var(--accent); text-decoration-color: currentColor; }
+.trv-pg:not(.phone) .trv-pg__aside details { margin-top: 18px; border-top-color: rgba(28, 28, 110, 0.09); }
+@container leaf (min-width: 821px) { .trv-pg:not(.phone) .trv-pg__aside { padding-left: 20px; border-left: 1px solid rgba(49, 46, 129, 0.13); } }
 
 /* The four units side by side. */
 .trv-pg__units article { display: grid; align-content: start; gap: 12px; padding: 20px 18px 22px; border-radius: 16px; background: #fff; font-size: 15px; line-height: 1.55; }
@@ -473,7 +484,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg.phone .trv-pg__drops > button { display: flex; align-items: center; max-width: 100%; padding: 12px 0; background: none; font-weight: 500; font-size: 15px; animation: trv-pg-said 0.6s backwards; }
 .trv-pg.phone .trv-pg__drops > button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trv-pg.phone .trv-pg__drops > button::after { flex: none; }
-.phone .trv-pg__leaf { --apart: 112px; }
+.phone .trv-pg__leaf { --apart: 150px; }
 @media screen {
   .phone .trv-pg__leaf p + p.goes-on.goes-on { margin-top: 15px; }
   .phone .trv-pg__leaf p + p.begins.begins { margin-top: 58px; }
@@ -500,7 +511,12 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .phone :is(.trv-pg__answer, .trv-pg__text, .trv-pg__history) > p { line-height: 1.68; }
 .phone :is(.trv-pg__answer, .trv-pg__text, .trv-pg__history) > p + p { margin-top: 34px; }
 .phone .trv-pg__read > .trv-pg__aside { order: 3; margin-top: var(--apart); padding: 0; background: none; }
-.phone .trv-pg__aside > div + div { margin-top: 40px; }
+.phone .trv-pg__aside > div:first-child { font-size: 18px; line-height: 1.68; }
+.phone .trv-pg__aside > div + div { margin-top: 56px; }
+.phone .trv-pg__aside .trv-pg__folds { margin: 0; padding: 0; border-block: 1px solid rgba(49, 46, 129, 0.12); font-size: 16px; }
+.phone .trv-pg__aside .trv-pg__folds > summary { font-size: 16px; } .phone .trv-pg__aside .trv-pg__folds ul { margin: 2px 0 26px; font-size: 16px; }
+.phone .trv-pg__aside .trv-pg__folds li + li { margin-top: 14px; }
+.phone .trv-pg__aside .trv-pg__small { margin-top: 18px; }
 .phone .trv-pg__here { margin-top: 72px; padding-top: 34px; }
 .phone .trv-pg__leaf .trv-pg__here h2 { font-size: 14px; margin-bottom: 14px; }
 .phone .trv-pg__here ol { display: grid; gap: 0; }
@@ -509,7 +525,8 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .phone .trv-pg__here a:is(:hover, :focus-visible) { background: none; color: var(--accent); }
 .phone .trv-pg__here a span { display: block; margin: 0 0 3px; }
 .phone .trv-pg__crosses { margin: 96px 26px 0; }
-.phone .trv-pg__on { padding-top: 96px; }
+.phone .trv-pg__on { padding-top: 96px; gap: 30px; }
+.phone .trv-pg__on a:not(.next) { display: block; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 17px; } .phone .trv-pg__on a:not(.next) .trv-pic { display: none; }
 /* The contents on a phone: one thing under another, with what is long folded up. */
 .trv-pg__folds > summary { display: flex; align-items: baseline; gap: 12px; padding: 19px 0 20px; list-style: none; cursor: pointer; color: var(--brand); }
 .trv-pg__folds > summary::-webkit-details-marker { display: none; }
@@ -544,6 +561,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg, .trv-pg__leaves, .trv-pg__leaf, .trv-pg__scroll { position: static; display: block; width: 100%; height: auto; overflow: visible; animation: none; }
   .trv-pg__leaf.goes, .trv-pg__leaf::before, .trv-pg__leaf::after { display: none; }
   .trv-pg { --edge: 20px; } /* (the paper has a margin of its own) */
+  .trv-pg, .trv-pg__leaf, .phone .trv-pg__leaf { --apart: 56px; }
   .trv-pg__scroll > div { padding-bottom: 0; }
   .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__here, .trv-pg__lookup { display: none; }
   .trv-pg__sheet-of-paper { display: block; position: static; overflow: visible; box-shadow: none; background: #fff; }

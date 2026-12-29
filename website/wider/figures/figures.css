@@ -369,7 +369,9 @@
     .nfg-walk__picture > div > svg { display: block; width: 63%; overflow: visible; transform-origin: 0 0; transform: var(--view, none); transition: transform var(--goes); }
     &.turns .nfg-walk__picture > div > svg { will-change: transform; }
     .nfg-room > .card { fill: none; }
-    .nfg-room .floor { x: -1500px; width: 3600px; height: 1200px; }
+    .nfg-walk__picture .nfg-room > .floor { display: none; }
+    .nfg-walk__picture > div { isolation: isolate; }
+    .nfg-walk__floor { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; background: #eef3fc; transform: translate(0, var(--horizon)); transition: transform var(--goes), opacity 0.6s; }
     /* (`said`: the heading right beside it says the same. Others say more, "in percent", and stay.) */
     .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
     .nfg-room > .title { font-size: 17px; }
@@ -382,6 +384,9 @@
   .nfg-walk[data-lies='beside'] {
     .nfg-walk__stop { top: 0; bottom: 0; left: 4.5%; width: 34%; display: flex; flex-direction: column; justify-content: center; }
     &[data-small='true'] .nfg-walk__stop { width: 37%; }
+    /* (Its middle is at the outer edge, and toward the words it thins out in a curve, as ground does out of the light: with the picture it goes over to the other side.) */
+    .nfg-walk__floor { width: 120%; transform: translate(31.7%, var(--horizon)); -webkit-mask: radial-gradient(50% 150% at 50% 0, #fff 30%, rgba(0, 0, 0, 0.98) 37%, rgba(0, 0, 0, 0.90) 44%, rgba(0, 0, 0, 0.79) 51%, rgba(0, 0, 0, 0.65) 58%, rgba(0, 0, 0, 0.50) 65%, rgba(0, 0, 0, 0.35) 72%, rgba(0, 0, 0, 0.21) 79%, rgba(0, 0, 0, 0.10) 86%, rgba(0, 0, 0, 0.02) 93%, transparent); mask: radial-gradient(50% 150% at 50% 0, #fff 30%, rgba(0, 0, 0, 0.98) 37%, rgba(0, 0, 0, 0.90) 44%, rgba(0, 0, 0, 0.79) 51%, rgba(0, 0, 0, 0.65) 58%, rgba(0, 0, 0, 0.50) 65%, rgba(0, 0, 0, 0.35) 72%, rgba(0, 0, 0, 0.21) 79%, rgba(0, 0, 0, 0.10) 86%, rgba(0, 0, 0, 0.02) 93%, transparent); }
+    &.left .nfg-walk__floor { transform: translate(-48.3%, var(--horizon)); }
     .nfg-walk__stop.left { left: auto; right: 4.5%; }
   }
   .nfg-walk[data-lies='under'] {
@@ -403,7 +408,7 @@
   .nfg-walk__picture > div { position: static; max-width: max(300px, 62vh); margin: 0 auto; }
   .nfg-walk__stop { min-height: max(300px, 46vh); }
 } }
-@media (prefers-reduced-motion: reduce) { .nfg-walk.nfg-walk.nfg-walk :is(.nfg-walk__picture > div > svg, .nfg-walk__soft, .nfg-walk__stop) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nfg-walk.nfg-walk.nfg-walk :is(.nfg-walk__picture > div > svg, .nfg-walk__soft, .nfg-walk__floor, .nfg-walk__stop) { transition: none; } }
 .nfg-room .card { fill: #fff; }
 .nfg-room .floor { fill: #eef3fc; }
 .nfg-room .title { font: 500 21px var(--display); fill: var(--brand); }
@@ -448,7 +453,7 @@
 .nfg-who :is(.body, .cap, .face) { transition: fill 0.7s 0.2s, stroke 0.7s 0.2s, transform 0.6s, d 0.6s; }
 /* Watching with the parents (watched.jsx): quiet. */
 .nfg-watched .nfg-who :is(.nfg-who__hops, .nfg-who__walks, .hand) { animation: none !important; } .nfg-watched .nfg-who { transition-duration: 2.4s; }
-.nfg-watched .watched .nfg-film { opacity: 1; filter: none; } .nfg-watched .window rect { fill: #e6eefc; } .nfg-watched .window path { fill: none; stroke: #fff; stroke-width: 7; }
+.nfg-watched .watched .nfg-film { --film: 1; } .nfg-watched .window rect { fill: #e6eefc; } .nfg-watched .window path { fill: none; stroke: #fff; stroke-width: 7; }
 .nfg-has .baby { fill: #fff; stroke: #8b9ac2; stroke-width: 1.5; }
 
 /* The family (family.jsx). */
@@ -788,10 +793,11 @@
 /* 139 mothers (counts.jsx, Pemba). */
 .nfg-mothers { max-width: 232px !important; } .nfg-mothers svg { display: block; width: 100%; height: auto; } .nfg-mothers svg .hair { fill: #aebcfa; } .nfg-mothers svg .one { fill: #1f9298; } .nfg-mothers svg .round { fill: none; stroke: #8fa1e8; stroke-width: 1; } .nfg-mothers li i { border-radius: 50% !important; } .nfg-mothers li .hair { background: #aebcfa; } .nfg-mothers li .one { background: #1f9298; } .nfg-mothers li .none { background: none; box-shadow: none; border: 1.5px dashed #aebbdb; }
 
-/* Footage is a spot colour, and works only where it is what one looks at (the owner, 2026-12-29): at rest it is washed, and it gets its colours when one points at the piece it belongs to, or when a word does
+/* Footage is a spot colour, and works only where it is what one looks at (the owner, 2026-12-29): at rest it is in the colours of all the rest (filmed.js; never its own ones washed: "like old sepia film"), and it gets its own when one points at the piece it belongs to, or when a word does
    (`lit`). Only where a drawing is about the recording itself it always has them: the views, what is missing from one, its settings and its sound, the two ways of looking, and the gloves. */
-.nfg-film { opacity: 0.56; filter: saturate(0.3); transition: opacity 0.35s, filter 0.35s; } .nfg-film .nfg-film { opacity: 1; filter: none; }
-:is(svg:hover, li:hover, tr:hover, article:hover, dl > div:hover, section:hover > svg, .nfg-beside:hover, .lit) .nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { opacity: 1; filter: none; }
+@property --film { syntax: '<number>'; inherits: true; initial-value: 1; }
+.nfg-film { --film: 0; transition: --film 0.35s; } .nfg-film .nfg-film { --film: inherit; transition: none; }
+:is(svg:hover, li:hover, tr:hover, article:hover, dl > div:hover, section:hover > svg, .nfg-beside:hover, .lit) .nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { --film: 1; }
 
 /* What the studies found: a scale of a hundred needs some three hundred px, so until there is room for that beside its words it has a line of its own (63 and 77 stood on top of each other). */
 @media screen { @container (max-width: 760px) { .nfg-ba dl > div { grid-template-columns: minmax(0, 1fr); gap: 5px 0; padding: 15px 0; } .nfg-ba .nfg-track { margin-top: 4px; } .nfg-ba dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.07); } } }

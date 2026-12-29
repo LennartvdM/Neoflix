@@ -16,7 +16,7 @@
  *     rest: () => …                  it is there, or somebody stopped it on its way
  *   stops()                          no more
  */
-import { WHEEL, stepper } from '../../travelling/gesture.js';
+import { WHEEL, busy, stepper } from '../../travelling/gesture.js';
 
 const [NEAR, TAKES, READS, DRAG, QUIET] = [0.3, 680, 260, 24, 130]; // how near is nearly there (of what shows of the text); ms for a step, and to the end of what one reads; px a finger has to go; ms without movement
 const ease = (k) => 1 - (1 - k ** 1.5) ** 4;
@@ -25,9 +25,12 @@ const KEYS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
 export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
   if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
   let [frame, going, timer] = [0, null, 0]; // `going`: to which one
-  const stop = () => { cancelAnimationFrame(frame); const was = going; going = null; root.style.overflowY = ''; if (was !== null) rest(); };
+  const me = {};
+  const others = () => busy.has(root) && busy.get(root) !== me;
+  const stop = () => { cancelAnimationFrame(frame); if (busy.get(root) === me) busy.delete(root); const was = going; going = null; root.style.overflowY = ''; if (was !== null) rest(); };
   const moves = (to, takes) => {
     cancelAnimationFrame(frame);
+    busy.set(root, me);
     const [y, t0] = [root.scrollTop, performance.now()];
     const step = (now) => {
       const k = Math.min(1, Math.max(0, (now - t0) / takes));
@@ -76,6 +79,7 @@ export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
   let [last, ours, scrolls] = [-Infinity, false, false]; // when it last turned; whether this gesture has had its answer; whether it is scrolling the page
   const onWheel = (event) => {
     if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (others()) { event.preventDefault(); return; }
     const by = event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? root.clientHeight : 1);
     if (event.timeStamp - last > WHEEL.gap) [ours, scrolls] = [false, false];
     last = event.timeStamp;
@@ -93,7 +97,7 @@ export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
   // ── the keys ──
   const onKey = (event) => {
     const way = event.key === ' ' ? (event.shiftKey ? -1 : 1) : KEYS[event.key];
-    if (!way || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, button, summary, [role="button"]')) return;
+    if (!way || others() || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, button, summary, [role="button"]')) return;
     if (event.repeat && going !== null) { event.preventDefault(); return; }
     if (asks(way, way * (event.key.startsWith('Arrow') ? 40 : 0.9 * root.clientHeight))) event.preventDefault();
   };
@@ -107,7 +111,7 @@ export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
     from = root.scrollTop;
   };
   const lets = (now) => {
-    if (from === null) return;
+    if (from === null || others()) return;
     const [y, by] = [root.scrollTop, root.scrollTop - from];
     from = null;
     const way = Math.sign(by);

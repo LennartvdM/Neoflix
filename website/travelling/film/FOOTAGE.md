@@ -14,6 +14,9 @@ The brief for the session that does this, and its log. Branch `claude/neoflix-fo
 The rule was: no warm colours anywhere (a deviation from sterility), except the real clips. Now there are two worlds: **outside the footage nothing changes** (pale, blue and green,
 haze, no warmth, no black), and **inside it there is warmth**. The contrast is the point, so warmth that leaks out of a screen weakens it: nothing else on the site gets it, no button, no heading.
 
+**Beside a text (2026-12-29)** the footage is in the colours of all the rest, until one points at it: "just do the muted parts in full site palette, that's less confusing" (the owner). So every name in `palette.js` has a `REAL`
+and a `PALE` colour, `colours(yes)` in `footage.js` says which, and whoever gives something a footage colour by hand uses `colour(name)` or `develops(…)`, never `real(name)` alone.
+
 ## What is footage
 
 - What the camera on the forehead records, wherever it plays: carried, on wheels, at the desk, on a phone or tablet, in the hall, in the collage, on the small screens (`headcam.js`, and `carry.js`,

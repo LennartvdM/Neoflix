@@ -70,7 +70,7 @@ import { BROW, headset } from '../thinker.js';
 import { grasp, hold as lays, poses } from '../acting.js';
 import { improv, settles } from '../improv.js';
 import { INK, ROLE, ball, breath, clamp, clay, ease, grow, mesh, mix, motes, person, pill, rim, rnd, seg, slab, span, v3 } from '../kit.js';
-import { PEOPLE as WEARS, THINGS as ROOM_, daylit, develops, real } from '../footage.js';
+import { PEOPLE as WEARS, THINGS as ROOM_, colour, daylit, develops, inColour } from '../footage.js';
 import { chat } from './asks.js';
 
 const JOURNEY = 6.4;
@@ -638,7 +638,7 @@ export default function recorded({ scene }) {
   // The one we are in: as large as the window.
   const wide = picture(4, 4);
   const filled = whole(wide);
-  filled.material.uniforms.paper = { value: new THREE.Color(real('air')) };
+  filled.material.uniforms.paper = { value: new THREE.Color(colour('air')) };
   group.add(filled);
   let window_ = null; // the stage's, as it was last recorded for
   let dive = null; // { cam, k, o, rect, … }
@@ -887,6 +887,7 @@ export default function recorded({ scene }) {
 
   // On film all of this has its own colours: for as long as a picture of it is made (footage.js).
   let develop = null;
+  let coloured = true;
   const develops_ = () => {
     const [sky, key] = ['isHemisphereLight', 'isDirectionalLight'].map((is) => scene.children.find((o_) => o_[is]));
     const { child } = work.parts;
@@ -909,10 +910,13 @@ export default function recorded({ scene }) {
       window_ = stage;
       if (lens.film) film.record(renderer, cel, stage, ratio, shadows, clock, { need: lens.others ? [true, true, true, true] : [true], first: false });
       if (!state) return;
-      const skips = clock - looked > 0.4; // not every moment is drawn (a still, a strip): then all of them, now
+      const other = coloured !== inColour();
+      if (other) filled.material.uniforms.paper.value.set(colour('air'));
+      coloured = inColour();
+      const skips = other || clock - looked > 0.4; // not every moment is drawn (a still, a strip): then all of them, now
       looked = clock;
       // The one that was longest ago goes first; what was never made as well.
-      const due = slots.filter((s) => s.q > 0 && !s.past && (made[s.n].what !== s.what || (s.live && clock - made[s.n].when > 0.001)));
+      const due = slots.filter((s) => s.q > 0 && !s.past && (other || made[s.n].what !== s.what || (s.live && clock - made[s.n].when > 0.001)));
       if (dive && !skips) while (due.length > 1 || (due.length && (turn += 1) % 2)) due.splice(due.findIndex((p) => p.n !== dive.n) < 0 ? 0 : due.findIndex((p) => p.n !== dive.n), 1);
       due.sort((p, r) => (made[p.n].what === p.what ? made[p.n].when : -99) - (made[r.n].what === r.what ? made[r.n].when : -99));
       const inside = dive && dive.there > 0 && !dive.stays;

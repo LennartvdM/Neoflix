@@ -64,6 +64,7 @@ function usePaper() {
   return paper;
 }
 
+const HORIZON = 244; // where the floor begins in a drawing 560 wide (props.jsx, `Room`)
 // What there is to see at each stop of a picture, once measured.
 const SEEN = new Map();
 
@@ -171,7 +172,7 @@ export default function Walk({ stops, line, Picture }) {
   const [probe, setProbe] = useState(-1);
   const missing = panel ? (edges[at] ? stops.findIndex((_, k) => !edges[k]) : at) : -1;
   useLayoutEffect(() => {
-    if (probe >= 0) { edges[probe] = shows(ref.current.querySelector('.nfg-walk__probe svg')) || [0, 0, 1, 0.7]; setProbe(-1); return undefined; }
+    if (probe >= 0) { const svg = ref.current.querySelector('.nfg-walk__probe svg'); const floor = svg.querySelector(':scope > .floor'); edges[probe] = Object.assign(shows(svg) || [0, 0, 1, 0.7], { floor: !!floor && Number(getComputedStyle(floor).opacity) > 0.5 }); setProbe(-1); return undefined; }
     if (missing < 0) return undefined;
     if (missing === at) { setProbe(at); return undefined; }
     const idle = window.requestIdleCallback ? window.requestIdleCallback(() => setProbe(missing), { timeout: 4000 }) : window.setTimeout(() => setProbe(missing), 600);
@@ -185,6 +186,10 @@ export default function Walk({ stops, line, Picture }) {
     return { x: left(at) ? air : wide - air - w, y: Math.min(air, high * 0.1), w, h: high - 2 * Math.min(air, high * 0.1) };
   };
   const view = panel && edges[at] ? frame(edges[at], box(), panel.svg) : null;
+  // The floor lies in the panel and not in the drawing: it goes along with it, and fades out before the words (the owner, 2026-12-29: "The horizon is cool for the image but a nuisance in the text").
+  const kept = useRef(0); // (where there is none it stays where it was, and only fades)
+  if (view && edges[at].floor) kept.current = view.y + view.z * (HORIZON / 560) * panel.svg;
+  const ground = view ? { '--horizon': `${kept.current.toFixed(1)}px`, opacity: edges[at].floor ? 1 : 0 } : undefined;
   // Which stop one is at, however one got there; and from stop to stop (beats.js).
   useEffect(() => {
     const el = ref.current;
@@ -236,7 +241,7 @@ export default function Walk({ stops, line, Picture }) {
         ))}
       </div>
       {probe >= 0 ? <div className="nfg-walk__probe" aria-hidden="true"><Picture at={probe} lit={null} /></div> : null}
-      <div className="nfg-walk__picture"><div onPointerOver={over} onPointerLeave={() => setOwn(null)} style={view ? { '--view': `translate(${view.x.toFixed(1)}px, ${view.y.toFixed(1)}px) scale(${view.z.toFixed(3)})` } : undefined}><Picture at={at} lit={lit} /><i className="nfg-walk__soft" /><i className="nfg-walk__soft right" /></div></div>
+      <div className="nfg-walk__picture"><div onPointerOver={over} onPointerLeave={() => setOwn(null)} style={view ? { '--view': `translate(${view.x.toFixed(1)}px, ${view.y.toFixed(1)}px) scale(${view.z.toFixed(3)})` } : undefined}>{view ? <i className="nfg-walk__floor" style={ground} /> : null}<Picture at={at} lit={lit} /><i className="nfg-walk__soft" /><i className="nfg-walk__soft right" /></div></div>
     </div>
   );
 }

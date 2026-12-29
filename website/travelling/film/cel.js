@@ -72,10 +72,10 @@ export function drawn(renderer) {
     depthTest: false,
     depthWrite: false,
     blending: THREE.NoBlending,
-    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, one: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, tint: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 }, sure: { value: 0.86 }, faint: { value: 0.22 }, calm: { value: 0 } },
+    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, one: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, tint: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 }, sure: { value: 0.86 }, faint: { value: 0.22 }, was: { value: null }, all: { value: new THREE.Vector2(1, 1) }, fades: { value: 0 } },
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }',
     // Of a flat thing the depth runs straight over the picture: only where it bends there is an edge.
-    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,one,range,far; uniform vec3 tint; uniform float much,sure,faint,calm; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,one,range,far; uniform vec3 tint; uniform sampler2D was; uniform vec2 all; uniform float much,sure,faint,fades; varying vec2 vU;
       float by(vec2 p,vec2 o){ return texture2D(deep,vU+p+o*px).x+texture2D(deep,vU+p-o*px).x; }
       // How much of a line there is at a pixel (x), and whether there is an edge near it at all, on whichever side (y).
       vec2 edge(vec2 p){
@@ -86,17 +86,11 @@ export function drawn(renderer) {
         return vec2(e,any(greaterThan(abs(b),vec4(lim)))?1.:0.);
       }
       float lined(vec2 o){ float a=texture2D(map,vU+o*px).a; return a>.95?smoothstep(${LINED.toFixed(4)}*sure,${(LINED * 0.96).toFixed(4)},1.-a):0.; }
-      // What is on film is the only warm thing there is: beside a text one reads, only that is washed. (The owner, 2026-12-29: "Not the film. But definitely the warm footage", and then: "extra muting as it's already a spot colour that only works if it's the focus of the story". The small pictures do the same: Picture.jsx.)
-      vec3 calms(vec3 c,float a){
-        float warm=clamp((c.r-c.b)*9.,0.,1.)*calm;
-        return mix(c,dot(c,vec3(.3,.59,.11))*vec3(.40,.43,.53)+c*.06+vec3(.445,.45,.475)*a,warm);
-      }
-      void main(){
+      vec4 seen(){
         vec4 c=texture2D(map,vU);
         float haze=0.; if(c.a>.95){ haze=(1.-c.a)/${TELLS.toFixed(3)}; c.a=1.; }
         c.rgb=min(c.rgb,c.a); // (at an edge: never brighter than it is there)
-        if(calm>0.) c.rgb=calms(c.rgb,c.a);
-        if(much<=0.||c.a<=0.){ gl_FragColor=c; return; } // (where nothing is there is no line either: on a phone half of the window)
+        if(much<=0.||c.a<=0.) return c; // (where nothing is there is no line either: on a phone half of the window)
         vec2 z=edge(vec2(0.)); float e=z.x;
         // The depth has one value to a pixel, so the line has steps where the thing itself has none. Only along an edge, a few pixels in a hundred, those round it are asked too.
         if(z.y>0.) e=.4*e+.15*(edge(vec2(one.x,0.)).x+edge(vec2(-one.x,0.)).x+edge(vec2(0.,one.y)).x+edge(vec2(0.,-one.y)).x);
@@ -112,10 +106,16 @@ export function drawn(renderer) {
           }
           e*=1.-own;
         }
-        gl_FragColor=vec4(mix(c.rgb,pow(max(c.rgb,0.),vec3(1.25))*tint,e),c.a);
+        return vec4(mix(c.rgb,pow(max(c.rgb,0.),vec3(1.25))*tint,e),c.a);
+      }
+      void main(){
+        gl_FragColor=seen();
+        if(fades>0.) gl_FragColor=mix(gl_FragColor,texture2D(was,gl_FragCoord.xy/all),fades);
       }`,
   });
   const u = looks.uniforms;
+  const all_ = new THREE.Vector2();
+  let over = null; // one picture going over into the next
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), looks);
   quad.frustumCulled = false;
   const page = new THREE.Scene().add(quad);
@@ -152,8 +152,15 @@ export function drawn(renderer) {
   const tall = (camera) => (camera.view?.enabled ? camera.view.fullHeight * renderer.getPixelRatio() : size.y);
   const api = {
     lines: true,
-    /** How far what is on film is washed, 0 to 1: only in the window, never in a picture. */
-    calm: 0,
+    /** What is in the window now (just drawn: in the same breath) goes over into what comes next, in `ms`. For when all that is on film gets other colours (stage.js, `calms`). */
+    keeps(ms) {
+      renderer.setRenderTarget(null);
+      const { x, y } = renderer.getDrawingBufferSize(u.all.value);
+      u.was.value?.dispose();
+      u.was.value = new THREE.FramebufferTexture(x, y);
+      renderer.copyFramebufferToTexture(u.was.value);
+      over = { from: performance.now(), ms };
+    },
     /**
      * `part`: only that much of the target, or of the window, is looked at ([x, y, w, h], in parts of it).
      * `strip`: only that of the window is there at all ([x, y, w, h] in real px, from the top left; the camera sees that much too).
@@ -212,7 +219,16 @@ export function drawn(renderer) {
       if (part && !target) return void (o.scissorTest = false); // (`parts` in stage.js: it is not to be seen)
       const thick = WIDE * (target ? Math.max(size.y / 520, 0.8) : renderer.getPixelRatio());
       u.much.value = api.lines && !renderer.spares?.lines ? much : 0;
-      u.calm.value = target ? 0 : api.calm;
+      u.fades.value = 0;
+      if (over && !target) {
+        const { x, y } = renderer.getDrawingBufferSize(all_);
+        const k = (performance.now() - over.from) / over.ms;
+        if (k < 1 && x === u.all.value.x && y === u.all.value.y) u.fades.value = 1 - k * k * (3 - 2 * k);
+        else {
+          u.was.value.dispose();
+          u.was.value = over = null;
+        }
+      }
       u.map.value = o.texture;
       u.deep.value = o.depthTexture;
       u.px.value.set(thick / size.x, thick / size.y);

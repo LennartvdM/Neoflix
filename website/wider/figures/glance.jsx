@@ -2,7 +2,7 @@
  * glance.jsx — the small marks on a sheet to take along (travelling/Page.jsx, sheetMark), part by part: 84 by 46, after the words beside them. Small on purpose: a sheet is one sheet of paper.
  */
 import React from 'react';
-import { real } from '../../travelling/film/palette.js';
+import { real } from './filmed.js';
 import { Child, Recorded } from './child';
 import { Head, Person } from './people';
 

@@ -39,16 +39,18 @@ import { Crosses, Stop, Strand, Threads } from './Thread.jsx';
 import { ABOUT, threadOf, through } from './threads.js';
 import { WHEEL, stepper } from './gesture.js';
 import './layout.css';
-import Picture, { Cools } from './Picture.jsx';
+import Picture from './Picture.jsx';
+import { sections } from './sections.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
-const AIR = 34; // px between the top of the text and a part one was brought to: as much as fades there (page.css, .trv-pg__leaf::before)
+/** px between the top of the text and a part that has come to its place: at least as much as fades there (page.css, .trv-pg__leaf::before). */
+const airIn = (all) => Math.max(34, Math.min(84, 0.1 * all.clientHeight));
 /** Brings `el` to the top of the text it is in. */
 const bring = (el, behavior = 'auto') => {
   const all = el.closest('.trv-pg__scroll');
   el.dispatchEvent(new Event('brought')); // (a sheet opens for who comes for it)
-  all.scrollTo({ top: all.scrollTop + el.getBoundingClientRect().top - all.getBoundingClientRect().top - AIR, behavior });
+  all.scrollTo({ top: all.scrollTop + el.getBoundingClientRect().top - all.getBoundingClientRect().top - airIn(all), behavior });
 };
 const pageWith = (sheet) => ORDER.find((slug) => PLACES[slug].sheets?.includes(sheet));
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -469,8 +471,10 @@ function Place({ slug, does, on, along, thread, side }) {
         <p>{open}</p>
       </div>
       <div>
-        <h2>Where this is from</h2>
-        <ul>{from.map((name) => <li key={name}><From name={name} does={does} /></li>)}</ul>
+        {STAGE.phone ? null : <h2>Where this is from</h2>}
+        <Folds name="Where this is from" says={from.length === 1 ? 'one source' : `${from.length} sources`}>
+          <ul>{from.map((name) => <li key={name}><From name={name} does={does} /></li>)}</ul>
+        </Folds>
         <p className="trv-pg__small">The wording is ours, not the researchers’.</p>
         {old.length ? (
           <details>
@@ -710,6 +714,19 @@ function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread
   const opened = useRef(false);
   const isContents = slug === CONTENTS_PAGE;
   useEffect(() => (goes ? undefined : onward(ref.current)), [goes]);
+  // Where its sections begin (sections.js). A scrollytell has its own stops; a part without a name goes with what is above it.
+  useEffect(() => {
+    if (goes || isContents) return undefined;
+    const el = ref.current;
+    return sections(el, () => {
+      const top = el.getBoundingClientRect().top - el.scrollTop + airIn(el);
+      const at = (part) => part.getBoundingClientRect().top - top;
+      const all = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"]):not(:has(.nfg-walk))')].map(at);
+      const aside = el.querySelector('.trv-pg__read > .trv-pg__aside'); // (beside the answer, or at the end where there is no room for that)
+      if (aside && all.length && at(aside) > all.at(-1)) all.push(at(aside));
+      return all;
+    });
+  }, [goes, slug]);
   const looks = () => {
     const el = ref.current;
     if (!el || goes) return;
@@ -1026,7 +1043,6 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
     <div className={`trv-pg${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
-      <Cools />
       {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} leads={leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && !isContents ? pictureOf(slug) : null}>
         {foot ? <div className="trv-col"><Column slug={slug} part={part} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} /></div> : null}
       </Band> : null}

@@ -12,7 +12,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour`: one of them.)
+// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections`: one of them.)
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
@@ -435,7 +435,7 @@ const onPaper = async () => {
   }
   await context.close();
 };
-// What is on film is warm; beside a text it goes quiet (film/cel.js, `calm`), and back in the film it has all of its colour again, whichever way one goes back. (It hadn't: the owner, 2026-12-29.)
+// What is on film is warm; beside a text it goes quiet (film/footage.js, `colours`), and back in the film it has all of its colour again, whichever way one goes back. (It hadn't: the owner, 2026-12-29.)
 const inColour = async () => {
   const context = await browser.newContext({ viewport: { width: 1160, height: 900 } });
   const page = await context.newPage();
@@ -475,11 +475,42 @@ const inColour = async () => {
   }
   await context.close();
 };
+// Every section of a page is met where it begins, by whoever turns the wheel, on and back (travelling/sections.js; the owner, 2026-12-29: "a subtle scroll snap that the user can feel as a new distinct section").
+const bySections = async () => {
+  const context = await browser.newContext({ viewport: { width: 1100, height: 900 } });
+  const page = await context.newPage();
+  await page.route('**/assets/stage-*', (route) => route.abort()); // (without the film: it is about the text)
+  await page.goto(`${base}/questions/we-debrief/`);
+  await page.waitForSelector('.trv-pg__main .trv-pg__part');
+  await page.waitForTimeout(1500);
+  const looks = () => page.evaluate(() => {
+    const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
+    const top = el.getBoundingClientRect().top + Math.max(34, Math.min(84, 0.1 * el.clientHeight));
+    const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"]):not(:has(.nfg-walk))')];
+    return { many: parts.length, at: parts.findIndex((part) => Math.abs(part.getBoundingClientRect().top - top) < 3), end: el.scrollHeight - el.clientHeight - el.scrollTop < 4, top: el.scrollTop < 4 };
+  });
+  await page.mouse.move(300, 500);
+  for (const [way, by] of [['on', 120], ['back', -120]]) {
+    const met = new Set();
+    let last = null;
+    for (let k = 0; k < 120; k += 1) {
+      await page.mouse.wheel(0, by);
+      await page.waitForTimeout(700);
+      last = await looks();
+      if (last.at >= 0) met.add(last.at);
+      if (by > 0 ? last.end : last.top) break;
+    }
+    if (!(by > 0 ? last.end : last.top)) faults.push(`sections: going ${way} by the wheel one doesn't get to the end`);
+    if (met.size < last.many - 1) faults.push(`sections: going ${way} only ${met.size} of ${last.many} are met where they begin`); // (the last may be too near the end for that)
+  }
+  await context.close();
+};
 await Promise.all([
   ['window', () => inWindow('window', { width: 927, height: 640 }, false)],
   ['phone', () => inWindow('phone', { width: 384, height: 700 }, true)],
   ['paper', onPaper],
   ['colour', inColour],
+  ['sections', bySections],
 ].filter(([name]) => !only || name === only).map(([, part]) => part()));
 await browser.close();
 console.log(faults.length ? faults.map((f) => `✗ ${f}`).join('\n') : `[travelling-pages] ${ORDER.length + 1} pages in two windows and on paper, all good`);

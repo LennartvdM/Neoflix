@@ -17,9 +17,20 @@
  */
 import * as THREE from 'three';
 import { HAIR, INK, ROLE } from './kit.js';
-import { real } from './palette.js';
+import { PALE, real } from './palette.js';
 
 export { real };
+/** Whether what is on film has its own colours now. Beside a text it is as pale as all the rest, until one points at it (stage.js, `calms`). */
+let shown = true;
+export const inColour = () => shown;
+export const colour = (name) => (shown ? real(name) : PALE[name]);
+const all = new Set(); // whoever has been given colours: weakly, for a scene may be gone
+const PAINTS = Symbol('paints'); // (and as long as the thing itself is there, so are they)
+export function colours(yes) {
+  if (yes === shown) return;
+  shown = yes;
+  all.forEach((one) => (one.deref() ? one.deref().again() : all.delete(one)));
+}
 const face = (tone) => `#${new THREE.Color(tone).lerp(new THREE.Color('#ffffff'), 0.72).getHexString()}`; // (`person`, kit.js)
 const who = (tone, name, skin = `${name}Skin`) => ({ [tone]: name, [face(tone)]: skin });
 
@@ -100,9 +111,11 @@ export function develops(root, table, { skip = () => false } = {}) {
     m.color.copy(on ? s.real : s.pale);
     if (m.emissive?.getHex()) m.emissive.copy(m.color);
   };
+  let asked = false;
   const paints = (yes) => {
-    if (yes === on) return;
-    on = yes;
+    asked = yes;
+    if ((yes && shown) === on) return;
+    on = yes && shown;
     stuffs.forEach((s, m) => puts(m, s));
     shapes.forEach((s) => (s.o.geometry = on ? s.real : s.pale));
   };
@@ -117,6 +130,9 @@ export function develops(root, table, { skip = () => false } = {}) {
     paints.set(p.parts.head.material, skin, PEOPLE[skin]);
   };
   paints.is = () => on;
+  paints.again = () => paints(asked);
+  (root[PAINTS] ??= []).push(paints);
+  all.add(new WeakRef(paints));
   return paints;
 }
 /**
@@ -130,7 +146,8 @@ const LINED = [0.55, 0.24];
 export function daylit(scene, { sky, key, fill }, { air = 'air', power = { sky: 1, key: 1, fill: 1, round: 1 } } = {}) {
   let was = null;
   const strong = [[sky, power.sky], [key, power.key], ...(fill ? [[fill, power.fill]] : [])];
-  return (yes) => {
+  return (wants) => {
+    const yes = wants && shown;
     if (yes === !!was) return;
     const all = [[sky.color, 'sky'], [sky.groundColor, 'ground'], [key.color, 'sun'], ...(fill ? [[fill.color, 'cool']] : [])];
     if (yes) {

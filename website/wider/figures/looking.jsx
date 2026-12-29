@@ -3,7 +3,7 @@
  * and that one is among them. The words are the table's, a column under each.
  */
 import React from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Child } from './child';
 import { Person } from './people';
 import { Hand, LINE, Stroke } from './ranin';

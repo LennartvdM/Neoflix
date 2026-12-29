@@ -3,7 +3,7 @@
  * rest is pale. How many people sit there says nothing: the numbers are in the words.
  */
 import React from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Child, Recorded } from './child';
 import { Head, Person, TONES } from './people';
 
