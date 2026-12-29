@@ -23,8 +23,22 @@ const Screen = ({ x, y = 23, children, off }) => <g transform={`translate(${x} $
 /** The same with a recording on it, in its colours (travelling/film/FOOTAGE.md); `play`: it can be played. */
 const Film = ({ x, y = 25, who = false, play }) => <g transform={`translate(${x} ${y})`}><svg x="-26" y="-17" width="52" height="34" viewBox="-68 -44 136 88"><Recorded who={who} /></svg><rect x="-26" y="-17" width="52" height="34" rx="5" fill="none" stroke={L} strokeWidth="1.7" />{play ? <><circle r="10" fill="#fff" opacity="0.92" /><path d="M-3 -5.4 L6 0 L-3 5.4 Z" fill={BLUE} /></> : null}</g>;
 
+/** How each of the four does it (content/units.js): the same nine parts on every sheet, so the same nine marks, and two sheets side by side can be compared at a glance. A mark names the subject and not the
+ * answer, since that differs: whether parents can see a recording is a question here, and what everybody has is a camera and sound. */
+const UNIT = [
+  <><Cam x={14} /><Film x={57} /></>,
+  <><Cam x={20} /><g transform="translate(62 25)" {...line}><rect x="-5.5" y="-16" width="11" height="19" rx="5.5" fill="#dff2f4" stroke={TEAL} strokeWidth="1.8" /><path d="M-10 -4 v1 a10 10 0 0 0 20 0 v-1 M0 7 V14 M-6 14 H6" stroke={TEAL} strokeWidth="2.2" /></g></>,
+  <><Heads of={['doctor', 'nurse']} x={13} y={27} gap={22} /><Ask x={67} y={20} /></>,
+  <><Heads of={['parent', 'partner']} x={13} y={27} gap={22} /><Ask x={67} y={20} /></>,
+  <><Film x={28} /><g transform="translate(29.5 28)"><circle cx="-1.5" cy="-3" r="11" fill="#fff" opacity="0.94" /><path d="M-4.5 -6 q0.5 -3 3.5 -3 q3 0 3 2.6 q0 1.7 -3 3" {...line} stroke="#1c1c6e" strokeWidth="1.9" /><circle cx="-1.1" cy="1.8" r="1.2" fill="#1c1c6e" /></g><Head x={69} y={27} k={0.46} as="partner" look={-0.7} /></>,
+  <><Film x={42} y={18} who /><Heads x={20} y={38} of={['doctor', 'nurse', 'doctor']} gap={22} /></>,
+  <><Laptop x={26} /><Lock x={68} /></>,
+  <><Ask x={22} says="yes" /><Ask x={60} says="told" /></>,
+  <><rect x="38" y="10" width="42" height="28" rx="4" fill="#fff" stroke={L} strokeWidth="1.8" /><path d="M39 13 L59 28 L79 13" {...line} stroke={BLUE} strokeWidth="2.4" /></>,
+];
 /** The sheets, part by part: 84 by 46. */
 export const MARKS = {
+  leiden: UNIT, vienna: UNIT, philadelphia: UNIT, melbourne: UNIT,
   // Nothing in these two but who is there: the words are for a bedside, and for signing.
   parents: [
     <><Head x={13} y={27} k={0.46} as="nurse" look={0.7} /><Ask x={41} y={20} says="told" /><Head x={70} y={27} k={0.46} as="partner" look={-0.7} /></>,

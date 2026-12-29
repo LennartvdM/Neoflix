@@ -590,6 +590,14 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 408. A sheet to write in (2026-12-29)
+
+**Mine with rounds 2 to 4 of our own parts** (what to tell the team; the papers as sources where the old toolbox stood; seven sheets as a Word file): the link beside "Print this". A sheet that says "change what isn't
+so with you" couldn't be changed until now. The preview doesn't carry the files, so the link isn't there.
+
+- **A button's own look never quite applied:** `.trv-pg button` was stronger than any one class, so "Read all of it" had been larger and paler than it was drawn, for days. Two buttons side by side showed it.
+  The general rule is now `:where(.trv-pg) button`: weaker than whatever a button says of itself. For a CMS that matters more than the two buttons.
+
 ### 407. The first parts of our own (2026-12-29)
 
 The owner asked for a session that replaces what still leads to the old neoflix.care with parts of the site's own, "adopt the utility", not the parts. It is there

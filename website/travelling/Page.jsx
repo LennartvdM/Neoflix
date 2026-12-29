@@ -15,6 +15,7 @@
  * click; the old toolbox's pages on it; what nobody knows; where it is from; and on to the next, as the story goes.
  */
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { WORD } from '../wider/content/own-sheets.js'; // (which sheets are there to write in)
 import { PAPER } from './paper.js'; // (how large a sheet is printed by itself)
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
@@ -363,13 +364,17 @@ function Sheet({ id, does }) {
     return () => el.removeEventListener('brought', opens);
   }, []);
   const { title, use, parts, note, ticks } = SHEETS[id];
+  const file = useMemo(() => { try { return WORD.includes(id) ? media(`/sheets/${id}.docx`) : null; } catch { return null; } }, [id]); // (to write in; the preview doesn't carry it)
   return (
     <section ref={ref} className={`trv-pg__sheet${open ? '' : ' closed'}`} id={`sheet-${id}`} style={{ '--alone': `${PAPER[id] ?? 13}pt` }}>
       <header>
         <span>To take along</span>
         <h2>{title}</h2>
         <p>{use}</p>
-        <button type="button" onClick={(event) => printOnly(event.currentTarget.closest('.trv-pg__sheet'))}>Print this</button>
+        <div className="trv-pg__takes">
+          <button type="button" onClick={(event) => printOnly(event.currentTarget.closest('.trv-pg__sheet'))}>Print this</button>
+          {file ? <a href={file} download aria-label={`${title}, as a Word file`}>As a Word file</a> : null}
+        </div>
       </header>
       <div>
         {parts.map((part, n) => (
