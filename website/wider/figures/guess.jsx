@@ -37,7 +37,7 @@ export function Guess() {
       <div>
         <h3>How long is thirty seconds?</h3>
         <p aria-live="polite">{took != null
-          ? <><b>It was {said(took)}.</b> {Math.abs(took - LONG) <= 3 ? 'That’s close. With a baby in front of you it’s harder to tell.' : 'And you were only reading.'}</>
+          ? <><b>It was {said(took)}.</b> {Math.abs(took - LONG) <= 3 ? 'That’s close. The people interviewed above found it especially hard to say afterwards how long something had taken.' : 'It’s hard to tell, also when nothing else is going on.'}</>
           : on ? 'It’s running. Read on below, and press again when you think thirty seconds have gone by.' : 'Try it on yourself. Press start, read on below, and press again when you think they have gone by.'}</p>
         <button type="button" onClick={press}>{on ? 'Now' : took == null ? 'Start' : 'Once more'}</button>
       </div>
