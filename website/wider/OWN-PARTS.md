@@ -33,8 +33,8 @@ At the start: 97 sources under parts, 18 of the 109 parts on nothing else, and 7
 | 13 the four kinds of point | Writes down what came out and who does what | Described, in steps | Done, round 5 |
 | 9.2 simple video editing | Wants to cut or blur a recording. The film sends people there as well | One line | Done, round 6 |
 | 5.2 case selection | Chooses which recording to show | Half: how long, and what about | Done, round 7: paper 3 has them |
-| 14 education | Holds a session with trainees only | A row in a table | Look at what Melbourne does, in Weimar |
-| 16 introducing something new | Uses it for a new device or protocol | A row in a table | Probably enough |
+| 14 education | Holds a session with trainees only | A row in a table | Here already: Melbourne's sessions and coaching |
+| 16 introducing something new | Uses it for a new device or protocol | A row in a table | Done, round 8: paper 3 has an example |
 
 ### The sources (done in round 2; this is how it was judged)
 
@@ -56,6 +56,15 @@ blurring) belong to the story's session: asked in the log.
 ## Log
 
 Newest first.
+
+### 8 · What our notes had left out
+
+**Expected:** after round 7, more of the same: papers 2 and 3 are here only as our notes, so what we didn't note was gone for the pages. **Read** both PDFs from beginning to end. Paper 2 holds nothing new of use. **Paper 3, table 1:** two more points that came
+back (a light that hardly fitted its sterile bag, the pulse oximeter), and a new ventilator that was introduced through the sessions. **Made:** "When once wasn't enough" on "What changed because of it?", four points with what was tried first, what next, and what
+became of it; and "Introducing something new" on "What else can you use it for?", which takes over the old page 16. Both in our own words. **Kept.**
+
+- What it is good for: a point that comes back isn't always a matter of saying it again. That is our reading, and marked.
+- **Not made:** a session with trainees only (old page 14). Melbourne's sessions and the coaching are on the pages already.
 
 ### 7 · Which recording to show
 
