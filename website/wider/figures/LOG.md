@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 67 · Less room (2026-12-29)
+
+- When there's less room for it: the same as round 66, six scenes in place of six rows of squares. One nurse on three chairs with snow outside; four recordings of one person. *Kept.* The six sessions a year are every other month on a calendar; which
+  months it is nobody says. `Told` in `ranin.jsx` draws a table of two columns with a scene in front of each row.
+- That is enough of this form. What there is to decide has the last of the small marks, and it is for a head of department: something else there.
+
 ### 66 · What Leiden ran into (2026-12-29)
 
 - Seven rows with marks of a few pixels became seven scenes: a camera that nobody switched on, with a spider; a recording that is off to somewhere; a pile that somebody takes over half of. *Kept, in place of the marks*; the words are the same. A scene in
