@@ -592,6 +592,12 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 418. Real footage: three shots that move, and nothing hung on them (2026-12-29)
+
+The first round of the footage session, merged. Seven became three (`offer`, `peer`, `yours`), all of them film; four were single frames posing as shots. They're there at once, whole and out of focus, and find their focus: no fade, soft edge or zoom.
+At `peer` there is a real moment now of two people looking at a recording together. The three clips on "What do you record?" are 6 MB instead of 67. Looked at frame by frame at 1185: they stand clear of the words and of everybody. The rules and the
+list of shots the owner may have are in `film/REAL-FOOTAGE.md`.
+
 ### 417. Fewer sheets of paper, and less white on them (2026-12-29)
 
 From the illustration session (round 110), who printed all 21 pages: 170 sheets, many of them half empty. A section was moved on to the next sheet as a whole, because the text is a grid and a browser doesn't break those, and because the cards refused to
