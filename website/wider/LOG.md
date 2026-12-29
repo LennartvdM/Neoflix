@@ -38,10 +38,12 @@ paper 3; that blurring was done is in paper 6; the rest is our own advice, and s
 ### 121 · Who says it
 
 The own-parts session laid every "Toolbox x" beside the papers: 13 answers and 33 parts have a better source now, or say plainly that it is the old toolbox's advice. **Read again here,** claim by claim, with the papers' full text and
-figure 2 of the guideline. Nearly all of it holds, and paper 3 carries every example of "What changed". Six had lost the only source of one sentence: that an incident is reported as usual (only the FAQ), that some laws protect a
-recording (the review), that recordings aren't for assessment and what happens to them after an incident (only 3.1), and cutting the beginning and the end (only 9). Put back. Also new: a message to the team, and seven sheets as Word files.
+figure 2 of the guideline. Nearly all of it holds, and paper 3 carries every example of "What changed". Six had lost a source, or so I thought: that an incident is reported as usual, that some laws protect a
+recording, that recordings aren't for assessment and what happens to them after an incident (only 3.1), and cutting the beginning and the end (only 9). Put back. Also new: a message to the team, and seven sheets as Word files.
 
 - **Lesson:** replacing a source is asking of every sentence, and not of the part, who says it.
+- **Wrong, put right in round 122:** paper 4 does say that an adverse event is reported whether or not there is a recording, that the law often protects them, and that courts are an open question, all in one passage. I had taken it off that
+  answer. I had searched for "incident"; the paper says "adverse event". A word that isn't found isn't a claim that isn't there. The other four stand.
 - **Seen:** Melbourne's sheet printed on four sides, with my longer text and the new marks together. Shorter words didn't help: one part was too long to stay whole in a column. A part may now go on in the next.
 
 ### 120 · The four units, on pages of our own
