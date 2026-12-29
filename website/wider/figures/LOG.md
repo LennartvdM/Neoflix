@@ -55,10 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 60 · 550 is not a phone (2026-12-29)
+
+- Every page now has the film in a column beside the text (the owner), so at their usual window a figure has about 550 px. Mine took their phone shape there, one thing under the other, and were long. Between 480 and 640 what belongs side by side
+  stays there: before and after, has to be there and can wait, question and answer, picture and step (one block near the end of `figures.css`).
+
 ### 59 · On paper (2026-12-28)
 
 - The page check only counts, so three of my pages were printed and looked at. The half hour took a page a piece, and is two pieces to a page now; the one who asks was cut off by the edge; The sound in Leiden was cut in two; headings and
   their pictures stood on different pages; a hard line in a gradient came out dark. All of it is in one `@media print` at the end of `figures.css`.
+  Then five pages more: the parents who look over their card left the tip of a bun on the page before, and the road of a recording stands as a list there.
 
 ### 58 · In a section of 578 (2026-12-28)
 
