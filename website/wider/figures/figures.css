@@ -705,7 +705,7 @@
 .nfg-near-it .after { opacity: 0.6; filter: blur(1.3px); }
 .nfg-near-it div { padding: 20px 24px 20px 0; } .nfg-near-it h3 { font: 500 18px/1.25 var(--display); color: var(--brand); } .nfg-near-it p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--ink); } .nfg-near-it p b { font-weight: 600; color: var(--brand); }
 .nfg-near-it .asked { font-size: 14px; color: var(--soft); } .nfg-near-it .asked span { font-weight: 600; } .nfg-near-it .asked span::after { content: ':'; }
-@container (max-width: 640px) { .nfg .nfg-near-it li { grid-template-columns: minmax(0, 1fr); } .nfg-near-it div { padding: 16px 18px 20px; } }
+@container (max-width: 640px) { .nfg .nfg-near-it li { grid-template-columns: minmax(0, 1fr); } .nfg-near-it div { padding: 16px 18px 20px; } .nfg .nfg-near-it li > .asked { padding: 0 18px 20px; } }
 
 /* (On a phone the name and who can be recognised have a line of their own, with the five between them.) */
 @container (max-width: 640px) {
@@ -716,6 +716,16 @@
 
 /* So many of so many (room.jsx): in a narrow section the heads stand under the number, or they are dots. */
 @container (max-width: 640px) { .nfg-of { grid-template-columns: minmax(0, 1fr); } }
+
+/* A section beside the film at the owner's usual window is about 550 px (the story's session, 2026-12-29): no phone, so what belongs side by side stays there. */
+@container (min-width: 480px) and (max-width: 640px) {
+  .nfg-pairs { gap: 46px; } .nfg-pairs section { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 12px 10px; } .nfg-pairs .to { width: 20px; margin: 48px 0 0; rotate: none; } .nfg-pairs p { margin-top: 10px; font-size: 15.5px; }
+  .nfg-week tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 26px; padding: 20px 22px; } .nfg-week tbody th { grid-column: 1 / -1; } .nfg-week :is(td, td + td) { margin-top: 0; padding: 0; }
+  .nfg-questions > div { grid-template-columns: 200px minmax(0, 1fr); }
+  .nfg .nfg-asks .nfg-card, .nfg-asks .nfg-card { grid-template-columns: 58px minmax(0, 1fr); gap: 18px; } .nfg-asks .nfg-card > svg { width: 58px; align-self: end; } .nfg-asks dl > div { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 4px 14px; }
+  .nfg-melbourne li { grid-template-columns: 160px minmax(0, 1fr); gap: 22px; padding: 20px 0; } .nfg-melbourne li > svg { width: 100%; margin-left: 0; }
+  .nfg-nine svg { width: 45px; } .nfg-nine > div { gap: 20px 22px; } .nfg-nine small { max-width: 124px; }
+}
 
 /* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
 @media print {
