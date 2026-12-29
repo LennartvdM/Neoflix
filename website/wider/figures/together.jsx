@@ -1,6 +1,6 @@
 /**
- * together.jsx — *How they went about it* (Can two units watch together?): the six steps with every word as it was, and at each of them what lies on the table. The two units are the two colours of the page:
- * indigo and teal. It stands in place of the list, so it is the list: numbered, and the drawings are hidden.
+ * together.jsx — steps with a scene at each, every word as it was. *How they went about it* (Can two units watch together?): the two units are the two colours, indigo and teal. *From a recording to a study*
+ * (What else can you use it for?). It stands in place of the list, so it is the list: numbered, and the drawings are hidden.
  */
 import React from 'react';
 import { Child } from './child';
@@ -20,9 +20,22 @@ const STEPS = {
   'Watch both, with a chair from each unit': <><g className="nfg-film">{[34, 86].map((x) => <g key={x}><Screen x={x} y={25} k={0.32} /></g>)}</g>{[['doctor', 17], ['doctor', 43], ['nurse', 77], ['nurse', 103]].map(([as, x]) => <Back key={x} x={x} y={59} as={as} />)}</>,
   'Take it home': <><Ward x={28} c={BLUE} fill="#c9d3fb" /><Ward x={92} c={TEAL} fill="#bfe6e9" /></>,
 };
-export const STEP_NAMES = Object.keys(STEPS);
-export const Together = ({ part, line }) => (
+
+/** The vocal cords from above, shut. */
+const Shut = ({ x, y, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`} strokeLinejoin="round"><circle r="20" fill="#d9f1f3" stroke={TEAL} strokeWidth="1.9" /><path d="M-1 -15 V15 C-10 9 -10 -9 -1 -15 Z M1 -15 V15 C10 9 10 -9 1 -15 Z" fill="#fff" stroke={TEAL} strokeWidth="1.7" /></g>;
+/** From a recording to a study (What else can you use it for?): the same baby three times, a thought, ultrasound, how much of the time, and a recording once more. */
+const STUDY = {
+  'Something keeps coming back': <>{[0, 1, 2].map((n) => <g key={n} transform={`translate(${n * 13} ${n * 11})`}><rect x="16" y="5" width="62" height="44" rx="5" fill="#fff" stroke={LINE} strokeWidth="1.8" /><Child x={48} y={35} k={0.62} /><path d="M33.6 16 h6 v5 l5 7 h-16 l5 -7 z" fill="#dbe3ff" stroke={BLUE} strokeWidth="1.5" strokeLinejoin="round" /></g>)}</>,
+  'It becomes a question': <><Head x={30} y={52} k={0.86} as="doctor" look={0.8} /><circle cx="54" cy="36" r="2.4" fill="#fff" stroke={LINE} strokeWidth="1.5" /><circle cx="60" cy="29" r="3.4" fill="#fff" stroke={LINE} strokeWidth="1.5" /><rect x="66" y="4" width="50" height="50" rx="20" fill="#fff" stroke={LINE} strokeWidth="1.8" /><Shut x={91} y={29} k={0.74} /><path d="M100 60 q1 -4.4 5 -4.4 q4.4 0 4.4 4 q0 3 -4.6 5.2" fill="none" stroke={BLUE} strokeWidth="2.6" strokeLinecap="round" /><circle cx="105" cy="71" r="1.8" fill={BLUE} /></>,
+  'You look at it properly': <><Child x={42} y={54} k={0.86} /><Stroke d="M6 68 H76" w={5} c="#c3cfe8" /><path d="M36 14 h12 v16 l5 7 h-22 l5 -7 z" fill="#dbe3ff" stroke={BLUE} strokeWidth="1.7" strokeLinejoin="round" /><path d="M42 14 q0 -9 14 -8 q14 1 20 12" fill="none" stroke={BLUE} strokeWidth="2" strokeLinecap="round" /><rect x="76" y="14" width="40" height="34" rx="5" fill="#26325c" /><path d="M96 20 L82 41 q14 6 28 0 Z" fill="#8fdbe0" opacity="0.55" /><Stroke d="M96 27 V40" w={2.4} c="#fff" /></>,
+  // 0.93 of the way round
+  'There’s an answer': <g transform="translate(60 39)"><circle r="33" fill="none" stroke="#dfe6f4" strokeWidth="7" /><circle r="33" fill="none" stroke={TEAL} strokeWidth="7" pathLength="100" strokeDasharray="93 100" transform="rotate(-90)" /><Shut x={0} y={0} /></g>,
+  'And you can look again': <><rect x="14" y="14" width="68" height="48" rx="6" fill="#fff" stroke={LINE} strokeWidth="1.8" /><Child x={49} y={42} k={0.7} /><Stroke d="M112 38 a12 12 0 1 1 -4.4 -9.4 M108.4 20.6 v8 h-8" w={3} c={BLUE} /></>,
+};
+const Steps = ({ part, line, scenes }) => (
   <ol className="nfg-card nfg-by-step">
-    {part.steps.map((step, n) => <li key={step.title}><svg viewBox="0 0 120 78" aria-hidden="true">{STEPS[step.title]}</svg><div><b><i aria-hidden="true">{n + 1}</i>{step.title}</b><p>{line(step.text)}</p></div></li>)}
+    {part.steps.map((step, n) => <li key={step.title}><svg viewBox="0 0 120 78" aria-hidden="true">{scenes[step.title]}</svg><div><b><i aria-hidden="true">{n + 1}</i>{step.title}</b><p>{line(step.text)}</p></div></li>)}
   </ol>
 );
+export const Together = (props) => <Steps {...props} scenes={STEPS} />;
+export const Study = (props) => <Steps {...props} scenes={STUDY} />;

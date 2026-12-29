@@ -28,7 +28,7 @@ import { Settings } from './settings';
 import { ThisWeek } from './thisweek';
 import { Missed, Sound } from './gaps';
 import { Discomfort, Nine } from './consent';
-import { Attempt, Cords, Pemba, Stopped, Stopwatch, Trauma } from './counts';
+import { Attempt, Pemba, Stopped, Stopwatch, Trauma } from './counts';
 import { Decides } from './decides';
 import { Asked } from './family';
 import { FirstLook } from './first';
@@ -50,7 +50,7 @@ import { HoldsBack } from './survey';
 import { Asks, Ways } from './tables';
 import { Takes } from './takes';
 import { Talk } from './talk';
-import { Together } from './together';
+import { Study, Together } from './together';
 import { ToKnow } from './toknow';
 import { Moved } from './two';
 import { Uses } from './uses';
@@ -77,7 +77,6 @@ export default {
   comes: Comes,
   budget: Budget,
   compare: Compare,
-  cords: Cords,
   curtain: Curtain,
   decide: Decide,
   decides: Decides,
@@ -131,7 +130,7 @@ export default {
   talk: Talk,
   teach: Teach,
   'to-know': ToKnow,
-  together: Together,
+  together: Together, study: Study,
   trauma: Trauma,
   uses: Uses,
   'this-week': ThisWeek,
