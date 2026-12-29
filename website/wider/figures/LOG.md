@@ -69,6 +69,7 @@ All 34 stops of six walks looked at in the real layout, at 836.
   can simply ask.
 - **What helps, according to Leiden** (to-keep-going, `helps.jsx`): it had the chair that changes hands, and so has *What had to be adjusted* on another page. The chair stays there. Here each of the four lines has a
   picture of its own, laid out as the camera settings: the chair, one switch, a newsletter with a tick, and the same recording some months on.
+- (The wider site's session: in a window of 1026 the four stood as three and one. Two and two now, from one under the other to all in a row.)
 - What still has none on purpose: quotes, word for word, and the parts where the wider site's session has a drawing of its own.
 
 ### 112 · High contrast, once more (2026-12-29)
