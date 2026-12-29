@@ -214,7 +214,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         { title: 'Ask whether it can be shown', text: 'This is a separate question from whether it could be recorded, and [the answer can be different](/questions/the-staffs-say).' },
         { title: 'Invite them', text: 'The people in the recording can tell the others what isn’t in the picture.' },
       ],
-      from: ['Paper 4', 'Paper 1', 'Toolbox 11.3'],
+      from: ['Paper 4', 'Paper 1', 'Toolbox 9', 'Toolbox 11.3'],
     },
     {
       kind: 'table', name: 'Cutting and blurring',
@@ -714,7 +714,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         'Until your legal department has said otherwise, assume that somebody outside the hospital can ask for it.',
         'In a session the question is how it could come about, and not who did it.',
       ],
-      from: ['Paper 4', 'Paper 1', 'Weimar 2025', 'Succar 2024', 'Paper 3'],
+      from: ['Paper 4', 'Paper 1', 'Weimar 2025', 'Succar 2024', 'Paper 3', 'FAQ', 'Toolbox 3.1'],
     },
     {
       kind: 'text', name: 'If it ended badly',
@@ -1096,7 +1096,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         'Agree beforehand when you’ll look at it again.',
       ],
       note: 'That you call legal and privacy yourself, and the reasons to stop, are our own suggestions.',
-      from: ['Paper 4', 'Paper 3', 'Quick-start', 'Hill 2026'],
+      from: ['Paper 4', 'Paper 3', 'Quick-start', 'Hill 2026', 'Toolbox 3.1'],
     },
     {
       kind: 'table', name: 'What there is to decide',
@@ -1109,7 +1109,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['An incident', 'Whether a recording has to be kept, together with your legal department', '[What if a mistake is on it?](/questions/a-mistake)'],
         ['Follow-up', 'Who sees to it that something is done with what comes out', '[What changed because of it?](/questions/what-changed)'],
       ],
-      from: ['Paper 4', 'Paper 1', 'Paper 3'],
+      from: ['Paper 4', 'Paper 1', 'Paper 3', 'Toolbox 3.1'],
     },
   ],
   'to-keep-going': [

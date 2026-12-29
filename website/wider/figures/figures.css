@@ -883,3 +883,6 @@
   .nfg :is(.nfg-walk__beyond, .nfg-walk__soft, .nfg-walk__floor, .nfg-marker) { display: none; } .nfg .nfg-walk__picture svg { overflow: hidden; }
   .nfg-says.lit { outline: 2px solid Highlight; outline-offset: 2px; }
 }
+
+/* On paper a sheet by itself is one side of A4. With a mark beside every heading the longest part no longer fitted in a column whole (Melbourne's went to four), so a part may go on in the next one: never inside a line, and never right under its heading. */
+@media print { .trv-pg[data-prints] .trv-pg__sheet > div > div { break-inside: auto; } .trv-pg[data-prints] .trv-pg__sheet :is(li, dl > div) { break-inside: avoid; } .trv-pg[data-prints] .trv-pg__sheet h3 { break-after: avoid; } }

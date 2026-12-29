@@ -65,6 +65,7 @@ and from paper 6. The rest is ours and says so. No programs by name: which one i
 
 - Merged: the wider site's four corrections to the unit sheets (its round 120). **Lesson:** "everything in its account" was not quite everything; somebody else has to lay it beside the source.
 - **Seen:** with the marks and a line more, Melbourne's sheet took two sides of paper: one part had become too long to break over the columns. What everybody signs stands under "What staff are asked" now. A sheet that is changed has to be printed again.
+- **Asked, the story's session** (`page.css`): a sheet with three parts in two columns read down as well, as from four parts on. Between 837 and some 1000 px wide, the owner's window included, a short first part leaves a hole beside a long one (`points`, `team`).
 - **Asked, the story's session:** the film's aside about blurring to lead to this part.
 
 ### 5 · What came out of a session
@@ -97,6 +98,8 @@ sources that lead to the old site to 48, and from 13 parts that rest on nothing 
 - **New ground:** the rules on privacy for what a family will want to know (GDPR, article 13, looked up), and the white paper by Hollnagel and others for the two ways of looking. It says that the two go together, which the old
   toolbox leaves out, so the note does say it.
 - **The name:** what still leads to the old site is now called "Advice in the old toolbox", so that nobody takes it for a study.
+- **Read again** by the wider site's session against the full papers: in six places one sentence had lost its only source (assessment, what to agree on after an incident, cutting off the beginning). Put back, so with the sources of later parts it
+  is 57 now. Its rule is better than mine: ask of every *sentence* who says it. (That an incident is reported in the usual way is in paper 4 as well, under its lessons.)
 - **Lesson:** a source per part hides which line it is for. "Step by step" quoted an American survey without naming it (Hill 2026, added).
 
 ### 1 · How each of the four does it
