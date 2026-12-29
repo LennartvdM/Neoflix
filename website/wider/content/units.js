@@ -35,7 +35,7 @@ export const UNIT_SHEETS = {
       ] },
       { name: 'Who looks at them', lines: [
         'Doctors and nurses together, about seventeen people, for half an hour every other week.',
-        'What comes up is turned into something that can be done.',
+        'The emphasis is on a safe setting to learn in, and what comes up is turned into something that can be done.',
       ] },
       { name: 'Where they’re kept, and how long', lines: [
         'On a protected server of the hospital, which only designated members of the team can open.',
@@ -118,7 +118,7 @@ export const UNIT_SHEETS = {
       { name: 'What they say about it themselves', lines: [
         'Good: the sessions with several professions are very well attended, and people from different professions talk to each other.',
         'Difficult: the beginning is sometimes missing at the University hospital, because nobody had pressed the button yet, or a recording was stopped too early. That’s rare, they say.',
-        'Reviewing takes time. The mobile set-up is hard to get into place quickly, and the glasses take long to set up and to analyse.',
+        'Reviewing takes time. The mobile set-up is hard to get into place quickly and sometimes doesn’t give a good view, and the glasses take long to set up and to analyse.',
       ] },
       { name: 'To ask them something', lines: ['herrickh@chop.edu'] },
     ],
@@ -149,9 +149,10 @@ export const UNIT_SHEETS = {
         'No.',
       ] },
       { name: 'Who looks at them', lines: [
-        'In 64 sessions: 37 for junior doctors, nine for nurses, eight for mixed groups and ten one to one. Together 408 people attended, and 37 recordings were formally reviewed.',
+        'In 64 sessions: 37 for junior doctors, nine for nurses, eight for mixed groups and ten one to one. They counted 408 participants altogether, and 37 recordings were formally reviewed.',
+        'Everybody signs in on a sheet, and agrees with that to the rules: everyone in the room and on the recording is smart, well trained, trying their best and wants to improve, and everything stays confidential.',
         'Highlights became a film of 45 minutes, since August 2020 part of the hospital’s advanced resuscitation training. It has been shown on sixteen training days, to an estimated 380 people.',
-        'Now and then a working group looks at a recording.',
+        'Now and then a working group looks at a recording. In 2024 they were also studying what one-to-one coaching brings junior doctors and nurses.',
       ] },
       { name: 'Where they’re kept, and how long', lines: [
         'Seven years, as the state of Victoria requires, in a secure place with a password. They try to leave names out, and use a project number instead.',
