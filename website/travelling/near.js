@@ -8,7 +8,7 @@
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { ORDER } from './site.js';
-import { THREADS, through } from './threads.js';
+import { BESIDE, THREADS, threadOf, through } from './threads.js';
 
 const isHospital = ({ thread }) => thread.unit != null;
 const on = (thread, page) => thread.stops.filter((stop) => stop.page === page).length;
@@ -75,9 +75,11 @@ function rank() {
 
 /**
  * Beside a section without a thread of its own: the places that say the most like it, wherever they are, each under a thread it lies on, a subject before a hospital. (The threads of its
- * page stood there first: beside a study in Leiden that was Melbourne, because of another section on that page.) What is much less like it than the first isn't offered: rather two than four. Where nothing is really like it, it has its page's threads after all.
+ * page stood there first: beside a study in Leiden that was Melbourne, because of another section on that page.) What is much less like it than the first isn't offered: rather two than four. Where nothing is really like it, it has its page's threads after all. By hand goes first (threads.js, `BESIDE`).
  */
 function likest(page, part, alike) {
+  const given = BESIDE.find(([on_, name]) => on_ === page && name === part)?.[2];
+  if (given) return given.map(([id, to, name]) => { const thread = threadOf(id); const n = thread.stops.findIndex((stop) => stop.page === to && stop.part === name); return [thread, [{ ...thread.stops[n], n }]]; });
   const may = (stop) => through(stop.page, stop.part).sort((a, b) => isHospital(a) - isHospital(b));
   const found = PLACED.map((id) => { const [to, name] = id.split('|'); return { page: to, part: name, v: alike(idOf(page, part), id) }; })
     .filter((stop) => stop.page !== page && stop.v > 0.09).sort((a, b) => b.v - a.v);
