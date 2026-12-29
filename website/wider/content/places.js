@@ -190,7 +190,7 @@ The rules usually become stricter once people can be recognised, or when a recor
   },
   'kept-for': {
     title: 'How long do you keep it?',
-    text: `That differs a lot between the units, from until it has been used in a session to seven years. In Leiden it depends on whether people can be recognised, and whether the recording is part of the medical record. In Melbourne it follows from the rules of the state. It’s useful to have decided on it before you begin. Staff will probably want to know as well.
+    text: `That differs a lot [between the units](/questions/like-ours), from until it has been used in a session to seven years. In Leiden it depends on whether people can be recognised, and whether the recording is part of the medical record. In Melbourne it follows from the rules of the state. It’s useful to have decided on it before you begin. Staff will probably want to know as well. After an incident it may be different, because a recording might then [have to be kept](/questions/a-mistake).
 
 Wherever you keep them, it’s best to use the hospital’s own systems and avoid USB sticks.`,
     open: 'How long Vienna keeps its recordings.',
@@ -200,7 +200,7 @@ Wherever you keep them, it’s best to use the hospital’s own systems and avoi
     title: 'Can the family see it too?',
     text: `In Leiden and Vienna they can. Melbourne and one of the hospitals in Philadelphia don’t show recordings to parents.
 
-If you’re concerned that it might lead to complaints, parents in Leiden who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if something had gone wrong. It’s no way to prevent a complaint, though, and somebody who has one should hear where to go with it.
+If you’re concerned that it might lead to complaints, parents in Leiden who had watched a recording said that they appreciated it, and that it made them less likely to hold staff responsible if [something had gone wrong](/questions/a-mistake). It’s no way to prevent a complaint, though, and somebody who has one should hear where to go with it.
 
 The team has learned from it too. After parents had told them what they had needed during those minutes, later recordings showed more attention for them.`,
     open: 'What parents outside Leiden think of it, and what the other hospital in Philadelphia does.',
@@ -208,7 +208,7 @@ The team has learned from it too. After parents had told them what they had need
   },
   'what-changed': {
     title: 'What changed because of it?',
-    text: `Mostly small things, and a few that took months. Leiden wrote down what came up in the sessions, and after nine months that was 120 points. Seven in ten were colleagues doing the same thing in different ways, and those went round as tips. The rest led to training, a change in a protocol or equipment, or a question for an expert.
+    text: `Mostly small things, and a few that took months. Leiden wrote down what came up in the sessions, and after nine months that was 120 points. Seven in ten were colleagues doing the same thing in different ways, and those went round as tips. The rest led to training, a change in a protocol or equipment, or [a question for an expert](/questions/other-uses).
 
 Not everything held the first time. Twenty-five points came back on a later recording and needed another round, as with the gloves further down this page. [Watching together with Vienna](/questions/two-units) led to a few more changes, in both units.`,
     open: 'Whether the changes made a difference to the babies.',
@@ -241,7 +241,7 @@ Below we go through it one step at a time. You don’t have to call it Neoflix, 
   },
   'to-keep-going': {
     title: 'How do you keep it going?',
-    text: `Not much is known about why it lasts in one unit and not in another. Trauma centres that had stopped mentioned too little support from the staff and too few people to run it, but centres that carried on were short of people as well. So we can only offer what the four do, and mostly what Leiden does.
+    text: `Not much is known about why it lasts in one unit and not in another. Trauma centres that had stopped mentioned too little support from the staff and too few people to run it, but centres that carried on were short of people as well. So we can only offer what [the four](/questions/like-ours) do, and mostly what Leiden does.
 
 There it doesn’t depend on one person. Several doctors and nurses can chair, a small group keeps an eye on how the sessions are going, and everybody hears what came of them.
 
@@ -267,13 +267,13 @@ A recording that was made to improve care can’t simply be used for something e
 
 What they saw went beyond what was in the guidelines, for instance in how much attention there was for a baby’s comfort. They noted nineteen relevant differences, of which seven led to a change or a new insight. In the other cases both kept doing what they did.
 
-The recordings were anonymised and only shared on screen, so they never left the hospital. It did take a fair amount of organising, and both units already had years of experience with their own sessions, so it’s probably something for later.`,
+The recordings were anonymised and only shared on screen, so they never left the hospital. It did take a fair amount of organising, and both units already had years of experience with [their own sessions](/questions/the-room), so it’s probably something for later.`,
     open: 'Whether the changes lasted, and whether it works for units with less experience.',
     from: ['Paper 6'],
   },
   elsewhere: {
     title: 'Outside neonatology',
-    text: `We can only speak from experience about neonatal units, since that’s what all four of them are. Recording and review has been studied in other places as well, including trauma, obstetrics, paediatrics and resuscitation teams, and some of that work goes back to the 1960s.
+    text: `We can only speak from experience about neonatal units, since that’s what [all four of them](/questions/like-ours) are. Recording and review has been studied in other places as well, including trauma, obstetrics, paediatrics and resuscitation teams, and some of that work goes back to the 1960s.
 
 Much of what you’ll find here is about working with colleagues, such as [asking for their consent](/questions/the-staffs-say), [watching it with them first](/questions/the-first-look) and [discussing each other’s work](/questions/the-room), and we’d expect that to be much the same elsewhere. There’s [a trauma team that was asked about it](/questions/the-staffs-say) before and after they began. Consent from patients is different, because yours can often speak for themselves. Further down is what some of them said when they were asked.
 
