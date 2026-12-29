@@ -131,7 +131,7 @@ working in; they're short, and GitHub renders them when browsing too.
   toolbox's pages lead on to their new page (`wider/OLD-TOOLBOX.md` says where each went and what still waits for the owner).
   On a page the film's short unit answers open the unit's text; they are headlines only in the film.
   **How a section is laid out is decided once** (`travelling/layout.css`, `travelling/SECTIONS.md`; the owner, 2026-12-28, with a CMS in mind): by the room its own frame has, never by the window;
-  `scripts/travelling-layout.mjs` tries every page in seven widths with short and long texts.
+  `scripts/travelling-layout.mjs` tries every page in nine widths with short and long texts.
   `scripts/travelling-pages.mjs` opens every page in two windows and on paper, looks something up and follows it (it needs
   `dist/` served; it is not in `build.sh`).
 - **The second layer** → `website/wider/` (read `SHAPE.md`, then `LOG.md`): behind a

@@ -304,7 +304,7 @@ export const QUESTIONS = [
       },
     ],
     under: [["Toolbox 10.1", "Seven questions to ask"], ["Paper 4", "The guideline"]],
-    parts: [["the-first-look", "Which recording to show", "Which one to show"], ["the-first-look", "Cutting and blurring", "Cutting and blurring"]],
+    parts: [["the-first-look", "Which recording to show", "Which one to show"], ["the-first-look", "From the recording to the session", "From recording to session"]],
     edge: "Whether people do anything differently after coaching.",
     pages: ["c10", "c10.1", "u-P", "u-M"],
   },

@@ -424,9 +424,9 @@ function Outline({ outline, side, now, onGo }) {
 }
 
 /** The picture of where a page is at home: its place of the story, or its question's room in Leiden (scripts/travelling-stills.mjs). */
-const pictureOf = (slug) => {
-  const home = homeOf(slug);
-  const id = home.q != null ? QUESTIONS[home.q].slug : STORY[home.s].id;
+const pictureOf = (slug, at) => {
+  const home = slug ? homeOf(slug) : at;
+  const id = home.s != null ? STORY[home.s].id : QUESTIONS[home.q].slug;
   return { id, src: media(`travelling/places/${id}.webp`) };
 };
 const Seen = ({ slug }) => <Picture {...pictureOf(slug)} />;
@@ -858,7 +858,7 @@ const outlineFor = (slug, least) => (slug === CONTENTS_PAGE ? [LOOKS_UP, ...IN_C
  * `name`: { tag, h }, the page's own; once it has scrolled away in the text (`named`) it comes up in the place of the film's words, and those duck away until one is
  * back at the top (the owner, 2026-12-28: "the user never loses sight of what page they're on. The movie caption is less important than the header").
  */
-function Band({ said, name, named, is, along, does, walked, leads, side, still, children }) {
+function Band({ said, name, named, is, along, does, walked, leads, side, still, unfilmed, children }) {
   const ref = useRef(null);
   const [over, setOver] = useState(null);
   const says = over || said;
@@ -927,10 +927,10 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
   }, []);
   return (
     <div ref={ref} className={`trv-pg__band${walked ? ' walked' : ''}`}>
-      <button type="button" className="trv-pg__back" onClick={() => does.onShut()} aria-label="Back to the film" tabIndex={side ? -1 : undefined}>{still ? <Picture {...still} lazy={false} /> : null}</button>
+      <button type="button" className="trv-pg__back" onClick={() => does.onShut()} aria-label={unfilmed ? 'Back to the story' : 'Back to the film'} tabIndex={side ? -1 : undefined}>{still ? <Picture {...still} lazy={false} /> : null}</button>
       {says ? <span key={says.h} className={`trv-pg__said${over ? ' over' : ''}${names ? ' ducks' : ''}`} aria-hidden={names || undefined}><i>{says.tag}</i><b>{says.h}</b></span> : null}
       <span className={`trv-pg__said name${names ? '' : ' waits'}`} aria-hidden="true"><i>{last.current.tag}</i><b>{last.current.h}</b></span>
-      {side ? <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>Back to the film</button> : null}
+      {side ? <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>{unfilmed ? 'Back to the story' : 'Back to the film'}</button> : null}
       <em className={walked ? 'gone' : undefined}>{window.matchMedia('(pointer: coarse)').matches ? 'Swipe here to walk on' : children ? 'or scroll over it' : 'Scroll here to walk on'}</em>
       {leads ? <Leads {...leads} live onLead={does.onFollow} /> : null}
       <Marks is={is} along={along} onOver={setOver} onPlace={does.onPlace} />
@@ -947,7 +947,7 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
  * onFollow(lead) from a thing in the picture to its part. `leads`: { scene, unit, flightRef }, once the film has
  * arrived: what there is to follow (Leads.jsx). `anchor`: the part to open at, an id or { part: its name }.
  */
-export default function Page({ slug, anchor: to, way, band, side, foot, said, is, does, leads }) {
+export default function Page({ slug, anchor: to, way, band, side, foot, said, is, does, leads, unfilmed }) {
   const isContents = slug === CONTENTS_PAGE;
   const anchor = to?.back ? 'back' : to?.thread ? 'thread' : to?.part ? anchorOf(slug, to.part) : to; // (by its name: who sends one there need not know how many come before it)
   const brings = (id) => {
@@ -1054,8 +1054,8 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const wides = useRef({});
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
-    <div ref={pageRef} className={`trv-pg${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
-      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} leads={leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && !isContents ? pictureOf(slug) : null}>
+    <div ref={pageRef} className={`trv-pg${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}${unfilmed ? ' unfilmed' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
+      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} leads={leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && (!isContents || unfilmed) ? pictureOf(isContents ? null : slug, is) : null} unfilmed={unfilmed}>
         {foot ? <div className="trv-col"><Column slug={slug} part={part} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} /></div> : null}
       </Band> : null}
       <div className="trv-pg__sheet-of-paper" ref={paperRef}>
