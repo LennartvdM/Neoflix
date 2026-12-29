@@ -76,6 +76,8 @@ await check('every source and way on of the travelling interface has a page', as
 await check('every page behind the story is there, and so is what it leads to', async () => {
   const { GROUPS, LINKS, NAMES, PLACES, cut, paragraphs } = await import('../wider/content/places.js');
   const { SHEETS } = await import('../wider/content/sheets.js');
+  const { MORE } = await import('../wider/content/more.js');
+  for (const [page, part] of QUESTIONS.flatMap((q) => q.parts)) if (!MORE[page]?.some((x) => x.name === part)) throw new Error(`the film leads to "${part}" on ${page}, and there is no part of that name`);
   const listed = GROUPS.flatMap((g) => g.places);
   for (const slug of new Set([...listed, ...Object.keys(PLACES), ...QUESTIONS.map((q) => q.slug)])) {
     if (!PLACES[slug] || !listed.includes(slug)) throw new Error(`"${slug}" has no text, or is in no group`);

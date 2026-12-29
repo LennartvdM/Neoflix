@@ -28,6 +28,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
+- **The film's panel (410):** the arrow with "As published", "a design study" and the 32 dots is gone on a computer. Do you miss any of it?
 - **The three real clips on "What do you record?"** have sound of their own (the room), and the old player had a button for it. They're silent now, as all footage in the film is. Is that all right, or is there
   something in it people should hear?
 - **Hovering over the film above a page (303):** it leans in now. In, or rather out? And are these the right scenes for a column beside the text?
@@ -589,6 +590,18 @@ But definitely the warm footage."
 veil as well: too much, and it is gone. The film's last pass now washes only what is warm (`calm`, `film/cel.js`), so the cartoon stays as it was and the recordings in it, on a screen or all over, go quiet.
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
+
+### 410. The film leads to our own parts (2026-12-29)
+
+The pages had their own parts by now, and the film still sent people to the old toolbox: at each of the eight questions two links under the answer, "Recording equipment, Toolbox 6". **Now** they are two
+parts of our own pages, by what one gets there ("What gets missed", "If somebody says no", "A session, minute by minute"), and they open under the film, at that part. Where an answer comes from stays said in
+the panel; what the page rests on stays on the page. The build fails when a part is no longer called that.
+
+- **"As published" is gone from the film's panel:** the old toolbox's tree, to compare with, was for us and not for a visitor. What was left under the arrow was then a caption ("a design study") and 32 dots, and
+  stepping back shows those better. So on a larger screen the arrow is gone and the panel is one line. On a phone the arrow opens whose words these are, in a fold two thirds as high.
+- The map (a browser without WebGL) still has all of it.
+- Merged with it: six small scenes for "How they went about it" (illustration), and three pages in a better order (wider site).
+- **Seen on the way:** the entry for the Framer Awards has its own session and folder, `website/framer/`.
 
 ### 409. Where one is, without seeing it (2026-12-29)
 
