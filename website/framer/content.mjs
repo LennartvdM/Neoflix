@@ -1,0 +1,88 @@
+/**
+ * content.mjs — the pages as data for Framer's CMS, out of the one home of their words (wider/content/): nothing is rewritten here.
+ *
+ * Two collections (what Framer's Basic plan has room for):
+ *   Pages   one item a page: /questions/<slug>. Its answer, what isn't known, where it is from, its place in the film, the page before and the next.
+ *   Parts   what a page has under its answer: each a name, its text as Framer's own rich text, its source, and the number of its drawing.
+ * So on a page in Framer both are Framer's: its text styles, its layout, its lists. Only the film above and the drawings beside are code.
+ */
+import { homeOf, ORDER, placeAtHome } from './order.mjs';
+import { SOURCES, STORY, UNITS, answerOf } from '../travelling/places.js';
+import { SCENES } from '../travelling/world.js';
+import { MORE } from '../wider/content/more.js';
+import { LINKS, NAMES, PLACES, bare, cut, paragraphs } from '../wider/content/places.js';
+import { SHEETS } from '../wider/content/sheets.js';
+import { figureAt } from '../wider/figures/where.js';
+
+const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** A sheet has no address of its own here: it stands whole on its page. */
+const sheetHome = (id) => Object.keys(PLACES).find((slug) => PLACES[slug].sheets?.includes(id));
+export const OLD = 'https://neoflix.care';
+export const address = (to) => {
+  const [, sheet] = /^\/sheets\/([\w-]+)$/.exec(to) || [];
+  if (sheet && sheetHome(sheet)) return `/questions/${sheetHome(sheet)}`;
+  return /^\/questions(\/|$)/.test(to) || !to.startsWith('/') ? to : OLD + to;
+};
+const line = (text) => cut(text).map((bit) => (bit.to ? `<a href="${esc(address(bit.to))}">${esc(bit.words)}</a>` : esc(bit))).join('');
+const prose = (text) => paragraphs(text).map((p) => `<p>${line(p)}</p>`).join('');
+const sourceOf = (name) => {
+  const to = LINKS[name] || SOURCES[name]?.to;
+  const title = NAMES[name] || `${name}: ${SOURCES[name]?.title || 'the page'}`.replace(': the page', '');
+  return to ? `<a href="${esc(address(to))}">${esc(title)}</a>` : esc(title);
+};
+const froms = (names) => [].concat(names || []).map(sourceOf).join('; ');
+const clock = (at) => `${Math.floor(at / 60)}:${String(at % 60).padStart(2, '0')}`;
+
+/** A part as rich text. A kind nobody has told about here stops the build. */
+const KINDS = {
+  table: ({ heads, rows }) => `<table><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${line(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
+  steps: ({ steps }, start) => `<ol${start > 1 ? ` start="${start}"` : ''}>${steps.map(({ title, text }) => `<li><p><strong>${esc(title)}</strong>${text ? ` ${line(text)}` : ''}</p></li>`).join('')}</ol>`,
+  list: ({ lines }) => `<ul>${lines.map((l) => `<li><p>${line(l)}</p></li>`).join('')}</ul>`,
+  number: ({ figure, what }) => `<h3>${esc(figure)}</h3><p>${line(what)}</p>`,
+  passage: ({ text, who }) => `<blockquote>${paragraphs(text).map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote><p>${who ? `${esc(who)}. ` : ''}Word for word.</p>`,
+  dialogue: ({ lines, at }) => `${lines.map(({ who, text }) => `<p><strong>${esc(who)}</strong> ${esc(text)}</p>`).join('')}<p>Word for word, from the film’s subtitles${at != null ? `, from ${clock(at)}` : ''}.</p>`,
+  history: ({ text }) => prose(text),
+  text: ({ text }) => prose(text),
+  clip: null, // real people: not before the owner has settled that (README.md, "Rights")
+};
+
+/** Not in the first version, until the owner has settled it (README.md, "Rights"): mail addresses of people at the four hospitals. Clips: see KINDS. */
+const HELD = /[\w.]+@[\w-]+\.\w+/;
+export function content({ settled = false } = {}) {
+  const [parts, held] = [[], []];
+  const pages = ORDER.map((slug, n) => {
+    const { title, text, open, from, sheets } = PLACES[slug];
+    const home = homeOf(slug);
+    let count = 0;
+    const add = (part) => parts.push({ slug: `${slug}-${String(parts.filter((p) => p.page === slug).length + 1).padStart(2, '0')}`, page: slug, order: parts.length, name: '', from: '', figure: -1, says: false, ...part });
+    if (home.q != null) {
+      add({ name: 'The four units, in short', kind: 'units', body: UNITS.map((unit, u) => { const { h, b } = answerOf(home.q, u); return `<h3>${esc(unit.name)}</h3><p><strong>${esc(h)}</strong> ${esc(b)}</p>`; }).join(''), from: 'In each unit’s own voice, but paraphrased by us from its page and the papers.' });
+    }
+    (MORE[slug] || []).forEach((part, at) => {
+      if (!(part.kind in KINDS)) throw new Error(`content.mjs has no way to write a part of kind "${part.kind}" (${slug}, ${part.name})`);
+      if (!KINDS[part.kind]) return void held.push(`${slug}: ${part.name || part.kind}`);
+      count = part.kind === 'steps' ? (part.continues ? count : 0) : count;
+      const body = KINDS[part.kind](part, count + 1);
+      if (part.kind === 'steps') count += part.steps.length;
+      const foot = [part.note ? line(part.note) : '', part.from ? `From: ${froms(part.from)}.` : ''].filter(Boolean).join(' ');
+      if (!settled && HELD.test(JSON.stringify(part))) return void held.push(`${slug}: ${part.name || part.kind}`);
+      add({ name: part.name || '', kind: part.kind, body, from: foot, figure: figureAt(slug, part) ? at : -1, says: figureAt(slug, part)?.how === 'instead' }); // `says`: the drawing holds the words as well, so the text is not set under it once more
+    });
+    (sheets || []).forEach((id) => {
+      const sheet = SHEETS[id];
+      add({ name: sheet.title, kind: 'sheet', body: `<p>${esc(sheet.use)}</p>${sheet.parts.map((part) => `<h3>${esc(part.name)}</h3>${part.lines ? `<ul>${part.lines.map((l) => `<li><p>${esc(l)}</p></li>`).join('')}</ul>` : part.fill.map(([a, b]) => `<p><strong>${esc(a)}</strong> ${esc(b)}</p>`).join('')}`).join('')}`, from: esc(sheet.note || '') });
+    });
+    const place = home.q != null ? SCENES.questions[home.q] : SCENES.story[home.s];
+    return {
+      slug, title, order: n + 1,
+      tag: home.q != null ? 'Eight questions' : STORY[home.s].tag,
+      summary: bare(paragraphs(text)[0]),
+      answer: prose(text),
+      unknown: `<p>${line(open)}</p>`,
+      sources: `<ul>${from.map((name) => `<li><p>${sourceOf(name)}</p></li>`).join('')}</ul>`,
+      place, still: placeAtHome(home),
+      previous: ORDER[n - 1] || '', next: ORDER[n + 1] || '',
+    };
+  });
+  return { pages, parts, held };
+}
