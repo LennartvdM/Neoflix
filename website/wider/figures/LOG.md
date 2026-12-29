@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 79 · The same four, all the way (2026-12-29)
+
+- My seven pages and We already debrief looked at whole. How it goes in Melbourne lost its people after the second step: a paper, a screen, a sign for pause. Now the four who come in at step two sign, watch, say nothing yet, and talk. *Kept.*
+- The bend in the catheter was the one recording still in full colour; washed as the others, with the ring round it as it was.
+
 ### 78 · Six pages from top to bottom (2026-12-29)
 
 - After thirty new drawings in a day, six pages looked at whole, as somebody who scrolls sees them. They are calm: there is air between the parts, and since the film is washed nothing calls out. How do we start? has the most, three pictures with people in

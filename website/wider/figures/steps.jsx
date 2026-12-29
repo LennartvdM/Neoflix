@@ -11,14 +11,17 @@ const Back = ({ x, y, k = 1, as }) => <g transform={`translate(${x} ${y}) scale(
 /** How far it has played: in one go, or with stops. */
 const Played = ({ d }) => <path d={d} fill="none" stroke="#5f76e6" strokeWidth="6" strokeLinecap="round" />;
 
+const FOUR = [40, 80, 120, 160];
 const MELBOURNE = [
   <><Screen y={44} k={0.92} /><Back x={70} y={100} k={0.8} as="doctor" /><Back x={130} y={100} k={0.8} as="guide" /></>,
   // Four at least, and up to ten.
   <><g className="nfg-further">{[25, 55, 85, 115, 145, 175].map((x) => <Person key={x} x={x} y={74} k={0.72} as="doctor" look={(100 - x) / 200} />)}</g>{[46, 82, 118, 154].map((x) => <Person key={x} x={x} y={116} k={0.95} as="doctor" look={(100 - x) / 160} />)}</>,
-  <><rect x="64" y="8" width="72" height="98" rx="7" fill="#fff" stroke={L} strokeWidth="1.8" />{[26, 40, 54].map((y) => <path key={y} d={`M76 ${y} h${y === 54 ? 28 : 48}`} stroke="#b9c8e4" strokeWidth="4.6" strokeLinecap="round" />)}<path d="M77 86 q8 -14 12 -1 q4 8 10 -3 q4 -7 11 2" fill="none" stroke="#5f76e6" strokeWidth="3.2" strokeLinecap="round" /><circle cx="124" cy="88" r="10" fill={TONES.nurse.skin} stroke={TONES.nurse.line} strokeWidth="1.8" /></>,
-  <><Screen y={48} /><Played d="M27 108 H173" /></>,
-  <><g className="nfg-further"><Screen y={48} /></g><path d="M88 30 V66 M112 30 V66" stroke="#5f76e6" strokeWidth="11" strokeLinecap="round" /></>,
-  <><Screen y={48} /><Played d="M27 108 H48 M64 108 H92 M108 108 H120 M136 108 H173" /></>,
+  // Each their own.
+  <>{[34, 78, 122, 166].map((x, n) => <g key={x}><Person x={x} y={118} k={0.94} as="doctor" look={n === 1 ? 0.5 : -0.35} hands={[]} /><g transform={`translate(${x} 98) rotate(${[-5, 4, -3, 6][n]})`}><rect x="-14" y="-14" width="28" height="30" rx="2.6" fill="#fff" stroke={L} strokeWidth="1.5" /><path d="M-9 -8 h18 M-9 -2 h13" stroke="#b9c8e4" strokeWidth="2.4" strokeLinecap="round" />{n < 2 ? <path d="M-9 9 q4 -7 6 0 t5 -1 t5 0" fill="none" stroke="#5f76e6" strokeWidth="2.2" strokeLinecap="round" /> : null}</g>{n === 1 ? <path d={`M${x + 11} 105 L${x + 19} 92`} stroke="#5f76e6" strokeWidth="3.4" strokeLinecap="round" /> : null}<circle cx={x - 15} cy={104} r="5.4" fill={TONES.doctor.skin} stroke={TONES.doctor.line} strokeWidth="1.4" /><circle cx={x + (n === 1 ? 17 : 15)} cy={n === 1 ? 98 : 103} r="5.4" fill={TONES.doctor.skin} stroke={TONES.doctor.line} strokeWidth="1.4" /></g>)}</>,
+  <><Screen y={38} k={0.78} /><Played d="M42 81 H158" />{FOUR.map((x) => <Back key={x} x={x} y={105} k={0.62} as="doctor" />)}</>,
+  // Nobody is talking yet.
+  <><g opacity="0.5"><Screen y={38} k={0.78} /></g><path d="M91 24 V50 M109 24 V50" stroke="#5f76e6" strokeWidth="8" strokeLinecap="round" />{FOUR.map((x, n) => <Person key={x} x={x} y={121} k={0.74} as="doctor" look={[0.7, -0.5, 0.4, -0.8][n]} hands={n === 1 ? [[9, -29], [22.4, -18.7]] : [[-22.4, -18.7], [22.4, -18.7]]} />)}</>,
+  <><Screen y={38} k={0.78} /><Played d="M42 81 H60 M74 81 H96 M110 81 H118 M132 81 H158" />{FOUR.map((x) => <Back key={x} x={x} y={105} k={0.62} as="doctor" />)}<path d="M160 50 H188 Q194 50 194 56 V68 Q194 74 188 74 H176 L166 83 L167 74 H160 Q154 74 154 68 V56 Q154 50 160 50 Z" fill="#fff" stroke={TONES.doctor.line} strokeWidth="1.6" strokeLinejoin="round" /><path d="M163 58 h22 M163 66 h15" stroke="#c6cffa" strokeWidth="3" strokeLinecap="round" /></>,
 ];
 const drawn = (pictures) => function Steps({ part, line }) {
   return (
