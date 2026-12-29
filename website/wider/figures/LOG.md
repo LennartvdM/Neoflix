@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 107 · The ring where its number is (2026-12-29)
+
+Six more pages read whole in the owner's window.
+
+- **From a recording to a study** (other-uses): the ring of 93 percent stood at the first of five steps, and its number is in the fourth. *Better*, in the manner of round 103 (`together.jsx`, `Study`): the same baby on
+  three recordings, a thought about the vocal cords, ultrasound, the ring round shut cords, and a recording once more. The caption in the ring is gone: the step beside it says it, median and eight babies included.
+
 ### 106 · Everybody beside their own words (2026-12-29)
 
 Three more pages read whole in the owner's window.

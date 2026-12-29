@@ -1,6 +1,5 @@
 /** counts.jsx — small counts beside a text that says them: a mark for each, and never more certain than the text. */
 import React from 'react';
-import { Child } from './child';
 
 const Marks = ({ kinds, columns = 13, name }) => {
   let n = 0;
@@ -48,18 +47,6 @@ export const Attempt = () => (
     <text x="166" y="130" textAnchor="middle"><tspan>30</tspan> sec.</text><text x="166" y="150" textAnchor="middle">guideline</text>
   </svg>
 );
-/** One of the eight, and round it how much of the time the cords were shut. */
-export const Cords = () => (
-  <svg viewBox="0 0 220 236" role="img" aria-label="In the eight babies who weren’t breathing, the vocal cords were closed for a median of 93 percent of the time during ventilation.">
-    <g transform="translate(110 74)">
-      <circle r="64" fill="none" stroke="#dfe6f4" strokeWidth="11" /><path d="M0 -64 A64 64 0 1 1 -27.25 -57.91" fill="none" stroke="#1f9298" strokeWidth="11" />
-      <circle r="50" fill="#eef2fb" /><Child x={3} y={2} k={1.24} />
-    </g>
-    <text x="110" y="172" textAnchor="middle"><tspan>93%</tspan> of the time closed</text>
-    <text x="110" y="192" textAnchor="middle" className="s">vocal cords, during ventilation</text><text x="110" y="212" textAnchor="middle" className="s">(median of eight babies)</text>
-  </svg>
-);
-
 /** Of the programmes that use it and of those that don't: which have it somewhere else in the hospital. A square is a programme, as in What holds other units back. */
 const Squares = ({ y, many, have, says }) => (
   <g transform={`translate(4 ${y})`}>

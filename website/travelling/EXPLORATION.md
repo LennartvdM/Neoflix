@@ -591,6 +591,16 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 413. A section without a thread gets what is most like it (2026-12-29)
+
+Looking at the new drawings of "From a recording to a study" (illustration: a scene for each of the five steps) the column beside them said **Melbourne: Under stress you see little more than your own task**. The piece is
+about a study in Leiden. Fifteen of the hundred and one sections lie on no thread, and those got the threads of their page: Melbourne, because of the coaching further up. **Now** such a section gets the places that
+say the most like it, wherever they are, up to four, and none that is much less like it than the first; only where nothing is, its page's threads as before. "How much sedation is needed" leads to what
+Leiden learned about comfort from Vienna, "Three more questions, and why" to what somebody got out of it, "Doing both" to where it made little difference.
+
+- Tried first: a hospital only where the section names it, and the subjects in the order of their likeness. That kept the wrong place away and brought nothing better: a subject may fit while the stop it offers doesn't.
+  So the places are chosen, and the thread is only the heading over them. Words alone are a coarse measure (below 0.09 it is noise); a thread given by hand still goes before it.
+
 ### 412. Without the film the column stays (2026-12-29)
 
 The wider site's session followed that check frame by frame and found the cause: it keeps the film from loading, and when the film gave up the column went with it, so the text beside it went from 865 to 1185 px wide
