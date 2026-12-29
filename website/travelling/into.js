@@ -94,8 +94,10 @@ export function assembles(root, { film = true } = {}) {
   if (root.matches('.phone') && root.querySelector('.trv-pg__scroll').scrollTop > 24) root.classList.add('tucks'); // (opened at a part, on a phone: the paper goes over the film. Page.jsx says so as well, but only after this)
   const { ground, text, column, frames } = parts(root);
   ground.forEach((it) => comes(it, INTO.ground));
-  text.forEach((it) => comes(it, INTO.text, INTO.text.each * Math.min(it[3], INTO.text.most)));
-  column.forEach((it) => comes(it, INTO.column, INTO.column.each * it[3]));
+  // (All of a row as far as its first: what lies lower had less far to go, and came to lie over the end of what is above it.)
+  const asFar = ([el, by, part, n], _, row) => [el, Math.max(by, row[0][1]), part, n];
+  text.map(asFar).forEach((it) => comes(it, INTO.text, INTO.text.each * Math.min(it[3], INTO.text.most)));
+  column.map(asFar).forEach((it) => comes(it, INTO.column, INTO.column.each * it[3]));
   frames.forEach((it) => comes(it, INTO.frames));
   root.querySelectorAll('.trv-pg__said, .trv-pg__crumb > .trv-pg__film, .trv-col, .trv-col *').forEach((el) => el.getAnimations().forEach((own) => own.animationName && own.cancel())); // (they come up by themselves as well, when one walks on: page.css)
   let live = true;
