@@ -12,6 +12,8 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 - Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). All seven have been read from top to bottom once (round 28). What is left: the walks themselves at a reader's pace, and the first screen of each page.
 - `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
 
+- Seen on 2026-12-29, not done yet: *What there is to decide* (to-decide, `desk.jsx`) has everything on one desk over seven rows that no longer line up with it, as *Who you need* had (round 106).
+
 ## For the owner
 
 ## Together
@@ -55,6 +57,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 108 · Two ways, beside each other (2026-12-29)
+
+Nine more pages looked at whole in the owner's window (the scrollytells aside, which these photographs leave out); with these, all of them have been. *We already debrief* was the weakest.
+
+- **What you get from each** (`tables.jsx`, `Ways`): a comparison whose two sides stood under each other at 836, five times over, without the two pictures. Now they stay beside each other down to a phone, each under
+  its picture, and what it is about goes over the two. *Better, and shorter.* It says it is a table by its roles, because a row laid out as a grid may no longer be one to a screen reader.
+- **Doing both**: four steps beside one drawing, as in rounds 103 and 107, and done the same way (`together.jsx`, `Both`): three who talk, a question, the few with the chair, and everybody. `memory` is gone.
+- For whoever adds a figure: its name becomes a class (`nfg-<name>`), so one that is already a class in figures.css puts the whole figure in that layout (`both` did).
+
 ### 107 · The ring where its number is (2026-12-29)
 
 Six more pages read whole in the owner's window.
@@ -66,8 +77,8 @@ Six more pages read whole in the owner's window.
 
 Three more pages read whole in the owner's window.
 
-- **Who you need** (`crew.jsx`): five on one floor over five columns, but at 836 those columns are rows, and the five stood on top of all of them. In a section of up to 760 everybody stands beside their own words
-  now, as on a phone they stood over them. The one floor stays where there is room for it.
+- **Who you need** (`crew.jsx`): five on one floor over five columns, but at 836 those columns are rows, and the five stood on top of all of them. Everybody stands beside their own words
+  now, as on a phone they stood over them. At first the floor stayed in a wide window, but the words are rows there too (the wider site's session saw it), so it is gone.
 - **Side by side** (`compare.jsx`): three of the seven rows had no mark, so the eye skipped them: what they record, parents, and what they find difficult. Now all have one, except where nothing is told or measured.
   A waiver is a balloon that isn't there.
 

@@ -106,7 +106,7 @@ export const WHERE = {
     'Even with a stopwatch': { ...beside('stopwatch'), holds: ['In 44 the recording showed a longer time than the form'] },
     'What people remember afterwards': { ...beside('narrow'), holds: ['they sometimes see little more than their own task'] },
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
-    'Doing both': beside('memory'),
+    'Doing both': { figure: 'doing-both', how: 'instead', whole: true, high: 760, holds: ['Debrief as you always do', 'Ask whether the recording can be used', 'Look at it together', 'Bring it to a session'] },
     'On your own ward': { figure: 'guess', how: 'before', foot: false, high: 230 },
   },
   'being-recorded': { 'What you could ask first': beside('ask-first'), 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },

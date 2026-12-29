@@ -32,10 +32,19 @@ const STUDY = {
   'There’s an answer': <g transform="translate(60 39)"><circle r="33" fill="none" stroke="#dfe6f4" strokeWidth="7" /><circle r="33" fill="none" stroke={TEAL} strokeWidth="7" pathLength="100" strokeDasharray="93 100" transform="rotate(-90)" /><Shut x={0} y={0} /></g>,
   'And you can look again': <><rect x="14" y="14" width="68" height="48" rx="6" fill="#fff" stroke={LINE} strokeWidth="1.8" /><Child x={49} y={42} k={0.7} /><Stroke d="M112 38 a12 12 0 1 1 -4.4 -9.4 M108.4 20.6 v8 h-8" w={3} c={BLUE} /></>,
 };
+const Balloon = ({ x, y, c = BLUE, children }) => <g transform={`translate(${x} ${y})`}><path d="M-13 -10 h26 q5 0 5 5 v10 q0 5 -5 5 h-9 l-6 6 v-6 h-11 q-5 0 -5 -5 v-10 q0 -5 5 -5 z" fill="#fff" stroke={c} strokeWidth="1.8" strokeLinejoin="round" />{children}</g>;
+/** Doing both (We already debrief): straight after, without a recording; whether it can be used; the few who were there and the chair; and everybody. */
+const BOTH = {
+  'Debrief as you always do': <><Balloon x={42} y={15}><Stroke d="M-9 -3 h18 M-9 3 h10" w={2.4} c="#a9b8f6" /></Balloon><Balloon x={84} y={18} c={TEAL}><Stroke d="M-9 -3 h18 M-9 3 h13" w={2.4} c="#9fd6da" /></Balloon><Head x={24} y={53} k={0.7} as="doctor" look={0.7} /><Head x={61} y={57} k={0.7} as="nurse" look={0.1} /><Head x={98} y={53} k={0.7} as="other" look={-0.7} /></>,
+  'Ask whether the recording can be used': <><rect x="8" y="10" width="58" height="42" rx="5" fill="#fff" stroke={LINE} strokeWidth="1.8" /><Child x={39} y={34} k={0.6} /><Head x={92} y={54} k={0.8} as="nurse" look={-0.8} /><Balloon x={86} y={17} c={TEAL}><path d="M-3.4 -3 q0.6 -3.4 3.8 -3.4 q3.4 0 3.4 2.9 q0 1.9 -3.3 3.3" fill="none" stroke="#1c1c6e" strokeWidth="2" strokeLinecap="round" /><circle cx="0.5" cy="4.6" r="1.3" fill="#1c1c6e" /></Balloon></>,
+  'Look at it together': <><g className="nfg-film"><Screen x={60} y={25} k={0.5} /></g>{[['doctor', 34], ['nurse', 60], ['guide', 86]].map(([as, x]) => <Back key={as} x={x} y={60} as={as} />)}</>,
+  'Bring it to a session': <><g className="nfg-film"><Screen x={60} y={19} k={0.4} /></g>{[['other', 27], ['doctor', 49], ['nurse', 71], ['other', 93]].map(([as, x]) => <Head key={x} x={x} y={46} k={0.38} as={as} turned />)}{[['nurse', 16], ['doctor', 38], ['guide', 60], ['nurse', 82], ['doctor', 104]].map(([as, x]) => <Back key={x} x={x} y={62} k={0.44} as={as} />)}</>,
+};
 const Steps = ({ part, line, scenes }) => (
   <ol className="nfg-card nfg-by-step">
     {part.steps.map((step, n) => <li key={step.title}><svg viewBox="0 0 120 78" aria-hidden="true">{scenes[step.title]}</svg><div><b><i aria-hidden="true">{n + 1}</i>{step.title}</b><p>{line(step.text)}</p></div></li>)}
   </ol>
 );
 export const Together = (props) => <Steps {...props} scenes={STEPS} />;
+export const Both = (props) => <Steps {...props} scenes={BOTH} />;
 export const Study = (props) => <Steps {...props} scenes={STUDY} />;
