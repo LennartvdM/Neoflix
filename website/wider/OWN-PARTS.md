@@ -10,6 +10,8 @@ First the census, then the log. `node scripts/own-parts.mjs --list` counts it ag
 - **The addresses of the four units** stand on our own page now, exactly as on the old one, and it says that nobody has checked them. Question 13 in `QUESTIONS.md` asks.
 - Still open from `OLD-TOOLBOX.md`: the PowerPoint, joining the network, the legal lines of the sample protocol. Until then nothing here depends on them.
 
+- **The Word files** can be changed by anybody who takes one, the agreement and the proposal included. Assumed meanwhile that this is all right: they are meant to be adapted, and the last line says where they came from.
+
 ## The census (2026-12-29)
 
 At the start: 97 sources under parts, 18 of the 109 parts on nothing else, and 7 links in the words of the pages themselves. For each: what somebody goes there for.
@@ -20,21 +22,21 @@ At the start: 97 sources under parts, 18 of the 109 parts on nothing else, and 7
 |---|---|---|
 | How the four compare: four names, and "on its page" | To read how one unit does it, and whom to write to. **The most missed:** some 25 parts have these pages as their source as well | Own part: a sheet for each unit (round 1) |
 | What else can you use it for: "The study" (`/publications/driving-research`) | To read the paper | Stays: it's the paper itself |
-| The proposal's note: "The toolbox has a longer example" | A protocol to adapt | Own part, see below |
+| The proposal's note: "The toolbox has a longer example" | A protocol to adapt | Gone: the proposal is a Word file now, and says what it was after (round 4) |
 
 ### What is worth having, and isn't here yet
 
 | Old page | What somebody does with it | Here now | To do |
 |---|---|---|---|
-| 2.3 sample protocol | Takes the text and changes it for the own hospital | The proposal and the agreement, on paper only: "the text is there to be adapted", but it can't be | A file to write in |
-| 2.2 and its PowerPoint | Tells the team about it | How to go about it, but nothing to send or read out | A message to the team, one sheet. The PowerPoint is the owner's |
+| 2.3 sample protocol | Takes the text and changes it for the own hospital | The proposal and the agreement, on paper only: "the text is there to be adapted", but it couldn't be | Done, round 4 |
+| 2.2 and its PowerPoint | Tells the team about it | How to go about it, but nothing to send or read out | Done, round 3. The PowerPoint is the owner's |
 | 13 the four kinds of point | Writes down what came out and who does what | Described, in steps | A sheet to fill in, with "when we look again" |
 | 9.2 simple video editing | Wants to cut or blur a recording. The film sends people there as well | One line | A small part of its own |
 | 5.2 case selection | Chooses which recording to show | Half: how long, and what about | A few lines, if the papers have them |
 | 14 education | Holds a session with trainees only | A row in a table | Look at what Melbourne does, in Weimar |
 | 16 introducing something new | Uses it for a new device or protocol | A row in a table | Probably enough |
 
-### The sources
+### The sources (done in round 2; this is how it was judged)
 
 What a source is for: to check who says it. A reader who follows "Toolbox: making it safe" finds a page of advice that doesn't say either. So each becomes what it is.
 
@@ -54,6 +56,30 @@ blurring) belong to the story's session: asked in the log.
 ## Log
 
 Newest first.
+
+### 4 · Word files, to write in
+
+**Expected:** "The text is there to be adapted", the proposal says, and it could only be printed. In the old toolbox one could at least copy it. **Made:** seven sheets as a Word file (`WORD` in
+`content/own-sheets.js`, `scripts/build-sheets-word.mjs`), made at each build from the same text, so they can't drift: room beside everything that has to be filled in, a mark on what stands between
+brackets, boxes to tick for the chair. **Looked at** in LibreOffice, not in Word itself. **Kept.** The link stands on `/sheets/<id>`; the button beside "Print this" on the page is the story's session's (asked).
+
+- The proposal's note no longer sends people to the old site for a longer example. It says where it comes from, and why consent is left open.
+
+### 3 · Telling the team
+
+**Expected:** that somebody who has read "Tell everybody" wants to send something the same day. The old toolbox has a PowerPoint for this, and advice about transparency. **Made:** a sheet, "What you can tell the team"
+(`content/own-sheets.js`): a message to send round, two sentences for the handover, and four questions to have an answer to first. On "Is your team all right with it?", and linked from the steps. The words are ours and it says so;
+what the team should know beforehand is Leiden's guideline (paper 4, figure 2). The PowerPoint stays the owner's.
+
+### 2 · The sources
+
+**Expected:** that much of "Toolbox x" is the guideline or paper 3 told again. **Found:** more than half. Each line was laid beside the papers, among them figure 2 of the guideline, which is a picture and so not in the readings. From 104
+sources that lead to the old site to 48, and from 13 parts that rest on nothing else to 4: the clips, the camera settings, what to agree on before parents watch, and the 58 sessions. Those have no other source, and say whose advice or count it is.
+
+- **New ground:** the rules on privacy for what a family will want to know (GDPR, article 13, looked up), and the white paper by Hollnagel and others for the two ways of looking. It says that the two go together, which the old
+  toolbox leaves out, so the note does say it.
+- **The name:** what still leads to the old site is now called "Advice in the old toolbox", so that nobody takes it for a study.
+- **Lesson:** a source per part hides which line it is for. "Step by step" quoted an American survey without naming it (Hill 2026, added).
 
 ### 1 · How each of the four does it
 

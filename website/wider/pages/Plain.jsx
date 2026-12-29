@@ -9,6 +9,7 @@ import { SOURCES } from '../../travelling/places';
 import { Crumb, On, Prose, Way } from '../Around';
 import { GROUPS, LINKS, NAMES, PLACES, WELCOME, bare, paragraphs } from '../content/places';
 import { NOTES } from '../content/notes';
+import { WORD } from '../content/own-sheets';
 import { SHEETS } from '../content/sheets';
 
 function Source({ name }) {
@@ -79,6 +80,7 @@ export function Sheet({ id }) {
       <article className="wd-sheet">
         <h1>{title}</h1>
         <p>{use}</p>
+        {WORD.includes(id) ? <p className="wd-small wd-noprint"><a href={assetUrl(`/sheets/${id}.docx`)} download>As a Word file</a>, to write in and to change.</p> : null}
         {parts.map((part) => (
           <section key={part.name}>
             <h2>{part.name}</h2>

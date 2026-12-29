@@ -3,9 +3,9 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "predev": "npm run build:docs && npm run build:publications-zip",
+    "predev": "npm run build:docs && npm run build:publications-zip && node scripts/build-sheets-word.mjs",
     "dev": "vite",
-    "prebuild": "npm run build:docs && npm run build:publications-zip",
+    "prebuild": "npm run build:docs && npm run build:publications-zip && node scripts/build-sheets-word.mjs",
     "build": "vite build",
     "postbuild": "node scripts/build-route-html.mjs",
     "preview": "vite preview",

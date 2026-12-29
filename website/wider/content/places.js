@@ -177,7 +177,7 @@ Nearly everybody who filled in the questionnaire felt safe enough to speak. When
 How staff are asked differs, from three times in Leiden to being informed in one of the hospitals in Philadelphia. There’s [an agreement](/sheets/agreement) to put on paper what recordings won’t be used for, and [a separate page](/questions/being-recorded) for colleagues who have been asked themselves.`,
     open: 'Whether people feel free to say no, and how this goes in a neonatal unit that has never been recorded.',
     from: ['Paper 2', 'Paper 4', 'Leiden', 'Philadelphia'],
-    sheets: ['agreement'],
+    sheets: ['team', 'agreement'],
   },
   'the-familys-say': {
     title: 'Is the family all right with it?',
