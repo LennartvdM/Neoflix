@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 115 · The walks of the others (2026-12-30)
+
+The other 58 stops looked at as well, at 836: the six walks of the wider site's session, and both of *Who is in the room?*. With the 34 of round 114 that is every stop of every walk with a stage; *What does a session look
+like?* goes by itself and isn't among them.
+
+- **For a head of department** (`decides.jsx`): *What only you can promise* and *And then you look again* had the same picture. The second is about a day, so it has a calendar now (`Calendar`, `stage.jsx`). Since today the
+  drawings in the walks of the wider site's session may be changed here; when words have to change with them, tell that session.
+- **What people said afterwards**, the last stop (`forms.jsx`): the floor ended in a line right over the heading. A walk only sees a floor that stands right under the card; there it is now, and runs on under the words.
+
 ### 114 · Nobody behind the words (2026-12-29)
 
 All 34 stops of six walks looked at in the real layout, at 836.
