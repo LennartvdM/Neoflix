@@ -9,7 +9,6 @@ addresses, and each has a line that leads on (`content/from-toolbox.js`).
 | What | Where it could go | What it needs |
 |---|---|---|
 | The PowerPoint for introducing it to a team | How do we start? | The owner: it compares care to Formula 1. And a way to offer a file |
-| The four units' own pages, with their contacts | They stay: they are the units' own words | Nothing |
 | "Join the Neoflix network" (18.1) | Can two units watch together? | The owner: what does joining mean, and who answers? The page never says |
 | "Share your experience" (4.1) | Nowhere | It promises a forum that doesn't exist, and has a note to the makers in it |
 | The sample protocol (2.3), in full | The proposal under "How do we start?" is a shorter version | Its legal lines follow Dutch rules. Somebody from legal should read them before they go into a new version |
@@ -35,14 +34,13 @@ don't do as the page says; and pages that were only a heading.
 | Is your team all right with it? | 2.2 gaining team buy in; 3.1 safe; 5 preparation and consent; 5.1 obtain consent; 5.3 privacy considerations |
 | How long do you keep it? | 3.2 simple; 9 after the intervention; 9.1 file transfer and backup; 9.2 simple video editing; 9.3 metadata and archiving |
 | What changed because of it? | 12 improving care through the neoflix approach; 13.1 the neoflix approach; 13.1 protocol or equipment adjustment; 13.3 learning from variety or best practices; 13.4 development of training programs or educational material |
-| How the four compare | 4 learning from success stories |
+| How the four compare | 4 learning from success stories; the pages of Leiden, Vienna, Philadelphia and Melbourne, whole, each as a sheet with its address (`content/units.js`, 2026-12-29; their pictures and drawings are not taken over) |
 | How do we start? | Quick start; 1 preproduction; 2 planning your initiative; 2.1 pioneer team; 2.3 tips and tricks; 3 safe simple and small; 4.1 share your experience |
 | How do you keep it going? | 17 continuous improvement |
 | What else can you use it for? | 1.2 use cases; 13.2 input for research; 14 education and training; 15 recordings for research; 16 tool for implementing new practices |
 | Can two units watch together? | 18 expanding your video program; 18.1 revolutionize reflection in medical care join the network |
 | Outside neonatology | 1.3 history of videorecording in healthcare |
 | The contents | Welcome; Who is this for; Neoflix; How it works; the headings of the three levels, and of Record, Reflect and Refine; FAQs (its answers are on the pages they belong to) |
-| None: they stay as they are | The pages of Leiden, Vienna, Philadelphia and Melbourne |
 
 New here, and in no old page: being recorded yourself, for a head of department, is the family all right with it, can the family see it, what it
 takes, and what a session looks like (from the papers and the film).

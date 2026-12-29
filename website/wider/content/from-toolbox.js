@@ -2,7 +2,7 @@
  * from-toolbox.js — for every page of the published toolbox: where its question is answered now. The old page stays as it is, at its own
  * address (docs-content/ is a mirror); it only gets a line that leads here. smoke-check.mjs fails when a page is missing.
  *
- * `null`: nothing here takes its place, and the page says nothing about it: the units' own pages, which are sources.
+ * `null`: nothing here takes its place, and the page says nothing about it. (The units' own pages were that until each had its sheet, units.js.)
  * '' is the contents: a page that was itself a heading, or an introduction.
  */
 const F = 'level-1-fundamentals/';
@@ -26,5 +26,5 @@ export const NOW = {
   ...of('kept-for', [`${F}3.-safe-simple-and-small/3.2-simple`, `${A}9.-after-the-intervention`, ...['9.1-file-transfer-and-backup', '9.2-simple-video-editing', '9.3-metadata-and-archiving'].map((p) => `${A}9.-after-the-intervention/${p}`)]),
   ...of('what-changed', [`${A}12.-improving-care-through-the-neoflix-approach`, `${A}13.1-the-neoflix-approach`, ...['13.1-protocol-or-equipment-adjustment', '13.3-learning-from-variety-or-best-practices', '13.4-development-of-training-programs-or-educational-material'].map((p) => `${A}13.1-the-neoflix-approach/${p}`)]),
   ...of('two-units', ['level-3-growth/18.-expanding-your-video-program', 'level-3-growth/18.-expanding-your-video-program/18.1-revolutionize-reflection-in-medical-care-join-the-network']),
-  ...of(null, ['nicu-in-philadelphia-pennsylvania-usa', 'nicu-in-vienna-austria', 'nicu-in-melbourne-australia', 'nicu-in-leiden-the-netherlands'].map((p) => `${F}4.-learning-from-success-stories/${p}`)),
+  ...of('like-ours', ['nicu-in-philadelphia-pennsylvania-usa', 'nicu-in-vienna-austria', 'nicu-in-melbourne-australia', 'nicu-in-leiden-the-netherlands'].map((p) => `${F}4.-learning-from-success-stories/${p}`)),
 };
