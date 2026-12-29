@@ -55,6 +55,17 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 101 · When once wasn't enough (2026-12-29)
+
+Four new parts of the own-parts session.
+
+- **When once wasn't enough** (`twice.jsx`): expected that four points that came back are remembered sooner if one sees what was tried. *Kept, in place of the table*, as a real table with every word as it was: twelve small
+  pictures, first, next, and then. The bag that is too small for the light, and the larger one, say it without a word.
+- **Cutting and blurring**: a picture at the head of each row: which part of a strip stays, a cut, words in the picture, a blurred face, a covered name and a voice, a computer of the hospital. *Kept.* Of a long table one can see
+  now which row one needs.
+- **Which recording to show** and **Introducing something new**: a scene each. The first *Which* had an arm across the face; in our cast hands float.
+- On a phone both tables are a row at a time, with the picture beside the words or above them.
+
 ### 100 · On your own ward (2026-12-29)
 
 Expected: that the parts about the reader's own ward need a picture most, since there somebody has to see themselves doing it, and that they were the ones without. *Kept, all five* (`own.jsx`).

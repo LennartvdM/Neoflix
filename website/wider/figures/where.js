@@ -56,6 +56,8 @@ export const WHERE = {
     'How long, where, and for whom': { figure: 'how-long', how: 'instead', words: 'All of it in a table, with where it’s kept and who can open it', high: 2800, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
   },
   'the-first-look': {
+    'Which recording to show': beside('which'),
+    'Cutting and blurring': { figure: 'edits', how: 'instead', whole: true, high: 900, holds: ['Write down the times, and go straight to them while you show it.', 'the blur has to follow whoever moves', 'cover what can be read'] },
     'From the recording to the session': { figure: 'first-look', how: 'instead', words: 'The five steps in short', high: 2800, holds: ['About fifteen minutes altogether, for a session of half an hour.'] },
     'Ruben looks back': talk(520),
     'Three more questions, and why': { figure: 'asks', how: 'instead', whole: true, high: 260 },
@@ -81,6 +83,7 @@ export const WHERE = {
     'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
   },
   'other-uses': {
+    'Introducing something new': beside('newcomer'),
     'For teaching': { figure: 'teach', how: 'instead', whole: true, high: 330 },
     'From a recording to a study': { ...beside('cords'), holds: ['In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation.'] },
     'Something they hadn’t known': { ...beside('attempt'), holds: ['An attempt took 65 seconds on average, while the guideline there says 30.'] },
@@ -108,7 +111,8 @@ export const WHERE = {
   },
   'being-recorded': { 'What you could ask first': beside('ask-first'), 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
     'What Leiden got out of it': { figure: 'got', how: 'instead', whole: true, high: 480, holds: ['They saw things they did without realising.', 'They noticed how they acted towards each other.', 'They found out how long something had really taken.', 'They heard why a nurse, or a doctor, does it the way they do.'] } },
-  'what-changed': { 'On your own ward': { ...beside('three'), holds: ['write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again'] },
+  'what-changed': { 'When once wasn’t enough': { figure: 'twice', how: 'instead', whole: true, high: 860, holds: ['Told them again, in the newsletter', 'Ordered larger bags, and made a short film with one', 'Gave it more attention in the training', 'Made a time-out, with a checklist'] },
+    'On your own ward': { ...beside('three'), holds: ['write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again'] },
     'How much sedation is needed': { ...beside('speaks'), holds: ['the nurse knows the baby best'] },
     'How a point is followed up': { figure: 'rounds', how: 'after', high: 460, holds: ['Leiden reviewed one kind of procedure a month and three in turn, so each came round after three months.', 'the gloves were still by the sink', 'So it was said once more, this time in the newsletter.', 'after nine months that was 120 points'] } },
   'two-units': {
