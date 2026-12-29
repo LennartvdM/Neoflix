@@ -23,7 +23,7 @@ function Piece({ k, at: n, lit, off, no }) {
   const cut = n === 3 && end && lit === 'cut';
   const shown = middle || (n === 3) || (n === 4 && !end);
   return (
-    <g data-is={n === 3 ? (end ? 'cut' : 'fifteen') : undefined} className={`nfg-piece${n === 3 && lit === 'fifteen' && !end ? ' lit' : ''}`} style={{ transform: `translate(${x}px, ${y + (cut ? 74 : 0)}px) rotate(${cut ? (k ? 16 : -16) : 0}deg) scale(${size})`, opacity: shown ? (cut ? 0.25 : 1) : 0 }}>
+    <g data-is={n === 3 ? (end ? 'cut' : 'fifteen') : undefined} className={`nfg-piece${n === 3 && lit === 'fifteen' && !end ? ' lit' : ''}${n === 0 ? ' watched' : ''}`} style={{ transform: `translate(${x}px, ${y + (cut ? 74 : 0)}px) rotate(${cut ? (k ? 16 : -16) : 0}deg) scale(${size})`, opacity: shown ? (cut ? 0.25 : 1) : 0 }}>
       <rect x="-76" y="-44" width="152" height="88" rx="8" className={`frame${no ? ' no' : ''}`} />
       <g className={`on-it${off || no ? ' off' : ''}`}><Recorded /></g>
     </g>

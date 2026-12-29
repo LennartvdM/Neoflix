@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 89 · Recordings were in full colour whenever the mouse was on the page (2026-12-29)
+
+- The owner asked for footage to be muted unless it's the focus. It is washed until pointed at, by rule; but `article:hover`, meant for a unit's card, also matched the page itself, which is an `<article>`. So with a
+  mouse anywhere on the text everything was in full colour. Fixed (`article:not([class*='trv-pg'])`). My photographs had missed it, because in most of them the mouse was nowhere. **Photograph with
+  the mouse on the text as well.**
+- `.watched` round a recording: here it is the focus, so it keeps its colour. Used where people are watching it (the parents, the first look, *The recording* in the half hour) and for the bend in the catheter.
+
 ### 88 · The first look and the day, close by; and nothing blurred behind the words (2026-12-29)
 
 Expected: that all of mine can look alike now. *Kept.*
