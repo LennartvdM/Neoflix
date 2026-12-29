@@ -31,6 +31,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 133 · The first sentence on the contents
+
+The story's newest merged: the contents leads on to the first page. Read the contents from top to bottom: under every title stands the first sentence of its answer. Under "What does it take?" that was "Mostly time." and nothing else; now it says
+how much. The others say enough by themselves.
+
+- **Lesson:** a first sentence is read twice, and the first time without the second one.
+
 ### 132 · The real clips, cut
 
 The footage session's first pass merged (`travelling/film/REAL-FOOTAGE.md`). On "What do you record?" the three clips are shorter and light enough to play everywhere, the third one in the overview too. Its caption said "on another occasion": **mine, and wrong.**
