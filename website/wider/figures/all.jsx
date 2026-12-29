@@ -12,6 +12,7 @@ import { Teach } from './teach';
 import { Got } from './got';
 import { Stayed } from './stayed';
 import { Guess } from './guess';
+import { Sum } from './sum';
 import { Rounds } from './rounds';
 import { Along } from './along';
 import { SCENES } from './aside';
@@ -111,6 +112,7 @@ export default {
   'ran-into': RanInto,
   road: Road,
   guess: Guess,
+  sum: Sum,
   rounds: Rounds,
   recorded: Recorded,
   settings: Settings,
