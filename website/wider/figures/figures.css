@@ -66,7 +66,7 @@
 .nfg-survey dd span { display: flex; gap: 4px; }
 .nfg-survey dd i { width: 20px; height: 20px; border-radius: 5px; background: var(--none); }
 .nfg-survey dd .yes { background: var(--nurse); }
-.nfg-survey text.quiet { font-size: 14px; fill: var(--soft); }
+.nfg-survey text.quiet { font-size: 15px; fill: var(--soft); }
 
 /* One moment, seen by each. */
 .nfg-views ul { display: grid; gap: 14px; }
@@ -103,7 +103,7 @@
 .nfg-nine > div span > span { display: flex; gap: 0; }
 .nfg-nine svg { width: 60px; height: auto; } .nfg-nine > .key { margin: 22px 0 0; font-size: 14px; color: var(--soft); }
 .nfg-nine small { display: block; margin-top: 5px; font-size: 14px; line-height: 1.4; }
-.nfg-discomfort text { font: 600 14px var(--text); fill: var(--brand); } .nfg-discomfort .s { font-weight: 400; fill: var(--soft); }
+.nfg-discomfort text { font: 400 16.5px var(--text); fill: var(--soft); } .nfg-discomfort .n { font-weight: 600; fill: var(--brand); }
 
 /* Small counts beside a text. */
 .nfg-count { width: 100%; max-width: 206px; margin: 0 auto; }
@@ -198,7 +198,7 @@
 .nfg-beside > .nfg { align-self: start; position: sticky; top: 70px; margin-top: 34px; }
 .nfg-beside > .nfg > svg { width: 100%; max-width: 250px; margin: 0 auto; }
 .nfg-beside.left > .nfg { order: -1; }
-@container part (max-width: 900px) { .nfg-beside > .nfg svg text { font-size: 16.5px; } .nfg-beside > .nfg svg tspan { font-size: 24px; } .nfg-beside > .nfg-discomfort svg text { font-size: 15px; } }
+@container part (max-width: 900px) { .nfg-beside > .nfg svg text { font-size: 16.5px; } .nfg-beside > .nfg svg tspan { font-size: 24px; } }
 
 /* What was said, by who said it. */
 .nfg-talk { max-width: var(--measure); }
@@ -562,6 +562,8 @@
 @container (max-width: 640px) { :is(.nfg-family-asked, .nfg-first-look, .nfg-on-the-day) .nfg-room { overflow: hidden; border-radius: 16px; } }
 .nfg-rings circle { fill: #f4f7fe; stroke: #c9d5ec; stroke-width: 1.6; } .nfg-rings circle:nth-of-type(2) { fill: #e9f0fd; } .nfg-rings circle:nth-of-type(3) { fill: #dae5fb; }
 .nfg-rings text { font: 500 14px var(--text); fill: var(--soft); }
+/* (On a phone a drawing of 560 is some 330 wide: what is written in it has to be larger to be read.) */
+@container (max-width: 480px) { .nfg-walk .nfg-room .many, .nfg-walk .nfg-stage .nfg-you { font-size: 18px; } .nfg-walk .nfg-forms .many { font-size: 16.5px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-walk .nfg-room .many { font-size: 21px; } }
 @container (max-width: 640px) { .nfg-rings text, .nfg-family-asked .nfg-room .small { font-size: 18px; } .nfg-family-asked .nfg-room .title { font-size: 25px; } }
 /* (Where the window is higher there is more white in it.) */
 @media (min-height: 800px) { .nfg-along__piece { padding-top: 34px; } .nfg-along__piece h3 { margin-bottom: 12px; } .nfg-along__piece dl { gap: 12px; margin-block: 16px 24px; } .nfg-along__piece dl > div { padding: 11px 18px 12px; } }
@@ -609,7 +611,7 @@
 .nfg-set-so text { font: 500 12px var(--text); fill: var(--soft); }
 .nfg-set-so .glass { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .less { fill: #fff; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .edge { fill: none; stroke: #8b9ac2; stroke-width: 1.8; }
 .nfg-set-so .corners { fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; } .nfg-set-so .lock { fill: var(--brand); } .nfg-set-so .shackle { fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; }
-@container (max-width: 640px) { .nfg .nfg-set-so { grid-template-columns: minmax(0, 1fr); gap: 26px; } .nfg-set-so li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; } .nfg-set-so p { margin-top: 0; } }
+@container (max-width: 640px) { .nfg .nfg-set-so { grid-template-columns: minmax(0, 1fr); gap: 26px; } .nfg-set-so li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; } .nfg-set-so p { margin-top: 0; } .nfg-set-so text { font-size: 17.5px; } }
 
 /* A first session this week (thisweek.jsx): in focus is what has to be there. */
 .nfg-week { border-radius: 16px; background: #fff; overflow: clip; } .nfg-week > svg { display: block; width: 100%; height: auto; position: sticky; top: -6px; z-index: 1; background: #fff; } .nfg-week .ground { fill: #eef3fc; }
