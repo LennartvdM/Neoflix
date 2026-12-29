@@ -64,3 +64,22 @@ export const Cases = () => (
     <Person x={46} y={FLOOR} k={1.4} as="guide" look={0.8} hands={[[-22.4, -18.7]]} /><Hand x={82} y={116} as="guide" r={8} />
   </Scene>
 );
+/** Who sees it first: out of several recordings, one. */
+export const Which = () => (
+  <Scene>
+    <Shade x={112} w={62} />
+    {[[30, 40], [104, 26], [178, 40], [48, 100], [176, 100]].map(([x, y], n) => <g key={x + y} transform={`translate(${x} ${y})`} opacity={n === 1 ? 1 : 0.62}><rect x="-27" y="-19" width="54" height="38" rx="6" fill={n === 1 ? '#dbe3ff' : '#fff'} stroke={n === 1 ? BLUE : LINE} strokeWidth={n === 1 ? 2.6 : 1.8} /><path d="M-6 -9 L10 0 L-6 9 Z" fill={n === 1 ? BLUE : '#c3cfe8'} /></g>)}
+    <Person x={112} y={FLOOR} k={1.4} as="guide" look={0.05} hands={[[-22.4, -18.7]]} /><Hand x={122} y={52} as="guide" r={8} />
+  </Scene>
+);
+/** What else can you use it for: a new device, with its ribbon still on, and a manual that nobody has got through. */
+export const Newcomer = () => (
+  <Scene>
+    <Shade x={48} /><Shade x={134} w={30} /><Shade x={192} w={26} />
+    <Person x={46} y={FLOOR} k={1.32} as="nurse" look={0.8} />
+    <Stroke d="M134 140 V190 M116 196 H152" w={6} /><rect x="96" y="44" width="76" height="98" rx="9" fill="#fff" stroke={LINE} strokeWidth="2" /><rect x="105" y="54" width="58" height="36" rx="4" fill="#26325c" /><Stroke d="M110 78 h7 q3 -16 7 -16 h5 q4 0 6 16 h6 q3 -16 7 -16 h4 q3 0 5 14" w={2.4} c="#9fdde3" />
+    {[114, 134, 154].map((x) => <circle key={x} cx={x} cy="103" r="5" fill="#e4ebfb" stroke={LINE} strokeWidth="1.6" />)}
+    <path d="M96 118 H172 V127 H96 Z" fill="#a9b8f6" /><g transform="translate(134 122)" fill="#c9d3fb" stroke={BLUE} strokeWidth="1.8" strokeLinejoin="round"><path d="M0 0 C-8 -16 -26 -14 -22 -2 C-20 6 -8 6 0 0 Z" /><path d="M0 0 C8 -16 26 -14 22 -2 C20 6 8 6 0 0 Z" /><circle r="4.6" /></g>
+    <g transform="translate(194 178)"><rect x="-20" y="-6" width="40" height="28" rx="3" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M-20 0 h40 M-20 6 h40 M-20 12 h40 M-20 17 h40" stroke="#c3cfe8" strokeWidth="1.6" /><path d="M-22 -14 h42 q4 0 4 4 v4 h-46 z" fill="#8fa1f4" stroke={BLUE} strokeWidth="1.6" strokeLinejoin="round" /></g>
+  </Scene>
+);

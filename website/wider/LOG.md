@@ -30,6 +30,18 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 124 · When once wasn't enough
+
+Two parts from the own-parts session, which read papers 2 and 3 from beginning to end: the four points in paper 3 that needed more than one round, and how Leiden introduced a new ventilator in its sessions. Read beside table 1: exactly
+four have two or three rounds, and every row is there. **Kept,** as they are.
+
+- **Lesson:** our own notes on a paper are a selection. When a question is new, go back to the paper.
+
+### 123 · Which recording to show
+
+From the own-parts session, on "Who sees it first?": how Leiden chose, which stands in the results of paper 3 and which I had read over. Checked, and Melbourne's way added (Weimar 2025). The illustration session has scenes beside three
+of the parts "On your own ward", beside writing to a unit and beside the two court cases.
+
 ### 122 · To write down, and to cut
 
 Two more from the own-parts session, read and taken in: a form for what came out of a session (on "What changed because of it?"), and a table on cutting and blurring (on "Who sees it first?"). The four kinds and where they go are in
