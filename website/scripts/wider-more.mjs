@@ -36,7 +36,7 @@ for (const [slug, more] of Object.entries(MORE)) {
     for (const key of [...KINDS[x.kind], 'from']) if (!x[key]?.length) no(`no ${key}`);
     for (const n of x.from || []) if (!NAMES[n] || !(LINKS[n] || SOURCES[n])) no(`the source ${n} has no name or leads nowhere`);
     for (const d of [x, ...(x.steps || [])].map((y) => y.draw).filter(Boolean)) if (!existsSync(resolve(root, `website/public/wider/${d}.webp`))) no(`no drawing ${d}`);
-    if (x.kind === 'table') for (const row of x.rows) if (row.length !== x.heads.length) no(`the row ${row[0]} has ${row.length} cells`);
+    if (x.kind === 'table') for (const row of x.rows) { if (row.length !== x.heads.length) no(`the row ${row[0]} has ${row.length} cells`); if (row[0].includes('](')) no(`the row ${row[0]} has a link in its first cell, where it isn't made one`); }
     // (A clip has its picture, which is what shows until it plays: public/travelling/clips/<name>.webp.)
     if (x.kind === 'clip') for (const c of x.clips) { if (!c.what || !c.alt) no(`a clip without words: ${c.src}`); if (!existsSync(resolve(root, 'website/public/travelling/clips', `${c.src.split('/').pop().replace(/\.\w+$/, '')}.webp`))) no(`no picture for ${c.src}`); }
     for (const l of (x.tells || []).flatMap((stop) => stop.said || [])) if (!flat(QUOTED.film()).includes(flat(l.text))) no(`“${l.text.slice(0, 40)}…” is not a subtitle`);
@@ -61,7 +61,7 @@ for (const { name, of } of TOOLS) for (const { sheet, page, part } of of) if (sh
 for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'], ['GoPro', 'what-is-recorded'], ['what does it cost', 'what-it-costs'], ['psychological safety', 'the-room'], ['GDPR', 'the-familys-say'], ['chair', 'chair'], ['delete', 'kept-for'], ['debriefing', 'we-debrief'], ['evidence', 'does-it-work'], ['parents', 'the-familys-say', 'the-family-sees-it'], ['vocal cords', 'other-uses'], ['usb', 'kept-for'], ['settings', 'what-is-recorded'],
   // As a visitor would ask it, in a whole sentence.
   ['can parents refuse', 'the-familys-say'], ['what if someone makes a mistake on video', 'a-mistake'], ["my colleagues don't want to be filmed", 'the-staffs-say', 'being-recorded'], ['who watches the video', 'kept-for', 'the-room'],
-  ['how long do you keep the videos', 'kept-for'], ['template', 'agreement', 'proposal'], ['mortality', 'does-it-work'], ['residents', 'the-room', 'the-first-look', 'what-it-costs'], ['where do I start', 'how-to-begin'], ['Which camera do we need?', 'what-is-recorded'], ['proof', 'does-it-work'], ['cheap camera', 'what-it-costs', 'what-is-recorded'], ['low resource', 'like-ours'], ['simulation', 'elsewhere'], ['can I practise without a patient', 'elsewhere'], ['tunnel vision', 'we-debrief'], ['new colleagues', 'other-uses'], ['another department', 'elsewhere'],
+  ['how long do you keep the videos', 'kept-for'], ['template', 'agreement', 'proposal'], ['mortality', 'does-it-work'], ['residents', 'the-room', 'the-first-look', 'what-it-costs'], ['where do I start', 'how-to-begin'], ['Which camera do we need?', 'what-is-recorded'], ['proof', 'does-it-work'], ['cheap camera', 'what-it-costs', 'what-is-recorded'], ['low resource', 'like-ours'], ['simulation', 'elsewhere'], ['can I practise without a patient', 'elsewhere'], ['tunnel vision', 'we-debrief'], ['adult patients', 'elsewhere'], ['death of a baby', 'a-mistake'], ['stress after a bad outcome', 'a-mistake'], ['operating room', 'elsewhere'], ['my colleagues are not interested', 'how-to-begin'], ['new colleagues', 'other-uses'], ['another department', 'elsewhere'],
   ['who do I contact', 'like-ours'], ['small hospital', 'like-ours'], ['how do I convince my manager', 'proposal', 'to-decide'], ['Monash', 'other-uses', 'the-room', 'a-session', 'like-ours']]) {
   const got = find(asked).slice(0, 2).map((x) => x.sheet || x.page);
   if (!where.some((w) => got.includes(w))) wrong.push(`looking up “${asked}” leads to ${got.join(' and ') || 'nothing'}`);
@@ -69,5 +69,13 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
 // A part one is sent to by name (find.js, PART_ABOUT) exists.
 for (const [, page, part] of readFileSync(new URL('../wider/find.js', import.meta.url), 'utf8').matchAll(/'([\w-]+)\|([^']+)':/g)) if (!MORE[page]?.some((x) => x.name === part)) wrong.push(`find.js: “${part}” isn't on ${page}`);
 if (!find('GDPR')[0].says.some(([w, found]) => found && w === 'GDPR')) wrong.push('looking up “GDPR”: the first hit doesn’t have the word itself');
+// No page is an island: each is mentioned in the words of at least two others, and leads on to at least two (what it says itself, not the buttons under it).
+const speaksOf = Object.fromEntries(Object.keys(PLACES).map((slug) => [slug, new Set([...JSON.stringify([PLACES[slug], MORE[slug] || []]).matchAll(/\]\(\/questions\/([\w-]+)/g)].map(([, to]) => to).filter((to) => to !== slug))]));
+for (const [slug, out] of Object.entries(speaksOf)) {
+  for (const to of out) if (!PLACES[to]) wrong.push(`${slug}: /questions/${to} is no page`);
+  const by = Object.values(speaksOf).filter((o) => o.has(slug)).length;
+  if (out.size < 2) wrong.push(`${slug} leads on to ${out.size} other pages in its text`);
+  if (by < 2) wrong.push(`${slug} is mentioned on ${by} other pages`);
+}
 if (wrong.length) { console.error(`[wider-more]\n  ${wrong.join('\n  ')}`); process.exit(1); }
 console.log(`[wider-more] ${count} things under the answers: all good`);

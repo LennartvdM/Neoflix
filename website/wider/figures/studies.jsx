@@ -23,6 +23,9 @@ const OTHERS = [
   ['A new trauma team (Murray)', 'People rated communication and leadership higher. It’s what they thought of it themselves.'],
   ['Cardiac arrest (Brooks)', 'Shorter interruptions for checking the pulse, in the same period. That doesn’t show it was because of the review.'],
   ['Doctors in training (Robbrecht)', 'Something improved in most of eleven studies. Most had no group to compare with.'],
+  ['Practising in Uganda (Odongkara)', 'In the half year after a training, those who had looked at recordings of their practice scored somewhat higher. Who did so was decided by lot. It was on a mannequin, not at real births.'],
+  ['New doctors in Sydney (Wyer)', 'Learning to put on protective clothing, those who looked at recordings did no better than those who only talked it over. It was a small group.'],
+  ['Trauma teams, 28 studies (Othman)', 'Teams worked together better and kept to the protocol more. Little evidence that it lasts, or that patients are better off.'],
 ];
 
 export function Studies() {
@@ -51,7 +54,7 @@ export function Studies() {
         </section>
       ))}
       <section>
-        <h3>Five more, without a percentage</h3>
+        <h3>Eight more, without a percentage</h3>
         <ul>{OTHERS.map(([name, what]) => <li key={name}><b>{name}</b> {what}</li>)}</ul>
       </section>
     </div>

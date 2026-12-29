@@ -30,6 +30,112 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 115 · Told twice
+
+Looked up fifteen subjects that keep coming back (being nervous, the chair's hours, no assessment, saying no, the 120 points …) and laid the sentences side by side. **Expected:** things to take out. **Found:** between pages mostly one
+sentence each, and they agree; whoever comes in by looking something up needs that sentence. Kept. One repeat within a page went ("Who sees it first?", the hours). So what the owner calls poorly categorised isn't doubled text: it is that
+one can't see, on a page, where the rest of a subject is. That is what the links and the story's threads are for.
+
+
+### 114 · No page an island
+
+The owner, to the story's session: "the slides are silo'd which is ironically the thing Neoflix seeks to solve … the substance is okay but the mesh isn't", and "our information is poorly categorised". Its answer is two threads through the
+pages (`travelling/threads.js`). **Here:** counted which page speaks of which, in its text. "How the four compare" was mentioned nowhere, "How long do you keep it?" and "Can two units watch together?" led nowhere, and five pages were
+mentioned once. **Made:** 32 links, nearly all on words that were there already, and four sentences where two pages missed each other: an incident can change how long a recording is kept; the Sydney study matters if you already debrief;
+comfort came up with Vienna and in Leiden's own sessions; you can write to the four if you know nobody. The build now fails if a page is mentioned by fewer than two others, or leads to fewer than two.
+
+- **Seen:** the first cell of a table doesn't make links; one stood there as raw text. The build looks for it now.
+- **Lesson:** most of the mesh was there in the words, only without the link. Count before writing.
+- **Asked** (the story's session): a link that goes to a part and not only to a page.
+- **For later:** links say *that* pages belong together, not how. The same subject in two places (being afraid, time, what is written down) is still told twice here and there.
+
+### 113 · The study that found nothing
+
+The one study we have in which looking at a recording did no better than talking it over (Wyer 2021, read in full) stood on "Outside neonatal care" only. **Now also** in the table and the drawing of "Does it work?", twelve studies instead of
+eleven, and in the answer of "We already debrief", which named only studies in favour. Its other group debriefed too, so it is the closest thing there is to that question.
+
+- **Lesson:** a finding against belongs where the findings for are, not only where its subject is.
+
+### 112 · The page against itself
+
+"We already debrief" read from top to bottom after four rounds of adding. **Expected:** parts that say the same thing. **Found:** a contradiction. "On your own ward" told people to check what they remember against the notes, while the
+part added in round 111 shows that written times are often off. It now says so there too. No other page makes that mistake. The stopwatch part can be found by "documentation", "charting" and "notes".
+
+- **Lesson:** after adding a finding, read the advice further down the same page against it.
+
+### 111 · Even with a stopwatch
+
+Olson (2022) had been put aside because it doesn't give the price we lacked. **Overlooked then:** a table of 48 times of ventilation, written down with a stopwatch in hand, beside the same times from the recording. Counted: 44 longer on
+the recording, four shorter, half of them at least a quarter longer, five at least twice as long. **Kept,** on "We already debrief", with a mark for each. All 25 studies linked to were looked up as well (round before): each address is the study it
+says.
+
+- **Lesson:** a source put aside for one question may answer another. Note what else is in it when putting it aside.
+
+### 110 · On paper
+
+Three pages with today's new parts, and all seven sheets, printed and looked at. The new parts stand well on paper (a scene beside a story isn't printed). Each sheet by itself is one sheet of A4 at 10 points. Passed on to the story's
+session, whose styles they are: with a whole page the proposal ends with one line on a third sheet; and six of the seven fill a third to two thirds of the paper, so they could be set larger, above all the one to hang up.
+
+- **A false alarm of my own:** the second sheet seemed to come out at 7 points. My test hadn't cleared the first, as the site does after printing.
+
+### 109 · If it ended badly
+
+Forty things somebody might look up, tried. "Death of a baby" and "stress after a bad outcome" led nowhere useful, and no page said anything on it, apart from Melbourne's director. **Found and kept:** in the Melbourne interviews staff
+were divided about seeing a recording with a bad outcome (Weimar 2025). A part of its own on "What if a mistake is on it?", with what one could do marked as ours, and a quiet scene.
+
+- Left alone: "insurance", "apgar", "AI", "burnout", "who pays": the sources have nothing on them.
+
+### 108 · The other six pages, read
+
+Now they are read, every word: nothing at odds with the thirteen. **Changed**, as in round 94: "For the chair" stood open on two pages, and is on "What does a session look like?" only (every link goes there); two notes said once more
+what stood right above them.
+
+### 107 · The tone of what is new today
+
+Two of the other eight pages read as a reader (the staff's say, the family's say): nothing at odds with mine. The other six are still to be read that way. Then the thirteen gone through for what the owner calls typical Claude prose, by pattern ("X, not Y", "that's something", a short sentence that closes the door).
+Sixteen hits in all, most of them plain statements; three were not, and are smoother now.
+
+### 106 · Two more studies, and one amount of money
+
+Looked for how long it lasts and how it goes in smaller hospitals. On those two: nothing. **Found and kept:** a trial in Uganda in which lots decided who looked at recordings of their practice (Odongkara 2020, in full), the only one of
+its kind on the page, with a small difference, on a mannequin; a review of 28 studies on trauma teams (Othman 2026, summary), which says as well that lasting effects and patients are hardly shown; and from that one the only amount of
+money we've met, 9,000 to 40,000 dollars, without what it's made of.
+
+### 105 · If the patient can speak for themselves
+
+"Outside neonatology" only said that consent would be different there, and "How this works when the patient is an adult" stood under what we don't know. Looked for whether patients have been asked. **Found and kept:** 49 of them, before an
+operation (Gallant 2022, summary only), and a review of 25 publications on recording operations (Walsh 2023, in full, open licence). What they agree on, what they don't (an emergency), and what to expect: patients want to see it.
+With a scene, and found under "adult patients" and "operating room".
+
+- Not used: a review of consent forms in the United States (Habib 2025), and cameras worn on mental health wards, which are there for safety and not to learn from.
+
+### 104 · If you're the only one so far
+
+"How do we start?" said that we don't know what to do if one is the only one who wants it, and left it there. That may be exactly who reads these pages. **Kept:** a part of its own, marked as ours: ask what holds the others back before
+explaining again, one doesn't need the whole ward, and leave it for a while if it stays no. What isn't known now says what it is: nobody has described how that goes. With a scene (`Alone`), a place in what there is to use, and
+"my colleagues are not interested" finds it.
+
+### 103 · The other seven on a phone
+
+The rest of the thirteen at 384 wide: nothing cut off, nothing too wide, the walks with their picture on top and the text under it. Nothing to change. The illustration session's drawing of a first session this week is in, and the
+overview has it.
+
+### 102 · Looked at on a phone
+
+Six of my pages at 384 wide, the owner's phone. **Found:** in every walk an empty screen's width stood above the picture, on the site too: the soft room that goes on behind the text in a wide window was also there where the text
+stands under the picture. One line in `figures.css`; told the illustration session. The rest reads well there, tables and all.
+
+- **Lesson:** `travelling-pages` looks whether things are there and whether they fit, not whether half the window is empty. After a change to how a walk stands, look at it at 384 as well.
+- `travelling-pages` fails on six pages since pictures take turns left and right (c5f7436, the story's): "wider than the window". Measured: nothing really is, the picture's frame cuts it off, and nothing scrolls sideways. Told that session.
+
+### 101 · Nine hospitals, eight programmes
+
+The story's session held the other eight pages against the sources: thirteen corrections, taken over here. Its question, nine hospitals on one page and eight programmes on another: both are right (Hill 2026: "8 fellowship programs across
+9 hospitals", one records in two), and the family's page says so now. The overview has the film's new colours.
+
+- Picture titles that say more than the heading are back (the illustration session): two of mine said "in percent" a second time and say now what the percent is of, “Followed the guideline”, “Circulation returned”.
+- `travelling-pages` crashed once while two other browsers were busy, and passed by itself (three minutes now, the film is heavier). Not beside others from now on.
+
 ### 100 · Looking something up finds the new parts
 
 Sixteen things a visitor might type, tried. "Simulation" and "tunnel vision" gave nothing, "another department" gave the agreement with the staff. **Kept:** parts and sheets can say what they are about in words the text doesn't use

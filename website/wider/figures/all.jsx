@@ -13,7 +13,7 @@ import { Settings } from './settings';
 import { ThisWeek } from './thisweek';
 import { Missed, Sound } from './gaps';
 import { Discomfort, Nine } from './consent';
-import { Attempt, Cords, Pemba, Stopped } from './counts';
+import { Attempt, Cords, Pemba, Stopped, Stopwatch } from './counts';
 import { Decides } from './decides';
 import { Asked } from './family';
 import { FirstLook } from './first';
@@ -28,7 +28,7 @@ import { Road } from './road';
 import { Recorded } from './recorded';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
-import { Acted, Alike, Beyond, Curtain, Narrow, Shared, Speaks } from './sides';
+import { Acted, Alike, Alone, Beyond, Curtain, Later, Narrow, Patient, Shared, Speaks } from './sides';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
@@ -50,6 +50,7 @@ export default {
   acted: Acted,
   afterwards: Afterwards,
   alike: Alike,
+  alone: Alone,
   along: Along,
   'asked-thrice': AskedThrice,
   asks: Asks,
@@ -75,6 +76,7 @@ export default {
   'holds-back': HoldsBack,
   'how-long': HowLong,
   kept: Kept,
+  later: Later,
   'less-room': LessRoom,
   looking: Looking,
   mark: Mark,
@@ -87,6 +89,7 @@ export default {
   nine: Nine,
   'of-them': OfThem,
   'on-the-day': OnTheDay,
+  patient: Patient,
   pemba: Pemba,
   'ran-into': RanInto,
   road: Road,
@@ -98,6 +101,7 @@ export default {
   speaks: Speaks,
   stayed: Stayed,
   stopped: Stopped,
+  stopwatch: Stopwatch,
   studies: Studies,
   takes: Takes,
   talk: Talk,

@@ -9,6 +9,7 @@ export const TOOLS = [
     of: [
       { sheet: 'overview' },
       { sheet: 'proposal' },
+      { page: 'how-to-begin', part: 'If you’re the only one so far' },
       { page: 'to-decide', part: 'What there is to decide' },
       { page: 'how-to-begin', part: 'Who you need' },
       { sheet: 'agreement' },
@@ -39,6 +40,7 @@ export const TOOLS = [
       { page: 'the-first-look', part: 'From the recording to the session' },
       { sheet: 'chair' },
       { page: 'the-room', part: 'When somebody is worried', as: 'When a remark gets personal, an example' },
+      { page: 'a-mistake', part: 'If it ended badly', as: 'When a resuscitation ended badly' },
       { sheet: 'afterwards' },
     ],
   },

@@ -88,3 +88,36 @@ export const Speaks = () => (
     <Person x={186} y={FLOOR} k={1.25} as="doctor" look={-0.9} hands={[[-22.4, -18.7], [22.4, -18.7]]} />
   </Scene>
 );
+
+/** Somebody who would like to, at a table with two cups, and the other chair still empty. */
+export const Alone = () => (
+  <Scene>
+    <Shade x={60} /><Shade x={128} w={34} /><Shade x={184} w={26} />
+    <path d="M168 198 V162 H200 V198 M200 162 V112" fill="none" stroke={LINE} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><rect x="164" y="156" width="40" height="9" rx="4.5" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" />
+    <path d="M122 162 V198 M106 198 H138" stroke={LINE} strokeWidth="5" strokeLinecap="round" /><ellipse cx="122" cy="160" rx="34" ry="6.5" fill="#dde6f3" stroke={LINE} strokeWidth="1.6" />
+    {[106, 138].map((x) => <g key={x} transform={`translate(${x} 148)`}><path d="M-7 -6 H7 V2 Q7 8 1 8 H-1 Q-7 8 -7 2 Z M7 -4 q7 1 0 7" fill="#fff" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /></g>)}
+    <g className="nfg-a-up"><path d="M146 143 q-4 -6 0 -11 q4 -5 0 -11" transform="translate(-8 -4)" fill="none" stroke="#b9c8e4" strokeWidth="2.4" strokeLinecap="round" /></g>
+    <Person x={58} y={FLOOR} k={1.35} as="other" look={0.9} />
+  </Scene>
+);
+
+/** Somebody who is going to have an operation is asked, and has a question of their own. */
+export const Patient = () => (
+  <Scene>
+    <Shade x={58} /><Shade x={160} w={46} />
+    {[[70, TONES.doctor.line], [152, TONES.partner.line]].map(([x, line], n) => <g key={x} className={n ? 'nfg-a-up' : undefined}><path d={`M${x - 24} ${n ? 26 : 42} h48 q8 0 8 8 v22 q0 8 -8 8 h${n ? -14 : -30} l${n ? '-2 13 -10 -13' : '-10 13 -2 -13'} h${n ? -22 : -6} q-8 0 -8 -8 v-22 q0 -8 8 -8 z`} fill="#fff" stroke={line} strokeWidth="1.8" strokeLinejoin="round" /><text x={x} y={n ? 52 : 68} textAnchor="middle" fontSize="22" fontWeight="600" fill={line}>?</text></g>)}
+    <path d="M122 178 H204 M132 178 V199 M194 178 V199" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
+    <Person x={160} y={176} k={1.2} as="partner" look={-0.8} /><Person x={56} y={FLOOR} k={1.3} as="doctor" look={0.8} />
+  </Scene>
+);
+
+/** Two who sit down together. The recording lies there, shut, and there is no hurry. */
+export const Later = () => (
+  <Scene>
+    <Shade x={110} w={86} />
+    {[40, 180].map((x) => <g key={x}><path d={`M${x - 15} 198 V168 M${x + 15} 198 V168`} stroke={LINE} strokeWidth="5" strokeLinecap="round" /><rect x={x - 20} y="164" width="40" height="9" rx="4.5" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" /></g>)}
+    <Person x={40} y={168} k={1.15} as="nurse" look={0.7} /><Person x={180} y={168} k={1.15} as="doctor" look={-0.7} />
+    <path d="M110 170 V198 M92 198 H128" stroke={LINE} strokeWidth="5" strokeLinecap="round" /><ellipse cx="110" cy="168" rx="36" ry="6.5" fill="#dde6f3" stroke={LINE} strokeWidth="1.6" />
+    <rect x="92" y="156" width="36" height="7" rx="3.5" fill="#c9d4ea" stroke={LINE} strokeWidth="1.6" />
+  </Scene>
+);
