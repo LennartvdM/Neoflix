@@ -590,6 +590,13 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 393. The film gets its colours back (2026-12-29)
+
+The owner: "There's a bug in the movie which has absorbed the muted colours." True: beside a text what is on film is washed, and back in the film it stayed washed, on every screen, until the site was loaded again. When a page goes, one cleanup
+let the colours go and the next one, meant for the pointer leaving the film, washed them again (`Band` in Page.jsx).
+**Why no check saw it:** they looked at the pages, never at the film after one. `travelling-pages.mjs` has a part `colour` now: it counts the warm pixels on the screen on his desk before a page, beside it, and after each of three ways back. On the
+old build 0 of 5411 were left.
+
 ### 392. The contents on a phone, in layers (2026-12-29)
 
 Expected: the contents is the busiest page there (twelve buttons before the story begins, forty links under it, and the eight questions with their text in a column of 160 px beside a small picture), and it needs layers more than shorter words.

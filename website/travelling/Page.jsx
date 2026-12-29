@@ -895,7 +895,7 @@ function Band({ said, name, named, is, along, does, walked, leads, side, still, 
     all.forEach(([name, f, how]) => el.addEventListener(name, f, how));
     return () => {
       all.forEach(([name, f, how]) => el.removeEventListener(name, f, how));
-      onOut();
+      doesRef.current.onLean(null); // (and not onOut: that mutes what is on film again, just let go of above, and in the film it stayed that way)
     };
   }, []);
   return (

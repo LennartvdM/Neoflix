@@ -12,7 +12,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-// (The parts don't depend on each other: they run side by side. `--only window|phone|paper`: one of them.)
+// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour`: one of them.)
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
@@ -435,10 +435,51 @@ const onPaper = async () => {
   }
   await context.close();
 };
+// What is on film is warm; beside a text it goes quiet (film/cel.js, `calm`), and back in the film it has all of its colour again, whichever way one goes back. (It hadn't: the owner, 2026-12-29.)
+const inColour = async () => {
+  const context = await browser.newContext({ viewport: { width: 1160, height: 900 } });
+  const page = await context.newPage();
+  const warm = async () => {
+    const shot = (await page.screenshot({ type: 'png' })).toString('base64');
+    return page.evaluate(async (b64) => {
+      const picture = new Image();
+      picture.src = `data:image/png;base64,${b64}`;
+      await picture.decode();
+      const on = Object.assign(document.createElement('canvas'), { width: picture.width, height: picture.height }).getContext('2d');
+      on.drawImage(picture, 0, 0);
+      const { data } = on.getImageData(0, 0, picture.width, picture.height);
+      let n = 0;
+      for (let i = 0; i < data.length; i += 4) if (data[i] - data[i + 2] > 40) n += 1;
+      return n;
+    }, shot);
+  };
+  // (A machine that is busy takes its time to get there: until it is so, or for half a minute.)
+  const until = async (is) => { let n = 0; for (let k = 0; k < 20; k += 1) { n = await warm(); if (is(n)) break; await page.waitForTimeout(1500); } return n; };
+  await page.goto(`${base}/travelling/?at=desk`);
+  const before = await until((n) => n > 2000);
+  if (before <= 2000) faults.push(`colour: only ${before} warm pixels on the screen on his desk`);
+  for (const [way, back] of [
+    ['"Back to the film"', () => page.locator('.trv-pg__film').first().click()],
+    ['a press on the picture', () => page.locator('.trv-pg__back').first().click({ position: { x: 60, y: 60 } })],
+    ['Escape', () => page.keyboard.press('Escape')],
+  ]) {
+    await page.locator('.trv-wayin__more').first().click();
+    await page.waitForSelector('.trv-pg h1');
+    await page.mouse.move(300, 500);
+    const beside = await until((n) => n < before / 10);
+    if (beside >= before / 10) faults.push(`colour: beside a text there are still ${beside} warm pixels of ${before}`);
+    await back();
+    await page.waitForSelector('.trv-pg', { state: 'detached' });
+    const after = await until((n) => n > before * 0.6);
+    if (after <= before * 0.6) faults.push(`colour: back in the film by ${way} ${after} of the ${before} warm pixels are left`);
+  }
+  await context.close();
+};
 await Promise.all([
   ['window', () => inWindow('window', { width: 927, height: 640 }, false)],
   ['phone', () => inWindow('phone', { width: 384, height: 700 }, true)],
   ['paper', onPaper],
+  ['colour', inColour],
 ].filter(([name]) => !only || name === only).map(([, part]) => part()));
 await browser.close();
 console.log(faults.length ? faults.map((f) => `✗ ${f}`).join('\n') : `[travelling-pages] ${ORDER.length + 1} pages in two windows and on paper, all good`);
