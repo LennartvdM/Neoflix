@@ -473,6 +473,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg.phone .trv-pg__drops > button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trv-pg.phone .trv-pg__drops > button::after { flex: none; }
 .phone .trv-pg__leaf { --apart: 112px; }
+@media screen { .phone .trv-pg__units > div { --gap: 36px; } }
 /* What stands beside a text in a wide window opens it here: a small drawing over its heading, a moment without reading. What counts something (the ones with words
    in them) says nothing before one has read what is counted: that comes after the text. */
 @media screen {

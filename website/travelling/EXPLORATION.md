@@ -595,6 +595,7 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 I had written that the drawings beside a text come after it on a phone. They weren't there at all: under 520 px `layout.css` leaves them out, from the time a phone was a narrow window. Thirty-six of them, so a
 page there was words from top to bottom. Expected: over its section, small and in the middle, such a drawing is a beat without reading, and one knows what it is about before the heading says it.
 Looked at all 36 at 384 by 520. **Kept**, with one exception: the six that count something ("4 of the 8 that use it") are a riddle before the text, and stand under it. Print and narrow columns on a computer are as they were.
+Merged with it: the illustration session's own answer to the same words of the owner (every larger scene as wide as the text, one at a time, some 70 px before the next). The four units' cards got 36 px between them.
 **Next:** the pages' own prose on a phone, one page as a try, told the way the story is; and whether each page there has a first screen that says what one gets.
 
 ### 389. A scrollytell on a phone, one step to a window (2026-12-29)

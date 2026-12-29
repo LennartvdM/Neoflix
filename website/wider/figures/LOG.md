@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 83 · On a phone a drawing is a beat (2026-12-29)
+
+- The owner, passed on by the story's session, of a phone: "it needs more space and beats, spacing it out". My figures were the desktop's there, only smaller: scenes of 240 px, 32 between them, and five groups of people in a strip of 344. Now a scene is as
+  wide as the text, its words are 17 px, and there is 64 to 72 before the next (one block in `figures.css`, under 480, on a screen only).
+- The desk and Who you need fall apart into their things there: each group over its own words (`.own`), and the long picture is gone. *Kept*; it is better than the picture was, on a phone.
+- The scenes beside a text are still not there on a phone. They could be a beat as well, over their text; that grid is in the story's `layout.css`, so I asked.
+
 ### 82 · The thing over its arrow (2026-12-29)
 
 - Seven differences was the last large block of words: now the thing each row is about stands over its arrow, a detector, a mask, a clamp, as in And some that stayed below it. *Kept.* And in a section of 480 to 640 the two units stand beside each other;

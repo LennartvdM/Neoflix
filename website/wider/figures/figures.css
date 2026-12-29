@@ -793,6 +793,21 @@
 .nfg-film { opacity: 0.56; filter: saturate(0.3); transition: opacity 0.35s, filter 0.35s; } .nfg-film .nfg-film { opacity: 1; filter: none; }
 :is(svg:hover, li:hover, tr:hover, article:hover, dl > div:hover, section:hover > svg, .nfg-beside:hover, .lit) .nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { opacity: 1; filter: none; }
 
+/* On a phone a drawing is a beat (the owner, 2026-12-29: "it needs more space and beats, spacing it out"): as wide as the text, one at a time, and room before the next. And where many stand in one picture,
+   each stands over its own words there. */
+.nfg-desk-of .own { display: none; }
+@media screen { @container (max-width: 480px) {
+  .nfg .nfg-ran-of { gap: 72px; } .nfg .nfg-ran-of > div { display: block; } .nfg .nfg-ran-of svg { max-width: none; margin-bottom: 18px; } .nfg-ran-of dt { font-size: 19px; } .nfg-ran-of dd { margin-top: 8px; font-size: 17px; line-height: 1.6; } .nfg-yours-of dd p { margin-top: 16px !important; }
+  .nfg .nfg-got-of, .nfg .nfg-teach-of { gap: 72px; } .nfg-got-of p, .nfg .nfg-teach-of p { font-size: 17px; line-height: 1.6; } .nfg-teach-of h3 { margin-top: 18px; font-size: 19px; } .nfg .nfg-teach-of p { margin-top: 8px; }
+  .nfg .nfg-grew-of { gap: 72px; } .nfg .nfg-grew-of svg { max-width: none; } .nfg-grew-of li:nth-child(n) svg { width: 100%; } .nfg-grew-of b { margin-top: 18px; } .nfg-grew-of p { margin-top: 8px; font-size: 17px; line-height: 1.6; } .nfg-grew-of small { margin-top: 8px; font-size: 15px; }
+  .nfg .nfg-stayed-of ol { gap: 64px; } .nfg-stayed-of h3 { font-size: 19px; margin-bottom: 6px; } .nfg-stayed-of p { font-size: 16.5px; }
+  .nfg-looking-of { gap: 72px; } .nfg-looking-of dl { gap: 18px; margin-top: 16px; } .nfg-looking-of dd { margin-top: 3px; font-size: 17px; line-height: 1.6; }
+  .nfg-moved li { padding: 40px 0; gap: 12px; } .nfg-moved li p { font-size: 16.5px; } .nfg-moved li p:not(.came) { padding: 12px 14px; } .nfg-moved .mid { margin: 14px 0; }
+  .nfg-desk-of > svg { display: none !important; } .nfg-desk-of dl { display: grid; gap: 64px; } .nfg-desk-of dl > div { padding: 0; background: none !important; box-shadow: none !important; } .nfg-desk-of .own { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: 14px; background: #edf2fc; overflow: hidden !important; }
+  .nfg-desk-of dt { font-size: 19px; } .nfg-desk-of dd { margin-top: 6px; font-size: 17px; line-height: 1.6; } .nfg-desk-of .more { margin-top: 12px; }
+  .nfg-budget-of tr { padding: 26px 0; }
+} }
+
 /* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
 @media print {
   .nfg-part > h2, .nfg .nfg-key, .nfg .nfg-views__head { break-after: avoid; } .nfg-rounds-of, .nfg-sound-of, .nfg-set-so, .nfg-uses .nfg-card, .nfg-views li, .nfg-both, .nfg-asks .nfg-card { break-inside: avoid; }
