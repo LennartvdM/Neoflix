@@ -7,6 +7,7 @@
  *          row: 'back' or 'front'; is: what the text calls them, one or more words with a space between; look: where to, -1 to 1 (else: to the middle).
  *          Who isn't named isn't there: they come from the side of the text, and go back there.
  * A thing that stands there in two stops running (the same `key`) stays where it is. Blue is medical staff, green a nurse, grey somebody of whom it isn't said, `office` who works elsewhere in the building: no cap.
+ * The camera moves in on whoever and whatever is there (`near`): a thing says how much room it takes in `box`, and one that doesn't keeps the whole room in sight.
  * `you` has a word above the head: that is the reader, and we don't know what they are.
  */
 import React from 'react';
@@ -32,7 +33,26 @@ function Somebody({ name, as, p, at, lit, points, k }) {
   );
 }
 
+/**
+ * How near one stands at a stop, so that nobody is small and low in a lot of white (2026-12-29): what is there, with some room round it, fills the picture, up to so many times as large.
+ * [how large, x, y]: the room is that much larger, and moved over so far.
+ */
+const [NEAREST, SIDE, HIGH] = [1.75, 22, 360];
+function near({ title, who, things = [] }) {
+  const boxes = [
+    ...Object.entries(who).map(([name, [x, row]]) => [x - 31, FEET[row] - (name === 'you' && row === 'back' ? 104 : 77), x + 31, FEET[row] + (name === 'you' && row === 'front' ? 23 : 4)]),
+    ...things.map(([Thing, props]) => Thing.box?.(props) || [0, 44, W, 348]),
+  ];
+  const [l, t, r, b] = [0, 1, 2, 3].map((k) => Math[k < 2 ? 'min' : 'max'](...boxes.map((box) => box[k])));
+  const top = title ? 50 : 22;
+  const high = HIGH - top - 10;
+  const k = Math.max(1, Math.min(NEAREST, (W - 2 * SIDE) / (r - l), high / (b - t)));
+  if (k === 1) return [1, 0, 0];
+  return [k, Math.min(W - SIDE - k * r, Math.max(SIDE - k * l, W / 2 - (k * (l + r)) / 2)), top + (high - k * (b - t)) * 0.6 - k * t];
+}
+
 export function stage(cast, stops) {
+  const views = stops.map(near);
   // Everything that ever stands there, once: with the stops it is there at.
   const things = [];
   stops.forEach((stop, s) => (stop.things || []).forEach(([Thing, props]) => {
@@ -42,6 +62,7 @@ export function stage(cast, stops) {
   }));
   return function Stage({ at, lit }) {
     const now = stops[at];
+    const [k, x, y] = views[at];
     const points = lit && Object.values(now.who).some(([, , is]) => words(is).includes(lit));
     const drawn = (front) => things.filter((t) => !!t.props.front === front).map(({ key, Thing, props: { key: _, front: __, ...props }, at: there }) => (
       <g key={key} data-is={props.is} className={`nfg-room__set thing${there.includes(at) ? ' on' : ''}${lit && lit === props.is ? ' lit' : ''}`}><Thing {...props} /></g>
@@ -49,11 +70,13 @@ export function stage(cast, stops) {
     return (
       <svg viewBox={`0 0 ${W} 360`} className="nfg-room nfg-stage" aria-hidden="true">
         <rect width={W} height="360" rx="16" className="card" />
-        <rect y="248" width={W} height="96" className="floor" />
+        <rect y="248" width={W} height="96" className="floor nfg-nearer" style={{ transform: `translateY(${y}px) scaleY(${k})` }} />
         {now.title ? <text x="20" y="34" className="title">{now.title}</text> : null}
+        <g className="nfg-nearer" style={{ transform: `translate(${x}px, ${y}px) scale(${k})` }}>
         {drawn(false)}
-        {Object.entries(cast).map(([name, as], k) => <Somebody key={name} name={name} as={as} k={k} at={at} lit={lit} points={points} p={now.who[name]} />)}
+        {Object.entries(cast).map(([name, as], n) => <Somebody key={name} name={name} as={as} k={n} at={at} lit={lit} points={points} p={now.who[name]} />)}
         {drawn(true)}
+        </g>
       </svg>
     );
   };
@@ -76,3 +99,18 @@ export const Dots = ({ x = 280, y = 90, n, from = 0, wide = 20, says, pale }) =>
 export const Bar = ({ x = 40, y = 100, n, most, wide = 440, says, pale }) => <g transform={`translate(${x} ${y})`} className={pale ? 'pale' : undefined}><rect width={(n / most) * wide} height="22" rx="6" className="long" /><text x="0" y="-9" className="many">{says}</text></g>;
 /** Where a recording was. */
 export const Gone = ({ x = 280, y = 120 }) => <g transform={`translate(${x} ${y})`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="gone-from" /></g>;
+
+/* How much room each takes: [left, top, right, bottom]. (Not a Bar: from stop to stop bars have one scale, so there the camera stays where it is.) */
+const round = (dx, dy, low = dy) => ({ x, y }) => [x - dx, y - dy, x + dx, y + low];
+const long = (says, size = 7.4) => (says || '').length * size;
+Bed.box = ({ x = 280, y = 300 }) => round(68, 50, 38)({ x, y });
+Phone.box = ({ x = 470, y = 322, on }) => [x - (on ? 152 : 24), y - 116, x + 24, y + 4];
+Door.box = ({ x, says }) => { const half = Math.max(46, long(says) / 2); return [x - half, 82, x + half, 250]; };
+Shows.box = ({ x = 280, y = 100, small }) => round(small ? 56 : 78, small ? 34 : 46)({ x, y });
+Clock.box = ({ x = 502, y = 92 }) => round(35, 35)({ x, y });
+Says.box = ({ x, y = 120 }) => round(42, 28, 34)({ x, y });
+Table.box = ({ x = 280, y = 296, wide = 200 }) => round(wide / 2 + 2, 7, 44)({ x, y });
+Paper.box = ({ x, y = 268, big = 1 }) => round(17 * big, 22 * big)({ x, y });
+Cups.box = ({ x = 280, y = 300 }) => round(46, 22, 38)({ x, y });
+Dots.box = ({ x = 280, y = 90, n, from = 0, wide = 20, says }) => [x - 8, y - (says ? 32 : 8), x + Math.max(wide * 17 - 9, long(says)), y + Math.ceil((n + from) / wide) * 17 - 9];
+Gone.box = ({ x = 280, y = 120 }) => round(78, 46)({ x, y });

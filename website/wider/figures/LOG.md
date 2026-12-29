@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 90 · A camera on the stage (2026-12-29)
+
+Expected: that what 85 to 88 did by hand can be done for the walks on `stage.jsx` (How do we start?, For a head of department, What if a mistake is on it?, Being recorded yourself, What does it take?, Does it
+work?) without touching their pictures or words.
+
+- *Kept.* `near` in `stage.jsx` works out how much room there is round whoever and whatever is there at a stop, and moves in on it, up to 1.75 times. People walk to their place as before, and
+  the camera goes along. A new thing on the stage says in `box` how much room it takes; without one the whole room stays in sight.
+- Bars have none, on purpose: from stop to stop they have one scale.
+- Nobody waits out of focus behind the words any more on these either.
+
 ### 89 · Recordings were in full colour whenever the mouse was on the page (2026-12-29)
 
 - The owner asked for footage to be muted unless it's the focus. It is washed until pointed at, by rule; but `article:hover`, meant for a unit's card, also matched the page itself, which is an `<article>`. So with a
