@@ -253,10 +253,10 @@
 .nfg-looking dl { display: grid; gap: 6px; } .nfg-looking dt { font-size: 13.5px; line-height: 1.35; color: var(--soft); } .nfg-looking dd { font-size: 15px; line-height: 1.4; }
 
 /* When there is less room. */
-:is(.nfg-less-room, .nfg-decide) .nfg-card { padding-block: 16px; }
-:is(.nfg-less-room, .nfg-decide) dl > div { display: grid; grid-template-columns: 76px minmax(0, 5fr) minmax(0, 8fr); gap: 6px 28px; align-items: center; padding: 15px 0; }
-:is(.nfg-less-room, .nfg-decide) dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.1); }
-:is(.nfg-less-room, .nfg-decide) svg { width: 76px; } :is(.nfg-less-room, .nfg-decide) dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } :is(.nfg-less-room, .nfg-decide) dd { font-size: 15px; line-height: 1.55; }
+.nfg-decide .nfg-card { padding-block: 16px; }
+.nfg-decide dl > div { display: grid; grid-template-columns: 76px minmax(0, 5fr) minmax(0, 8fr); gap: 6px 28px; align-items: center; padding: 15px 0; }
+.nfg-decide dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-decide svg { width: 76px; } .nfg-decide dt { font: 500 16.5px/1.25 var(--display); color: var(--brand); } .nfg-decide dd { font-size: 15px; line-height: 1.55; }
 
 .nfg-decide dl > div { grid-template-columns: 76px minmax(0, 4fr) minmax(0, 8fr) minmax(0, 5fr); } .nfg-decide .more { text-align: right; }
 
@@ -309,7 +309,7 @@
   .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li svg { width: 60px; margin: 0 auto; rotate: 90deg; } .nfg-moved li p, .nfg-moved h3 { text-align: left !important; }
   .nfg-moved .came { grid-column: 1; justify-self: start; } .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
   .nfg-melbourne li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0; } .nfg-melbourne li > svg { width: 190px; margin-left: -18px; }
-  .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide) dl > div { grid-template-columns: 60px minmax(0, 1fr); } :is(.nfg-less-room, .nfg-decide) dl > div > svg { width: 60px; } :is(.nfg-less-room, .nfg-decide) dd { grid-column: 2; }
+  .nfg-looking .nfg-card { grid-template-columns: minmax(0, 1fr); } .nfg-decide dl > div { grid-template-columns: 60px minmax(0, 1fr); } .nfg-decide dl > div > svg { width: 60px; } .nfg-decide dd { grid-column: 2; }
   .nfg-decide .more { text-align: left; }
   .nfg-asks .nfg-card { grid-template-columns: minmax(0, 1fr); gap: 8px; } .nfg-asks dl { gap: 14px; } .nfg-asks dl > div, .nfg-need dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-asks .nfg-card > svg { justify-self: start; width: 48px; }
   .nfg-need .nfg-key { display: none; } .nfg-need .there::before { content: 'In Leiden'; display: block; font-weight: 600; color: var(--teal); }
@@ -754,7 +754,7 @@
 @container (min-width: 760px) { .nfg .nfg-teach-of { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 40px 28px; } }
 @container (max-width: 430px) { .nfg .nfg-got-of { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
 
-/* What Leiden ran into (ranin.jsx): a scene, and beside it what went wrong and what they did. */
+/* What Leiden ran into, and when there's less room for it (ranin.jsx, lessroom.jsx): a scene, and beside it what went wrong and what they did. */
 .nfg-ran-of { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; }
 .nfg-ran-of > div { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 24px; break-inside: avoid; } .nfg .nfg-ran-of svg { overflow: hidden; grid-row: 1 / -1; align-self: center; display: block; width: 100%; height: auto; border-radius: 14px; background: #edf2fc; }
 .nfg-ran-of dt { grid-row: 2; font: 500 17px/1.3 var(--display); color: var(--brand); text-wrap: balance; } .nfg-ran-of dd { grid-row: 3; margin: 5px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }

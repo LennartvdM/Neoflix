@@ -6,13 +6,13 @@ import { edge, real } from '../../travelling/film/palette.js';
 import { Recorded } from './child';
 import { Head, Person, TONES } from './people';
 
-const LINE = '#8b9ac2';
-const Stroke = ({ d, w = 4, c = LINE, ...more }) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" {...more} />;
-const Hand = ({ x, y, as, r = 6.4 }) => <circle cx={x} cy={y} r={r} fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.5" />;
-const Screen = ({ x, y, k = 1, children }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-76" y="-44" width="152" height="88" rx="10" fill="#e4ebfb" stroke={LINE} strokeWidth={1.8 / k} />{children || <Recorded />}</g>;
-const Paper = ({ x, y, w = 30, h = 38, turn = 0 }) => <g transform={`translate(${x} ${y}) rotate(${turn})`}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx="3" fill="#fff" stroke={LINE} strokeWidth="1.6" /><Stroke d={`M${-w / 2 + 6} ${-h / 2 + 9} h${w - 12} M${-w / 2 + 6} ${-h / 2 + 16} h${w - 12} M${-w / 2 + 6} ${-h / 2 + 23} h${(w - 12) * 0.6}`} w={2.2} c="#b9c8e4" /></g>;
-const Back = ({ x, y, k, as }) => <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-24 46 Q-22 21 0 21 Q22 21 24 46 Z" fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.6" /><Head as={as} turned /></g>;
-const Chair = ({ x, y = 124 }) => <><Stroke d={`M${x - 15} ${y} V${y - 28} M${x + 15} ${y} V${y - 28}`} w={4} /><rect x={x - 20} y={y - 33} width="40" height="8" rx="4" fill="#b9c8e4" stroke={LINE} strokeWidth="1.5" /></>;
+export const LINE = '#8b9ac2';
+export const Stroke = ({ d, w = 4, c = LINE, ...more }) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" {...more} />;
+export const Hand = ({ x, y, as, r = 6.4 }) => <circle cx={x} cy={y} r={r} fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.5" />;
+export const Screen = ({ x, y, k = 1, children }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-76" y="-44" width="152" height="88" rx="10" fill="#e4ebfb" stroke={LINE} strokeWidth={1.8 / k} />{children || <Recorded />}</g>;
+export const Paper = ({ x, y, w = 30, h = 38, turn = 0 }) => <g transform={`translate(${x} ${y}) rotate(${turn})`}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx="3" fill="#fff" stroke={LINE} strokeWidth="1.6" /><Stroke d={`M${-w / 2 + 6} ${-h / 2 + 9} h${w - 12} M${-w / 2 + 6} ${-h / 2 + 16} h${w - 12} M${-w / 2 + 6} ${-h / 2 + 23} h${(w - 12) * 0.6}`} w={2.2} c="#b9c8e4" /></g>;
+export const Back = ({ x, y, k, as }) => <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-24 46 Q-22 21 0 21 Q22 21 24 46 Z" fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.6" /><Head as={as} turned /></g>;
+export const Chair = ({ x, y = 124 }) => <><Stroke d={`M${x - 15} ${y} V${y - 28} M${x + 15} ${y} V${y - 28}`} w={4} /><rect x={x - 20} y={y - 33} width="40" height="8" rx="4" fill="#b9c8e4" stroke={LINE} strokeWidth="1.5" /></>;
 
 /** It has stood there for a while: a spider has moved in. */
 const Forgot = () => (
@@ -75,8 +75,10 @@ const RAN = {
   'People forgot to record': Forgot, 'It wasn’t clear what would happen to a recording': Where, 'Some people were nervous about being recorded': Nervous, 'You couldn’t hear what was said': Hear,
   'It’s a lot of work for one chair': Load, 'Not everybody can come': Online, 'What comes out of it has to reach everybody': Reach,
 };
-export const RanInto = ({ part, line }) => (
+/** Rows of two, a scene in front of each (`scenes`: by the row's first words). */
+export const Told = ({ part, line, scenes }) => (
   <dl className="nfg-ran-of">
-    {part.rows.map(([what, did]) => { const It = RAN[what]; return <div key={what}>{It ? <svg viewBox="0 0 200 132" aria-hidden="true"><It /></svg> : null}<dt>{what}</dt><dd>{line(did)}</dd></div>; })}
+    {part.rows.map(([what, did]) => { const It = scenes[what]; return <div key={what}>{It ? <svg viewBox="0 0 200 132" aria-hidden="true"><It /></svg> : null}<dt>{what}</dt><dd>{line(did)}</dd></div>; })}
   </dl>
 );
+export const RanInto = (props) => <Told {...props} scenes={RAN} />;
