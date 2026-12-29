@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 80 · Three counts that show it (2026-12-29)
+
+- The other six pages looked at whole; the counts of the first day were the weakest thing on them. 139 mothers were a block of dark squares, the loudest thing on a page about something else: now heads, pale, one of them green and twelve only an outline.
+  Sixty-five seconds against thirty were two bars: now two watches that go round in a minute, and the one goes past where it began. 93 percent of the time is a ring round one of the eight. *All kept.*
+- Dropped on the way: the vocal cords themselves. I don't draw anatomy well enough for people who look at it every day.
+
 ### 79 · The same four, all the way (2026-12-29)
 
 - My seven pages and We already debrief looked at whole. How it goes in Melbourne lost its people after the second step: a paper, a screen, a sign for pause. Now the four who come in at step two sign, watch, say nothing yet, and talk. *Kept.*
