@@ -1,0 +1,66 @@
+/**
+ * own.jsx — scenes beside the parts about the reader's own ward: what somebody does this week, with what is there already. Who does it is in grey, since we don't know what they are. And beside
+ * What courts have said: how little there was to find. 220 wide, on a floor at y = 200 (aside.jsx); what each shows is said in alt.js.
+ */
+import React from 'react';
+import { FLOOR, Hand, LINE, Scene, Shade, Sheet } from './aside';
+import { Head, Person, TONES } from './people';
+import { Stroke } from './ranin';
+
+const BLUE = '#5f76e6'; const TEAL = '#1f9298';
+const Bubble = ({ x, y, to = 1, line = LINE, children }) => <g transform={`translate(${x} ${y})`}><path transform={`scale(${to} 1)`} d="M-14 -11 h28 q5 0 5 5 v10 q0 5 -5 5 h-18 l-6 7 v-7 h-4 q-5 0 -5 -5 v-10 q0 -5 5 -5 z" fill="#fff" stroke={line} strokeWidth="1.8" strokeLinejoin="round" />{children}</g>;
+
+/** What else can you use it for: two minutes in which something goes well, for two who are new. */
+export const Keep = () => (
+  <Scene>
+    <rect x="28" y="10" width="164" height="98" rx="10" fill="#fff" stroke={LINE} strokeWidth="2" />
+    <svg x="29" y="11" width="162" height="96" viewBox="29 11 162 96"><Person x={74} y={122} k={0.92} as="doctor" look={0.7} /><Person x={146} y={122} k={0.92} as="nurse" look={-0.7} /></svg>
+    <Bubble x={58} y={29} line={TONES.doctor.line}><Stroke d="M-9 -4 h18 M-9 2 h11" w={2.6} c="#a9b8f6" /></Bubble><Bubble x={162} y={29} to={-1} line={TONES.nurse.line}><Stroke d="M-6 -1 l4 4 l8 -8" w={3} c={TEAL} /></Bubble>
+    <Shade x={74} /><Shade x={148} /><Person x={74} y={FLOOR + 6} k={1.15} as="doctor" turned /><Person x={148} y={FLOOR + 6} k={1.15} as="nurse" turned />
+  </Scene>
+);
+/** Can two units watch together: two guidelines on one table, and one line that isn't the same. */
+export const Guidelines = () => (
+  <Scene>
+    <Shade x={112} w={88} />
+    <Person x={112} y={177} k={1.5} as="other" look={-0.35} hands={[]} />
+    <path d="M22 146 H202 L214 176 H10 Z" fill="#e4ebfb" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M26 178 V200 M198 178 V200" w={5} />
+    {[62, 162].map((x, n) => <g key={x} transform={`translate(${x} 148)`}><rect x="-27" y="-32" width="54" height="56" rx="4" fill="#fff" stroke={LINE} strokeWidth="1.8" />{[-22, -13, -4, 5, 14].map((y, k) => (k === 2 ? <rect key={y} x="-21" y={y - 4.5} width={n ? 25 : 41} height="9" rx="2.5" fill={n ? '#bfe6e9' : '#c9d3fb'} /> : <path key={y} d={`M-19 ${y} h${k % 2 ? 28 : 37}`} stroke="#b9c8e4" strokeWidth="2.8" strokeLinecap="round" />))}</g>)}
+    <Hand x={93} y={146} as="other" /><Hand x={132} y={146} as="other" />
+  </Scene>
+);
+/** What changed because of it: one point on a card, with what it is, who takes it further, and when one looks again. */
+export const Three = () => (
+  <Scene>
+    <Shade x={54} /><Person x={54} y={FLOOR} k={1.4} as="other" look={0.75} hands={[[-22.4, -18.7]]} />
+    <rect x="104" y="42" width="104" height="138" rx="9" fill="#fff" stroke={LINE} strokeWidth="2" />
+    <g transform="translate(130 70)"><rect x="-15" y="-11" width="30" height="22" rx="4" fill="#e4ebfb" stroke={BLUE} strokeWidth="1.8" /><path d="M-4 -5.5 L6 0 L-4 5.5 Z" fill={BLUE} /></g>
+    <Head x={130} y={111} k={0.56} as="nurse" look={0.4} />
+    <g transform="translate(130 152)"><rect x="-14" y="-11" width="28" height="24" rx="4" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M-14 -4 h28 M-7 -15 v6 M7 -15 v6" stroke={LINE} strokeWidth="2" strokeLinecap="round" /><rect x="1" y="1" width="8" height="7" rx="1.6" fill={BLUE} /></g>
+    <Stroke d="M156 66 h38 M156 75 h24 M156 107 h36 M156 116 h20 M156 148 h38 M156 157 h27" w={3.2} c="#b9c8e4" />
+    <Hand x={102} y={134} as="other" r={8} />
+  </Scene>
+);
+/** How the four compare: a letter to somebody who has done it already. */
+export const Write = () => (
+  <Scene>
+    <Shade x={74} w={60} />
+    <Person x={62} y={FLOOR - 10} k={1.4} as="other" look={0.6} hands={[]} />
+    <rect x="16" y="156" width="124" height="11" rx="5.5" fill="#e4ebfb" stroke={LINE} strokeWidth="1.8" /><Stroke d="M30 168 V200 M126 168 V200" w={5} />
+    <path d="M78 156 L88 128 H124 L114 156 Z" fill="#fff" stroke={LINE} strokeWidth="1.7" strokeLinejoin="round" /><Stroke d="M93 136 h20 M90 144 h14" w={2.6} c="#b9c8e4" /><Stroke d="M110 144 L124 122" w={4.2} c={BLUE} /><Hand x={112} y={143} as="other" />
+    <path d="M136 112 C150 86 162 100 170 74" fill="none" stroke="#a9b8f6" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="1 7" />
+    <g transform="translate(180 50) rotate(9)"><rect x="-26" y="-17" width="52" height="34" rx="5" fill="#fff" stroke={BLUE} strokeWidth="2" /><Stroke d="M-24 -13 L0 5 L24 -13" w={2.4} c={BLUE} /></g>
+  </Scene>
+);
+/** What if a mistake is on it: a whole wall of drawers, and only two cases in them. */
+export const Cases = () => (
+  <Scene>
+    <Shade x={148} w={64} /><Shade x={50} />
+    <rect x="96" y="18" width="112" height="182" rx="6" fill="#d5dff3" stroke={LINE} strokeWidth="2" />
+    {[0, 1, 2, 3, 4].flatMap((r) => [0, 1].map((c) => <g key={`${r}${c}`} transform={`translate(${102 + c * 51} ${25 + r * 34.6})`}><rect width="48" height="30" rx="3.5" fill="#eef2fb" stroke={LINE} strokeWidth="1.5" /><Stroke d="M18 15 h12" w={3} c="#a9b5d8" /></g>))}
+    {/* One drawer stands open: two folders in it. */}
+    <path d="M88 98 H146 V130 H88 Z" fill="#c3cfe8" stroke={LINE} strokeWidth="1.8" />{[[96, -2], [112, 3]].map(([x, turn]) => <g key={x} transform={`translate(${x} 98) rotate(${turn})`}><path d="M-3 4 V-23 q0 -3 3 -3 h9 l3 4 h11 q3 0 3 3 V4 Z" fill="#fff" stroke={BLUE} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M4 -13 h14" w={2.4} c="#a9b8f6" /></g>)}
+    <rect x="86" y="98" width="62" height="33" rx="4" fill="#f7f9ff" stroke={LINE} strokeWidth="1.8" /><Stroke d="M110 114 h14" w={3} c="#8b9ac2" />
+    <Person x={46} y={FLOOR} k={1.4} as="guide" look={0.8} hands={[[-22.4, -18.7]]} /><Hand x={82} y={116} as="guide" r={8} />
+  </Scene>
+);
