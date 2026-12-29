@@ -613,6 +613,7 @@
 .nfg-set-so text { font: 500 12px var(--text); fill: var(--soft); }
 .nfg-set-so .glass { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .less { fill: #fff; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .edge { fill: none; stroke: #8b9ac2; stroke-width: 1.8; }
 .nfg-set-so .corners { fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; } .nfg-set-so .lock { fill: var(--brand); } .nfg-set-so .shackle { fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; }
+@container (min-width: 641px) and (max-width: 800px) { .nfg-helps .nfg-set-so { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* (four: two and two, and not three and one) */
 @container (max-width: 640px) { .nfg .nfg-set-so { grid-template-columns: minmax(0, 1fr); gap: 26px; } .nfg-set-so li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; } .nfg-set-so p { margin-top: 0; } .nfg-set-so text { font-size: 17.5px; } }
 
 /* A first session this week (thisweek.jsx): in focus is what has to be there. */
