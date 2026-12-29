@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 116 · Whose it is (2026-12-30)
+
+- **Who does it belong to?** (kept-for, new from the wider site's session; `own.jsx`, `Whose`): a recording with a label, and a question mark on it. A parent, the hospital and a colleague stand round it, none of them nearer: the
+  eleven publications don't agree, and don't add up either, so nothing is counted. In the first version the label hung on the doctor's side, and then it was theirs.
+
 ### 115 · The walks of the others (2026-12-30)
 
 The other 58 stops looked at as well, at 836: the six walks of the wider site's session, and both of *Who is in the room?*. With the 34 of round 114 that is every stop of every walk with a stage; *What does a session look
