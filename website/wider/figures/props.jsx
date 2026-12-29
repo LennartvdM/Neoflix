@@ -29,6 +29,17 @@ export function Folk({ p, k, at, lit, things = [], groups = {} }) {
     </g>
   );
 }
+/**
+ * People from close by (2026-12-29: small people low in an empty panel say little): `them` [[as, x, look, hands?]], `k` times as large as Folk, who stay where they are. `names`: who else
+ * can be pointed at; when it's one of those, these are a little out of focus.
+ */
+export function Close({ is, lit, names = [], them, y = 398, k = 1.75, turned }) {
+  return (
+    <g data-is={is} className={`nfg-who${lit === is ? ' lit' : lit && names.includes(lit) ? ' dim' : ''}`}><g><g className="nfg-who__hops">
+      {them.map(([as, x, look, hands]) => <Person key={x} x={x} y={y} k={k} as={as} look={look} turned={turned} hands={hands} />)}
+    </g></g></g>
+  );
+}
 /** Something that is there at some stops, or not. */
 export const Set = ({ on, is, lit, children }) => <g data-is={is} className={`nfg-room__set nfg-has${on ? ' on' : ''}${is && lit === is ? ' lit' : ''}`}>{children}</g>;
 const SAYS = {
@@ -62,4 +73,4 @@ export const Others = ({ them }) => them.map(([as, x, y, k]) => <Person key={x} 
 /** A server, 112 by 196. */
 export const Rack = ({ x, y, k = 1, locked }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-56" y="-108" width="112" height="196" rx="12" className="box" />{(locked ? [-84, -52, -20] : [-84, -52, -20, 12, 44]).map((v) => <g key={v}><rect x="-42" y={v} width="84" height="22" rx="5" className="paper" /><circle cx="28" cy={v + 11} r="3.4" className="light" /></g>)}{locked ? <><path d="M-11 44 v-10 a11 11 0 0 1 22 0 v10" className="lock" /><rect x="-17" y="42" width="34" height="27" rx="5" className="locked" /></> : null}</g>;
 export const Sheet = ({ x, y }) => <g transform={`translate(${x} ${y})`}><rect x="-34" y="-46" width="68" height="92" rx="6" className="paper" /><path d="M-22 -28 h44 M-22 -14 h44 M-22 0 h30" className="lines" /><path d="M-20 28 q8 -16 12 -2 q4 9 10 -3 q4 -7 12 2" className="ink" /></g>;
-export const Room = ({ title, children }) => <svg viewBox={`0 0 ${W} 400`} className="nfg-room" aria-hidden="true"><rect width={W} height="400" rx="16" className="card" /><rect y="244" width={W} height="96" className="floor" /><text x="20" y="34" className="title said">{title}</text>{children}</svg>;
+export const Room = ({ title, floor = true, children }) => <svg viewBox={`0 0 ${W} 400`} className="nfg-room" aria-hidden="true"><rect width={W} height="400" rx="16" className="card" /><rect y="244" width={W} height="96" className="floor" style={floor ? undefined : { opacity: 0 }} /><text x="20" y="34" className="title said">{title}</text>{children}</svg>;

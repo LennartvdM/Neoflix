@@ -55,6 +55,19 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 87 · Asked three times, close by (2026-12-29)
+
+Expected: the same as 85 and 86. *Kept.* At the bed, then from behind the three with the chair beside the recording, then the three in front of their colleagues. How often they have been
+asked stands at the top right, so that the people can stand at the bottom. `Close` (`props.jsx`) is somebody from close by: use it rather than `Folk` where nobody has to walk.
+
+### 86 · How long is it kept, without people standing by (2026-12-29)
+
+Expected: that the bars don't need two people under them, and that Leiden can be shown larger. *Kept.*
+
+- The bars have the picture to themselves, with a line for every year (or month). In the first version two people stood under each chart and did nothing.
+- Leiden: a locked server beside the recording, and it drops off the screen when it's deleted; and the child's record, from which the parents get a copy in their hands.
+- The blurred servers behind the words are gone (the owner didn't like blurred things there).
+
 ### 85 · Watching together, close by (2026-12-29)
 
 Expected: that the most intimate walk of all is better from close by. It was three small people low in an empty panel under a small grey screen, on every width.
