@@ -225,8 +225,8 @@ So the sessions changed along the way. They added a closing round, in which the 
         'One that somebody has asked to discuss, of their own. In Leiden those were often chosen.',
         'And not always the same people, so that you see different colleagues do it.',
       ],
-      note: 'This is how Leiden chose during the study. All 48 recordings were looked at with the people in them, but not all of them could be shown. If you’re only beginning, we’d take one that mostly went well. That is our own suggestion.',
-      from: ['Paper 3'],
+      note: 'This is how Leiden chose during the study. All 48 recordings were looked at with the people in them, but not all of them could be shown. In Melbourne the consultant who runs the sessions picks one that shows a particular situation, or that has something in it to talk about: what went well, and what could be better. If you’re only beginning, we’d take one that mostly went well. That is our own suggestion.',
+      from: ['Paper 3', 'Weimar 2025'],
     },
     {
       kind: 'table', name: 'Cutting and blurring',

@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 123 · Which recording to show
+
+From the own-parts session, on "Who sees it first?": how Leiden chose, which stands in the results of paper 3 and which I had read over. Checked, and Melbourne's way added (Weimar 2025). The illustration session has scenes beside three
+of the parts "On your own ward", beside writing to a unit and beside the two court cases.
+
 ### 122 · To write down, and to cut
 
 Two more from the own-parts session, read and taken in: a form for what came out of a session (on "What changed because of it?"), and a table on cutting and blurring (on "Who sees it first?"). The four kinds and where they go are in
