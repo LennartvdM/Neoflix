@@ -855,11 +855,11 @@
 /* Windows' high contrast (forced colours): every background goes, and with it bars, squares and marks. So those keep their colours, a drawing stands on a light plate of its own as a photograph would, a button
    has an edge, and what is pointed at has a line round it. (2026-12-29) */
 @media (forced-colors: active) {
-  .nfg svg, .nfg i { forced-color-adjust: none; }
+  .nfg svg, .nfg i, .nfg-compare .pic s { forced-color-adjust: none; }
   .nfg svg { background: #eef3fc; border-radius: 8px; }
   .nfg button { border: 2px solid ButtonText; } .nfg button:disabled { border-color: GrayText; }
-  .nfg :is(.nfg-walk__beyond, .nfg-walk__soft, .nfg-walk__floor, .nfg-marker) { display: none; } .nfg .nfg-walk__picture svg { overflow: hidden; }
-  .nfg-says.lit { outline: 2px solid Highlight; outline-offset: 2px; }
+  .nfg :is(.nfg-walk__beyond, .nfg-walk__soft, .nfg-walk__floor, .nfg-marker) { display: none !important; } .nfg .nfg-walk__picture svg { overflow: hidden !important; } /* (over what a walk says of them on a screen) */
+  .nfg-stroke { background: none; } :is(.nfg-says.lit, .nfg-stroke.on) { outline: 2px solid Highlight; outline-offset: 2px; }
 }
 
 /* On paper a sheet by itself is one side of A4. With a mark beside every heading the longest part no longer fitted in a column whole (Melbourne's went to four), so a part may go on in the next one: never inside a line, and never right under its heading. */
