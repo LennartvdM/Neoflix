@@ -29,7 +29,7 @@ const Scene = ({ first, then, also, computer }) => {
 };
 export const WhoSees = ({ part, line }) => (
   <>
-  <p className="nfg-key">The people say who, not how many.</p>
+  <p className="nfg-key" aria-hidden="true">The people say who, not how many.</p>
   <ul className="nfg-near-it">
     {part.rows.map(([name, , asked]) => {
       const it = ORDER[name];

@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 96 · Accessibility, second round: the scrollytells and the tables (2026-12-29)
+
+- *The scrollytells:* all 111 stops read without their picture. Four lean on it. Mine was Melbourne ("the 28 and the 45 days are still there, at the same scale"); now it says what one sees: next to seven years, 28 or 45 days
+  is very little. The others ("the one in green", and twice "a dot for each") are with the sessions whose pages they are on.
+- *Tables on a phone* keep their rows and columns in what Chromium hands to a screen reader, although they are drawn as blocks. Not tried in Safari.
+- *The equipment:* each sentence says now whether it's what you get or what's difficult about it, as the two columns do.
+- *Nine hospitals:* the sentence says it all, so the marks under it aren't read out after it.
+- **Still to do:** 200 percent in a low window, together with the page itself; a real screen reader, which nobody here can try.
+
 ### 95 · Alt text and accessibility, first round (2026-12-29)
 
 The owner's new line of work (`BRIEF.md`, at the end). All figures on the 21 pages gone through as a screen reader has them, for contrast, and in high contrast.
