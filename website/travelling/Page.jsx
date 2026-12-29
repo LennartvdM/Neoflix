@@ -569,7 +569,7 @@ function Contents({ does, side, thread }) {
       {side ? null : <Threads along={thread} pictureOf={pictureOf} onFollow={does.onFollow} onGo={does.onAlong} />}
       <Outline outline={IN_CONTENTS} />
       <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures{thread ? <button type="button" onClick={() => does.onFollow(null)} title="All pages again">{thread.name}</button> : null}</h2>
-      <ol className="trv-pg__story">
+      <ol className={`trv-pg__story${thread ? ' along' : ''}`}>
         {CONTENTS.map(({ s, pages }) => (
           <li key={s} id={`place-${STORY[s].id}`} className={[pages.length > 4 && 'many', quiet(...pages) && 'quiet'].filter(Boolean).join(' ') || undefined}>
             <button type="button" className="trv-pg__beat" onClick={() => does.onShut({ s })} title="To this place in the film">

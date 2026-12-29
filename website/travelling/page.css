@@ -329,6 +329,16 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg__story ul .quiet a { padding: 6px 0 7px; }
 .trv-pg__story ul .quiet a b { font-size: 16px; }
 .trv-pg__story > .quiet > .trv-pg__beat:is(:hover, :focus-visible), .trv-pg__story ul .quiet:is(:hover, :focus-within) { opacity: 1; }
+@container leaf (min-width: 521px) {
+  .trv-pg__story.along > li { padding-bottom: 16px; }
+  .trv-pg__story.along > li:not(.quiet) > .trv-pg__beat { max-width: none; width: 100%; display: grid; grid-template-columns: clamp(92px, 15cqi, 150px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; font-size: 18px !important; line-height: 1.22 !important; }
+  .trv-pg__story.along > li > .trv-pg__beat img { grid-row: 1 / 3; margin: 0; border-radius: 10px; }
+  .trv-pg__story.along > li > .trv-pg__beat span { margin: 3px 0 4px; font-size: 11px; }
+}
+@container leaf (min-width: 521px) and (max-width: 760px) {
+  .trv-pg__story.along > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 22px; }
+  .trv-pg__story.along > li:not(.quiet) > .trv-pg__beat { grid-template-columns: 80px minmax(0, 1fr); column-gap: 12px; font-size: 16px !important; }
+}
 .trv-pg__storyhead button { margin-left: 14px; border: 0; border-radius: 99px; padding: 6px 30px 7px 14px; vertical-align: 3px; background: var(--accent) no-repeat right 12px center / 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M1 1l7 7M8 1L1 8' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); font: 500 14px/1.3 var(--text); letter-spacing: 0; color: #fff; }
 .trv-pg__storyhead button:hover { background-color: var(--brand); }
 /* Looking something up, on the contents: a field, and what is found right under it. */
