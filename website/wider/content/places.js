@@ -74,7 +74,7 @@ At the pace of Leiden, preparing the sessions takes about four to six hours a mo
 
 The most important thing you can do beforehand is to agree that recordings will never be used to assess staff.`,
     open: 'What makes a neonatal unit stop, since the four on these pages all kept going.',
-    from: ['Paper 3', 'Paper 4', 'Ellis 1999', 'Quick-start'],
+    from: ['Paper 3', 'Paper 4', 'Ellis 1999', 'Quick-start', 'Toolbox 3.1'],
   },
   'a-session': {
     title: 'What does a session look like?',
@@ -128,7 +128,7 @@ That doesn’t settle the legal side entirely. In some countries recordings for 
 
 In practice, error is a smaller part of it than you might expect. Mostly it’s about colleagues who do the same thing in different ways.`,
     open: 'Whether a recording can be used in court where you work, and how it went when there really was a serious incident on one.',
-    from: ['den Boer 2018', 'Paper 4', 'Paper 2', 'Paper 3'],
+    from: ['den Boer 2018', 'Paper 1', 'Paper 2', 'Paper 3', 'FAQ'],
   },
   'being-recorded': {
     title: 'Being recorded yourself',
