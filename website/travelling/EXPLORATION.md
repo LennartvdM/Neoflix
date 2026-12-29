@@ -583,7 +583,7 @@ colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.j
 
 ### 379. All twenty-one read to the end (2026-12-29)
 
-The last eleven pages, screen by screen at 836. They go well. Three flaws, all of them small and all of them seen at once by eye: "Colleagu-e" under a head in "Ruben looks back"; "One command, two meanings" in a column
+The last ten pages, screen by screen at 836 ("Outside neonatology" and "For a head of department" a round later than the others; nothing to change there). They go well. Three flaws, all of them small and all of them seen at once by eye: "Colleagu-e" under a head in "Ruben looks back"; "One command, two meanings" in a column
 three words wide beside its drawing (a drawing beside a text gives way first now, and keeps a third); and "Next ·" with nothing behind its dot (in a narrow window it only says "Next").
 
 What it taught: `travelling-layout` was green all the time. It now also finds a short word broken in two (and found a fourth by itself: "Afterward-s" on "What does a session look like?"), and calls a text squeezed a little sooner.

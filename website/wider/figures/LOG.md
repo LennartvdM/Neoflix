@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 72 · A phone, and a trolley (2026-12-29)
+
+- What to put in a budget: the table is still a table, and its two columns have a picture for a head: somebody with a phone on a stand, and somebody behind a trolley with all that the other column names. *Kept.* That the two aren't the same size is
+  what the table says. No prices in the picture; there is one in the whole material, and it stands in its cell.
+- First it was one picture before the part. Then it stood over the heading, and nothing tied it to the words. A column wants its own head.
+
 ### 71 · Which one looks like yours? (2026-12-29)
 
 - The longest table on the page about the four, and the first thing one meets there. Now four situations one may be in, each with its scene: one person trying whether the camera stays up, a row that sits together, a house with a camera in every room, a bed

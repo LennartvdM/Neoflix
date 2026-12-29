@@ -1,4 +1,5 @@
 /** all.jsx — the figures themselves, in one chunk of their own (Figure.jsx asks for it). A figure gets the part it stands for, and reads its numbers there. */
+import { Budget } from './budget';
 import { Yours } from './yours';
 import { Fields } from './elsewhere';
 import { Decide } from './desk';
@@ -65,6 +66,7 @@ export default {
   beyond: Beyond,
   'can-see': CanSee,
   comes: Comes,
+  budget: Budget,
   compare: Compare,
   cords: Cords,
   curtain: Curtain,
