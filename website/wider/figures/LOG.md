@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 63 · And there it is again (2026-12-29)
+
+- What Leiden got out of it: four lines, each with a scene. The one who looks at the recording does the very thing they see themselves doing; somebody holds something out to somebody who looks away, and under the screen the two look at each other; what
+  took one picture in one's memory takes a whole strip. *Kept, in place of the list*, with its words. No minutes: the paper gives none.
+
 ### 62 · What stayed (2026-12-29)
 
 - And some that stayed: the six differences between Leiden and Vienna that neither gave up, as six pairs of things: stitches and strips, one syringe and two, a hand on the drape and a hand in a bag. *Kept, in place of the table*, with all its words.
