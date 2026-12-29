@@ -30,6 +30,18 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 126 · The order after a day of adding
+
+Seven parts came in today, each where there was room. Read as a list ("On this page"), three pages had lost their line. **Now:** the examples of what changed stand together, then what happened when once wasn't enough, then how a point is
+followed up; the first look has its questions right after the conversation, and then the choosing and the cutting; what a recording can't tell is the end of "What do you record?". No words changed.
+
+- **Lesson:** a part that is right on its page can still be in the wrong place on it. Read the list of parts after adding one.
+
+### 125 · What you can't tell from the picture
+
+The own-parts session read papers 1, 4 and 6 through as well, and found one thing: how a patient is doing is hard to judge from a recording alone (the review, after Oakley and Gelbart). On "What do you record?", checked, unchanged. Its
+work is done, and its heartbeats are off. The illustration session drew the parts of rounds 122 to 124.
+
 ### 124 · When once wasn't enough
 
 Two parts from the own-parts session, which read papers 2 and 3 from beginning to end: the four points in paper 3 that needed more than one round, and how Leiden introduced a new ventilator in its sessions. Read beside table 1: exactly

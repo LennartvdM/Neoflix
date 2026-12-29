@@ -283,6 +283,8 @@ The slips under a station (`under` in `places.js`) are links. `SOURCES`
 says where each is read: a page of this site, or the publisher's by DOI.
 A new name in `under` needs an entry there; `smoke-check.mjs` checks both.
 The pages listed under "As published" (`TOOLBOX_TREE`) open the same way.
+All of this is on the map only, for a browser without WebGL. With the film (since 2026-12-29) an answer goes on to two parts of our own pages (`parts` in
+`places.js`), which open under the film, and the panel is one line, without "As published".
 Leaving for a page of ours keeps the walk in memory (`walk.js`), and the
 browser's Back restores it. So does the card you left: `WalkCard.jsx`,
 mounted by `App.jsx` outside every page, shows it on toolbox and paper

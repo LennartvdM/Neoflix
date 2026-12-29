@@ -1057,7 +1057,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, d
           </svg>
           Neoflix
         </button>
-        <small>a design study</small>
+        {films ? null : <small>a design study</small>}
       </h1>
       <div className="trv-console__ask">
         <b>{number(q)}</b>
@@ -1100,14 +1100,16 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, d
           </button>
         )}
       </div>
-      <div className="trv-console__switch" role="group" aria-label="View" inert={(hasWalked || films) && (!shut || published) ? undefined : ''}>
+      {/* (The toolbox as it was published, beside this one, belongs to the map, and so does the whole in small: in the film everything leads to our own pages, and stepping back
+          shows the whole. What is left under the line is, on a phone, whose words these are; a larger screen has that on the line, and no arrow.) */}
+      {films && !published ? null : <div className="trv-console__switch" role="group" aria-label="View" inert={(hasWalked || films) && (!shut || published) ? undefined : ''}>
         <button type="button" aria-pressed={!published} tabIndex={tab} onClick={() => onPublished(false)}>
           Travelling
         </button>
         <button type="button" aria-pressed={published} tabIndex={tab} onClick={() => (setOpen(false), onPublished(true))}>
           As published
         </button>
-      </div>
+      </div>}
       {films ? null : <div className={`trv-console__depth${published ? ' idle' : ''}`} role="group" aria-label="Depth" inert={published || shut ? '' : undefined}>
         <i>{depth < DEPTHS.length && !held && !published ? 'stay …' : ''}</i>
         {DEPTHS.map((level, i) => (
@@ -1123,7 +1125,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, d
           </button>
         ))}
       </div>}
-      <div className="trv-console__whole" inert={(hasWalked || films) && !shut ? undefined : ''}>{children}</div>
+      {films ? null : <div className="trv-console__whole" inert={hasWalked && !shut ? undefined : ''}>{children}</div>}
       {narrow || !films || published ? null : <Moves tab={tab} />}
       {narrow ? null : (
         <button type="button" className="trv-console__more" aria-expanded={open} aria-label={open ? 'Fewer controls' : 'More controls'} title={open ? 'Fewer controls' : 'More controls'} tabIndex={tab} onClick={() => setOpen(!open)}>

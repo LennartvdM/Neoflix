@@ -99,12 +99,6 @@ export const MORE = {
       from: ['Paper 2', 'Paper 4', 'Philadelphia'],
     },
     {
-      kind: 'text', name: 'What you can’t tell from the picture',
-      text: 'How a patient is doing is hard to see on a recording alone. In a study of trauma in children it was difficult to judge that without the vital signs beside it. With newborns it’s the colour, the Apgar score and how much a baby was stimulated that people see differently.\n\nSo it helps to have the monitor in the picture or next to it, as in Leiden, Philadelphia and Melbourne. And [ask the people who were there](/questions/the-first-look), because something can be obvious to them that nobody else can see.',
-      note: 'Both studies are described in the literature review from Leiden. We haven’t read them ourselves.',
-      from: ['Paper 1', 'Leiden', 'Philadelphia', 'Melbourne'],
-    },
-    {
       kind: 'steps', name: 'The sound in Leiden',
       steps: [
         { title: 'No sound', text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound.' },
@@ -113,6 +107,12 @@ export const MORE = {
       ],
       note: 'People can be recognised by their voices. So the old toolbox advises asking staff for explicit consent for the sound, and deleting it afterwards if you don’t need it.',
       from: ['Paper 4', 'Toolbox 3.3'],
+    },
+    {
+      kind: 'text', name: 'What you can’t tell from the picture',
+      text: 'How a patient is doing is hard to see on a recording alone. In a study of trauma in children it was difficult to judge that without the vital signs beside it. With newborns it’s the colour, the Apgar score and how much a baby was stimulated that people see differently.\n\nSo it helps to have the monitor in the picture or next to it, as in Leiden, Philadelphia and Melbourne. And [ask the people who were there](/questions/the-first-look), because something can be obvious to them that nobody else can see.',
+      note: 'Both studies are described in the literature review from Leiden. We haven’t read them ourselves.',
+      from: ['Paper 1', 'Leiden', 'Philadelphia', 'Melbourne'],
     },
   ],
   'the-room': [
@@ -223,6 +223,22 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 4', 'Paper 1', 'Toolbox 9', 'Toolbox 11.3'],
     },
     {
+      kind: 'table', name: 'Three more questions, and why',
+      heads: ['', 'What it brings up'],
+      rows: [
+        ['What went well?', 'Something to begin the session with.'],
+        ['Did you see anything you hadn’t noticed at the time?', 'What people did without realising it, or how long something really took.'],
+        ['What would you like to ask your colleagues?', 'A question of their own, so that the session is about something they want to know. In the film, Ruben’s was about the catheter, and it led to a tip that others could use.'],
+      ],
+      note: 'All the questions are on [the sheet for a first look](/sheets/first-look).',
+      from: ['Toolbox 10', 'Paper 2', 'film'],
+    },
+    {
+      kind: 'passage',
+      text: 'The viewing of a video with the participants prior to the session gave the necessary context and was considered a success factor and an important precondition for a safe learning environment.',
+      who: 'The team in Leiden', from: ['Paper 4'],
+    },
+    {
       kind: 'list', name: 'Which recording to show',
       lines: [
         'One with picture and sound that are good enough to follow what happens.',
@@ -247,22 +263,6 @@ So the sessions changed along the way. They added a closing round, in which the 
       ],
       note: 'That one can cut, add words and blur is advice from the old toolbox, and Leiden and Vienna did blur what could identify a patient before they watched together. How to go about it is mostly our own suggestion. Blurring doesn’t take the place of asking: for a new use, people are [asked again](/questions/other-uses).',
       from: ['Toolbox 9.2', 'Paper 6', 'Toolbox 11.3'],
-    },
-    {
-      kind: 'table', name: 'Three more questions, and why',
-      heads: ['', 'What it brings up'],
-      rows: [
-        ['What went well?', 'Something to begin the session with.'],
-        ['Did you see anything you hadn’t noticed at the time?', 'What people did without realising it, or how long something really took.'],
-        ['What would you like to ask your colleagues?', 'A question of their own, so that the session is about something they want to know. In the film, Ruben’s was about the catheter, and it led to a tip that others could use.'],
-      ],
-      note: 'All the questions are on [the sheet for a first look](/sheets/first-look).',
-      from: ['Toolbox 10', 'Paper 2', 'film'],
-    },
-    {
-      kind: 'passage',
-      text: 'The viewing of a video with the participants prior to the session gave the necessary context and was considered a success factor and an important precondition for a safe learning environment.',
-      who: 'The team in Leiden', from: ['Paper 4'],
     },
     {
       kind: 'table', name: 'How the units arrange it',
@@ -531,18 +531,6 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 3'],
     },
     {
-      kind: 'table', name: 'When once wasn’t enough',
-      heads: ['', 'What they did first', 'What they did next', 'And then'],
-      rows: [
-        ['Gloves by the sink', 'Changed the protocol, and told everybody', 'Told them again, in the newsletter', 'On later recordings the rule was followed.'],
-        ['A light that has to go into a sterile bag, and hardly fits', 'Shared tips on how to do it', 'Ordered larger bags, and made a short film with one', 'On later recordings the larger bags were used.'],
-        ['Connecting the pulse oximeter properly', 'Shared tips on how to do it', 'Gave it more attention in the training', 'It didn’t come up again.'],
-        ['Clear instructions', 'Showed good examples in the course', 'Made a time-out, with a checklist', 'It became part of ordinary care, and has been adjusted since.'],
-      ],
-      note: 'Of the 120 points 25 came back after something had been done about them, and these four are the ones the paper describes. So if a tip doesn’t help, saying it again may do, but it may also be the equipment or the training. That last sentence is ours.',
-      from: ['Paper 3'],
-    },
-    {
       kind: 'history', name: 'One command, two meanings', draw: 'changed/words',
       text: 'During intubation, not everybody understood the command to “lift” the laryngoscope in the same way. The team made a short film that shows what each command asks for, and in later sessions it didn’t come up again.',
       from: ['Paper 3'],
@@ -556,6 +544,18 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'passage',
       text: 'For me the key takeaway is the catheter bend. I’ll definitely do that next time, you saw how much easier it made things.',
       who: 'Ruben, in the film, at the end of the session', from: ['film'],
+    },
+    {
+      kind: 'table', name: 'When once wasn’t enough',
+      heads: ['', 'What they did first', 'What they did next', 'And then'],
+      rows: [
+        ['Gloves by the sink', 'Changed the protocol, and told everybody', 'Told them again, in the newsletter', 'On later recordings the rule was followed.'],
+        ['A light that has to go into a sterile bag, and hardly fits', 'Shared tips on how to do it', 'Ordered larger bags, and made a short film with one', 'On later recordings the larger bags were used.'],
+        ['Connecting the pulse oximeter properly', 'Shared tips on how to do it', 'Gave it more attention in the training', 'It didn’t come up again.'],
+        ['Clear instructions', 'Showed good examples in the course', 'Made a time-out, with a checklist', 'It became part of ordinary care, and has been adjusted since.'],
+      ],
+      note: 'Of the 120 points 25 came back after something had been done about them, and these four are the ones the paper describes. So if a tip doesn’t help, saying it again may do, but it may also be the equipment or the training. That last sentence is ours.',
+      from: ['Paper 3'],
     },
     {
       kind: 'steps', name: 'How a point is followed up',

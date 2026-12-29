@@ -55,19 +55,6 @@ export const Beyond = () => (
   </Scene>
 );
 
-/** Two hospitals, one picture: each looks at its own screen, and the recording itself stays where it is. */
-export const Shared = () => (
-  <Scene>
-    {[[56, ['doctor', 'nurse']], [164, ['nurse', 'doctor']]].map(([x, them]) => (
-      <g key={x}>
-        <rect x={x - 47} y="52" width="94" height="60" rx="8" fill="#fff" stroke={LINE} strokeWidth="1.8" /><svg x={x - 43} y="56" width="86" height="52" viewBox="-75 -45 150 90"><Recorded line={false} who={false} /></svg>
-        {them.map((as, n) => { const at = x + (n ? 21 : -21); return <g key={as}><path d={`M${at - 18} 206 q2 -20 18 -20 q16 0 18 20 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.6" /><Head x={at} y={168} k={0.8} as={as} turned /></g>; })}
-      </g>
-    ))}
-    <path d="M58 46 Q110 -4 162 46" fill="none" stroke="#5f76e6" strokeWidth="3" strokeDasharray="1 8" strokeLinecap="round" />
-  </Scene>
-);
-
 /** Busy with one thing: that is sharp, and the rest of the room isn't. */
 export const Narrow = () => (
   <Scene>

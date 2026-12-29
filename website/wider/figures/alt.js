@@ -28,7 +28,6 @@ export const ALT = {
   memory: 'A doctor and a nurse each have a clock in mind, and the two show a different time.',
   'ask-first': 'A nurse in front of a camera holds up a list of questions that reaches the floor.',
   speaks: 'A nurse at the bedside says something, and the doctor across the bed listens.',
-  shared: 'Two groups, each in front of a recording. A dotted line joins the two screens.',
   beyond: 'A nurse and a doctor hold their papers side by side. Above them is a recording.',
   cover: 'A nurse puts the cap on a camera.',
   presented: 'Somebody gives a presentation. All three in the audience have a question.',

@@ -116,7 +116,7 @@ export const WHERE = {
     'How much sedation is needed': { ...beside('speaks'), holds: ['the nurse knows the baby best'] },
     'How a point is followed up': { figure: 'rounds', how: 'after', high: 460, holds: ['Leiden reviewed one kind of procedure a month and three in turn, so each came round after three months.', 'the gloves were still by the sink', 'So it was said once more, this time in the newsletter.', 'after nine months that was 120 points'] } },
   'two-units': {
-    'How they went about it': { ...beside('shared'), holds: ['they shared the screen, not the file'] },
+    'How they went about it': { figure: 'together', how: 'instead', whole: true, high: 1100, holds: ['they shared the screen, not the file', 'Choose a procedure', 'Find a recording on each side', 'Make a checklist from both guidelines', 'Take out what identifies somebody', 'Watch both, with a chair from each unit', 'Take it home'] },
     'What a guideline doesn’t show': beside('beyond'),
     'On your own ward': beside('guidelines'),
     'Seven differences': {

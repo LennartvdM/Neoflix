@@ -55,13 +55,23 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 103 · A scene for every step (2026-12-29)
+
+Measured again, at 836 by 975: the longest stretch without anything to look at is now, on nearly every page, the list of sources at the end, and that may stay quiet. The longest that is really read was
+*How they went about it* (two-units): one small scene at the top, and then five steps beside an empty column.
+
+- **Six steps, six scenes** (`together.jsx`), the two units in two colours: a tube both know, two recordings that look alike, two guidelines that become one list, the patient's data covered, four people before two
+  screens, and the notes home. *Kept, in place of the list, which it is itself*: numbered, every word and link as it was. First there was an equals sign between the two recordings, but the text says "as alike as
+  possible"; and the lists at home were ticked off, while they only "wrote down what became of it".
+- The scene that stood there (`Shared`) is gone; the fourth and fifth step say it now.
+
 ### 102 · Five moments, and what the picture doesn't show (2026-12-29)
 
 Expected: that somebody on the contents finds the right list under *What there is to use* before reading one.
 
 - **What there is to use**: five long lists, with nothing to look at. A small scene at the head of each (`moments.jsx`), by the moment: reading a plan together, the camera on its tripod, four people before a
-  recording, a list with one thing left to do, a shelf. They only repeat the name under them, so a screen reader passes over them, and paper leaves them out. *Ready, not placed yet*: it takes one line in
-  `Page.jsx`, which is the story's; tried there at 836 and taken out again. The check fails when a list gets a name without a picture.
+  recording, a list with one thing left to do, a shelf. They only repeat the name under them, so a screen reader passes over them, and paper leaves them out. *Kept*: the story's
+  session placed them; on a phone they stay out, because the lists are folded there. The check fails when a list gets a name without a picture.
 - **What you can’t tell from the picture** (what-is-recorded, new from the own-parts session): the same baby on two recordings, one with a question mark, one with the monitor in it. *Kept*, with its sentence.
 
 ### 101 · When once wasn't enough (2026-12-29)

@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
-import { STORY, QUESTIONS, UNITS, SOURCES, answerOf } from './places.js';
+import { STORY, QUESTIONS, UNITS, answerOf } from './places.js';
 import { STAGE, SEAMS_OPEN_AT, cellOf, roomOf, sceneOf } from './world.js';
 import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
@@ -41,7 +41,7 @@ export function saidAt(name) {
     film: cell.film,
     open: cell.open,
     aside: cell.aside,
-    under: QUESTIONS[q].under,
+    further: QUESTIONS[q].parts,
     more: pageOf(q),
   };
 }
@@ -63,19 +63,14 @@ const pageOf = (q) => (ROUTE_META[`/questions/${QUESTIONS[q].slug}`] ? `/questio
 /** That page, opened under the film (site.js); `onRead` is not there where there is no film to stay above it. */
 const readOf = (to) => to.split('/').pop();
 
-/** What an answer rests on, and first the way to its page: that has all of this and more, so it stands where "More on this" stood, and takes no line of its own. */
-function Sources({ under, onLeave, door }) {
+/** Where an answer goes on: first the way to its page, and then two parts of our own pages, that open under the film. (What it rests on stands on the page, and in the panel.) */
+function Further({ parts, onLeave, onRead, door }) {
   return (
     <p className="trv-words__under">
-      {door || <span>More on this</span>}
-      {under.map(([name, short]) => {
-        const { to, doi, title } = SOURCES[name];
-        const props = { key: name, title, 'aria-label': `More on this: ${short}, ${name}` };
-        return to ? (
-          <Link to={to} onClick={onLeave} {...props}>{short}<small>{name}</small></Link>
-        ) : (
-          <a href={`https://doi.org/${doi}`} target="_blank" rel="noopener noreferrer" {...props}>{short}<small>{name}</small></a>
-        );
+      {door}
+      {parts.map(([page, part, says]) => {
+        const opens = (event) => { if (!onRead || event.metaKey || event.ctrlKey || event.shiftKey) { onLeave?.(event); return; } event.preventDefault(); onRead(page, { part }); };
+        return <Link key={part} to={`/questions/${page}`} onClick={opens}>{says}</Link>;
       })}
     </p>
   );
@@ -229,7 +224,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         </p>
       ) : null}
       {said.film && !aside && (said.story ? cue >= 2 : deep) ? <Moment film={said.film} /> : null}
-      {(said.under || said.more) && !said.beats && deep ? <Sources under={said.under || []} onLeave={onLeave} door={said.more ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}>The whole story</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}>The whole story</Link>) : null} /> : null}
+      {(said.further || said.more) && !said.beats && deep ? <Further parts={said.further || []} onLeave={onLeave} onRead={onRead} door={said.more ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}>The whole story</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}>The whole story</Link>) : null} /> : null}
     </>
   );
   return (

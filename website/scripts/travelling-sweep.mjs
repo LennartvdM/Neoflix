@@ -334,23 +334,14 @@ async function swipe() {
       const at = await page.evaluate(() => window.location.search);
       if (at !== to) found.push(`swipe: it ends at ${at}, not at ${to}`);
     }
-    // "As published" is a page: there the same swipe scrolls it, and goes nowhere.
+    // The panel opens, and nothing in the film leads to the toolbox as it was published.
     const was = await page.evaluate(() => window.location.search);
     await page.locator('.trv-console__more').click();
     await page.waitForTimeout(500);
-    await page.locator('.trv-console__switch button').last().click();
-    await page.waitForTimeout(1200);
-    await send('touchStart', 190, 480);
-    for (let k = 1; k <= 20; k += 1) {
-      await send('touchMove', 190, 480 - k * 14);
-      await page.waitForTimeout(16);
-    }
-    await send('touchEnd');
+    if (await page.locator('.trv-console__switch').count()) found.push('swipe: the panel still offers the toolbox as it was published');
+    await page.locator('.trv-console__more').tap();
     await page.waitForTimeout(500);
-    if (!(await page.evaluate(() => [...document.querySelectorAll('.trv-docs, .trv-docs > *')].some((e) => e.scrollTop > 100)))) found.push('swipe: the page as published does not scroll');
-    if ((await page.evaluate(() => window.location.search)) !== was) found.push('swipe: over the page as published it went somewhere');
-    // And with a finger to a source and back: what leads back has to be on the screen there.
-    await page.locator('.trv-console__switch button').first().tap();
+    // And with a finger to its page and back: what leads back has to be on the screen there.
     // (What an answer rests on is on its page there, and the way to it comes with the last of its beats: phone.js.)
     await lastBeat(page);
     await page.locator('.trv-words__read').tap({ timeout: 15000 });
