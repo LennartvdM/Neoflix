@@ -592,6 +592,10 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 422. The two cards at the end of a page are alike (2026-12-29)
+
+"Next" had an empty strip at its foot, kept for "Scroll on", so it stood askew beside "Before this". The badge comes in the corner at the top now, where it says what place the page belongs to; that steps aside for it.
+
 ### 421. Merged: acted out on a bed, and four small pictures for what helps (2026-12-29)
 
 The illustration session's rounds 112 and 113: a colleague who plays the patient beside "In your own department", and "What helps, according to Leiden" with a picture for each line where there was one scene that also stood elsewhere. High contrast in Windows no longer shows
