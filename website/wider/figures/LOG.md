@@ -55,13 +55,18 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 99 · What you can tell the team, and what came out of a session (2026-12-29)
+
+- Six marks for the own-parts session's two new sheets. *Kept.* The best one is *Where each kind goes*: one point that goes to one of four. The marks show at `/sheets/…` too now.
+- Beside a form a mark made the first line shorter than the others, so the columns didn't stand under each other, on the older sheets as well. It takes no room there any more.
+- *Afterwards* (the form for after a session) has none on purpose: nothing beside a question about how it was for you.
+
 ### 98 · Nine marks for the four units' sheets (2026-12-29)
 
 The own-parts session made a sheet for each unit, with the same nine headings in the same order. So there are nine marks, the same on all four: laid side by side one finds the same part at once. *Kept.* The first version said
 something untrue: glasses at *With what* (Melbourne has none), and a recording one can play at *Can parents see them?* (there they can't). A mark that several share **names the subject, never the answer**.
 
-- The sheets at their own address (`/sheets/…`, `pages/Plain.jsx`) show no marks yet, the older ones neither: that is one line in a file that isn't mine. Asked, with the line; tried here, and all of them still fit on one
-  side of A4.
+- The sheets at their own address (`/sheets/…`, `pages/Plain.jsx`) showed no marks, the older ones neither: two lines in a file that isn't mine. Asked, and the own-parts session put them in.
 - *From the owner, by way of the story's session:* every illustration one points at takes a step forward, by one rule of theirs (`travelling/forward.js`), and footage gets its colours in that same step. So no hover of my own
   on a drawing as a whole.
 

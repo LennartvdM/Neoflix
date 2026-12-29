@@ -46,7 +46,7 @@ export const WHERE = {
     'If you’re the only one so far': beside('alone'),
     'Step by step': { figure: 'begins', how: 'instead', words: 'All of it in a list', high: 4200 },
     'What Leiden ran into': { figure: 'ran-into', how: 'instead', whole: true, high: 400 },
-    'Who you need': { figure: 'need', how: 'instead', whole: true, high: 420, holds: ['Five people, whom the toolbox introduces by name', 'Five trained chairs, doctors and nurses, who take turns', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety'] },
+    'Who you need': { figure: 'need', how: 'instead', whole: true, high: 420, holds: ['Five people, whom the old toolbox introduces by name', 'Five trained chairs, doctors and nurses, who take turns', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety'] },
     'How it grew in Leiden': { figure: 'grew', how: 'instead', whole: true, high: 230, holds: ['The baby and the hands, at birth', 'Weekly review, mostly with doctors', 'Also the whole room, with sound, and procedures on the unit', 'Neoflix: every other week, with doctors and nurses'] },
     'What holds other units back': { figure: 'holds-back', how: 'instead', whole: true, high: 440, holds: ['Of the 95 who were asked, 52 answered. Eight use video review, and these are the nine who would like to but can’t.', 'Of the 44 that don’t'] },
   },
@@ -157,7 +157,7 @@ export const WHERE = {
 export const GLANCE = { figure: 'glance', high: 96 };
 
 /** A small mark at the head of a sheet's part (marks.jsx): how many parts of it have one. They float beside the lines, so a sheet stays one sheet of paper. */
-export const MARKED = { overview: 4, proposal: 5, chair: 4, 'first-look': 4, parents: 3, agreement: 2, leiden: 9, vienna: 9, philadelphia: 9, melbourne: 9 };
+export const MARKED = { overview: 4, proposal: 5, chair: 4, 'first-look': 4, parents: 3, agreement: 2, team: 3, points: 3, leiden: 9, vienna: 9, philadelphia: 9, melbourne: 9 };
 export const sheetMark = (sheet, n) => (n < (MARKED[sheet] || 0) ? { figure: 'mark', high: 40 } : {});
 
 export const keyOf = (part) => part.name || part.figure || part.who;
