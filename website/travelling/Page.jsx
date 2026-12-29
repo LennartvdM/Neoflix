@@ -434,7 +434,7 @@ function On({ slug, thread, does }) {
   return (
     <nav className="trv-pg__on" aria-label="On from here">
       {was >= 0 ? along(was, -1) : before && !thread ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : contents('All of it')}
-      {will >= 0 ? along(will, 1) : next && !thread ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next · {placeName(homeOf(next))}</span>{PLACES[next].title}</Go> : contents(thread ? `That was the last of ${thread.name}` : 'That was the last', 'next')}
+      {will >= 0 ? along(will, 1) : next && !thread ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next<i> · {placeName(homeOf(next))}</i></span>{PLACES[next].title}</Go> : contents(thread ? `That was the last of ${thread.name}` : 'That was the last', 'next')}
     </nav>
   );
 }

@@ -15,6 +15,11 @@
 /* With something to look at beside it: that is there where both have room, and else above it (a drawing), or not at all (a scene that only keeps one company). */
 .trv-pg__drawn { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(200px, 300px); gap: 14px clamp(24px, 4cqi, 44px); align-items: center; }
 .trv-pg__drawn.left { grid-template-columns: minmax(200px, 300px) minmax(0, var(--measure)); }
+/* (In a narrow section the drawing gives way first: what is to read keeps two thirds.) */
+@container part (max-width: 760px) {
+  .trv-pg__drawn { grid-template-columns: minmax(0, 1fr) minmax(0, 32%); }
+  .trv-pg__drawn.left { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); }
+}
 .nfg-beside { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(200px, 1fr); gap: 0 clamp(24px, 4cqi, 44px); align-items: center; }
 .nfg-beside.left { grid-template-columns: minmax(200px, 1fr) minmax(0, var(--measure)); }
 

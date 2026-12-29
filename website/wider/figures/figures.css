@@ -319,8 +319,8 @@
   .nfg-squares { grid-auto-columns: 9px; grid-template-rows: repeat(3, 9px); }
   .nfg-of > div { grid-template-columns: repeat(20, minmax(0, 1fr)); }
   .nfg-bars dd { grid-template-columns: minmax(0, 1fr) 80px; gap: 8px; }
-  .nfg-talk dl > div, .nfg-talk dl > .right { margin-inline: 0; grid-template-columns: 52px minmax(0, max-content); gap: 0 10px; }
-  .nfg-talk dl > .right { grid-template-columns: minmax(0, max-content) 52px; }
+  .nfg-talk dl > div, .nfg-talk dl > .right { margin-inline: 0; grid-template-columns: 64px minmax(0, max-content); gap: 0 10px; }
+  .nfg-talk dl > .right { grid-template-columns: minmax(0, max-content) 64px; }
   .nfg-talk dt { white-space: normal; }
   .nfg-talk dt svg { width: 42px; }
   .nfg .nfg-ends { display: flex; justify-content: space-between; height: auto; margin: 7px 0 0; }
@@ -702,7 +702,7 @@
 .nfg-week .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-week .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-week .half { fill: #cfd8fb; } .nfg-week .seal { fill: #8fa1f4; }
 .nfg-week .ink { fill: none; stroke: var(--doctor); stroke-width: 3.4; stroke-linecap: round; } .nfg-week .written { fill: none; stroke: #b9c8e4; stroke-width: 3; stroke-linecap: round; } .nfg-week .yes { fill: none; stroke: var(--nurse); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .nfg-week table { width: 100%; border-collapse: collapse; } .nfg-week :is(th, td) { padding: 17px 20px; text-align: left; vertical-align: top; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-week thead th { font: 600 12px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); } .nfg-week tbody th { width: 128px; font: 500 17px/1.25 var(--display); color: var(--brand); }
+.nfg-week thead th { font: 600 12px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); } .nfg-week tbody th { width: 146px; font: 500 17px/1.25 var(--display); color: var(--brand); }
 .nfg-week td { width: 45%; font-size: 15.5px; line-height: 1.6; color: var(--ink); transition: background 0.4s; } .nfg-week td + td { width: auto; color: var(--soft); } .nfg-week td.on { background: rgba(95, 118, 230, 0.07); }
 @container (max-width: 640px) { .nfg-week :is(table, tbody, tr, th, td) { display: block; width: auto; } .nfg-week thead { display: none; } .nfg-week tr { padding: 18px 16px; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-week :is(tbody th, td, td + td) { width: auto; padding: 0; border: 0; } .nfg-week td { margin-top: 10px; } .nfg-week td::before { content: attr(data-head); display: block; font: 600 12px/1.6 var(--text); color: var(--teal); } }
 @media print { .nfg-week > svg { position: static; } }

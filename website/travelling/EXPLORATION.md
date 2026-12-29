@@ -581,6 +581,13 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 379. All twenty-one read to the end (2026-12-29)
+
+The last eleven pages, screen by screen at 836. They go well. Three flaws, all of them small and all of them seen at once by eye: "Colleagu-e" under a head in "Ruben looks back"; "One command, two meanings" in a column
+three words wide beside its drawing (a drawing beside a text gives way first now, and keeps a third); and "Next ·" with nothing behind its dot (in a narrow window it only says "Next").
+
+What it taught: `travelling-layout` was green all the time. It now also finds a short word broken in two (and found a fourth by itself: "Afterward-s" on "What does a session look like?"), and calls a text squeezed a little sooner.
+
 ### 378. Tables with room for their words (2026-12-29)
 
 Three more pages read to their end: "We already debrief", "What does it take?" and "Can two units watch together?". What was cramped was the plain table: names of one word had a third of the width, and beside them the

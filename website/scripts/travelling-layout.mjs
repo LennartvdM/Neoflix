@@ -53,6 +53,12 @@ function looks() {
       if (a.el !== b.el && a.m.left < b.m.right && b.m.left < a.m.right && !(a.drawn && b.drawn)) faults.push(`over each other: ${says(a.el)} and ${says(b.el)}`);
     }
   });
+  // A short word broken in two. ("Colleagu-e", under a head, where the column was 52 px.)
+  new Set(lines.filter((l) => !l.drawn).map((l) => l.el)).forEach((el) => {
+    const word = el.textContent.trim();
+    if (el.childElementCount || !/^[\p{L}’]{2,13}$/u.test(word)) return;
+    if (new Set(lines.filter((l) => l.el === el).map((l) => Math.round(l.r.top))).size > 1) faults.push(`broken in two: ${says(el)}`);
+  });
   // Out of its section, or out of its card.
   const page = root.closest('.trv-pg__scroll').getBoundingClientRect();
   lines.filter((l) => !l.drawn).forEach(({ el, r }) => {
@@ -70,7 +76,7 @@ function looks() {
     // (Not the names over a column of small pictures: those are a word or two, travelling/SECTIONS.md.)
     if (!el.closest('.nfg-uses thead') && el.textContent.trim().length > 70 && /block|list-item|table-cell|grid|flex/.test(css.display) && [...el.childNodes].some((x) => x.nodeType === 3 && x.data.trim().length > 25)) {
       const wide = el.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
-      if (wide > 0 && wide / parseFloat(css.fontSize) < 7.5) faults.push(`squeezed into ${Math.round(wide)} px: ${says(el)}`);
+      if (wide > 0 && wide / parseFloat(css.fontSize) < 8) faults.push(`squeezed into ${Math.round(wide)} px: ${says(el)}`);
     }
   });
   // (Did it look at anything at all?)

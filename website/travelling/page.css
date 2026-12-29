@@ -310,7 +310,8 @@
 .trv-pg__on a.seen img { grid-row: 1 / span 2; align-self: center; width: 100%; height: auto; border-radius: 10px; background: #dfe8f6; }
 .trv-pg__on a.seen span { align-self: end; }
 .trv-pg__on a.next.seen { padding-bottom: 46px; } /* (room for “Scroll on”: a title may be long) */
-.trv-pg__on span { display: block; margin-bottom: 2px; font: 14px/1.6 var(--text); opacity: 0.85; }
+.trv-pg__on span { display: block; margin-bottom: 2px; font: 14px/1.6 var(--text); opacity: 0.85; text-wrap: wrap; } .trv-pg__on span i { font-style: normal; }
+@container leaf (max-width: 760px) { .trv-pg__on span i { display: none; } } /* (no room for where it is as well: the title is enough) */
 
 /* The contents: the story down the side, the pages under each of its places. */
 .trv-pg__story { margin-top: clamp(26px, 4vw, 44px); display: grid; }
