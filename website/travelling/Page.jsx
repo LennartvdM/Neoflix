@@ -43,6 +43,7 @@ const AIR = 34; // px between the top of the text and a part one was brought to:
 /** Brings `el` to the top of the text it is in. */
 const bring = (el, behavior = 'auto') => {
   const all = el.closest('.trv-pg__scroll');
+  el.dispatchEvent(new Event('brought')); // (a sheet opens for who comes for it)
   all.scrollTo({ top: all.scrollTop + el.getBoundingClientRect().top - all.getBoundingClientRect().top - AIR, behavior });
 };
 const pageWith = (sheet) => ORDER.find((slug) => PLACES[slug].sheets?.includes(sheet));
@@ -317,11 +318,21 @@ function printOnly(el) {
 
 /** How large each is printed by itself, in points: as large as fits one sheet of paper, A4 or Letter, with half a point to spare (page.css, `--pt`). Most are 13; these have more on them. */
 const PAPER = { overview: 12, agreement: 12, parents: 12.5, proposal: 9.5 };
-/** What somebody takes along, in full on the page it belongs to, and printed by itself. */
+const [PEEK, LITTLE] = [430, 150]; // px: how much of a sheet one sees at first (page.css, `.closed`), and how much more there has to be to close it at all
+/** What somebody takes along, on the page it belongs to, and printed by itself. One sees its beginning; all of it for who asks, for who comes for it (`brought`), and on paper. */
 function Sheet({ id, does }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const opens = () => setOpen(true);
+    if (el.scrollHeight < PEEK + LITTLE) opens();
+    el.addEventListener('brought', opens);
+    return () => el.removeEventListener('brought', opens);
+  }, []);
   const { title, use, parts, note, ticks } = SHEETS[id];
   return (
-    <section className="trv-pg__sheet" id={`sheet-${id}`} style={{ '--alone': `${PAPER[id] ?? 13}pt` }}>
+    <section ref={ref} className={`trv-pg__sheet${open ? '' : ' closed'}`} id={`sheet-${id}`} style={{ '--alone': `${PAPER[id] ?? 13}pt` }}>
       <header>
         <span>To take along</span>
         <h2>{title}</h2>
@@ -338,6 +349,7 @@ function Sheet({ id, does }) {
         ))}
       </div>
       {note ? <p className="trv-pg__small">{note}</p> : null}
+      {open ? null : <button type="button" className="trv-pg__all" onClick={() => setOpen(true)}>Read all of it</button>}
     </section>
   );
 }
@@ -671,14 +683,15 @@ function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }
     // Which section one is reading: the one somebody was brought to, until they scroll; else the last that has come up to where one reads.
     if (isContents) return;
     // (A quote or a drawing between two of them has no name: it goes with what is above it. Near the end of the page that line goes down to its foot, or the last ones would never have their turn.)
-    const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"])')];
+    const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"])')];
     const line = top + Math.max(el.clientHeight * READS, el.clientHeight - (el.scrollHeight - el.clientHeight - el.scrollTop));
     const at = settles.current?.below === undefined && settles.current ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < line).pop();
-    const nr = Number(at?.querySelector('[id^="part-"]')?.id.slice(5) ?? NaN);
+    const sheet = at?.querySelector('[id^="sheet-"]')?.id.slice(6);
+    const nr = sheet ? MORE[slug].length - 1 : Number(at?.querySelector('[id^="part-"]')?.id.slice(5) ?? NaN); // (a sheet: what stands beside it is still about the last part)
     const near = parts.filter((part) => part.getBoundingClientRect().top < top + 80).pop();
-    kept.at[slug] = near ? { id: near.querySelector('[id^="part-"]').id, below: near.getBoundingClientRect().top - top } : { top: el.scrollTop };
+    kept.at[slug] = near ? { id: near.querySelector('[id^="part-"], [id^="sheet-"]').id, below: near.getBoundingClientRect().top - top } : { top: el.scrollTop };
     const said = Number.isNaN(nr) ? null : MORE[slug].slice(0, nr + 1).map((part) => part.name).filter(Boolean).pop(); // (what has no name belongs to what is above it)
-    does.onReads(said ?? null);
+    does.onReads(said ?? null, sheet ? SHEETS[sheet].title : null);
   };
   useLayoutEffect(() => {
     if (goes) return;
@@ -950,12 +963,12 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
               <b aria-current="page">{PLACES[slug].title}</b>
             </>
           ) : null}
-          {parts ? <Parts key={slug} outline={parts} now={side ? part : null} /> : null}
+          {parts ? <Parts key={slug} outline={parts} now={side ? (reads.slug === slug && reads.sheet) || part : null} /> : null}
           {side ? null : <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>Back to the film</button>}
         </nav>
         <div className="trv-pg__leaves">
           {/* (The one that is there first: so the one that goes is not moved in the document, and stays where it was scrolled to.) */}
-          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ ? was_ : { slug: leaf.slug, part: part_ })), onNamed: setGone }} />)}
+          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone }} />)}
         </div>
       </div>
     </div>

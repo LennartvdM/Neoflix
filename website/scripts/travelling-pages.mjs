@@ -201,6 +201,7 @@ const inWindow = async (name, viewport, phone) => {
     await tool.click();
     await page.waitForTimeout(500);
     const near = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__main h2')].filter((x) => { const t = x.getBoundingClientRect().top - x.closest('.trv-pg__scroll').getBoundingClientRect().top; return t >= 0 && t < 210; }).length);
+    if (sheet && await page.evaluate((t) => [...document.querySelectorAll('.trv-pg__sheet.closed h2')].some((h) => h.textContent === t), name)) fault('contents', `"${name}" is not open for who comes for it`);
     if (!near) fault('contents', `"${name}"${sheet ? ' (a sheet)' : ''} doesn't open at its part of the page`);
   }
   await page.goto(`${base}/travelling/?read=${ORDER[2]}`);

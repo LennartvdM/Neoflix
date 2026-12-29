@@ -579,6 +579,14 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 376. A page read to its end (2026-12-29)
+
+"How do we start?" and "How do you keep it going?" screen by screen at 836, as somebody reads them. With all the scenes in it they go well, until the end: "How do we start?" closed with five screens of small
+lists, two sheets to print, written out. Now one sees a sheet's beginning and "Read all of it"; whoever comes for it (from the contents, a link, the list of what is on the page) finds it open, and on paper it is
+always whole. And the bar went on naming the last section while one read a sheet; it says the sheet's name now.
+
+**Kept.** What it taught: the end of a page is where nobody looks, us included.
+
 ### 375. The story as Melbourne tells it, and a Back that goes back (2026-12-29)
 
 A hospital chosen in the contents lay in the column, and the long list beside it took no notice. Now each page in the list says what it has about that hospital (or subject) and leads straight to it; a page
