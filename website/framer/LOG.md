@@ -93,3 +93,22 @@ element, out of sight, that answers for the window. The figures' source isn't to
 The owner bought Basic and asked for the domain. The first try was refused ("this site's plan doesn't include custom domains"); a little later, in a newly opened session, the limit read 50 GB and `api.domains.add("story.neoflix.care")` went through. Status: pending.
 
 **The record, at Netlify DNS, by the owner:** CNAME, name `story`, value `sites.framer.app`. Nothing else at neoflix.care changes. The domain has no version yet: once the record is there, see whether it serves the site by itself or needs one more publish.
+
+## 7 · Snags of Framer's own (2026-12-29)
+
+The owner: don't carry along what the other sessions make, "it's going to burn a lot of tokens … hunt Framer-specific snags instead", and says when a sprint of theirs is ready. So this is still the site as of c4212c5. **When it comes in: code and CMS together.** A drawing is found by its position in
+`more.js`, and the order of parts has changed since (the-first-look, what-changed); new code on the old CMS puts drawings with the wrong part. There is no program yet that brings the CMS up to date: that has to be made first.
+
+**No drawing knew how narrow it was.** Their rules for little room ask a container (`part`, `leaf`) that the site's page is, and in Framer nothing was. Four pages were wider than a phone (to 492 px). Now the box of a drawing is that container (`NeoflixFrame`). All 24 addresses at 390: none wider.
+
+**Each part has an address**: `/questions/a-session#a-session-04`. Framer can't give an anchor to what a CMS list repeats (`elementId` takes no variable), so the list has an override (`NeoflixParts`), which also holds the place while what is above it goes on loading.
+"What there is to use" leads to the part itself (`NeoflixUse`, addresses made by `build.mjs` out of `tools.js`); six lines that were missing there are in. The film may ask for a part by its name, as it does in the newer version (`engine/anchors.js`; that way is only checked in a table, not walked).
+
+**Also:** the site's icon instead of Framer's; a picture for sharing (`share.png`, out of the film; a page has its own); a 404 of our own. The badge went by itself with the paid plan. There are no numbered lists that go on from another, so that snag didn't exist.
+
+**Seen live** (framer.app): five parts opened at their address, at three widths, and one by way of the contents, all within 10 px of where they should be; 21 pages, home, contents and 404 without errors at 390. At 810 and 1440 the round before these changes: nothing too wide, no errors.
+
+**Open:**
+- Framer's "Edit content" button (a black pencil) is there for a visitor who isn't signed in, on framer.app. See whether it is on story.neoflix.care; if so, switch it off, or hide `#__framer-editorbar-container`.
+- In the browser most pages get the description of the whole site; what the server sends is right, so search and sharing are too.
+- Looking something up on the contents. The toolbox's clip. Safari, and a real phone.

@@ -23,7 +23,7 @@ A newer version of the site drops in by running `build` and `push` again. Nothin
 | Tables, lists, sources, page before and next | `NeoflixFigure`: the drawing that belongs to a part; about 50 of them hold the words of that part as well |
 
 `NeoflixFrame` stands between the two; `NeoflixEngine` and `engine/` are three.js and our own source, bundled. The engine is handed Framer's React.
-Planned, not made yet: the pages and the text styles in the project itself.
+Overrides on what is Framer's own: `NeoflixBack` (back to that place in the film), `NeoflixParts` (an address for each part), `NeoflixUse` (the lines of "What there is to use" lead to a part).
 
 ## The pages in Framer
 

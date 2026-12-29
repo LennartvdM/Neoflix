@@ -26,6 +26,10 @@ import { build } from 'esbuild';
 import { QUESTIONS, STORY } from '../travelling/places.js';
 import { SITE_URL } from '../shared/routeMeta.js';
 import { content } from './content.mjs';
+import { anchorOf } from './engine/anchors.js';
+import { TOOLS } from '../wider/content/tools.js';
+import { PLACES } from '../wider/content/places.js';
+import { SHEETS } from '../wider/content/sheets.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, '..');
@@ -128,6 +132,14 @@ for (const name of files) {
   });
   put(called[name], NOTE + text);
 }
+// What there is to use, by what it is called on the contents: the address of that very part (code/NeoflixUse.tsx).
+const sheetPage = (id) => Object.keys(PLACES).find((slug) => PLACES[slug].sheets?.includes(id));
+put('engine/tools.tsx', `${NOTE}export default ${JSON.stringify(Object.fromEntries(TOOLS.flatMap(({ of }) => of).map(({ page, part, sheet, as }) => {
+  const on = page || sheetPage(sheet);
+  const at = anchorOf(on, sheet ? `sheet-${sheet}` : { part });
+  if (!at) throw new Error(`"What there is to use" would lead nowhere: ${part || sheet}`);
+  return [as || part || SHEETS[sheet].title, `/questions/${on}#${at}`];
+})), null, 1)};\n`);
 put('engine/styles.tsx', `${NOTE}export default ${JSON.stringify(css)};\n`);
 put('NeoflixMedia.tsx', `${NOTE}// Where each file is on Framer's servers: filled by push.mjs, once they are there.\nexport default ${JSON.stringify(Object.fromEntries(Object.keys(media).map((path) => [path, `__MEDIA__/${media[path].name}`])), null, 1)};\n`);
 for (const name of readdirSync(resolve(here, 'code'))) {

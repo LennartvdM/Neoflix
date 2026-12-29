@@ -6,6 +6,7 @@
  *   Parts   what a page has under its answer: each a name, its text as Framer's own rich text, its source, and the number of its drawing.
  * So on a page in Framer both are Framer's: its text styles, its layout, its lists. Only the film above and the drawings beside are code.
  */
+import { HELD as LATER, anchorOf, numbered } from './engine/anchors.js';
 import { homeOf, ORDER, placeAtHome } from './order.mjs';
 import { SOURCES, STORY, UNITS, answerOf } from '../travelling/places.js';
 import { SCENES, addressOf, storyAddress } from '../travelling/world.js';
@@ -44,7 +45,7 @@ const KINDS = {
   dialogue: ({ lines, at }) => `${lines.map(({ who, text }) => `<p><strong>${esc(who)}</strong> ${esc(text)}</p>`).join('')}<p>Word for word, from the film’s subtitles${at != null ? `, from ${clock(at)}` : ''}.</p>`,
   history: ({ text }) => prose(text),
   text: ({ text }) => prose(text),
-  clip: null, // not yet: the videos themselves have to be taken along first (build.mjs reports it as held)
+  ...Object.fromEntries(Object.keys(LATER).map((kind) => [kind, null])), // not yet (build.mjs reports them as held)
 };
 
 /** With `mail: false` the parts that have the units' mail addresses stay out. (They are public: in the old toolbox, where the units invite one to write.) */
@@ -55,7 +56,7 @@ export function content({ mail = true } = {}) {
     const { title, text, open, from, sheets } = PLACES[slug];
     const home = homeOf(slug);
     let count = 0;
-    const add = (part) => parts.push({ slug: `${slug}-${String(parts.filter((p) => p.page === slug).length + 1).padStart(2, '0')}`, page: slug, order: parts.length, name: '', from: '', figure: -1, says: false, ...part });
+    const add = (part) => parts.push({ slug: numbered(slug, parts.filter((p) => p.page === slug).length), page: slug, order: parts.length, name: '', from: '', figure: -1, says: false, ...part });
     (MORE[slug] || []).forEach((part, at) => {
       if (!(part.kind in KINDS)) throw new Error(`content.mjs has no way to write a part of kind "${part.kind}" (${slug}, ${part.name})`);
       if (!KINDS[part.kind]) return void held.push(`${slug}: ${part.name || part.kind}`);
@@ -64,7 +65,8 @@ export function content({ mail = true } = {}) {
       if (part.kind === 'steps') count += part.steps.length;
       const foot = [part.note ? line(part.note) : '', part.from ? `From: ${froms(part.from)}.` : ''].filter(Boolean).join(' ');
       if (!mail && HELD.test(JSON.stringify(part))) return void held.push(`${slug}: ${part.name || part.kind}`);
-      add({ name: part.name || '', kind: part.kind, body, from: foot, figure: figureAt(slug, part) ? at : -1, says: figureAt(slug, part)?.how === 'instead' }); // `says`: the drawing holds the words as well, so the text is not set under it once more
+      add({ name: part.name || '', kind: part.kind, body, from: foot, figure: figureAt(slug, part) ? at : -1, says: figureAt(slug, part)?.how === 'instead' });
+      if (mail && part.name && MORE[slug].findIndex(({ name }) => name === part.name) === at && anchorOf(slug, { part: part.name }) !== parts.at(-1).slug) throw new Error(`the film would lead to the wrong part: ${slug}, ${part.name}`); // `says`: the drawing holds the words as well, so the text is not set under it once more
     });
     (sheets || []).forEach((id) => {
       const sheet = SHEETS[id];
