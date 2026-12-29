@@ -7,7 +7,7 @@
 //
 //   node scripts/travelling-check.mjs
 import { MORE } from '../wider/content/more.js';
-import { ORDER } from '../travelling/site.js';
+import { ORDER, PARTS, pageUnder } from '../travelling/site.js';
 import { ABOUT, THREADS } from '../travelling/threads.js';
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
 import { ARRANGED, arrange, roomFor } from '../travelling/captions.js';
@@ -207,6 +207,11 @@ SHAPES.forEach(([w, h]) => {
   problems.splice(before, Infinity, ...problems.slice(before).map((p) => `${w}×${h}: ${p}`));
 });
 
+// Places of the story that share a page each have a part of it (site.js, `PARTS`): it is there.
+for (const [id, part] of Object.entries(PARTS)) {
+  const page = pageUnder({ s: STORY.findIndex((beat) => beat.id === id) });
+  if (!(MORE[page] || []).some((x) => x.name === part)) problems.push(`site.js, PARTS: there is no “${part}” under ${id}, on ${page}`);
+}
 // What runs through the pages (threads.js): every stop is a section that is there, in the order of the site.
 for (const { id, stops } of THREADS) {
   const at = stops.map(({ page, part }) => ORDER.indexOf(page) * 100 + (MORE[page] || []).findIndex((x) => x.name === part));

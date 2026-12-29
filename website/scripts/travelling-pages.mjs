@@ -100,6 +100,22 @@ const inWindow = async (name, viewport, phone) => {
   await page.evaluate(() => document.addEventListener('keydown', (e) => { window.heard = e.defaultPrevented; }));
   await page.keyboard.press('ArrowDown');
   await page.waitForFunction(() => window.location.search === '?at=notes', null, { timeout: 5000 }).catch(async () => fault('?at=desk', `one step on the address is ${page.url()} (the key was ${await page.evaluate(() => (window.heard ? 'heard' : 'not heard'))})`));
+  // Places that share a page: walking on beside the text, the text goes to the part of the next one (site.js, `PARTS`), and back at the first to the top.
+  await page.goto(`${base}/travelling/?at=desk`);
+  await page.locator('.trv-wayin__more:not(.later)').click({ timeout: 60000 }).catch(() => fault('?at=desk', 'no door to its page'));
+  await page.waitForSelector('.trv-pg h1');
+  for (const [key, wants] of [['ArrowRight', 'Three more questions, and why'], ['ArrowRight', 'Ruben looks back'], ['ArrowLeft', 'Three more questions, and why'], ['ArrowLeft', null]]) {
+    await page.waitForTimeout(900);
+    await page.keyboard.press(key);
+    const there = await page.waitForFunction((name) => {
+      const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
+      if (!name) return el.scrollTop < 2;
+      const part = [...el.querySelectorAll('.trv-pg__part h2')].find((x) => x.textContent === name);
+      const top = part && part.getBoundingClientRect().top - el.getBoundingClientRect().top;
+      return top > 0 && top < 110;
+    }, wants, { timeout: 8000 }).catch(() => null);
+    if (!there) fault('?at=desk', `walking on (${key}), the text doesn’t go to “${wants ?? 'the top'}”`);
+  }
   // A part one is brought to stands under what fades at the top of the text, not in it.
   await page.goto(`${base}/questions/the-room/`);
   await page.waitForSelector('.trv-pg__here a, .trv-pg__parts a', { state: 'attached' });

@@ -681,9 +681,10 @@ function stands(el, { to, below }) {
 }
 
 /** One text, with its own scroll. Where there is more of it, above or below, it fades away there. `goes`: it is on its way out, to that side. */
-function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }) {
+function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread, does }) {
   const ref = useRef(null);
   const settles = useRef(null); // the part it was opened at, for as long as things above it may still find their place
+  const opened = useRef(false);
   const isContents = slug === CONTENTS_PAGE;
   useEffect(() => (goes ? undefined : onward(ref.current)), [goes]);
   const looks = () => {
@@ -719,8 +720,11 @@ function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }
     const el = ref.current;
     const was = (anchor === 'back' && kept.at[slug]) || {}; // (with the browser's Back: as far from the top as it was)
     const to = anchor ? el.querySelector(`#${was.id ?? anchor}`) : null;
-    settles.current = to && { to, below: was.below, until: performance.now() + SETTLES };
-    if (to) stands(el, settles.current);
+    // Walking on in the story, on the same page: one sees the text go there (site.js, `PARTS`).
+    const seen = opened.current && glides && !calm() ? 'smooth' : null;
+    opened.current = true;
+    settles.current = to && !seen ? { to, below: was.below, until: performance.now() + SETTLES } : null;
+    if (seen) { if (to) bring(to, seen); else el.scrollTo({ top: 0, behavior: seen }); } else if (to) stands(el, settles.current);
     else el.scrollTo({ top: isContents ? kept.top : was.top ?? 0 }); // (the contents: where one was in it)
     looks();
   }, [anchor]);
@@ -1013,7 +1017,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
         </nav>
         <div className="trv-pg__leaves">
           {/* (The one that is there first: so the one that goes is not moved in the document, and stays where it was scrolled to.) */}
-          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone }} />)}
+          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} glides={way !== 0} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone }} />)}
         </div>
       </div>
     </div>

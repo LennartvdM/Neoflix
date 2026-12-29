@@ -11,7 +11,7 @@ import { arrange, besidePage } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
-import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
+import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
 import { firstGoes } from './first.js';
 import {
   LYING,
@@ -1428,13 +1428,15 @@ export default function Travelling() {
    * that it waited until one stood still). `walkedRef`: which way somebody has just walked, until the text has gone along.
    */
   const walkedRef = useRef(0);
+  /** Where on its page a place's text begins (site.js, `PARTS`): two or three places have one page between them, and the text goes along to the next part of it. */
+  const atPart = (where) => (partUnder(where) ? { part: partUnder(where) } : null);
   useLayoutEffect(() => {
     const d = walkedRef.current;
     if (!d || !readRef.current) return;
     const { s: at, q: asks } = stateRef.current;
     // (At the wall of questions the text is the contents, at the eight.)
-    const [slug, to] = at === FORK ? [CONTENTS_PAGE, `place-${STORY[FORK].id}`] : [pageUnder(at != null ? { s: at } : { q: asks }), null];
-    if (slug && (slug !== readRef.current || to)) read(slug, to, true, d);
+    const [slug, to] = at === FORK ? [CONTENTS_PAGE, `place-${STORY[FORK].id}`] : [pageUnder(at != null ? { s: at } : { q: asks }), atPart({ s: at })];
+    if (slug) read(slug, to, true, d);
     walkedRef.current = 0;
   }, [state.s, state.q]);
   /** To a place of the story by its mark (Page.jsx, `Marks`): the film rides there, and the text is the one under that place. */
@@ -1442,7 +1444,7 @@ export default function Travelling() {
     if (slug) return void read(slug, null, false, d);
     moveTo(at != null ? { s: at } : { q: asks });
     if (at === FORK) read(CONTENTS_PAGE, `place-${STORY[FORK].id}`, true, d);
-    else read(pageUnder({ s: at, q: asks }) ?? CONTENTS_PAGE, null, true, d);
+    else read(pageUnder({ s: at, q: asks }) ?? CONTENTS_PAGE, atPart({ s: at }), true, d);
   };
   /** From a thing in the picture (leads.js) to its part of the text. The film stays where it is, and Back is where one was. */
   const follow = ({ page, part, sheet }) => read(page, sheet ? `sheet-${sheet}` : { part }, true);
@@ -1854,9 +1856,9 @@ export default function Travelling() {
               </button>}
               {/* The page under this place: the same thing, in full (site.js). */}
               {closing || !under ? null : (
-                <button type="button" className={`trv-wayin__more${lit ? '' : ' later'}`} onClick={() => read(under, null, true)}>
+                <button type="button" className={`trv-wayin__more${lit ? '' : ' later'}`} onClick={() => read(under, onStory ? atPart({ s }) : null, true)}>
                   <span>Read more</span>
-                  {titleOf(under)}
+                  {(onStory && partUnder({ s })) || titleOf(under)}
                 </button>
               )}
               {closing && under ? (

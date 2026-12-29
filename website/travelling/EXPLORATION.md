@@ -18,8 +18,8 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
-- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); "Contents" in the panel of the questions too; the old toolbox's pages leading on to their new page; a page for the desk, the notes and the colleague, which
-  now share "Who sees it first?". Substance on the pages (`more`) is asked of the wider site's session: look at what it brings and merge it.
+- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); "Contents" in the panel of the questions too; the old toolbox's pages leading on to their new page; 
+  Substance on the pages (`more`) is asked of the wider site's session: look at what it brings and merge it.
 
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
 (`claude/charming-hopper-wb6k7b`, 5c58c3b, 2026-12-23; not merged here). It took this folder as of d18ed9a. There, `STORY` and `QUESTIONS` are plain
@@ -589,6 +589,12 @@ But definitely the warm footage."
 veil as well: too much, and it is gone. The film's last pass now washes only what is warm (`calm`, `film/cel.js`), so the cartoon stays as it was and the recordings in it, on a screen or all over, go quiet.
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
+
+### 385. The text goes along within a page as well (2026-12-29)
+
+"A page for the desk, the notes and the colleague" stood on the list, since the three share "Who sees it first?". Looked at: that page has a part for each of them already, and three thin pages would only repeat it. What was missing is that the text stood
+still while the story walked past three places. **Built:** `PARTS` in `site.js` gives a place its part of a shared page (the notes: the questions to look with; one colleague: Ruben and a colleague; "Beside you": what people remember afterwards).
+Walking on beside the text it glides there, and the door in the film names that part and opens at it. **Kept.** The build fails when a part is renamed and this isn't; `travelling-pages.mjs` walks it there and back.
 
 ### 384. The page stood a strip too high (2026-12-29)
 
