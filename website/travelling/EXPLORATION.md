@@ -590,12 +590,19 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 390. The drawings on a phone (2026-12-29)
+
+I had written that the drawings beside a text come after it on a phone. They weren't there at all: under 520 px `layout.css` leaves them out, from the time a phone was a narrow window. Thirty-six of them, so a
+page there was words from top to bottom. Expected: over its section, small and in the middle, such a drawing is a beat without reading, and one knows what it is about before the heading says it.
+Looked at all 36 at 384 by 520. **Kept**, with one exception: the six that count something ("4 of the 8 that use it") are a riddle before the text, and stand under it. Print and narrow columns on a computer are as they were.
+**Next:** the pages' own prose on a phone, one page as a try, told the way the story is; and whether each page there has a first screen that says what one gets.
+
 ### 389. A scrollytell on a phone, one step to a window (2026-12-29)
 
 After 387 the scrollytells were the busiest thing left on a phone: a step's whole text at once, close under the picture, with the next step's heading already in sight. Expected: the same measures as the pages
 (a thought or two at a time, 34 px between) and all the room under the picture for one step is enough, without a swipe per sentence: that would make seventeen of them on one page.
 Looked at on being-recorded (384 by 700) and the-room (384 by 560). The first try stopped with the last lines of a longer step in what fades at the foot; it now goes 72 px further. In a low window the picture gives up some width.
-**Kept.** 111 steps, 269 thoughts; the words that light something up in the picture all came through whole. **Next:** the drawings beside a text: on a phone they come after it, where they no longer show what one is reading.
+**Kept.** 111 steps, 269 thoughts; the words that light something up in the picture all came through whole.
 
 ### 388. Under the paper the film rests (2026-12-29)
 
