@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 97 · Accessibility, third round: without colour (2026-12-29)
+
+- Every figure that counts or compares seen in greys, as from a ward's printer. One failed, and completely: of the 48 in *Even with a stopwatch* the 44 and the 4 were the same grey. The four are open squares now. The rest has a
+  second sign already: light against dark, a dashed edge, an arrow, a word.
+- Headings go down one step at a time, every button and link in a figure has a name, nothing is too small to press, and nothing hidden can get the focus.
+- What one can point at with the mouse only (*Who you need*, the nine hospitals, the desk's things) only lights up what stands beside it. There is nothing in it that one misses, so it has no place in the tab order.
+
 ### 96 · Accessibility, second round: the scrollytells and the tables (2026-12-29)
 
 - *The scrollytells:* all 111 stops read without their picture. Four lean on it. Mine was Melbourne ("the 28 and the 45 days are still there, at the same scale"); now it says what one sees: next to seven years, 28 or 45 days
