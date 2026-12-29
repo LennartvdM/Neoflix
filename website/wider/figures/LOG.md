@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 78 · Six pages from top to bottom (2026-12-29)
+
+- After thirty new drawings in a day, six pages looked at whole, as somebody who scrolls sees them. They are calm: there is air between the parts, and since the film is washed nothing calls out. How do we start? has the most, three pictures with people in
+  a row; nothing more there.
+- Where it stopped had ten small squares by themselves. Now ten centres, and before one a camera under a cloth, with a plant on it. *Kept.* First it was ten cameras, which said that all ten had been recording;
+  the survey says that of one in ten, and nothing of the kind of the others. A joke has to be right as well.
+
 ### 77 · The film steps back (2026-12-29)
 
 - The owner, passed on by the story's session: "The 'warm' footage needs extra muting as it's already a spot colour that only works if it's the focus of the story." So whatever is on a recording is washed at rest (`.nfg-film`: `Recorded`, and every room
