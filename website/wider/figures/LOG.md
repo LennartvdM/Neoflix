@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 76 · The same eight, twice (2026-12-29)
+
+- Two ways of looking had eleven dots and an eye, and one had to know the idea to read it. Now eight moments of a recording, twice: with a magnifying glass on the one in which something falls and the others gone pale, and all eight in their colours, with
+  that one among them. *Kept, in place of the dots.* It is what the last line says: an error is discussed as well. Eight is only what fits; nothing is counted.
+
 ### 75 · All of them on one floor (2026-12-29)
 
 - Who you need: five rows with small heads became one picture of everybody, in the order of the table under it, and whoever one reads about comes up. *Kept.* The same as the desk of round 68, for the same kind of table: a few things that belong
