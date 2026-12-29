@@ -114,7 +114,7 @@ The people who attend are mostly positive about it. In Leiden nearly all of the 
   },
   'what-it-costs': {
     title: 'What does it take?',
-    text: `Mostly time. In Leiden one session takes about eleven hours of staff time, most of it from the seventeen people who come for half an hour. The largest share for one person is the chair’s. Following up on what comes out of it is extra, and that’s easy to underestimate.
+    text: `Mostly time: in Leiden about eleven hours of staff time for one session, most of it from the seventeen people who come for half an hour. The largest share for one person is the chair’s. Following up on what comes out of it is extra, and that’s easy to underestimate.
 
 For equipment you can start with a phone that belongs to the ward.`,
     open: 'What it costs in money for a unit like Leiden’s, whether the chair’s hours are paid time, and who covers the beds during a session.',
