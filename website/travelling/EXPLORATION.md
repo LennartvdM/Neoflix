@@ -590,6 +590,12 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 399. The mouse on the text (2026-12-29)
+
+Found by the illustration's session: `article:hover` gives a drawing its real colours, and the page's text is an `<article>` too, so with the mouse anywhere on the text every drawing was in full colour. Their fix is in, in the new way of muting; what is
+about watching a recording (`.watched`) always has its colours. Their camera in `stage.jsx` is left out: `frame.js` has one. **Measured:** do bars with one scale stay comparable while that camera moves in? "Three hours" is 174, 182 and 188 px
+wide at the three stops where it stands: 8% at most, with the number beside it, and within a stop it is always one scale. Left as it is.
+
 ### 398. The horizon stays with the picture (2026-12-29)
 
 The owner, with a stop of a scrollytell where the floor ran on under the words: "The horizon is cool for the image but a nuisance in the text, fade it out, but do it elegantly". The floor was part of the drawing, far wider than
