@@ -53,8 +53,10 @@ function First({ at: n, lit }) {
       <Set on={n === 1 && !recall} is="play" lit={lit}><path d="M244 130 L286 160 L244 190 Z" className="press" /></Set>
       {/* Each remembers it in their own way. */}
       <Set on={recall}>{[{ left: true, right: false }, { left: true, right: true, turn: -12 }, { left: false, right: true, turn: 8 }].map(({ turn = 0, ...mine }, k) => <g key={k} transform={`translate(${134 + k * 128} ${140 + (k % 2) * 14}) scale(1.08)`}><clipPath id={`nfg-first-cloud${k}`}><ellipse rx="56" ry="44" /></clipPath><ellipse rx="57" ry="45" className="paper" /><g clipPath={`url(#nfg-first-cloud${k})`}><g transform={`translate(0 2) rotate(${turn}) scale(0.95)`}><Recorded bare {...mine} /></g></g><circle cy="59" r="6" className="paper" /><circle cy="73" r="3.6" className="paper" /></g>)}</Set>
-      {/* Those who don't see it yet wait round the corner. */}
-      <g data-is="others" className={`nfg-peek${n === 0 ? ' on' : ''}${lit === 'others' ? ' lit' : ''}`}><Head x={528} y={112} as="nurse" look={-0.4} /><Head x={532} y={172} as="doctor" look={-0.4} /><Head x={526} y={232} as="nurse" look={-0.4} /></g>
+      {/* Those who don't see it yet wait round the corner. (An edge of its own: in the wide panel nothing is cut off at 560.) */}
+      <Set on={n === 0}><path d="M550 72 V398" className="corner" /></Set>
+      <clipPath id="nfg-first-corner"><rect width="548" height="400" /></clipPath>
+      <g clipPath="url(#nfg-first-corner)"><g data-is="others" className={`nfg-peek${n === 0 ? ' on' : ''}${lit === 'others' ? ' lit' : ''}`}><Head x={528} y={112} as="nurse" look={-0.4} /><Head x={532} y={172} as="doctor" look={-0.4} /><Head x={526} y={232} as="nurse" look={-0.4} /></g></g>
       <Set on={n === 5} is="time" lit={lit}><g transform="translate(460 152) scale(1.3)"><circle r="46" className="paper" /><path d="M0 0 V-31 M0 0 L23 14" className="ink" /></g></Set>
       {watch.map(([as, is, x]) => <Close key={x} is={is} lit={lit} them={[[as, x]]} y={FLOOR} k={LARGE} turned />)}
       {watch.map(([, , x], k) => <Over key={x} x={x} y={FLOOR} k={LARGE} says={says(k)} />)}

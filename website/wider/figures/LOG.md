@@ -62,6 +62,7 @@ Expected: that all of mine can look alike now. *Kept.*
 - **From the recording to the session**: those who watch are as large as in 85, and those who don't see it yet look round the corner of the picture on every width (they were three large blurred
   heads behind the text). What each remembers stays inside their own cloud, over their own head.
 - **On the day**: the camera's view is as it was. Taking it off the device and the phone on a stand are larger, with one or two people from close by.
+- (The story's session, after merging: in the wide panel a picture isn't cropped at its own sides, so nothing can count on that edge. Those who look round the corner now have a wall for it, theirs.)
 - `Near` and `Others` are gone from `props.jsx`, with their CSS: nothing of mine lies out of focus behind the words any more.
 - *What the family is asked* stays as it was: there the distance is what it is about, and the rings need the room.
 

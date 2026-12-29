@@ -387,6 +387,7 @@
 .nfg-room .title { font: 500 21px var(--display); fill: var(--brand); }
 .nfg-room .many { font: 500 15px var(--text); fill: var(--soft); }
 .nfg-room .wall { fill: #cdd8f0; }
+.nfg-room .corner { fill: none; stroke: #9fb0dc; stroke-width: 4; stroke-linecap: round; }
 .nfg-room .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; stroke-linejoin: round; }
 .nfg-room .session { fill: var(--doctor); }
 .nfg-room .session.nurses { fill: var(--nurse); }
