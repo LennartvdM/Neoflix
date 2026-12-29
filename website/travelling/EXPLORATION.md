@@ -591,15 +591,26 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 412. Without the film the column stays (2026-12-29)
+
+The wider site's session followed that check frame by frame and found the cause: it keeps the film from loading, and when the film gave up the column went with it, so the text beside it went from 865 to 1185 px wide
+and everything moved under the pointer. (I had blamed the browser, and let the check try three times. That is out again: a check that has to try again is telling something.) **A visitor whose film fails got the
+same jump,** in the middle of a sentence; and a browser without WebGL never had the column, so no "More about this" either. **Now** the column stays, with the picture of the place that already stood in for the film
+while it loads, and the button says "Back to the story". In a window too narrow for a column it is as it was. The same check sees to it.
+
+- **And the layout check had been measuring the wrong widths.** It also runs without the film, so every page it looked at was wider than what a visitor has. With the column there it found, in windows of 1000 to 1250:
+  "To arrange with IT" as five strips of 117 px, the first ten lines long; "Recording" broken in two in the budget; and, only with longer texts, the first column of four tables, a name in a dialogue and the places in the contents.
+  All have their room now, and the check looks at nine widths instead of seven, the new ones where the column is at its widest for the window.
+- With it: larger letters in the drawings, mostly on a phone, and everybody beside their own words at "Who you need" (illustration). At "Who sees it first?" the film leads to "From recording to session" instead of
+  "Cutting and blurring", which is about files (the wider site's remark, and right).
+
 ### 411. A link goes to the section it means (2026-12-29)
 
 From the wider site: 85 links in the texts now open at the section they are about, instead of at the top of a page. The first page had to wait for its words on a phone, which must have the same links; now it has
 them too. Three threads got a stop: "When once wasn’t enough" (Does it help?), "Cutting and blurring" (Who can see it), and at Vienna "A form with which parents can say no" instead of the consent to watch together,
 which Leiden asks as well. Twelve drawings that were on no page are gone (illustration).
 
-- **The check on pointing** failed there four times out of five, always on the page that had just been loaded, and here once in ten. A busy browser gives the pointer's first positions to what lies behind the
-  drawing; and what then comes to lie under a pointer at rest stays put, on purpose (it would twitch while one scrolls). A hand moves on by a pixel and it steps forward. So the check points again when the pointer
-  never arrived; letting go of it is still a fault at once. First I thought the page was still settling: waiting for that didn't help.
+- The check on pointing failed there four times out of five. What I made of it here was wrong; see 412.
 
 ### 410. The film leads to our own parts (2026-12-29)
 

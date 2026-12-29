@@ -36,5 +36,5 @@ What the layout can't make good: the names over a column of small pictures (`use
 
     node scripts/travelling-layout.mjs          (dist/ served; about a minute)
 
-opens every page in seven widths, with its own texts, with two words in every place and with more than twice as many, long words among them. It fails where text lies over text, stands out of its
+opens every page in nine widths, with its own texts, with two words in every place and with more than twice as many, long words among them. It fails where text lies over text, stands out of its
 frame, is cut off, has to be scrolled sideways or is squeezed into a few letters. What it can't see is whether it is beautiful: look, at the owner's window sizes (820 to 1160 wide, 970 high) too.
