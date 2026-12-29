@@ -355,8 +355,6 @@
 .nfg-walk__picture > div { position: sticky; top: 46px; }
 .nfg-walk__picture svg { width: 100%; height: auto; }
 .nfg-walk__soft { display: none; }
-.nfg-near { display: none; opacity: 0; transform: translateX(-70px); transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.9s; pointer-events: none; } .nfg-near.on { opacity: 1; transform: none; } .nfg-near.leans { transform: translateX(84px); }
-@media (prefers-reduced-motion: reduce) { .nfg-near { transition: none; } }
 .nfg-walk__probe { position: absolute; left: 0; top: 0; width: 560px; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; } .nfg-walk__probe * { transition: none !important; animation: none !important; }
 /* One panel that stands still in the window (`data-lies`, Walk.jsx: beside or under), with the picture and the words of one stop in it. The camera (`--view`, frame.js) has what is to be seen large and in the
    middle of its own part. Behind the words there is the floor, or the circles, and nobody. */
@@ -410,7 +408,7 @@
 .nfg-room .floor { fill: #eef3fc; }
 .nfg-room .title { font: 500 21px var(--display); fill: var(--brand); }
 .nfg-room .many { font: 500 15px var(--text); fill: var(--soft); }
-.nfg-room .wall { fill: #cdd8f0; }
+.nfg-room .wall { fill: #cdd8f0; } .nfg-room .corner { fill: none; stroke: #9fb0dc; stroke-width: 4; stroke-linecap: round; }
 .nfg-room .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; stroke-linejoin: round; }
 .nfg-room .session { fill: var(--doctor); }
 .nfg-room .session.nurses { fill: var(--nurse); }

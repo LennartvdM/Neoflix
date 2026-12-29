@@ -52,9 +52,11 @@ const SAYS = {
 export const Says = ({ x, y, says, on = true }) => (
   <g className={`nfg-says-it${says && on ? ' on' : ''}`} transform={`translate(${x} ${y - 100})`}><path d="M-16 -18 h32 q8 0 8 8 v16 q0 8 -8 8 h-11 l-7 8 v-8 h-14 q-8 0 -8 -8 v-16 q0 -8 8 -8 z" className="paper" /><g className="ink">{SAYS[says]}</g></g>
 );
-/** The screen they look at; `off`: there is nothing on it; `hands`: only the child and the hands; `near`: with one row of people under it, larger and lower, so that they belong together. */
-export const Screen = ({ x = 280, y = 96, off, hands, near, children }) => (
-  <g style={{ transform: near ? `translate(${x}px, 122px) scale(1.42)` : `translate(${x}px, ${y}px)`, transition: 'transform 0.5s ease' }}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" />{off ? children : <Recorded who={!hands} />}</g>
+/** The same over the head of somebody `k` times as large, with their feet at `y` (Close). */
+export const Over = ({ x, y = 398, k = 1.75, says }) => <Says x={x} y={y - 75 * k + 72} says={says} />;
+/** The screen they look at; `off`: there is nothing on it; `hands`: only the child and the hands. */
+export const Screen = ({ x = 280, y = 96, off, hands, children }) => (
+  <g transform={`translate(${x} ${y})`}><rect x="-76" y="-44" width="152" height="88" rx="10" className="screen" />{off ? children : <Recorded who={!hands} />}</g>
 );
 /** The camera on its stand, its foot at (x, y). `capped`: it has its cap on; `runs`: a small light. */
 export const Camera = ({ x, y, capped, runs }) => (
@@ -63,13 +65,6 @@ export const Camera = ({ x, y, capped, runs }) => (
 export const Bed = ({ x = 280, y = 300, film }) => <g transform={`translate(${x} ${y})`}><path d="M-58 8 V40 M58 8 V40" className="leg" /><rect x="-76" y="-4" width="152" height="13" rx="6.5" className="box" /><Child y={-18} k={1.25} film={film} /></g>;
 /** A recording. It goes where `x`, `y` are; `gone`: it isn't one any more. */
 export const Recording = ({ x, y, k = 1, on, gone }) => <g className={`nfg-rec${on ? ' on' : ''}${gone ? ' gone' : ''}`} style={{ transform: `translate(${x}px, ${y}px) scale(${k}) rotate(${gone ? -14 : 0}deg)` }}><rect x="-30" y="-21" width="60" height="42" rx="8" /><path d="M-8 -11 L12 0 L-8 11 Z" /></g>;
-/**
- * What stands under the text: left of 0, large and close by, and the frame has it out of focus there (Walk.jsx). It belongs to what the text is at, so it changes with it; nothing that one
- * has to see is there, and on a phone it isn't there at all. `leans`: pointed at, so that it comes into the picture, and into focus.
- */
-export const Near = ({ on, is, leans, children }) => <g data-is={is} className={`nfg-near nfg-has${on ? ' on' : ''}${leans ? ' leans' : ''}`}>{children}</g>;
-/** Those who watch as well, seen from behind: [as, x, y, how large]. */
-export const Others = ({ them }) => them.map(([as, x, y, k]) => <Person key={x} x={x} y={y} k={k} as={as} turned />);
 /** A server, 112 by 196. */
 export const Rack = ({ x, y, k = 1, locked }) => <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-56" y="-108" width="112" height="196" rx="12" className="box" />{(locked ? [-84, -52, -20] : [-84, -52, -20, 12, 44]).map((v) => <g key={v}><rect x="-42" y={v} width="84" height="22" rx="5" className="paper" /><circle cx="28" cy={v + 11} r="3.4" className="light" /></g>)}{locked ? <><path d="M-11 44 v-10 a11 11 0 0 1 22 0 v10" className="lock" /><rect x="-17" y="42" width="34" height="27" rx="5" className="locked" /></> : null}</g>;
 export const Sheet = ({ x, y }) => <g transform={`translate(${x} ${y})`}><rect x="-34" y="-46" width="68" height="92" rx="6" className="paper" /><path d="M-22 -28 h44 M-22 -14 h44 M-22 0 h30" className="lines" /><path d="M-20 28 q8 -16 12 -2 q4 9 10 -3 q4 -7 12 2" className="ink" /></g>;

@@ -6,14 +6,12 @@
 import React from 'react';
 import Walk from './Walk';
 import { Recorded } from './child';
-import { Bed, Camera, Close, Recording, Room, Says, Set, Sheet } from './props';
+import { Bed, Camera, Close, Over, Recording, Room, Says, Set, Sheet } from './props';
 
 const TITLES = ['Before you record', 'Somebody would rather not', 'Afterwards', 'Before a session', 'The session', 'Your ward'];
 /** What they said by then. The one being asked now is a question. */
 const COUNT = [['ask'], ['no'], ['yes', 'ask'], ['yes', 'yes', 'ask'], ['yes', 'yes', 'yes'], null];
 const MARK = { ask: <path d="M-4 -3 q1 -5 5 -5 q5 0 5 4 q0 3 -5 5 M1 7 v0.2" />, yes: <path d="M-6 0 l4 4 l8 -9" />, no: <path d="M-5 -5 l10 10 M5 -5 l-10 10" /> };
-/** Over the head of somebody `k` times as large with their feet at `y`. */
-const Over = ({ x, y, k, says }) => <Says x={x} y={y - 75 * k + 72} says={says} />;
 
 function Asked({ at: n, lit }) {
   const out = n === 3 && lit === 'late';
