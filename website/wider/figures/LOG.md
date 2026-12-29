@@ -55,6 +55,32 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 91 · How long is thirty seconds? (2026-12-29)
+
+A kind not tried before: something to do. We already debrief says that how long something took is especially hard to tell, and advises to ask everybody before it is looked up. Expected: that one believes it
+sooner after having been wrong oneself, while only reading. *Kept, to be judged by the owner.*
+
+- One presses, reads on below, and presses again when one thinks thirty seconds have gone by. While it runs the watch is out of sight: a figure that ticks along would give it away, and draw the eye.
+- Nothing is kept or sent. It isn't on paper. The words are ours, and there is no number in them that isn't the reader's own.
+
+### From the owner, by way of the story's session (2026-12-29)
+
+- **Footage is not washed any more.** Washed colours looked "like old sepia film" and like "a colour blind mode"; "the muted parts in full site palette". So a recording that isn't pointed at has the site's own colours,
+  and its real ones when it is the focus. In the story's session's version: `edge` and `real` from `./filmed` (not `palette.js`), footage still in `<g className="nfg-film">`, no opacity or filter, and no sums with
+  what `real()` gives. Until that is on GitHub this branch still has the washed ones: nothing to repair here, theirs replaces it.
+- "The horizon is cool for the image but a nuisance in the text": the floor of a scrollytell thins out before the words (Walk.jsx, theirs). `.floor` in `Room` stays at y 244: it is read for where the floor is.
+
+### 90 · A camera on the stage (2026-12-29)
+
+Expected: that what 85 to 88 did by hand can be done for the walks on `stage.jsx` (How do we start?, For a head of department, What if a mistake is on it?, Being recorded yourself, What does it take?, Does it
+work?) without touching their pictures or words.
+
+- *Kept.* `near` in `stage.jsx` works out how much room there is round whoever and whatever is there at a stop, and moves in on it, up to 1.75 times. People walk to their place as before, and
+  the camera goes along. A new thing on the stage says in `box` how much room it takes; without one the whole room stays in sight.
+- Bars have none, on purpose: from stop to stop they have one scale.
+- Nobody waits out of focus behind the words any more on these either.
+- The story's session turned out to have a camera of its own already (frame.js, Walk.jsx, not on GitHub yet). Where the two meet, theirs stays. *Ask before working in a file that isn't mine, and wait for the answer there.*
+
 ### 89 · Recordings were in full colour whenever the mouse was on the page (2026-12-29)
 
 - The owner asked for footage to be muted unless it's the focus. It is washed until pointed at, by rule; but `article:hover`, meant for a unit's card, also matched the page itself, which is an `<article>`. So with a
