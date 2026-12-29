@@ -99,6 +99,12 @@ export const MORE = {
       from: ['Paper 2', 'Paper 4', 'Philadelphia'],
     },
     {
+      kind: 'text', name: 'What you can’t tell from the picture',
+      text: 'How a patient is doing is hard to see on a recording alone. In a study of trauma in children it was difficult to judge that without the vital signs beside it. With newborns it’s the colour, the Apgar score and how much a baby was stimulated that people see differently.\n\nSo it helps to have the monitor in the picture or next to it, as in Leiden, Philadelphia and Melbourne. And [ask the people who were there](/questions/the-first-look), because something can be obvious to them that nobody else can see.',
+      note: 'Both studies are described in the literature review from Leiden. We haven’t read them ourselves.',
+      from: ['Paper 1', 'Leiden', 'Philadelphia', 'Melbourne'],
+    },
+    {
       kind: 'steps', name: 'The sound in Leiden',
       steps: [
         { title: 'No sound', text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound.' },
