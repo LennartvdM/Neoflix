@@ -29,6 +29,8 @@ first, or it is done twice. No check should depend on what the words are or how 
 ## For the owner
 
 - **The film's panel (410):** the arrow with "As published", "a design study" and the 32 dots is gone on a computer. Do you miss any of it?
+- **From the film into the text has a session of its own** (2026-12-29: "clunky and inhumane"; the page has to assemble, swiftly and with care, in deference to the film that made way): branch
+  `claude/neoflix-into-the-text`, notes in `travelling/INTO-THE-TEXT.md`. Until it is merged nobody else changes how a page opens and shuts.
 - **The real footage has a session of its own** (2026-12-29: "pretty terribly handled ... effect debris ... many shots aren't the best ones"): branch `claude/neoflix-footage`, log in `film/REAL-FOOTAGE.md`. It keeps
   the list of shots it needs from you. Until it is merged nobody else changes `broll.js`, the broll scripts, or the lines in scenes that place real footage.
 - **The three real clips on "What do you record?"** have sound of their own (the room), and the old player had a button for it. They're silent now, as all footage in the film is. Is that all right, or is there
@@ -592,6 +594,23 @@ But definitely the warm footage."
 veil as well: too much, and it is gone. The film's last pass now washes only what is warm (`calm`, `film/cel.js`), so the cartoon stays as it was and the recordings in it, on a screen or all over, go quiet.
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
+
+### 416. The highlighter is a marker, in turquoise (2026-12-29)
+
+The owner, with a picture of the nurse: "the text highlighter should carry the turquoise of this nurse. The grey smudge doesn't work". The words that light up with the drawing in a scrollytell had a patch of thin indigo behind them, with a blur (2026-12-28: "more
+subtle"): on white that is grey. Now it is a stroke with an edge, in her colour, drawn from left to right in a third of a second; still behind the words, with a little room at the sides. The line under those words is the same colour, and so is what one selects
+oneself and what the lookup found: one highlighter for all of it (`--highlighter`, page.css).
+
+### 415. Back, as well as on (2026-12-29)
+
+The owner: "Scrolling down arms the 'next' button and then once scrolled it flips to the next chapter with no recourse. But that's because there's no 'back' button at the top as well. That way you can have the inverse, scrolling towards
+the top arms the 'back' button." So over the name of every page there is a quiet line now, "Before this", with the page before (the first one has the contents before it; along a thread it is the stop before). At the top it lights up, and the next
+turn of the wheel, key or pull of a finger takes it. It opens the page before **at its end**: whoever went on by accident is back where they were with two turns up, and the site reads as one long text, both ways. Pressed, it opens at the beginning.
+
+- Up isn't quite down in a mirror: many people spin to the top, and spin on a bit when they're there. So clicks that come one after another never go back, only one after a pause (`PAUSE`, 240 ms), and it takes a little longer to be ready.
+- It waits for somebody to scroll: a page that has just been opened is at its top already, and nothing is lit up then.
+- `travelling-pages.mjs --only ends` goes back and forth.
+- The illustration session's six small things from the desk beside their own rows ("What there is to decide") came in with it.
 
 ### 414. Merged: "Doing both", "Who you need", and the two ways side by side (2026-12-29)
 

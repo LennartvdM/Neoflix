@@ -36,7 +36,7 @@ const TURNS = 620; // ms: the picture to the other side (figures.css)
 const [ARRIVE, EACH] = [2100, 1900]; // ms: until those in the picture stand where they go, and how long each is pointed at
 
 /**
- * The highlighter: soft patches that lie behind the text (the owner, 2026-12-28: "more subtle … sit behind the text … a bit more transparency and also its own subtle blur … fit more
+ * The highlighter, in the turquoise of the nurse in the film (the owner, 2026-12-29: "the grey smudge doesn't work"; `--highlighter`, page.css): strokes that lie behind the text (the owner, 2026-12-28: "more subtle … sit behind the text … a bit more transparency and also its own subtle blur … fit more
  * comfortably with slight horizontal padding"). They are laid where the words are, one to a line, so the words themselves don't move for it.
  */
 function Marker({ names, lit }) {
@@ -49,7 +49,7 @@ function Marker({ names, lit }) {
     const boxes = [...stop.querySelectorAll('.nfg-says')].filter((el) => el.dataset.is === lit).flatMap((el) => [...el.getClientRects()]).filter((b) => b.width > 1);
     setPlaces((all) => ({ ...all, [lit]: boxes.map((b) => ({ left: b.left - from.left, top: b.top - from.top, width: b.width, height: b.height })) }));
   }, [lit, names]);
-  return <span ref={ref} className="nfg-marker" aria-hidden="true">{names.map((name) => places[name]?.map((box, k) => <i key={`${name}${k}`} data-tone={name} className={lit === name ? 'on' : ''} style={box} />))}</span>;
+  return <span ref={ref} className="nfg-marker" aria-hidden="true">{names.map((name) => places[name]?.map((box, k) => <i key={`${name}${k}`} className={lit === name ? 'on' : ''} style={box} />))}</span>;
 }
 
 /** Is it being printed? Then the page has to be whole at once: the browser takes it as it is when this event is over. */
