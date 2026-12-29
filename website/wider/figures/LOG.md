@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 61 · Under what one saw (2026-12-29)
+
+- How a point is followed up: nine months as three rows of three, so the same procedure comes back in the same column, and the gloves go from the sink to the sterile table down the last one. *Kept*, after the steps: the text says "look again",
+  and here one does. The paper gives the three kinds and the round of three months, not in which months the gloves were seen; that stands under it.
+- In a row of nine it would have been a timeline; in a square it is a comparison.
+
 ### 60 · 550 is not a phone (2026-12-29)
 
 - Every page now has the film in a column beside the text (the owner), so at their usual window a figure has about 550 px. Mine took their phone shape there, one thing under the other, and were long. Between 480 and 640 what belongs side by side

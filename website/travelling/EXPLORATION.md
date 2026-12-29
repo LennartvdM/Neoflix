@@ -589,6 +589,9 @@ Expected: whoever follows Melbourne and scrolls to the end of a page wants Melbo
 - **Twelve threads**: the session of the texts had put all sections in threads without seeing mine. We agreed on most; seven stops came from its list, and one thread, "Other departments".
 - **A link can go to a section**, by its name: `/questions/two-units#Its name`. A sheet to take along starts on a page of its own on paper.
 
+- **No empty last sheet on paper**: a page's own air at the foot made one on "What changed". All 22 pages printed with two margins: 281 sheets, none empty. (Print too soon after opening
+  and the drawings aren't there yet: they come a moment after the text. Wait for them in a test.)
+
 **Kept.** What it taught: a second list, made without seeing the first, is a quick way to find what is in the wrong place.
 
 ### 367. The column knows what one is reading (2026-12-28)

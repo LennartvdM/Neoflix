@@ -407,7 +407,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__here, .trv-pg__lookup { display: none; }
   .trv-pg__sheet-of-paper { display: block; position: static; overflow: visible; box-shadow: none; background: #fff; }
   .trv-pg__sheet > header button { display: none; }
-  .trv-pg__read { display: block; }
+  .trv-pg__read { display: block; padding-bottom: 0; } /* (its air at the foot made an empty last sheet) */
   .trv-pg__aside details { display: none; }
   .trv-pg__printed { display: block; margin: 0 0 14px; font: 500 12px/1.3 var(--text); letter-spacing: 0.04em; color: var(--soft); }
   /* On paper nothing scrolls: a wide table takes the sheet's width, whole. */

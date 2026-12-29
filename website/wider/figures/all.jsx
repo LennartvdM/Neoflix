@@ -1,4 +1,5 @@
 /** all.jsx — the figures themselves, in one chunk of their own (Figure.jsx asks for it). A figure gets the part it stands for, and reads its numbers there. */
+import { Rounds } from './rounds';
 import { Along } from './along';
 import { SCENES } from './aside';
 import { AskedThrice } from './asked';
@@ -89,6 +90,7 @@ export default {
   pemba: Pemba,
   'ran-into': RanInto,
   road: Road,
+  rounds: Rounds,
   recorded: Recorded,
   settings: Settings,
   sound: Sound,
