@@ -76,3 +76,14 @@ about it (no diagnostics), and everything built on it inherits it. **A file goes
 sends it.
 
 **Not good yet:** the drawings one reads along with leave large gaps; the film loads some four seconds on a machine without a graphics card; Framer's analytics script (`events.framer.com`) is on; the badge goes with a paid plan (read, not seen); the search and "What there is to use" are missing from the contents.
+
+## 5 · The gaps, and what there is to use (2026-12-29)
+
+**The gaps** beside the drawings one reads along with. `Walk.jsx` stands still as one panel, but measures and moves `.trv-pg__scroll`, the site's own scrolling page; in Framer the window scrolls, so it gave up and laid everything under each other. Now it gets a stand-in (`engine/page.js`): a real
+element, out of sight, that answers for the window. The figures' source isn't touched. Then the panel was 300 px wide: `.trv` centres its content (`place-items`), and Chrome now heeds that for ordinary blocks as well.
+
+**What there is to use** stands on the contents, in Framer's own frames, texts and links. By hand, out of `wider/content/tools.js`; the links lead to the page, not yet to the part of it.
+
+**A newer version goes in by** `build.mjs`, `send.mjs`, one upload, and `in-framer.js`. It leaves alone what hasn't changed and clears away what nobody asks for.
+
+**Plan:** advised Basic, monthly; Pro only for the finals. **Still missing:** looking something up; analytics on or off. New on the wider site's and the illustration's branches (7 and 9 commits): waits until the story's session has merged them.

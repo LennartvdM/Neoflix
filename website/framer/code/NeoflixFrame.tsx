@@ -23,7 +23,7 @@ function comes(what) {
 // What only holds here: the engine in a box, instead of all over the window.
 const OURS = `
 .trv.nfx-scene { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; overflow: hidden; background: none; display: block; }
-.trv.nfx-figure { position: static; inset: auto; z-index: auto; overflow: visible; animation: none; min-height: 0; height: auto; width: 100%; padding: 0; background: none; display: block; }
+.trv.nfx-figure { position: static; inset: auto; z-index: auto; overflow: visible; animation: none; min-height: 0; height: auto; width: 100%; padding: 0; background: none; display: block; place-items: normal; place-content: normal; font: 17px/1.6 var(--text); }
 .trv-words__film { display: none !important; }
 `
 

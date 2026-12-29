@@ -8,6 +8,7 @@
  *   react, react-dom   whoever loads the engine hands them over (Framer's own React; never a second one)
  *   assetUrl           from an address on Framer's own servers (media.json, filled by push.mjs)
  *   Page.jsx           the pages are Framer's: opening one is going to its address (engine/leaves.jsx)
+ *   the scroll        of a page is the window's (engine/page.js), for the figures one reads along with
  *   Link               an ordinary link: to a page here, or for the rest to neoflix.care
  *   broll.js           only with --no-footage: then no person of flesh and blood is shown, fetched or uploaded
  *
@@ -98,6 +99,13 @@ const result = await build({
           export const assetUrl = (from) => globalThis.__NEOFLIX.media[from.replace(/^\\//, '')] || NOT;`,
       }));
       b.onResolve({ filter: /\/Page\.jsx$/ }, ({ importer }) => (/Travelling\.jsx$/.test(importer) ? { path: resolve(here, 'engine/leaves.jsx') } : null));
+      // What is read along with moves the page: here that is the window (engine/page.js).
+      b.onLoad({ filter: /wider\/figures\/(Walk|along)\.jsx$/ }, ({ path }) => {
+        const text = readFileSync(path, 'utf8');
+        const [from, to] = [/([\w.]+)\.closest\('\.trv-pg__scroll'\)/g, "($1.closest('.trv-pg__scroll') || pageScroll())"];
+        if (!from.test(text)) throw new Error(`${path} no longer looks for the scroll of the page the way it did`);
+        return { contents: `import { pageScroll } from ${JSON.stringify(resolve(here, 'engine/page.js'))};\n${text.replace(from, to)}`, resolveDir: dirname(path), loader: 'jsx' };
+      });
       if (!footage) b.onLoad({ filter: /film\/broll\.js$/ }, () => swap('travelling/film/broll.js', 'export const real = { k: 1 };', 'export const real = { get k() { return 0; }, set k(k) {} };'));
     },
   }],
