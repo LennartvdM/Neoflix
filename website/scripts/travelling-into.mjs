@@ -1,12 +1,12 @@
 /**
  * travelling-into.mjs — from the film into a page and back, frame by frame (travelling/INTO-THE-TEXT.md). Not part of the build: it needs a browser, and dist/ (bash build.sh).
  *
- *   node scripts/travelling-into.mjs <folder> [--sizes 1440x900,1185x880,927x820,384x700] [--at notes] [--every 50] [--until 1500] [--numbers] [--calm] [--quick] [--frames]
+ *   node scripts/travelling-into.mjs <folder> [--sizes 1440x900,1185x880,927x820,384x700] [--at notes] [--q "?q=what-is-recorded&unit=leiden"] [--every 50] [--until 1500] [--numbers] [--calm] [--quick] [--unfaded] [--frames]
  *
  * The page's clock is ours, as in travelling-hop.mjs, so a slow machine sees what a visitor sees. For every size: into.png and back.png, a picture at every other moment, and a table of where the film's
  * picture, the paper, the title, the answer, the bar and the column are at each of those moments, and how much of them is to be seen. `--numbers`: only the tables (seconds instead of a minute). `--quick`: only
  * what is photographed is painted; the film is then pale while it goes quiet, and a recording on a phone black, which is not so.
- * `--frames`: every moment as a picture of its own instead of a strip, to make a recording of (`--every 33`).
+ * `--frames`: every moment as a picture of its own instead of a strip, to make a recording of (`--every 33`). `--unfaded`: nothing fades. It has to read as well then (the owner: "Fading is allowed but it can't be what carries it").
  */
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -61,12 +61,13 @@ const inSize = async (size) => { // (each its own page, side by side)
       return {
         film: f ? [Math.round(box.left + f.x * k), Math.round(box.top + f.y * k), Math.round(f.tall * k), Math.round(100 * seen(c))] : null,
         words: of('.trv-words'),
-        paper: of('.trv-pg__sheet-of-paper'), title: of('.trv-pg__leaf:not(.goes) h1'), answer: of('.trv-pg__answer'), bar: of('.trv-pg__crumb > a'), said: of('.trv-pg__said:not(.name)'), column: of('.trv-col nav'), marks: of('.trv-pg__marks'), door: of('.trv-pg__film'),
+        paper: of('.trv-pg__ground'), title: of('.trv-pg__leaf:not(.goes) h1'), answer: of('.trv-pg__answer'), bar: of('.trv-pg__crumb > a'), said: of('.trv-pg__said:not(.name)'), column: of('.trv-col nav'), marks: of('.trv-pg__marks'), door: of('.trv-pg__film'),
       };
     };
   });
+  if (args.includes('--unfaded')) await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: '.trv.reads .trv-stage > :not(.trv-film):not(.trv-opening):not(.trv-ground):not(.trv-haze) { transition: opacity 0s 0.5s !important; } @keyframes trv-into-under { from { opacity: 1; } }' }))));
   await page.clock.install();
-  await page.goto(`http://127.0.0.1:${server.address().port}/travelling/?at=${opt('at', 'notes')}`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/travelling/${opt('q', '') || `?at=${opt('at', 'notes')}`}`);
   await page.waitForFunction(() => document.querySelector('.trv-film[data-plays]'), null, { timeout: 60000 }).catch(() => null);
   await page.waitForTimeout(2000);
   await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 5000);
@@ -115,7 +116,7 @@ const inSize = async (size) => { // (each its own page, side by side)
   const before = await page.evaluate(() => window.sees());
   console.log(`${size}: the film before it was ${before.film?.join(' ')}`);
   if (!NUMBERS) { await page.evaluate(() => { window.painting = true; }); await go(34, 17); await page.evaluate(() => { window.painting = false; }); }
-  const door = await page.evaluate(() => { const el = [...document.querySelectorAll('.trv-wayin__more, .trv-words__more, .trv-words__read')].find((x) => x.getClientRects().length && !x.closest('[inert]')); el?.focus(); el?.click(); return !!el; });
+  const door = await page.evaluate(() => { const el = [...document.querySelectorAll('.trv-wayin.shown .trv-wayin__more, .trv-words__more, .trv-words__read')].find((x) => x.getClientRects().length && !x.closest('[inert]')); el?.focus(); el?.click(); return !!el; });
   if (!door) console.log(`${size}: no door here`);
   await page.waitForTimeout(NUMBERS ? 400 : 700); // (the page's own code comes over the line: that is real time)
   await film('into');
