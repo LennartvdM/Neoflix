@@ -20,6 +20,7 @@ export const WHERE = {
     'A protocol that was acted out first': { ...beside('acted'), holds: ['six times in all'] },
     'Where it made little difference': { ...beside('alike'), holds: ['there was no clear difference between them'] },
     'If your patient can speak for themselves': { ...beside('patient'), holds: ['whether they can see it'] },
+    'In your own department': { ...beside('rehearsed'), holds: ['act it out in the room where it would happen, and record that'] },
     'Where else it has been done': { figure: 'fields', how: 'instead', whole: true, high: 330 },
   },
   'the-room': {
@@ -78,7 +79,7 @@ export const WHERE = {
     '58 sessions': { figure: 'sessions-of', how: 'instead', whole: true, high: 260, holds: ['with 113 recordings of nine different procedures'] },
     'What you could keep count of': beside('tally'),
     'When there’s less room for it': { figure: 'less-room', how: 'instead', whole: true, high: 330, holds: ['Skip a session, rather than the first look', 'Show five minutes of one recording in a meeting you already have.', 'Six sessions a year is also a rhythm.', 'Stop collecting new ones for a while, and finish two.'] },
-    'What helps, according to Leiden': beside('chair'),
+    'What helps, according to Leiden': { figure: 'helps', how: 'instead', whole: true, high: 420, holds: ['More than one person who leads it', 'a camera that only has to be switched on', 'Telling everybody what came out of it', 'Recording the same procedure again after a few months'] },
     'Once in a while, together': beside('few'),
     'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
   },
