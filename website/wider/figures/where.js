@@ -72,6 +72,7 @@ export const WHERE = {
     'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
   },
   'to-keep-going': {
+    '58 sessions': { figure: 'sessions-of', how: 'instead', whole: true, high: 260, holds: ['with 113 recordings of nine different procedures'] },
     'What you could keep count of': beside('tally'),
     'When there’s less room for it': { figure: 'less-room', how: 'instead', whole: true, high: 330, holds: ['Skip a session, rather than the first look', 'Show five minutes of one recording in a meeting you already have.', 'Six sessions a year is also a rhythm.', 'Stop collecting new ones for a while, and finish two.'] },
     'What helps, according to Leiden': beside('chair'),

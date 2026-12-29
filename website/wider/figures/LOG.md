@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 94 · Fifty-eight sessions (2026-12-29)
+
+The last dark block with nothing but a number in it (How do you keep it going?). *Kept.* A dot for every session and a small frame for every recording: one sees that it was often, and about two recordings each time,
+without that being said. Nothing ties a frame to a dot, because how many there were in one session isn't known.
+
 ### 93 · What people were hesitant about, from close by (2026-12-29)
 
 The last of my own with small people in a lot of white. *Kept.* Each of the four worries is one thing now: a nurse behind the camera, the only place it can't see; two in front of a closed door; a consultant between the

@@ -39,7 +39,7 @@ import { Mistake } from './mistake';
 import { OnTheDay } from './onday';
 import { Road } from './road';
 import { Recorded } from './recorded';
-import { Afterwards, OfThem, WhoComes } from './room';
+import { Afterwards, OfThem, Sessions, WhoComes } from './room';
 import { WhoSees } from './sees';
 import { Acted, Alike, Alone, Beyond, Curtain, Knowing, Later, Narrow, Patient, Shared, Speaks } from './sides';
 import { Melbourne } from './steps';
@@ -106,6 +106,7 @@ export default {
   need: Need,
   nine: Nine,
   'of-them': OfThem,
+  'sessions-of': Sessions,
   'on-the-day': OnTheDay,
   patient: Patient,
   pemba: Pemba,

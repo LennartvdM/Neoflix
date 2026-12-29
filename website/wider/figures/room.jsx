@@ -84,3 +84,19 @@ export function OfThem({ part }) {
     </div>
   );
 }
+
+/** So many sessions, and so many recordings in them: a mark for each. How many there were in one session isn't known, so the two stand under each other and nothing ties them. */
+export function Sessions({ part }) {
+  const [sessions, recordings] = [part.figure, part.what].map((text) => Number(text.match(/\d+/)[0]));
+  return (
+    <div className="nfg-card nfg-of nfg-sessions-of">
+      <p><b>{part.figure}</b> {bare(part.what)}</p>
+      <section aria-hidden="true">
+        <svg viewBox="0 0 440 64">{Array.from({ length: sessions }, (_, n) => <circle key={n} cx={11 + (n % 20) * 22} cy={10 + Math.floor(n / 20) * 22} r="7.8" className="session" />)}</svg>
+        <span>sessions</span>
+        <svg viewBox="0 0 440 116">{Array.from({ length: recordings }, (_, n) => <g key={n} transform={`translate(${11 + (n % 20) * 22} ${10 + Math.floor(n / 20) * 19.4})`} className="recording"><rect x="-9" y="-6.6" width="18" height="13.2" rx="3" /><path d="M-2.6 -3.6 L3.6 0 L-2.6 3.6 Z" /></g>)}</svg>
+        <span>recordings</span>
+      </section>
+    </div>
+  );
+}
