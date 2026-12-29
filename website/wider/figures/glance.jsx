@@ -150,14 +150,4 @@ const DECIDE = {
   'An incident': <><Film x={29} who play /><Ask x={71} /></>,
   'Follow-up': <><Paper x={18} tick /><On x={42} /><Head x={66} y={25} k={0.46} as="nurse" /></>,
 };
-const RAN = {
-  'People forgot to record': <><Cam x={18} /><Ask x={56} says="told" /></>,
-  'It wasn’t clear what would happen to a recording': <><Cam x={18} /><On x={43} /><Ask x={66} /></>,
-  'Some people were nervous about being recorded': <><Heads x={12} gap={19} of={['nurse', 'doctor', 'nurse']} /></>,
-  'You couldn’t hear what was said': <g transform="translate(24 24)" {...line} stroke="#6c7aa8" strokeWidth="2.4"><rect x="-6" y="-18" width="12" height="20" rx="6" fill="#dbe4f6" /><path d="M-12 -4 a12 11 0 0 0 24 0 M0 8 v8" /><path d="M22 -12 q6 8 0 16 M30 -17 q10 13 0 26" stroke={BLUE} /></g>,
-  'It’s a lot of work for one chair': <><Clock x={20} /><Heads x={50} gap={19} of={['doctor', 'nurse']} /></>,
-  'Not everybody can come': <><Head x={16} y={25} k={0.46} as="doctor" look={0.7} /><Laptop x={54} /></>,
-  'What comes out of it has to reach everybody': <><Paper x={18} /><On x={42} /><Heads x={62} gap={16} of={['nurse', 'doctor']} /></>,
-};
 export const Decide = ({ part, line: say }) => <Rows part={part} say={say} pictures={DECIDE} />;
-export const RanInto = ({ part, line: say }) => <Rows part={part} say={say} pictures={RAN} />;
