@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 104 · In the real layout, and what no page used any more (2026-12-29)
+
+The story's branch is on GitHub again (c4212c59) and merged, without a conflict: its stage, camera, columns and "More about this". Looked at in it, at 836 by 975: seven stops of my walks, *When once wasn't enough*, the six
+steps, the new scene and the stopwatch. All stand as meant. `scripts/travelling-layout.mjs` (22 pages, seven widths, texts too short and too long) finds nothing over, out of or cut off.
+
+- **Thrown out**: twelve drawings that were on no page (the first day's heads, squares and bars, seven years as a bar, eleven hours in squares, and eight scenes beside lists that have something better now), with their
+  styles. `figures-check` fails from now on when a drawing is on no page.
+
 ### 103 · A scene for every step (2026-12-29)
 
 Measured again, at 836 by 975: the longest stretch without anything to look at is now, on nearly every page, the list of sources at the end, and that may stay quiet. The longest that is really read was

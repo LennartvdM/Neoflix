@@ -20,51 +20,6 @@ export const Sheet = ({ x, y, w = 34, h = 44, turn = 0, lines = 4 }) => (
   </g>
 );
 
-/** Before anything is recorded: it is explained, and not for the first time. */
-const Explain = () => (
-  <Scene>
-    <Shade x={52} /><Shade x={150} /><Shade x={190} w={24} />
-    <Person x={52} y={FLOOR} k={1.25} as="nurse" look={0.9} hands={[[-22.4, -18.7]]} />
-    <g className="nfg-a-up"><Sheet x={101} y={118} turn={6} /><Hand x={86} y={130} as="nurse" /></g>
-    <Person x={188} y={FLOOR - 4} k={0.98} as="doctor" look={-0.8} />
-    <Person x={150} y={FLOOR} k={1.1} as="guide" look={-0.9} hands={[[-22.4, -18.7], [22.4, -18.7]]} />
-  </Scene>
-);
-
-/** A first recording: whoever sets the phone up is in the picture, and nothing else is. */
-const Phone = () => (
-  <Scene>
-    <Shade x={66} /><Shade x={156} w={30} />
-    <path d="M156 128 L138 198 M156 128 L174 198 M156 128 V190" stroke={LINE} strokeWidth="4" strokeLinecap="round" />
-    <rect x="118" y="58" width="76" height="50" rx="8" fill="#5d698a" />
-    <svg x="123" y="63" width="66" height="40" viewBox="0 0 66 40"><rect width="66" height="40" rx="3" fill="#e4ecfa" /><g className="nfg-a-near"><Head x={30} y={30} k={1.35} as="doctor" look={0.5} /></g></svg>
-    <rect x="149" y="108" width="14" height="22" rx="4" fill={LINE} />
-    <g className="nfg-a-lean"><Person x={66} y={FLOOR} k={1.4} as="doctor" look={0.95} hands={[[-22.4, -18.7]]} /><Hand x={112} y={96} as="doctor" r={8} /></g>
-  </Scene>
-);
-
-/** A first session: seen from the last row. One of them has a question. */
-const Row = () => (
-  <Scene>
-    <rect x="38" y="34" width="144" height="84" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" />
-    <Child x={108} y={79} k={1.4} />
-    <Hand x={102} y={56} as="doctor" r={9} /><Hand x={138} y={58} as="doctor" r={9} /><Hand x={118} y={101} as="nurse" r={9} />
-    <g className="nfg-a-up"><path d="M176 170 V130" stroke={TONES.nurse.body} strokeWidth="10" strokeLinecap="round" /><Hand x={176} y={124} as="nurse" r={8} /></g>
-    {[['doctor', 34], ['nurse', 88], ['doctor', 142], ['nurse', 196]].map(([as, x], n) => <g key={x}><path d={`M${x - 23} 214 q2 -24 23 -24 q21 0 23 24 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={170 - (n % 2) * 3} k={0.98} as={as} turned /></g>)}
-  </Scene>
-);
-
-/** Afterwards: a form has to lie on something. */
-const Form = () => (
-  <Scene>
-    <Shade x={72} /><Shade x={146} />
-    <Person x={150} y={FLOOR} k={1.3} as="doctor" look={0.9} hands={[[22.4, -18.7]]} />
-    <Sheet x={118} y={152} w={30} h={38} turn={-7} lines={3} />
-    <Person x={66} y={FLOOR} k={1.3} as="nurse" look={0.95} hands={[[-22.4, -18.7]]} />
-    <g className="nfg-a-write"><path d="M108 150 l14 -13" stroke="#5f76e6" strokeWidth="4" strokeLinecap="round" /><Hand x={105} y={153} as="nurse" /></g>
-  </Scene>
-);
-
 /** Who would rather not say something in the group, for now. */
 const Behind = () => (
   <Scene>
@@ -111,16 +66,6 @@ const Cover = () => (
   </Scene>
 );
 
-/** Two parents and their child, who will have questions. The child is well. */
-const Parents = () => (
-  <Scene>
-    <Shade x={110} w={72} />
-    <Person x={76} y={FLOOR} k={1.4} as="parent" look={0.8} hands={[[-22.4, -18.7]]} /><Person x={146} y={FLOOR} k={1.4} as="partner" look={-0.8} hands={[[22.4, -18.7]]} />
-    <g className="nfg-a-up"><g transform="rotate(-14 114 166)"><Child x={116} y={164} k={0.95} /></g></g>
-    <Hand x={92} y={178} as="parent" /><Hand x={136} y={174} as="partner" />
-  </Scene>
-);
-
 /** Faces are blurred before it goes anywhere else. Here that is soon done. */
 const Blur = () => (
   <Scene>
@@ -152,39 +97,11 @@ const Memory = () => (
   </Scene>
 );
 
-/** Seeing oneself at work: the hand goes up on both sides of the glass. */
-const Self = () => (
-  <Scene>
-    <Shade x={62} />
-    <rect x="112" y="66" width="98" height="76" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M161 142 V196 M136 198 H186" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
-    <svg x="117" y="71" width="88" height="66" viewBox="0 0 88 66"><rect width="88" height="66" rx="5" fill="#e9effb" /><Person x={46} y={76} k={0.95} as="nurse" look={-0.7} hands={[[22.4, -18.7], [-30, -42]]} /></svg>
-    <Person x={60} y={FLOOR} k={1.35} as="nurse" look={0.8} hands={[[-22.4, -18.7]]} /><g className="nfg-a-up"><Hand x={98} y={136} as="nurse" /></g>
-  </Scene>
-);
-
-/** The one in charge says it themselves, and they listen. */
-const Told = () => (
-  <Scene>
-    <Shade x={42} /><Shade x={118} w={26} /><Shade x={158} w={26} /><Shade x={196} w={22} />
-    <Person x={196} y={FLOOR - 6} k={0.95} as="nurse" look={-0.9} hands={[]} /><Person x={158} y={FLOOR - 3} k={1.02} as="doctor" look={-0.9} hands={[]} /><Person x={118} y={FLOOR} k={1.08} as="nurse" look={-0.9} />
-    <Person x={42} y={FLOOR} k={1.4} as="guide" look={0.9} hands={[[-22.4, -18.7]]} /><g className="nfg-a-up"><Hand x={78} y={150} as="guide" /></g>
-  </Scene>
-);
-
 /** Two chairs too many this time, and it goes on. */
 const Few = () => (
   <Scene>
     <Shade x={110} w={90} />
     {[36, 86, 136, 186].map((x, n) => <g key={x}><path d={`M${x - 15} 198 V168 M${x + 15} 198 V168`} stroke={LINE} strokeWidth="5" strokeLinecap="round" /><rect x={x - 19} y="126" width="38" height="34" rx="8" fill="#dde6f3" stroke={LINE} strokeWidth="1.8" /><rect x={x - 20} y="160" width="40" height="9" rx="4.5" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" />{n === 1 ? <Person x={x} y={172} k={1.1} as="nurse" look={0.8} /> : n === 2 ? <g className="nfg-a-pass"><Person x={x} y={172} k={1.1} as="doctor" look={-0.8} /></g> : null}</g>)}
-  </Scene>
-);
-
-/** Two parents, and somebody of the team with them, before a recording of hands. Nothing in it moves. */
-const Watch = () => (
-  <Scene>
-    <rect x="46" y="40" width="128" height="80" rx="9" fill="#fff" stroke={LINE} strokeWidth="1.8" />
-    <Child x={108} y={83} k={1.25} /><Hand x={104} y={63} as="nurse" r={8} /><Hand x={130} y={65} as="doctor" r={8} />
-    {[['parent', 74], ['partner', 118], ['nurse', 182]].map(([as, x]) => <g key={x}><path d={`M${x - 24} 212 q2 -26 24 -26 q22 0 24 26 z`} fill={TONES[as].body} stroke={TONES[as].line} strokeWidth="1.8" /><Head x={x} y={166} as={as} turned /></g>)}
   </Scene>
 );
 
@@ -240,6 +157,5 @@ export const SCENES = {
   beforehand: Beforehand, deleted: Deleted,
   presented: Presented,
   known: Known,
-  watch: Watch,
-  blur: Blur, glass: Glass, memory: Memory, self: Self, told: Told, few: Few,
-  cover: Cover, parents: Parents, explain: Explain, phone: Phone, row: Row, form: Form, behind: Behind, chair: Chair, two: Two };
+  blur: Blur, glass: Glass, memory: Memory, few: Few,
+  cover: Cover, behind: Behind, chair: Chair, two: Two };
