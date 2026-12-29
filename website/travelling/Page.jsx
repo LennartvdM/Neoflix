@@ -39,7 +39,7 @@ import Column from './Column.jsx';
 import './column.css';
 import { Crosses, Stop, Strand, Threads } from './Thread.jsx';
 import { ABOUT, threadOf, through } from './threads.js';
-import { WHEEL, stepper } from './gesture.js';
+import { WHEEL, gait, stepper } from './gesture.js';
 import './layout.css';
 import { assembles, clears, lifted } from './into.js';
 import './into.css';
@@ -442,12 +442,30 @@ const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
  */
 const Section = ({ kind, children }) => <div className="trv-pg__part" data-kind={kind}>{children}</div>;
 
-/** On from here, at the end of a page: along the thread one follows, if there is one, and else in the order of the site. */
-function On({ slug, thread, does }) {
+/** What is before and after a page: `was` and `will` the stops of the thread one follows (-1: none), `before` and `next` in the order of the site. */
+function around(slug, thread) {
   const at = ORDER.indexOf(slug);
   const where = thread ? thread.stops.map((stop) => ORDER.indexOf(stop.page)) : [];
-  const [was, will] = [where.findLastIndex((x) => x < at), where.findIndex((x) => x > at)];
-  const [before, next] = [ORDER[at - 1], ORDER[at + 1]];
+  return { was: where.findLastIndex((x) => x < at), will: where.findIndex((x) => x > at), before: ORDER[at - 1], next: ORDER[at + 1] };
+}
+
+/** Back from here, over the page's name: quiet, until one scrolls towards the top (`onward`). Pressed, it opens the page before at its beginning; scrolled to, at its end. The first page has the contents before it. */
+function Before({ slug, thread, does }) {
+  const { was, before } = around(slug, thread);
+  const stop = was >= 0 ? thread.stops[was] : null;
+  const to = thread ? stop?.page : before;
+  const onClick = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    if (stop) does.onAlong(thread, was, -1);
+    else does.onRead(to ?? CONTENTS_PAGE, to && pulled ? { end: true } : null);
+  };
+  return <a className="trv-pg__before" href={to ? pageAddress(to) : '#contents'} onClick={onClick}><span>Before this</span><b>{stop ? stop.says : to ? PLACES[to].title : 'Contents'}</b></a>;
+}
+
+/** On from here, at the end of a page: along the thread one follows, if there is one, and else in the order of the site. */
+function On({ slug, thread, does }) {
+  const { was, will, before, next } = around(slug, thread);
   const along = (n, d) => {
     const stop = thread.stops[n];
     return <Stop stop={stop} onGo={() => does.onAlong(thread, n, d)} className={d > 0 ? 'next seen' : 'seen'}><Seen slug={stop.page} /><span>{d > 0 ? 'Next' : 'Before'} · {thread.name}</span>{stop.says}</Stop>;
@@ -501,6 +519,7 @@ function Place({ slug, does, on, along, thread, side }) {
       <article className="trv-pg__read">
         {/* On paper only: where this sheet is from. */}
         <p className="trv-pg__printed">Neoflix · {SITE_URL.replace(/^https?:\/\//, '')}{pageAddress(slug)}</p>
+        <Before slug={slug} thread={thread} does={does} />
         <h1 tabIndex={-1}>{title}</h1>
         <div className="trv-pg__answer">
           <Prose text={text} does={does} />
@@ -666,52 +685,85 @@ const SETTLES = 1500; // ms
 const READS = 0.34; // of the height of the text: a section that begins above it is the one one is reading
 const NAME_GOES = 40; // px under the top of the text, where it fades (page.css): there the last line of the page's name is as good as gone
 
-const [READY, PULLS] = [450, 56]; // ms at the end of a page before it can go on; px a finger pulls there to go on
-let passed = 0; // the gesture that went on to another page: when it was last heard of. (Its tail is not for the page that comes.)
+const PULLS = 56; // px a finger pulls at the end of a page, or at its top, to go on or back
+const READY = { on: 450, back: 600 }; // ms it has to be lit up before it goes
+const PAUSE = 240; // ms the clicks of a wheel have to stop before one of them goes back: who spins to the top spins on a bit
+let passed = 0; // the gesture that went to another page: when it was last heard of. (Its tail is not for the page that comes.)
+let pulled = false; // while a link is pressed by the text itself: then the page before opens at its end (`Before`)
 /**
- * At the end of a page (the owner, 2026-12-28): "Scrolling all the way down will first arm the 'next' pagination page and then one more tick moves the page to the next. Only works one way because it
- * starts at the top but that's fine". Whoever comes to the end sees the way on light up; what is a new gesture then (gesture.js), a key pressed again, or one more pull of a finger, takes it.
+ * At the end of a page (the owner, 2026-12-28): "Scrolling all the way down will first arm the 'next' pagination page and then one more tick moves the page to the next." And at its top (the same, a day later: "it flips to
+ * the next chapter with no recourse … because there's no 'back' button at the top as well … scrolling towards the top arms the 'back' button"). Whoever comes to the end or the top sees the way on or back light up;
+ * what is a new gesture then (gesture.js), a key pressed again, or one more pull of a finger, takes it. Back is at the end of the page before, so that it is one long text, both ways.
+ * Many scroll on for a moment when they are at the top already: a turn that comes too soon there doesn't go, and the wait begins again.
  */
 function onward(el) {
   const feed = stepper();
-  let [since, finger, moved] = [0, null, false]; // since when it is ready; where a finger was when it came down at the end; whether anybody has scrolled here
-  const way = () => el.querySelector('.trv-pg__on a.next');
-  const ends = () => el.scrollHeight - el.clientHeight - el.scrollTop < 3;
-  const arms = (yes) => {
-    if (yes === !!since) return;
-    since = yes ? performance.now() : 0;
-    way()?.classList.toggle('ready', yes);
+  const wheel = gait();
+  let ready = { d: 0, since: 0 }; // which of the two is lit up, and since when
+  let [finger, moved, last, was] = [null, false, -Infinity, el.scrollTop]; // where a finger came down at the end or the top: [y, d]; whether anybody has scrolled here; the wheel; the text
+  const way = (d) => el.querySelector(d > 0 ? '.trv-pg__on a.next' : 'a.trv-pg__before');
+  const isAt = (d) => (d > 0 ? el.scrollHeight - el.clientHeight - el.scrollTop < 3 : el.scrollTop < 3);
+  const arms = (d) => {
+    if (d === ready.d) return;
+    way(ready.d)?.classList.remove('ready');
+    ready = { d, since: performance.now() };
+    if (d) way(d)?.classList.add('ready');
   };
-  const goes = () => { if (!since || performance.now() - since < READY) return false; arms(false); way()?.click(); return true; };
-  const onScroll = () => { if (el.scrollTop > 2) moved = true; if (moved) arms(ends()); };
+  const goes = (d, soon = false) => {
+    if (ready.d !== d || !way(d)) return false;
+    if (soon || performance.now() - ready.since < (d > 0 ? READY.on : READY.back)) { if (d < 0) ready.since = performance.now(); return false; }
+    arms(0);
+    pulled = true;
+    way(d).click();
+    pulled = false;
+    return true;
+  };
+  const onScroll = () => {
+    const d = Math.sign(el.scrollTop - was);
+    was = el.scrollTop;
+    if (moved && d) arms(isAt(d) ? d : 0);
+  };
   const onWheel = (event) => {
     if (event.ctrlKey || !event.deltaY) return;
     if (event.timeStamp - passed < WHEEL.gap) { passed = event.timeStamp; event.preventDefault(); event.stopImmediatePropagation(); return; }
-    const due = feed(event.timeStamp, 0, event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? el.clientHeight : 1));
-    if (!due || event.defaultPrevented) return;
-    if (due[1] < 0) { if (!ends()) arms(false); return; }
-    if (!ends()) return;
     moved = true;
-    if (since) { if (goes()) passed = event.timeStamp; } else arms(true); // (a page that is all in sight at once: the first says so, the second goes)
+    const by = event.deltaY * (event.deltaMode === 1 ? WHEEL.line : event.deltaMode === 2 ? el.clientHeight : 1);
+    const { notch } = wheel.feed(event.timeStamp, by);
+    const spins = notch && event.timeStamp - last < PAUSE;
+    last = event.timeStamp;
+    const due = feed(event.timeStamp, 0, by);
+    if (!due || event.defaultPrevented) { if (spins && ready.d < 0) ready.since = performance.now(); return; }
+    const d = Math.sign(due[1]);
+    if (!isAt(d)) { if (ready.d && !isAt(ready.d)) arms(0); return; }
+    if (ready.d === d) { if (goes(d, d < 0 && spins)) passed = event.timeStamp; } else arms(d); // (a page that is all in sight at once, or that one has just come to: the first says so, the second goes)
   };
   const onKey = (event) => {
-    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !['ArrowDown', 'PageDown', ' '].includes(event.key) || event.shiftKey || event.target.closest('input, textarea, select, button, summary, [role="button"]')) return;
-    if (ends() && goes()) event.preventDefault();
-  };
-  const onDown = ({ touches }) => { finger = touches.length === 1 && ends() ? touches[0].clientY : null; };
-  const onUp = ({ changedTouches }) => {
-    if (finger === null || finger - changedTouches[0].clientY < PULLS) return;
-    finger = null;
+    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, button, summary, [role="button"]')) return;
+    const d = event.key === ' ' ? (event.shiftKey ? -1 : 1) : { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[event.key];
+    if (!d || (event.shiftKey && event.key !== ' ')) return;
     moved = true;
-    if (since) goes(); else arms(true);
+    if (!isAt(d)) return;
+    if (ready.d === d) { if (goes(d)) event.preventDefault(); } else arms(d);
   };
-  const on = [['scroll', onScroll, true], ['wheel', onWheel, false], ['keydown', onKey, false], ['touchstart', onDown, true], ['touchend', onUp, true]];
+  const onDown = ({ touches }) => { moved = true; finger = touches.length === 1 ? [touches[0].clientY, isAt(1), isAt(-1)] : null; };
+  const onUp = ({ changedTouches }) => {
+    if (!finger) return;
+    const by = finger[0] - changedTouches[0].clientY;
+    const d = Math.sign(by);
+    const there = finger[d > 0 ? 1 : 2];
+    finger = null;
+    if (Math.abs(by) < PULLS || !there) return;
+    if (ready.d === d) goes(d); else arms(d);
+  };
+  const onGrab = () => { moved = true; }; // (the bar at the side)
+  const on = [['scroll', onScroll, true], ['wheel', onWheel, false], ['keydown', onKey, false], ['touchstart', onDown, true], ['touchend', onUp, true], ['pointerdown', onGrab, true]];
   on.forEach(([name, f, passive]) => el.addEventListener(name, f, { passive }));
   return () => on.forEach(([name, f]) => el.removeEventListener(name, f));
 }
 
-/** Brings a part where it has to stand: under the bar, or as far `below` the top as it was. */
-function stands(el, { to, below }) {
+/** Brings a part where it has to stand: under the bar, or as far `below` the top as it was. `end`: the end of the page. */
+function stands(el, { to, below, end }) {
+  if (end) { el.scrollTop = el.scrollHeight; return; }
   if (below === undefined) bring(to);
   else el.scrollTop += to.closest('.trv-pg__part').getBoundingClientRect().top - lifted(to) - el.getBoundingClientRect().top - below;
 }
@@ -761,7 +813,7 @@ function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread
     const rest = el.scrollHeight - el.clientHeight - el.scrollTop;
     const [reads, foot] = [el.clientHeight * READS, parts.length ? parts.at(-1).getBoundingClientRect().top - top - rest + 40 : 0]; // (`foot`: where the last one stands at the very end)
     const line = top + reads + Math.max(0, foot - reads) * Math.max(0, 1 - rest / (el.clientHeight - reads));
-    const at = settles.current?.below === undefined && settles.current ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < line).pop();
+    const at = settles.current?.to && settles.current.below === undefined ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < line).pop();
     const sheet = at?.querySelector('[id^="sheet-"]')?.id.slice(6);
     const nr = sheet ? MORE[slug].length - 1 : Number(at?.querySelector('[id^="part-"]')?.id.slice(5) ?? NaN); // (a sheet: what stands beside it is still about the last part)
     const near = parts.filter((part) => part.getBoundingClientRect().top < top + 80).pop();
@@ -774,11 +826,12 @@ function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread
     const el = ref.current;
     const was = (anchor === 'back' && kept.at[slug]) || {}; // (with the browser's Back: as far from the top as it was)
     const to = anchor ? el.querySelector(`#${was.id ?? anchor}`) : null;
+    const end = anchor === 'end'; // (come back by scrolling: one long text)
     // Walking on in the story, on the same page: one sees the text go there (site.js, `PARTS`).
     const seen = opened.current && glides && !calm() ? 'smooth' : null;
     opened.current = true;
-    settles.current = to && !seen ? { to, below: was.below, until: performance.now() + SETTLES } : null;
-    if (seen) { if (to) bring(to, seen); else el.scrollTo({ top: 0, behavior: seen }); } else if (to) stands(el, settles.current);
+    settles.current = (to || end) && !seen ? { to, end, below: was.below, until: performance.now() + SETTLES } : null;
+    if (seen) { if (to) bring(to, seen); else el.scrollTo({ top: 0, behavior: seen }); } else if (to || end) stands(el, settles.current);
     else el.scrollTo({ top: isContents ? kept.top : was.top ?? 0 }); // (the contents: where one was in it)
     looks();
   }, [anchor]);
@@ -952,7 +1005,7 @@ function Band({ said, name, named, is, along, does, walked, shuts, leads, side, 
  */
 export default function Page({ slug, anchor: to, way, band, side, foot, said, is, does, leads, unfilmed, enters, goes: shuts }) {
   const isContents = slug === CONTENTS_PAGE;
-  const anchor = to?.back ? 'back' : to?.thread ? 'thread' : to?.part ? anchorOf(slug, to.part) : to; // (by its name: who sends one there need not know how many come before it)
+  const anchor = to?.back ? 'back' : to?.end ? 'end' : to?.thread ? 'thread' : to?.part ? anchorOf(slug, to.part) : to; // (by its name: who sends one there need not know how many come before it)
   const brings = (id) => {
     const el = paperRef.current.querySelector(`.trv-pg__leaf:not(.goes) #${id}`);
     if (el) bring(el, calm() ? 'auto' : 'smooth');

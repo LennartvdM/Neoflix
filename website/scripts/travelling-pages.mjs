@@ -12,7 +12,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing|into`: one of them.)
+// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing|ends|into`: one of them.)
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
@@ -480,6 +480,45 @@ const inColour = async () => {
   }
   await context.close();
 };
+// At the end of a page a turn of the wheel goes on to the next, and at its top back to the one before, at its end (Page.jsx, `onward`; the owner, 2026-12-29). First it lights up; who spins to the top isn't thrown out of the page.
+const byEnds = async () => {
+  const context = await browser.newContext({ viewport: { width: 1185, height: 880 } });
+  const page = await context.newPage();
+  await page.route('**/assets/stage-*', (route) => route.abort());
+  const [first, second] = [PLACES[ORDER[0]].title, PLACES[ORDER[1]].title];
+  await page.goto(`${base}/questions/${ORDER[1]}/`);
+  await page.waitForSelector('.trv-pg.unfilmed h1');
+  await page.waitForTimeout(1200);
+  await page.mouse.move(400, 500);
+  const is = async (what, title, at, lit) => {
+    const now = await page.evaluate(() => {
+      const leaf = document.querySelector('.trv-pg__leaf:not(.goes)');
+      const el = leaf.querySelector('.trv-pg__scroll');
+      return { title: leaf.querySelector('h1').textContent, at: el.scrollTop < 3 ? 'top' : el.scrollHeight - el.clientHeight - el.scrollTop < 3 ? 'end' : 'between', lit: leaf.querySelector('.trv-pg__before.ready') ? 'back' : leaf.querySelector('.trv-pg__on .ready') ? 'on' : '' };
+    });
+    if (now.title !== title || now.at !== at || now.lit !== lit) faults.push(`ends: ${what}: “${now.title}”, ${now.at}, ${now.lit || 'nothing'} lit up; not “${title}”, ${at}, ${lit || 'nothing'}`);
+  };
+  const turns = async (n, by, rests = 1300) => { for (let i = 0; i < n; i += 1) { await page.mouse.wheel(0, by); await page.waitForTimeout(80); } await page.waitForTimeout(rests); };
+  await is('opened', second, 'top', '');
+  await turns(5, 100);
+  await turns(14, -100);
+  await is('spun back to the top', second, 'top', 'back');
+  await turns(1, -100);
+  await is('and up once more', first, 'end', '');
+  await turns(1, 100);
+  await is('down again', first, 'end', 'on');
+  await turns(1, 100);
+  await is('and down once more', second, 'top', '');
+  await page.keyboard.press('PageUp');
+  await page.waitForTimeout(900);
+  await is('by a key', second, 'top', 'back');
+  await page.keyboard.press('PageUp');
+  await page.waitForTimeout(1300);
+  await is('and the key again', first, 'end', '');
+  await page.click('.trv-pg__leaf:not(.goes) .trv-pg__before');
+  await page.waitForSelector('#trv-lookup', { timeout: 8000 }).catch(() => faults.push('ends: before the first page there is no contents'));
+  await context.close();
+};
 // Every section of a page is met where it begins, by whoever turns the wheel, on and back (travelling/sections.js; the owner, 2026-12-29: "a subtle scroll snap that the user can feel as a new distinct section").
 /** What one points at takes a step forward (forward.js), and stays there also when one points at its very edge: a piece that comes loose from the pointer goes to and fro. */
 const byPointing = async () => {
@@ -622,6 +661,7 @@ await Promise.all([
   ['paper', onPaper],
   ['colour', inColour],
   ['sections', bySections],
+  ['ends', byEnds],
   ['pointing', byPointing],
   ['into', intoAndBack],
 ].filter(([name]) => !only || name === only).map(([, part]) => part()));
