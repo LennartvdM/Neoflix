@@ -42,10 +42,10 @@ function Asked({ at: n, lit }) {
       <Recording x={out ? -14 : 212} y={out ? 168 : 138} k={1.4} on={out} gone={out} />
       {/* In the session they stand beside it, for the others who see it now. */}
       <Set on={n === 4}>
-        <g transform="translate(150 134) scale(1.55)"><rect x="-76" y="-44" width="152" height="88" rx="8" className="screen" /><Recorded /></g>
-        <Close is="them" names={['others']} lit={lit} them={[['nurse', 324, -0.4], ['doctor', 410, -0.2], ['nurse', 496, -0.5]]} y={318} k={1.55} />
-        <clipPath id="nfg-asked-card"><rect width="560" height="400" rx="16" /></clipPath>
-        <g clipPath="url(#nfg-asked-card)"><Close is="others" names={['them']} lit={lit} them={[['doctor', 48], ['nurse', 164], ['nurse', 280], ['doctor', 396], ['other', 512]]} y={468} k={1.9} turned /></g>
+        <g transform="translate(158 126) scale(1.6)"><rect x="-76" y="-44" width="152" height="88" rx="8" className="screen" /><Recorded /></g>
+        <Close is="them" names={['others']} lit={lit} them={[['nurse', 336, -0.4], ['doctor', 418, -0.2], ['nurse', 500, -0.5]]} y={280} k={1.5} />
+        {/* (Whole, and not cut off by the edge of the card: under it are the words, and the camera only counts what isn't cut off.) */}
+        <Close is="others" names={['them']} lit={lit} them={[['doctor', 58], ['nurse', 158], ['nurse', 258], ['doctor', 358], ['other', 458]]} y={398} k={1.4} turned />
       </Set>
       <Set on={n === 5}>
         <g data-is="paper" className={`nfg-has${lit === 'paper' ? ' lit' : ''}`} transform="translate(428 166) scale(2.1)"><Sheet x={0} y={0} /></g>

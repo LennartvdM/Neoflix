@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 114 · Nobody behind the words (2026-12-29)
+
+All 34 stops of six walks looked at in the real layout, at 836.
+
+- **Asking three times, the session itself** (`asked.jsx`): the front row was cut off by the edge of the card, and the camera (`frame.js`, `seen`) leaves out what is cut off. So in a panel with the words under it, five
+  large heads lay across them. Now the row stands there whole and smaller, on the floor. For a new walk: whatever may be cut off must be cut off by something that is drawn, such as a screen.
+- Then measured, in four windows, 368 stops: nothing else that can be seen lies under words.
+
 ### 113 · The last two (2026-12-29)
 
 - **In your own department** (elsewhere, `own.jsx`, `Rehearsed`): the last named part that was only text. A colleague plays the patient, and says that it's all right: that is what the text is about, consent that you
