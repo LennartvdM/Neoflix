@@ -74,7 +74,7 @@ At the pace of Leiden, preparing the sessions takes about four to six hours a mo
 
 The most important thing you can do beforehand is to agree that recordings will never be used to assess staff.`,
     open: 'What makes a neonatal unit stop, since the four on these pages all kept going.',
-    from: ['Paper 3', 'Paper 4', 'Ellis 1999', 'Toolbox 2.3', 'Toolbox 3.2'],
+    from: ['Paper 3', 'Paper 4', 'Ellis 1999', 'Quick-start'],
   },
   'a-session': {
     title: 'What does a session look like?',
@@ -110,7 +110,7 @@ Most teams that measured it saw improvement, particularly where review was combi
 
 The people who attend are mostly positive about it. In Leiden nearly all of the questionnaires were, although about four in ten were never filled in.`,
     open: 'Patient outcomes, and how long the changes last in neonatal care.',
-    from: ['Paper 1', 'Root 2019', 'Skåre 2018', 'Rolston 2020', 'Paper 4', 'Toolbox 1.4'],
+    from: ['Paper 1', 'Root 2019', 'Skåre 2018', 'Rolston 2020', 'Paper 4'],
   },
   'what-it-costs': {
     title: 'What does it take?',
@@ -128,7 +128,7 @@ That doesn’t settle the legal side entirely. In some countries recordings for 
 
 In practice, error is a smaller part of it than you might expect. Mostly it’s about colleagues who do the same thing in different ways.`,
     open: 'Whether a recording can be used in court where you work, and how it went when there really was a serious incident on one.',
-    from: ['den Boer 2018', 'Toolbox 3.2', 'Paper 4', 'FAQ', 'Toolbox 1.1'],
+    from: ['den Boer 2018', 'Paper 4', 'Paper 2', 'Paper 3'],
   },
   'being-recorded': {
     title: 'Being recorded yourself',
@@ -138,7 +138,7 @@ People there saw things they did without being aware of it, and some took away a
 
 If you’ve never been to a session, and there aren’t any where you work yet, [the film](/questions/a-session) shows what one is like.`,
     open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves.',
-    from: ['Paper 2', 'Paper 4', 'Toolbox 10', 'Leiden'],
+    from: ['Paper 2', 'Paper 4', 'Leiden'],
   },
   'what-is-recorded': {
     title: 'What do you record?',
@@ -146,7 +146,7 @@ If you’ve never been to a session, and there aren’t any where you work yet, 
 
 What you get to see depends a lot on where the camera is. More angles show more, but they also take more time to set up, which is why Leiden kept it to one or two. Sound is worth the trouble, because a lot of what you’d want to discuss is in how people talk to each other.`,
     open: 'An easy way to combine the picture with the monitor’s data without special software.',
-    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Toolbox 8.2', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
+    from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
   },
   'the-first-look': {
     title: 'Who sees it first?',
@@ -156,7 +156,7 @@ It does take time: preparing a session costs the chair two to three hours, with 
 
 Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia staff can open the recordings and look at them on their own, and in Melbourne somebody who led a resuscitation can go through it [with a senior doctor](/questions/other-uses) first.`,
     open: 'How much time it takes the people in the recording.',
-    from: ['Paper 2', 'Paper 4', 'Weimar 2025', 'Toolbox 10'],
+    from: ['Paper 2', 'Paper 4', 'Weimar 2025', 'film', 'Philadelphia'],
     sheets: ['first-look'],
   },
   'the-room': {
@@ -176,8 +176,8 @@ Nearly everybody who filled in the questionnaire felt safe enough to speak. When
 
 How staff are asked differs, from three times in Leiden to being informed in one of the hospitals in Philadelphia. There’s [an agreement](/sheets/agreement) to put on paper what recordings won’t be used for, and [a separate page](/questions/being-recorded) for colleagues who have been asked themselves.`,
     open: 'Whether people feel free to say no, and how this goes in a neonatal unit that has never been recorded.',
-    from: ['Paper 2', 'Paper 4', 'Paper 1', 'Toolbox 3.1', 'Toolbox 5.3', 'Leiden', 'Philadelphia'],
-    sheets: ['agreement'],
+    from: ['Paper 2', 'Paper 4', 'Leiden', 'Philadelphia'],
+    sheets: ['team', 'agreement'],
   },
   'the-familys-say': {
     title: 'Is the family all right with it?',
@@ -185,7 +185,7 @@ How staff are asked differs, from three times in Leiden to being informed in one
 
 The rules usually become stricter once people can be recognised, or when a recording is going to be used for research or for teaching elsewhere. Your privacy officer will know what applies. It helps to have this arranged beforehand, because in an acute situation there’s hardly ever time to ask. There are [a few sentences](/sheets/parents) you could use at the bedside.`,
     open: 'How this goes in practice when the patient is an adult who can speak for themselves. What some of them said about it is under “Outside neonatology”.',
-    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Toolbox 3.1', 'FAQ'],
+    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 1'],
     sheets: ['parents'],
   },
   'kept-for': {
@@ -194,7 +194,7 @@ The rules usually become stricter once people can be recognised, or when a recor
 
 Wherever you keep them, it’s best to use the hospital’s own systems and avoid USB sticks.`,
     open: 'How long Vienna keeps its recordings.',
-    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Toolbox 3.2', 'Toolbox 9'],
+    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4', 'Toolbox 9'],
   },
   'the-family-sees-it': {
     title: 'Can the family see it too?',
@@ -204,7 +204,7 @@ If you’re concerned that it might lead to complaints, parents in Leiden who ha
 
 The team has learned from it too. After parents had told them what they had needed during those minutes, later recordings showed more attention for them.`,
     open: 'What parents outside Leiden think of it, and what the other hospital in Philadelphia does.',
-    from: ['den Boer 2021', 'Toolbox 3.1', 'Paper 3', 'Paper 2', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
+    from: ['den Boer 2021', 'Paper 4', 'Paper 3', 'Paper 2', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
   },
   'what-changed': {
     title: 'What changed because of it?',
@@ -237,7 +237,7 @@ Further down each of them has a page of its own, with everything they say about 
 
 Below we go through it one step at a time. You don’t have to call it Neoflix, by the way. Leiden picked that name because it sounded positive.`,
     open: 'How it goes when one person wants it and the others don’t. Nobody has described that, as far as we know.',
-    from: ['Toolbox 2.1', 'Quick-start', 'Paper 2'],
+    from: ['Quick-start', 'Paper 2', 'Hill 2026'],
     sheets: ['overview', 'proposal'],
   },
   'to-keep-going': {
@@ -250,7 +250,7 @@ It has also grown. Their study covered three kinds of procedure, and by around 2
 
 What needs attention again after a while is whether people still feel safe. According to one of the consultants in Leiden that matters more the longer you do it, because people start paying less attention to it.`,
     open: 'What makes a neonatal unit stop, and how it goes in Leiden without a researcher who organises it.',
-    from: ['FAQ', 'Paper 2', 'Paper 4', 'Ellis 1999', 'Toolbox 17'],
+    from: ['Paper 2', 'Paper 4', 'Ellis 1999', 'FAQ'],
   },
   'other-uses': {
     title: 'What else can you use it for?',
@@ -260,7 +260,7 @@ Melbourne has gone furthest with teaching. Highlights of their recordings are pa
 
 A recording that was made to improve care can’t simply be used for something else, though. When it leaves your own unit, or is going to be used for research, [families](/questions/the-familys-say) and staff usually have to be asked again, although the units differ in this. So it helps to think about this before you delete everything.`,
     open: 'Whether babies are better off when staff have been taught with recordings.',
-    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 3', 'Paper 5', 'Toolbox 14', 'Toolbox 15'],
+    from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 3', 'Paper 5'],
   },
   'two-units': {
     title: 'Can two units watch together?',
@@ -286,6 +286,7 @@ If you try it in your own field, we’d be interested to hear how it went.`,
 
 /** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */
 export const LINKS = {
+  GDPR: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', 'Hollnagel 2015': 'https://www.england.nhs.uk/signuptosafety/wp-content/uploads/sites/16/2015/10/safety-1-safety-2-whte-papr.pdf',
   Leiden: '/sheets/leiden', Vienna: '/sheets/vienna', Philadelphia: '/sheets/philadelphia', Melbourne: '/sheets/melbourne', units: '/questions/like-ours', FAQ: '/toolbox/welcome/quick-start/faqs', 'Quick-start': '/toolbox/welcome/quick-start',
   'Paper 5': '/publications/driving-research',
   'Root 2019': 'https://doi.org/10.3389/fped.2019.00294',
@@ -328,6 +329,7 @@ export const LINKS = {
 
 /** What each of `from` is called: what it is, since a number says nothing to a visitor (and the toolbox has none any more, on the Studio's branch). */
 export const NAMES = {
+  GDPR: 'The European privacy rules, GDPR (2016)', 'Hollnagel 2015': 'From Safety-I to Safety-II, Hollnagel (2015)',
   'Paper 1': 'Review of the literature (2022)', 'Paper 2': 'What staff make of it, interviews (2024)', 'Paper 3': 'Record, reflect and refine (2024)',
   'Paper 4': 'The guideline (2024)', 'Paper 5': 'The vocal cords (2024)', 'Paper 6': 'Leiden and Vienna together (2026)',
   'Root 2019': 'Guideline and documentation, Root (2019)',
@@ -341,10 +343,10 @@ export const NAMES = {
   'Odongkara 2020': 'Practising in Uganda, Odongkara (2020)', 'Othman 2026': 'Trauma teams, a review, Othman (2026)',
   'Olson 2022': 'Recording in Uganda and Vietnam, Olson (2022)',
   'Hor 2014': 'An open ward in Sydney, Hor (2014)', 'Wyer 2024': 'A protocol acted out, Wyer (2024)', 'Wyer 2021': 'Protective clothing, Wyer (2021)',
-  Leiden: 'Leiden about itself', Vienna: 'Vienna about itself', Philadelphia: 'Philadelphia about itself', Melbourne: 'Melbourne about itself', units: 'The four units about themselves', film: 'The session film', FAQ: 'Toolbox: frequently asked questions', 'Quick-start': 'Toolbox: quick start',
-  'Toolbox 1.1': 'Toolbox: beyond the procedure', 'Toolbox 1.3': 'Toolbox: the history of recording', 'Toolbox 1.4': 'Toolbox: the studies', 'Toolbox 2.1': 'Toolbox: a pioneer team', 'Toolbox 2.3': 'Toolbox: resources and a sample protocol',
-  'Toolbox 3.1': 'Toolbox: making it safe', 'Toolbox 3.2': 'Toolbox: keeping it simple', 'Toolbox 3.3': 'Toolbox: starting small', 'Toolbox 5.1': 'Toolbox: asking for consent', 'Toolbox 5.3': 'Toolbox: privacy', 'Toolbox 6': 'Toolbox: recording equipment', 'Toolbox 7.2': 'Toolbox: clear audio', 'Toolbox 8.1': 'Toolbox: where the camera goes', 'Toolbox 8.2': 'Toolbox: camera settings', 'Toolbox 8.3': 'Toolbox: during the recording', 'Toolbox 9': 'Toolbox: after the recording',
-  'Toolbox 13': 'Toolbox: what to do with a point', 'Toolbox 13.1': 'Toolbox: the example of the gloves', 'Toolbox 13.3': 'Toolbox: learning from variety', 'Toolbox 13.2': 'Toolbox: a question for research', 'Toolbox 13.4': 'Toolbox: training that came out of it',
-  'Toolbox 14': 'Toolbox: education and training', 'Toolbox 15': 'Toolbox: recordings for research', 'Toolbox 16': 'Toolbox: introducing something new', 'Toolbox 17': 'Toolbox: going on improving', 'Toolbox 1.2': 'Toolbox: examples of use', 'Toolbox 2.2': 'Toolbox: bringing the team along',
-  'Toolbox 18': 'Toolbox: together with another unit', 'Toolbox 10': 'Toolbox: watching it first', 'Toolbox 11.3': 'Toolbox: tasks of the chair',
+  Leiden: 'Leiden about itself', Vienna: 'Vienna about itself', Philadelphia: 'Philadelphia about itself', Melbourne: 'Melbourne about itself', units: 'The four units about themselves', film: 'The session film', FAQ: 'Leiden’s answers in the old toolbox', 'Quick-start': 'Advice in the old toolbox: quick start',
+  'Toolbox 1.1': 'Advice in the old toolbox: beyond the procedure', 'Toolbox 1.3': 'The history of recording, in the old toolbox', 'Toolbox 1.4': 'The studies in the old toolbox', 'Toolbox 2.1': 'Advice in the old toolbox: a pioneer team', 'Toolbox 2.3': 'Advice in the old toolbox: resources and a sample protocol',
+  'Toolbox 3.1': 'Advice in the old toolbox: making it safe', 'Toolbox 3.2': 'Advice in the old toolbox: keeping it simple', 'Toolbox 3.3': 'Advice in the old toolbox: starting small', 'Toolbox 5.1': 'Advice in the old toolbox: asking for consent', 'Toolbox 5.3': 'Advice in the old toolbox: privacy', 'Toolbox 6': 'Advice in the old toolbox: recording equipment', 'Toolbox 7.2': 'Advice in the old toolbox: clear audio', 'Toolbox 8.1': 'Advice in the old toolbox: where the camera goes', 'Toolbox 8.2': 'Advice in the old toolbox: camera settings', 'Toolbox 8.3': 'Advice in the old toolbox: during the recording', 'Toolbox 9': 'Advice in the old toolbox: after the recording',
+  'Toolbox 13': 'Advice in the old toolbox: what to do with a point', 'Toolbox 13.1': 'Advice in the old toolbox: the example of the gloves', 'Toolbox 13.3': 'Advice in the old toolbox: learning from variety', 'Toolbox 13.2': 'Advice in the old toolbox: a question for research', 'Toolbox 13.4': 'Advice in the old toolbox: training that came out of it',
+  'Toolbox 14': 'Advice in the old toolbox: education and training', 'Toolbox 15': 'Advice in the old toolbox: recordings for research', 'Toolbox 16': 'Advice in the old toolbox: introducing something new', 'Toolbox 17': 'Advice in the old toolbox: going on improving', 'Toolbox 1.2': 'Advice in the old toolbox: examples of use', 'Toolbox 2.2': 'Advice in the old toolbox: bringing the team along',
+  'Toolbox 18': 'Advice in the old toolbox: together with another unit', 'Toolbox 10': 'Advice in the old toolbox: watching it first', 'Toolbox 11.3': 'Advice in the old toolbox: tasks of the chair',
 };

@@ -12,6 +12,7 @@ export const TOOLS = [
       { page: 'how-to-begin', part: 'If you’re the only one so far' },
       { page: 'to-decide', part: 'What there is to decide' },
       { page: 'how-to-begin', part: 'Who you need' },
+      { sheet: 'team' },
       { sheet: 'agreement' },
       { page: 'the-familys-say', part: 'What a family will want to know' },
       { page: 'a-mistake', part: 'To ask your legal department', as: 'What to ask your legal department' },

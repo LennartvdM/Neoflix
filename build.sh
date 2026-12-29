@@ -41,6 +41,8 @@ node scripts/travelling-pace.mjs
 node scripts/travelling-memory.mjs
 # Bundle public/papers/*.pdf → one archive + its manifest
 node scripts/build-publications-zip.mjs
+# The sheets one adapts, as Word files to write in → public/sheets/*.docx
+node scripts/build-sheets-word.mjs
 npx vite build --outDir "../$OUT"
 # Give each route its own HTML head (+ sitemap, robots.txt). Must run
 # after vite build — it rewrites the emitted index.html per route.
