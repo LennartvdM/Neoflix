@@ -60,15 +60,15 @@ const called = (path) => {
  * story's card comes along and leads back), or away.
  */
 function Go({ to, does, children, ...rest }) {
-  const [, kind, name] = to.match(/^\/(questions|sheets)\/([\w-]+)$/) || [];
+  const [, kind, name, part] = to.match(/^\/(questions|sheets)\/([\w-]+)(?:#(.+))?$/) || []; // (`#` a section of that page, by its name)
   const slug = kind === 'sheets' ? pageWith(name) : name;
   if (kind && PLACES[slug]) {
     const onClick = (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
-      does.onRead(slug, kind === 'sheets' ? `sheet-${name}` : null);
+      does.onRead(slug, kind === 'sheets' ? `sheet-${name}` : part ? { part } : null);
     };
-    return <a href={to} onClick={onClick} {...rest}>{children}</a>;
+    return <a href={to.split('#')[0]} onClick={onClick} {...rest}>{children}</a>;
   }
   if (to.startsWith('/')) return <Link to={to} onClick={does.onLeave} {...rest}>{children}</Link>;
   return <a href={to} target="_blank" rel="noopener" {...rest}>{children}</a>;

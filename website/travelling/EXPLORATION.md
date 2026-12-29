@@ -7,7 +7,7 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all eleven are there, in the column beside the text (367). Next: the end of a page that knows which thread one is on; the phone, which only has them under a section.
+- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). Next: the end of a page that knows which thread one is on; the phone, which only has them under a section.
 
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
@@ -584,7 +584,7 @@ colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.j
 **The owner:** "The side bar is also up for grabs ... you have a clean slate to build the layout of your dreams"; "right now the side bar is an index of the page, but that valuable real estate can be used
 for more pressing matters"; "Yes, dynamic context sensitive interfaces".
 
-**Built:** one column on every page, the film at its top and under it the ways on that belong to the section one is reading (THREADS.md). Eleven threads: four hospitals, seven subjects.
+**Built:** one column on every page, the film at its top and under it the ways on that belong to the section one is reading (THREADS.md). Eleven threads: four hospitals, eight subjects.
 
 **Learned:** the film lost nothing by it: in the strip it was held by its height, in the column by its width, and at the owner's windows that is about the same size. The nearest section is not the most related one:
 what two sections have in common does better. And for the first seconds, or for much longer on a slow machine, there was an empty gap where the film was to come: the place's still stands there now.

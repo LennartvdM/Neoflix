@@ -416,6 +416,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__table tbody th { min-width: 0; font-size: 15px; }
   /* Nothing is cut in two by the edge of a sheet, and a heading stays with what it is the heading of. */
   .trv-pg h2, .trv-pg h3, .trv-pg__sheet > header { break-after: avoid; }
+  .trv-pg:not([data-prints]) .trv-pg__part[data-kind='sheet'] { break-before: page; } /* (a sheet to take along is a sheet of paper by itself, also with the whole page) */
   .trv-pg__units article, .trv-pg__table tr, .trv-pg__steps li, .trv-pg__list li, .trv-pg__number, .trv-pg__passage, .trv-pg__draw, .trv-pg__drawn, .trv-pg__clips figure,
   .trv-pg__moments li, .trv-pg__said-there, .trv-pg__history, .trv-pg__text, .trv-pg__sheet > div > div, .trv-pg__aside { break-inside: avoid; }
   .trv-pg__clips video::-webkit-media-controls { display: none !important; }
@@ -446,3 +447,4 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg[data-prints] .trv-pg__main { margin-top: 0; }
   .trv-pg[data-prints] .trv-pg__printed { margin-bottom: 8px; }
 }
+@media print { .trv-pg__units .trv-pg__unit[aria-pressed='true'] { background: none; color: var(--teal); } } /* (the one that is on in the film is white on dark: on paper there is no film) */

@@ -32,11 +32,11 @@ pressing matters"; "dynamic context sensitive interfaces".
 - **What comes first** (`elsewhere`, `threads.js`): the sections that have the most threads in common with this one, then the nearest. By the nearest alone, "Who comes, and how often" led to Vienna's
   password. Where the hospitals are compared, the rows are about the subject and the hospitals are names under them.
 - **A thread's name opens all of it**, down the column, with where one is. Go along it and the page changes, the column stays, and the film goes to that hospital's floor. The marks light up where it comes.
-- **The contents have all eleven there**: by hospital, or by subject.
+- **The contents have all twelve there**: by hospital, or by subject.
 - **What is on the page** is one line in the bar: the section one is in, with the others under it.
 - On a phone there is no column: there a thread stands under the section (`Thread.jsx`).
 
 For a CMS: a section has its hospitals and its subjects as fields, and per thread a line of its own if its name doesn't say it. All else follows from that; nobody makes a link by hand.
 `scripts/travelling-check.mjs` fails when a stop is a section that isn't there.
 
-Open, for the owner: the names and the number of the subjects (seven, a draft; "On your own ward" was a heading on five pages already); whether the threads should have a colour or a drawing of their own.
+Open, for the owner: the names and the number of the subjects (eight, a draft, laid beside a second list that the session of the texts made without seeing it: they agreed on most; "On your own ward" was a heading on five pages already); whether the threads should have a colour or a drawing of their own.
