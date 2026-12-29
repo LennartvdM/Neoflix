@@ -123,3 +123,9 @@ The owner added the record; it worked at once, certificate and all, without publ
 **The newer texts link to a part by its name** (`/questions/<page>#<name>`, 85 times, says the story's session). `placeOf` in `engine/anchors.js` turns that into its address here, in the CMS and in the code. Framer keeps such a link in a text (tried in the CMS, and taken away again).
 
 **Waiting:** the story's session has merged everything (claude/vigilant-gates-7qrzzs, 62dd21e). It goes in when the owner says so. Whatever stills or videos are new in it have to be uploaded first; `in-framer.js` names them and stops.
+
+## 10 · Looking something up (2026-12-29)
+
+`NeoflixLookup` stands on the contents, under the introduction: the site's own search (`wider/find.js`), its own examples and its own dress; what it finds leads to that part here. Only its few lines of markup are written again (`engine/lookup.jsx`), because `Lookup` in `Page.jsx` isn't exported. Seen on story.neoflix.care at 1440 and 390: it finds, the link opens, no errors; all 24 addresses at 390 again: nothing too wide.
+
+**Left:** the toolbox's clip; Safari and a real phone; the whole site's description in the browser (harmless). Apart from those: the sprint.

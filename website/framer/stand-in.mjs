@@ -30,11 +30,11 @@ const plugins = [{
     b.onLoad({ filter: /NeoflixMedia\.tsx$/ }, ({ path }) => ({ contents: readFileSync(path, 'utf8').replaceAll('__MEDIA__/', '/media/'), loader: 'tsx' }));
   },
 }];
-const PAGE = `import * as React from 'react'; import Story from './code/NeoflixStory.tsx'; import Scene from './code/NeoflixScene.tsx'; import Figure from './code/NeoflixFigure.tsx';
+const PAGE = `import * as React from 'react'; import Story from './code/NeoflixStory.tsx'; import Scene from './code/NeoflixScene.tsx'; import Figure from './code/NeoflixFigure.tsx'; import Lookup from './code/NeoflixLookup.tsx';
   const Html = ({ as: As = 'div', html, ...rest }) => <As {...rest} dangerouslySetInnerHTML={{ __html: html }} />;
   const Chrome = ({ tag, children }) => <div className="page"><div className="text">{children}</div><aside>{tag}</aside></div>;
   export function Page({ page, parts, pages }) {
-    if (pages) return <main><div className="contents"><nav><a href="/">Neoflix</a></nav><h1>Questions about recording and review</h1>
+    if (pages) return <main><div className="contents"><nav><a href="/">Neoflix</a></nav><h1>Questions about recording and review</h1><div style={{ maxWidth: 680 }}><Lookup /></div>
       {['The story', 'Eight questions', 'Your unit'].map((chapter) => <section key={chapter}><h2>{chapter}</h2><div className="grid">{pages.filter((p) => p.chapter === chapter).map((p) => <a key={p.slug} href={'/questions/' + p.slug}><img src={p.picture} alt="" loading="lazy" /><i>{p.tag}</i><b>{p.title}</b></a>)}</div></section>)}
     </div></main>;
     if (!page) return <main style={{ position: 'fixed', inset: 0 }}><Story style={{ width: '100%', height: '100%' }} /></main>;
