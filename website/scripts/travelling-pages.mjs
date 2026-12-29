@@ -166,6 +166,19 @@ const inWindow = async (name, viewport, phone) => {
     const asked = await page.inputValue('#trv-lookup').catch(() => null);
     if (asked !== 'GDPR') fault('contents', `Back from what was found is not the contents with the question still asked (${asked})`);
   }
+  // What a page is about, over its text: one press opens all there is on it beside the text, another closes it.
+  if (!phone) {
+    const other = await page.context().newPage();
+    await other.goto(new URL('/questions/does-it-work/', page.url()).href);
+    const about = other.locator('.trv-pg__about');
+    await about.click({ timeout: 20000 }).catch(() => fault('about', 'no subject over “Does it work?”'));
+    await other.waitForTimeout(600);
+    if ((await other.locator('.trv-col ol a').count()) < 8) fault('about', 'pressing the subject over the text does not open all there is on it');
+    await about.click().catch(() => {});
+    await other.waitForTimeout(600);
+    if (await other.locator('.trv-col ol a').count()) fault('about', 'pressing the subject again does not close it');
+    await other.close();
+  }
   // A hospital chosen: the list tells what each page says about it, and leads there. From page to page by what stands beside the text: Back is where one was reading, and then the contents as they were.
   await page.locator(phone ? '.trv-pg__threads button' : '.trv-col__all button', { hasText: 'Melbourne' }).click();
   const says = page.locator('.trv-pg__story a.says');

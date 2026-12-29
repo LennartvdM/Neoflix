@@ -581,6 +581,13 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 381. What a page is about (2026-12-29)
+
+Over every page stood "Contents › On film", "› An idea", "› On the calendar": scenes of the film, and they stand over the film already. As a sort they say nothing, and the owner had said it: "our information is poorly categorised".
+Expected: the page's own subject there says at a glance where it belongs, and it can be a way in. Looked first at how the subjects lie over the pages: sixteen have one that is clearly theirs, five don't, and those five just say "Contents".
+**Kept.** Pressed, the subject opens whole in the column beside the text, with where one is in it; pressed again it closes. In a low window and on a phone all is as it was. `travelling-check` fails when a page is said to be about something that
+doesn't come by on it.
+
 ### 380. Eight questions, eight pictures (2026-12-29)
 
 The contents, read to the end like a page. At 836 "Eight questions" had one picture and a list of eight beside it: more than a window high, with nothing at all on the left. Expected: a place with many pages wants the whole width

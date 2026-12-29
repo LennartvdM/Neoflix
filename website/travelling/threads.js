@@ -198,6 +198,28 @@ export const THREADS = [
     ),
   },
 ];
+/**
+ * What a page as a whole is about: the one subject it belongs to, over its text ("Contents › Does it help?"), and one click opens all there is on it. By hand, one at the most, and it has to be one that
+ * comes by on that page. A page without one says nothing: a sort of drawer it doesn't belong in is worse than none. (The scene's name, "On film", stood here; it stands over the film already.)
+ */
+export const ABOUT = {
+  'we-debrief': 'does-it-help',
+  'being-recorded': 'asking-first',
+  'a-mistake': 'feeling-safe',
+  'does-it-work': 'does-it-help',
+  'what-it-costs': 'time-and-money',
+  elsewhere: 'other-departments',
+  'the-first-look': 'who-sees-it',
+  'the-room': 'doctors-and-nurses',
+  'the-staffs-say': 'asking-first',
+  'the-familys-say': 'asking-first',
+  'kept-for': 'who-sees-it',
+  'the-family-sees-it': 'who-sees-it',
+  'what-changed': 'does-it-help',
+  'how-to-begin': 'your-own-ward',
+  'to-keep-going': 'time-and-money',
+  'to-decide': 'time-and-money',
+};
 export const threadOf = (id) => THREADS.find((thread) => thread.id === id);
 /** The threads through one section: [{ thread, n }], `n` which of its stops that is. */
 export const through = (page, part) => THREADS.map((thread) => ({ thread, n: thread.stops.findIndex((stop) => stop.page === page && (!part || stop.part === part)) })).filter(({ n }) => n >= 0);

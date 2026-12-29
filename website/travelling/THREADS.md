@@ -31,6 +31,7 @@ pressing matters"; "dynamic context sensitive interfaces".
   now. It goes along with the text. Before there were two layouts (a strip above, or a column) and a list of the page's own parts that came loose; both are gone.
 - **What comes first** (`near.js`, 370): the sections that have most in common with this one in words, then in threads, and not what has been offered all the time already (`node scripts/travelling-near.mjs full` lists it all). By the nearest alone, "Who comes, and how often" led to Vienna's
   password. Where the hospitals are compared, the rows are about the subject and the hospitals are names under them.
+- **A page says what it is about**, over its text: "Contents › Does it help?" (`ABOUT` in `threads.js`, one subject at the most, by hand). Pressed, all there is on it opens in the column. Five pages have none: "What does a session look like?", "Can two units watch together?", "What else can you use it for?", "How the four compare" and "What do you record?".
 - **A thread's name opens all of it**, down the column, with where one is. Go along it and the page changes, the column stays, and the film goes to that hospital's floor. The marks light up where it comes.
 - **The end of a page** leads on along the thread one follows, by scrolling on as well; without one, in the order of the site (`On` in `Page.jsx`).
 - **The contents have all twelve there**: by hospital, or by subject.

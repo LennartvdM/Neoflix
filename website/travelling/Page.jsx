@@ -33,7 +33,7 @@ import Leads from './Leads.jsx';
 import Column from './Column.jsx';
 import './column.css';
 import { Crosses, Stop, Strand, Threads } from './Thread.jsx';
-import { threadOf, through } from './threads.js';
+import { ABOUT, threadOf, through } from './threads.js';
 import { WHEEL, stepper } from './gesture.js';
 import './layout.css';
 
@@ -962,6 +962,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const wide = window.innerWidth - side;
   // Along a thread, where one is on it: the section one is reading; else the stop one went to, or the first on this page.
   const strand = along && threadOf(along.id);
+  const about = threadOf(ABOUT[slug]);
   const part = reads.slug === slug ? reads.part : null;
   const here = strand ? [strand.stops.findIndex((stop) => stop.page === slug && stop.part === part), strand.stops[along.n]?.page === slug ? along.n : -1, strand.stops.findIndex((stop) => stop.page === slug)].find((n) => n >= 0) ?? null : null;
   const goes = (thread, n) => goesAlong(thread, n, here == null || strand !== thread ? (ORDER.indexOf(thread.stops[n].page) > ORDER.indexOf(slug) ? 1 : -1) : Math.sign(n - here));
@@ -975,7 +976,14 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
       <div className="trv-pg__sheet-of-paper" ref={paperRef}>
         <nav className="trv-pg__crumb" aria-label="Where you are">
           <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}>{isContents ? 'Neoflix' : 'Contents'}</a>
-          {home ? (
+          {/* Beside the column: what the page is about, and all there is on that. Without one: where it is in the story. */}
+          {foot && about ? (
+            <>
+              <span aria-hidden="true">›</span>
+              <button type="button" className="trv-pg__about" aria-pressed={strand === about} onClick={() => setAlong(strand === about ? null : { id: about.id, n: null, d: 0 })} title={`${about.name}, on all pages`}>{about.name}</button>
+            </>
+          ) : null}
+          {home && !foot ? (
             <>
               <span aria-hidden="true">›</span>
               <button type="button" onClick={() => does.onShut(home.s != null ? { s: home.s } : { s: STORY.findIndex((beat) => beat.id === 'fork') })} title="To this place in the film">{placeName(home)}</button>

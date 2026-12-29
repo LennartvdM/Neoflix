@@ -8,7 +8,7 @@
 //   node scripts/travelling-check.mjs
 import { MORE } from '../wider/content/more.js';
 import { ORDER } from '../travelling/site.js';
-import { THREADS } from '../travelling/threads.js';
+import { ABOUT, THREADS } from '../travelling/threads.js';
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
 import { ARRANGED, arrange, roomFor } from '../travelling/captions.js';
 import { toldOf } from '../travelling/told.js';
@@ -212,6 +212,11 @@ for (const { id, stops } of THREADS) {
   const at = stops.map(({ page, part }) => ORDER.indexOf(page) * 100 + (MORE[page] || []).findIndex((x) => x.name === part));
   stops.forEach(({ page, part }) => { if (!(MORE[page] || []).some((x) => x.name === part)) problems.push(`thread ${id}: there is no “${part}” on ${page}`); });
   if (at.some((x, n) => n && x < at[n - 1])) problems.push(`thread ${id}: its stops are not in the order of the site`);
+}
+for (const [page, id] of Object.entries(ABOUT)) {
+  const thread = THREADS.find((x) => x.id === id);
+  if (!ORDER.includes(page)) problems.push(`threads.js, ABOUT: there is no page ${page}`);
+  else if (!thread?.stops.some((stop) => stop.page === page)) problems.push(`threads.js, ABOUT: ${page} is about ${id}, which doesn't come by there`);
 }
 
 if (problems.length) {
