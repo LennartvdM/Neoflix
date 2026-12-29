@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 98 · Nine marks for the four units' sheets (2026-12-29)
+
+The own-parts session made a sheet for each unit, with the same nine headings in the same order. So there are nine marks, the same on all four: laid side by side one finds the same part at once. *Kept.* The first version said
+something untrue: glasses at *With what* (Melbourne has none), and a recording one can play at *Can parents see them?* (there they can't). A mark that several share **names the subject, never the answer**.
+
+- The sheets at their own address (`/sheets/…`, `pages/Plain.jsx`) show no marks yet, the older ones neither: that is one line in a file that isn't mine. Asked, with the line; tried here, and all of them still fit on one
+  side of A4.
+- *From the owner, by way of the story's session:* every illustration one points at takes a step forward, by one rule of theirs (`travelling/forward.js`), and footage gets its colours in that same step. So no hover of my own
+  on a drawing as a whole.
+
 ### 97 · Accessibility, third round: without colour (2026-12-29)
 
 - Every figure that counts or compares seen in greys, as from a ward's printer. One failed, and completely: of the 48 in *Even with a stopwatch* the 44 and the 4 were the same grey. The four are open squares now. The rest has a
