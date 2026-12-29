@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 122 · To write down, and to cut
+
+Two more from the own-parts session, read and taken in: a form for what came out of a session (on "What changed because of it?"), and a table on cutting and blurring (on "Who sees it first?"). The four kinds and where they go are in
+paper 3; that blurring was done is in paper 6; the rest is our own advice, and says so. One word less sure of itself.
+
 ### 121 · Who says it
 
 The own-parts session laid every "Toolbox x" beside the papers: 13 answers and 33 parts have a better source now, or say plainly that it is the old toolbox's advice. **Read again here,** claim by claim, with the papers' full text and
