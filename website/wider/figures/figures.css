@@ -773,7 +773,7 @@
 :is(svg:hover, li:hover, tr:hover, article:hover, dl > div:hover, section:hover > svg, .nfg-beside:hover, .lit) .nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { opacity: 1; filter: none; }
 
 /* What the studies found: a scale of a hundred needs some three hundred px, so until there is room for that beside its words it has a line of its own (63 and 77 stood on top of each other). */
-@container (max-width: 760px) { .nfg-ba dl > div { grid-template-columns: minmax(0, 1fr); gap: 5px 0; padding: 15px 0; } .nfg-ba .nfg-track { margin-top: 4px; } .nfg-ba dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.07); } }
+@media screen { @container (max-width: 760px) { .nfg-ba dl > div { grid-template-columns: minmax(0, 1fr); gap: 5px 0; padding: 15px 0; } .nfg-ba .nfg-track { margin-top: 4px; } .nfg-ba dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.07); } } }
 
 /* On a phone a drawing is a beat (the owner, 2026-12-29: "it needs more space and beats, spacing it out"): as wide as the text, one at a time, and room before the next. And where many stand in one picture,
    each stands over its own words there. */
@@ -794,7 +794,7 @@
 
 /* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
 @media print {
-  .nfg-part > h2, .nfg .nfg-key, .nfg .nfg-views__head { break-after: avoid; } .nfg-rounds-of, .nfg-sound-of, .nfg-set-so, .nfg-uses .nfg-card, .nfg-views li, .nfg-both, .nfg-asks .nfg-card { break-inside: avoid; }
+  .nfg-part > h2, .nfg .nfg-key, .nfg .nfg-views__head { break-after: avoid; } .nfg-rounds-of, .nfg-sound-of, .nfg-ba dl > div, .nfg-ba li, .nfg-set-so, .nfg-uses .nfg-card, .nfg-views li, .nfg-both, .nfg-asks .nfg-card { break-inside: avoid; }
   .nfg .nfg-asks .nfg-card > svg, .nfg-asks .nfg-card > svg { width: 72px; margin: 0; }
   .nfg-family-asked svg.nfg-room { overflow: hidden !important; } /* (the rings go on under a text on a screen; here every piece has its own) */
   .nfg-ran-of { gap: 16px; } .nfg-ran-of > div { grid-template-columns: 158px minmax(0, 1fr); }
