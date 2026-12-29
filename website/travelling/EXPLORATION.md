@@ -595,6 +595,11 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 417. Fewer sheets of paper, and less white on them (2026-12-29)
+
+From the illustration session (round 110), who printed all 21 pages: 170 sheets, many of them half empty. A section was moved on to the next sheet as a whole, because the text is a grid and a browser doesn't break those, and because the cards refused to
+be broken. On paper it is one column of blocks now, and lists and tables break between rows. Their count with both halves: 164 sheets. A sheet to take along still begins on one of its own.
+
 ### 416. The highlighter is a marker, in turquoise (2026-12-29)
 
 The owner, with a picture of the nurse: "the text highlighter should carry the turquoise of this nurse. The grey smudge doesn't work". The words that light up with the drawing in a scrollytell had a patch of thin indigo behind them, with a blur (2026-12-28: "more
