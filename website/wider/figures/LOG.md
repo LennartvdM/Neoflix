@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 93 · What people were hesitant about, from close by (2026-12-29)
+
+The last of my own with small people in a lot of white. *Kept.* Each of the four worries is one thing now: a nurse behind the camera, the only place it can't see; two in front of a closed door; a consultant between the
+camera and the trainee; and somebody who lays out the instruments with a ruler. (For *That it has to be perfect* there was a stiff row of people, and nobody could have told that it meant that.) The words are as they were.
+
 ### 92 · The hours, with one's own numbers (2026-12-29)
 
 What does it take? adds up the hours for Leiden's seventeen and for six people. Whoever has to arrange it wants to know it for as many as they are themselves. *Kept.* Two questions (how many come, how often a
