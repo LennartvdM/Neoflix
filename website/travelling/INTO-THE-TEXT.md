@@ -22,6 +22,8 @@ The film's own move and the order stayed. How the parts come is new.
 
 ## What it is
 
+(The second round. The owner, of the recording of it beside the first: "yes that's much better".)
+
 **Nothing comes out of thin air.** Everything comes from behind an edge that is really there, and goes back behind it. What one reads comes up from the foot of the window, what frames it comes down from the top. Look at it with
 `--unfaded`: without any fading it has to read just as well.
 
