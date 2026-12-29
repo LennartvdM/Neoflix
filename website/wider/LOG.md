@@ -30,6 +30,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 131 · The five by hand, and the desk
+
+The story's session took over all five places from round 130. The illustration's round 109: on "For a head of department" each thing on the desk stands once more beside its own row. One row there was a sentence of its own among five things to
+decide; now it is one of them.
+
 ### 130 · What stands beside a section without a subject
 
 The story's 413 merged: fifteen of our sections lie on no thread, and beside those now stands what says the most like it. All fifteen read beside their section. Ten are good or at least at home there. Five have a neighbour with the same words and
