@@ -254,7 +254,6 @@
 .trv-pg__clips figure { border-radius: 16px; overflow: hidden; background: #fff; }
 .trv-pg__clip { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #dfe8f6; }
 .trv-pg__clip :is(video, img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
-.trv-pg__clip .behind { object-fit: cover; transform: scale(1.15); filter: blur(18px); opacity: 0.55; }
 .trv-pg__clip button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; background: none; cursor: pointer; }
 .trv-pg__clip button i { width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 18px rgba(20, 20, 58, 0.22); transition: transform 0.25s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.25s; }
 .trv-pg__clip button i::before { content: ''; display: block; width: 18px; height: 20px; margin: 19px 0 0 23px; background: var(--brand); clip-path: polygon(0 0, 100% 50%, 0 100%); }
