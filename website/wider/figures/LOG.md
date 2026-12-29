@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 74 · It got larger (2026-12-29)
+
+- How it grew in Leiden was the last one with a pale recording and loose heads. Now somebody at a laptop, a screen with mostly doctors before it, and the whole room with sound for a row of both; each picture is as wide as there is more in it. *Kept, in
+  place of the line with three dots*: that it grew is in the pictures, and the years are in the words.
+
 ### 73 · Five short lists (2026-12-29)
 
 - Since the scenes beside a text are there at the owner's window (round 64), the short lists that had nothing were worth one: a nurse whose list of questions lies on the floor, a lawyer behind the books, half an hour held up on a stopwatch, the same day every
