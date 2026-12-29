@@ -66,6 +66,7 @@
 .trv-pg.beside .trv-pg__back { background: linear-gradient(#e9f0fa 96px, rgba(233, 240, 250, 0) 190px); }
 .trv-pg.beside .trv-pg__said { left: 28px; right: 24px; top: 30px; translate: none; width: auto; }
 .trv-pg.beside .trv-pg__band em { left: 28px; right: auto; bottom: 76px; }
+@media (max-height: 500px) { .trv-pg.beside .trv-pg__band em { display: none; } } /* (a phone on its side: there it would lie over the film) */
 .trv-pg.beside .trv-pg__marks { left: 23px; right: 0; bottom: 18px; }
 .trv-pg.beside .trv-pg__marks button { width: 10.5px; }
 .trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; clip-path: inset(-100vh 0 0 0); border-radius: 20px 20px 0 0; background: linear-gradient(#f6f9fe 56px, #eaf0f9); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); }
@@ -509,6 +510,28 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .phone .trv-pg__here a span { display: block; margin: 0 0 3px; }
 .phone .trv-pg__crosses { margin: 96px 26px 0; }
 .phone .trv-pg__on { padding-top: 96px; }
+/* The contents on a phone: one thing under another, with what is long folded up. */
+.trv-pg__folds > summary { display: flex; align-items: baseline; gap: 12px; padding: 19px 0 20px; list-style: none; cursor: pointer; color: var(--brand); }
+.trv-pg__folds > summary::-webkit-details-marker { display: none; }
+.trv-pg__folds > summary b { flex: 1; font: 500 19px/1.3 var(--display); }
+.trv-pg__folds > summary span { flex: 0 1 auto; max-width: 48%; overflow-wrap: anywhere; font: 400 14px/1.3 var(--text); color: var(--ink-mute); }
+.trv-pg__folds > summary::after { content: ''; flex: none; align-self: center; width: 8px; height: 8px; margin: -4px 3px 0 0; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.25s; }
+.trv-pg__folds[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.trv-pg__follows { margin-top: 44px; border-block: 1px solid rgba(49, 46, 129, 0.12); }
+.trv-pg__follows > summary { flex-wrap: wrap; row-gap: 2px; }
+.trv-pg__follows > summary b { flex: 1 0 80%; } .trv-pg__follows > summary span { order: 3; flex: 1 0 100%; max-width: none; }
+.trv-pg__follows > .trv-pg__threads { margin: 14px 0 20px; }
+.phone .trv-pg__lookup { margin-top: 56px; }
+.phone .trv-pg__story > li { padding-bottom: 84px; }
+.phone .trv-pg__story:not(.along) > li > ul { gap: 14px; margin-top: 10px; }
+.phone .trv-pg__story:not(.along) > li.many > ul { gap: 30px; margin-top: 26px; }
+.phone .trv-pg__story:not(.along) > li.many ul a { grid-template-columns: 96px minmax(0, 1fr); padding: 0; border: 0; align-items: center; }
+.phone .trv-pg__story:not(.along) > li.many ul a > .trv-pic { grid-row: 1; }
+.phone .trv-pg__story:not(.along) > li.many ul a > span { grid-column: 1 / -1; margin-top: 10px; }
+.phone .trv-pg__tools > div { columns: auto; margin-top: 30px; }
+.phone .trv-pg__tools .trv-pg__folds { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid rgba(49, 46, 129, 0.12); }
+.phone .trv-pg__tools .trv-pg__folds ul { padding-bottom: 34px; }
+.phone .trv-pg__tools .trv-pg__folds a { padding-block: 13px 14px; font-size: 17px; }
 
 @media (prefers-reduced-motion: reduce) {
   .trv-pg, .trv-pg.goes, .trv-pg__said, .trv-pg__leaf { animation: none !important; }

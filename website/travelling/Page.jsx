@@ -575,6 +575,12 @@ function Lookup({ does }) {
   );
 }
 
+/** On a phone the contents open in layers: a line that says what is under it, and that opens there. In a larger window it all lies open (`head`: with this over it). */
+function Folds({ name, says, head = null, open, className, children }) {
+  if (!STAGE.phone) return head ? <div>{head}{children}</div> : children;
+  return <details className={['trv-pg__folds', className].filter(Boolean).join(' ')} open={open || undefined}><summary><b>{name}</b><span>{says}</span></summary>{children}</details>;
+}
+
 /** What there is to use, by the moment somebody needs it (wider/content/tools.js): the toolbox, as a way into the pages. */
 function Tools({ does }) {
   return (
@@ -583,8 +589,7 @@ function Tools({ does }) {
       <p>By the moment you need it. Each leads straight to that part of its page.</p>
       <div>
         {TOOLS.map((group) => (
-          <div key={group.name}>
-            <h3>{group.name}</h3>
+          <Folds key={group.name} name={group.name} says={`${group.of.length} things`} head={<h3>{group.name}</h3>}>
             <ul>
               {group.of.map((tool) => (
                 <li key={tool.sheet || `${tool.page}:${tool.part}`}>
@@ -592,7 +597,7 @@ function Tools({ does }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </Folds>
         ))}
       </div>
     </section>
@@ -611,7 +616,11 @@ function Contents({ does, side, thread }) {
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
       <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
       <Section kind="lookup"><Lookup does={does} /></Section>
-      {side ? null : <Threads along={thread} pictureOf={pictureOf} onFollow={does.onFollow} onGo={does.onAlong} />}
+      {side ? null : (
+        <Folds className="trv-pg__follows" open={Boolean(thread)} name="By hospital, or by subject" says="Follow one through all the pages">
+          <Threads along={thread} pictureOf={pictureOf} onFollow={does.onFollow} onGo={does.onAlong} />
+        </Folds>
+      )}
       <Outline outline={IN_CONTENTS} />
       <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures{thread ? <button type="button" onClick={() => does.onFollow(null)} title="All pages again">{thread.name}</button> : null}</h2>
       <ol className={`trv-pg__story${thread ? ' along' : ''}`}>

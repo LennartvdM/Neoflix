@@ -222,6 +222,7 @@ const inWindow = async (name, viewport, phone) => {
     await other.close();
   }
   // A hospital chosen: the list tells what each page says about it, and leads there. From page to page by what stands beside the text: Back is where one was reading, and then the contents as they were.
+  if (phone) await page.locator('.trv-pg__follows > summary').click();
   await page.locator(phone ? '.trv-pg__threads button' : '.trv-col__all button', { hasText: 'Melbourne' }).click();
   const says = page.locator('.trv-pg__story a.says');
   if ((await says.count()) < 8) fault('contents', `only ${await says.count()} lines about Melbourne in the list`);
@@ -249,8 +250,9 @@ const inWindow = async (name, viewport, phone) => {
   if (lost < 25) fault('contents', `only ${lost} things to use`);
   for (const n of [1, 12, 22]) {
     await page.goto(`${base}/questions/`);
-    await page.waitForSelector('.trv-pg__tools a');
+    await page.waitForSelector('.trv-pg__tools a', { state: 'attached' });
     const tool = page.locator('.trv-pg__tools a').nth(n);
+    await tool.evaluate((el) => { const folds = el.closest('details'); if (folds) folds.open = true; }); // (on a phone they lie folded up)
     const sheet = (await tool.getAttribute('class')) === 'sheet';
     const name = (await tool.innerText()).split('\n')[0];
     await tool.click();
@@ -350,6 +352,7 @@ const inWindow = async (name, viewport, phone) => {
     if (!box || box.x < 0 || box.x + box.width > page.viewportSize().width) fault('at hand', `the list of parts stands at ${JSON.stringify(box)}`);
     // There is no column here: a hospital or a subject is chosen in the contents, all of it comes into sight there, and it goes along to the page one takes from it, up to its end.
     await page.goto(`${base}/questions/`);
+    await page.locator('.trv-pg__follows > summary').click({ timeout: 5000 }).catch(() => {}); // (folded up on a phone)
     await page.locator('.trv-pg__threads > p button', { hasText: 'Melbourne' }).click({ timeout: 20000 }).catch(() => fault('at hand', 'no hospitals in the contents'));
     await page.locator('.trv-pg__strand').waitFor({ timeout: 20000 }).catch(() => null); // (a busy machine takes its time)
     await page.waitForTimeout(1500);

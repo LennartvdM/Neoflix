@@ -590,6 +590,14 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 392. The contents on a phone, in layers (2026-12-29)
+
+Expected: the contents is the busiest page there (twelve buttons before the story begins, forty links under it, and the eight questions with their text in a column of 160 px beside a small picture), and it needs layers more than shorter words.
+On a phone now: the hospitals and subjects behind one line, "What there is to use" as five moments that open one by one with how much is in each, the places of the story 84 px apart, and at the eight questions the text under its picture over the
+full width. A third shorter, and nothing is gone. In a larger window it all lies open as it did.
+With the phone on its side the note "Swipe here to walk on" lay in two lines over the film; it's gone where the column is that narrow.
+**Kept.** **Next:** as at 391. The four examples under the lookup are a lot for a phone as well, but which ones stay is the owner's.
+
 ### 391. One page told for a phone (2026-12-29)
 
 A try, on "We already debrief", the first page under the story (`phone-pages.js`). Expected: the same facts, told as one would tell a colleague, read lighter than the large window's text cut at its sentences.
