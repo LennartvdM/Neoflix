@@ -13,6 +13,8 @@ const wrong = [];
 let count = 0;
 const here = new URL('../wider/figures/', import.meta.url);
 const all = ['all.jsx', 'aside.jsx'].map((f) => readFileSync(new URL(f, here), 'utf8').split(/export (?:default|const SCENES =)/)[1]).join();
+/** Without its links: `[words](/address)` counts as its words, on either side. */
+const plain = (text) => text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
 const strings = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []);
 for (const [slug, at] of Object.entries(WHERE)) {
   if (!PLACES[slug]) { wrong.push(`${slug}: no such page`); continue; }
@@ -24,7 +26,7 @@ for (const [slug, at] of Object.entries(WHERE)) {
     if (!new RegExp(`['\\s{]${it.figure}['\\s:,]`).test(all)) no('there is no such figure in all.jsx');
     if (key !== 'top' && !['before', 'after', 'beside', 'instead'].includes(it.how)) no(`how does it stand there: ${it.how}?`);
     if (it.how === 'instead' && !it.whole && !it.words) no('nothing says what the words under it are called');
-    for (const words of it.holds || []) if (!says.some((text) => text.includes(words))) no(`the page no longer says “${words}”, and the figure is drawn after it`);
+    for (const words of it.holds || []) if (!says.some((text) => plain(text).includes(plain(words)))) no(`the page no longer says “${words}”, and the figure is drawn after it`);
   }
 }
 for (const [sheet, n] of Object.entries(MARKED)) if (SHEETS[sheet]?.parts.length !== n) wrong.push(`the sheet ${sheet} has ${SHEETS[sheet]?.parts.length ?? 'no'} parts, and marks for ${n} (where.js, MARKED; glance.jsx, MARKS)`);

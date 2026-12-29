@@ -13,7 +13,7 @@ import { Settings } from './settings';
 import { ThisWeek } from './thisweek';
 import { Missed, Sound } from './gaps';
 import { Discomfort, Nine } from './consent';
-import { Attempt, Cords, Pemba, Stopped, Stopwatch } from './counts';
+import { Attempt, Cords, Pemba, Stopped, Stopwatch, Trauma } from './counts';
 import { Decides } from './decides';
 import { Asked } from './family';
 import { FirstLook } from './first';
@@ -28,7 +28,7 @@ import { Road } from './road';
 import { Recorded } from './recorded';
 import { Afterwards, OfThem, WhoComes } from './room';
 import { WhoSees } from './sees';
-import { Acted, Alike, Alone, Beyond, Curtain, Later, Narrow, Patient, Shared, Speaks } from './sides';
+import { Acted, Alike, Alone, Beyond, Curtain, Knowing, Later, Narrow, Patient, Shared, Speaks } from './sides';
 import { Melbourne } from './steps';
 import { Studies } from './studies';
 import { HoldsBack } from './survey';
@@ -78,6 +78,7 @@ export default {
   kept: Kept,
   later: Later,
   'less-room': LessRoom,
+  knowing: Knowing,
   looking: Looking,
   mark: Mark,
   melbourne: Melbourne,
@@ -107,6 +108,7 @@ export default {
   talk: Talk,
   teach: Teach,
   'to-know': ToKnow,
+  trauma: Trauma,
   uses: Uses,
   'this-week': ThisWeek,
   views: Views,

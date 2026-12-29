@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 64 · Thirty-one that nobody saw (2026-12-29)
+
+- Every scene beside a text was hidden in a section under 900 px. That was a phone's rule, from before the film stood beside every page; at the owner's usual window not one of them was there. Now they are gone only under 520, and between that and 900
+  they are smaller, with the text beside them (`.nfg-beside`). The letters in them are larger there, so that they don't come under 12 px.
+- Ask the trauma bay: 4 of 8 programmes and 3 of 44, a square each, as in What holds other units back. Knowing you're recorded: two at their very best before the camera, and a third just out of the picture. *Both kept.*
+- Merged the texts session's branch, for the words as they are now. `figures-check.mjs` leaves links out on both sides, as the story's session did.
+
 ### 63 · And there it is again (2026-12-29)
 
 - What Leiden got out of it: four lines, each with a scene. The one who looks at the recording does the very thing they see themselves doing; somebody holds something out to somebody who looks away, and under the screen the two look at each other; what

@@ -121,3 +121,14 @@ export const Later = () => (
     <rect x="92" y="156" width="36" height="7" rx="3.5" fill="#c9d4ea" stroke={LINE} strokeWidth="1.6" />
   </Scene>
 );
+
+/** As far as the camera sees, everybody is at their best. The third is just out of the picture, with a cup. */
+export const Knowing = () => (
+  <Scene>
+    <path d="M50 92 L158 44 V200 H92 Z" fill="#5f76e6" opacity="0.09" />
+    <Shade x={30} w={24} /><Shade x={86} w={24} /><Shade x={122} w={24} /><Shade x={184} w={30} />
+    <path d="M30 104 L14 198 M30 104 L46 198" stroke={LINE} strokeWidth="4" strokeLinecap="round" /><rect x="8" y="76" width="44" height="32" rx="7" fill="#dde6f3" stroke={LINE} strokeWidth="1.8" /><circle cx="44" cy="92" r="9" fill="#5d698a" />
+    <Person x={84} y={FLOOR} k={1.08} as="nurse" look={-0.35} hands={[[-4, -17], [5, -17]]} /><Person x={124} y={FLOOR} k={1.08} as="doctor" look={-0.35} hands={[[-4, -17], [5, -17]]} />
+    <g transform="rotate(7 186 200)"><Person x={186} y={FLOOR} k={1.12} as="other" look={0.8} hands={[[-22.4, -18.7]]} /><g transform="translate(212 172)"><path d="M-7 -7 H7 V3 Q7 9 1 9 H-1 Q-7 9 -7 3 Z M7 -5 q7 1 0 7" fill="#fff" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /></g></g>
+  </Scene>
+);

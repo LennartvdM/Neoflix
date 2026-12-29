@@ -30,3 +30,17 @@ export const Cords = () => (
   </svg>
 );
 
+/** Of the programmes that use it and of those that don't: which have it somewhere else in the hospital. A square is a programme, as in What holds other units back. */
+const Squares = ({ y, many, have, says }) => (
+  <g transform={`translate(4 ${y})`}>
+    <text y="0">{says}</text>
+    {Array.from({ length: many }, (_, n) => <rect key={n} x={(n % 11) * 19.4} y={11 + Math.floor(n / 11) * 19.4} width="15" height="15" rx="3.5" fill={n < have ? '#1f9298' : '#cfd9ee'} />)}
+  </g>
+);
+export const Trauma = () => (
+  <svg viewBox="0 0 220 204" role="img" aria-label="Of the eight programmes that use it, four also have it elsewhere in the hospital. Of the 44 that don’t, three have it elsewhere.">
+    <Squares y={18} many={8} have={4} says={<><tspan>4</tspan> of the 8 that use it</>} />
+    <Squares y={82} many={44} have={3} says={<><tspan>3</tspan> of the 44 that don’t</>} />
+    <text x="4" y="196" className="s">have it elsewhere too</text>
+  </svg>
+);
