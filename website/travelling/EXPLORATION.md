@@ -591,6 +591,16 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 411. A link goes to the section it means (2026-12-29)
+
+From the wider site: 85 links in the texts now open at the section they are about, instead of at the top of a page. The first page had to wait for its words on a phone, which must have the same links; now it has
+them too. Three threads got a stop: "When once wasn’t enough" (Does it help?), "Cutting and blurring" (Who can see it), and at Vienna "A form with which parents can say no" instead of the consent to watch together,
+which Leiden asks as well. Twelve drawings that were on no page are gone (illustration).
+
+- **The check on pointing** failed there four times out of five, always on the page that had just been loaded, and here once in ten. A busy browser gives the pointer's first positions to what lies behind the
+  drawing; and what then comes to lie under a pointer at rest stays put, on purpose (it would twitch while one scrolls). A hand moves on by a pixel and it steps forward. So the check points again when the pointer
+  never arrived; letting go of it is still a fault at once. First I thought the page was still settling: waiting for that didn't help.
+
 ### 410. The film leads to our own parts (2026-12-29)
 
 The pages had their own parts by now, and the film still sent people to the old toolbox: at each of the eight questions two links under the answer, "Recording equipment, Toolbox 6". **Now** they are two

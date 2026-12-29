@@ -962,7 +962,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       steps: [
         { title: 'Debrief as you always do', text: 'Straight after the procedure, with whoever was there. A recording doesn’t replace that. If somebody has had a hard time, that’s when you want to hear it, and not in three weeks.' },
         { title: 'Ask whether the recording can be used', text: 'Those who were in it say so themselves. If one of them would rather not, you’ve still had your debriefing.' },
-        { title: 'Look at it together', text: 'The people in the recording, with the chair. What was said at the debriefing is useful here, because it tells you [what to look for](/questions/the-first-look).' },
+        { title: 'Look at it together', text: 'The people in the recording, with the chair. What was said at the debriefing is useful here, because it tells you [what to look for](/questions/the-first-look#Three more questions, and why).' },
         { title: 'Bring it to a session', text: 'Then colleagues who weren’t there can learn from it as well, and say how they would do it. At a debriefing with only the team you wouldn’t hear that.' },
       ],
       note: 'The first two steps are in the old toolbox’s sample protocol. What we say about the debriefing itself is our own.',
@@ -970,7 +970,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'text', name: 'On your own ward',
-      text: 'If your debriefings go well, there’s no need to change them. You could find out what they leave open, though. The next time, ask everybody how long one thing took, such as the time until the tube was in, before anybody looks it up. Then see whether it can be looked up anywhere, on the monitor for example. The time in the notes was written down by somebody who was busy too, so that may be off as well.\n\nIf the answers are close together, you may not need a recording for it. If they’re far apart, and it can’t be looked up either, that would be [a good first thing to record](/questions/how-to-begin). This is our own suggestion. Keep it to the time something took, so that nobody has to feel they were wrong.',
+      text: 'If your debriefings go well, there’s no need to change them. You could find out what they leave open, though. The next time, ask everybody how long one thing took, such as the time until the tube was in, before anybody looks it up. Then see whether it can be looked up anywhere, on the monitor for example. The time in the notes was written down by somebody who was busy too, so that may be off as well.\n\nIf the answers are close together, you may not need a recording for it. If they’re far apart, and it can’t be looked up either, that would be [a good first thing to record](/questions/how-to-begin#Step by step). This is our own suggestion. Keep it to the time something took, so that nobody has to feel they were wrong.',
       from: ['Weimar 2025', 'Olson 2022'],
     },
   ],

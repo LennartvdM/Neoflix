@@ -501,17 +501,28 @@ const byPointing = async () => {
       await page.mouse.move(3, 3);
       await page.evaluate((n) => window.pieces[n].scrollIntoView({ block: 'center', behavior: 'instant' }), k);
       await page.waitForTimeout(700);
+      // (A page that has only just come may still be settling: letters, pictures. Point once it has stood still for a third of a second, or after three.)
+      await page.evaluate(async (n) => {
+        let [top, since] = [null, performance.now()];
+        for (const until = since + 3000; performance.now() < until && performance.now() - since < 330;) { await new Promise(requestAnimationFrame); const now = window.pieces[n].getBoundingClientRect().top; if (now !== top) [top, since] = [now, performance.now()]; }
+      }, k);
       const box = await page.evaluate((n) => { const { left, top, width, bottom } = window.pieces[n].getBoundingClientRect(); return { x: left + width / 2, top, bottom, free: [8, 1.5].every((up) => window.pieces[n].contains(document.elementFromPoint(left + width / 2, bottom - up))) }; }, k);
       if (!box.free) continue; // (out of the window, or under some text)
-      await page.mouse.move(box.x, box.bottom - 8);
-      await page.mouse.move(box.x, box.bottom - 1.5);
-      const seen = await page.evaluate(async (n) => {
-        const out = [];
-        for (const until = performance.now() + 700; performance.now() < until;) { await new Promise(requestAnimationFrame); out.push(Boolean(window.pieces[n].closest('[data-forward]'))); }
-        return { off: out.slice(4).filter((is) => !is).length, top: window.pieces[n].getBoundingClientRect().top };
-      }, k);
+      // (A busy browser may give a first position to what lies behind the drawing, and what comes to lie under a pointer at rest stays where it is, on purpose. A hand moves on; so, if it never arrived, point again.)
+      let seen;
+      for (let again = 0; again < 3 && !seen?.held; again += 1) {
+        await page.mouse.move(3, 3);
+        await page.mouse.move(box.x, box.bottom - 8);
+        await page.mouse.move(box.x, box.bottom - 1.5);
+        seen = await page.evaluate(async (n) => {
+          const out = [];
+          for (const until = performance.now() + 700; performance.now() < until;) { await new Promise(requestAnimationFrame); out.push(Boolean(window.pieces[n].closest('[data-forward]'))); }
+          return { held: out.some(Boolean), off: out.slice(4).filter((is) => !is).length, top: window.pieces[n].getBoundingClientRect().top };
+        }, k);
+      }
       tried += 1;
-      if (seen.off) faults.push(`pointing: a drawing on ${slug} (nr ${k + 1}) lets go of the pointer at its lower edge`);
+      if (!seen.held) faults.push(`pointing: a drawing on ${slug} (nr ${k + 1}) doesn’t notice the pointer`);
+      else if (seen.off) faults.push(`pointing: a drawing on ${slug} (nr ${k + 1}) lets go of the pointer at its lower edge`);
       else if (box.top - seen.top < 1.5 || box.top - seen.top > 14) faults.push(`pointing: a drawing on ${slug} (nr ${k + 1}) steps ${Math.round(box.top - seen.top)} px forward`);
     }
   }
