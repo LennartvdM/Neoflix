@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 92 · The hours, with one's own numbers (2026-12-29)
+
+What does it take? adds up the hours for Leiden's seventeen and for six people. Whoever has to arrange it wants to know it for as many as they are themselves. *Kept.* Two questions (how many come, how often a
+month), a circle for every hour, and the sum. Only what the page gives goes in: half an hour each, two to three hours for whoever chairs. What isn't known (the hours afterwards) isn't guessed, and it says so. It begins
+with six people and one session: the trial from the story above it, and the same five to six hours. Not on paper.
+
 ### 91 · How long is thirty seconds? (2026-12-29)
 
 A kind not tried before: something to do. We already debrief says that how long something took is especially hard to tell, and advises to ask everybody before it is looked up. Expected: that one believes it
