@@ -611,7 +611,7 @@ function Contents({ does, side, thread }) {
             <ul>
               {pages.map((slug) => (
                 <li key={slug} className={quiet(slug) ? 'quiet' : undefined}>
-                  <Go to={`/questions/${slug}`} does={does}><b>{PLACES[slug].title}</b>{said(slug).length ? null : <span>{leads(PLACES[slug].text)}</span>}</Go>
+                  <Go to={`/questions/${slug}`} does={does}>{pages.length > 4 && !thread ? <Seen slug={slug} /> : null}<b>{PLACES[slug].title}</b>{said(slug).length ? null : <span>{leads(PLACES[slug].text)}</span>}</Go>
                   {said(slug).map((stop) => <Stop key={stop.part} className="says" stop={stop} onGo={() => does.onAlong(thread, stop.n, 1)}>{stop.says}</Stop>)}
                 </li>
               ))}

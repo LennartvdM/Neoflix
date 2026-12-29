@@ -581,6 +581,15 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 380. Eight questions, eight pictures (2026-12-29)
+
+The contents, read to the end like a page. At 836 "Eight questions" had one picture and a list of eight beside it: more than a window high, with nothing at all on the left. Expected: a place with many pages wants the whole width
+under it, and each of those pages has a picture of its own already (the room its question is asked in). Kept: two beside each other in a narrow window, four in a wide one, on a phone a small picture beside each. With a hospital or a
+subject chosen the pictures step aside for what is said about it, in the same two columns.
+
+Looked at and left alone: the picture that goes along with the table on "What does a session look like?" (it never covers the row one is reading), and the swap of the column's title. A screenshot showed two lines printed over each other;
+frame by frame the first is gone before the second comes. A still taken in the middle of a transition is no evidence: ask the browser.
+
 ### 379. All twenty-one read to the end (2026-12-29)
 
 The last ten pages, screen by screen at 836 ("Outside neonatology" and "For a head of department" a round later than the others; nothing to change there). They go well. Three flaws, all of them small and all of them seen at once by eye: "Colleagu-e" under a head in "Ruben looks back"; "One command, two meanings" in a column
