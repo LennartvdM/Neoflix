@@ -1,5 +1,6 @@
 /** counts.jsx — small counts beside a text that says them: a mark for each, and never more certain than the text. */
 import React from 'react';
+import { Child } from './child';
 
 const Marks = ({ kinds, columns = 13, name }) => {
   let n = 0;
@@ -10,7 +11,19 @@ const Marks = ({ kinds, columns = 13, name }) => {
     </div>
   );
 };
-export const Pemba = () => <Marks columns={12} name="139 mothers who had agreed to it: 126 were comfortable with it, one wasn’t, twelve didn’t answer" kinds={[['yes', 126, '126 mothers comfortable'], ['no', 1, '1 wasn’t'], ['none', 12, '12 didn’t answer']]} />;
+/** 139 mothers, a small head each. One wasn't comfortable with it; the last twelve didn't answer, and of them there is only an outline. */
+export const Pemba = () => (
+  <div className="nfg-count nfg-mothers">
+    <svg viewBox="0 0 220 214" role="img" aria-label="139 mothers who had agreed to it: 126 were comfortable with it, one wasn’t, twelve didn’t answer">
+      {Array.from({ length: 139 }, (_, n) => {
+        const [x, y] = [11 + (n % 12) * 18, 14 + Math.floor(n / 12) * 17.6];
+        return n > 126 ? <circle key={n} cx={x} cy={y} r="6.4" fill="none" stroke="#aebbdb" strokeWidth="1.3" strokeDasharray="2 2.6" />
+          : <g key={n} transform={`translate(${x} ${y})`}><circle cx="2.4" cy="-6.6" r="2.7" className={n === 126 ? 'one' : 'hair'} /><circle r="6.4" className={n === 126 ? 'one' : 'hair'} /><path d="M-5.6 -1.6 Q0 -3.4 5.2 -3 A6 6 0 0 1 -2.6 5.4 A6 6 0 0 1 -5.6 -1.6 Z" fill="#fff" /><circle r="6.4" className="round" /></g>;
+      })}
+    </svg>
+    <ul aria-hidden="true"><li><i className="hair" />126 comfortable with it</li><li><i className="one" />1 wasn’t</li><li><i className="none" />12 didn’t answer</li></ul>
+  </div>
+);
 export const Stopwatch = () => <Marks columns={8} name="48 times that were written down and also timed on the recording: 44 were longer on the recording, 4 were shorter" kinds={[['yes', 44, '44 longer on the recording'], ['no', 4, '4 shorter']]} />;
 /** Ten centres, and before one of them the camera that was given up, under a cloth with a plant on it. Of the others it says nothing: some do it, and some never did. */
 const Centre = () => <><path d="M-16 0 V-34 Q-16 -37 -13 -37 H13 Q16 -37 16 -34 V0 Z" fill="#eef2fb" stroke="#aebbdb" strokeWidth="1.6" strokeLinejoin="round" /><path d="M-5 0 V-10 H5 V0" fill="#fff" stroke="#aebbdb" strokeWidth="1.4" strokeLinejoin="round" /><path d="M0 -31 V-21 M-5 -26 H5" stroke="#8fa1f4" strokeWidth="2.6" strokeLinecap="round" /></>;
@@ -25,19 +38,25 @@ export const Stopped = () => (
   </svg>
 );
 
-/** Two times, on one scale. */
+/** Two times on a watch that goes round in a minute: the guideline stops half way, and the attempts go all the way round and past it. */
+const Watch = ({ x, children }) => <g transform={`translate(${x} 60)`}><path d="M0 -50 V-43 M-7 -51 H7" stroke="#8b9ac2" strokeWidth="4" strokeLinecap="round" /><circle r="42" fill="#fff" stroke="#8b9ac2" strokeWidth="2" />{children}{[0, 90, 180, 270].map((r) => <path key={r} d="M0 -39 v5" transform={`rotate(${r})`} stroke="#8b9ac2" strokeWidth="1.8" strokeLinecap="round" />)}</g>;
 export const Attempt = () => (
-  <svg viewBox="0 0 220 130" role="img" aria-label="An attempt took 65 seconds on average. The guideline there says 30.">
-    <rect x="4" y="30" width="195" height="16" rx="4" fill="#5f76e6" /><rect x="4" y="88" width="90" height="16" rx="4" fill="#aebbdb" />
-    <text x="4" y="21"><tspan>65</tspan> seconds, on average</text><text x="4" y="79"><tspan>30</tspan> says the guideline</text>
+  <svg viewBox="0 0 220 178" role="img" aria-label="An attempt took 65 seconds on average. The guideline there says 30.">
+    <Watch x={54}><circle r="32" fill="#aebcfa" /><path d="M0 0 L0 -32 A32 32 0 0 1 16.00 -27.71 Z" fill="#5f76e6" /></Watch>
+    <Watch x={166}><path d="M0 0 L0 -32 A32 32 0 0 1 0.00 32.00 Z" fill="#8fd3d8" /></Watch>
+    <text x="54" y="130" textAnchor="middle"><tspan>65</tspan> sec.</text><text x="54" y="150" textAnchor="middle">on average</text>
+    <text x="166" y="130" textAnchor="middle"><tspan>30</tspan> sec.</text><text x="166" y="150" textAnchor="middle">guideline</text>
   </svg>
 );
-/** Of the time during ventilation. */
+/** One of the eight, and round it how much of the time the cords were shut. */
 export const Cords = () => (
-  <svg viewBox="0 0 220 130" role="img" aria-label="In the eight babies who weren’t breathing, the vocal cords were closed for a median of 93 percent of the time during ventilation.">
-    <text x="4" y="22">Eight babies who</text><text x="4" y="41">weren’t breathing</text>
-    <rect x="4" y="54" width="212" height="20" rx="5" fill="#dfe6f4" /><rect x="4" y="54" width="197" height="20" rx="4" fill="#1f9298" />
-    <text x="4" y="97"><tspan>93%</tspan> of the time closed</text><text x="4" y="116" className="s">median, during ventilation</text>
+  <svg viewBox="0 0 220 236" role="img" aria-label="In the eight babies who weren’t breathing, the vocal cords were closed for a median of 93 percent of the time during ventilation.">
+    <g transform="translate(110 74)">
+      <circle r="64" fill="none" stroke="#dfe6f4" strokeWidth="11" /><path d="M0 -64 A64 64 0 1 1 -27.25 -57.91" fill="none" stroke="#1f9298" strokeWidth="11" />
+      <circle r="50" fill="#eef2fb" /><Child x={3} y={2} k={1.24} />
+    </g>
+    <text x="110" y="172" textAnchor="middle"><tspan>93%</tspan> of the time closed</text>
+    <text x="110" y="192" textAnchor="middle" className="s">vocal cords, during ventilation</text><text x="110" y="212" textAnchor="middle" className="s">(median of eight babies)</text>
   </svg>
 );
 

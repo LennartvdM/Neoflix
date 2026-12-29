@@ -150,8 +150,8 @@ export const WHERE = {
   },
 };
 
-/** At the foot of each unit's card, under one of the eight questions (glance.jsx). */
-export const GLANCE = { figure: 'glance', high: 46 };
+/** At the foot of each unit's card, under one of the eight questions (glances.jsx). */
+export const GLANCE = { figure: 'glance', high: 96 };
 
 /** A small mark at the head of a sheet's part (marks.jsx): how many parts of it have one. They float beside the lines, so a sheet stays one sheet of paper. */
 export const MARKED = { overview: 4, proposal: 5, chair: 4, 'first-look': 4, parents: 3, agreement: 2 };

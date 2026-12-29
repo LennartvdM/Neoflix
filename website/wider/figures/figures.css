@@ -209,7 +209,7 @@
 /* At the foot of the four cards, in a row. */
 .trv-pg__units article:has(.nfg-glance) { grid-template-rows: auto auto 1fr; }
 .nfg-glance { align-self: end; margin-top: 6px; }
-.nfg-glance svg { width: min(100%, 150px); height: auto; aspect-ratio: 120 / 46; }
+.nfg-glance svg { display: block; width: min(100%, 230px); height: auto; aspect-ratio: 200 / 96; }
 
 /* At the head of a sheet's part: beside its lines. */
 .nfg-mark { float: right; width: 76px; margin: -2px 0 4px 12px; }
@@ -787,10 +787,13 @@
 .nfg-looking-of h3 { margin: 16px 0 0; font: 500 19px/1.3 var(--display); color: var(--brand); text-wrap: balance; } .nfg-looking-of dl { margin: 10px 0 0; display: grid; gap: 11px; } .nfg-looking-of dt { font-size: 13px; font-weight: 600; color: #4a5a8c; } .nfg-looking-of dd { margin: 1px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
 @container (max-width: 480px) { .nfg-looking-of { grid-template-columns: minmax(0, 1fr); } }
 
+/* 139 mothers (counts.jsx, Pemba). */
+.nfg-mothers { max-width: 232px !important; } .nfg-mothers svg { display: block; width: 100%; height: auto; } .nfg-mothers svg .hair { fill: #aebcfa; } .nfg-mothers svg .one { fill: #1f9298; } .nfg-mothers svg .round { fill: none; stroke: #8fa1e8; stroke-width: 1; } .nfg-mothers li i { border-radius: 50% !important; } .nfg-mothers li .hair { background: #aebcfa; } .nfg-mothers li .one { background: #1f9298; } .nfg-mothers li .none { background: none; box-shadow: none; border: 1.5px dashed #aebbdb; }
+
 /* Footage is a spot colour, and works only where it is what one looks at (the owner, 2026-12-29): at rest it is washed, and it gets its colours when one points at the piece it belongs to, or when a word does
    (`lit`). Only where a drawing is about the recording itself it always has them: the views, what is missing from one, its settings and its sound, the two ways of looking, and the gloves. */
 .nfg-film { opacity: 0.56; filter: saturate(0.3); transition: opacity 0.35s, filter 0.35s; } .nfg-film .nfg-film { opacity: 1; filter: none; }
-:is(svg:hover, li:hover, tr:hover, dl > div:hover, section:hover > svg, .nfg-beside:hover, .lit) .nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { opacity: 1; filter: none; }
+:is(svg:hover, li:hover, tr:hover, article:hover, dl > div:hover, section:hover > svg, .nfg-beside:hover, .lit) .nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { opacity: 1; filter: none; }
 
 /* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
 @media print {

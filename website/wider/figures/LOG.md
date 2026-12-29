@@ -55,6 +55,18 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 81 · Thirty-one small ones (2026-12-29)
+
+- At the foot of each unit's card, on all eight question pages and near the top of them, stood icons of 46 px: a camera, a plus, a monitor. Now a scene of 200 by 96, by the same people as everywhere (`glances.jsx`), and the four in a row still are the
+  comparison: together, apart by a wall; three times a question, a yes out loud, a word to say so. *Kept.* The two that say how long still have their line, and seven years is the whole of it. Vienna's empty card stays empty.
+- `glance.jsx` has only the marks of the sheets now.
+
+### 80 · Three counts that show it (2026-12-29)
+
+- The other six pages looked at whole; the counts of the first day were the weakest thing on them. 139 mothers were a block of dark squares, the loudest thing on a page about something else: now heads, pale, one of them green and twelve only an outline.
+  Sixty-five seconds against thirty were two bars: now two watches that go round in a minute, and the one goes past where it began. 93 percent of the time is a ring round one of the eight. *All kept.*
+- Dropped on the way: the vocal cords themselves. I don't draw anatomy well enough for people who look at it every day.
+
 ### 79 · The same four, all the way (2026-12-29)
 
 - My seven pages and We already debrief looked at whole. How it goes in Melbourne lost its people after the second step: a paper, a screen, a sign for pause. Now the four who come in at step two sign, watch, say nothing yet, and talk. *Kept.*
