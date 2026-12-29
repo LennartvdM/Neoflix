@@ -132,4 +132,4 @@ So: substance under each answer (`content/more.js`), one page fully at a time. T
 ## Names of parts are addresses (2026-12-28)
 
 The `name` of a part in `content/more.js` is where `figures/where.js`, `content/tools.js`, `find.js` (`PART_ABOUT`) and soon the film itself lead to: the owner asked for things in the film that one can click, and that lead to the part of
-the text about them (branch `claude/neoflix-clicks`, brief `travelling/film/CLICKS.md`). So don't rename a part without need, and if one is renamed, tell that session and the story's.
+the text about them (branch `claude/neoflix-clicks`, brief `travelling/film/CLICKS.md`). So don't rename a part without need, and if one is renamed, tell that session and the story's. The film leads to two parts at each of the eight questions as well (`parts` in `travelling/places.js`), and links in the texts go to a part by its name: the build says which are wrong.

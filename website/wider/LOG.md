@@ -30,6 +30,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 128 · Why the check on pointing failed
+
+Merged the illustration session's round 105 (words in the drawings large enough to read; the discomfort in Murray's trauma centre as two rows) and looked at it beside its text: it says the same.
+
+"Lets go of the pointer" on "We already debrief" failed now and then since the column came. It isn't the drawing and not the step forward. The check leaves the film out, so after a moment the column beside the text goes, and the text
+goes from 865 to 1185 px wide while the pointer rests on the drawing. The check has to wait for that. It is the story's script: told.
+
+- **Lesson:** a check that fails now and then is worth writing out frame by frame once.
+
 ### 127 · In the new house
 
 The story's branch is on GitHub again (c4212c5) and merged: every section in one frame, a column beside the text with where else it is about this, and twelve threads. Their lines read beside our sections: they hold.
