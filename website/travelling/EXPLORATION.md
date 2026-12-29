@@ -579,6 +579,14 @@ slightly thicker but intruding on the asset itself will solve some of it." It do
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
 
+### 373. What else drops out in a narrower window (2026-12-29)
+
+After 372 every page was laid at 1440 and then at 836, and everything that was there first and not after was listed. Nearly all of it is a table's heading that comes back in every row. One was a loss: in
+"What holds other units back" the flow (95 asked, 52 answered, nine would like to) was gone, and the heading "for those nine" under it meant nothing. It has a small version now, and the names stand beside
+their squares again instead of under somebody else's. On a phone the flow still isn't there; the note under it says the same.
+
+**Kept.** The list is made by laying a page wide, then narrow, and comparing what has a size.
+
 ### 372. The scenes beside a text, also in the owner's window (2026-12-29)
 
 Thirty-one sections have a small scene beside them, and at 836 wide none of those showed: the rule left them out under 760. The illustration session noticed. They now stand there down to a section of 520,
