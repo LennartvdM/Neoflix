@@ -140,6 +140,7 @@ export const UNIT_SHEETS = {
       { name: 'What staff are asked', lines: [
         'Before recording, to agree by word of mouth. Before a session more formally, in person, by email or by text message.',
         'Usually that’s the fellow who manages the airway and the nurse in charge of the monitoring, and others depending on how closely they were involved. For all the consultants there’s a standing consent.',
+        'At a session everybody signs in on a sheet, and agrees with that to the rules: everyone in the room and on the recording is smart, well trained, trying their best and wants to improve, and everything stays confidential.',
       ] },
       { name: 'What families are asked', lines: [
         'Nothing, for teaching and quality: since 2019 there has been a waiver for that.',
@@ -150,7 +151,6 @@ export const UNIT_SHEETS = {
       ] },
       { name: 'Who looks at them', lines: [
         'In 64 sessions: 37 for junior doctors, nine for nurses, eight for mixed groups and ten one to one. They counted 408 participants altogether, and 37 recordings were formally reviewed.',
-        'Everybody signs in on a sheet, and agrees with that to the rules: everyone in the room and on the recording is smart, well trained, trying their best and wants to improve, and everything stays confidential.',
         'Highlights became a film of 45 minutes, since August 2020 part of the hospital’s advanced resuscitation training. It has been shown on sixteen training days, to an estimated 380 people.',
         'Now and then a working group looks at a recording. In 2024 they were also studying what one-to-one coaching brings junior doctors and nurses.',
       ] },

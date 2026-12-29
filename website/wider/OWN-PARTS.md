@@ -30,8 +30,8 @@ At the start: 97 sources under parts, 18 of the 109 parts on nothing else, and 7
 |---|---|---|---|
 | 2.3 sample protocol | Takes the text and changes it for the own hospital | The proposal and the agreement, on paper only: "the text is there to be adapted", but it couldn't be | Done, round 4 |
 | 2.2 and its PowerPoint | Tells the team about it | How to go about it, but nothing to send or read out | Done, round 3. The PowerPoint is the owner's |
-| 13 the four kinds of point | Writes down what came out and who does what | Described, in steps | A sheet to fill in, with "when we look again" |
-| 9.2 simple video editing | Wants to cut or blur a recording. The film sends people there as well | One line | A small part of its own |
+| 13 the four kinds of point | Writes down what came out and who does what | Described, in steps | Done, round 5 |
+| 9.2 simple video editing | Wants to cut or blur a recording. The film sends people there as well | One line | Done, round 6 |
 | 5.2 case selection | Chooses which recording to show | Half: how long, and what about | A few lines, if the papers have them |
 | 14 education | Holds a session with trainees only | A row in a table | Look at what Melbourne does, in Weimar |
 | 16 introducing something new | Uses it for a new device or protocol | A row in a table | Probably enough |
@@ -56,6 +56,24 @@ blurring) belong to the story's session: asked in the log.
 ## Log
 
 Newest first.
+
+### 6 · Cutting and blurring
+
+**Expected:** that somebody with a first recording asks whether it has to be edited. The old page says that it can be done, not when. **Made:** a table on "Who sees it first?": showing a part, cutting, words, a face, what else
+gives somebody away, and where one does it. The first row is that mostly nothing needs editing: write down the times. That blurring is for outside one's own team follows from how Leiden does it, with people recognisable in its own sessions,
+and from paper 6. The rest is ours and says so. No programs by name: which one is allowed is for IT, and names go out of date. **Kept.**
+
+- Merged: the wider site's four corrections to the unit sheets (its round 120). **Lesson:** "everything in its account" was not quite everything; somebody else has to lay it beside the source.
+- **Seen:** with the marks and a line more, Melbourne's sheet took two sides of paper: one part had become too long to break over the columns. What everybody signs stands under "What staff are asked" now. A sheet that is changed has to be printed again.
+- **Asked, the story's session:** the film's aside about blurring to lead to this part.
+
+### 5 · What came out of a session
+
+**Expected:** that a point is lost between the session and the week after. How Leiden follows points up was described well, but there was nothing to write on. **Made:** a sheet, "What came out of a session", on "What changed because of it?", and as a
+Word file: the session, one point (to copy for each of the others), and where each of the four kinds goes. The last two lines are "When we look again" and "Had it changed by then?", because that's how Leiden found out about the gloves.
+The four kinds are paper 3's; the form is ours and says so. No names with what was seen, as in the agreement. **Kept.**
+
+- The illustration session drew nine marks for the unit sheets. They, and those of the older sheets, show on `/sheets/<id>` as well now (`pages/Plain.jsx`).
 
 ### 4 · Word files, to write in
 

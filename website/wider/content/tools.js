@@ -39,6 +39,7 @@ export const TOOLS = [
       { page: 'a-session', part: 'If your first one is this week', as: 'What has to be there for a first session' },
       { sheet: 'first-look' },
       { page: 'the-first-look', part: 'From the recording to the session' },
+      { page: 'the-first-look', part: 'Cutting and blurring', as: 'Cutting and blurring a recording' },
       { sheet: 'chair' },
       { page: 'the-room', part: 'When somebody is worried', as: 'When a remark gets personal, an example' },
       { page: 'a-mistake', part: 'If it ended badly', as: 'When a resuscitation ended badly' },
@@ -48,6 +49,7 @@ export const TOOLS = [
   {
     name: 'Afterwards',
     of: [
+      { sheet: 'points' },
       { page: 'what-changed', part: 'How a point is followed up' },
       { page: 'to-keep-going', part: 'Once in a while, together', as: 'How are we doing? Questions for once in a while' },
       { page: 'to-keep-going', part: 'When there’s less room for it', as: 'What to do when there’s less time for it' },

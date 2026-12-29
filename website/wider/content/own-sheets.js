@@ -28,7 +28,33 @@ export const OWN_SHEETS = {
     note: 'The words are ours. That the team should know beforehand what it’s for, how consent is asked and where recordings are kept is in Leiden’s guideline, and so are the reminders at the handover. Once isn’t enough, because there’s always somebody who wasn’t there.',
     from: ['level-1-fundamentals/2.-planning-your-initiative/2.2-gaining-team-buy-in'],
   },
+  points: {
+    title: 'What came out of a session',
+    use: 'To begin in the last five minutes, and to finish a few days later with a small group. The second part is for one point: copy it for each of the others.',
+    parts: [
+      { name: 'The session', fill: [
+        ['When, and about which procedure', 'you’ll need this to find it back'],
+        ['Who writes this down', 'somebody else than the chair, if you can'],
+      ] },
+      { name: 'One point', fill: [
+        ['What we saw', 'as you’d describe it to somebody who wasn’t there, without names'],
+        ['What kind of point it is', 'a tip, something to practise, a protocol or equipment, or a question'],
+        ['Who takes it further', 'one name, and by when'],
+        ['How everybody hears about it', 'also those who weren’t at the session'],
+        ['When we look again', 'on a recording of the same procedure'],
+        ['Had it changed by then?', 'if not, it goes round once more'],
+      ] },
+      { name: 'Where each kind goes, in Leiden', lines: [
+        'A tip goes to everybody, by email, in the newsletter or on a poster.',
+        'Something to practise goes into a training, or something is made for it, such as a short film.',
+        'A protocol or equipment is discussed in a larger staff meeting first, because only part of the team was at the session.',
+        'A question goes to an expert, another unit or a researcher, and the answer comes back to everybody.',
+      ] },
+    ],
+    note: 'The four kinds are from Leiden, and so is looking again: 25 of their 120 points came back and needed another round. The form is ours. If you have several points, begin with the one that somebody would like to take on.',
+    from: ['level-2-in-action/13.1-the-neoflix-approach/README'],
+  },
 };
 
 /** The sheets one adapts or fills in: these are there as a Word file too, /sheets/<id>.docx (scripts/build-sheets-word.mjs). */
-export const WORD = ['proposal', 'agreement', 'team', 'parents', 'chair', 'first-look', 'afterwards'];
+export const WORD = ['proposal', 'agreement', 'team', 'parents', 'chair', 'first-look', 'afterwards', 'points'];
