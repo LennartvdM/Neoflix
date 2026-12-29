@@ -459,6 +459,38 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__number { grid-template-columns: minmax(0, 1fr); padding: 26px 24px 28px; } /* (a long figure, and its text under it) */
   .trv-pg__number b { white-space: normal; }
 }
+/* A PAGE ON A PHONE (phone.js; the owner, 2026-12-29: "it needs more space and beats, spacing it out"). The film stands over it, without words; as soon as one reads the paper goes over it and nothing
+   moves any more. The bar is three plain words. The text comes a thought or two at a time, every section has the room of a new page, and what it all rests on comes after it, not in between. */
+.trv-pg.phone { --edge: 26px; }
+.trv-pg.phone .trv-pg__band > :is(.trv-pg__said, em, .trv-pg__marks, .trv-leads), .trv-pg.phone .trv-pg__band::before { display: none; }
+.trv-pg.phone .trv-pg__sheet-of-paper { transition: top 0.7s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.7s; }
+.trv-pg.phone.tucks .trv-pg__sheet-of-paper { top: 0; border-radius: 0; }
+.trv-pg.phone .trv-pg__crumb { min-height: 60px; font-size: 15px; gap: 22px; }
+.trv-pg.phone .trv-pg__crumb > .trv-pg__film { order: -1; margin: 0; padding: 12px 0; background: none; color: var(--accent); font: 500 15px/1.3 var(--text); animation: none; }
+.trv-pg.phone .trv-pg__crumb > .trv-pg__film::before { content: '← '; }
+.trv-pg.phone .trv-pg__drops { flex: 0 1 auto; min-width: 0; }
+.trv-pg.phone .trv-pg__drops > button { display: flex; align-items: center; max-width: 100%; padding: 12px 0; background: none; font-weight: 500; font-size: 15px; animation: trv-pg-said 0.6s backwards; }
+.trv-pg.phone .trv-pg__drops > button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trv-pg.phone .trv-pg__drops > button::after { flex: none; }
+.phone .trv-pg__leaf { --apart: 112px; }
+.trv-pg.phone { font-size: 18px; }
+.phone .trv-pg__scroll > div { padding-top: 22px; }
+.phone .trv-pg__leaf h1 { font-size: 34px; line-height: 1.12; margin-bottom: 44px; }
+.phone .trv-pg__leaf h2 { font-size: 25px; line-height: 1.24; margin-bottom: 32px; }
+.phone :is(.trv-pg__answer, .trv-pg__text, .trv-pg__history) > p { line-height: 1.68; }
+.phone :is(.trv-pg__answer, .trv-pg__text, .trv-pg__history) > p + p { margin-top: 34px; }
+.phone .trv-pg__read > .trv-pg__aside { order: 3; margin-top: var(--apart); padding: 0; background: none; }
+.phone .trv-pg__aside > div + div { margin-top: 40px; }
+.phone .trv-pg__here { margin-top: 72px; padding-top: 34px; }
+.phone .trv-pg__leaf .trv-pg__here h2 { font-size: 14px; margin-bottom: 14px; }
+.phone .trv-pg__here ol { display: grid; gap: 0; }
+.phone .trv-pg__here a, .phone .trv-pg__here a.sheet { padding: 14px 0 15px; border-radius: 0; background: none; box-shadow: none; font-size: 17px; }
+.phone .trv-pg__here li + li { border-top: 1px solid rgba(49, 46, 129, 0.09); }
+.phone .trv-pg__here a:is(:hover, :focus-visible) { background: none; color: var(--accent); }
+.phone .trv-pg__here a span { display: block; margin: 0 0 3px; }
+.phone .trv-pg__crosses { margin: 96px 26px 0; }
+.phone .trv-pg__on { padding-top: 96px; }
+
 @media (prefers-reduced-motion: reduce) {
   .trv-pg, .trv-pg.goes, .trv-pg__said, .trv-pg__leaf { animation: none !important; }
   .trv-pg__said { transition: none !important; }

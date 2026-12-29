@@ -590,6 +590,20 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 387. A phone has its own words and its own pace (2026-12-29)
+
+The owner: "Mobile site still feels quite hectic. And im starting to think that maybe it needs its own prose and cadence". Counted: six to eight things to look at on each of sixteen screens, and pages of
+fifteen to twenty screens with the film moving over them all the while. First I made it shorter (ten places, a sentence or two each). The owner, meanwhile: "It's not just about shortening the text, it needs
+more space and beats, spacing it out". So the other way round: all the places are back, and what was said at once is said one thought at a time (`phone.js`).
+- **The story:** a swipe is the next beat, in the same scene; after the last the story walks on. Nobody arrives at words: 0.9 s of only the place first. One voice, one colour, no labels, no signs in the picture,
+  no clip under it. Along the foot three quiet things, and "Read more" only once a place has said its own. At `wider` each beat opens its room.
+- **The eight questions:** the same, with what they do first and then what goes with it, each apart. What it rests on is on its page.
+- **The pages:** the film stands over them without words, and as soon as one reads the paper goes over it. The same text, cut at its sentences into a thought or two at a time (`paced`; never what is quoted), 112 px between
+  sections, sources and "What we don't know" after the page instead of in the middle, one "More about this" at its end instead of under every section. Three plain words in the bar.
+**Kept.** Learnt: calm isn't less, it is less at once. Checks: `travelling-sweep.mjs phone` measures every beat, `beats` walks the whole story that way, `travelling-pages.mjs --only phone`.
+**Next:** under the paper the film is still being drawn (warmth, battery): it could stand still there. The prose of the pages is still the large window's, only set with more room; a page at a time it could be told for a phone.
+Scrollytells and drawings on a phone have not had this look yet.
+
 ### 386. A strip out of a picture (2026-12-29)
 
 In the column every small picture was cut to the same strip out of its middle, right through a globe, a screen, a tablet. Now each has its own height for it (`AIMS` in `Picture.jsx`, 0 to 100); one that isn't named there keeps the middle. Tried on

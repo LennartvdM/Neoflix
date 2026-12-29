@@ -26,6 +26,7 @@
  * Everything but `at` and `on` is a share of the stage. Node-safe.
  */
 import { LYING, STAGE, VIEW } from './world.js';
+import { BREATH } from './phone.js';
 import { H, standing } from './film/wall.js';
 
 // Beside the picture, on either side of it; and over it.
@@ -117,10 +118,11 @@ const waits = (scene, [words, turn] = [-0.6, 0.5]) => [Math.max(words, EARLY[sce
 /** Upright the film is at the top and the words are under it, wide. */
 function upright(scene, story, unit) {
   const [wide, aside] = SIDES[scene] || SIDES[`${scene}:${unit}`] || [7.6, 0];
-  const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' || scene === 'wider' ? 0.56 : story ? 0.6 : 0.455))];
+  const [top, foot] = [story ? 64 : 122, Math.round(STAGE.h * (scene === 'yours' || scene === 'wider' ? 0.56 : story ? 0.6 : STAGE.phone ? 0.53 : 0.455))];
   const tall = Math.round(Math.min((STAGE.w / wide) * 5.6, (foot - top) * (story ? 1.04 : 1.1)));
-  const spot = { x: 44, y: foot + 18, w: STAGE.w - 88, hold: 'top' };
-  return { within: scene === 'rounds', film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: scene === 'fork' ? nine(true) : STORY[scene]?.opens, at: waits(scene, STORY[scene]?.at) };
+  const spot = STAGE.phone ? { x: 52, y: foot + 34, w: STAGE.w - 104, hold: 'top' } : { x: 44, y: foot + 18, w: STAGE.w - 88, hold: 'top' }; // (phone.js)
+  const at = waits(scene, (STORY[scene] || (STAGE.phone ? ANSWERS[scene][unit] : null))?.at);
+  return { within: scene === 'rounds', film: { x: Math.round(STAGE.w / 2 + (aside * tall) / 5.6), y: Math.round((top + foot) / 2), tall }, words: spot, turn: null, foot: null, on: null, opens: scene === 'fork' ? nine(true) : STORY[scene]?.opens, at: STAGE.phone && scene !== 'moment' ? [Math.max(at[0], BREATH), Math.max(at[0], BREATH)] : at };
 }
 
 /** Where that asks for another: the picture ends at the words on the one side and at the glass on the other. */
@@ -223,11 +225,12 @@ export function besidePage(scene, unit, W, H) {
   const low = H < 480 && W > H * 1.4;
   const column = !low && W >= 760 && H >= 560;
   const side = low ? Math.round(clamp(W * 0.21, 190, 290)) : column ? Math.round(clamp(W * 0.27, 224, 340)) : 0;
-  const band = side ? 0 : Math.round(clamp(H * 0.21, 124, 190));
+  const alone = !side && !!STAGE.phone; // (on a phone the film stands there without words, as wide as the window, until one reads: then the paper goes over it)
+  const band = side ? 0 : alone ? Math.round(clamp(H * 0.34, 170, 300)) : Math.round(clamp(H * 0.21, 124, 190));
   const foot = column ? COLUMN.top + Math.round(Math.min(side * 0.74, H * 0.27)) : 0;
   // What is free there, [left, top, right, foot]: between the words and the marks, or under the words (page.css).
   const edge = Math.max(20, W / 2 - 560);
-  const free = column
+  const free = alone ? [18, 14, W - 18, band - 18] : column
     ? [W - side + 12, COLUMN.top, W - 12, foot - 6]
     : low ? [W - side + 8, 96, W - 8, H - 72]
       : W > 620 ? [edge + Math.min(W * 0.38, 360) + 8, 10, W - edge - 172, band - 11] : [W * 0.47, 9, W - 9, band - 10];
@@ -239,7 +242,7 @@ export function besidePage(scene, unit, W, H) {
     side,
     band,
     foot,
-    film: { x: free[0] + spare * (side ? 0.5 : 0.85) - left * one, y: (free[1] + free[3] - (top + floor) * one) / 2, tall: one * 5.6 },
+    film: { x: free[0] + spare * (side || alone ? 0.5 : 0.85) - left * one, y: (free[1] + free[3] - (top + floor) * one) / 2, tall: one * 5.6 },
   };
 }
 const COLUMN = { top: 112 }; // px: the words over the film

@@ -5,7 +5,7 @@ import { prefersReducedMedia } from '../lib/utils/reducedMedia';
 import { setStill, useStill } from '../lib/stillness';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import Film from './film/Film.jsx';
-import WordsIn from './Words.jsx';
+import WordsIn, { beatsAt, saidAt } from './Words.jsx';
 import Leads from './Leads.jsx';
 import { arrange, besidePage } from './captions.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
@@ -74,6 +74,7 @@ import {
 } from './world.js';
 import { toldOf } from './told.js';
 import { WHEEL, stepper } from './gesture.js';
+import { OPENS_AT } from './phone.js';
 import './travelling.css';
 import './page.css';
 
@@ -208,6 +209,7 @@ const lift = (form, scale) => (/upright|lying/.test(form) ? 1 : Math.round(100 *
 function useFit() {
   const measure = () => {
     const phone = isPhone();
+    STAGE.phone = phone;
     const scale = phone ? shapeStage(window.innerWidth, window.innerHeight) : shapeStage(window.innerWidth - 32, window.innerHeight - 24);
     const flow = isList();
     return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : STAGE.lying ? ` lying${STAGE.w < LYING.tight ? ' tight' : ''}` : isSnug() ? ' snug' : ''}${phone ? ' pocket' : ''}${isTouch() ? ' touch' : ''}` };
@@ -1174,7 +1176,7 @@ function Route({ q, u, asked, ahead, shown, onGo, onAll, onNext }) {
         <i>{UNITS[u].name}</i>
       </span>
       <button type="button" className="trv-route__on" onClick={onNext} tabIndex={shown ? 0 : -1} aria-label={ahead == null ? 'That was all eight: back to the questions' : `Next: ${QUESTIONS[ahead].question}`}>
-        {ahead == null ? 'All eight' : 'Next'}
+        <span>{ahead == null ? 'All eight' : 'Next'}</span>
         <i aria-hidden="true">↑</i>
       </button>
     </nav>
@@ -1376,6 +1378,19 @@ export default function Travelling() {
 
   const stateRef = useRef(state);
   stateRef.current = state;
+  // How far one is in what a phone tells at a place (phone.js): which beat of it.
+  const [beats, setBeats] = useState(null);
+  const beatsRef = useRef(beats);
+  beatsRef.current = beats;
+  const beatNow = (name) => (beatsRef.current?.last ? beatsAt(name) - 1 : beatsRef.current?.name === name ? beatsRef.current.n : 0);
+  const beat = STAGE.phone ? beatNow(nameOf(state)) : 0;
+  const opensAt = STAGE.phone && s != null ? OPENS_AT[STORY[s].id]?.[beat] ?? null : null;
+  useEffect(() => {
+    if (opensAt == null) return undefined;
+    const at = sceneOf(s);
+    flightRef.current.picks?.(at, opensAt);
+    return () => flightRef.current.picks?.(at, -1);
+  }, [s, opensAt]);
   // A PAGE UNDER THE PLACE (Page.jsx, site.js; the owner, 2026-12-27: "the entire site … flow out of this story, not as this
   // journey"). The film stays, as a band above; the page is an ordinary one, under it. It has its own address (/questions/<slug>; site.js), and one
   // Back shuts it; walking from page to page adds no stops, and the film walks to where each page is at home.
@@ -1500,6 +1515,7 @@ export default function Travelling() {
     else leaveWalk({ state: here, published }, { ...tabOf(name), to: `/travelling${here.s != null ? storyAddress(here.s) : addressOf(here.q, here.u)}` });
   };
   const go = (nq, nu, way) => {
+    setBeats(null);
     headingRef.current = null;
     // Moving on while the tracks are still being laid: they are simply there.
     setArriving(false);
@@ -1507,6 +1523,7 @@ export default function Travelling() {
     dispatch({ type: 'go', q: nq, u: nu, way, landed: litRef.current });
   };
   const toStory = (k) => {
+    setBeats(null);
     headingRef.current = null;
     setArriving(false);
     setPublished(false);
@@ -1529,11 +1546,23 @@ export default function Travelling() {
       return;
     }
     // Where there is something to look at yourself, the first step on only points that out.
-    if (d > 0 && !sure && here.s != null && here.s !== CLOSING && flightRef.current.holds?.(sceneOf(here.s))) return;
+    if (d > 0 && !sure && !STAGE.phone && here.s != null && here.s !== CLOSING && flightRef.current.holds?.(sceneOf(here.s))) return;
     take(axis, d, here);
     headingRef.current = heading;
   };
   const take = (axis, d, here) => {
+    // On a phone a place is told in beats (phone.js): those first, and back the way they came. (Beside its text there are none: a step there is a place.)
+    if (STAGE.phone && axis === 'along' && !readRef.current) {
+      const name = nameOf(here);
+      const to = beatNow(name) + d;
+      if (to >= 0 && to < beatsAt(name)) return void setBeats({ name, n: to });
+      walks(axis, d, here);
+      if (d < 0 && here.s !== 0) setBeats({ last: true }); // (back: to the last thing said there)
+      return;
+    }
+    walks(axis, d, here);
+  };
+  const walks = (axis, d, here) => {
     if (here.s === CLOSING) {
       // On from the last place: its page comes up, and the site goes on from there.
       if (d < 0) toStory(FORK);
@@ -1827,8 +1856,8 @@ export default function Travelling() {
             </div>
           ) : null}
           {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
-          {flow || noFilm ? null : <WordsIn name={place} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug) => read(slug, null, true)} />}
-          {flow || noFilm ? null : <Leads scene={scene} unit={onStory ? 0 : u} live={filmed && lit && !reading} flightRef={flightRef} tells onLead={follow} />}
+          {flow || noFilm ? null : <WordsIn name={place} beat={beat} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug) => read(slug, null, true)} />}
+          {flow || noFilm || STAGE.phone ? null : <Leads scene={scene} unit={onStory ? 0 : u} live={filmed && lit && !reading} flightRef={flightRef} tells onLead={follow} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
@@ -1838,7 +1867,7 @@ export default function Travelling() {
 
           {/* On the way in the stage has no controls: a name, a way past, and how to move. */}
           {flow ? null : (
-            <div className={`trv-wayin${onStory ? ' shown' : ''}${closing ? ' closing' : ''}`} inert={onStory ? undefined : ''}>
+            <div className={`trv-wayin${onStory ? ' shown' : ''}${STAGE.phone && onStory && beat < beatsAt(nameOf(state)) - 1 ? ' tells' : ''}${closing ? ' closing' : ''}`} inert={onStory ? undefined : ''}>
               {/* The name is the door to all of it, wherever one is: the contents, with the story in pictures (and so the way back to its start). */}
               <button type="button" className="trv-wayin__brand" onClick={() => read(CONTENTS_PAGE, null, true)} title="Contents: everything on these pages, and looking something up">
                 <svg viewBox="0 0 44 8" aria-hidden="true">
@@ -1851,16 +1880,17 @@ export default function Travelling() {
               {/* Everything there is, and looking something up: one door, in the same spot at every place of the way in. (Upright there is only room for it at the wall.) */}
               <button type="button" className={`trv-wayin__all${s === FORK ? ' fork' : ''}`} onClick={() => read(CONTENTS_PAGE, null, true)} title="Everything on these pages, and looking something up">Contents</button>
               {noFilm ? null : <Moves />}
-              {s === FORK ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
+              {s === FORK || STAGE.phone ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
                 {closing ? 'Back to the questions' : 'Skip to the questions'}
               </button>}
               {/* The page under this place: the same thing, in full (site.js). */}
               {closing || !under ? null : (
                 <button type="button" className={`trv-wayin__more${lit ? '' : ' later'}`} onClick={() => read(under, onStory ? atPart({ s }) : null, true)}>
                   <span>Read more</span>
-                  {(onStory && partUnder({ s })) || titleOf(under)}
+                  {STAGE.phone ? null : (onStory && partUnder({ s })) || titleOf(under)}
                 </button>
               )}
+              {STAGE.phone && !closing ? <span className="trv-wayin__stops" aria-hidden="true">{STORY.slice(0, CLOSING).map((at, k) => <i key={at.id} className={k === s ? 'here' : k < s ? 'been' : undefined} style={k === s ? { '--of': beatsAt(`s:${k}`), '--n': beat + 1 } : undefined} />)}</span> : null}
               {closing && under ? (
                 <button type="button" className={`trv-wayin__on first${lit ? '' : ' later'}`} onClick={() => read(under, null, true)}>
                   <span>{STORY[CLOSING].leads.label}</span>
@@ -1872,8 +1902,8 @@ export default function Travelling() {
                   <i aria-hidden="true">→</i>
                 </Link>
               ) : (
-                <button type="button" className={`trv-wayin__on${step === 0 && s !== FORK ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
-                  <span>{step === 0 && s !== FORK ? (isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'How to start' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].question}` : 'Or take them in order') : STORY[s]?.on || 'Go on'}</span>
+                <button type="button" className={`trv-wayin__on${step === 0 && !beat && s !== FORK ? ' first' : ''}`} style={{ left: STAGE.upright ? '50%' : picture.x }} onClick={() => step1('along', 1, true)}>
+                  <span>{step === 0 && !beat && s !== FORK ? (STAGE.phone ? 'Swipe up' : isTouch() ? 'Swipe up to walk on' : 'Scroll to walk on') : s === FORK ? (ahead == null ? 'How to start' : asked.some(Boolean) ? `Next: ${QUESTIONS[ahead].question}` : 'Or take them in order') : STORY[s]?.on || 'Go on'}</span>
                   <i aria-hidden="true">{isTouch() ? '↑' : '↓'}</i>
                 </button>
               )}
@@ -1909,7 +1939,7 @@ export default function Travelling() {
           <Route q={q} u={u} asked={asked} ahead={ahead} shown={!onStory} onGo={go} onAll={() => toStory(FORK)} onNext={() => step1('along', 1, true)} />
 
           <div className="trv-sr" aria-live="polite">
-            {onStory ? `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].question} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
+            {onStory ? (STAGE.phone && saidAt(nameOf(state)).beats[beat]) || `${STORY[s].h} ${STORY[s].turn || ''}` : `${unit.name}: ${QUESTIONS[q].question} ${answerOf(q, u).h} ${answerOf(q, u).b}`}
             {filmed ? ` In the picture: ${toldOf(sceneOf(s, q), u)}` : null}
           </div>
         </div>

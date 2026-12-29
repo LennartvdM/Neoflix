@@ -29,6 +29,8 @@ import Figure, { GLANCE, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress, pageUnder } from './site.js';
+import { paced } from './phone.js';
+import { STAGE } from './world.js';
 import Leads from './Leads.jsx';
 import Column from './Column.jsx';
 import './column.css';
@@ -76,7 +78,8 @@ function Go({ to, does, children, ...rest }) {
   return <a href={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
 }
 const Line = ({ text, does }) => cut(text).map((bit) => (bit.to ? <Go key={bit.to + bit.words} to={bit.to} does={does}>{bit.words}</Go> : bit));
-const Prose = ({ text, does }) => paragraphs(text).map((p) => <p key={p}><Line text={p} does={does} /></p>);
+/** (On a phone a thought or two at a time, phone.js.) */
+const Prose = ({ text, does }) => paragraphs(text).flatMap((p) => (STAGE.phone ? paced(p) : p)).map((p) => <p key={p}><Line text={p} does={does} /></p>);
 
 /**
  * On the page of one of the eight a unit's name brings that unit on in the film, above or beside the text, and one reads on where one was. (It
@@ -441,6 +444,9 @@ function On({ slug, thread, does }) {
   );
 }
 
+/** On a phone there is one “More about this” on a page, at its end: with the last of its sections that has one. */
+const last = (slug) => (MORE[slug] || []).map((part) => part.name).filter((name) => name && through(slug, name).length).pop();
+
 function Place({ slug, does, on, along, thread, side }) {
   const { title, text, open, from, sheets, moments } = PLACES[slug];
   const more = MORE[slug];
@@ -493,13 +499,14 @@ function Place({ slug, does, on, along, thread, side }) {
               <React.Fragment key={`${part.kind}${n}`}>
                 {here ? <Strand thread={strand} n={lies} came={along.n === lies ? along.d : 0} pictureOf={pictureOf} onGo={does.onAlong} onLeave={() => does.onAlong(null)} /> : null}
                 <Section kind={part.kind}><More part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} /></Section>
-                {all.length ? <Crosses slug={slug} part={part.name} but={here ? strand : null} onGo={does.onAlong} /> : null}
+                {all.length && !STAGE.phone ? <Crosses slug={slug} part={part.name} but={here ? strand : null} onGo={does.onAlong} /> : null}
               </React.Fragment>
             );
           })}</Drawings>
           {sheets?.map((id) => <Section key={id} kind="sheet"><Sheet id={id} does={does} /></Section>)}
         </div>
       </article>
+      {STAGE.phone && !side ? <Crosses slug={slug} part={last(slug)} but={strand} onGo={does.onAlong} /> : null}
       <On slug={slug} thread={thread} does={does} />
     </Playing.Provider>
   );
@@ -697,6 +704,8 @@ function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread
     // The row of parts has gone by: then they are in the bar (`Parts`).
     const row = el.querySelector('.trv-pg__here');
     const top = el.getBoundingClientRect().top;
+    if (el.scrollTop > 24) does.onTucks(true); // (on a phone: the paper goes over the film, and back at the very top it comes down again)
+    else if (el.scrollTop <= 0) does.onTucks(false);
     does.onPast(!!row && row.getBoundingClientRect().bottom < top);
     // The page's name is about to be gone: then it is in the film's place (`Band`), so that one never loses it.
     const name = el.querySelector('h1');
@@ -923,9 +932,12 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   }, [leaves.nr]);
   const [walked, setWalked] = useState(false);
   const [past, setPast] = useState(false);
+  const [tucks, setTucks] = useState(false);
   const [gone, setGone] = useState(null); // the page whose name has scrolled away
   // (Beside the film the row of parts is under the first screen, so there the bar has them from the start.)
-  const parts = side ? outlineFor(slug, 3) : past ? outlineFor(slug) : null;
+  // (On a phone they are there once the page's name has gone, under that name: so one never loses that either.)
+  const phone = STAGE.phone && !side;
+  const parts = side ? outlineFor(slug, 3) : (phone ? gone === slug : past) ? outlineFor(slug) : null;
   const walks = (axis, d) => {
     setWalked(true);
     does.onWalk(axis, d);
@@ -990,7 +1002,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const wides = useRef({});
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
-    <div className={`trv-pg${side ? ' beside' : ''}${foot ? ' column' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
+    <div className={`trv-pg${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
       <Cools />
       {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} leads={leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && !isContents ? pictureOf(slug) : null}>
         {foot ? <div className="trv-col"><Column slug={slug} part={part} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} /></div> : null}
@@ -1013,12 +1025,12 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
               <b aria-current="page">{PLACES[slug].title}</b>
             </>
           ) : null}
-          {parts ? <Parts key={slug} outline={parts} now={side ? (reads.slug === slug && reads.sheet) || part : null} /> : null}
-          {side ? null : <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>Back to the film</button>}
+          {parts ? <Parts key={slug} outline={parts} now={side ? (reads.slug === slug && reads.sheet) || part : phone ? name.h : null} /> : null}
+          {side ? null : <button type="button" className="trv-pg__film" onClick={() => does.onShut()} aria-label="Back to the film">{phone ? 'Film' : 'Back to the film'}</button>}
         </nav>
         <div className="trv-pg__leaves">
           {/* (The one that is there first: so the one that goes is not moved in the document, and stays where it was scrolled to.) */}
-          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} glides={way !== 0} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone }} />)}
+          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} glides={way !== 0} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone, onTucks: setTucks }} />)}
         </div>
       </div>
     </div>

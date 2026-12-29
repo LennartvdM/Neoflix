@@ -21,6 +21,15 @@ const inWindow = async (name, viewport, phone) => {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   const fault = (slug, what) => faults.push(`${name}: ${slug}: ${what}`);
+  // (On a phone a place is told in beats, travelling/phone.js: to the last one, where its page can be opened.)
+  const told = async () => {
+    if (!phone) return;
+    await page.waitForSelector('.trv-words:not(.gone) .beat.on', { timeout: 60000 }).catch(() => null);
+    for (let n = 0; n < 6 && (await page.locator('.trv-wayin.tells').count()); n += 1) {
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(400);
+    }
+  };
   for (const slug of [CONTENTS_PAGE, ...ORDER]) {
     await page.goto(`${base}${slug === CONTENTS_PAGE ? '/questions/' : `/questions/${slug}/`}`);
     const there = await page.waitForSelector('.trv-pg h1', { timeout: 20000 }).catch(() => null);
@@ -72,6 +81,7 @@ const inWindow = async (name, viewport, phone) => {
   if (!/^\/travelling\/?$/.test(new URL(page.url()).pathname)) fault(ORDER[1], `shut, and the address is ${page.url()}`);
   // By the story's door: the address is the page's own, and one Back is the story again. And the old address (the preview's) still opens it.
   await page.goto(`${base}/travelling/?s=3`);
+  await told();
   await page.click('.trv-wayin__more', { timeout: 60000 }).catch(() => fault('the story', 'no door to a page at its fourth place'));
   await page.waitForSelector('.trv-pg h1', { timeout: 8000 }).catch(() => null);
   if (!/^\/questions\/[\w-]+$/.test(new URL(page.url()).pathname)) fault('the story', `through its door, the address is ${page.url()}`);
@@ -95,13 +105,15 @@ const inWindow = async (name, viewport, phone) => {
   }
   // A place of the story has an address: one lands there, and walking on it goes along.
   await page.goto(`${base}/travelling/?at=desk`);
-  const lands = await page.waitForFunction(() => document.querySelector('.trv-sr')?.textContent.includes('You see it first')).catch(() => null);
+  const lands = await page.waitForFunction(() => /You see it first|Nobody else has seen it yet/.test(document.querySelector('.trv-sr')?.textContent)).catch(() => null);
   if (!lands) fault('?at=desk', `it lands somewhere else: ${await page.evaluate(() => document.querySelector('.trv-sr')?.textContent.slice(0, 60))}`);
   await page.evaluate(() => document.addEventListener('keydown', (e) => { window.heard = e.defaultPrevented; }));
+  await told();
   await page.keyboard.press('ArrowDown');
   await page.waitForFunction(() => window.location.search === '?at=notes', null, { timeout: 5000 }).catch(async () => fault('?at=desk', `one step on the address is ${page.url()} (the key was ${await page.evaluate(() => (window.heard ? 'heard' : 'not heard'))})`));
   // Places that share a page: walking on beside the text, the text goes to the part of the next one (site.js, `PARTS`), and back at the first to the top.
   await page.goto(`${base}/travelling/?at=desk`);
+  await told();
   await page.locator('.trv-wayin__more:not(.later)').click({ timeout: 60000 }).catch(() => fault('?at=desk', 'no door to its page'));
   await page.waitForSelector('.trv-pg h1');
   for (const [key, wants] of [['ArrowRight', 'Three more questions, and why'], ['ArrowRight', 'Ruben looks back'], ['ArrowLeft', 'Three more questions, and why'], ['ArrowLeft', null]]) {
@@ -131,7 +143,8 @@ const inWindow = async (name, viewport, phone) => {
   for (const slug of ['we-debrief', 'does-it-work', 'contents']) {
     await page.goto(`${base}/questions/${slug === 'contents' ? '' : `${slug}/`}`);
     await page.waitForSelector('.trv-pg__band .name', { state: 'attached' });
-    const says = () => page.evaluate(() => [...document.querySelectorAll('.trv-pg__band .trv-pg__said')].filter((x) => getComputedStyle(x).opacity > 0.9).map((x) => (x.matches('.name') ? x.querySelector('b').textContent : 'film')).join());
+    // (On a phone the film has no words; the name is in the bar there, over what is on the page.)
+    const says = () => page.evaluate(() => document.querySelector('.trv-pg.phone') ? document.querySelector('.trv-pg__drops > button')?.textContent ?? 'film' : [...document.querySelectorAll('.trv-pg__band .trv-pg__said')].filter((x) => getComputedStyle(x).opacity > 0.9).map((x) => (x.matches('.name') ? x.querySelector('b').textContent : 'film')).join());
     // (As long as it takes on a busy machine, and not a fixed time.)
     const shows = async (top, wants) => {
       await page.evaluate((to) => document.querySelector('.trv-pg__scroll').scrollTo({ top: to, behavior: 'instant' }), top);
@@ -160,6 +173,7 @@ const inWindow = async (name, viewport, phone) => {
   // Where the story ends it goes on as pages: the wall's ninth room, the closing place, and its one button opens "How do we start?" under the film.
   await page.goto(`${base}/travelling/?at=questions`);
   await page.getByText('How do we start?').first().click({ timeout: 60000 }).catch(() => fault('the wall', 'no ninth room'));
+  await told();
   await page.click('.trv-wayin__on.first:not(.later)', { timeout: 70000 }).catch(() => fault('the closing place', 'no way on'));
   if (!(await page.waitForFunction(() => document.querySelector('.trv-pg h1')?.textContent === 'How do we start?', null, { timeout: 8000 }).catch(() => null))) fault('the closing place', 'its way on does not open "How do we start?"');
   // A picture on the contents leads to that place of the film, and one is there: the words do not wait for a journey (a step on foot takes over

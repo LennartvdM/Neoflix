@@ -7,6 +7,7 @@ import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
 import { real } from './film/palette.js';
 import { firstGoes } from './first.js';
+import { PHONE, paced } from './phone.js';
 import { ROUTE_META } from '../shared/routeMeta.js';
 
 /**
@@ -20,11 +21,15 @@ export function saidAt(name) {
   const [a, b] = name.split(':');
   if (a === 's') {
     const beat = STORY[b];
+    // (A phone says it in its own words, and nothing with them.)
+    if (STAGE.phone) return { scene: sceneOf(Number(b)), unit: 0, story: true, h: PHONE[beat.id][0], beats: PHONE[beat.id], rooms: beat.parts, forks: beat.forks };
     const proof = beat.film || (beat.proof && cellOf(beat.proof.q, beat.proof.u)?.film);
-    return { scene: sceneOf(Number(b)), unit: 0, story: true, tag: beat.tag, h: beat.h, turn: beat.turn, parts: beat.parts, film: proof, forks: beat.forks };
+    return { scene: sceneOf(Number(b)), unit: 0, story: true, tag: beat.tag, h: beat.h, turn: beat.turn, parts: beat.parts, rooms: beat.parts, film: proof, forks: beat.forks };
   }
   const [q, u] = [Number(a), Number(b)];
   const [cell, unit] = [answerOf(q, u), UNITS[u]];
+  // (On a phone an answer is told in beats as well: what they do, and then what goes with it. What it rests on is on its page.)
+  if (STAGE.phone) return { scene: sceneOf(null, q), unit: u, ask: QUESTIONS[q].question, h: cell.h, beats: [cell.h, ...(cell.parts ? [...cell.parts, cell.all] : paced(cell.b || '', 16))].filter(Boolean), open: cell.open, more: pageOf(q) };
   return {
     scene: sceneOf(null, q),
     unit: u,
@@ -40,6 +45,9 @@ export function saidAt(name) {
     more: pageOf(q),
   };
 }
+
+/** How many beats a place has on a phone. */
+export const beatsAt = (name) => saidAt(name).beats?.length ?? 1;
 
 /** The nine rooms of the fork: each question as one asks it, and one for whoever wants to begin. (By its name only where a question would lie over the faces: a phone on its side.) */
 const PATHS = [...QUESTIONS.map(({ short, question }) => ({ name: short, ask: question })), { name: 'How to start', ask: 'How do we start?' }];
@@ -95,7 +103,7 @@ const STOOD = {};
  * words, 2 the turn (or the rest of an answer). `gone`: we have walked on;
  * `stays`: only to another unit, the room is the same; `swift`: back into the lens, and the screen comes to the front past them.
  */
-export function Words({ name, cue, there, depth, gone, stays, swift, flightRef, onLeave, asked, onPath, onRead }) {
+export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, flightRef, onLeave, asked, onPath, onRead }) {
   const said = saidAt(name);
   const at = arrange(said.scene, said.unit);
   const ref = useRef(null);
@@ -221,15 +229,18 @@ export function Words({ name, cue, there, depth, gone, stays, swift, flightRef, 
         </p>
       ) : null}
       {said.film && !aside && (said.story ? cue >= 2 : deep) ? <Moment film={said.film} /> : null}
-      {(said.under || said.more) && deep ? <Sources under={said.under || []} onLeave={onLeave} door={said.more ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}>The whole story</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}>The whole story</Link>) : null} /> : null}
+      {(said.under || said.more) && !said.beats && deep ? <Sources under={said.under || []} onLeave={onLeave} door={said.more ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}>The whole story</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}>The whole story</Link>) : null} /> : null}
     </>
   );
   return (
     <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : cue >= 1 ? ' said' : ''}${stays ? ' stays' : ''}${swift ? ' swift' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} style={at.within ? { '--under': real('under') } : undefined} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
       <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
-        <span className={`trv-words__tag${on(1)}`}>{said.tag}</span>
+        {said.tag ? <span className={`trv-words__tag${on(1)}`}>{said.tag}</span> : null}
         {said.ask ? <p className={`trv-words__ask${on(1)}`}>{said.ask}</p> : null}
-        <p className={`trv-words__h${on(1)}`}>{whole(said.h)}</p>
+        {said.beats
+          ? said.beats.map((text, n) => <p key={text} className={`trv-words__h beat${n === beat ? on(1) : ''}`} aria-hidden={n !== beat}>{text}</p>)
+          : <p className={`trv-words__h${on(1)}`}>{whole(said.h)}</p>}
+        {said.beats && said.more && beat === said.beats.length - 1 && cue >= 1 && onRead ? <button type="button" className="trv-words__read" onClick={() => onRead(readOf(said.more))}>Read more</button> : null}
         {at.turn ? null : turn}
         {said.parts && !labels ? (
           <ul className={`trv-words__parts${on(2)}`}>
@@ -263,11 +274,11 @@ export function Words({ name, cue, there, depth, gone, stays, swift, flightRef, 
       )) : null}
       {opens && !said.forks ? opens.map((_, n) => (
         <button
-          key={said.parts[n]}
+          key={said.rooms[n]}
           type="button"
           className="trv-opens"
           ref={(el) => (openRef.current[n] = el)}
-          aria-label={`Look in: ${said.parts[n]}`}
+          aria-label={`Look in: ${said.rooms[n]}`}
           aria-pressed={pressed === n}
           onPointerEnter={(event) => event.pointerType === 'mouse' && picks(n)}
           onPointerLeave={(event) => event.pointerType === 'mouse' && picks(pressed)}
@@ -286,7 +297,7 @@ export function Words({ name, cue, there, depth, gone, stays, swift, flightRef, 
  * the journey are still to go, or null when it is over (Travelling.jsx).
  */
 const OUT = 2000;
-export default function WordsIn({ name, shown, lit, depth, back, still, flightRef, onLeave, asked, onPath, onRead }) {
+export default function WordsIn({ name, beat = 0, shown, lit, depth, back, still, flightRef, onLeave, asked, onPath, onRead }) {
   const said = saidAt(name);
   // Who comes back to a sentence has heard it: all of it is there at once.
   // And the way back is short: they come as it ends, not before it has begun.
@@ -298,7 +309,7 @@ export default function WordsIn({ name, shown, lit, depth, back, still, flightRe
   const [leaving, setLeaving] = useState([]);
   const cue = visit.name === name && state.n === visit.n ? state.cue : 0;
   const pass = (n) => setState((s) => (s.n === visit.n && s.cue >= n ? s : { n: visit.n, cue: n }));
-  const wasRef = useRef({ name, cue });
+  const wasRef = useRef({ name, cue, beat });
   useLayoutEffect(() => {
     const was = wasRef.current;
     if (was.name !== name && was.cue > 0 && shown && !still) {
@@ -308,8 +319,8 @@ export default function WordsIn({ name, shown, lit, depth, back, still, flightRe
       const ends = () => (flightRef.current.waits ? setTimeout(ends, 300) : setTimeout(() => setLeaving((all) => all.filter((o) => o.id !== gone.id)), OUT));
       setTimeout(ends, 0);
     }
-    wasRef.current = { name, cue };
-  }, [name, cue]);
+    wasRef.current = { name, cue, beat };
+  }, [name, cue, beat]);
   // On the way: the camera says how long it still is.
   // (And to where: who turns round gets one more frame of the flight that was, and that one was nearly there.)
   flightRef.current.togo = (s, to) => to === name && cues.forEach((at, n) => at < 0 && s <= -at && pass(n + 1));
@@ -327,8 +338,8 @@ export default function WordsIn({ name, shown, lit, depth, back, still, flightRe
   if (!shown) return null;
   return (
     <>
-      {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} swift={saidAt(o.name).scene === 'onfilm' && said.scene === 'rounds'} flightRef={flightRef} />)}
-      <Words key={name} name={name} cue={cue} there={lit} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={onRead} />
+      {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} beat={o.beat} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} swift={saidAt(o.name).scene === 'onfilm' && said.scene === 'rounds'} flightRef={flightRef} />)}
+      <Words key={name} name={name} cue={cue} beat={beat} there={lit} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={onRead} />
     </>
   );
 }
