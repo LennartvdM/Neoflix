@@ -14,10 +14,16 @@ const STILLS = { onfilm: "film", desk: "the-first-look", notes: "the-first-look"
  * @framerIntrinsicWidth 1200
  * @framerIntrinsicHeight 460
  */
-export default function NeoflixScene(props: { place: string; unit: number; zoom: number; label: string; style?: React.CSSProperties }) {
-    const { place = "moment", unit = 0, zoom = 1, label = "", style } = props
+export default function NeoflixScene(props: { place: string; unit: number; zoom: number; label: string; address: string; style?: React.CSSProperties }) {
+    const { place = "moment", unit = 0, zoom = 1, label = "", address = "", style } = props
     const still = useIsStaticRenderer()
     const name = PLACES.includes(place) ? place : "moment"
+    // Where in the film this is, for whoever goes back into it from here (NeoflixBack.tsx).
+    React.useEffect(() => {
+        if (still) return
+        ;(window as any).__NEOFLIX_AT = address || null
+        return () => { (window as any).__NEOFLIX_AT = null }
+    }, [address, still])
     return (
         <NeoflixFrame
             what="scene"
@@ -35,4 +41,5 @@ addPropertyControls(NeoflixScene, {
     unit: { type: ControlType.Number, title: "Unit", defaultValue: 0, min: 0, max: 3, step: 1, displayStepper: true },
     zoom: { type: ControlType.Number, title: "Zoom", defaultValue: 1, min: 0.5, max: 2, step: 0.05 },
     label: { type: ControlType.String, title: "Label", defaultValue: "", description: "What is to be seen, for a screen reader" },
+    address: { type: ControlType.String, title: "Address", defaultValue: "", description: "Its address in the film, such as /?at=moment" },
 })

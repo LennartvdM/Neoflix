@@ -12,6 +12,8 @@ export default function NeoflixFigure(props: { page: string; part: number; unit:
     const { page = "the-room", part = 0, unit = -1, style } = props
     const still = useIsStaticRenderer()
     if (part < 0 && unit < 0) return null
+    // On the canvas nothing runs: there it says what will stand here.
+    if (still) return <div style={{ ...style, boxSizing: "border-box", width: "100%", minHeight: unit < 0 ? 160 : 70, display: "grid", placeItems: "center", borderRadius: 14, border: "1px dashed #aebbdb", background: "rgba(195, 208, 234, 0.25)", color: "#454a6c", font: "500 13px Inter, sans-serif" }}>Drawing</div>
     return <NeoflixFrame what="figure" still={still} flows style={style} given={{ page, part, unit }} />
 }
 

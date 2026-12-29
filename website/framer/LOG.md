@@ -44,3 +44,23 @@ their pictures, so the story's button leads somewhere. Seen in the stand-in: 23 
 
 **And then:** "The movie is public. And the old version of the site is public. But this is such a substantial rehaul that it's a new site for all intents and purposes." Checked: the three clips and the four units' mail addresses are on neoflix.care's toolbox now. So
 both are in by default. The real footage is small and stays as light as on the site: 1.2 MB of video, only fetched when it is to be seen.
+
+## 3 · In Framer (2026-12-29)
+
+The owner connected Framer. The account is from 2024 or earlier, so Best Newcomer is out. A new, empty project, "Neoflix", in the workspace Expendables (free plan): `YN4ysVX42EL4GxTFdMRV`. Their other projects weren't touched.
+
+**How it went in, without a key.** The connector gives an address to upload a file to (20 MB at most); a program that runs inside the project reads it with `fetch` and writes the code files and the CMS. So `code.json`, `images.json` and `content.json` in one go, and the videos and
+letters one by one. `push.mjs` with a key does the same and is still the one command for later; it has never run against a real project.
+
+**Settled, all seen in the project:**
+- A code file of 0.9 MB: taken in three seconds. 32 code files, folders in their names and `import()` between them: no diagnostics. Whether they *run* there shows only on a published page.
+- `.webm`, `.woff2`, `.mp4`: taken, served with `access-control-allow-origin: *`.
+- Rich text from HTML: bold, links, lists, tables with a head, quotes. A numbered list that goes on from the one before (`start`) begins at 1 again.
+- A link can't hold a query (`/?at=plan`). So "Back to the film" is Framer's own button, linked to `/`, with an override (`NeoflixBack.tsx`) that knows the place.
+
+**There now:** home (the story), `/questions` (three CMS lists), `/questions/:page` (the template), at three widths; ten colour styles, nine text styles, link, table and quote styles; Pages (21) and Parts (126).
+
+**Not seen yet:** any of it running. On the canvas code stands still, on purpose. That needs a publish to the project's own framer.app address: the owner's yes.
+
+**Dead end:** `api.store` doesn't hold between programs; read ids back from the tree.
+**To mend:** `push.mjs` has other fields than what stands in the project now (Shows text, Has figure, Sheet, Page slug): bring them together before it is used.
