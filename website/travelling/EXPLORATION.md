@@ -592,6 +592,15 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 423. The assembly moves, and doesn't fade (2026-12-29)
+
+The second round of the transition, merged, on the owner's "fading is allowed but it can't be what carries it". Nothing on the page fades in any more. The paper is laid upwards right behind the film's feet as that withdraws, over the film's sentence; the name, the answer and what stands
+beside it start apart and come to lie against each other; what frames it comes down from the top, last. Back, the paper sinks and uncovers the sentence, which had never left. Looked at every 60 ms, there and back, at 1185: with every fade taken out it reads the same.
+
+### 422. The two cards at the end of a page are alike (2026-12-29)
+
+"Next" had an empty strip at its foot, kept for "Scroll on", so it stood askew beside "Before this". The badge comes in the corner at the top now, where it says what place the page belongs to; that steps aside for it.
+
 ### 421. Merged: acted out on a bed, and four small pictures for what helps (2026-12-29)
 
 The illustration session's rounds 112 and 113: a colleague who plays the patient beside "In your own department", and "What helps, according to Leiden" with a picture for each line where there was one scene that also stood elsewhere. High contrast in Windows no longer shows

@@ -634,7 +634,7 @@ const intoAndBack = async () => {
     // (A busy machine takes its time to begin; once it has, it is a second.)
     const settles = async () => { await page.waitForTimeout(300); await page.waitForFunction(() => !document.querySelector('.trv-pg')?.hasAttribute('data-enters'), null, { timeout: 20000 }).catch(() => null); await page.waitForTimeout(500); };
     const lies = () => page.evaluate(() => {
-      const all = [...document.querySelectorAll('.trv-pg__sheet-of-paper, .trv-pg__band, .trv-pg__band > *, .trv-pg__crumb, .trv-col, .trv-pg__leaf *')].filter((x) => x.getClientRects().length);
+      const all = [...document.querySelectorAll('.trv-pg__sheet-of-paper, .trv-pg__ground, .trv-pg__band, .trv-pg__band > *, .trv-pg__crumb, .trv-col, .trv-pg__leaf *')].filter((x) => x.getClientRects().length);
       return { moved: all.filter((x) => !['none', '0px'].includes(getComputedStyle(x).translate)).map((x) => x.className || x.tagName).slice(0, 3), faint: ['.trv-pg__sheet-of-paper', '.trv-pg__crumb', '.trv-pg__leaf h1', '.trv-pg__answer', '.trv-col'].filter((x) => { const el = document.querySelector(x); return el && getComputedStyle(el).opacity !== '1'; }), on: document.activeElement.tagName, enters: document.querySelector('.trv-pg').hasAttribute('data-enters'), top: document.querySelector('.trv-pg__scroll').scrollTop };
     });
     await opens();
