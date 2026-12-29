@@ -64,6 +64,7 @@ work?) without touching their pictures or words.
   the camera goes along. A new thing on the stage says in `box` how much room it takes; without one the whole room stays in sight.
 - Bars have none, on purpose: from stop to stop they have one scale.
 - Nobody waits out of focus behind the words any more on these either.
+- The story's session turned out to have a camera of its own already (frame.js, Walk.jsx, not on GitHub yet). Where the two meet, theirs stays. *Ask before working in a file that isn't mine, and wait for the answer there.*
 
 ### 89 · Recordings were in full colour whenever the mouse was on the page (2026-12-29)
 
