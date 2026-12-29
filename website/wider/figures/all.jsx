@@ -12,7 +12,8 @@ import { Teach } from './teach';
 import { Got } from './got';
 import { Stayed } from './stayed';
 import { Guess } from './guess';
-import { Cases, Guidelines, Keep, Newcomer, Three, Which, Write } from './own';
+import { Cases, Guidelines, Keep, Newcomer, Three, Unseen, Which, Write } from './own';
+import { Moment } from './moments';
 import { Edits, Twice } from './twice';
 import { Sum } from './sum';
 import { Rounds } from './rounds';
@@ -115,7 +116,8 @@ export default {
   'ran-into': RanInto,
   road: Road,
   guess: Guess,
-  keep: Keep, guidelines: Guidelines, three: Three, write: Write, cases: Cases, which: Which, newcomer: Newcomer,
+  keep: Keep, guidelines: Guidelines, three: Three, write: Write, cases: Cases, which: Which, newcomer: Newcomer, unseen: Unseen,
+  moment: Moment,
   twice: Twice, edits: Edits,
   sum: Sum,
   rounds: Rounds,

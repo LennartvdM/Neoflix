@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { TOOLS } from '../wider/content/tools.js';
 import { ALT } from '../wider/figures/alt.js';
 import { MARKED, WHERE, keyOf } from '../wider/figures/where.js';
 import { REAL } from '../travelling/film/palette.js';
@@ -31,6 +32,10 @@ for (const [slug, at] of Object.entries(WHERE)) {
   }
 }
 for (const [sheet, n] of Object.entries(MARKED)) if (SHEETS[sheet]?.parts.length !== n) wrong.push(`the sheet ${sheet} has ${SHEETS[sheet]?.parts.length ?? 'no'} parts, and marks for ${n} (where.js, MARKED; glance.jsx, MARKS)`);
+{
+  const drawn = [...readFileSync(new URL('moments.jsx', here), 'utf8').matchAll(/^  (?:'([^']+)'|(\w+)): \(/gm)].map(([, a, b]) => a || b);
+  for (const { name } of TOOLS) if (!drawn.includes(name)) wrong.push(`moments.jsx has no picture for the list “${name}” (content/tools.js)`);
+}
 // What a walk says (`tells` in more.js, read by Walk.jsx): its links lead somewhere, its words that point are written whole, and no two stops have one name.
 for (const [slug, more] of Object.entries(MORE)) for (const part of more) {
   if (!part.tells) continue;

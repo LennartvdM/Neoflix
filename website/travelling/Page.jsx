@@ -27,7 +27,7 @@ import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/c
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
-import Figure, { GLANCE, figureAt, sheetMark } from '../wider/figures/Figure';
+import Figure, { GLANCE, MOMENT, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress, pageUnder } from './site.js';
@@ -600,7 +600,7 @@ function Tools({ does }) {
       <p>By the moment you need it. Each leads straight to that part of its page.</p>
       <div>
         {TOOLS.map((group) => (
-          <Folds key={group.name} name={group.name} says={`${group.of.length} things`} head={<h3>{group.name}</h3>}>
+          <Folds key={group.name} name={group.name} says={`${group.of.length} things`} head={<><Figure {...MOMENT} part={group} /><h3>{group.name}</h3></>}>
             <ul>
               {group.of.map((tool) => (
                 <li key={tool.sheet || `${tool.page}:${tool.part}`}>

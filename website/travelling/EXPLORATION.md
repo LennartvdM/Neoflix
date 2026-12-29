@@ -602,6 +602,7 @@ long ago the film says what is in its picture. Three things were wrong, all of t
 
 **With it, rounds 7 and 8 of our own parts** (which recording to show; when once wasn't enough; introducing something new) and five scenes "On your own ward". A table of four columns gave its first one too little
 with long words: 24 hundredths of its width instead of 22 (`layout.css`), found by the look with long texts.
+- The last of our own parts came in with it (that session is finished), and the lists under "What there is to use" have a small scene each, on a wide window.
 
 ### 408. A sheet to write in (2026-12-29)
 
