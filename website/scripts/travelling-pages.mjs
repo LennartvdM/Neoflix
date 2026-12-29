@@ -613,7 +613,9 @@ const bySections = async () => {
 // Out of the film into a page and back (travelling/into.js): whatever moved on the way is where it belongs and in full, one can scroll before it is all there, and the focus goes to the name and back to the door. Twice, and shut halfway.
 const intoAndBack = async () => {
   const fault = (what) => faults.push(`into: ${what}`);
-  await Promise.all([['desk', { width: 1185, height: 880 }, {}], ['notes', { width: 927, height: 820 }, {}], ['?q=what-is-recorded&unit=leiden', { width: 1185, height: 880 }, {}], ['desk', { width: 1185, height: 880 }, { reducedMotion: 'reduce' }]].map(async ([at, viewport, more]) => {
+  // (Two at a time: with four films at once every moment of it takes a second here.)
+  const all = [['desk', { width: 1185, height: 880 }, {}], ['notes', { width: 927, height: 820 }, {}], ['?q=what-is-recorded&unit=leiden', { width: 1185, height: 880 }, {}], ['desk', { width: 1185, height: 880 }, { reducedMotion: 'reduce' }]];
+  const looks = async ([at, viewport, more]) => {
     const context = await browser.newContext({ viewport, ...more });
     const page = await context.newPage();
     page.on('pageerror', (e) => fault(e.message));
@@ -654,7 +656,8 @@ const intoAndBack = async () => {
     if (again.moved.length || again.faint.length || again.enters) fault(`${how}: opened again, it is not all there: ${JSON.stringify(again)}`);
     if (again.top < first.top + 20) fault(`${how}: a turn of the wheel while it comes in is not heard`);
     await context.close();
-  }));
+  };
+  await Promise.all([0, 1].map(async (n) => { for (const one of all.filter((_, k) => k % 2 === n)) await looks(one); }));
 };
 
 await Promise.all([

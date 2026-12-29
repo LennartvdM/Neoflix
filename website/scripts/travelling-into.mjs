@@ -1,15 +1,16 @@
 /**
  * travelling-into.mjs — from the film into a page and back, frame by frame (travelling/INTO-THE-TEXT.md). Not part of the build: it needs a browser, and dist/ (bash build.sh).
  *
- *   node scripts/travelling-into.mjs <folder> [--sizes 1440x900,1185x880,927x820,384x700] [--at notes] [--every 50] [--until 1500] [--numbers] [--calm] [--whole]
+ *   node scripts/travelling-into.mjs <folder> [--sizes 1440x900,1185x880,927x820,384x700] [--at notes] [--every 50] [--until 1500] [--numbers] [--calm] [--whole] [--frames]
  *
  * The page's clock is ours, as in travelling-hop.mjs, so a slow machine sees what a visitor sees. For every size: into.png and back.png, a picture at every other moment, and a table of where the film's
  * picture, the paper, the title, the answer, the bar and the column are at each of those moments, and how much of them is to be seen. `--numbers`: only the tables (seconds instead of a minute). `--whole`: everything is
  * painted at every moment, also what is not photographed: what the film draws now and then only (a recording on a phone) is black otherwise.
+ * `--frames`: every moment as a picture of its own instead of a strip, to make a recording of (`--every 33`).
  */
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,7 +19,7 @@ const args = process.argv.slice(2);
 const opt = (name, or) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : or);
 const out = args[0] && !args[0].startsWith('--') ? args[0] : '.';
 const [EVERY, UNTIL, NUMBERS, CALM] = [Number(opt('every', 50)), Number(opt('until', 1100)), args.includes('--numbers'), args.includes('--calm')];
-const WHOLE = args.includes('--whole');
+const [WHOLE, FRAMES] = [args.includes('--whole') || args.includes('--frames'), args.includes('--frames')];
 mkdirSync(out, { recursive: true });
 const DIST = resolve(fileURLToPath(import.meta.url), '../../../dist');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -86,11 +87,11 @@ const inSize = async (size) => { // (each its own page, side by side)
       if (t) {
         if (!NUMBERS && t === EVERY) await page.evaluate(() => { window.painting = true; }); // (what the film keeps of its last picture is of these)
         await go(EVERY - 16, 17);
-        if (!NUMBERS && t % (2 * EVERY) === 0) await page.evaluate(() => { window.painting = true; });
+        if (!NUMBERS && (FRAMES || t % (2 * EVERY) === 0)) await page.evaluate(() => { window.painting = true; });
         await go(16, 16);
       }
       rows.push([t, await page.evaluate(() => window.sees())]);
-      if (!NUMBERS && t % (2 * EVERY) === 0) shots.push([t, (await page.screenshot({ type: 'jpeg', quality: 85 })).toString('base64')]);
+      if (!NUMBERS && (FRAMES || t % (2 * EVERY) === 0)) shots.push([t, (await page.screenshot({ type: 'jpeg', quality: 85 })).toString('base64')]);
       if (!WHOLE) await page.evaluate(() => { window.painting = false; });
     }
     const names = Object.keys(rows[0][1]);
@@ -101,6 +102,7 @@ const inSize = async (size) => { // (each its own page, side by side)
       console.log(`${String(t).padEnd(20)}${line === last ? '  the same' : line}`);
       last = line;
     }
+    if (FRAMES) return void shots.forEach(([, d], n) => writeFileSync(join(out, `${size}-${name}-${String(n).padStart(3, '0')}.jpg`), Buffer.from(d, 'base64')));
     if (NUMBERS) return;
     const w = Math.min(width, phone ? 192 : 360);
     const per = phone ? 10 : 5;
