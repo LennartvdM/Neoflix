@@ -166,14 +166,32 @@ function Drawing({ draw }) {
     </div>
   );
 }
-/** One clip: its picture (public/travelling/clips/<name>.webp) until it plays. Where the clip itself is not there (the preview leaves out the heavy ones), the picture says so. */
+/**
+ * One clip: its picture (public/travelling/clips/<name>.webp) with a button on it. It plays once, without sound, and its picture comes back; a press holds it, another goes on.
+ * (Not the browser's own bar: that lies over the lower half of it, in black.) A tall one stands in front of itself, out of focus.
+ * Where the clip itself is not there (the preview leaves out the heavy ones), the picture says so.
+ */
 function Clip({ clip, does }) {
   const name = clip.src.split('/').pop().replace(/\.\w+$/, '');
   const src = useMemo(() => { try { return media(clip.src); } catch { return null; } }, [clip.src]);
   const poster = media(`travelling/clips/${name}.webp`);
+  const ref = useRef(null);
+  const [is, setIs] = useState('still'); // still, plays, held
+  const plays = () => { const el = ref.current; if (el.paused) el.play().catch(() => setIs('still')); else el.pause(); };
+  const passes = ({ currentTarget: el }) => el.parentNode.style.setProperty('--at', el.duration ? el.currentTime / el.duration : 0);
+  const ends = ({ currentTarget: el }) => { if (document.fullscreenElement === el.parentNode) document.exitFullscreen(); setIs('still'); el.load(); el.parentNode.style.setProperty('--at', 0); };
   return (
     <figure>
-      {src ? <video src={src} poster={poster} controls playsInline preload="none" aria-label={clip.alt} /> : <img src={poster} alt={clip.alt} loading="lazy" />}
+      <div className={`trv-pg__clip ${is}`}>
+        <img className="behind" src={poster} alt="" loading="lazy" />
+        {src ? (
+          <>
+            <video ref={ref} src={src} poster={poster} muted playsInline preload="none" aria-label={clip.alt} onPlay={() => setIs('plays')} onPause={(event) => !event.currentTarget.ended && setIs('held')} onTimeUpdate={passes} onEnded={ends} />
+            <button type="button" onClick={plays} aria-label={`${is === 'plays' ? 'Hold' : 'Play'}: ${clip.what}`}><i /></button>
+            {is !== 'still' && document.fullscreenEnabled ? <button type="button" className="large" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : ref.current.parentNode.requestFullscreen())} aria-label="On the whole screen, or back" /> : null}
+          </>
+        ) : <img src={poster} alt={clip.alt} loading="lazy" />}
+      </div>
       <figcaption><Line text={clip.what} does={does} />{src ? null : <small>The clip itself plays on the site.</small>}</figcaption>
     </figure>
   );
@@ -682,9 +700,11 @@ function Leaf({ slug, anchor, comes, goes, wide, side, on, along, thread, does }
     if (name) does.onNamed(name.getBoundingClientRect().bottom < top + NAME_GOES ? slug : null);
     // Which section one is reading: the one somebody was brought to, until they scroll; else the last that has come up to where one reads.
     if (isContents) return;
-    // (A quote or a drawing between two of them has no name: it goes with what is above it. Near the end of the page that line goes down to its foot, or the last ones would never have their turn.)
+    // (A quote or a drawing between two of them has no name: it goes with what is above it. Near the end of the page that line goes down as far as the last one needs, or it would never have its turn.)
     const parts = [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"])')];
-    const line = top + Math.max(el.clientHeight * READS, el.clientHeight - (el.scrollHeight - el.clientHeight - el.scrollTop));
+    const rest = el.scrollHeight - el.clientHeight - el.scrollTop;
+    const [reads, foot] = [el.clientHeight * READS, parts.length ? parts.at(-1).getBoundingClientRect().top - top - rest + 40 : 0]; // (`foot`: where the last one stands at the very end)
+    const line = top + reads + Math.max(0, foot - reads) * Math.max(0, 1 - rest / (el.clientHeight - reads));
     const at = settles.current?.below === undefined && settles.current ? settles.current.to.closest('.trv-pg__part') : parts.filter((part) => part.getBoundingClientRect().top < line).pop();
     const sheet = at?.querySelector('[id^="sheet-"]')?.id.slice(6);
     const nr = sheet ? MORE[slug].length - 1 : Number(at?.querySelector('[id^="part-"]')?.id.slice(5) ?? NaN); // (a sheet: what stands beside it is still about the last part)

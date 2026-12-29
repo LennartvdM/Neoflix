@@ -28,6 +28,8 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
+- **The three real clips on "What do you record?"** have sound of their own (the room), and the old player had a button for it. They're silent now, as all footage in the film is. Is that all right, or is there
+  something in it people should hear?
 - **Hovering over the film above a page (303):** it leans in now. In, or rather out? And are these the right scenes for a column beside the text?
 - **The units' short answers (293):** two outside readers found some of the 32 headings slick beside the plain pages ("First a word, then a firm yes.",
   "Seven years. The state says so.", "Yes. They can even have a copy.", "It gets us talking.", "We took three things home.", "No, not here."). On the pages
@@ -578,6 +580,15 @@ The owner, with a picture of the thought: "We have to rethink that dirty black o
 slightly thicker but intruding on the asset itself will solve some of it." It does. The line was one pixel wide, where the edge itself is half a pixel of the thing and half of what is behind it, and nearly the ink's own
 colour: on white that is dirt. Now it looks 2.6 px to either side (`WIDE`, cel.js), so it comes in from the edge, softest inside; and its colour is the thing's own, a little deeper and a little towards the ink
 (`TINT`), never darker than that: periwinkle on white, on film a warm one. The first try, 2.1 px and deeper, was still a bit grey on what is shaded. The opening has to be baked again for it.
+
+### 377. The real clips, without the browser's bar (2026-12-29)
+
+Three more pages read to their end. On "What do you record?" the three real clips had the browser's own control bar over their lower half, a black band with "0:00" in it, and the tall one stood alone in an empty box.
+**Built:** a white button in the middle; it plays once, without sound, a thin white line under it says how far it is, and its picture comes back. A press holds it, a small button in the corner makes it as large as
+the screen. The tall one stands in front of itself, out of focus. **Kept.**
+
+And the bar named the last part of a page too early ("What you can tell a parent" while one read "In the United States"): near the end the reading line ran to the foot of the window. It goes down no further
+now than the last part needs.
 
 ### 376. A page read to its end (2026-12-29)
 

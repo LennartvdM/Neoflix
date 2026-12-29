@@ -238,7 +238,22 @@
 
 /* Real clips out of the toolbox, each with a line under it. */
 .trv-pg__clips figure { border-radius: 16px; overflow: hidden; background: #fff; }
-.trv-pg__clips :is(video, img) { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #dfe8f6; }
+.trv-pg__clip { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #dfe8f6; }
+.trv-pg__clip :is(video, img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.trv-pg__clip .behind { object-fit: cover; transform: scale(1.15); filter: blur(18px); opacity: 0.55; }
+.trv-pg__clip button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; background: none; cursor: pointer; }
+.trv-pg__clip button i { width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 18px rgba(20, 20, 58, 0.22); transition: transform 0.25s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.25s; }
+.trv-pg__clip button i::before { content: ''; display: block; width: 18px; height: 20px; margin: 19px 0 0 23px; background: var(--brand); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.trv-pg__clip button:hover i { transform: scale(1.08); }
+.trv-pg__clip button:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+.trv-pg__clip.plays button i { opacity: 0; } .trv-pg__clip.plays button:is(:hover, :focus-visible) i { opacity: 0.8; }
+.trv-pg__clip.plays button i::before { width: 16px; margin-left: 21px; clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+.trv-pg__clip::after { content: ''; position: absolute; inset: auto 0 0; height: 4px; background: #fff; transform: scaleX(var(--at, 0)); transform-origin: 0 50%; transition: transform 0.25s linear; }
+.trv-pg__clip.still::after { opacity: 0; transition: none; }
+.trv-pg__clip .large { inset: auto 10px 14px auto; width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); opacity: 0; transition: opacity 0.25s; }
+.trv-pg__clip .large::before { content: ''; width: 14px; height: 14px; background: linear-gradient(var(--brand) 0 0) 0 0 / 6px 2px, linear-gradient(var(--brand) 0 0) 0 0 / 2px 6px, linear-gradient(var(--brand) 0 0) 100% 100% / 6px 2px, linear-gradient(var(--brand) 0 0) 100% 100% / 2px 6px; background-repeat: no-repeat; }
+.trv-pg__clip:hover .large, .trv-pg__clip.held .large, .trv-pg__clip .large:focus-visible { opacity: 1; }
+@media (hover: none) { .trv-pg__clip .large { opacity: 1; } }
 .trv-pg__clips figcaption { padding: 16px 18px 20px; font-size: 15px; line-height: 1.45; color: var(--ink); }
 .trv-pg__clips figcaption small { display: block; margin-top: 3px; font-size: 13px; color: var(--soft); }
 .trv-pg__clips .trv-pg__small { margin-top: 10px; }
@@ -455,7 +470,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg:not([data-prints]) .trv-pg__part[data-kind='sheet'] { break-before: page; } /* (a sheet to take along is a sheet of paper by itself, also with the whole page) */
   .trv-pg__units article, .trv-pg__table tr, .trv-pg__steps li, .trv-pg__list li, .trv-pg__number, .trv-pg__passage, .trv-pg__draw, .trv-pg__drawn, .trv-pg__clips figure,
   .trv-pg__moments li, .trv-pg__said-there, .trv-pg__history, .trv-pg__text, .trv-pg__sheet > div > div, .trv-pg__aside { break-inside: avoid; }
-  .trv-pg__clips video::-webkit-media-controls { display: none !important; }
+  .trv-pg__clip button { display: none; }
   .trv-pg .trv-pg__unit { margin: 0; padding: 0; background: none; color: inherit; }
   .trv-pg__unit::before { display: none; }
   /* (one thing of the page by itself: Page.jsx, printOnly) */
