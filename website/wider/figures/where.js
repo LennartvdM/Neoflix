@@ -66,6 +66,7 @@ export const WHERE = {
     'What parents can see in Leiden': { figure: 'can-see', how: 'instead', whole: true, high: 330, holds: ['The first minutes after birth, with people recognisable'] },
     'How it was for parents in Leiden': { figure: 'watched', how: 'instead', words: 'The same in one piece', high: 2300, holds: ['when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.'] } },
   'like-ours': {
+    'Which one looks like yours?': { figure: 'yours', how: 'instead', whole: true, high: 760, holds: ['You’re starting on your own, with hardly any time or equipment', 'You’d like doctors and nurses to look back together', 'Your hospital wants to arrange it for everybody at once', 'You’re thinking of procedures on the unit, not only of births'] },
     'Side by side': { figure: 'compare', how: 'instead', whole: true, high: 640, holds: ['Two fixed cameras, eye-tracking glasses', 'One action camera', 'Asked three times', 'Asked verbally', 'Informed, at one of the two hospitals', 'Asked before recording and before review', '28 or 45 days', 'Seven years', 'Mostly junior doctors, and nurses separately'] },
     'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
   },

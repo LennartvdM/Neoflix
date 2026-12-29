@@ -750,6 +750,7 @@
 .nfg-ran-of { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; }
 .nfg-ran-of > div { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 24px; break-inside: avoid; } .nfg .nfg-ran-of svg { overflow: hidden; grid-row: 1 / -1; align-self: center; display: block; width: 100%; height: auto; border-radius: 14px; background: #edf2fc; }
 .nfg-ran-of dt { grid-row: 2; font: 500 17px/1.3 var(--display); color: var(--brand); text-wrap: balance; } .nfg-ran-of dd { grid-row: 3; margin: 5px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+.nfg-yours-of > div { grid-template-rows: auto auto 1fr; } .nfg .nfg-yours-of svg { align-self: start; } .nfg-yours-of dt { grid-row: 1; } .nfg-yours-of dd { grid-row: 2; } .nfg-yours-of dd p + p { margin-top: 9px; } .nfg-yours-of dd b { display: block; font-size: 13px; font-weight: 600; color: #4a5a8c; }
 @container (max-width: 900px) { .nfg-ran-of { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
 @container (max-width: 430px) { .nfg-ran-of { gap: 32px; } .nfg-ran-of > div { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .nfg .nfg-ran-of svg { grid-row: auto; max-width: 240px; margin-bottom: 12px; } .nfg-ran-of :is(dt, dd) { grid-row: auto; } }
 

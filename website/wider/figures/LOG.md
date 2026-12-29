@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 71 · Which one looks like yours? (2026-12-29)
+
+- The longest table on the page about the four, and the first thing one meets there. Now four situations one may be in, each with its scene: one person trying whether the camera stays up, a row that sits together, a house with a camera in every room, a bed
+  with a line in it. *Kept, in place of the table*, words and links and all. The scene is the reader's ward and not the unit's, because that is how one looks for it.
+
 ### 70 · Six recordings (2026-12-29)
 
 - Where else it has been done: the last large set of icons is gone. All six are about recordings, so each is one, whole, in the colours of the footage, with grown-ups on the trolley. *Kept.* On a page where nobody has seen a thing yet it is the most
