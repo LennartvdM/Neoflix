@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 81 · Thirty-one small ones (2026-12-29)
+
+- At the foot of each unit's card, on all eight question pages and near the top of them, stood icons of 46 px: a camera, a plus, a monitor. Now a scene of 200 by 96, by the same people as everywhere (`glances.jsx`), and the four in a row still are the
+  comparison: together, apart by a wall; three times a question, a yes out loud, a word to say so. *Kept.* The two that say how long still have their line, and seven years is the whole of it. Vienna's empty card stays empty.
+- `glance.jsx` has only the marks of the sheets now.
+
 ### 80 · Three counts that show it (2026-12-29)
 
 - The other six pages looked at whole; the counts of the first day were the weakest thing on them. 139 mothers were a block of dark squares, the loudest thing on a page about something else: now heads, pale, one of them green and twelve only an outline.

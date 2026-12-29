@@ -199,7 +199,7 @@
 /* At the foot of the four cards, in a row. */
 .trv-pg__units article:has(.nfg-glance) { grid-template-rows: auto auto 1fr; }
 .nfg-glance { align-self: end; margin-top: 6px; }
-.nfg-glance svg { width: min(100%, 150px); height: auto; aspect-ratio: 120 / 46; }
+.nfg-glance svg { display: block; width: min(100%, 230px); height: auto; aspect-ratio: 200 / 96; }
 
 /* At the head of a sheet's part: beside its lines. */
 .nfg-mark { float: right; width: 76px; margin: -2px 0 4px 12px; }
@@ -772,7 +772,7 @@
 /* Footage is a spot colour, and works only where it is what one looks at (the owner, 2026-12-29): at rest it is washed, and it gets its colours when one points at the piece it belongs to, or when a word does
    (`lit`). Only where a drawing is about the recording itself it always has them: the views, what is missing from one, its settings and its sound, the two ways of looking, and the gloves. */
 .nfg-film { opacity: 0.56; filter: saturate(0.3); transition: opacity 0.35s, filter 0.35s; } .nfg-film .nfg-film { opacity: 1; filter: none; }
-:is(svg:hover, li:hover, tr:hover, dl > div:hover, section:hover > svg, .nfg-beside:hover, .lit) .nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { opacity: 1; filter: none; }
+:is(svg:hover, li:hover, tr:hover, article:hover, dl > div:hover, section:hover > svg, .nfg-beside:hover, .lit) .nfg-film, :is(.nfg-views, .nfg-missed, .nfg-sound, .nfg-settings, .nfg-looking) .nfg-film, .nfg-rounds-of li > div:last-of-type .nfg-film { opacity: 1; filter: none; }
 
 /* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
 @media print {
