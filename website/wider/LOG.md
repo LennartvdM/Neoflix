@@ -37,6 +37,11 @@ another subject ("How much sedation is needed" with the hours in Leiden). For th
 
 - **Lesson:** likeness of words finds a neighbour, not always a reason.
 
+Merged after it: the illustration's round 108, on "We already debrief" (talking it over and the recording stand beside each other now, and "Doing both" has a drawing per step). Read beside the text: the same.
+
+**The real footage has a session of its own** (the owner asked, 2026-12-29): session_0192rgpAQ69VBuS5pMamtRCY, branch `claude/neoflix-footage`. Clips and stills on "What do you record?", "What does a session look like?" and "What changed
+because of it?" are its work; the words stay ours.
+
 ### 129 · Two drawings beside their text
 
 The illustration session's round 106 merged and held against the text. *Side by side*: the new marks say what the table says, row by row. *Who you need*: beside their own words, except in a window of 1160, where the section is a little
