@@ -21,7 +21,8 @@ aren't the best ones you could use. Time for a full pass."
 9. **Its own colours.** Only a dark room is opened up. No tint, nothing done to anybody's face or body.
 10. **Only the owner's footage,** and people only in the situation they were in. No real baby (p032 and p061 of the session film are out).
     Somebody's ward doesn't hang over another hospital's name.
-11. **Not there in time, then not this visit.** Who wants less motion or has a slow line gets one picture, simply there and simply gone.
+11. **Not there in time, then not this visit.** For who wants less motion or has a slow line the whole film stands still, at `offer` just before the shot: no real picture there, and nothing missing.
+    (Looked at on 2026-12-29: a clip that never arrives, less motion, a slow line; at `offer` only.)
 
 **Why the blur stayed.** It was the owner's own idea ("a camera sliding in and out of focus rather than a fading postcard of better days").
 Frame by frame it was not the focus that looked wrong but what had been hung on it: the picture was half transparent while it was blurred, so it was
