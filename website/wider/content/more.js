@@ -217,6 +217,18 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 4', 'Paper 1', 'Toolbox 9', 'Toolbox 11.3'],
     },
     {
+      kind: 'list', name: 'Which recording to show',
+      lines: [
+        'One with picture and sound that are good enough to follow what happens.',
+        'One of the procedure that it’s about that month. Leiden took three kinds in turn.',
+        'One that can be discussed in half an hour, so not the most complicated.',
+        'One that somebody has asked to discuss, of their own. In Leiden those were often chosen.',
+        'And not always the same people, so that you see different colleagues do it.',
+      ],
+      note: 'This is how Leiden chose during the study. All 48 recordings were looked at with the people in them, but not all of them could be shown. If you’re only beginning, we’d take one that mostly went well. That is our own suggestion.',
+      from: ['Paper 3'],
+    },
+    {
       kind: 'table', name: 'Cutting and blurring',
       heads: ['', 'When you’d want it', 'How'],
       rows: [

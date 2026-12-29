@@ -39,6 +39,7 @@ export const TOOLS = [
       { page: 'a-session', part: 'If your first one is this week', as: 'What has to be there for a first session' },
       { sheet: 'first-look' },
       { page: 'the-first-look', part: 'From the recording to the session' },
+      { page: 'the-first-look', part: 'Which recording to show' },
       { page: 'the-first-look', part: 'Cutting and blurring', as: 'Cutting and blurring a recording' },
       { sheet: 'chair' },
       { page: 'the-room', part: 'When somebody is worried', as: 'When a remark gets personal, an example' },

@@ -32,7 +32,7 @@ At the start: 97 sources under parts, 18 of the 109 parts on nothing else, and 7
 | 2.2 and its PowerPoint | Tells the team about it | How to go about it, but nothing to send or read out | Done, round 3. The PowerPoint is the owner's |
 | 13 the four kinds of point | Writes down what came out and who does what | Described, in steps | Done, round 5 |
 | 9.2 simple video editing | Wants to cut or blur a recording. The film sends people there as well | One line | Done, round 6 |
-| 5.2 case selection | Chooses which recording to show | Half: how long, and what about | A few lines, if the papers have them |
+| 5.2 case selection | Chooses which recording to show | Half: how long, and what about | Done, round 7: paper 3 has them |
 | 14 education | Holds a session with trainees only | A row in a table | Look at what Melbourne does, in Weimar |
 | 16 introducing something new | Uses it for a new device or protocol | A row in a table | Probably enough |
 
@@ -56,6 +56,14 @@ blurring) belong to the story's session: asked in the log.
 ## Log
 
 Newest first.
+
+### 7 · Which recording to show
+
+**Expected:** little; the old page on case selection is general advice, and the wider site's session asked to leave it unless a paper says something. **Found:** paper 3 says how Leiden chose, in its results, and no page of ours nor the old one had
+it. It isn't in our notes on that paper either (`readings/recordreflectrefine.json`), so it only turns up in the paper itself. **Made:** five lines on "Who sees it first?", in our own words (publisher's licence). Beginning with one that mostly went well is
+ours. **Kept.** Weimar could not be opened from here (the publisher's site gave an error), so whether Melbourne says something on it is not known.
+
+- **Lesson:** look in the PDF, not only in the reading. The two papers we only have notes on may hold more like this.
 
 ### 6 · Cutting and blurring
 
