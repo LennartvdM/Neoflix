@@ -1,11 +1,11 @@
 /**
  * travelling-into.mjs — from the film into a page and back, frame by frame (travelling/INTO-THE-TEXT.md). Not part of the build: it needs a browser, and dist/ (bash build.sh).
  *
- *   node scripts/travelling-into.mjs <folder> [--sizes 1440x900,1185x880,927x820,384x700] [--at notes] [--every 50] [--until 1500] [--numbers] [--calm] [--whole] [--frames]
+ *   node scripts/travelling-into.mjs <folder> [--sizes 1440x900,1185x880,927x820,384x700] [--at notes] [--every 50] [--until 1500] [--numbers] [--calm] [--quick] [--frames]
  *
  * The page's clock is ours, as in travelling-hop.mjs, so a slow machine sees what a visitor sees. For every size: into.png and back.png, a picture at every other moment, and a table of where the film's
- * picture, the paper, the title, the answer, the bar and the column are at each of those moments, and how much of them is to be seen. `--numbers`: only the tables (seconds instead of a minute). `--whole`: everything is
- * painted at every moment, also what is not photographed: what the film draws now and then only (a recording on a phone) is black otherwise.
+ * picture, the paper, the title, the answer, the bar and the column are at each of those moments, and how much of them is to be seen. `--numbers`: only the tables (seconds instead of a minute). `--quick`: only
+ * what is photographed is painted; the film is then pale while it goes quiet, and a recording on a phone black, which is not so.
  * `--frames`: every moment as a picture of its own instead of a strip, to make a recording of (`--every 33`).
  */
 import { createRequire } from 'node:module';
@@ -19,7 +19,7 @@ const args = process.argv.slice(2);
 const opt = (name, or) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : or);
 const out = args[0] && !args[0].startsWith('--') ? args[0] : '.';
 const [EVERY, UNTIL, NUMBERS, CALM] = [Number(opt('every', 50)), Number(opt('until', 1100)), args.includes('--numbers'), args.includes('--calm')];
-const [WHOLE, FRAMES] = [args.includes('--whole') || args.includes('--frames'), args.includes('--frames')];
+const [WHOLE, FRAMES] = [!args.includes('--quick') && !NUMBERS, args.includes('--frames')];
 mkdirSync(out, { recursive: true });
 const DIST = resolve(fileURLToPath(import.meta.url), '../../../dist');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
