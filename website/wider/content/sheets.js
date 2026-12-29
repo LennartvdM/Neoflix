@@ -88,7 +88,7 @@ export const SHEETS = {
       ] },
       { name: 'For us to fill in', fill: [['Who can open a recording', 'names or roles, IT included'], ['When it is deleted', 'a moment that everybody can check'], ['After an incident', 'who decides whether it’s kept, agreed with the legal department'], ['Who to go to', 'to say no in private, or if this agreement isn’t kept'], ['Signed by', 'the head of department, the nurse manager and somebody on behalf of the staff'], ['We look at it again on', 'a date']] },
     ],
-    note: 'It builds on the guideline from Leiden and on the toolbox, but much of it is ours. Have your legal department read it, and ask whether the works council or a union has to agree.',
+    note: 'It builds on the guideline from Leiden and on the old toolbox, but much of it is ours. Have your legal department read it, and ask whether the works council or a union has to agree.',
     from: ['level-1-fundamentals/3.-safe-simple-and-small/3.1-safe', 'level-2-in-action/5.-preparation-and-consent/5.3-privacy-considerations', 'level-2-in-action/11.-lets-neoflix/11.2-a-safe-learning-environment'],
   },
   parents: {
