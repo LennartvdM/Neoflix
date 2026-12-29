@@ -405,14 +405,16 @@ export function makeBuilding() {
   const group = new THREE.Group();
   group.userData.building = true;
   const [here, other] = [storey(), storey()];
-  // The line on the floor, and the ring it runs into at every place.
-  const paint = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+  // The line on the floor, and the ring it runs into at every place. They are paint: before all that stands there, and nothing is ever behind them. (They lay a finger's breadth
+  // above the floor, as a thing, and came through the line round whoever stood on them. The owner, 2026-12-28: "See how the outline still intersects with assets? (white ring on the floor)")
+  const paint = new THREE.MeshBasicMaterial({ color: '#ffffff', depthWrite: false });
   const line = new THREE.Mesh(new THREE.PlaneGeometry(60, 0.11).rotateX(-Math.PI / 2), paint);
   line.material = paint.clone();
-  line.material.transparent = true;
+  Object.assign(line.material, { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor }); // (see-through, and yet not drawn last, as `transparent` is)
   line.position.set(0, 0.012, LINE.z);
   const ringShape = new THREE.RingGeometry(LINE.r - LINE.half, LINE.r + LINE.half, 120).rotateX(-Math.PI / 2);
   const rings = [0, 1, 2].map(() => new THREE.Mesh(ringShape, paint));
+  [line, ...rings].forEach((o) => (o.renderOrder = -60)); // (also before the little rooms: niche.js)
   group.add(here, other, line, ...rings);
 
   const x = traveller();

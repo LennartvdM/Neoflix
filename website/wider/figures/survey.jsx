@@ -3,17 +3,17 @@ import React from 'react';
 
 /** One place in the flow: x, how many, where its top is. One scale for all of them: `H` is 95. */
 export const ASKED = { asked: 95, answered: 52, use: 8, dont: 44, want: 9 };
-const H = 124; const W = 860; const BAR = 10;
+const H = 124; const BAR = 10;
 const high = (n) => (n / ASKED.asked) * H;
 const flow = (x1, y1, x2, y2, h) => { const m = (x1 + x2) / 2; return `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2} V${y2 + h} C${m} ${y2 + h} ${m} ${y1 + h} ${x1} ${y1 + h} Z`; };
 
-export function HoldsBack({ part }) {
-  const X = [0, 250, 480, 680];
+/** The same flow for the room there is (`is`): how wide, and where the four places stand. */
+const FLOWS = [{ is: 'wide', W: 860, X: [0, 250, 480, 680] }, { is: 'small', W: 512, X: [0, 138, 268, 382] }];
+function Flow({ is, W, X }) {
   const top = 22;
   const useAt = top; const dontAt = top + high(ASKED.use) + 44;
   return (
-    <div className="nfg-card nfg-survey">
-      <svg viewBox={`0 0 ${W} ${top + H + 8}`} role="img" aria-label="Of 95 programmes that were asked, 52 answered. Eight of those use video review and 44 don’t; nine of the 44 would like to but can’t.">
+      <svg className={is} viewBox={`0 0 ${W} ${top + H + 8}`} role="img" aria-label="Of 95 programmes that were asked, 52 answered. Eight of those use video review and 44 don’t; nine of the 44 would like to but can’t.">
         <path className="f lost" d={flow(X[0] + BAR, top + high(ASKED.answered), X[0] + 96, top + high(ASKED.answered) + 5, H - high(ASKED.answered))} />
         <path className="f" d={flow(X[0] + BAR, top, X[1], top, high(ASKED.answered))} />
         <path className="f use" d={flow(X[1] + BAR, top, X[2], useAt, high(ASKED.use))} />
@@ -27,6 +27,13 @@ export function HoldsBack({ part }) {
         <text x={X[3] + BAR + 10} y={dontAt + 1}><tspan>9</tspan> would like to</text>
         <text x={X[3] + BAR + 10} y={dontAt + 19}>but can’t</text>
       </svg>
+  );
+}
+
+export function HoldsBack({ part }) {
+  return (
+    <div className="nfg-card nfg-survey">
+      {FLOWS.map((it) => <Flow key={it.is} {...it} />)}
       <p className="nfg-ask">What is missing or difficult, for those nine</p>
       <dl>
         {part.rows.map(([what, cell]) => {

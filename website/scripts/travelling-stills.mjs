@@ -1,7 +1,7 @@
 /**
  * travelling-stills.mjs — one picture of every place of the story, out of the film itself (film-strip.mjs), for where the
  * story is told without the film playing: the contents of the one site (travelling/Page.jsx), where every place is a picture
- * and its pages stand beside it. Into public/travelling/places/<place>.webp.
+ * and its pages stand beside it. Into public/travelling/places/<place>.webp, and <place>-pale.webp: the same with what is on film as pale as the rest (travelling/Picture.jsx).
  *
  *   node scripts/travelling-stills.mjs [place …]      (none: all of them)
  *
@@ -46,7 +46,9 @@ const wanted = process.argv.slice(2);
 let wrong = 0;
 for (const [place, [scene, at]] of Object.entries(MOMENTS)) {
   if (wanted.length && !wanted.includes(place)) continue;
-  const made = spawnSync('node', [resolve(site, 'scripts/film-strip.mjs'), resolve(dir, `${place}.webp`), scene, '--at', String(at), '--cols', '1', '--size', `${W}x${H}`, '--plain'], { encoding: 'utf8' });
-  if (made.status) { wrong += 1; console.log(`✗ ${place}: ${(made.stdout + made.stderr).trim().split('\n').slice(-3).join(' / ')}`); } else console.log(`${place}: ${scene} at ${at} s`);
+  for (const pale of [false, true]) {
+    const made = spawnSync('node', [resolve(site, 'scripts/film-strip.mjs'), resolve(dir, `${place}${pale ? '-pale' : ''}.webp`), scene, '--at', String(at), '--cols', '1', '--size', `${W}x${H}`, '--plain', ...(pale ? ['--pale'] : [])], { encoding: 'utf8' });
+    if (made.status) { wrong += 1; console.log(`✗ ${place}: ${(made.stdout + made.stderr).trim().split('\n').slice(-3).join(' / ')}`); } else console.log(`${place}${pale ? ', pale' : ''}: ${scene} at ${at} s`);
+  }
 }
 process.exit(wrong ? 1 : 0);

@@ -24,6 +24,7 @@ import { ROOMS } from '../operator.js';
 import { globe as earth, overhead } from '../globe.js';
 import { INK, ROLE, clamp, clay, ease, grow, mesh, mix, person, rim, seg, slab, span, v3 } from '../kit.js';
 import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { grasp, hold, poses } from '../acting.js';
 import { BOX, SCREEN_DEEP } from '../hero.js';
 import { NOTES, OPEN, SCREEN, headcam, note } from '../headcam.js';
@@ -234,19 +235,19 @@ export default function packet({ scene }) {
   const others = [[-0.7, 0.14, ROLE.nurse], [0, -0.4, ROLE.guide], [0.7, 0.1, ROLE.other]].map(([x, z, tone]) => {
     const p = person({ tone, size: 0.86 });
     p.position.set(GROUP.x + x, 0, GROUP.z + z);
-    place.add(p);
+    place.add(leads(p, 'group', { whole: true }));
     return p;
   });
   // It comes up out of the floor with them on it.
   const step_ = mesh(new THREE.CylinderGeometry(GROUP.r, GROUP.r + 0.04, GROUP.up, 64), clay('#ffffff'));
   place.add(step_);
   // The community: the world, and who is in it.
-  const globe = gives(new THREE.Group(), 'spins');
+  const globe = leads(gives(new THREE.Group(), 'spins'), 'globe', { ball: WORLD.r });
   const { group: turns, places: pins, arcs } = earth(WORLD.r);
   globe.add(turns);
   // Documentation.
-  const cabinet = new THREE.Group();
   const { w, h, d } = CABINET;
+  const cabinet = leads(gives(new THREE.Group(), 'stands', { foot: -h / 2 }), 'cabinet');
   const back = slab(w - 0.04, h - 0.04, 0.06, clay(INK.mist), { r: 0.1 });
   back.position.z = -d / 2 + 0.03;
   cabinet.add(rim(w, h, d, 0.09, clay('#ffffff'), { r: 0.12 }), back);

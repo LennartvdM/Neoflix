@@ -3,7 +3,7 @@
 .nfg-stage .device { fill: #5b6aa6; stroke: #46538a; stroke-width: 1.6; }
 .nfg-stage .light { fill: #c9d3ee; }
 .nfg-stage .light.on { fill: #7fe3df; }
-.nfg-stage .sees { fill: #86d3d9; opacity: 0.2; }
+.nfg-stage .sees { fill: url(#nfg-sees); }
 .nfg-stage .knob { fill: #8b9ac2; }
 .nfg-stage .balloon { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; stroke-linejoin: round; }
 .nfg-stage .asks { font: 500 24px var(--display); fill: var(--brand); }

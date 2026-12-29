@@ -5,6 +5,8 @@
  *   SLOT                          how high its mouth is; GRIP where a hand has it, from its middle on the floor
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { INK, ball, clay, pill, slab } from '../kit.js';
 
 const [W, H, D, FEET] = [0.66, 0.5, 0.28, 0.09];
@@ -12,7 +14,7 @@ export const SLOT = FEET + H;
 export const GRIP = [0, 0.93, -0.1];
 
 export function makeCase(tone) {
-  const g = new THREE.Group();
+  const g = leads(gives(new THREE.Group(), 'rocks'), 'suitcase');
   const [shell, white, dark] = [clay(tone), clay('#ffffff'), clay(INK.slate)];
   const body = slab(W, H, D, shell, { r: 0.09, bevel: 0.03 });
   body.position.y = FEET + H / 2;

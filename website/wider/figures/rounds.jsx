@@ -3,7 +3,7 @@
  * what one saw. The gloves by the sink go down the last column, as the example; in which months they were seen the paper doesn't say, and that stands under it.
  */
 import React, { useId } from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Child, Recorded } from './child';
 
 const At = ({ children }) => <g className="nfg-film"><rect x="-75" y="-43" width="150" height="86" fill={real('wall')} /><rect x="-75" y="-19" width="150" height="62" fill={real('air')} />{children}</g>;

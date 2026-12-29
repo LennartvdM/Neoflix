@@ -2,7 +2,7 @@
  * ranin.jsx — what Leiden ran into (How do we start?): each thing as it goes wrong, or as it was solved, beside the table's own words. Seven rows, so a list with a scene in front of each, and no cards.
  */
 import React from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Recorded } from './child';
 import { Head, Person, TONES } from './people';
 

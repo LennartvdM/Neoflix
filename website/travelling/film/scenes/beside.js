@@ -31,6 +31,8 @@
  * to see if one can look in.
  */
 import * as THREE from 'three';
+import { gives } from '../notice.js';
+import { leads } from '../pointing.js';
 import { ROOMS } from '../operator.js';
 import { ease, grow, mix, seg, span, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
@@ -258,7 +260,7 @@ export default function beside({ scene }) {
   const who = thinker(scene);
   const lens = who.lens('beside');
   const them = stretched(company(scene));
-  them.heard.forEach((o) => (o.name = 'cloud')); // (followed by scripts/travelling-motion.mjs)
+  them.heard.forEach((o) => (leads(gives(o, 'puffs'), 'cloud').name = 'cloud')); // (followed by scripts/travelling-motion.mjs)
   const [mouth, held, there3, over, spot] = Array.from({ length: 5 }, () => v3());
   let had = false;
 

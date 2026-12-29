@@ -15,6 +15,7 @@
  * `--bare`: as on one that cannot do that either (pace.js, 3): no shadows, no line round things.
  * `--plain`: no seconds written in the pictures. And an `<out>` that ends in .webp is written as one (scripts/travelling-stills.mjs).
  * `--degree 0`: what is on film in another degree of colour (film/palette.js, `DEGREE`), to compare.
+ * `--pale`: what is on film in the colours of all the rest, as beside a text (film/footage.js, `colours`).
  * `--upright`: as in an upright window, the film at the top (try --size 192x370).
  * `--point fork:3@16,fork:-1@19`: the visitor points at the fourth thing there from second 16 on, and at none from 19.
  * `--over 220x195@14,-1x0@16`: the pointer is there in the picture from second 14 on, and nowhere from 16 (film/notice.js). Take `--step 0.05` with it.
@@ -46,6 +47,7 @@ const thrift = args.includes('--thrift') && args.splice(args.indexOf('--thrift')
 const bare = args.includes('--bare') && args.splice(args.indexOf('--bare'), 1);
 const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
 const plain = args.includes('--plain') && args.splice(args.indexOf('--plain'), 1);
+const pale = args.includes('--pale') && args.splice(args.indexOf('--pale'), 1);
 const [out, ...steps] = args;
 const plan = steps.map((s) => {
   const end = s.endsWith('!') ? 'end' : s.endsWith('=') ? 'here' : s.endsWith('~') ? 'skip' : 'start';
@@ -58,13 +60,14 @@ const result = await build({
   stdin: {
     contents: `import { DefaultLoadingManager } from 'three';
       import { makeStage } from './travelling/film/stage.js';
+      import { colours } from './travelling/film/footage.js';
       import { arrange } from './travelling/captions.js';
       import { shapeStage } from './travelling/world.js';
       ${names.map((n, i) => `import s${i} from './travelling/film/scenes/${n}.js';`).join('\n')}
       const SCENES = { ${names.map((n, i) => `${JSON.stringify(n)}: s${i}`).join(', ')} };
       const canvas = document.createElement('canvas');
       const stage = makeStage(canvas, SCENES, { shadows: 1024 });
-stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) stage.shadows(false);
+stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) stage.shadows(false); if (${!!pale}) colours(false);
       // Upright: every place as the page frames it on a phone (captions.js).
       const k = ${upright ? `shapeStage(${w}, ${h})` : 0};
       const frame = (p) => { if (!k) return; const { x, y, tall } = arrange(p.name, p.unit).film; stage.look({ x: x * k, y: y * k, tall: tall * k }); };

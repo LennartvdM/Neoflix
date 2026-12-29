@@ -3,7 +3,7 @@
  * two gloved hands that come in from the corners, the colleague across, and the line of the monitor under it.
  */
 import React, { useId } from 'react';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 import { Head } from './people';
 
 const LINE = '#1f9298';

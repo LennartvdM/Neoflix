@@ -5,7 +5,7 @@
 import React from 'react';
 import { Child } from './child';
 import { FILMED, Head } from './people';
-import { edge, real } from '../../travelling/film/palette.js';
+import { edge, real } from './filmed.js';
 
 const L = edge('steel');
 const HAND = { fill: real('gloves'), stroke: edge('gloves'), strokeWidth: 2.2 };
