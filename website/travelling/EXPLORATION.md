@@ -598,7 +598,7 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 ### 416. The highlighter is a marker, in turquoise (2026-12-29)
 
 The owner, with a picture of the nurse: "the text highlighter should carry the turquoise of this nurse. The grey smudge doesn't work". The words that light up with the drawing in a scrollytell had a patch of thin indigo behind them, with a blur (2026-12-28: "more
-subtle"): on white that is grey. Now it is a stroke with an edge, in her colour, drawn from left to right in a third of a second; still behind the words, with a little room at the sides. The line under those words is the same colour, and so is what one selects
+subtle"): on white that is grey. Now it is a stroke with an edge, in her colour, drawn from left to right in a third of a second, with a little room at the sides. It lies over the words and multiplies (the owner: "the text on top of it should multiply through the marker"), so ink, a line under it and the marker mix as on paper. The line under those words is the same colour, and so is what one selects
 oneself and what the lookup found: one highlighter for all of it (`--highlighter`, page.css).
 
 ### 415. Back, as well as on (2026-12-29)

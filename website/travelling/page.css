@@ -25,7 +25,7 @@
 .trv-pg__main :is(p, dd) a:not([class]):hover, .trv-pg__answer a:not([class]):hover { text-decoration-color: currentColor; }
 .trv-pg :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .trv-pg h1:focus { outline: none; }
-.trv-pg ::selection { background: var(--highlighter, #b5ebf5); color: var(--ink); }
+.trv-pg ::selection { background: rgba(107, 215, 235, 0.5); } /* (the highlighter's colour, and see-through: every word keeps its own) */
 :where(.trv-pg) button { font: inherit; color: inherit; cursor: pointer; } /* (a button's own look is always stronger than this) */
 
 /* The film's place: what is there is the stage itself, behind. It is always in the window: the wheel over it walks on, a press goes back into it. */
@@ -425,7 +425,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg__found a b { font: 500 18px/1.25 var(--display); color: var(--brand); }
 .trv-pg__found a i { font: 500 13px/1.6 var(--text); color: var(--soft); text-align: right; }
 .trv-pg__found a span { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; color: var(--soft); }
-.trv-pg__found mark { background: var(--highlighter); color: var(--ink); border-radius: 4px; padding: 0 2px; }
+.trv-pg__found mark { background: var(--highlighter); mix-blend-mode: multiply; color: var(--ink); border-radius: 4px; padding: 0 2px; }
 .trv-pg__found a:hover, .trv-pg__found a:focus-visible { background: #f3f6fd; }
 .trv-pg__found a:hover b { color: var(--accent); }
 .trv-pg__storyhead { margin-top: clamp(26px, 4vw, 44px); }

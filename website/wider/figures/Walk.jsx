@@ -36,7 +36,7 @@ const TURNS = 620; // ms: the picture to the other side (figures.css)
 const [ARRIVE, EACH] = [2100, 1900]; // ms: until those in the picture stand where they go, and how long each is pointed at
 
 /**
- * The highlighter, in the turquoise of the nurse in the film (the owner, 2026-12-29: "the grey smudge doesn't work"; `--highlighter`, page.css): strokes that lie behind the text (the owner, 2026-12-28: "more subtle … sit behind the text … a bit more transparency and also its own subtle blur … fit more
+ * The highlighter, in the turquoise of the nurse in the film (the owner, 2026-12-29: "the grey smudge doesn't work"; `--highlighter`, page.css): strokes over the words, whose ink goes through them (`multiply`, the owner the same evening). Before (the owner, 2026-12-28: "more subtle … sit behind the text … a bit more transparency and also its own subtle blur … fit more
  * comfortably with slight horizontal padding"). They are laid where the words are, one to a line, so the words themselves don't move for it.
  */
 function Marker({ names, lit }) {
