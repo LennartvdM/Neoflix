@@ -10,7 +10,7 @@ const THINGS = [
   // A CO2 detector, on its tube.
   <><Stroke d="M4 23 H22 M52 23 H70" w={9} /><Stroke d="M4 23 H22 M52 23 H70" w={6} c="#fff" /><circle cx="37" cy="23" r="17" fill="#fff" stroke={L} strokeWidth="1.8" /><circle cx="37" cy="23" r="10.5" fill="var(--c-doctor-pale)" stroke="var(--c-doctor-cap)" strokeWidth="1.4" /><Stroke d="M30.5 27 q3 -8 6.5 -4 t6.5 -4" w={2} c="var(--c-doctor)" /></>,
   // A mask, from the side.
-  <><path d="M12 41 Q10 38 13 36 Q20 20 30 15 H44 Q54 20 61 36 Q64 38 62 41 Z" fill="#e3f5f6" stroke={TEAL} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M11 40 H63" w={5.4} c={TEAL} /><Stroke d="M11 40 H63" w={2.8} c="var(--c-nurse-light)" /><path d="M31 15 V4 H43 V15" fill="#fff" stroke={L} strokeWidth="1.8" strokeLinejoin="round" /></>,
+  <><path d="M12 41 Q10 38 13 36 Q20 20 30 15 H44 Q54 20 61 36 Q64 38 62 41 Z" fill="var(--c-nurse-wash)" stroke={TEAL} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M11 40 H63" w={5.4} c={TEAL} /><Stroke d="M11 40 H63" w={2.8} c="var(--c-nurse-light)" /><path d="M31 15 V4 H43 V15" fill="#fff" stroke={L} strokeWidth="1.8" strokeLinejoin="round" /></>,
   // Held, while it breathes for itself.
   <><g transform="translate(37 27) scale(0.86)"><Child /></g><Stroke d="M4 44 Q12 47 20 39 M70 44 Q62 47 54 39" w={7.6} c={TEAL} /><Stroke d="M4 44 Q12 47 20 39 M70 44 Q62 47 54 39" w={5} c="var(--c-nurse-light)" /></>,
   // The clamp on the cord.
@@ -18,7 +18,7 @@ const THINGS = [
   // Ultrasound.
   <><path d="M27 20 L10 44 H64 L47 20 Z" fill="var(--c-screen)" /><Stroke d="M24 34 Q37 38 50 34 M19 40 Q37 45 55 40" w={1.6} c="var(--c-senior-body)" /><circle cx="41" cy="31" r="2.2" fill="#fff" /><path d="M29 2 H45 V10 Q50 13 50 20 H24 Q24 13 29 10 Z" fill="var(--c-wash-cool)" stroke={L} strokeWidth="1.7" strokeLinejoin="round" /></>,
   // A long line, in a small arm.
-  <><Stroke d="M4 38 Q24 40 38 33 T58 22" w={13.4} c="#6f7fae" /><Stroke d="M4 38 Q24 40 38 33 T58 22" w={10.6} c="var(--c-wash-white)" /><circle cx="61" cy="20" r="7" fill="var(--c-wash-white)" stroke="#6f7fae" strokeWidth="1.5" /><Stroke d="M8 38 Q24 39.6 36 33.4 Q34 22 24 14 T6 8" w={2.2} c={TEAL} /><circle cx="36" cy="33" r="2" fill={TEAL} /></>,
+  <><Stroke d="M4 38 Q24 40 38 33 T58 22" w={13.4} c="var(--c-senior)" /><Stroke d="M4 38 Q24 40 38 33 T58 22" w={10.6} c="var(--c-wash-white)" /><circle cx="61" cy="20" r="7" fill="var(--c-wash-white)" stroke="var(--c-senior)" strokeWidth="1.5" /><Stroke d="M8 38 Q24 39.6 36 33.4 Q34 22 24 14 T6 8" w={2.2} c={TEAL} /><circle cx="36" cy="33" r="2" fill={TEAL} /></>,
   // The trolley at the table.
   <><Stroke d="M18 32 V44 M56 32 V44" w={3} /><rect x="8" y="26" width="58" height="7" rx="3.5" fill="#fff" stroke={L} strokeWidth="1.6" /><g transform="translate(37 18) scale(0.74)"><Child /></g><circle cx="18" cy="44" r="2.4" fill={L} /><circle cx="56" cy="44" r="2.4" fill={L} /></>,
 ];

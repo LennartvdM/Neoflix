@@ -4,15 +4,15 @@
  */
 import React from 'react';
 
-const [SKIN, INK, INDIGO, TEAL, PALE] = ['var(--c-wash-white)', '#6f7fae', 'var(--c-doctor)', 'var(--c-nurse)', 'var(--c-none)'];
+const [SKIN, INK, INDIGO, TEAL, PALE] = ['var(--c-wash-white)', 'var(--c-senior)', 'var(--c-doctor)', 'var(--c-nurse)', 'var(--c-none)'];
 const Path = ({ d, w = 1.8, c = INK, f = 'none', ...more }) => <path d={d} fill={f} stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" {...more} />;
 /** A thick stroke with an outline: an arm, a tube, a finger. */
 const Thick = ({ d, w, c = INK, f = SKIN }) => <><Path d={d} w={w + 3} c={c} /><Path d={d} w={w} c={f} /></>;
 
 /** From close by: a cheek, the tube, and what holds it. */
-const Cheek = ({ children }) => <><circle cx="52" cy="66" r="50" fill={SKIN} stroke={INK} strokeWidth="1.8" /><path d="M12 36 A50 50 0 0 1 92 36 Q52 14 12 36 Z" fill="#8fdbe0" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" /><Thick d="M52 63 C62 60 78 58 114 44" w={5.6} c={TEAL} f="#fff" />{children}</>;
+const Cheek = ({ children }) => <><circle cx="52" cy="66" r="50" fill={SKIN} stroke={INK} strokeWidth="1.8" /><path d="M12 36 A50 50 0 0 1 92 36 Q52 14 12 36 Z" fill="var(--c-nurse-light)" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" /><Thick d="M52 63 C62 60 78 58 114 44" w={5.6} c={TEAL} f="#fff" />{children}</>;
 const Stitches = () => <Cheek><Path d="M61 50 L64 70 M69 48 L72 68" w={2} c={INDIGO} /><Path d="M64 70 q3 5 8 -2 M72 68 l6 5 M72 68 l1 7" w={1.6} c={INDIGO} /></Cheek>;
-const Strips = () => <Cheek><g stroke={INDIGO} strokeWidth="1.5" fill="#cfd8fb"><rect x="-19" y="-5" width="38" height="10" rx="2.5" transform="translate(59 61) rotate(58)" /><rect x="-19" y="-5" width="38" height="10" rx="2.5" transform="translate(74 58) rotate(82)" /></g></Cheek>;
+const Strips = () => <Cheek><g stroke={INDIGO} strokeWidth="1.5" fill="var(--c-doctor-pale)"><rect x="-19" y="-5" width="38" height="10" rx="2.5" transform="translate(59 61) rotate(58)" /><rect x="-19" y="-5" width="38" height="10" rx="2.5" transform="translate(74 58) rotate(82)" /></g></Cheek>;
 
 const Syringe = ({ y, milk }) => (
   <g transform={`translate(0 ${y})`}>
@@ -34,7 +34,7 @@ const Foot = () => <g transform="translate(5 4)"><path d="M82 66 C78 52 77 42 80
 const Stand = ({ bag }) => <><Path d="M60 12 V70 M46 72 H74 M60 12 H78 M78 12 v5" w={2.4} />{bag ? <><path d="M69 18 H87 L89 44 Q78 50 67 44 Z" fill="#fff" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" /><path d="M68.3 29 H87.8 L89 44 Q78 50 67 44 Z" fill="var(--c-nurse-pale)" /><Path d="M78 48 V58 Q78 68 94 68 H114" w={1.8} c={TEAL} /></> : null}</>;
 
 const Palm = () => <><Thick d="M4 48 H46" w={19} /><path d="M44 38 C54 34 66 36 68 46 C69 56 58 62 44 58 Z" fill={SKIN} stroke={INK} strokeWidth="1.8" />{['M65 41 L77 37', 'M67 46 L80 45', 'M66 51 L78 53', 'M62 56 L72 61', 'M54 38 L60 28'].map((d) => <Thick key={d} d={d} w={4.6} />)}<path d="M40 39.4 H50 V57 H40 Z" fill={SKIN} /></>;
-const InField = () => <><path d="M26 18 H112 L116 72 H20 Z" fill="#cfeef0" stroke={TEAL} strokeWidth="1.5" strokeLinejoin="round" /><Palm /></>;
+const InField = () => <><path d="M26 18 H112 L116 72 H20 Z" fill="var(--c-nurse-pale)" stroke={TEAL} strokeWidth="1.5" strokeLinejoin="round" /><Palm /></>;
 const InBag = () => <><path d="M22 18 H112 L116 72 H16 Z" fill={PALE} stroke="var(--c-pen-light)" strokeWidth="1.5" strokeLinejoin="round" /><Palm /><path d="M34 32 C54 22 92 20 98 34 C102 46 100 62 92 66 C76 72 50 70 34 64 Z" fill="var(--c-nurse-pale)" fillOpacity="0.5" stroke={TEAL} strokeWidth="1.8" /><Path d="M32 30 V66" w={4} c={TEAL} /><Path d="M58 29 q14 -3 28 1" w={2} c="#fff" /></>;
 
 const Watch = ({ min }) => <><Path d="M60 8 V14 M53 7 H67 M83 20 l4 -4" w={3.4} /><circle cx="60" cy="43" r="28.5" fill="#fff" stroke={INK} strokeWidth="2" />{[0, 90, 180, 270].map((r) => <Path key={r} d="M60 18.5 v3.4" w={1.8} transform={`rotate(${r} 60 43)`} />)}<text x="60" y="52.4" textAnchor="middle">{min}</text></>;

@@ -7,7 +7,7 @@ import { said } from '../../travelling/look.js';
 import { PALE, REAL, edge as edgeOf, real as realOf } from '../../travelling/film/palette.js';
 
 /** The line round it at rest. What isn't here: the ink all drawings have. */
-const LINES = { doctor: '#5f76e6', nurse: '#1f9298', other: '#8b9ac2', guide: '#6c7aa8', learner: '#6f80d8', dark: '#66749f', fair: '#8292bd', gloves: '#1f9298', hat: '#1f9298', baby: '#8b9ac2', towel: '#8b9ac2', sheet: '#aebbdb', steel: '#8b9ac2', wood: '#7f90cf' };
+const LINES = { doctor: '#5f76e6', nurse: '#1f9298', other: '#8b9ac2', guide: '#6c7aa8', learner: '#6f80d8', dark: '#6c7aa8', fair: '#8b9ac2', gloves: '#1f9298', hat: '#1f9298', baby: '#8b9ac2', towel: '#8b9ac2', sheet: '#aebbdb', steel: '#8b9ac2', wood: '#7f90cf' };
 const mixes = typeof CSS === 'undefined' || !CSS.supports || CSS.supports('color', 'color-mix(in srgb, red 50%, blue)');
 const both = (warm, pale) => (mixes ? `color-mix(in srgb, ${warm} calc(var(--film, 1) * 100%), ${pale})` : warm);
 const blend = (a, b, k) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')}`;

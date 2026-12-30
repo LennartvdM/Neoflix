@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 133 · In another colour (2026-12-30)
+
+The owner's board (`travelling/look.js`) changes a colour everywhere at once. Tried on the sheet with all figures: a purple doctor, a green nurse.
+
+- Nearly all went along. What stayed behind was the baby's hat, the light of the camera, the speech bubbles, a row of dots and the like: 71 places in a shade that was nearly the same as one with a name. They have that name now, by what
+  they stand for and not only by likeness. With the colours as they are one can't see a difference (compared before and after); with others everything belongs together. *Kept.*
+- "Mixed groups" in Melbourne is now really half doctor and half nurse, whatever those two are.
+- Without a name still: the line under a word that can be pointed at, and a few in `filmed.js`, which are of the footage.
+
 ### 132 · Without the drawings (2026-12-30)
 
 Found by printing too early: three pages came out with three blank sheets each. The drawings are a file of their own, and when that isn't there yet, or never comes because the connection in the hospital is poor, a page kept
