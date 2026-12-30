@@ -55,9 +55,17 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 139 · And the 26 who worked there (2026-12-30)
+
+- *With hardly any means* (like-ours) counts two groups, and the picture had one. In round 127 the staff stayed out, "the picture is high enough already"; beside a text of 800 px that isn't so. Now the 26 stand under the 139, a cap with its ends
+  for the staff and a bun for the mothers, with the same three answers: 24, one who wasn't comfortable, one who didn't answer (Holm-Hansen 2022, table 2, read again).
+- 138: "safety" was wrong, on a ward that is the patient's. The wider site's session put it right in the text and the picture; the sentence for a screen reader follows here.
+- Learnt: a picture beside a long text may be as long as the text. Look for what the text counts and the picture leaves out before drawing something new.
+- Looked at whole: like-ours, how-to-begin, two-units, what-it-costs, what-is-recorded, a-session, the-staffs-say, the-family-sees-it. With the last three rounds that is every page.
+
 ### 138 · What the 68 points were about (2026-12-30)
 
-- *What had to be adjusted* (the-room) says 68 points, more than half, a third and a quarter, and beside it a chair was handed on. The chair stays, and under it are the 68, a dot for each: 24 safety, 18 logistics, 10 across professions,
+- *What had to be adjusted* (the-room) says 68 points, more than half, a third and a quarter, and beside it a chair was handed on. The chair stays, and under it are the 68, a dot for each: 24 a safe place to learn (first "safety", which on a ward is the patient's: put right by the wider site's session), 18 logistics, 10 across professions,
   10 technical, 6 improving care. Word for word in the guideline (`practicalguidance.json`, results-8), and they add up. The two the text names are dark. The first three months (38) stay in the text: two ways of dividing the same dots is one too many.
 - On a phone after its words, as in 137.
 - 137 mended after the wider site's session read it: what a screen reader hears no longer says of whom the percentages are.

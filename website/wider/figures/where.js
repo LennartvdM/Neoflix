@@ -82,7 +82,7 @@ export const WHERE = {
     'If you write to one of them': beside('write'),
     'Which one looks like yours?': { figure: 'yours', how: 'instead', whole: true, high: 760, holds: ['You’re starting on your own, with hardly any time or equipment', 'You’d like doctors and nurses to look back together', 'Your hospital wants to arrange it for everybody at once', 'You’re thinking of procedures on the unit, not only of births'] },
     'Side by side': { figure: 'compare', how: 'instead', whole: true, high: 640, holds: ['Two fixed cameras, eye-tracking glasses', 'One action camera', 'Asked three times', 'Asked verbally', 'Informed, at one of the two hospitals', 'Asked before recording and before review', '28 or 45 days', 'Seven years', 'Mostly junior doctors, and nurses separately'] },
-    'With hardly any means': { ...beside('pemba'), holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.'] },
+    'With hardly any means': { ...beside('pemba'), high: 430, holds: ['Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t, and twelve didn’t answer.', 'Of the 26 staff, 24 were comfortable with it.'] },
   },
   'to-keep-going': {
     '58 sessions': { figure: 'sessions-of', how: 'instead', whole: true, high: 260, holds: ['with 113 recordings of nine different procedures'] },
