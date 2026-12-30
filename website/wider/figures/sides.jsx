@@ -88,14 +88,30 @@ export const Alone = () => (
   </Scene>
 );
 
-/** Somebody who is going to have an operation is asked, and has a question of their own. */
+/** Somebody who is going to have an operation is asked, and has a question of their own. That text is twice as long as any other beside a scene, so halfway, where it comes to an emergency, a second one takes over: three publications, and each says something else about it. */
 export const Patient = () => (
+  <>
   <Scene>
     <Shade x={58} /><Shade x={160} w={46} />
     {[[70, TONES.doctor.line], [152, TONES.partner.line]].map(([x, line], n) => <g key={x} className={n ? 'nfg-a-up' : undefined}><path d={`M${x - 24} ${n ? 26 : 42} h48 q8 0 8 8 v22 q0 8 -8 8 h${n ? -14 : -30} l${n ? '-2 13 -10 -13' : '-10 13 -2 -13'} h${n ? -22 : -6} q-8 0 -8 -8 v-22 q0 -8 8 -8 z`} fill="#fff" stroke={line} strokeWidth="1.8" strokeLinejoin="round" /><text x={x} y={n ? 52 : 68} textAnchor="middle" fontSize="22" fontWeight="600" fill={line}>?</text></g>)}
     <path d="M122 178 H204 M132 178 V199 M194 178 V199" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
     <Person x={160} y={176} k={1.2} as="partner" look={-0.8} /><Person x={56} y={FLOOR} k={1.3} as="doctor" look={0.8} />
   </Scene>
+  <Scene>
+    <Shade x={118} w={62} />
+    {[36, 110, 184].map((x, n) => (
+      <g key={x} transform={`translate(${x} 48)`} className={n === 2 ? 'nfg-a-up' : undefined}>
+        <rect x="-31" y="-44" width="62" height="86" rx="6" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M-21 -33 h28" stroke="#b9c8e4" strokeWidth="3" strokeLinecap="round" />
+        <rect x="-17" y="-22" width="26" height="19" rx="4" fill="#dbe3ff" stroke="#5f76e6" strokeWidth="1.8" /><path d="M9 -15 L18 -20 V-5 L9 -10 Z" fill="#dbe3ff" stroke="#5f76e6" strokeWidth="1.8" strokeLinejoin="round" />
+        {n === 0 ? <path d="M-22 2 L22 -27" stroke="#1c1c6e" strokeWidth="3" strokeLinecap="round" /> : null}
+        {n === 0 ? <path d="M-6 16 l12 12 M6 16 l-12 12" stroke="#1c1c6e" strokeWidth="3.4" strokeLinecap="round" /> : n === 1 ? <path d="M-8 22 l6 6 l11 -13" fill="none" stroke="#1f9298" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /> : <><path d="M-25 10 h19 q4 0 4 4 v12 q0 4 -4 4 h-10 l-5 6 v-6 h-4 q-4 0 -4 -4 v-12 q0 -4 4 -4 z" fill="#fff" stroke={TONES.doctor.line} strokeWidth="1.6" strokeLinejoin="round" /><text x="-15.5" y="26" textAnchor="middle" fontSize="15" fontWeight="600" fill={TONES.doctor.line}>?</text><path d="M7 22 l5 5 l10 -12" fill="none" stroke="#1f9298" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></>}
+      </g>
+    ))}
+    <Person x={148} y={184} k={1.1} as="doctor" look={-0.7} hands={[]} />
+    <Head x={74} y={150} k={0.82} as="partner" look={0.5} /><path d="M87 163 Q92 146 114 148 Q142 151 162 166 V171 H86 Z" fill="#fff" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" />
+    <rect x="52" y="170" width="126" height="10" rx="5" fill="#e4ebfb" stroke={LINE} strokeWidth="1.7" /><path d="M66 181 V197 M164 181 V197" stroke={LINE} strokeWidth="4.6" strokeLinecap="round" /><Hand x={110} y={146} as="doctor" /><Hand x={124} y={148} as="doctor" />
+  </Scene>
+  </>
 );
 
 /** Two who sit down together. The recording lies there, shut, and there is no hurry. */

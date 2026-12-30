@@ -201,6 +201,10 @@
 .nfg-beside > .nfg { align-self: start; position: sticky; top: 70px; margin-top: 34px; }
 .nfg-beside > .nfg > svg { width: 100%; max-width: 250px; margin: 0 auto; }
 .nfg-beside.left > .nfg { order: -1; }
+/* (Two scenes beside one long text, each at its own half of it. They don’t move along: they would slide over each other. Where there is one place for it, a phone or a peek, it is the first.) */
+.nfg-patient > svg + svg { display: none; }
+.trv-pg:not(.phone) .nfg-beside > .nfg.nfg-patient { align-self: stretch; position: static; display: grid; grid-template-rows: 1fr 1fr; }
+.trv-pg:not(.phone) .nfg-beside > .nfg.nfg-patient > svg { display: block; align-self: start; }
 @container part (max-width: 900px) { .nfg-beside > .nfg svg text { font-size: 16.5px; } .nfg-beside > .nfg svg tspan { font-size: 24px; } }
 
 /* What was said, by who said it. */

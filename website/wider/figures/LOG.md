@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 122 · A second scene for the longest text (2026-12-30)
+
+Measured again at 836 by 975. The longest stretch without a picture is on every page the opening: the answer, what we don't know, the sources. The film stands beside that, so it stays as calm as it is.
+
+- After that it is *If your patient can speak for themselves* (`elsewhere`): 1,216 px with one scene, where the next longest has 861. Its second half is about an emergency, and there a second scene takes over: a
+  doctor who is busy, and above them the three publications, one against, one for, and one for if one asks before it is used. *Kept.* They stand still, each at its own half: moving along, as the others do, they slid over each other.
+- For any other text two would be too many. On a phone and in a peek there is only the first.
+
 ### 121 · Every figure, 248 wide (2026-12-30)
 
 Pointing at a link now shows a small picture of what it leads to (`travelling/peek/`), and for 98 parts that is one of these. I looked at all of them that way.
