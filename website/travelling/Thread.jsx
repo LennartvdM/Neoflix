@@ -18,7 +18,7 @@ export function Stop({ stop, onGo, children, ...rest }) {
     event.preventDefault();
     onGo();
   };
-  return <a href={pageAddress(stop.page)} onClick={onClick} {...rest}>{children}</a>;
+  return <a href={pageAddress(stop.page)} data-peek={`/questions/${stop.page}#${stop.part}`} onClick={onClick} {...rest}>{children}</a>;
 }
 
 /** Under a section: where else it is about this, chosen as in the column (`elsewhere`), fewer of them. `but`: the thread that lies over it already. */

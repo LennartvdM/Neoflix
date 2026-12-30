@@ -12,7 +12,7 @@ import { Close, Room, Says, Set } from './props';
 const TITLES = ['Watching together', 'Watching together', 'What parents said', 'Something to keep', 'Before you offer it'];
 /** Who stands where, and how large: with their backs to us, and seen from the front (left and right have changed places then). */
 const BACK = { k: 1.75, y: 397, them: [['parent', 176, 0.1], ['partner', 266, -0.1]], team: 412 };
-const FRONT = { k: 2.2, y: 402, them: [['partner', 262, 0.5, [[-27, -22], [21, -30]]], ['parent', 400, -0.5, [[-21, -30], [27, -22]]]], team: 104 };
+const FRONT = { k: 2.2, y: 402, them: [['partner', 262, 0.2, [[-27, -22], [21, -30]]], ['parent', 400, -0.2, [[-21, -30], [27, -22]]]], team: 104 };
 
 const Three = ({ shot, team, lit, turned }) => (
   <>

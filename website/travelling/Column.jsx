@@ -69,7 +69,7 @@ export default function Column({ slug, part, along, n, room, contents, pictureOf
         {[['By hospital', true], ['By subject', false]].map(([name, units]) => (
           <section key={name}>
             <h2>{name}</h2>
-            {THREADS.filter((thread) => (thread.unit != null) === units).map((thread) => <button key={thread.id} type="button" onClick={() => onFollow(thread)}>{thread.name}<i>{thread.stops.length}</i></button>)}
+            {THREADS.filter((thread) => (thread.unit != null) === units).map((thread) => <button key={thread.id} type="button" data-peek={`/threads/${thread.id}`} onClick={() => onFollow(thread)}>{thread.name}<i>{thread.stops.length}</i></button>)}
           </section>
         ))}
       </nav>
@@ -81,11 +81,11 @@ export default function Column({ slug, part, along, n, room, contents, pictureOf
       {/* (The same way on stays where it is when the section changes; what is new comes in.) */}
       {rows.map(({ thread, stops }, k) => (
         <section key={thread.id}>
-          <button type="button" onClick={() => onFollow(thread)} title="Everything about this">{thread.name}</button>
+          <button type="button" data-peek={`/threads/${thread.id}`} onClick={() => onFollow(thread)}>{thread.name}</button>
           {stops.map((stop, i) => <Way key={stop.page + stop.part} stop={stop} still={!k && !i && room > 400} onGo={() => onGo(thread, stop.n)} pictureOf={pictureOf} />)}
         </section>
       ))}
-      {hospitals.length ? <p>By hospital: {hospitals.map((thread) => <button key={thread.id} type="button" onClick={() => onFollow(thread)}>{thread.name}</button>)}</p> : null}
+      {hospitals.length ? <p>By hospital: {hospitals.map((thread) => <button key={thread.id} type="button" data-peek={`/threads/${thread.id}`} onClick={() => onFollow(thread)}>{thread.name}</button>)}</p> : null}
     </nav>
   );
 }

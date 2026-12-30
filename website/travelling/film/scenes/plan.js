@@ -40,6 +40,7 @@ import { BOX, path } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, strides } from '../carry.js';
 import { LONG } from '../building.js';
+import { AGAIN, broll } from '../broll.js';
 import { MONITOR, SEAT, office } from '../office.js';
 import { thinker } from '../thinker.js';
 import { STOOL, TEAM } from '../meeting.js';
@@ -368,7 +369,8 @@ export default function plan({ scene }) {
   session.add(tile, mark);
   board.position.set(BOARD.x, BOARD.y, BOARD.z);
   board.rotation.y = BOARD.turn;
-  group.add(board, session, other);
+  const photo = broll('plans', { h: 3.2 }); // on the wall beside the calendar: somebody real, who writes the next session on the board
+  group.add(board, session, other, photo);
   // Nobody sits there.
   const row = new THREE.Group();
   const [cloth, white] = [clay('#c6d1f6'), clay('#ffffff')];
@@ -418,6 +420,8 @@ export default function plan({ scene }) {
       const late_ = !again && !left && t < 0.2 && way ? stands(way.s.at(since), since, clock) : null;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
+      photo.plays(again ? e - AGAIN : now - 2.3, 1 - clamp(out * 4), !!left);
+      photo.position.set(-2.75 + (left ? 0 : away), 3.5, -1.5);
       const rests = now > DONE;
       const life = lives(now - DONE);
       const here = left ? 0 : away;

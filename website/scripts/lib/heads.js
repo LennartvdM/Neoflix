@@ -228,5 +228,33 @@ export function heads({ THREE, HEAD }) {
     }
     return [...out.values()];
   }
-  return { look };
+  /**
+   * Two without a face who stand close and are turned to each other look as if they are kissing (the owner; DIRECTION.md). As the picture shows it: heads of about one size and height, next to
+   * each other, each looking the other's way. Who lies down, or looks well down (at a table), is not meant. `deep`: 0 at 0.6 head of air between them, 1 where they touch.
+   */
+  const pairs = (scene, camera, w, h, { clip = [-1, -1, 1, 1] } = {}) => {
+    const all = [];
+    const walk = (o) => {
+      if (!o.visible) return;
+      if (o.isMesh && isHead(o) && solid(o)) {
+        const e = o.matrixWorld.elements; const [ys, zs] = [Math.hypot(e[4], e[5], e[6]), Math.hypot(e[8], e[9], e[10])];
+        if (ys > 1e-3 && e[5] / ys > 0.6) {
+          const c = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); const f = new THREE.Vector3(e[8], e[9], e[10]).divideScalar(zs).transformDirection(camera.matrixWorldInverse);
+          const d = c.clone().applyMatrix4(camera.matrixWorldInverse); const r = (o.geometry.parameters?.radius ?? HEAD.r) * ys; const q = c.clone().project(camera);
+          if (d.z < -1 && q.x > clip[0] && q.x < clip[2] && q.y > clip[1] && q.y < clip[3]) all.push({ o, c, f, x: (q.x * w) / 2, y: (q.y * h) / 2, r: (r * camera.projectionMatrix.elements[5] * h) / 2 / -d.z });
+        }
+      }
+      o.children.forEach(walk);
+    };
+    walk(scene);
+    const out = [];
+    for (const a of all) for (const b of all) {
+      if (b.x <= a.x || a.r < 12 || b.r < 12 || Math.max(a.r, b.r) / Math.min(a.r, b.r) > 1.4 || Math.abs(a.y - b.y) > (a.r + b.r) * 0.45) continue;
+      const room = (b.x - a.x - a.r - b.r) / ((a.r + b.r) / 2);
+      if (room < -1.2 || room > 0.6 || a.f.x < 0.6 || b.f.x > -0.6 || a.f.y < -0.5 || b.f.y < -0.5) continue;
+      out.push({ id: `${infoOf(a.o).name} > < ${infoOf(b.o).name}`, deep: Math.min(1, (0.6 - room) / 0.6), px: a.r + b.r, shows: 1, at: a.c.clone().lerp(b.c, 0.5) });
+    }
+    return out;
+  };
+  return { pairs, look };
 }

@@ -184,7 +184,7 @@ export const STORY = [
     mark: "We",
     h: "Then watch it together.",
     turn: "They ask. Now they see it too.",
-    film: { frame: "p109", face: [0.36, 0.33], wide: 620, at: "4:32", who: "Colleague", line: "I noticed you used a curve, and it worked really well. Do you do that often?" },
+    film: { frame: "bend", face: [0.35, 0.33], wide: 560, at: "4:32", who: "Colleague", line: "I noticed you used a curve, and it worked really well. Do you do that often?" },
     on: "Pack it up",
   },
   {
@@ -262,7 +262,7 @@ export const QUESTIONS = [
         from: ["own", "Paper 1"],
         // The owner's own thought, not Leiden's: it comes afterwards, and says so. (2026-12-24: "an afterthought in case people say 'wait a minute you're asking me to become a film director'".)
         aside: { ask: "Wait, do I have to become a film director?", says: "No. Trimming and blurring is simple. AI can help put it together, as long as it runs on a computer of your own.", to: "/questions/the-first-look", part: "Cutting and blurring", name: "Cutting and blurring" },
-        film: { frame: "p003", face: [0.49, 0.6], wide: 720, at: "0:05", who: "Ruben", line: "Yes, it’s working." },
+        film: { frame: "working", face: [0.46, 0.5], wide: 440, at: "0:05", who: "Ruben", line: "Yes, it’s working." },
       },
       {
         h: "Ours is a long list.",
@@ -291,7 +291,7 @@ export const QUESTIONS = [
         h: "The people in it.",
         from: ["Toolbox 10"],
         b: "They watch it with the session’s chair before anyone else does, and decide whether it goes to a session.", // (the chair, not a coordinator: papers 2 to 4; paper 4, figure 2)
-        film: { frame: "p023", face: [0.62, 0.3], wide: 470, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
+        film: { frame: "first", face: [0.63, 0.36], wide: 540, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
       },
       null,
       {
@@ -317,7 +317,7 @@ export const QUESTIONS = [
         h: "Doctors and nurses, together.",
         from: ["own", "Paper 4"],
         b: "We take thirty minutes every other week, on an afternoon when nurses and doctors can both come. There are about seventeen of us, the recorded staff among them.",
-        film: { frame: "p047", face: [0.26, 0.25], wide: 750, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
+        film: { frame: "rules", face: [0.17, 0.36], wide: 660, at: "1:54", who: "Facilitator", line: "Keep them specific and to the point. Try to describe the situation clearly, and avoid making judgments." },
       },
       {
         h: "Everyone who gives care.",
@@ -468,7 +468,7 @@ export const QUESTIONS = [
         b: "We moved the sterile gloves away from the sink. We gave intubation commands one meaning. We take a time-out before procedures. Later sessions showed us whether it held.",
         parts: ["We moved the gloves away from the sink.", "We gave commands one meaning.", "We take a time-out before procedures."],
         all: "Later sessions showed us whether it held.",
-        film: { frame: "p131", face: [0.34, 0.14], wide: 590, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
+        film: { frame: "takeaway", face: [0.39, 0.22], wide: 660, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time." },
       },
       {
         h: "We took three things home.",

@@ -13,6 +13,8 @@
  * Links in a text are written as in places.js. A passage is verbatim, from the four open papers, the film's subtitles or the toolbox.
  * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
  */
+import { FAQ, FAQ_PARTS } from './faq.js';
+
 export const MORE = {
   'what-is-recorded': [
     {
@@ -709,6 +711,11 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4'],
     },
     {
+      kind: 'text', name: 'Who does it belong to?',
+      text: 'Colleagues or parents may ask, and in what the four units have written we didn’t find an answer. It has been discussed for recordings of operations. A review from 2023 found eleven publications about it, and they don’t agree. Two say that the recording belongs to the patient. Four would put it in the medical record, which may make it the hospital’s, although one of them adds that this isn’t necessarily so for recordings made to improve care. Three others would keep a recording out of it once it’s anonymised. One of those three thinks that the surgeon may have a claim to it. The last two don’t see a clear owner.\n\nTwo of the publications advise saying whose it will be when you ask for consent, and that would be useful here as well. You could ask [your legal department](/questions/a-mistake#To ask your legal department) what holds in your hospital, and put the answer in [the agreement with the staff](/sheets/agreement).',
+      from: ['Walsh 2023'],
+    },
+    {
       kind: 'list', name: 'To arrange with IT',
       lines: [
         'How a recording gets from the camera to the server, encrypted and over the hospital’s network, so not on a USB stick.',
@@ -791,6 +798,18 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
   ],
   'two-units': [
+    {
+      // The researcher's own strip (figure 1 of the paper, CC BY), acted out: wider/film/comic.js.
+      kind: 'steps', name: 'In four pictures',
+      steps: [
+        { draw: 'comic/same', title: 'Record the same procedure', text: 'Each in its own hospital, where the recording stays as well.' },
+        { draw: 'comic/list', title: 'Make one list of your two guidelines', text: 'With the details of the case on it, and room for what people want to add.' },
+        { draw: 'comic/day', title: 'Find a day that suits both', text: 'And invite people from both units, to watch together online.' },
+        { draw: 'comic/chairs', title: 'Lead it with two', text: 'One from each unit, who guide the discussion between them.' },
+      ],
+      note: 'After the drawing of these steps in the paper by Leiden and Vienna (figure 1), acted out by the people of this site. As in that drawing, Leiden is blue and Vienna is green.',
+      from: ['Paper 6'],
+    },
     {
       kind: 'steps', name: 'How they went about it',
       steps: [
@@ -913,7 +932,9 @@ So the sessions changed along the way. They added a closing round, in which the 
         'What if [something goes wrong](/questions/a-mistake#If something goes wrong)?',
         '[Can parents see it?](/questions/the-family-sees-it)',
         'Can I sit in on a session before I decide?',
+        'Can I have the camera stopped halfway, if I’d rather not after all?',
       ],
+      note: 'The last one is ours. We didn’t find anything about it in what the units have written, so it’s worth agreeing on.',
       from: ['Paper 2', 'Paper 4'],
     },
     {
@@ -940,7 +961,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'history', name: 'Even with a stopwatch',
-      text: 'In a hospital in Uganda midwives were asked to time how long they ventilated a newborn, with a stopwatch, and to write it down. Afterwards the researchers timed the same thing on the recordings. They compared 48 of them.\n\nIn 44 the recording showed a longer time than the form, and in half of all 48 it was at least a quarter longer. In five it was at least twice as long. The researchers found the written times too inaccurate to use in their first article.\n\nThe paper doesn’t say how it came about. But somebody who is ventilating a baby has other things to do than to watch a clock, so a time in the file may well be off with you too, without anybody having been careless.',
+      text: 'In a hospital in Uganda midwives were asked to time how long they ventilated a newborn, with a stopwatch, and to write it down. Afterwards the researchers timed the same thing on the recordings. They compared 48 of them.\n\nIn 44 the recording showed a longer time than the form, and in more than half of all 48 it was at least a quarter longer. In five it was at least twice as long. The researchers found the written times too inaccurate to use in their first article.\n\nThe paper doesn’t say how it came about. But somebody who is ventilating a baby has other things to do than to watch a clock, so a time in the file may well be off with you too, without anybody having been careless.',
       note: 'The counting is ours, from the table in the paper. The last paragraph is our own reading of it.',
       from: ['Olson 2022'],
     },
@@ -1262,4 +1283,5 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 3'],
     },
   ],
+  [FAQ]: FAQ_PARTS,
 };

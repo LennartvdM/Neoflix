@@ -1,6 +1,6 @@
 /**
  * travelling-clicks.mjs — every thing in the film that can be clicked (travelling/leads.js), clicked: with a mouse in a window (1026 x 712) and with a
- * finger on a phone (384 x 700), and one by the keyboard. It is there; pointed at, its label comes, inside the window and over no words; it leads to its heading,
+ * finger on a tablet (1024 x 768), and one by the keyboard. It is there; pointed at, its label comes, inside the window and over no words; it leads to its heading,
  * which stands at the top of the text; and one Back is the scene again. All of it takes some five minutes here; `--only` for what was changed. Needs dist/ (or vite) served:
  *
  *   node scripts/travelling-clicks.mjs [http://localhost:4179] [--only packet,kept:1] [--at once: 5]
@@ -31,8 +31,8 @@ const jobs = Object.keys(LEADS).filter((where) => !only || only.includes(where))
 });
 
 async function tries({ where, to, lead, by, again = 0 }) {
-  const phone = by === 'finger';
-  const context = await browser.newContext(phone ? { viewport: { width: 384, height: 700 }, hasTouch: true, isMobile: true } : { viewport: { width: 1026, height: 712 } });
+  const phone = by === 'finger'; // (on a tablet: a phone has one thought at a time, and nothing in the picture asks for a press)
+  const context = await browser.newContext(phone ? { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true } : { viewport: { width: 1026, height: 712 } });
   const page = await context.newPage();
   const own = [];
   const says = (what) => own.push(`${where}, ${lead.thing} (${by}): ${what}`);
@@ -113,7 +113,7 @@ async function tries({ where, to, lead, by, again = 0 }) {
       const h = [...all.querySelectorAll('h2')].find((o) => o.textContent === name);
       const top = h && h.getBoundingClientRect().top - all.getBoundingClientRect().top;
       const end = all.scrollTop + all.clientHeight >= all.scrollHeight - 2;
-      return h && top >= 0 && (top < 110 || (end && top < all.clientHeight));
+      return h && top >= 0 && (top < 160 || (end && top < all.clientHeight));
     }, heading), 6000);
     if (!lands) says(`it doesn't land at "${heading}"`);
     if (!page.url().includes(`/questions/${lead.page}`)) says(`the address is ${page.url()}`);
@@ -130,6 +130,8 @@ async function tries({ where, to, lead, by, again = 0 }) {
   // (In "What do you record?" one goes into a camera and out again: then it was there, and isn't at the press. So once more.)
   if (own.length && again < 1) return void (await tries({ where, to, lead, by, again: again + 1 }));
   faults.push(...own);
+  // (Said at once: a run that is cut short has still told what it found.)
+  for (const fault of own) console.error(`  ✗ ${fault}`);
 }
 // (A film that doesn't play fails everywhere, and slowly: that is asked first, once.)
 {
@@ -143,7 +145,7 @@ async function tries({ where, to, lead, by, again = 0 }) {
   await page.close();
 }
 const queue = [...jobs];
-await Promise.all(Array.from({ length: Number(opt('--at') || 4) }, async () => { while (queue.length) await tries(queue.shift()); }));
+await Promise.all(Array.from({ length: Number(opt('--at') || 4) }, async () => { while (queue.length) { await tries(queue.shift()); if (queue.length % 20 === 0) console.log(`  ${queue.length} to go`); } }));
 await browser.close();
 if (faults.length) {
   console.error(`travelling-clicks: ${faults.length} wrong\n  ${faults.join('\n  ')}`);

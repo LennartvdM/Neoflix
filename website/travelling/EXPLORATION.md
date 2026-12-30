@@ -18,7 +18,7 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
-- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); "Contents" in the panel of the questions too; the old toolbox's pages leading on to their new page; 
+- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); the old toolbox's pages leading on to their new page; 
   Substance on the pages (`more`) is asked of the wider site's session: look at what it brings and merge it.
 
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
@@ -46,7 +46,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 - **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
-- **The researcher's film as a file** (an .mp4): then its own shots can be used, moving. The shot list, with times: `film/REAL-FOOTAGE.md`.
+- **Real footage:** the owner's shots from the session film are in (2026-12-29). What is still wanted, two things: `film/REAL-FOOTAGE.md`.
 - **"A yes can still be taken back later"** (Leiden, "Your team"): from the toolbox (3.1, consent may be withdrawn at any time), not from Leiden's own page. Do they stand behind it?
 - **"Wait, do I have to become a film director?"** (Leiden, "What do you record?") is our own note, on your remark about AI on a computer of one's own. It says so.
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
@@ -591,6 +591,139 @@ But definitely the warm footage."
 veil as well: too much, and it is gone. The film's last pass now washes only what is warm (`calm`, `film/cel.js`), so the cartoon stays as it was and the recordings in it, on a screen or all over, go quiet.
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
+
+### 425. The check of the whole story is green again, and two new sessions (2026-12-30)
+
+travelling-sweep had three complaints nobody had looked at. A click on a source: it used to open a card, and opens the page under the film now, so the check follows it there and back. "Toolbox 10.1" hung out of its card without a film (a title of three lines): the card grows with its words. The others
+were a busy machine. Merged: illustration 115 to 117 (a calendar, a scene at "Who does it belong to?", phone pace for the figures with a picture at every step), the wider site's new part, and the Framer bridge as a folder of its own (`website/framer/`; nothing on the site uses it).
+
+**The owner:** an FAQ "about Neoflix itself and not about the process" (a fee: absolutely not; paid by the KNAW Van Walree Fund; taking part, sharing, feedback, speakers), and previews as in the CMS and Gitzbook, but whose "complexity depends on the context in which its shown and also the target". Each has a
+session with a heartbeat: `claude/neoflix-faq`, `claude/neoflix-previews`.
+
+### 426. One picture that grows, and a card into the text (2026-12-30)
+
+The owner, about the small film beside a text: "there's a hover scale effect and a recoloring which is a second layer on top, that's fine
+[…] The problem is that they don't scale and thus heavy ghosting shows", and: "I mean scale synchronously".
+
+**Cause.** With the pointer over it the footage gets its colours back: the picture of that moment is kept and dissolves into the new one
+(`cel.keeps`). The camera already goes in at the same time (`lean`), and the kept picture stayed as large as it was. **Now** it is drawn every
+frame with the same scale and the same shift as the live one (`goes` in cel.js, worked out in stage.js). Seen in slow motion, old beside new:
+everybody double before, one clean picture now.
+
+The owner: "'Your Team' story slides don't have cards that point to the text sections, they only point to more story beats." True for all
+eight questions: there it was only a small link, "The whole story". **Now** they have the same card as the story, in the same spot: "Read more",
+with the question (`doorTo` in world.js). In a window lower than 600 px, upright and on a phone the words need that spot; there the
+link stays under them. In a narrow window one link stands under the words instead of two.
+
+Merged: the FAQ about Neoflix itself (`/questions/about-neoflix`), the researcher's strip in four pictures (two-units), the footage's second round (four
+new shots), illustration 118, and the wider site's round 137. The owner wants the small real cards under the answers renewed from the fuller
+material: with the footage session.
+
+**Caught on the way:** in the built preview the pages of text had lost their styles. The builder took the first stylesheet it found for the main
+one, and with a new file name that was another one. It now asks for it by name, and `travelling-preview-walk.mjs` also opens a page of
+text and fails when it is bare (tried on the broken build: it does).
+
+### 427. Previews at the links, and the real shots as a glimpse (2026-12-30)
+
+Merged and looked at. **Previews** (`peek/README.md`; the owner: "the preview thumbnail's complexity depends on the context in which its shown and also
+the target that it is showing"): a tag in running text, the drawing or table itself beside a list, a page's parts at "Next".
+**Real footage, round 3** (the owner: "impressionistic, just vibes and brief social proof"): no frame and no corner, sharp at its heart,
+dissolving into the room. Seen at 1185 in all five places. In `together` it passes partly behind the screen; there it still reads.
+Not tried: a real phone, a real graphics card.
+
+### 428. The words make room for their card (2026-12-30)
+
+The card of round 426 stood in the way: under four answers with a quote (Leiden at what is recorded, the first look and the room; Vienna at what changed) the
+links lay on it, also in large windows. I had only run the narrow half of the sweep; the footage session ran the other half and saw it.
+**Now** the words end above the card: a block that would reach it goes up by just that much (`place` in Words.jsx: `translate: 0 min(-50%, …)`,
+because only there its own height is known). In a narrow window an answer with a quote leaves out its links; the page has them.
+**Learnt:** what is added to the film's foot asks for the whole sweep, `desk` as well as `beside`.
+
+Merged: the five small portraits beside a quote, new from the owner's own shots, each of who says it while they say it.
+
+### 429. Pictures for the FAQ (2026-12-30)
+
+Merged and looked at (1185 and 384 wide), from the illustration session: a price tag with a nought, the recordings behind a lock in one's own hospital, an empty cookie jar, and
+"What can we use and share?" as a card by kind of material, with its text in full folded under it. No words changed.
+
+### 430. The one red spot in the story's check was the check (2026-12-30)
+
+`travelling-sweep.mjs tale` had timed out at "narrow: s:1" since the phone got its own pace, and everybody, I as well, took it for a slow machine. Run alone it failed every time.
+In a window as narrow as a phone the story is told in beats, also with a mouse (`isPhone`: under 480); the check only counted on them with a touch screen, went one
+beat on and waited for the next place. It now goes beat by beat there too: 201 places instead of 167, all good.
+**Learnt:** a fault that is always the same one isn't the machine.
+
+Merged: the second round of the previews (a read-along picture is shown at the stop that says most; none is ever empty).
+
+### 431. "Contents" on the questions too (2026-12-30)
+
+At every place of the story there is a button "Contents"; at the questions it was gone, and the name Neoflix led there without saying so. It stands in the panel now, in the
+same spot beside the name; upright beside the pause button. Measured with the longest name ("The family sees it") in nine windows: nothing touches. A phone has no room for it
+and keeps the door in the pages.
+
+Merged: a second scene beside the longest text on "Outside neonatology"; the team's sheet half a point smaller on paper.
+
+### 432. Paper had the window's air (2026-12-30)
+
+Found by the illustration session: between two sections there should be 56 px on paper, and there were some 200. `page.css` said so, but `layout.css` is read after it and says
+how it is in a window. The distance is now decided in one file, for both (`layout.css`). All 22 pages together: 140 sheets, from 156. Looked at: does-it-work, what-changed,
+the-familys-say, about-neoflix. **Learnt:** when a value moves to another file, its exceptions move along.
+
+### 433. A night of merges, checked; and the source note (2026-12-30)
+
+Run again after some twenty merges: opening (0.04% other than the film), gestures, the story on a phone, the walk, behind the words: all good. (Four heavy ones at once made two of
+them fail; alone they pass.) Left was what `travelling-behind` had been saying for days: "staff:0: the source note touches All four". Measured for all 32 answers in seven windows
+it was more: the three Leiden answers with two sources ran into the hospitals, or nearly, at 821 to 927, just above 1330 and upright. Such a note takes two lines now, everywhere, and the
+hospitals stand a little closer in a narrow window: at least 10 px free.
+
+Merged from the illustration session: a small scene under each strip of "What gets missed"; 22 pairs of heads that were close and turned to each other, moved or turned (the owner's
+"it looks like they're kissing"; `scripts/figures-pairs.mjs` finds them); the squares of "Even with a stopwatch" show by how much.
+
+### 434. Heads together, looked for in the whole film (2026-12-30)
+
+The illustration session measured its drawings for two faceless heads close and turned to each other; the film, where the owner's remark came from, had never been measured. `travelling-heads.mjs
+--pairs` does that now: all 67 minutes in 41 seconds. Eleven times it lasts longer than a second; nine are people passing, talking in the back row, or a parent and somebody else over a
+child. One was wrong, up to fifteen seconds at a time: the middle room of `wider`, therapist and patient forehead to forehead at the bars. Whoever walks now stays a step further off (hardly at the
+wall, where there is no room), and when it is done the two stand side by side and look out, proud, and at each other only for what they do together. **Learnt:** `turn` is the body, `see` the head.
+
+Merged: in "Even with a stopwatch" it is *more than* half of the 48 (27, counted once more in the paper's table by the wider site's session), on the page, in the drawing (5, 22, 17, 4) and now on the
+phone too; "Who does it belong to?" shows with whom each publication leaves the recording.
+
+### 435. The baked pictures, held against the film (2026-12-30)
+
+The film was measured in 434; what is baked from it wasn't. The 24 pictures of the small acts (`public/wider`): nobody forehead to forehead. The 40 pictures of the places, drawn again and compared
+pixel by pixel: 38 the same, only `wider` was one round behind, and is renewed. So they can be made again at any time and nothing else moves (`travelling-stills.mjs`, two and a half minutes).
+
+Merged: "Who does it belong to?" now accounts for all eleven publications; the wider site's session looked up our other rounded numbers again.
+
+### 436. Everything that can be clicked in the film, clicked again (2026-12-30)
+
+Not run since the "Read more" cards and the calm phone. All 163 ways (mouse, finger, keys, and in the strip beside a page) lead to their heading, and Back is the scene again; no card lies over a thing.
+What was behind was the check: a phone has had nothing to press in the picture since its own pace (e74b7df), so the finger is now a tablet's (1024 x 768); and a sheet begins some 130 px down since the roomier
+spacing, which counted as "doesn't land". Each wrong one waited 50 seconds, twice: 26 minutes without a word. It now says each fault as it is found. In two halves: two and a half and five minutes.
+
+Also run again: memory on a phone (228 MB at most over 24 slides, no more than before the new footage) and heads (67 minutes: nothing in anybody's head).
+
+### 437. A board for the look (2026-12-30)
+
+**The owner:** "Framer probably wants to see one of those design pattern sheets that break down all the elements and allow them to be tweaked through it all like a control board … it
+demonstrates clear ontology, so let's give them that."
+
+**What it needed first:** one list. Colours stood as numbers in some 850 places. Now `look.js` has 24 things one can choose, in six groups (people, colours, type, space, corners, movement), each with
+a sentence on what it is for, and 50 colours that go along with them. Pages, drawings and peeks say a colour by its name (`var(--c-doctor)`); `look.css` is written from the list, and
+`scripts/travelling-look.mjs` (in the build) fails on a name that isn't there. Held against the build before it: every element of 23 pages in two widths looks as it did.
+
+**The film listens as well** (`film/tints.js`): whoever is the doctor, the nurse or the senior is so by one colour, so their clothes, skin, mask, gloves and the line round them can go along. What is
+on a recording keeps its own colours: that is real. The room does too.
+
+**The board** is at `/travelling/?look` (`Board.jsx`): left the controls, right everything from small to large: people, colours, letters, things, a text with a drawing, steps, a table, what was said, a
+passage, a sheet, what leads somewhere, and a living scene. None of it is a copy: they are the parts of the pages, with their own words. Pointing at a colour says in how many places each has it, and
+whoever hasn't steps back.
+
+**Not in it:** shadows (they differ per thing, and nothing is gained by turning them all at once), the colours of footage (the owner has settled those), and the small pictures of the places, which are
+baked. The opening video is baked too: with another look the film begins without it.
+
+**A trap:** `.trv` has `justify-items: center`, and browsers now do that to plain blocks as well: what stands in a `.trv` without a width of its own shrinks to nothing.
 
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 

@@ -55,6 +55,147 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 131 · Eight studies that were eight blocks of text (2026-12-30)
+
+*What the studies found* (`does-it-work`) begins with bars, and ended in eight small paragraphs, each with a result and what speaks against it.
+
+- Now they have the rows of the studies above them: what it was about, what came out, what to bear in mind, and a sign for each outcome: better, no better, worse, or not known. *Kept.* A sign for each *outcome* and not for
+  each study, because with Nadler one thing improved, one stayed as it was and one went down. The three sentences that were there are in it, shorter; the full ones are in the table under it.
+- The signs differ in shape as well as in colour, and a screen reader hears the word.
+- In the owner's window it is some 250 px higher than it was: with the name above the outcome it was 500.
+
+### 130 · Four sheets, four marks (2026-12-30)
+
+Four more pages looked at whole: *What if a mistake is on it?*, *Can the family see it too?*, *How the four compare* and *Can two units watch together?*. They hold.
+
+- On *How the four compare* the four units' own sheets stand under each other with their first part open, *What they record*, and each had the same mark there: a camera and a recording. That was on purpose, so that two
+  sheets can be laid side by side, but here it said that all four do the same. Now that one is each unit's own, in the signs of the table above it (`compare.jsx`, `RECORDS`). *Kept.* The other eight stay the same on
+  all four.
+- *With hardly any means*: its first line had a word on a line of its own ("126 comfortable with / it").
+
+### 129 · Twenty of the 68 (2026-12-30)
+
+*From a recording to a study* (`other-uses`), step 3: ten lines beside a small drawing, and in them that 68 couples had agreed and twenty babies took part. *Kept*: a dot for each couple under the drawing, in what was
+free there. Counted in the paper (the vocal cords, 2024, results): of the other 48, 30 were born after thirty weeks, 10 were in another study, and 8 times there was no time or nobody to do it.
+
+### 128 · Every number that is drawn, at its source (2026-12-30)
+
+After the wrong stopwatch: all counts and percentages in the figures held against the papers, not against our text. Nothing else was wrong.
+
+| Figure | Held against |
+|---|---|
+| 297, 179 (72, 104, 3), 173, 169, 161; 101 and 80 of 125; fourteen and one | The guideline (2024), word for word in `system/content/readings/` |
+| 120 points, 84 of them variation; 19 differences, 7 of them a change; 93 percent closed | Record, reflect and refine; Leiden and Vienna; the vocal cords: the same place |
+| 95, 52, 8, 44, 9; 8, 7, 6, 5, 4 and 1 of 9; 4 and 2 of 9 hospitals; 4 of 8 and 3 of 44 | Hill 2026, in full |
+| 126, 1 and 12 of 139 | Holm-Hansen 2022, table 2 |
+| 65 and 30 seconds | Hill 2025, in full (64.8, over 37 attempts) |
+| 63 to 77, 39 to 65; 42 and 170 births | Root 2019, results |
+| 196 to 144 seconds, 77 to 89; 26 to 41, 3 to 7; 70 to 95 (69.6 and 95.3); 3 to 2 | Skåre 2018, Rolston 2020, Raphael 2019, Murray 2025: the summaries |
+| 2, 4, 1 and 2 of eleven | Walsh 2023, results |
+| One in ten centres | Ellis 1999, the summary: it is all that we have of it |
+| 5, 22, 17 and 4 of 48 | Olson 2022, table 1, counted (round 126) |
+| 58 sessions, 113 recordings; Melbourne 64: 37, 9, 8 and 10; 28 days, 45 days, seven years | The units' own pages, in `docs-content/` |
+
+### 127 · Two, four, one, and two who don't know (2026-12-30)
+
+Every text with numbers in it laid beside its figure, as the stopwatch had asked for: does the figure say what the text counts? Fourteen of them.
+
+- *Who does it belong to?* (`kept-for`) didn't. It had a patient, the hospital and a doctor round a recording with a question mark, and the text says how many publications give it to whom. Now those lie with each of
+  them, one of the hospital's four dotted because it makes a reservation, and two by the question mark. *Kept.* That is nine of the eleven; what the other two say isn't in the text, so it isn't in the picture.
+- Left as they are: a figure shows one thing, and in the others that is the right one. The 24 of 26 staff on Pemba could stand under the mothers, but the picture is high enough already.
+
+### 126 · By how much (2026-12-30)
+
+*Even with a stopwatch* (`we-debrief`) had 44 filled squares and 4 open ones, and its text says more than that: by how much.
+
+- Now from dark to light: 5 at least twice as long, 22 others at least a quarter longer, 17 longer by less, and the 4 that were shorter. *Kept.*
+- **It was wrong for an hour.** I had taken "in half of all 48" from the text as 24, and drew 5, 19, 20 and 4. The text had rounded: it is 27. The wider site's session counted the paper's table again and corrected
+  both; I have counted it as well since (Olson 2022, table 1), with the same result. A number for a figure comes from the source, never from a word in the text: that is in `BRIEF.md` now.
+
+### 125 · Nobody kisses (2026-12-30)
+
+The story's session saw it in the new *What gets missed*: the two at the bed stood with their heads against each other. The owner has said of that in the film "it looks like they're kissing", and it is a rule there.
+
+- Those two now stand at the two ends of the table, with the child between them.
+- Then all drawings measured (`scripts/figures-pairs.mjs`, new): how far apart two heads are and which way they look, on the sheet with every figure and every stop, and on the contents. 23 pairs; one was a patient
+  lying down, and all the others are mended: *Who you need*, *Hardly any time to prepare*, *How it goes in Melbourne*, *Once in a while, together*, *Coaching in Melbourne*, the photo of a family on the
+  desk, three of the units' small pictures, the parents with their picture, and the two at the bed in *What people were hesitant about*. Most only had to look ahead. *The rule is in `BRIEF.md` now.*
+
+### 124 · Why it isn't on the recording (2026-12-30)
+
+*What gets missed* said the least of all when small: four strips that look alike, the first one empty, and half the column free under each.
+
+- Under each strip now what happened: nobody has come to the camera; somebody comes running; somebody switches it off while the two are still busy; somebody stands in front of it. The two at the bed are the same
+  every time, so one sees at once what differs. *Kept.* In the owner's window it mostly stands in what was free beside the text; in a wide one the part is higher than it was.
+
+### 123 · Colour-blind, more room between letters, and paper (2026-12-30)
+
+Three ways of looking I hadn't tried, or not since the FAQ.
+
+- **Colour-blind** (Chromium's red-green, blue-yellow and all grey): eleven charts and tables, and three stops of *Who comes, and how often*. Every chart holds, also in grey. Doctors stay darker than nurses. With
+  red-green the green of a nurse comes close to the grey of "we don't know which"; the text beside it says who they are. Now a rule in `BRIEF.md`.
+- **More room between letters, words and lines**, as somebody with dyslexia may set it: at 836 nothing of a figure is cut off, on all pages.
+- **Paper.** The FAQ took five sheets for eight short answers. On paper there should be 56 px between sections, and there were some 200: `layout.css` is read after `page.css`, and its rule for the window wins. With
+  it mended all pages together go from 173 sheets to 158. It isn't my file, so it is proposed to the story's session. Mine: in *What can we use and share?* a kind is no longer cut in two by the edge of a sheet. With both the FAQ is three.
+
+### 122 · A second scene for the longest text (2026-12-30)
+
+Measured again at 836 by 975. The longest stretch without a picture is on every page the opening: the answer, what we don't know, the sources. The film stands beside that, so it stays as calm as it is.
+
+- After that it is *If your patient can speak for themselves* (`elsewhere`): 1,216 px with one scene, where the next longest has 861. Its second half is about an emergency, and there a second scene takes over: a
+  doctor who is busy, and above them the three publications, one against, one for, and one for if one asks before it is used. *Kept.* They stand still, each at its own half: moving along, as the others do, they slid over each other.
+- For any other text two would be too many. On a phone and in a peek there is only the first.
+
+### 121 · Every figure, 248 wide (2026-12-30)
+
+Pointing at a link now shows a small picture of what it leads to (`travelling/peek/`), and for 98 parts that is one of these. I looked at all of them that way.
+
+- They hold: one still sees what a scene is about, and a chart keeps its shape. Nothing had to be redrawn for it.
+- What is read along with was shown at its middle stop, and in eleven of them another one says more: *The hours in Leiden* stood at "how many hours isn't described", an empty bar, and *If they come to you* at a
+  sheet on a table. Now `shows` in `where.js` says which stop it is. *Kept.*
+- Proposed to the previews' session, with a tested patch: reading `shows`; some white round what has no card of its own, because its first letters were under the corner; and the half hour as one picture, not as
+  a paragraph. Until they take it, `shows` does nothing.
+
+### 120 · The FAQ gets pictures (2026-12-30)
+
+`/questions/about-neoflix` came in with the last merge: eight answers and nothing to look at.
+
+- **What can we use and share?** was four paragraphs in which one has to find one's own case. Now by kind, with what one may do with it: the sheets, four papers, the other two, and the site itself. *Kept,
+  in place of the text*, which is folded under it in full. That a patient's recording is another question stands in the card, not only in the fold.
+- Four scenes beside answers: a price tag that says zero; two purses, one for the site and one for five of the six papers; a hospital with its recordings under lock; and an empty cookie tin. *Kept.*
+- "Only for neonatal units?", "Do we have to sign up?" and "Where can we send questions?" stay without: three lines each, and one is quicker to read than a picture.
+
+### 119 · The rest of the phone (2026-12-30)
+
+- Twenty-one more, on all pages. Nineteen have the pace; *the gloves by the sink, round after round* (`rounds.jsx`) stood in letters of 14 with its three rounds on top of each other, and has it now.
+  *Three more questions, and why* (`tables.jsx`, `Asks`) as well. With rounds 117 and 118 every figure that is not a walk has been looked at on a phone, apart from the small counts and the marks at the heads of sheets.
+
+### 118 · And the others (2026-12-30)
+
+Fourteen more figures looked at on a phone, on the seven pages that are mine. Seven already had the pace; seven stood with 10 to 40 px between their parts and in letters of 15 or 16: the equipment, what gets missed, the
+sound in Leiden, how the units arrange it, what parents can see, how it goes in Melbourne, and the half hour. Now 44 between cards, 72 between what has no card, 17 for the words, and what is said in the
+film no longer smaller than the rest. All of it in the one block for a phone at the end of figures.css.
+
+### 117 · The same pace on a phone (2026-12-30)
+
+- The figures of 2026-12-29 with a scene at every step (`together.jsx`) came after the phone had got its own pace, and didn't have it: pictures of 132 wide, letters of 16, one step right on top of the next. Now a step is a beat
+  there too: its picture in the middle and larger, 17 for the words, and room before the next. The same for *What helps, according to Leiden*, whose lines were too long to stand beside a picture.
+- Lines that are short stay beside their picture (camera settings, to arrange with IT, when once wasn't enough): there it is a list one looks through.
+
+### 116 · Whose it is (2026-12-30)
+
+- **Who does it belong to?** (kept-for, new from the wider site's session; `own.jsx`, `Whose`): a recording with a label, and a question mark on it. A parent, the hospital and a colleague stand round it, none of them nearer: the
+  eleven publications don't agree, and don't add up either, so nothing is counted. In the first version the label hung on the doctor's side, and then it was theirs.
+
+### 115 · The walks of the others (2026-12-30)
+
+The other 58 stops looked at as well, at 836: the six walks of the wider site's session, and both of *Who is in the room?*. With the 34 of round 114 that is every stop of every walk with a stage; *What does a session look
+like?* goes by itself and isn't among them.
+
+- **For a head of department** (`decides.jsx`): *What only you can promise* and *And then you look again* had the same picture. The second is about a day, so it has a calendar now (`Calendar`, `stage.jsx`). Since today the
+  drawings in the walks of the wider site's session may be changed here; when words have to change with them, tell that session.
+- **What people said afterwards**, the last stop (`forms.jsx`): the floor ended in a line right over the heading. A walk only sees a floor that stands right under the card; there it is now, and runs on under the words.
+
 ### 114 · Nobody behind the words (2026-12-29)
 
 All 34 stops of six walks looked at in the real layout, at 836.

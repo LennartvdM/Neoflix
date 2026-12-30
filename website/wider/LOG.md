@@ -11,6 +11,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
 - **The PowerPoint** compares care to Formula 1. Keep that?
+- **The FAQ** has no answer yet to six questions, among them whether there are speakers and who writes this: `FAQ.md`.
 - **The people in the real clips**: do they agree to be seen on this site? New is a colleague with a mask, close by, in what the glasses recorded. And the shots that are still wanted: `travelling/film/REAL-FOOTAGE.md`.
 - **What is left in the old toolbox** and what each piece needs: `OLD-TOOLBOX.md`. Two are the owner's: what joining the network means, and who reads the legal lines of the sample protocol.
 
@@ -31,10 +32,55 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 141 · A sign for every outcome
+
+The illustration's round 131, on "What the studies found": the eight studies without a percentage in rows, with better, no better, worse or not known for each outcome. Held against the summaries once more: right, the "worse" with Nadler too (the score for
+intubation went down, and clearly so, the authors write). Two lines of ours made clearer: what improved in Robbrecht's eleven studies, and that in Sydney both groups improved.
+
+### 140 · Every other "half"
+
+After round 139 the other rounded numbers in our texts looked up again: the 68 points about the sessions (38 in the first three months; 24 on safety, 18 on logistics), the forms never filled in (118 of 297), the tips (84 of 120), the women on Pemba who couldn't be asked
+(36 percent), the trauma centres of 1999 (10, 90, 33, 24, 40 and 34 percent). **All right**, and nothing changed.
+The illustration session did the same for every number that is drawn, and saw that "Who does it belong to?" gave only one side of the medical record: three publications say the opposite. Added.
+
+### 139 · Half isn't 24
+
+The illustration's round 126 draws *Even with a stopwatch* by how much, a good idea. For its 24 it had only our words, "in half of all 48 at least a quarter longer". Counted once more in the paper's table (PMC9666784): at least twice as long 5, at least a
+quarter longer **27**, longer 44, shorter 4. "Half" was rounded down, and the drawing made it exact and so wrong. Now "more than half" in the text, and 5, 22, 17 and 4 in the drawing. The phone says so too.
+
+- **Lesson:** what can be drawn has to be written as a number, not as "half".
+
+### 138 · The FAQ about Neoflix itself
+
+From its own session (`FAQ.md`), at the owner's request: eight questions, on a page at the end of the row. Read through; the grants and "no specific grant" looked up again in the papers: they hold. Six questions wait for the owner there (speakers, the network, who reads the
+mail, reuse, who keeps the site up, who "we" is). Question 8 for Veerle, about the network, is one of them. **Kept** as it is.
+The illustration's scenes for it are in as well: counted against the text (five papers with a grant, four one may pass on), right.
+
+### 137 · Halfway
+
+"Can I stop the recording?" (round 135) led nowhere good, because no page says it, and neither does any of our sources: they are about asking before and after. **Now** it is one of the questions on "What you could ask first", marked as ours, and it stands under
+what we don't know. The search leads there. Also merged: the footage session's second round, with the owner's own shots from the session film.
+
+### 136 · The researcher's own strip
+
+From the own-parts session, at the owner's request: "In four pictures" on "Can two units watch together?", the strip from paper 6 (figure 1, CC BY) acted out. Read beside "How they went about it", which stands under it: the four say what to do, the six
+say how these two did it, with what a unit has to know before it starts (asking again, taking names out, sharing the screen). They don't get in each other's way. Both kept as they are.
+
+### 135 · Asked as a colleague would
+
+Thirty-four things typed into the field on the contents page, as somebody on a ward would put them. Expected a few misses. Four gave nothing ("my boss says no", "shame", "punished", "hierarchy") and six led somewhere else: "does it save lives" to the equipment,
+"what if the baby dies" too. **Now** all ten lead to the page one means, and they are in the build's test. No text changed. "Who owns the recording" led to a page that didn't say. I had written here that none of our
+sources does, looked, and one does: Walsh 2023, on operations. So "How long do you keep it?" has a part more: *Who does it belong to?*
+
+- **Lesson:** the words people are uneasy with are the ones a page avoids, and so the search didn't know them.
+Fifty more after it: another nine found their page (Hawthorne, lawsuit, insurance, anaesthesia, battery). "AI", "lunch", "twins" and "translation" still give nothing, and that is true: the site has nothing about them.
+
+- **And:** a question the search can't answer is a question for the material.
+
 ### 134 · Every named part has its picture
 
 The illustration's round 113 merged and read beside the text: "What helps, according to Leiden" (four pictures, one a line) and "In your own department" (a colleague plays the patient). Both say what the text says. In a window of 1026 the four stand as
-three and one; two and two would be calmer. Told.
+three and one; two and two would be calmer. Told, and done.
 
 ### 133 · The first sentence on the contents
 

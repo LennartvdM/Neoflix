@@ -243,7 +243,7 @@ const [ITS, THEIRS] = [[[0, 0], [0.22, 0], [-0.1, 0.12], [0.5, -0.02]], [[0, 0],
 
 export default function peer({ scene }) {
   const group = new THREE.Group();
-  const photo = broll('shows', { h: 2.35 }); // on the window: a real one, who shows a colleague on a phone what was just filmed; seen through the glasses of that colleague
+  const photo = broll('points', { h: 3.4 }); // on the window: two real ones, one of whom points at the clips
   const inner = headcam(scene);
   const film = playback(inner, SPEEDS);
   const who = thinker(scene);
@@ -288,7 +288,7 @@ export default function peer({ scene }) {
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5;
       photo.plays(again ? e - AGAIN : t - JOURNEY - 0.6, 1 - clamp(out * 4), !!left);
-      photo.position.set(0.4 + (left ? 0 : away), 3.62, WALL.z + 0.5);
+      photo.position.set(0.9 + (left ? 0 : away), 3.7, WALL.z + 0.5);
       const real = t - JOURNEY + (again ? DONE + EXTRA : 0);
       const now = story(real);
       const wiped = seg(real, DRAW[0], DRAW[0] + WIPES - 0.15, (x) => x);

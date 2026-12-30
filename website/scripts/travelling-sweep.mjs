@@ -181,7 +181,7 @@ async function clearOfSigns(page, screen, q, u) {
     const stage = document.querySelector('.trv-stage');
     const at = stage.getBoundingClientRect();
     const k = at.width / stage.offsetWidth;
-    return [...document.querySelectorAll('.trv-sign')].map((el) => el.getBoundingClientRect()).map((r) => [(r.left - at.left) / k, (r.top - at.top) / k]);
+    return [...document.querySelectorAll('.trv-sign:not(.text)')].map((el) => el.getBoundingClientRect()).map((r) => [(r.left - at.left) / k, (r.top - at.top) / k]);
   });
   if (!signs.length) return ['there are no signposts'];
   shapeStage(screen.width, screen.height); // (and read at once: the other windows are measured at the same time)
@@ -374,11 +374,12 @@ async function walk() {
     if (before.split(' | ').length !== 4) found.push(`walk: three steps left another pile: ${before}`);
     await deepest(page);
     await page.waitForTimeout(1000);
+    // (What it rests on is a part of the page under it: that opens over the film, and leads back to it.)
     await page.locator('.trv-words__under a[href^="/"]').first().click();
-    await page.locator('.walk-card__back').click();
+    await page.locator('.trv-pg__band > .trv-pg__film').click({ timeout: 30000 });
+    await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 15000 });
     await page.waitForTimeout(1500);
-    if ((await state()) !== before) found.push(`walk: back from a source is not where it left: ${await state()}`);
-    if (await page.locator('.walk-card').count()) found.push('walk: the card is still there after coming back');
+    if ((await state()) !== before) found.push(`walk: back from the page is not where it left: ${await state()}, and it was ${before}`);
   } catch (e) {
     found.push(`walk: ${e.message.split('\n')[0]}`);
   }
@@ -388,6 +389,7 @@ async function walk() {
 /** The story, sentence by sentence, to the closing station: in this window. */
 async function tale(n) {
   const screen = SCREENS[n];
+  const inBeats = screen.touch || screen.width < 480; // (as `isPhone` in Travelling.jsx: as narrow as a phone it is told as on one, with a mouse as well)
   const page = await open({ viewport: { width: screen.width, height: screen.height }, isMobile: !!screen.touch, hasTouch: !!screen.touch });
   let at = 'the story';
   page.on('pageerror', (e) => found.push(`${at}: ${e.message}`));
@@ -412,7 +414,7 @@ async function tale(n) {
     await page.waitForSelector('.trv-film.shown[data-plays]');
     for (let k = 0; k < FORK; k += 1) {
       // (On a phone a place has beats, travelling/phone.js: all of them first, and each is measured as well.)
-      if (k && screen.touch) {
+      if (k && inBeats) {
         for (let beat = 1; beat < PHONE[SCENES.story[k - 1] === 'onfilm' ? 'film' : SCENES.story[k - 1]].length; beat += 1) {
           await page.keyboard.press('ArrowDown');
           await said(`s:${k - 1}`);
@@ -420,7 +422,7 @@ async function tale(n) {
       }
       if (k) await on();
       // (At `wider` the first step is held once: the rooms nobody opened come forward.)
-      if (!screen.touch && k === SCENES.story.indexOf('wider') + 1) {
+      if (!inBeats && k === SCENES.story.indexOf('wider') + 1) {
         await page.waitForTimeout(1500);
         await on();
       }

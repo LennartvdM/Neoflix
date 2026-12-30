@@ -7,7 +7,7 @@ import { edge, real } from './filmed.js';
 import { Recorded } from './child';
 import { Head, Person, TONES } from './people';
 
-const LINE = '#8b9ac2';
+const LINE = 'var(--c-pen)';
 const Screen = ({ x, y, w, h, id, children }) => (
   <g transform={`translate(${x} ${y})`}>
     <clipPath id={id}><rect width={w} height={h} rx="8" /></clipPath>
@@ -15,7 +15,7 @@ const Screen = ({ x, y, w, h, id, children }) => (
     <rect width={w} height={h} rx="8" fill="none" stroke={LINE} strokeWidth="1.8" />
   </g>
 );
-const Hand = ({ x, y, as, r = 7, film }) => <circle cx={x} cy={y} r={r} fill={film ? real(`${as}Skin`) : '#fbfcff'} stroke={film ? edge(as) : TONES[as].line} strokeWidth="1.6" />;
+const Hand = ({ x, y, as, r = 7, film }) => <circle cx={x} cy={y} r={r} fill={film ? real(`${as}Skin`) : 'var(--c-wash-white)'} stroke={film ? edge(as) : TONES[as].line} strokeWidth="1.6" />;
 
 /** A hand on one's own cap, on the recording; and there it is again. */
 const SCRATCH = [[17, -63], [-22.4, -18.7]];

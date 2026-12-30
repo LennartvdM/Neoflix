@@ -5,6 +5,6 @@ export const PAPER = {
   overview: 12.5,
   philadelphia: 10,
   proposal: 10,
-  team: 12.5,
+  team: 12,
   vienna: 12,
 };

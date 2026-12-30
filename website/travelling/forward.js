@@ -41,9 +41,10 @@ export function forward(root) {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   let [piece, x, y] = [null, -1, -1];
 
-  const moves = (el, k, how) => {
+  const moves = (el, far, how) => {
     if (still.matches || !el.animate) return;
     const was = getComputedStyle(el);
+    const k = 1 + (far - 1) * parseFloat(was.getPropertyValue('--forward') || 1); // (look.js: how far a step is)
     const from = was.scale === 'none' ? { scale: '1', translate: '0px 0px' } : { scale: was.scale, translate: was.translate };
     const over = cuts(el.parentElement) ? el.parentElement : null;
     const panel = over && el.getBoundingClientRect().bottom > over.getBoundingClientRect().bottom - 2 ? over : null; // (a scene that fills a panel grows from the foot of that, and there is no paper it could come loose from)

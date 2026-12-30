@@ -1,52 +1,52 @@
 /* The figures on the pages (wider/figures/). Every class starts with nfg. Ink, paper and letters are the page's (travelling.css).
    They stand finished; only in a window where movement is all right do they begin a little earlier, once (`.in`: seen, Figure.jsx). */
-.nfg { --doctor: #5f76e6; --nurse: #1f9298; --other: #aebbdb; --none: #dfe6f4; min-width: 0; }
+.nfg { --doctor: var(--c-doctor); --nurse: var(--c-nurse); --other: var(--c-pen-light); --none: var(--c-none); min-width: 0; }
 .nfg svg { display: block; overflow: visible; }
 .nfg svg svg { overflow: hidden; }
-.nfg .nfg-card { border-radius: 16px; background: #fff; padding: 28px 32px 30px; }
+.nfg .nfg-card { border-radius: calc(16px * var(--corners)); background: var(--c-card); padding: 28px 32px 30px; }
 .nfg :where(i, em) { font-style: normal; }
 .nfg b { font-weight: 600; color: var(--brand); }
 .nfg-part > .trv-pg__small { margin-top: 18px; }
-.nfg-words { margin-top: 20px; font-size: 15px; }
-.nfg-words > summary { width: fit-content; max-width: 100%; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--brand); padding: 4px 0; }
+.nfg-words { margin-top: 20px; font-size: calc(15px * var(--letters)); }
+.nfg-words > summary { width: fit-content; max-width: 100%; cursor: pointer; font-weight: 600; font-size: calc(14px * var(--letters)); color: var(--brand); padding: 4px 0; }
 .nfg-words > summary:hover { color: var(--accent); }
 .nfg-words > section { margin-top: 14px; }
 
 /* What the marks are. */
-.nfg .nfg-key { display: flex; flex-wrap: wrap; gap: 4px 20px; max-width: none; margin-bottom: 12px; font-size: 14px; line-height: 1.4; color: var(--soft); }
+.nfg .nfg-key { display: flex; flex-wrap: wrap; gap: 4px 20px; max-width: none; margin-bottom: 12px; font-size: calc(14px * var(--letters)); line-height: 1.4; color: var(--soft); }
 .nfg-key > span { display: inline-flex; align-items: center; gap: 7px; }
 .nfg-key svg { width: 16px; height: 16px; }
-.nfg-key i { width: 11px; height: 11px; border-radius: 3px; background: var(--c, #aebbdb); }
+.nfg-key i { width: 11px; height: 11px; border-radius: 3px; background: var(--c, var(--c-pen-light)); }
 
 /* So many of so many. */
 .nfg-of { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px 26px; align-items: center; }
-.nfg-of p { font-size: 16px; line-height: 1.45; }
-.nfg-of p b { display: block; font: 500 38px/1.1 var(--display); letter-spacing: -0.02em; margin-bottom: 4px; }
+.nfg-of p { font-size: calc(16px * var(--letters)); line-height: 1.45; }
+.nfg-of p b { display: block; font: 500 calc(38px * var(--letters))/1.1 var(--display); letter-spacing: -0.02em; margin-bottom: 4px; }
 .nfg-of > div { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 2px; }
 .nfg-of svg { width: 100%; }
 
 /* Before and after, on one scale from 0 to 100. */
 .nfg-ba section + section { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-ba h3, .nfg-survey .nfg-ask { font: 500 19px/1.25 var(--display); color: var(--brand); margin-bottom: 6px; }
+.nfg-ba h3, .nfg-survey .nfg-ask { font: 500 calc(19px * var(--letters))/1.25 var(--display); color: var(--brand); margin-bottom: 6px; }
 .nfg-ba dl > div { display: grid; grid-template-columns: 200px minmax(0, 1fr) 196px; gap: 2px 22px; align-items: center; padding: 7px 0; }
-.nfg-ba dt { font-size: 16px; line-height: 1.3; color: var(--ink); }
-.nfg-ba dt small, .nfg-ba .but { display: block; font-size: 14px; line-height: 1.35; color: var(--soft); }
-.nfg-ba dd > em { font: 500 18px/1.3 var(--display); color: var(--brand); }
-.nfg-key .before { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2.5px var(--doctor); }
+.nfg-ba dt { font-size: calc(16px * var(--letters)); line-height: 1.3; color: var(--ink); }
+.nfg-ba dt small, .nfg-ba .but { display: block; font-size: calc(14px * var(--letters)); line-height: 1.35; color: var(--soft); }
+.nfg-ba dd > em { font: 500 calc(18px * var(--letters))/1.3 var(--display); color: var(--brand); }
+.nfg-key .before { width: 12px; height: 12px; border-radius: 50%; background: var(--c-card); box-shadow: inset 0 0 0 2.5px var(--doctor); }
 .nfg-key .after { width: 12px; height: 12px; border-radius: 50%; background: var(--doctor); }
-.nfg-track { position: relative; display: block; height: 34px; margin: 0 18px 0 8px; background: linear-gradient(#d3dcee, #d3dcee) 0 24px / 100% 1px no-repeat; }
-.nfg-track::before, .nfg-track::after { content: ''; position: absolute; top: 20px; width: 1px; height: 9px; background: #b9c5de; }
+.nfg-track { position: relative; display: block; height: 34px; margin: 0 18px 0 8px; background: linear-gradient(var(--c-rule), var(--c-rule)) 0 24px / 100% 1px no-repeat; }
+.nfg-track::before, .nfg-track::after { content: ''; position: absolute; top: 20px; width: 1px; height: 9px; background: var(--c-pen-soft); }
 .nfg-track::before { left: 0; } .nfg-track::after { right: 0; }
 .nfg-track i { position: absolute; z-index: 1; top: 18px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; }
-.nfg-track .before { left: calc(var(--a) * 1%); background: #fff; box-shadow: inset 0 0 0 2.5px var(--doctor); }
+.nfg-track .before { left: calc(var(--a) * 1%); background: var(--c-card); box-shadow: inset 0 0 0 2.5px var(--doctor); }
 .nfg-track .after { left: calc(var(--b) * 1%); background: var(--doctor); }
 .nfg-track .line { z-index: 0; top: 23px; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); height: 3px; margin: 0; border-radius: 0; background: var(--doctor); }
-.nfg-track b { position: absolute; top: -2px; width: 40px; margin-left: -20px; text-align: center; font-size: 15px; line-height: 1.2; }
+.nfg-track b { position: absolute; top: -2px; width: 40px; margin-left: -20px; text-align: center; font-size: calc(15px * var(--letters)); line-height: 1.2; }
 .nfg-track .a { left: calc(var(--a) * 1%); font-weight: 500; color: var(--soft); }
 .nfg-track .b { left: calc(var(--b) * 1%); }
 .nfg-track.faint i { opacity: 0.45; }
 .nfg-track.faint .a { margin-left: -26px; } .nfg-track.faint .b { margin-left: -14px; }
-.nfg-ba ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; font-size: 14px; line-height: 1.45; }
+.nfg-ba ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; font-size: calc(14px * var(--letters)); line-height: 1.45; }
 .nfg-ba li b { display: block; }
 
 
@@ -56,13 +56,13 @@
 .nfg-survey > svg { width: 100%; height: auto; } .nfg-survey > .small { display: none; }
 .nfg-survey text { font: 15px var(--text); fill: var(--ink); }
 .nfg-survey tspan { font-weight: 600; font-size: 17px; fill: var(--brand); }
-.nfg-survey .f { fill: #dbe4f6; } .nfg-survey .f.lost { fill: #eef2fa; } .nfg-survey .f.use { fill: #c6cffa; } .nfg-survey .f.want { fill: #b5dfe2; }
-.nfg-survey .n { fill: #aebbdb; } .nfg-survey .n.use { fill: var(--doctor); } .nfg-survey .n.want { fill: var(--nurse); }
+.nfg-survey .f { fill: var(--c-wash-deep); } .nfg-survey .f.lost { fill: var(--c-wash-light); } .nfg-survey .f.use { fill: var(--c-doctor-pale); } .nfg-survey .f.want { fill: #b5dfe2; }
+.nfg-survey .n { fill: var(--c-pen-light); } .nfg-survey .n.use { fill: var(--doctor); } .nfg-survey .n.want { fill: var(--nurse); }
 .nfg .nfg-ask { margin: 12px 0 8px; max-width: none; }
 .nfg-survey dl { display: grid; gap: 5px; }
 .nfg-survey dl > div { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: center; }
-.nfg-survey dt { font-size: 16px; line-height: 1.35; }
-.nfg-survey dd { display: flex; align-items: center; gap: 14px; font-size: 15px; }
+.nfg-survey dt { font-size: calc(16px * var(--letters)); line-height: 1.35; }
+.nfg-survey dd { display: flex; align-items: center; gap: 14px; font-size: calc(15px * var(--letters)); }
 .nfg-survey dd span { display: flex; gap: 4px; }
 .nfg-survey dd i { width: 20px; height: 20px; border-radius: 5px; background: var(--none); }
 .nfg-survey dd .yes { background: var(--nurse); }
@@ -71,38 +71,38 @@
 /* One moment, seen by each. */
 .nfg-views ul { display: grid; gap: 14px; }
 .nfg .nfg-views__head { display: grid; grid-template-columns: 212px minmax(0, 6fr) minmax(0, 7fr); gap: 0 20px; max-width: none; margin-bottom: 6px; padding-right: 18px; }
-.nfg-views__head b { font: 600 12px/1.3 var(--text) !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal) !important; }
+.nfg-views__head b { font: 600 calc(12px * var(--letters))/1.3 var(--text) !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal) !important; }
 .nfg-views__head b:first-child { grid-column: 2; }
-.nfg-views li { display: grid; grid-template-columns: 212px minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 6px 28px; overflow: hidden; border-radius: 16px; background: #fff; padding-right: 28px; }
-.nfg-views li > svg { grid-row: 1 / 3; overflow: hidden; width: 100%; height: 100%; min-height: 114px; background: #eef3fb; }
-.nfg-views h3 { grid-column: 2 / 4; align-self: end; margin: 22px 0 0; font: 500 18px/1.25 var(--display); }
-.nfg-views p { padding-bottom: 24px; font-size: 15px; line-height: 1.55; }
+.nfg-views li { display: grid; grid-template-columns: 212px minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 6px 28px; overflow: hidden; border-radius: calc(16px * var(--corners)); background: var(--c-card); padding-right: 28px; }
+.nfg-views li > svg { grid-row: 1 / 3; overflow: hidden; width: 100%; height: 100%; min-height: 114px; background: var(--c-wash-light); }
+.nfg-views h3 { grid-column: 2 / 4; align-self: end; margin: 22px 0 0; font: 500 calc(18px * var(--letters))/1.25 var(--display); }
+.nfg-views p { padding-bottom: 24px; font-size: calc(15px * var(--letters)); line-height: 1.55; }
 .nfg-views .but { color: var(--soft); }
 
 @container (min-width: 641px) and (max-width: 860px) { .nfg-ways thead th > svg { display: block; margin: 0 0 8px; } .nfg-ways thead tr > th { vertical-align: bottom; } }
 
 /* Two units, and who moved. */
-.nfg .nineteen { align-items: center; flex-wrap: nowrap; gap: 18px; margin-bottom: 14px; font-size: 15px; color: var(--ink); }
+.nfg .nineteen { align-items: center; flex-wrap: nowrap; gap: 18px; margin-bottom: 14px; font-size: calc(15px * var(--letters)); color: var(--ink); }
 .nfg .nineteen .row { flex: none; display: grid; grid-template-columns: repeat(10, 14px); gap: 4px; }
 .nineteen .row i { width: 14px; height: 14px; border-radius: 4px; background: var(--none); }
 .nineteen .row .yes { background: var(--doctor); }
 .nfg-moved .head { display: flex; justify-content: space-between; margin-bottom: 4px; }
-.nfg-moved .head b { display: flex; align-items: center; gap: 8px; font: 500 18px/1.2 var(--display); }
+.nfg-moved .head b { display: flex; align-items: center; gap: 8px; font: 500 calc(18px * var(--letters))/1.2 var(--display); }
 .nfg-moved .head svg { width: 30px; height: 30px; }
 .nfg-moved li { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); gap: 7px 14px; padding: 18px 0 20px; border-top: 1px solid rgba(28, 28, 110, 0.1); break-inside: avoid; } .nfg-moved li:last-child { padding-bottom: 0; }
-.nfg-moved h3 { grid-area: 1 / 1; align-self: end; margin: 0; font: 500 17px/1.3 var(--display); } .nfg-moved .came { grid-area: 1 / 3; align-self: end; max-width: none; text-align: right; font-weight: 500; color: var(--brand); }
-.nfg-moved li p { font-size: 15px; line-height: 1.4; } .nfg-moved li p:not(.came) { grid-row: 2; padding: 7px 12px 8px; border-radius: 10px; background: #f3f6fc; } .nfg-moved li .moved { background: #dfe5fd !important; }
+.nfg-moved h3 { grid-area: 1 / 1; align-self: end; margin: 0; font: 500 calc(17px * var(--letters))/1.3 var(--display); } .nfg-moved .came { grid-area: 1 / 3; align-self: end; max-width: none; text-align: right; font-weight: 500; color: var(--brand); }
+.nfg-moved li p { font-size: calc(15px * var(--letters)); line-height: 1.4; } .nfg-moved li p:not(.came) { grid-row: 2; padding: 7px 12px 8px; border-radius: calc(10px * var(--corners)); background: var(--c-senior-skin); } .nfg-moved li .moved { background: var(--c-doctor-wash) !important; }
 .nfg-moved .mid { grid-area: 1 / 2 / 3; align-self: end; display: grid; gap: 6px; justify-items: center; } .nfg-moved .mid svg:first-child { width: 84px; } .nfg-moved .mid svg:last-child { width: 74px; } .nfg-moved .mid + p { text-align: right; }
 .nfg-hear { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Nine hospitals. */
 .nfg-nine { max-width: var(--measure); }
-.nfg-nine > p { font-size: 16px; line-height: 1.6; margin-bottom: 26px; }
+.nfg-nine > p { font-size: calc(16px * var(--letters)); line-height: 1.6; margin-bottom: 26px; }
 .nfg-nine > div > span { transition: opacity 0.3s; } .nfg-nine .dim { opacity: 0.25; }
 .nfg-nine > div { display: flex; flex-wrap: wrap; gap: 24px 38px; }
 .nfg-nine > div span > span { display: flex; gap: 0; }
-.nfg-nine svg { width: 60px; height: auto; } .nfg-nine > .key { margin: 22px 0 0; font-size: 14px; color: var(--soft); }
-.nfg-nine small { display: block; margin-top: 5px; font-size: 14px; line-height: 1.4; }
+.nfg-nine svg { width: 60px; height: auto; } .nfg-nine > .key { margin: 22px 0 0; font-size: calc(14px * var(--letters)); color: var(--soft); }
+.nfg-nine small { display: block; margin-top: 5px; font-size: calc(14px * var(--letters)); line-height: 1.4; }
 .nfg-discomfort text { font: 400 16.5px var(--text); fill: var(--soft); } .nfg-discomfort .n { font-weight: 600; fill: var(--brand); }
 
 /* Small counts beside a text. */
@@ -110,39 +110,39 @@
 .nfg-count > span { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 3px; }
 .nfg-count i { aspect-ratio: 1; border-radius: 25%; background: var(--none); }
 .nfg-count .yes { background: var(--doctor); } .nfg-count .no { background: var(--nurse); }
-.nfg-count > span .none { box-shadow: inset 0 0 0 1px #c3cfe8; }
-.nfg-count ul { margin-top: 10px !important; font-size: 14px; line-height: 1.5; }
-.nfg-count li { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; } .nfg-count li i { flex: none; width: 11px; } .nfg-count li .none { box-shadow: inset 0 0 0 1px #c3cfe8; }
+.nfg-count > span .none { box-shadow: inset 0 0 0 1px var(--c-pen-pale); }
+.nfg-count ul { margin-top: 10px !important; font-size: calc(14px * var(--letters)); line-height: 1.5; }
+.nfg-count li { display: flex; align-items: baseline; gap: 8px; overflow-wrap: anywhere; } .nfg-count li i { flex: none; width: 11px; } .nfg-count li .none { box-shadow: inset 0 0 0 1px var(--c-pen-pale); }
 :is(.nfg-attempt, .nfg-trauma) text { font: 14.5px var(--text); fill: var(--ink); } :is(.nfg-attempt, .nfg-trauma) tspan { font: 500 22px var(--display); fill: var(--brand); }
 
 /* What each unit records with. */
 .nfg-uses table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .nfg-uses thead td { width: 22.5%; }
-.nfg-uses thead th { width: 10.4%; padding: 0 3px 9px; vertical-align: bottom; font: 500 13.5px/1.25 var(--text); color: var(--ink); text-align: center; }
+.nfg-uses thead th { width: 10.4%; padding: 0 3px 9px; vertical-align: bottom; font: 500 calc(13.5px * var(--letters))/1.25 var(--text); color: var(--ink); text-align: center; }
 .nfg-uses thead .who { width: auto; padding-left: 14px; text-align: left; }
 .nfg-uses tbody tr > * { padding: 16px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-uses tbody th { text-align: left; font: 500 16px/1.2 var(--display); color: var(--brand); }
+.nfg-uses tbody th { text-align: left; font: 500 calc(16px * var(--letters))/1.2 var(--display); color: var(--brand); }
 .nfg-uses tbody td svg { display: block; width: calc(100% - 8px); max-width: 74px; aspect-ratio: 64 / 44; margin: 0 auto; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(108, 122, 168, 0.35); }
-.nfg-uses tbody .who { padding-left: 14px; font-size: 14px; line-height: 1.35; color: var(--soft); }
+.nfg-uses tbody .who { padding-left: 14px; font-size: calc(14px * var(--letters)); line-height: 1.35; color: var(--soft); }
 .nfg-uses .nfg-key { margin: 14px 0 0; }
 
 /* The four side by side. */
 .nfg-compare .nfg-card { padding-block: 20px; }
-.nfg-compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14.5px; line-height: 1.55; }
+.nfg-compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: calc(14.5px * var(--letters)); line-height: 1.55; }
 .nfg-compare :is(td, th) { padding: 18px 20px 18px 0; text-align: left; vertical-align: top; }
 .nfg-compare tbody tr > * { border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-compare thead th { font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-compare thead td { width: 18%; }
-.nfg-compare tbody th { font: 500 16px/1.25 var(--display); color: var(--brand); }
+.nfg-compare thead th { font: 500 calc(19px * var(--letters))/1.2 var(--display); color: var(--brand); } .nfg-compare thead td { width: 18%; }
+.nfg-compare tbody th { font: 500 calc(16px * var(--letters))/1.25 var(--display); color: var(--brand); }
 .nfg-compare .pic { display: flex; align-items: center; gap: 4px; height: 26px; margin-bottom: 4px; }
 .nfg-compare .pic svg { height: 21px; width: auto; } .nfg-compare .pic svg[viewBox^="-27"] { height: 26px; }
-.nfg-compare .pic s { width: 2px; height: 22px; margin: 0 5px; background: #aebbdb; }
-.nfg-compare .long { flex: 1; height: 11px; border-radius: 4px; background: #edf1fa; } .nfg-compare .long i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--doctor); }
+.nfg-compare .pic s { width: 2px; height: 22px; margin: 0 5px; background: var(--c-pen-light); }
+.nfg-compare .long { flex: 1; height: 11px; border-radius: 4px; background: var(--c-wash-light); } .nfg-compare .long i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--doctor); }
 
 /* (With less room: what it is about, and under it the four, two and two or one by one.) */
 @container (max-width: 860px) {
   .nfg-compare :is(table, tbody, th, td) { display: block; } .nfg-compare thead { display: none !important; }
   .nfg-compare tbody tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(170px, min(50% - 32px, (100% - 776px) * -999))), 1fr)); gap: 16px 32px; padding: 20px 0 24px; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-compare tbody tr:first-child { border-top: 0; padding-top: 4px; }
-  .nfg-compare tbody tr > * { border: 0; padding: 0; } .nfg-compare tbody th { grid-column: 1 / -1; font-size: 19px; }
+  .nfg-compare tbody tr > * { border: 0; padding: 0; } .nfg-compare tbody th { grid-column: 1 / -1; font-size: calc(19px * var(--letters)); }
   .nfg-compare tbody td::before { content: attr(data-head); display: block; font-weight: 600; color: var(--teal); } .nfg-compare .pic { margin-top: 4px; }
 }
 
@@ -163,30 +163,34 @@
 .nfg-asks .nfg-card > svg { width: 64px; align-self: center; }
 .nfg-asks dl { display: grid; gap: 18px; }
 .nfg-asks dl > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 4px 18px; align-items: center; }
-.nfg-asks dt { justify-self: start; padding: 8px 14px 9px; border-radius: 4px 16px 16px 16px; background: #e4eafd; font: 500 16px/1.3 var(--display); color: var(--brand); }
-.nfg-asks dd { font-size: 15.5px; line-height: 1.6; }
+.nfg-asks dt { justify-self: start; padding: 8px 14px 9px; border-radius: 4px calc(16px * var(--corners)) calc(16px * var(--corners)) calc(16px * var(--corners)); background: var(--c-wash); font: 500 calc(16px * var(--letters))/1.3 var(--display); color: var(--brand); }
+.nfg-asks dd { font-size: calc(15.5px * var(--letters)); line-height: 1.6; }
 
 /* Who one needs. */
 
 /* Two ways, and what each tells. */
-.nfg-ways table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.55; }
-.nfg-ways thead td { width: 28%; } .nfg-ways thead th { padding: 0 28px 16px 0; text-align: left; font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-ways thead svg { display: inline-block; width: 66px; margin-right: 10px; vertical-align: middle; }
+.nfg-share ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 36px; margin: 0; padding: 0; list-style: none; } .nfg-share li > svg { display: block; width: 144px; height: auto; margin: 0 0 14px; }
+.nfg-share b { display: block; font: 500 calc(18px * var(--letters))/1.25 var(--display); color: var(--brand); } .nfg-share li p { margin: 8px 0 0; font-size: calc(15.5px * var(--letters)); line-height: 1.6; } .nfg.nfg-share .nfg-share-foot { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid rgba(28, 28, 110, 0.1); font-size: calc(15px * var(--letters)); line-height: 1.6; }
+@container (max-width: 480px) { .nfg-share ul { grid-template-columns: minmax(0, 1fr); gap: 44px; } .nfg-share li p, .nfg.nfg-share .nfg-share-foot { font-size: calc(17px * var(--letters)); } }
+@media print { .nfg-share li { break-inside: avoid; } .nfg-share ul { gap: 18px 36px; } .nfg-share li > svg { width: 104px; margin-bottom: 8px; } .nfg.nfg-share .nfg-share-foot { margin-top: 18px; padding-top: 12px; } }
+.nfg-ways table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: calc(15px * var(--letters)); line-height: 1.55; }
+.nfg-ways thead td { width: 28%; } .nfg-ways thead th { padding: 0 28px 16px 0; text-align: left; font: 500 calc(19px * var(--letters))/1.2 var(--display); color: var(--brand); } .nfg-ways thead svg { display: inline-block; width: 66px; margin-right: 10px; vertical-align: middle; }
 .nfg-ways tbody tr > * { padding: 18px 28px 18px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); text-align: left; vertical-align: top; }
-.nfg-ways tbody th { font: 500 16.5px/1.25 var(--display); color: var(--brand); }
+.nfg-ways tbody th { font: 500 calc(16.5px * var(--letters))/1.25 var(--display); color: var(--brand); }
 .nfg-ways i { float: left; width: 16px; height: 16px; margin: 3px 9px 0 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--doctor); }
 .nfg-ways i + span { display: block; overflow: hidden; }
-.nfg-ways i.yes { background: var(--doctor); } .nfg-ways i.some { background: linear-gradient(90deg, var(--doctor) 50%, transparent 50%); } .nfg-ways i.no { box-shadow: inset 0 0 0 2px #c3cfe8; }
+.nfg-ways i.yes { background: var(--doctor); } .nfg-ways i.some { background: linear-gradient(90deg, var(--doctor) 50%, transparent 50%); } .nfg-ways i.no { box-shadow: inset 0 0 0 2px var(--c-pen-pale); }
 
 /* Two ways of looking. */
 
 
 /* Steps with a picture where the number stood. */
-.nfg-melbourne ol { border-radius: 16px; background: #fff; padding: 10px 28px 10px 22px; } .nfg-further { opacity: 0.55; filter: blur(1.2px); }
+.nfg-melbourne ol { border-radius: calc(16px * var(--corners)); background: var(--c-card); padding: 10px 28px 10px 22px; } .nfg-further { opacity: 0.55; filter: blur(1.2px); }
 .nfg-melbourne li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 30px; align-items: center; padding: 22px 0; break-inside: avoid; }
 .nfg-melbourne li + li { border-top: 1px solid rgba(28, 28, 110, 0.08); }
 .nfg-melbourne li > svg { width: 100%; height: auto; overflow: hidden; }
-.nfg-melbourne p { max-width: 68ch; font-size: 16px; line-height: 1.6; }
-.nfg-melbourne b { display: block; margin-bottom: 5px; font: 500 18px/1.3 var(--display); }
+.nfg-melbourne p { max-width: 68ch; font-size: calc(16px * var(--letters)); line-height: 1.6; }
+.nfg-melbourne b { display: block; margin-bottom: 5px; font: 500 calc(18px * var(--letters))/1.3 var(--display); }
 .nfg-melbourne b i { margin-right: 9px; color: var(--accent); }
 
 /* Who sees it, and after whom. */
@@ -198,22 +202,26 @@
 .nfg-beside > .nfg { align-self: start; position: sticky; top: 70px; margin-top: 34px; }
 .nfg-beside > .nfg > svg { width: 100%; max-width: 250px; margin: 0 auto; }
 .nfg-beside.left > .nfg { order: -1; }
+/* (Two scenes beside one long text, each at its own half of it. They don’t move along: they would slide over each other. Where there is one place for it, a phone or a peek, it is the first.) */
+.nfg-patient > svg + svg { display: none; }
+.trv-pg:not(.phone) .nfg-beside > .nfg.nfg-patient { align-self: stretch; position: static; display: grid; grid-template-rows: 1fr 1fr; }
+.trv-pg:not(.phone) .nfg-beside > .nfg.nfg-patient > svg { display: block; align-self: start; }
 @container part (max-width: 900px) { .nfg-beside > .nfg svg text { font-size: 16.5px; } .nfg-beside > .nfg svg tspan { font-size: 24px; } }
 
 /* What was said, by who said it. */
 .nfg-talk { max-width: var(--measure); }
 .nfg-talk dl { display: grid; gap: 14px; }
-.nfg-talk dl > div { display: grid; grid-template-columns: 86px minmax(0, max-content); gap: 0 12px; align-items: end; margin-right: 9%; }
-.nfg-talk dl > .right { grid-template-columns: minmax(0, max-content) 86px; justify-content: end; margin: 0 0 0 16%; }
+.nfg-talk dl > div { display: grid; grid-template-columns: calc(86px * var(--letters)) minmax(0, max-content); gap: 0 12px; align-items: end; margin-right: 9%; }
+.nfg-talk dl > .right { grid-template-columns: minmax(0, max-content) calc(86px * var(--letters)); justify-content: end; margin: 0 0 0 16%; }
 .nfg-talk dl > .right dt { order: 2; }
-.nfg-talk dt { overflow-wrap: anywhere; font: 600 12px/1.3 var(--text); color: var(--soft); text-align: center; }
+.nfg-talk dt { overflow-wrap: anywhere; font: 600 calc(12px * var(--letters))/1.3 var(--text); color: var(--soft); text-align: center; }
 .nfg-talk dt svg { width: 48px; margin: 0 auto 2px; }
 .nfg-talk .again dt { visibility: hidden; height: 0; }
 .nfg-talk .again { margin-top: -7px; }
-.nfg-talk dd { position: relative; align-self: center; padding: 15px 22px 17px; border-radius: 20px; background: #fff; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.nfg-talk dd { position: relative; align-self: center; padding: 15px 22px 17px; border-radius: calc(20px * var(--corners)); background: var(--c-card); font-size: calc(16px * var(--letters)); line-height: 1.5; color: var(--ink); }
 .nfg-talk dl > div:not(.again) dd::before { content: ''; position: absolute; bottom: 20px; left: -7px; width: 16px; height: 16px; border-radius: 0 0 0 4px; background: inherit; rotate: 45deg; }
 .nfg-talk dl > .right:not(.again) dd::before { left: auto; right: -7px; }
-.nfg-talk .right dd { background: #e4eafd; }
+.nfg-talk .right dd { background: var(--c-wash); }
 .nfg-talk .chair dd { background: var(--brand); color: #fff; }
 .nfg-talk > .trv-pg__small { margin-top: 20px; }
 
@@ -231,11 +239,11 @@
   .nfg-of { grid-template-columns: minmax(0, 1fr); }
   .nfg .nfg-card { padding: 22px 20px 24px; }
   .nfg-of > div { grid-template-columns: repeat(20, minmax(0, 1fr)); }
-  .nfg-talk dl > div, .nfg-talk dl > .right { margin-inline: 0; grid-template-columns: 64px minmax(0, max-content); gap: 0 10px; }
-  .nfg-talk dl > .right { grid-template-columns: minmax(0, max-content) 64px; }
+  .nfg-talk dl > div, .nfg-talk dl > .right { margin-inline: 0; grid-template-columns: calc(64px * var(--letters)) minmax(0, max-content); gap: 0 10px; }
+  .nfg-talk dl > .right { grid-template-columns: minmax(0, max-content) calc(64px * var(--letters)); }
   .nfg-talk dt svg { width: 42px; }
 }
-@container (min-width: 441px) and (max-width: 640px) { .nfg-survey dl { gap: 7px; } .nfg-survey dl > div { grid-template-columns: 196px minmax(0, 1fr); gap: 14px; } .nfg-survey dt { font-size: 15px; } .nfg-survey dd { gap: 10px; } .nfg-survey dd i { width: 17px; height: 17px; } }
+@container (min-width: 441px) and (max-width: 640px) { .nfg-survey dl { gap: 7px; } .nfg-survey dl > div { grid-template-columns: 196px minmax(0, 1fr); gap: 14px; } .nfg-survey dt { font-size: calc(15px * var(--letters)); } .nfg-survey dd { gap: 10px; } .nfg-survey dd i { width: 17px; height: 17px; } }
 @container (max-width: 440px) {
   .nfg-survey > .small { display: none; }
   .nfg-views li { grid-template-columns: minmax(0, 1fr); padding: 0 0 6px; }
@@ -272,17 +280,17 @@
 .nfg-walk { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: 0 clamp(30px, 5cqw, 64px); }
 .nfg-walk__text { padding-top: 10px; }
 .nfg-walk__stop { min-height: max(480px, 70vh); padding-bottom: 48px; }
-.nfg-walk__stop h3 { font: 500 21px/1.25 var(--display); color: var(--brand); margin-bottom: 14px; }
-.nfg-walk__stop p { font-size: 17px; line-height: 1.7; color: var(--ink); }
+.nfg-walk__stop h3 { font: 500 calc(21px * var(--letters))/1.25 var(--display); color: var(--brand); margin-bottom: 14px; }
+.nfg-walk__stop p { font-size: calc(17px * var(--letters)); line-height: 1.7; color: var(--ink); }
 .nfg-walk__stop p + p { margin-top: 18px; }
 .nfg-says { border-radius: 4px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: #9fdfec; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background 0.45s, box-shadow 0.45s; }
 .nfg-says.lit { text-decoration-color: transparent; }
 .nfg-walk__stop { position: relative; }
 .nfg-marker { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; } /* (over the words, and their ink goes through it) */
-.nfg-marker i { position: absolute; margin: 0 -5px; padding: 0 5px; box-sizing: content-box !important; border-radius: 5px 7px 6px 8px; background: var(--highlighter, #b5ebf5); opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 0.2s, clip-path 0s 0.2s; } /* (drawn from left to right, as with a marker; gone it only fades) */
+.nfg-marker i { position: absolute; margin: 0 -5px; padding: 0 5px; box-sizing: content-box !important; border-radius: 5px 7px 6px 8px; background: var(--highlighter, var(--c-marker)); opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 0.2s, clip-path 0s 0.2s; } /* (drawn from left to right, as with a marker; gone it only fades) */
 .nfg-marker i.on { opacity: 1; clip-path: inset(0); transition: opacity 0.05s, clip-path 0.32s cubic-bezier(0.3, 0.7, 0.2, 1); }
 /* The same marker for words outside a walk: whatever a drawing points at, or the other way round. */
-.nfg-stroke { margin: 0 -4px; padding: 1px 4px; border-radius: 5px 7px 6px 8px; background: linear-gradient(var(--highlighter, #b5ebf5), var(--highlighter, #b5ebf5)) 0 50% / 0 100% no-repeat; }
+.nfg-stroke { margin: 0 -4px; padding: 1px 4px; border-radius: 5px 7px 6px 8px; background: linear-gradient(var(--highlighter, var(--c-marker)), var(--highlighter, var(--c-marker))) 0 50% / 0 100% no-repeat; }
 .nfg-stroke.on { background-size: 100% 100%; text-decoration-color: transparent; transition: background-size 0.32s cubic-bezier(0.3, 0.7, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .nfg-stroke.on { transition: none; } }
 @media print { .nfg-marker { display: none; } } @media (prefers-reduced-motion: reduce) { .nfg-marker i { transition: none; } }
@@ -299,21 +307,21 @@
     .nfg-walk__text, .nfg-walk__picture { position: sticky; top: var(--hangs); height: var(--high); margin: 0; padding: 0; background: none; }
     .nfg-walk__text { z-index: 1; pointer-events: none; }
     .nfg-walk__picture { z-index: 0; }
-    .nfg-walk__picture > div { position: relative; top: 0; height: 100%; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(20, 20, 58, 0.04), 0 10px 30px rgba(20, 20, 58, 0.05); }
+    .nfg-walk__picture > div { position: relative; top: 0; height: 100%; overflow: hidden; border-radius: calc(20px * var(--corners)); background: var(--c-card); box-shadow: 0 1px 2px rgba(20, 20, 58, 0.04), 0 10px 30px rgba(20, 20, 58, 0.05); }
     .nfg-walk__picture > div > svg { display: block; width: 63%; overflow: visible; transform-origin: 0 0; transform: var(--view, none); transition: transform var(--goes); }
     &.turns .nfg-walk__picture > div > svg { will-change: transform; }
     .nfg-room > .card { fill: none; }
     .nfg-walk__picture .nfg-room > .floor { display: none; }
     .nfg-walk__picture > div { isolation: isolate; }
-    .nfg-walk__floor { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; background: #eef3fc; transform: translate(0, var(--horizon)); transition: transform var(--goes), opacity 0.6s; }
+    .nfg-walk__floor { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; background: var(--c-wash-light); transform: translate(0, var(--horizon)); transition: transform var(--goes), opacity 0.6s; }
     /* (`said`: the heading right beside it says the same. Others say more, "in percent", and stay.) */
     .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
-    .nfg-room > .title { font-size: 17px; }
+    .nfg-room > .title { font-size: calc(17px * var(--letters)); }
     /* The words of one stop at a time: those one leaves are gone before the picture is there, the next come up where it was. */
     .nfg-walk__stop { position: absolute; box-sizing: border-box; min-height: 0; padding: 0; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 0.18s, transform 0s 0.2s; }
     .nfg-walk__stop.before { transform: translateY(-14px); }
     .nfg-walk__stop.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity 0.34s 0.16s, transform 0.5s 0.16s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    &[data-small='true'] .nfg-walk__stop { h3 { font-size: 19px; margin-bottom: 8px; } p { font-size: 15px; line-height: 1.52; } p + p { margin-top: 11px; } }
+    &[data-small='true'] .nfg-walk__stop { & h3 { font-size: calc(19px * var(--letters)); margin-bottom: 8px; } & p { font-size: calc(15px * var(--letters)); line-height: 1.52; } & p + p { margin-top: 11px; } }
   }
   .nfg-walk[data-lies='beside'] {
     .nfg-walk__stop { top: 0; bottom: 0; left: 4.5%; width: 34%; display: flex; flex-direction: column; justify-content: center; }
@@ -338,41 +346,41 @@
 /* A phone, or a window too low for a panel: the words scroll under a picture that stays. */
 @media screen { .nfg-walk[data-lies='flow'] {
   display: flex; flex-direction: column-reverse;
-  .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(#f5f9fe calc(100% - 14px), rgba(244, 248, 254, 0)); }
+  .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(var(--c-senior-skin) calc(100% - 14px), rgba(244, 248, 254, 0)); }
   .nfg-walk__picture > div { position: static; max-width: max(300px, 62vh); margin: 0 auto; }
   .nfg-walk__stop { min-height: max(300px, 46vh); }
 } }
 @media (prefers-reduced-motion: reduce) { .nfg-walk.nfg-walk.nfg-walk :is(.nfg-walk__picture > div > svg, .nfg-walk__soft, .nfg-walk__floor, .nfg-walk__stop) { transition: none; } }
 .nfg-room .card { fill: #fff; }
-.nfg-room .floor { fill: #eef3fc; }
+.nfg-room .floor { fill: var(--c-wash-light); }
 .nfg-room .title { font: 500 21px var(--display); fill: var(--brand); }
 .nfg-room .many { font: 500 15px var(--text); fill: var(--soft); }
 .nfg-room .wall { fill: #cdd8f0; } .nfg-room .corner { fill: none; stroke: #9fb0dc; stroke-width: 4; stroke-linecap: round; }
-.nfg-room .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; stroke-linejoin: round; }
+.nfg-room .screen { fill: var(--c-wash); stroke: var(--c-pen); stroke-width: 1.8; stroke-linejoin: round; }
 .nfg-room .session { fill: var(--doctor); }
 .nfg-room .session.nurses { fill: var(--nurse); }
 .nfg-room .session.mixed { fill: #3f86c4; }
 .nfg-room .session.single { fill: var(--other); }
-.nfg-room .year rect { fill: #e3e9f6; transition: fill 0.4s calc(var(--w) * 9ms); }
-.nfg-room .year rect.on { fill: #8fa1f4; }
+.nfg-room .year rect { fill: var(--c-wash); transition: fill 0.4s calc(var(--w) * 9ms); }
+.nfg-room .year rect.on { fill: var(--c-doctor-cap); }
 .nfg-room .year.lit rect.on { fill: #3f57cf; }
 .nfg-room .year.lit text { fill: var(--brand); }
-.nfg-room .arms { fill: none; stroke: #8fa1f4; stroke-width: 11; stroke-linecap: round; }
-.nfg-room .hands { fill: #86d3d9; stroke: #1f9298; stroke-width: 1.5; }
-.nfg-room .baby { fill: #fff; stroke: #8b9ac2; stroke-width: 1.6; }
-.nfg-room .far { fill: #d5ddee; stroke: #97a5c9; stroke-width: 1.4; }
-.nfg-room .half { fill: #c3cdfb; transition: fill 0.4s; }
+.nfg-room .arms { fill: none; stroke: var(--c-doctor-cap); stroke-width: 11; stroke-linecap: round; }
+.nfg-room .hands { fill: var(--c-nurse-cap); stroke: var(--c-nurse); stroke-width: 1.5; }
+.nfg-room .baby { fill: #fff; stroke: var(--c-pen); stroke-width: 1.6; }
+.nfg-room .far { fill: var(--c-rule); stroke: #97a5c9; stroke-width: 1.4; }
+.nfg-room .half { fill: var(--c-doctor-pale); transition: fill 0.4s; }
 .nfg-room .hands-of { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-linecap: round; }
 .nfg-room .clock .screen { transition: fill 0.4s; }
-.nfg-room .clock.lit .half { fill: #8fa1f4; }
-.nfg-room .clock.lit[data-is='time'] .screen { fill: #c3cdfb; }
+.nfg-room .clock.lit .half { fill: var(--c-doctor-cap); }
+.nfg-room .clock.lit[data-is='time'] .screen { fill: var(--c-doctor-pale); }
 .nfg-room__set { opacity: 0; pointer-events: none; transition: opacity 0.6s; }
 .nfg-room__set.on { opacity: 1; pointer-events: auto; transition-delay: 0.6s; }
 .nfg-room__set > g { transition: opacity 0.25s; }
-.nfg-who { --cap: #8fa1f4; --body: #8296f0; --line: #5f76e6; transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--from) * 50ms), opacity 0.6s calc(var(--from) * 50ms); }
-.nfg-who.nurse { --cap: #86d3d9; --body: #74bcc6; --line: #1f9298; }
-.nfg-who.other { --cap: #c3cfe8; --body: #b9c8e4; --line: #8b9ac2; }
-.nfg-who.grey { --cap: #d5ddee; --body: #ccd6ea; --line: #97a5c9; }
+.nfg-who { --cap: var(--c-doctor-cap); --body: var(--c-doctor-body); --line: var(--c-doctor); transition: transform 1.7s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--from) * 50ms), opacity 0.6s calc(var(--from) * 50ms); }
+.nfg-who.nurse { --cap: var(--c-nurse-cap); --body: var(--c-nurse-body); --line: var(--c-nurse); }
+.nfg-who.other { --cap: var(--c-pen-pale); --body: var(--c-pen-soft); --line: var(--c-pen); }
+.nfg-who.grey { --cap: var(--c-rule); --body: #ccd6ea; --line: #97a5c9; }
 .nfg-who.gone { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .nfg-who.comes { transition: opacity 0.5s calc(0.25s + var(--k) * 45ms); } .nfg-who.comes > g { animation: nfg-comes 0.9s calc(0.25s + var(--k) * 45ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 @keyframes nfg-comes { from { transform: translateX(calc(var(--side) * 26px)); } }
@@ -381,63 +389,63 @@
 .nfg-who > g { transition: opacity 0.6s 0.4s, filter 0.7s; } .nfg-who.dim > g { filter: blur(0.8px); }
 .nfg-who .body { fill: var(--body); stroke: var(--line); stroke-width: 1.4; }
 .nfg-who .cap { fill: var(--cap); stroke: var(--line); stroke-width: 1.4; stroke-linejoin: round; }
-.nfg-who .face { fill: #f8faff; stroke: var(--line); stroke-width: 1.4; } .nfg-who .tie { stroke-width: 1.1; } .nfg-who .shade { fill: var(--line); opacity: 0.2; } .nfg-who .shade.more { opacity: 0.28; } .nfg-who .ground { fill: #2a3a72; opacity: 0.1; }
-.nfg-who .hand { fill: #f8faff; stroke: var(--line); stroke-width: 1.3; }
+.nfg-who .face { fill: var(--c-colleague-skin); stroke: var(--line); stroke-width: 1.4; } .nfg-who .tie { stroke-width: 1.1; } .nfg-who .shade { fill: var(--line); opacity: 0.2; } .nfg-who .shade.more { opacity: 0.28; } .nfg-who .ground { fill: var(--c-screen-light); opacity: 0.1; }
+.nfg-who .hand { fill: var(--c-colleague-skin); stroke: var(--line); stroke-width: 1.3; }
 .nfg-who .shine { fill: #fff; opacity: 0.32; transition: transform 0.6s; }
 .nfg-who :is(.body, .cap, .face) { transition: fill 0.7s 0.2s, stroke 0.7s 0.2s, transform 0.6s, d 0.6s; }
 /* Watching with the parents (watched.jsx): quiet. */
 .nfg-watched .nfg-who :is(.nfg-who__hops, .nfg-who__walks, .hand) { animation: none !important; } .nfg-watched .nfg-who { transition-duration: 2.4s; }
-.nfg .watched .nfg-film { --film: 1; } .nfg-watched .window rect { fill: #e6eefc; } .nfg-watched .window path { fill: none; stroke: #fff; stroke-width: 7; }
-.nfg-has .baby { fill: #fff; stroke: #8b9ac2; stroke-width: 1.5; }
+.nfg .watched .nfg-film { --film: 1; } .nfg-watched .window rect { fill: var(--c-wash); } .nfg-watched .window path { fill: none; stroke: #fff; stroke-width: 7; }
+.nfg-has .baby { fill: #fff; stroke: var(--c-pen); stroke-width: 1.5; }
 
 /* The family (family.jsx). */
-.nfg-room .small { font-size: 14px; } .nfg-has .tick { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-has .road { fill: none; stroke: #c3cfe8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 10; }
+.nfg-room .small { font-size: calc(14px * var(--letters)); } .nfg-has .tick { fill: #fff; stroke: var(--c-pen); stroke-width: 1.8; } .nfg-has .road { fill: none; stroke: var(--c-pen-pale); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 10; }
 .nfg-has .edge { opacity: 0; transform: translateX(-34px); transition: opacity 0.4s, transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .edge.on { opacity: 1; transform: none; }
 .far-off text { transition: fill 0.4s; } .far-off.lit text { fill: var(--brand); }
 
 /* Half an hour (halfhour.jsx). */
 .nfg-has .passes { transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .passes rect { fill: #d3dbfb; }
 .nfg-has .piece.later { opacity: 0.3; } .nfg-has .piece { transition: fill 0.4s, opacity 0.6s 0.8s; }
-.nfg-has .ending { fill: #8fd3d8; opacity: 0.25; transition: opacity 0.6s; } .nfg-has .ending.on { opacity: 1; }
-.nfg-has .rule { fill: none; stroke: #aebbdb; stroke-width: 6; stroke-linecap: round; transition: stroke 0.4s; } .nfg-has.lit .rule { stroke: var(--doctor); }
+.nfg-has .ending { fill: var(--c-nurse-cap); opacity: 0.25; transition: opacity 0.6s; } .nfg-has .ending.on { opacity: 1; }
+.nfg-has .rule { fill: none; stroke: var(--c-pen-light); stroke-width: 6; stroke-linecap: round; transition: stroke 0.4s; } .nfg-has.lit .rule { stroke: var(--doctor); }
 
 /* The first look (first.jsx). */
-.nfg-has .press { fill: #aebbdb; transition: fill 0.4s; } .nfg-has.lit .press { fill: var(--doctor); }
-.nfg-has .ends { fill: #c3cfe8; transition: opacity 0.6s; } .nfg-has .ends.lit { opacity: 0.12; }
-.nfg-has .piece { fill: #8fa1f4; transition: fill 0.4s; } .nfg-has .piece.lit { fill: #3f57cf; }
+.nfg-has .press { fill: var(--c-pen-light); transition: fill 0.4s; } .nfg-has.lit .press { fill: var(--doctor); }
+.nfg-has .ends { fill: var(--c-pen-pale); transition: opacity 0.6s; } .nfg-has .ends.lit { opacity: 0.12; }
+.nfg-has .piece { fill: var(--c-doctor-cap); transition: fill 0.4s; } .nfg-has .piece.lit { fill: #3f57cf; }
 
 /* How long it is kept (keeps.jsx). */
 .nfg-room .where { font: 400 13px var(--text); fill: var(--soft); }
 .nfg-room .kept { opacity: 0; transition: opacity 0.7s 0.5s; } .nfg-room .kept.on { opacity: 1; }
-.nfg-room .kept .long { transition: transform 1.8s 0.4s cubic-bezier(0.5, 0, 0.15, 1); } .nfg-room .kept .long rect { fill: #8fa1f4; transition: fill 0.4s; } .nfg-room .kept.lit .long rect { fill: #3f57cf; }
-.nfg-room .kept .unknown { fill: none; stroke: #aebbdb; stroke-width: 1.8; stroke-dasharray: 5 6; } .nfg-room .kept.lit .unknown { stroke: var(--doctor); }
-.nfg-room .piece { fill: none; stroke: #e4eaf6; stroke-width: 1.4; } .nfg-room .there { transition: opacity 0.5s; } .nfg-room .moves { transition: transform 1.6s cubic-bezier(0.45, 0, 0.2, 1); } .nfg-room > .floor { transition: opacity 0.6s; }
-.nfg-room .kept .more { fill: #c9d2fb; opacity: 0; transition: opacity 0.5s; } .nfg-room .kept .more.on { opacity: 1; }
-.nfg-room .axis { fill: none; stroke: #c3cfe8; stroke-width: 1.8; }
-.nfg-has .day { fill: #dfe6f4; } .nfg-has .day.it { fill: var(--doctor); }
+.nfg-room .kept .long { transition: transform 1.8s 0.4s cubic-bezier(0.5, 0, 0.15, 1); } .nfg-room .kept .long rect { fill: var(--c-doctor-cap); transition: fill 0.4s; } .nfg-room .kept.lit .long rect { fill: #3f57cf; }
+.nfg-room .kept .unknown { fill: none; stroke: var(--c-pen-light); stroke-width: 1.8; stroke-dasharray: 5 6; } .nfg-room .kept.lit .unknown { stroke: var(--doctor); }
+.nfg-room .piece { fill: none; stroke: var(--c-wash); stroke-width: 1.4; } .nfg-room .there { transition: opacity 0.5s; } .nfg-room .moves { transition: transform 1.6s cubic-bezier(0.45, 0, 0.2, 1); } .nfg-room > .floor { transition: opacity 0.6s; }
+.nfg-room .kept .more { fill: var(--c-doctor-pale); opacity: 0; transition: opacity 0.5s; } .nfg-room .kept .more.on { opacity: 1; }
+.nfg-room .axis { fill: none; stroke: var(--c-pen-pale); stroke-width: 1.8; }
+.nfg-has .day { fill: var(--c-none); } .nfg-has .day.it { fill: var(--doctor); }
 
 /* What they have, on the stage of a walk (props.jsx). */
 .nfg-has .lock { fill: none; stroke: var(--brand); stroke-width: 3.4; } .nfg-has .locked { fill: var(--brand); }
-.nfg-has .sees { fill: #8fa1f4; opacity: 0; transition: opacity 0.6s; } .nfg-has .sees.on { opacity: 0.28; }
+.nfg-has .sees { fill: var(--c-doctor-cap); opacity: 0; transition: opacity 0.6s; } .nfg-has .sees.on { opacity: 0.28; }
 .nfg-has .sound { fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; opacity: 0; transition: opacity 0.5s; } .nfg-has .sound.on { opacity: 1; }
-.nfg-has .tape { fill: #e3e9f6; } .nfg-has .taped { transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .taped rect { fill: #8fa1f4; }
+.nfg-has .tape { fill: var(--c-wash); } .nfg-has .taped { transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1); } .nfg-has .taped rect { fill: var(--c-doctor-cap); }
 .nfg-has .mark { opacity: 0; transition: opacity 0.5s 0.8s; } .nfg-has .mark.on { opacity: 1; } .nfg-has .mark circle { fill: #fff; stroke: var(--doctor); stroke-width: 2.6; transition: fill 0.4s; } .nfg-has .mark.lit circle { fill: var(--brand); } .nfg-has .mark text { font: 500 13.5px var(--text); fill: var(--soft); } .nfg-has .mark.lit text { fill: var(--brand); }
-.nfg-who.partner { --cap: #6f7fae; --body: #e6ecf9; --line: #66749f; }
-.nfg-who.chair { --cap: #a9b5d8; --body: #93a0c8; --line: #6c7aa8; }
-.nfg-has .leg { fill: none; stroke: #8b9ac2; stroke-width: 4.5; stroke-linecap: round; }
-.nfg-has .box { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.8; transition: fill 0.4s; } .nfg-has .lens { fill: #5d698a; } .nfg-has .light { fill: #1f9298; }
+.nfg-who.partner { --cap: #6f7fae; --body: var(--c-wash); --line: #66749f; }
+.nfg-who.chair { --cap: var(--c-senior-cap); --body: var(--c-senior-body); --line: var(--c-senior); }
+.nfg-has .leg { fill: none; stroke: var(--c-pen); stroke-width: 4.5; stroke-linecap: round; }
+.nfg-has .box { fill: var(--c-rule); stroke: var(--c-pen); stroke-width: 1.8; transition: fill 0.4s; } .nfg-has .lens { fill: var(--c-pen-dark); } .nfg-has .light { fill: var(--c-nurse); }
 .nfg-has.lit .box { fill: #b3c1f8; }
-.nfg-has .cap-on { opacity: 0; transform: translate(-26px, 14px); transition: transform 0.7s 1.1s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.4s 1.1s; } .nfg-has .cap-on.on { opacity: 1; transform: none; } .nfg-has .cap-on rect { fill: #86d3d9; stroke: #1f9298; stroke-width: 1.8; }
-.nfg-has .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; transition: fill 0.4s; } .nfg-has.lit .paper { fill: #dbe3ff; } .nfg-has .lines { fill: none; stroke: #b9c8e4; stroke-width: 5; stroke-linecap: round; } .nfg-has .ink { fill: none; stroke: var(--doctor); stroke-width: 3.4; stroke-linecap: round; }
+.nfg-has .cap-on { opacity: 0; transform: translate(-26px, 14px); transition: transform 0.7s 1.1s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.4s 1.1s; } .nfg-has .cap-on.on { opacity: 1; transform: none; } .nfg-has .cap-on rect { fill: var(--c-nurse-cap); stroke: var(--c-nurse); stroke-width: 1.8; }
+.nfg-has .paper { fill: #fff; stroke: var(--c-pen); stroke-width: 1.8; transition: fill 0.4s; } .nfg-has.lit .paper { fill: var(--c-doctor-wash); } .nfg-has .lines { fill: none; stroke: var(--c-pen-soft); stroke-width: 5; stroke-linecap: round; } .nfg-has .ink { fill: none; stroke: var(--doctor); stroke-width: 3.4; stroke-linecap: round; }
 .nfg-says-it { opacity: 0; transition: opacity 0.35s; pointer-events: none; } .nfg-says-it.on { opacity: 1; }
-.nfg-says-it .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-says-it .ink { fill: none; stroke: var(--brand); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; } .nfg-says-it .yes { stroke: #1f9298; } .nfg-says-it .dot { fill: var(--brand); stroke: none; }
-.nfg-asked-mark circle { fill: #fff; stroke: #c3cfe8; stroke-width: 1.8; transition: fill 0.5s, stroke 0.5s; } .nfg-asked-mark path { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.nfg-asked-mark.yes circle { fill: #1f9298; stroke: #1f9298; } .nfg-asked-mark.yes path { stroke: #fff; } .nfg-asked-mark:is(.ask, .no) circle { stroke: var(--doctor); }
+.nfg-says-it .paper { fill: #fff; stroke: var(--c-pen); stroke-width: 1.8; } .nfg-says-it .ink { fill: none; stroke: var(--brand); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; } .nfg-says-it .yes { stroke: var(--c-nurse); } .nfg-says-it .dot { fill: var(--brand); stroke: none; }
+.nfg-asked-mark circle { fill: #fff; stroke: var(--c-pen-pale); stroke-width: 1.8; transition: fill 0.5s, stroke 0.5s; } .nfg-asked-mark path { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.nfg-asked-mark.yes circle { fill: var(--c-nurse); stroke: var(--c-nurse); } .nfg-asked-mark.yes path { stroke: #fff; } .nfg-asked-mark:is(.ask, .no) circle { stroke: var(--doctor); }
 .nfg-rec { opacity: 0; transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1), opacity 0.3s; pointer-events: none; } .nfg-rec.on { opacity: 1; }
 .nfg-rec rect { fill: #fff; stroke: var(--doctor); stroke-width: 2.6; } .nfg-rec path { fill: var(--doctor); }
-.nfg-rec.gone rect { stroke: #8b9ac2; stroke-dasharray: 5 5; } .nfg-rec.gone path { fill: #aebbdb; }
+.nfg-rec.gone rect { stroke: var(--c-pen); stroke-dasharray: 5 5; } .nfg-rec.gone path { fill: var(--c-pen-light); }
 @container (max-width: 640px) {
-  :is(.nfg-how-long, .nfg-asked-thrice, .nfg-first-look) .nfg-room .title { font-size: 25px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: 21px; }
+  :is(.nfg-how-long, .nfg-asked-thrice, .nfg-first-look) .nfg-room .title { font-size: calc(25px * var(--letters)); } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-room .many { font-size: calc(21px * var(--letters)); }
   .nfg-how-long .kept .where { display: none; } .nfg-how-long .kept .many { translate: 0 8px; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -454,7 +462,7 @@
 /* On paper nothing goes by: every stop has the picture beside it, as it is at that stop (Walk.jsx, `paper`). */
 @media print {
   .nfg-walk { display: block; } .nfg-walk__picture { display: none; } .nfg-says { text-decoration: none; }
-  .nfg-walk__stop { min-height: 0; padding-bottom: 26px; break-inside: avoid; display: flow-root; } .nfg-walk__stop h3 { font-size: 18px; margin-bottom: 8px; } .nfg-walk__stop p { font-size: 14.5px; line-height: 1.55; } .nfg-walk__stop p + p { margin-top: 9px; }
+  .nfg-walk__stop { min-height: 0; padding-bottom: 26px; break-inside: avoid; display: flow-root; } .nfg-walk__stop h3 { font-size: calc(18px * var(--letters)); margin-bottom: 8px; } .nfg-walk__stop p { font-size: calc(14.5px * var(--letters)); line-height: 1.55; } .nfg-walk__stop p + p { margin-top: 9px; }
   .nfg-walk__still { float: right; width: 47%; } .nfg-walk__still ~ * { margin-right: calc(47% + 28px); } .nfg-walk__still svg { display: block; width: 100%; height: auto; } .nfg-walk__still * { transition: none !important; animation: none !important; }
 }
 /* The same in a window too low for both (Walk.jsx, `LOW`): somebody who has the page at 200%, or a phone on its side. */
@@ -467,82 +475,82 @@
 /* What people said afterwards, a head for every time somebody came (forms.jsx). */
 .nfg-one { --cap: #b4c0ea; --line: #7f8ec9; transition: transform 1.8s cubic-bezier(0.45, 0, 0.2, 1) calc(var(--n) * 30ms), opacity 0.6s; }
 .nfg-room .nfg-forms__many { font: 500 46px var(--display); letter-spacing: -0.02em; fill: var(--brand); }
-.nfg-one :is(circle, path) { fill: #fbfcff; stroke: var(--line); stroke-width: 1.2; transition: fill 0.8s, stroke 0.8s; }
+.nfg-one :is(circle, path) { fill: var(--c-wash-white); stroke: var(--line); stroke-width: 1.2; transition: fill 0.8s, stroke 0.8s; }
 .nfg-one path { fill: var(--cap); stroke-width: 3.2; stroke-linejoin: round; }
-.nfg-one.doctor { --cap: #8fa1f4; --line: #5f76e6; } .nfg-one.nurse { --cap: #86d3d9; --line: #1f9298; } .nfg-one.other { --cap: #dfe6f4; --line: #6c7aa8; }
-.nfg-one.none { --cap: #f0f3fa; --line: #c3cde2; } .nfg-one.unsure { --cap: #fff; --line: #3f57cf; }
+.nfg-one.doctor { --cap: var(--c-doctor-cap); --line: var(--c-doctor); } .nfg-one.nurse { --cap: var(--c-nurse-cap); --line: var(--c-nurse); } .nfg-one.other { --cap: var(--c-none); --line: var(--c-senior); }
+.nfg-one.none { --cap: var(--c-wash-light); --line: var(--c-pen-pale); } .nfg-one.unsure { --cap: #fff; --line: #3f57cf; }
 .nfg-one.dim { opacity: 0.28; }
 .nfg-forms__all { transition: opacity 0.8s; } .nfg-forms__all.gone { opacity: 0; pointer-events: none; }
-.nfg-code { fill: #5f76e6; } .nfg-code .screen { transition: fill 0.4s; } .nfg-code.lit .screen { fill: #c3cdfb; }
+.nfg-code { fill: var(--c-doctor); } .nfg-code .screen { transition: fill 0.4s; } .nfg-code.lit .screen { fill: var(--c-doctor-pale); }
 .nfg-fills .phone { fill: #fff; stroke: #5f6fb0; stroke-width: 1.8; }
 @media screen and (prefers-reduced-motion: no-preference) { .nfg-fills.lit { animation: nfg-hops 0.75s calc(var(--n) * 160ms) cubic-bezier(0.3, 0, 0.4, 1); } }
 @media (prefers-reduced-motion: reduce) { .nfg-one, .nfg-one *, .nfg-forms__all { transition: none; } }
 
 /* Half an hour as one long picture (along.jsx): it goes by while one scrolls down. */
 .nfg-along { --piece: min(630px, 88cqw); position: relative; }
-.nfg-along__frame { position: sticky; top: 46px; overflow: clip; border-radius: 16px; background: #fff; }
+.nfg-along__frame { position: sticky; top: 46px; overflow: clip; border-radius: calc(16px * var(--corners)); background: var(--c-card); }
 .nfg-along__frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0) 22px calc(100% - 22px), #fff); }
-.nfg-along__strip { position: relative; display: flex; width: max-content; will-change: transform; padding-bottom: 40px; background: linear-gradient(transparent calc(100% - 142px), #eef3fc 0 calc(100% - 40px), transparent 0); }
+.nfg-along__strip { position: relative; display: flex; width: max-content; will-change: transform; padding-bottom: 40px; background: linear-gradient(transparent calc(100% - 142px), var(--c-wash-light) 0 calc(100% - 40px), transparent 0); }
 .nfg-along__piece { box-sizing: border-box; width: var(--piece); display: flex; flex-direction: column; padding-top: 26px; }
 .nfg-along__piece > :not(svg) { margin-inline: 40px; }
-.nfg-along__piece.out { background: linear-gradient(#f1f5fd, #e7edf9); }
-.nfg-along__piece h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; font: 500 21px/1.25 var(--display); color: var(--brand); margin-bottom: 5px; } .nfg-along__piece h3 a { font: 400 14px var(--text); }
-.nfg-along__piece p { font-size: 16px; line-height: 1.6; color: var(--ink); } .nfg-along__piece p + p { margin-top: 8px; }
+.nfg-along__piece.out { background: linear-gradient(var(--c-doctor-skin), var(--c-wash)); }
+.nfg-along__piece h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; font: 500 calc(21px * var(--letters))/1.25 var(--display); color: var(--brand); margin-bottom: 5px; } .nfg-along__piece h3 a { font: 400 14px var(--text); }
+.nfg-along__piece p { font-size: calc(16px * var(--letters)); line-height: 1.6; color: var(--ink); } .nfg-along__piece p + p { margin-top: 8px; }
 .nfg-along__piece svg { display: block; width: 100%; height: auto; margin-top: auto; overflow: visible; }
 .nfg-along__piece dl { display: grid; gap: 6px; margin-top: 8px; margin-bottom: 8px; }
-.nfg-along__piece dl > div { max-width: 86%; justify-self: start; padding: 6px 13px; border-radius: 14px 14px 14px 4px; background: #e6f4f5; font-size: 15.5px; line-height: 1.4; color: var(--ink); } .nfg-along__piece dl > .right { justify-self: end; border-radius: 14px 14px 4px 14px; background: #e6ebfd; }
-.nfg-along__piece dl > div > * { display: inline; margin: 0; } .nfg-along__piece dt { font-size: 14px; color: var(--soft); } .nfg-along__piece dt::after { content: ' '; white-space: pre; } .nfg-along__piece .again dt { display: none; }
-.nfg-along .tube { fill: none; stroke: #74bcc6; stroke-width: 13; } .nfg-along .ring { fill: none; stroke: var(--doctor); stroke-width: 3; }
-.nfg-along__time { position: absolute; bottom: 24px; left: var(--piece); right: var(--piece); height: 8px; border-radius: 4px; background: #dfe6f4; }
-.nfg-along__time i { position: absolute; inset: 0; border-radius: 4px; background: #8fa1f4; transform-origin: 0 0; transform: scaleX(var(--gone, 1)); }
-.nfg-along__time span { position: absolute; top: 9px; font-size: 13px; color: var(--soft); translate: -50% 0; white-space: nowrap; } .nfg-along__time span:first-of-type { translate: 0 0; } .nfg-along__time span:last-child { translate: -100% 0; }
+.nfg-along__piece dl > div { max-width: 86%; justify-self: start; padding: 6px 13px; border-radius: calc(14px * var(--corners)) calc(14px * var(--corners)) calc(14px * var(--corners)) 4px; background: #e6f4f5; font-size: calc(15.5px * var(--letters)); line-height: 1.4; color: var(--ink); } .nfg-along__piece dl > .right { justify-self: end; border-radius: calc(14px * var(--corners)) calc(14px * var(--corners)) 4px calc(14px * var(--corners)); background: var(--c-wash); }
+.nfg-along__piece dl > div > * { display: inline; margin: 0; } .nfg-along__piece dt { font-size: calc(14px * var(--letters)); color: var(--soft); } .nfg-along__piece dt::after { content: ' '; white-space: pre; } .nfg-along__piece .again dt { display: none; }
+.nfg-along .tube { fill: none; stroke: var(--c-nurse-body); stroke-width: 13; } .nfg-along .ring { fill: none; stroke: var(--doctor); stroke-width: 3; }
+.nfg-along__time { position: absolute; bottom: 24px; left: var(--piece); right: var(--piece); height: 8px; border-radius: 4px; background: var(--c-none); }
+.nfg-along__time i { position: absolute; inset: 0; border-radius: 4px; background: var(--c-doctor-cap); transform-origin: 0 0; transform: scaleX(var(--gone, 1)); }
+.nfg-along__time span { position: absolute; top: 9px; font-size: calc(13px * var(--letters)); color: var(--soft); translate: -50% 0; white-space: nowrap; } .nfg-along__time span:first-of-type { translate: 0 0; } .nfg-along__time span:last-child { translate: -100% 0; }
 @media print { .nfg-along { height: auto !important; } .nfg-along__frame { position: static; overflow: visible; } .nfg-along__strip { transform: none !important; } }
 @media print, (prefers-reduced-motion: reduce) {
   .nfg-along__frame { position: static; } .nfg-along__frame::after { display: none; } .nfg-along__frame { background: none; } .nfg-along__strip { display: grid; gap: 12px; width: auto; padding: 0; background: none; } .nfg-along__time { display: none; }
-  .nfg-along__piece { width: 100%; max-width: 640px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #fff; }
-  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(#eef3fc, #eef3fc) 0 100% / 100% 47% no-repeat; } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
+  .nfg-along__piece { width: 100%; max-width: 640px; border-radius: calc(16px * var(--corners)); overflow: hidden; break-inside: avoid; background: var(--c-card); }
+  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(var(--c-wash-light), var(--c-wash-light)) 0 100% / 100% 47% no-repeat; } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
 }
 /* (On a phone a piece with its words is higher than what one sees of the page: there too one under the other.) */
 @container (max-width: 640px) {
   .nfg-along__frame { position: static; } .nfg-along__frame::after { display: none; } .nfg-along__frame { background: none; } .nfg-along__strip { display: grid; gap: 12px; width: auto; padding: 0; background: none; } .nfg-along__time { display: none; }
-  .nfg-along__piece { width: 100%; max-width: 640px; border-radius: 16px; overflow: hidden; break-inside: avoid; background: #fff; }
-  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(#eef3fc, #eef3fc) 0 100% / 100% 47% no-repeat; } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
+  .nfg-along__piece { width: 100%; max-width: 640px; border-radius: calc(16px * var(--corners)); overflow: hidden; break-inside: avoid; background: var(--c-card); }
+  .nfg-along__piece svg { margin-top: 5cqw; background: linear-gradient(var(--c-wash-light), var(--c-wash-light)) 0 100% / 100% 47% no-repeat; } .nfg-along__piece svg.tall { margin-top: min(19cqw, 122px); }
 }
 
 /* What it was, and what became of it (worries.jsx). */
 .nfg-pairs { display: grid; gap: 60px; }
 .nfg-pairs section { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); gap: 16px 22px; align-items: start; max-width: 860px; break-inside: avoid; }
-.nfg-pairs h3 { grid-column: 1 / -1; font: 500 19px/1.25 var(--display); color: var(--brand); }
-.nfg-pairs .nfg-room { display: block; width: 100%; height: auto; border-radius: 14px; background: #fff; }
-.nfg-pairs p { margin-top: 16px; font-size: 16.5px; line-height: 1.6; color: var(--ink); }
+.nfg-pairs h3 { grid-column: 1 / -1; font: 500 calc(19px * var(--letters))/1.25 var(--display); color: var(--brand); }
+.nfg-pairs .nfg-room { display: block; width: 100%; height: auto; border-radius: calc(14px * var(--corners)); background: var(--c-card); }
+.nfg-pairs p { margin-top: 16px; font-size: calc(16.5px * var(--letters)); line-height: 1.6; color: var(--ink); }
 .nfg-pairs .to { width: 26px; margin-top: 74px; fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .nfg-pairs .own { display: block; max-width: 640px; }
 /* What they ask, and what to have ready (toknow.jsx). */
 .nfg-questions { display: grid; } .nfg-questions > div { display: grid; grid-template-columns: minmax(0, 0.68fr) minmax(0, 1fr); gap: 10px 36px; align-items: center; padding: 28px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); break-inside: avoid; }
 .nfg-questions > div:first-of-type { padding-top: 0; border-top: 0; } .nfg-questions > div:last-child { padding-bottom: 0; }
 .nfg-questions dt { display: flex; align-items: center; gap: 10px; } .nfg-questions dt svg { flex: none; width: 46px; height: 46px; }
-.nfg-questions dt span { padding: 8px 14px; border-radius: 14px 14px 14px 4px; background: #eaeffa; font: 500 16.5px/1.3 var(--display); color: var(--brand); }
-.nfg-questions dd { margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink); } .nfg-questions p + p { margin-top: 12px; }
+.nfg-questions dt span { padding: 8px 14px; border-radius: calc(14px * var(--corners)) calc(14px * var(--corners)) calc(14px * var(--corners)) 4px; background: var(--c-wash-light); font: 500 calc(16.5px * var(--letters))/1.3 var(--display); color: var(--brand); }
+.nfg-questions dd { margin: 0; font-size: calc(16px * var(--letters)); line-height: 1.65; color: var(--ink); } .nfg-questions p + p { margin-top: 12px; }
 @container (max-width: 640px) { .nfg-questions > div { grid-template-columns: minmax(0, 1fr); } .nfg-pairs section { grid-template-columns: minmax(0, 1fr); } .nfg-pairs .to { margin: 2px auto; rotate: 90deg; } }
 
 /* The road of a recording (road.jsx): one line under five places. */
 .nfg-road-of { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 18px; position: relative; }
 .nfg-road-of li { position: relative; padding: 0; } .nfg-road-of li::before { content: none; }
 .nfg-road-of svg { display: block; width: 100%; max-width: 176px; height: auto; }
-.nfg-road-of p::before { content: ''; position: absolute; left: 0; right: -18px; top: -13px; height: 3px; border-radius: 2px; background: #c3cfe8; }
-.nfg-road-of p { position: relative; margin-top: 22px; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
-.nfg-road-of .box { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.8; stroke-linejoin: round; } .nfg-road-of .dark { fill: #5d698a; } .nfg-road-of .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; }
-.nfg-road-of .line { fill: none; stroke: #8b9ac2; stroke-width: 4; stroke-linecap: round; } .nfg-road-of .lines { fill: none; stroke: #8fa1f4; stroke-width: 5; stroke-linecap: round; }
+.nfg-road-of p::before { content: ''; position: absolute; left: 0; right: -18px; top: -13px; height: 3px; border-radius: 2px; background: var(--c-pen-pale); }
+.nfg-road-of p { position: relative; margin-top: 22px; font-size: calc(15.5px * var(--letters)); line-height: 1.45; color: var(--ink); }
+.nfg-road-of .box { fill: var(--c-rule); stroke: var(--c-pen); stroke-width: 1.8; stroke-linejoin: round; } .nfg-road-of .dark { fill: var(--c-pen-dark); } .nfg-road-of .paper { fill: #fff; stroke: var(--c-pen); stroke-width: 1.8; }
+.nfg-road-of .line { fill: none; stroke: var(--c-pen); stroke-width: 4; stroke-linecap: round; } .nfg-road-of .lines { fill: none; stroke: var(--c-doctor-cap); stroke-width: 5; stroke-linecap: round; }
 .nfg-road-of .net { fill: none; stroke: var(--doctor); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 9; } .nfg-road-of .crossed { fill: none; stroke: var(--brand); stroke-width: 3.6; stroke-linecap: round; }
 .nfg-road-of .lock { fill: var(--brand); } .nfg-road-of .shackle { fill: none; stroke: var(--brand); stroke-width: 3; }
-.nfg-road-of .rec { fill: none; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-road-of .rec.gone { stroke-dasharray: 5 5; stroke-linecap: round; }
+.nfg-road-of .rec { fill: none; stroke: var(--c-pen); stroke-width: 1.8; } .nfg-road-of .rec.gone { stroke-dasharray: 5 5; stroke-linecap: round; }
 .nfg-road-of li:last-child p::before { right: 45%; }
 @container (max-width: 690px) { .nfg-road-of { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-road-of li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; } .nfg-road-of p { margin-top: 0; } .nfg-road-of p::before { display: none; } }
 
 /* The first look (first.jsx): the recording large, and the three who watch it. */
 .nfg-first-look .floor { opacity: 0; } 
 .nfg-piece { transition: transform 1.5s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.7s; }
-.nfg-piece .frame { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 2; vector-effect: non-scaling-stroke; transition: fill 0.5s, stroke 0.5s; } .nfg-piece.lit .frame { fill: #d3dbfb; stroke: var(--doctor); }
+.nfg-piece .frame { fill: var(--c-wash); stroke: var(--c-pen); stroke-width: 2; vector-effect: non-scaling-stroke; transition: fill 0.5s, stroke 0.5s; } .nfg-piece.lit .frame { fill: #d3dbfb; stroke: var(--doctor); }
 .nfg-piece .frame.no { fill: #fff; stroke-dasharray: 7 7; }
 .nfg-piece .on-it { transition: opacity 0.6s; } .nfg-piece .on-it.off { opacity: 0; }
 .nfg-peek { opacity: 0; transform: translateX(21px); transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s; pointer-events: none; } .nfg-peek.on { opacity: 1; transform: translateX(21px); pointer-events: auto; } .nfg-peek.on.lit { transform: translateX(-8px); }
@@ -551,22 +559,22 @@
 
 /* On the day (onday.jsx): one looks through the camera. */
 .nfg-on-the-day .nfg-room > .floor { opacity: 0; } 
-.nfg-sees rect { transition: x 1.3s cubic-bezier(0.45, 0, 0.2, 1), y 1.3s cubic-bezier(0.45, 0, 0.2, 1), width 1.3s cubic-bezier(0.45, 0, 0.2, 1), height 1.3s cubic-bezier(0.45, 0, 0.2, 1), fill 0.4s; } .nfg-sees .glass { fill: #f6f9ff; }
-.nfg-view { opacity: 0; transition: opacity 0.5s; pointer-events: none; } .nfg-view.on { opacity: 1; transition: opacity 0.6s 0.4s; pointer-events: auto; } .nfg-view.on.late { opacity: 0.14; } .nfg-view .ground { fill: #e3ebfa; }
+.nfg-sees rect { transition: x 1.3s cubic-bezier(0.45, 0, 0.2, 1), y 1.3s cubic-bezier(0.45, 0, 0.2, 1), width 1.3s cubic-bezier(0.45, 0, 0.2, 1), height 1.3s cubic-bezier(0.45, 0, 0.2, 1), fill 0.4s; } .nfg-sees .glass { fill: var(--c-colleague-skin); }
+.nfg-view { opacity: 0; transition: opacity 0.5s; pointer-events: none; } .nfg-view.on { opacity: 1; transition: opacity 0.6s 0.4s; pointer-events: auto; } .nfg-view.on.late { opacity: 0.14; } .nfg-view .ground { fill: var(--c-wash); }
 .nfg-front { transform: translateX(-460px); transition: transform 1.5s cubic-bezier(0.45, 0, 0.2, 1); } .nfg-front.on { transform: none; } .nfg-front.on.aside { transform: translateX(-460px); }
-.nfg-runs { opacity: 0; transition: opacity 0.4s; } .nfg-runs.on { opacity: 1; } .nfg-runs circle { fill: #1f9298; } .nfg-runs path { stroke: #8b9ac2; stroke-width: 6; stroke-linecap: round; }
-.nfg-level rect { fill: #aebbdb; transition: fill 0.4s calc(var(--n) * 90ms); } .nfg-level.lit rect { fill: #1f9298; }
+.nfg-runs { opacity: 0; transition: opacity 0.4s; } .nfg-runs.on { opacity: 1; } .nfg-runs circle { fill: var(--c-nurse); } .nfg-runs path { stroke: var(--c-pen); stroke-width: 6; stroke-linecap: round; }
+.nfg-level rect { fill: var(--c-pen-light); transition: fill 0.4s calc(var(--n) * 90ms); } .nfg-level.lit rect { fill: var(--c-nurse); }
 @media (prefers-reduced-motion: reduce) { .nfg-sees rect, .nfg-view, .nfg-front, .nfg-runs, .nfg-level rect { transition: none; } }
 
 /* How far it gets from the bed (family.jsx): rings. */
 /* (Beside a text the rings go on under it, out of focus, and nothing else stands there: they are calm enough by themselves. The owner, 2026-12-28.) */
 .nfg-family-asked .floor { opacity: 0; }
-@container (max-width: 640px) { :is(.nfg-family-asked, .nfg-first-look, .nfg-on-the-day) .nfg-room { overflow: hidden; border-radius: 16px; } }
-.nfg-rings circle { fill: #f4f7fe; stroke: #c9d5ec; stroke-width: 1.6; } .nfg-rings circle:nth-of-type(2) { fill: #e9f0fd; } .nfg-rings circle:nth-of-type(3) { fill: #dae5fb; }
+@container (max-width: 640px) { :is(.nfg-family-asked, .nfg-first-look, .nfg-on-the-day) .nfg-room { overflow: hidden; border-radius: calc(16px * var(--corners)); } }
+.nfg-rings circle { fill: var(--c-senior-skin); stroke: #c9d5ec; stroke-width: 1.6; } .nfg-rings circle:nth-of-type(2) { fill: var(--c-wash-light); } .nfg-rings circle:nth-of-type(3) { fill: var(--c-wash-deep); }
 .nfg-rings text { font: 500 14px var(--text); fill: var(--soft); }
 /* (On a phone a drawing of 560 is some 330 wide: what is written in it has to be larger to be read.) */
-@container (max-width: 480px) { .nfg-walk .nfg-room .many, .nfg-walk .nfg-stage .nfg-you { font-size: 18px; } .nfg-walk .nfg-forms .many { font-size: 16.5px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-walk .nfg-room .many { font-size: 21px; } }
-@container (max-width: 640px) { .nfg-rings text, .nfg-family-asked .nfg-room .small { font-size: 18px; } .nfg-family-asked .nfg-room .title { font-size: 25px; } }
+@container (max-width: 480px) { .nfg-walk .nfg-room .many, .nfg-walk .nfg-stage .nfg-you { font-size: calc(18px * var(--letters)); } .nfg-walk .nfg-forms .many { font-size: calc(16.5px * var(--letters)); } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-walk .nfg-room .many { font-size: calc(21px * var(--letters)); } }
+@container (max-width: 640px) { .nfg-rings text, .nfg-family-asked .nfg-room .small { font-size: 18px; } .nfg-family-asked .nfg-room .title { font-size: calc(25px * var(--letters)); } }
 /* (Where the window is higher there is more white in it.) */
 @media (min-height: 800px) { .nfg-along__piece { padding-top: 34px; } .nfg-along__piece h3 { margin-bottom: 12px; } .nfg-along__piece dl { gap: 12px; margin-block: 16px 24px; } .nfg-along__piece dl > div { padding: 11px 18px 12px; } }
 /* Behind words in a picture it is out of focus (Soft.jsx). */
@@ -590,57 +598,57 @@
 
 /* What a recording doesn't have (gaps.jsx). */
 .nfg :is(.nfg-missed-of, .nfg-sound-of) { list-style: none; margin: 0; padding: 0; display: grid; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li { padding: 0; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li::before { content: none; }
-:is(.nfg-missed-of, .nfg-sound-of) h3 { font: 500 18px/1.25 var(--display); color: var(--brand); } :is(.nfg-missed-of, .nfg-sound-of) p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink); }
-.nfg-missed-of { gap: 38px; } .nfg-missed-of li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 0 34px; align-items: start; break-inside: avoid; } .nfg-missed-of li > svg { width: 100%; height: auto; }
-.nfg-missed-of .frame { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-missed-of .none .frame { fill: none; stroke: #aebbdb; stroke-dasharray: 5 6; stroke-linecap: round; }
+:is(.nfg-missed-of, .nfg-sound-of) h3 { font: 500 calc(18px * var(--letters))/1.25 var(--display); color: var(--brand); } :is(.nfg-missed-of, .nfg-sound-of) p { margin-top: 8px; font-size: calc(16px * var(--letters)); line-height: 1.6; color: var(--ink); }
+.nfg-missed-of { gap: 38px; } .nfg-missed-of li { display: grid; grid-template-columns: minmax(0, min(47%, 330px)) minmax(0, 1fr); gap: 0 34px; align-items: start; break-inside: avoid; } .nfg-missed-of li > svg { width: 100%; height: auto; }
+.nfg-missed-of .frame { fill: var(--c-wash); stroke: var(--c-pen); stroke-width: 1.6; } .nfg-missed-of .none .frame { fill: none; stroke: var(--c-pen-light); stroke-dasharray: 5 6; stroke-linecap: round; }
 .nfg-sound-of { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } .nfg-sound-of li > svg { display: block; width: 100%; height: auto; } .nfg-sound-of li > svg:first-child { width: 78%; }
 .nfg-sound-of :is(h3, p) { padding-right: 24px; } .nfg-sound-of .line { margin: 16px 0 14px; }
-.nfg-sound-of .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; }
-.nfg-sound-of .noise { fill: #c3cfe8; } .nfg-sound-of .doctor { fill: #5f76e6; } .nfg-sound-of .nurse { fill: #1f9298; } .nfg-sound-of .noisy :is(.doctor, .nurse) { opacity: 0.28; }
+.nfg-sound-of .screen { fill: var(--c-wash); stroke: var(--c-pen); stroke-width: 1.8; }
+.nfg-sound-of .noise { fill: var(--c-pen-pale); } .nfg-sound-of .doctor { fill: var(--c-doctor); } .nfg-sound-of .nurse { fill: var(--c-nurse); } .nfg-sound-of .noisy :is(.doctor, .nurse) { opacity: 0.28; }
 @container (max-width: 480px) { .nfg-missed-of li { grid-template-columns: minmax(0, 1fr); gap: 12px; } .nfg-sound-of { grid-template-columns: minmax(0, 1fr); gap: 34px; } .nfg-sound-of li > svg:first-child { width: 160px; } }
 @media screen and (prefers-reduced-motion: no-preference) { .nfg-sound-of .line rect { transform: scaleY(0.12); transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--n) * 14ms); } .in .nfg-sound-of .line rect { transform: none; } .nfg-sound-of .clear .line rect { transition-delay: calc(700ms + var(--n) * 14ms); } .nfg-sound-of .noisy .line rect { transition-delay: calc(300ms + var(--n) * 14ms); } }
 
 /* What parents can see (cansee.jsx): two recordings, side by side. */
 .nfg-both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; } .nfg-both section { display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; break-inside: avoid; }
-.nfg-both svg { display: block; width: 100%; max-width: 270px; height: auto; } .nfg-both .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; }
-.nfg-both h3 { margin-top: 20px; font: 500 18px/1.3 var(--display); color: var(--brand); }
-.nfg-both dl { display: grid; gap: 14px; margin: 14px 0 0; align-content: start; } .nfg-both dt { font-size: 14px; color: var(--soft); } .nfg-both dd { margin: 3px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.nfg-both svg { display: block; width: 100%; max-width: 270px; height: auto; } .nfg-both .screen { fill: var(--c-wash); stroke: var(--c-pen); stroke-width: 1.6; }
+.nfg-both h3 { margin-top: 20px; font: 500 calc(18px * var(--letters))/1.3 var(--display); color: var(--brand); }
+.nfg-both dl { display: grid; gap: 14px; margin: 14px 0 0; align-content: start; } .nfg-both dt { font-size: calc(14px * var(--letters)); color: var(--soft); } .nfg-both dd { margin: 3px 0 0; font-size: calc(16px * var(--letters)); line-height: 1.55; color: var(--ink); }
 @container (max-width: 480px) { .nfg-both { display: block; } .nfg-both section { display: block; } .nfg-both section + section { margin-top: 40px; } }
 
 /* How to set the camera (settings.jsx). */
 .nfg .nfg-set-so { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 40px 28px; } .nfg .nfg-set-so li { padding: 0; break-inside: avoid; } .nfg .nfg-set-so li::before { content: none; }
-.nfg-set-so svg { display: block; width: 100%; max-width: 190px; height: auto; } .nfg-set-so p { margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.nfg-set-so svg { display: block; width: 100%; max-width: 190px; height: auto; } .nfg-set-so p { margin-top: 14px; font-size: calc(16px * var(--letters)); line-height: 1.55; color: var(--ink); }
 .nfg-set-so text { font: 500 12px var(--text); fill: var(--soft); }
-.nfg-set-so .glass { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .less { fill: #fff; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-set-so .edge { fill: none; stroke: #8b9ac2; stroke-width: 1.8; }
+.nfg-set-so .glass { fill: var(--c-wash); stroke: var(--c-pen); stroke-width: 1.6; } .nfg-set-so .less { fill: #fff; stroke: var(--c-pen); stroke-width: 1.6; } .nfg-set-so .edge { fill: none; stroke: var(--c-pen); stroke-width: 1.8; }
 .nfg-set-so .corners { fill: none; stroke: var(--doctor); stroke-width: 3; stroke-linecap: round; } .nfg-set-so .lock { fill: var(--brand); } .nfg-set-so .shackle { fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; }
 @container (min-width: 641px) and (max-width: 800px) { .nfg-helps .nfg-set-so { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* (four: two and two, and not three and one) */
 @container (max-width: 640px) { .nfg .nfg-set-so { grid-template-columns: minmax(0, 1fr); gap: 26px; } .nfg-set-so li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; } .nfg-set-so p { margin-top: 0; } .nfg-set-so text { font-size: 17.5px; } }
 
 /* A first session this week (thisweek.jsx): in focus is what has to be there. */
-.nfg-week { border-radius: 16px; background: #fff; overflow: clip; } .nfg-week > svg { display: block; width: 100%; height: auto; position: sticky; top: -6px; z-index: 1; background: #fff; } .nfg-week .ground { fill: #eef3fc; }
+.nfg-week { border-radius: calc(16px * var(--corners)); background: var(--c-card); overflow: clip; } .nfg-week > svg { display: block; width: 100%; height: auto; position: sticky; top: -6px; z-index: 1; background: var(--c-card); } .nfg-week .ground { fill: var(--c-wash-light); }
 .nfg-week > svg > g { transition: opacity 0.6s, filter 0.6s; } .nfg-week .far { opacity: 0.5; filter: blur(1.5px); }
-.nfg-week .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-week .paper { fill: #fff; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-week .half { fill: #cfd8fb; } .nfg-week .seal { fill: #8fa1f4; }
-.nfg-week .ink { fill: none; stroke: var(--doctor); stroke-width: 3.4; stroke-linecap: round; } .nfg-week .written { fill: none; stroke: #b9c8e4; stroke-width: 3; stroke-linecap: round; } .nfg-week .yes { fill: none; stroke: var(--nurse); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.nfg-week .screen { fill: var(--c-wash); stroke: var(--c-pen); stroke-width: 1.8; } .nfg-week .paper { fill: #fff; stroke: var(--c-pen); stroke-width: 1.8; } .nfg-week .half { fill: #cfd8fb; } .nfg-week .seal { fill: var(--c-doctor-cap); }
+.nfg-week .ink { fill: none; stroke: var(--doctor); stroke-width: 3.4; stroke-linecap: round; } .nfg-week .written { fill: none; stroke: var(--c-pen-soft); stroke-width: 3; stroke-linecap: round; } .nfg-week .yes { fill: none; stroke: var(--nurse); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .nfg-week table { width: 100%; border-collapse: collapse; } .nfg-week :is(th, td) { padding: 17px 20px; text-align: left; vertical-align: top; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-week thead th { font: 600 12px/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); } .nfg-week tbody th { width: 146px; font: 500 17px/1.25 var(--display); color: var(--brand); }
-.nfg-week td { width: 45%; font-size: 15.5px; line-height: 1.6; color: var(--ink); transition: background 0.4s; } .nfg-week td + td { width: auto; color: var(--soft); } .nfg-week td.on { background: rgba(95, 118, 230, 0.07); }
-@container (max-width: 640px) { .nfg-week :is(table, tbody, tr, th, td) { display: block; width: auto; } .nfg-week thead { display: none; } .nfg-week tr { padding: 18px 16px; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-week :is(tbody th, td, td + td) { width: auto; padding: 0; border: 0; } .nfg-week td { margin-top: 10px; } .nfg-week td::before { content: attr(data-head); display: block; font: 600 12px/1.6 var(--text); color: var(--teal); } }
+.nfg-week thead th { font: 600 calc(12px * var(--letters))/1.3 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); } .nfg-week tbody th { width: 146px; font: 500 calc(17px * var(--letters))/1.25 var(--display); color: var(--brand); }
+.nfg-week td { width: 45%; font-size: calc(15.5px * var(--letters)); line-height: 1.6; color: var(--ink); transition: background 0.4s; } .nfg-week td + td { width: auto; color: var(--soft); } .nfg-week td.on { background: rgba(95, 118, 230, 0.07); }
+@container (max-width: 640px) { .nfg-week :is(table, tbody, tr, th, td) { display: block; width: auto; } .nfg-week thead { display: none; } .nfg-week tr { padding: 18px 16px; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-week :is(tbody th, td, td + td) { width: auto; padding: 0; border: 0; } .nfg-week td { margin-top: 10px; } .nfg-week td::before { content: attr(data-head); display: block; font: 600 calc(12px * var(--letters))/1.6 var(--text); color: var(--teal); } }
 @media print { .nfg-week > svg { position: static; } }
 @media (prefers-reduced-motion: reduce) { .nfg-week > svg > g, .nfg-week td { transition: none; } }
 
 /* Who sees it first, unit by unit (sees.jsx). */
 .nfg .nfg-near-it li > .asked { grid-column: 1 / -1; max-width: none; margin-top: 0; padding: 14px 28px 20px; }
-.nfg .nfg-near-it { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; } .nfg .nfg-near-it li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 0 34px; align-items: center; padding: 0; border-radius: 16px; background: #fff; overflow: hidden; break-inside: avoid; } .nfg .nfg-near-it li::before { content: none; }
-.nfg-near-it svg { display: block; width: 100%; height: auto; align-self: end; } .nfg-near-it li > svg { -webkit-mask: linear-gradient(90deg, black 90%, transparent); mask: linear-gradient(90deg, black 90%, transparent); } .nfg-near-it .ground { fill: #eef3fc; } .nfg-near-it .screen { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.8; } .nfg-near-it .foot { fill: #cfdaf0; stroke: #8b9ac2; stroke-width: 1.6; stroke-linejoin: round; }
+.nfg .nfg-near-it { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; } .nfg .nfg-near-it li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 0 34px; align-items: center; padding: 0; border-radius: calc(16px * var(--corners)); background: var(--c-card); overflow: hidden; break-inside: avoid; } .nfg .nfg-near-it li::before { content: none; }
+.nfg-near-it svg { display: block; width: 100%; height: auto; align-self: end; } .nfg-near-it li > svg { -webkit-mask: linear-gradient(90deg, black 90%, transparent); mask: linear-gradient(90deg, black 90%, transparent); } .nfg-near-it .ground { fill: var(--c-wash-light); } .nfg-near-it .screen { fill: var(--c-wash); stroke: var(--c-pen); stroke-width: 1.8; } .nfg-near-it .foot { fill: var(--c-rule); stroke: var(--c-pen); stroke-width: 1.6; stroke-linejoin: round; }
 .nfg-near-it .after { opacity: 0.6; filter: blur(1.3px); }
-.nfg-near-it div { padding: 20px 24px 20px 0; } .nfg-near-it h3 { font: 500 18px/1.25 var(--display); color: var(--brand); } .nfg-near-it p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--ink); } .nfg-near-it p b { font-weight: 600; color: var(--brand); }
-.nfg-near-it .asked { font-size: 14px; color: var(--soft); } .nfg-near-it .asked span { font-weight: 600; } .nfg-near-it .asked span::after { content: ':'; }
+.nfg-near-it div { padding: 20px 24px 20px 0; } .nfg-near-it h3 { font: 500 calc(18px * var(--letters))/1.25 var(--display); color: var(--brand); } .nfg-near-it p { margin-top: 8px; font-size: calc(16px * var(--letters)); line-height: 1.5; color: var(--ink); } .nfg-near-it p b { font-weight: 600; color: var(--brand); }
+.nfg-near-it .asked { font-size: calc(14px * var(--letters)); color: var(--soft); } .nfg-near-it .asked span { font-weight: 600; } .nfg-near-it .asked span::after { content: ':'; }
 @container (max-width: 640px) { .nfg .nfg-near-it li { grid-template-columns: minmax(0, 1fr); } .nfg-near-it div { padding: 16px 18px 20px; } .nfg .nfg-near-it li > .asked { padding: 0 18px 20px; } }
 
 /* (On a phone the name and who can be recognised have a line of their own, with the five between them.) */
 @container (max-width: 640px) {
   .nfg-uses table, .nfg-uses :is(thead, tbody) { display: block; } .nfg-uses tr { display: grid; grid-template-columns: 27% repeat(5, minmax(0, 1fr)); align-items: end; } .nfg-uses tbody tr { align-items: center; border-top: 1px solid rgba(28, 28, 110, 0.1); }
-  .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: 12px; padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead .who { display: none; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
+  .nfg-uses tr > :is(td, th) { width: auto; border: 0; } .nfg-uses thead th { font-size: calc(12px * var(--letters)); padding-inline: 1px; overflow-wrap: anywhere; hyphens: auto; } .nfg-uses thead .who { display: none; } .nfg-uses tbody .who::before { content: 'Who can be recognised: '; }
   .nfg-uses .nfg-card tr { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 4px; } .nfg-uses .nfg-card thead td { display: none; } .nfg-uses .nfg-card tbody tr > :is(th, .who) { grid-column: 1 / -1; width: auto; max-width: none; padding: 14px 0 8px; } .nfg-uses .nfg-card tbody tr > td { padding: 0; } .nfg-uses .nfg-card tbody tr > .who { padding: 10px 0 16px; }
 }
 
@@ -653,7 +661,7 @@
 }
 /* A section beside the film at the owner's usual window is about 550 px (the story's session, 2026-12-29): no phone, so what belongs side by side stays there. */
 @container (min-width: 480px) and (max-width: 640px) {
-  .nfg-pairs { gap: 46px; } .nfg-pairs section { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 12px 10px; } .nfg-pairs .to { width: 20px; margin: 48px 0 0; rotate: none; } .nfg-pairs p { margin-top: 10px; font-size: 15.5px; }
+  .nfg-pairs { gap: 46px; } .nfg-pairs section { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 12px 10px; } .nfg-pairs .to { width: 20px; margin: 48px 0 0; rotate: none; } .nfg-pairs p { margin-top: 10px; font-size: calc(15.5px * var(--letters)); }
   .nfg-week tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 26px; padding: 20px 22px; } .nfg-week tbody th { grid-column: 1 / -1; } .nfg-week :is(td, td + td) { margin-top: 0; padding: 0; }
   .nfg-questions > div { grid-template-columns: 236px minmax(0, 1fr); gap: 24px; }
   .nfg .nfg-asks .nfg-card, .nfg-asks .nfg-card { grid-template-columns: 58px minmax(0, 1fr); gap: 18px; } .nfg-asks .nfg-card > svg { width: 58px; align-self: end; } .nfg-asks dl > div { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 4px 14px; }
@@ -664,77 +672,77 @@
 /* Three rounds of three months (rounds.jsx): what is looked at again stands under what was seen. */
 .nfg-rounds-of { margin: 34px 0 0; max-width: 760px; } .nfg .nfg-rounds-of ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
 .nfg .nfg-rounds-of li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; margin: 0; padding: 0; break-inside: avoid; } .nfg .nfg-rounds-of li::before { content: none; }
-.nfg-rounds-of b { font: 500 16px/1.3 var(--display); color: var(--brand); grid-column: 1 / 3; align-self: end; } .nfg-rounds-of b:not(:has(+ em)) { grid-column: 1 / -1; } .nfg-rounds-of em { grid-column: 3; font-style: normal; font-size: 14px; line-height: 1.35; color: #0c6a70; padding-left: 12px; border-left: 2px solid #8fdbe0; align-self: end; }
-.nfg-rounds-of svg { display: block; width: 100%; height: auto; } .nfg-rounds-of .frame { fill: none; stroke: #8b9ac2; stroke-width: 1.4; } .nfg-rounds-of span { display: block; margin-top: 7px; font-size: 14px; line-height: 1.35; color: var(--ink); }
+.nfg-rounds-of b { font: 500 calc(16px * var(--letters))/1.3 var(--display); color: var(--brand); grid-column: 1 / 3; align-self: end; } .nfg-rounds-of b:not(:has(+ em)) { grid-column: 1 / -1; } .nfg-rounds-of em { grid-column: 3; font-style: normal; font-size: calc(14px * var(--letters)); line-height: 1.35; color: var(--c-teal); padding-left: 12px; border-left: 2px solid #8fdbe0; align-self: end; }
+.nfg-rounds-of svg { display: block; width: 100%; height: auto; } .nfg-rounds-of .frame { fill: none; stroke: var(--c-pen); stroke-width: 1.4; } .nfg-rounds-of span { display: block; margin-top: 7px; font-size: calc(14px * var(--letters)); line-height: 1.35; color: var(--ink); }
 .nfg-rounds-of > .nfg-rounds-of__clip { position: absolute; width: 0; height: 0; } .nfg-rounds-of strong { display: block; font-weight: 500; color: var(--brand); }
 .nfg-rounds-of li > div:not(:last-of-type) svg { opacity: 0.5; }
 .nfg-rounds-of .nfg-key { margin-top: 20px; }
 .nfg-rounds-of :is(.kinds, .says) { display: none; }
 /* (On a phone a third of the width is no room for words: they go under the three, over all of it.) */
-@container (max-width: 430px) { .nfg .nfg-rounds-of li { gap: 8px 8px; } .nfg-rounds-of li > div > span { display: none; } .nfg-rounds-of b, .nfg-rounds-of em, .nfg-rounds-of :is(.kinds, .says) { grid-column: 1 / -1; } .nfg-rounds-of :is(.kinds, .says) { display: block; margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ink); } .nfg-rounds-of .says { font-weight: 500; color: var(--brand); } }
+@container (max-width: 430px) { .nfg .nfg-rounds-of li { gap: 8px 8px; } .nfg-rounds-of li > div > span { display: none; } .nfg-rounds-of b, .nfg-rounds-of em, .nfg-rounds-of :is(.kinds, .says) { grid-column: 1 / -1; } .nfg-rounds-of :is(.kinds, .says) { display: block; margin: 0; font-size: calc(14.5px * var(--letters)); line-height: 1.4; color: var(--ink); } .nfg-rounds-of .says { font-weight: 500; color: var(--brand); } }
 @media screen and (prefers-reduced-motion: no-preference) { .nfg-rounds-of li > div { opacity: 0; transition: opacity 0.5s ease calc(var(--n) * 110ms); } .in .nfg-rounds-of li > div { opacity: 1; } }
 
 /* What stayed as it was in both units (stayed.jsx): the two side by side, two of them in a row where there is room. */
 .nfg .nfg-stayed-of ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
 .nfg .nfg-stayed-of li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 12px 16px; margin: 0; padding: 0; break-inside: avoid; } .nfg .nfg-stayed-of li::before { content: none; }
-.nfg-stayed-of h3 { grid-column: 1 / -1; align-self: end; margin: 0; font: 500 17px/1.3 var(--display); color: var(--brand); text-wrap: balance; }
-.nfg .nfg-stayed-of svg { overflow: hidden; display: block; width: 100%; height: auto; border-radius: 12px; background: #edf2fc; } .nfg-stayed-of svg text { font: 500 27px var(--display); fill: #1c1c6e; }
-.nfg-stayed-of b { display: block; margin-top: 9px; font-size: 13px; font-weight: 600; color: #4a5a8c; } .nfg-stayed-of p { margin: 1px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.nfg-stayed-of h3 { grid-column: 1 / -1; align-self: end; margin: 0; font: 500 calc(17px * var(--letters))/1.3 var(--display); color: var(--brand); text-wrap: balance; }
+.nfg .nfg-stayed-of svg { overflow: hidden; display: block; width: 100%; height: auto; border-radius: calc(12px * var(--corners)); background: var(--c-wash-light); } .nfg-stayed-of svg text { font: 500 27px var(--display); fill: var(--c-brand); }
+.nfg-stayed-of b { display: block; margin-top: 9px; font-size: calc(13px * var(--letters)); font-weight: 600; color: #4a5a8c; } .nfg-stayed-of p { margin: 1px 0 0; font-size: calc(15px * var(--letters)); line-height: 1.4; color: var(--ink); }
 @container (max-width: 640px) { .nfg .nfg-stayed-of ol { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
 @container (min-width: 440px) and (max-width: 640px) { .nfg .nfg-stayed-of li { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; } .nfg-stayed-of h3 { grid-column: 1; align-self: start; } }
 
 /* What Leiden got out of it (got.jsx). */
 .nfg .nfg-got-of { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 32px; max-width: 820px; } .nfg .nfg-got-of li { margin: 0; padding: 0; break-inside: avoid; } .nfg .nfg-got-of li::before { content: none; }
-.nfg .nfg-got-of li > svg { overflow: hidden; display: block; width: 100%; height: auto; border-radius: 14px; background: #edf2fc; } .nfg-got-of p { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink); text-wrap: balance; }
-.nfg-teach-of h3 { margin: 13px 0 0; font: 500 18px/1.3 var(--display); color: var(--brand); } .nfg .nfg-teach-of p { margin-top: 4px; font-size: 15.5px; text-wrap: pretty; } .nfg-teach-of small { font-size: 14px; color: var(--soft); }
-.nfg .nfg-places-of li > svg { border-radius: 10px; background: none; }
+.nfg .nfg-got-of li > svg { overflow: hidden; display: block; width: 100%; height: auto; border-radius: calc(14px * var(--corners)); background: var(--c-wash-light); } .nfg-got-of p { margin: 12px 0 0; font-size: calc(16px * var(--letters)); line-height: 1.5; color: var(--ink); text-wrap: balance; }
+.nfg-teach-of h3 { margin: 13px 0 0; font: 500 calc(18px * var(--letters))/1.3 var(--display); color: var(--brand); } .nfg .nfg-teach-of p { margin-top: 4px; font-size: calc(15.5px * var(--letters)); text-wrap: pretty; } .nfg-teach-of small { font-size: calc(14px * var(--letters)); color: var(--soft); }
+.nfg .nfg-places-of li > svg { border-radius: calc(10px * var(--corners)); background: none; }
 @container (min-width: 760px) { .nfg .nfg-teach-of { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 40px 28px; } }
 @container (max-width: 430px) { .nfg .nfg-got-of { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
 
 /* What Leiden ran into, and when there's less room for it (ranin.jsx, lessroom.jsx): a scene, and beside it what went wrong and what they did. */
 .nfg-ran-of { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; }
-.nfg-ran-of > div { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 24px; break-inside: avoid; } .nfg .nfg-ran-of svg { overflow: hidden; grid-row: 1 / -1; align-self: center; display: block; width: 100%; height: auto; border-radius: 14px; background: #edf2fc; }
-.nfg-ran-of dt { grid-row: 2; font: 500 17px/1.3 var(--display); color: var(--brand); text-wrap: balance; } .nfg-ran-of dd { grid-row: 3; margin: 5px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
-.nfg-yours-of > div { grid-template-rows: auto auto 1fr; } .nfg .nfg-yours-of svg { align-self: start; } .nfg-yours-of dt { grid-row: 1; } .nfg-yours-of dd { grid-row: 2; } .nfg-yours-of dd p + p { margin-top: 9px; } .nfg-yours-of dd b { display: block; font-size: 13px; font-weight: 600; color: #4a5a8c; }
+.nfg-ran-of > div { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 24px; break-inside: avoid; } .nfg .nfg-ran-of svg { overflow: hidden; grid-row: 1 / -1; align-self: center; display: block; width: 100%; height: auto; border-radius: calc(14px * var(--corners)); background: var(--c-wash-light); }
+.nfg-ran-of dt { grid-row: 2; font: 500 calc(17px * var(--letters))/1.3 var(--display); color: var(--brand); text-wrap: balance; } .nfg-ran-of dd { grid-row: 3; margin: 5px 0 0; font-size: calc(15.5px * var(--letters)); line-height: 1.5; color: var(--ink); }
+.nfg-yours-of > div { grid-template-rows: auto auto 1fr; } .nfg .nfg-yours-of svg { align-self: start; } .nfg-yours-of dt { grid-row: 1; } .nfg-yours-of dd { grid-row: 2; } .nfg-yours-of dd p + p { margin-top: 9px; } .nfg-yours-of dd b { display: block; font-size: calc(13px * var(--letters)); font-weight: 600; color: #4a5a8c; }
 @container (max-width: 900px) { .nfg-ran-of { grid-template-columns: minmax(0, 1fr); gap: 26px; } }
 @container (max-width: 430px) { .nfg-ran-of { gap: 32px; } .nfg-ran-of > div { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .nfg .nfg-ran-of svg { grid-row: auto; max-width: 240px; margin-bottom: 12px; } .nfg-ran-of :is(dt, dd) { grid-row: auto; } }
 
 /* What there is to decide (desk.jsx): the desk, and the table under it. Where one reads, that thing comes up a little. */
 .nfg .nfg-desk-of > svg { display: block; width: 100%; max-width: 820px; height: auto; margin: 6px 0 18px; } .nfg-desk-of dl { margin: 0; max-width: 900px; }
 .nfg-desk-of dl > div { break-inside: avoid; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 4fr); gap: 4px 28px; align-items: baseline; padding: 15px 0; background: linear-gradient(rgba(28, 28, 110, 0.1), rgba(28, 28, 110, 0.1)) 0 0 / 100% 1px no-repeat; } .nfg-desk-of dl > div:first-child { background: none; }
-.nfg-desk-of dt { font: 500 17px/1.3 var(--display); color: var(--brand); } .nfg-desk-of dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+.nfg-desk-of dt { font: 500 calc(17px * var(--letters))/1.3 var(--display); color: var(--brand); } .nfg-desk-of dd { margin: 0; font-size: calc(15.5px * var(--letters)); line-height: 1.5; color: var(--ink); }
 .nfg-desk-of .thing { transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.35s; } .nfg-desk-of.is-lit .thing { opacity: 0.45; } .nfg-desk-of.is-lit .thing.lit { opacity: 1; transform: translateY(-7px); }
-.nfg-crew-of .more b { display: block; font-size: 13px; font-weight: 600; color: #4a5a8c; }
+.nfg-crew-of .more b { display: block; font-size: calc(13px * var(--letters)); font-weight: 600; color: #4a5a8c; }
 @container (max-width: 640px) { .nfg-desk-of dl > div { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); } .nfg-desk-of .more { grid-column: 2; } }
 @container (max-width: 430px) { .nfg-desk-of dl > div { grid-template-columns: minmax(0, 1fr); } .nfg-desk-of .more { grid-column: 1; } }
 @media (prefers-reduced-motion: reduce) { .nfg-desk-of .thing { transition: none; } .nfg-desk-of.is-lit .thing.lit { transform: none; } }
 
 /* What to put in a budget (budget.jsx): what one takes along at first and later, each over its own column. */
 .nfg-budget-of { width: 100%; max-width: 980px; border-collapse: collapse; table-layout: fixed; } .nfg-budget-of thead td { width: 13%; } .nfg-budget-of thead th:last-child { width: 50%; }
-.nfg-budget-of :is(th, td) { text-align: left; vertical-align: top; padding: 14px 28px 14px 0; font-size: 15.5px; line-height: 1.5; font-weight: 400; color: var(--ink); } .nfg-budget-of thead th { vertical-align: bottom; font: 500 18px/1.3 var(--display); color: var(--brand); padding-top: 0; }
-.nfg-budget-of svg { display: block; height: 190px; width: auto; max-width: 100%; margin-bottom: 14px; } .nfg-budget-of tbody th { font: 500 16px/1.45 var(--display); color: var(--brand); } .nfg-budget-of tbody tr { border-top: 1px solid rgba(28, 28, 110, 0.1); break-inside: avoid; }
+.nfg-budget-of :is(th, td) { text-align: left; vertical-align: top; padding: 14px 28px 14px 0; font-size: calc(15.5px * var(--letters)); line-height: 1.5; font-weight: 400; color: var(--ink); } .nfg-budget-of thead th { vertical-align: bottom; font: 500 calc(18px * var(--letters))/1.3 var(--display); color: var(--brand); padding-top: 0; }
+.nfg-budget-of svg { display: block; height: 190px; width: auto; max-width: 100%; margin-bottom: 14px; } .nfg-budget-of tbody th { font: 500 calc(16px * var(--letters))/1.45 var(--display); color: var(--brand); } .nfg-budget-of tbody tr { border-top: 1px solid rgba(28, 28, 110, 0.1); break-inside: avoid; }
 @container (max-width: 870px) {
   .nfg-budget-of, .nfg-budget-of :is(thead, tbody) { display: block; } .nfg-budget-of tr { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 0 24px; padding: 14px 0; } .nfg-budget-of thead tr { align-items: end; padding-top: 0; }
   .nfg-budget-of :is(th, td), .nfg-budget-of thead th:last-child { width: auto; padding: 0; } .nfg-budget-of thead td { display: none; } .nfg-budget-of tbody th { grid-column: 1 / -1; margin-bottom: 3px; } .nfg-budget-of svg { height: auto; width: 100%; margin-bottom: 10px; }
 }
-@container (max-width: 430px) { .nfg-budget-of tr { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 16px; } .nfg-budget-of :is(th, td) { font-size: 15px; } }
+@container (max-width: 430px) { .nfg-budget-of tr { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 16px; } .nfg-budget-of :is(th, td) { font-size: calc(15px * var(--letters)); } }
 
 /* How it grew in Leiden (grew.jsx): each picture as wide as there is more in it, all of them as high. */
 .nfg .nfg-grew-of { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 156fr 192fr 256fr; gap: 0 30px; max-width: 980px; } .nfg .nfg-grew-of li { margin: 0; padding: 0; break-inside: avoid; } .nfg .nfg-grew-of li::before { content: none; }
-.nfg .nfg-grew-of svg { overflow: hidden; display: block; width: 100%; height: auto; border-radius: 14px; background: #edf2fc; } .nfg-grew-of b { display: block; margin-top: 13px; font: 500 19px/1.3 var(--display); color: var(--brand); }
-.nfg-grew-of p { margin: 4px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); } .nfg-grew-of small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--soft); }
+.nfg .nfg-grew-of svg { overflow: hidden; display: block; width: 100%; height: auto; border-radius: calc(14px * var(--corners)); background: var(--c-wash-light); } .nfg-grew-of b { display: block; margin-top: 13px; font: 500 calc(19px * var(--letters))/1.3 var(--display); color: var(--brand); }
+.nfg-grew-of p { margin: 4px 0 0; font-size: calc(15.5px * var(--letters)); line-height: 1.5; color: var(--ink); } .nfg-grew-of small { display: block; margin-top: 4px; font-size: calc(14px * var(--letters)); line-height: 1.45; color: var(--soft); }
 @container (max-width: 640px) { .nfg .nfg-grew-of { grid-template-columns: minmax(0, 1fr); gap: 28px; } .nfg .nfg-grew-of li { display: grid; grid-template-columns: 270px minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; gap: 0 24px; } .nfg .nfg-grew-of svg { grid-row: 1 / -1; justify-self: end; } .nfg-grew-of li > :is(b, p, small) { grid-column: 2; } .nfg-grew-of b { grid-row: 2; margin: 0; } .nfg-grew-of p { grid-row: 3; } .nfg-grew-of small { grid-row: 4; } .nfg-grew-of li:nth-child(1) svg { width: 61%; } .nfg-grew-of li:nth-child(2) svg { width: 75%; } }
 @container (max-width: 480px) { .nfg .nfg-grew-of li { display: block; } .nfg .nfg-grew-of svg { justify-self: start; max-width: 300px; } .nfg-grew-of b { margin-top: 11px; } }
 
 .nfg-ways thead th { vertical-align: bottom; } .nfg-ways thead th svg { display: block; width: 116px; height: auto; margin: 0 0 8px; }
 
 /* Two ways of looking (looking.jsx): the same eight moments, twice. */
-.nfg-looking-of { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; max-width: 980px; } .nfg-looking-of section { break-inside: avoid; } .nfg .nfg-looking-of svg { display: block; width: 100%; height: auto; border-radius: 14px; background: #edf2fc; }
-.nfg-looking-of h3 { margin: 16px 0 0; font: 500 19px/1.3 var(--display); color: var(--brand); text-wrap: balance; } .nfg-looking-of dl { margin: 10px 0 0; display: grid; gap: 11px; } .nfg-looking-of dt { font-size: 13px; font-weight: 600; color: #4a5a8c; } .nfg-looking-of dd { margin: 1px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+.nfg-looking-of { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; max-width: 980px; } .nfg-looking-of section { break-inside: avoid; } .nfg .nfg-looking-of svg { display: block; width: 100%; height: auto; border-radius: calc(14px * var(--corners)); background: var(--c-wash-light); }
+.nfg-looking-of h3 { margin: 16px 0 0; font: 500 calc(19px * var(--letters))/1.3 var(--display); color: var(--brand); text-wrap: balance; } .nfg-looking-of dl { margin: 10px 0 0; display: grid; gap: 11px; } .nfg-looking-of dt { font-size: calc(13px * var(--letters)); font-weight: 600; color: #4a5a8c; } .nfg-looking-of dd { margin: 1px 0 0; font-size: calc(15.5px * var(--letters)); line-height: 1.5; color: var(--ink); }
 @container (max-width: 480px) { .nfg-looking-of { grid-template-columns: minmax(0, 1fr); } }
 
 /* 139 mothers (counts.jsx, Pemba). */
-.nfg-mothers { max-width: 232px !important; } .nfg-mothers svg { display: block; width: 100%; height: auto; } .nfg-mothers svg .hair { fill: #aebcfa; } .nfg-mothers svg .one { fill: #1f9298; } .nfg-mothers svg .round { fill: none; stroke: #8fa1e8; stroke-width: 1; } .nfg-mothers li i { border-radius: 50% !important; } .nfg-mothers li .hair { background: #aebcfa; } .nfg-mothers li .one { background: #1f9298; } .nfg-mothers li .none { background: none; box-shadow: none; border: 1.5px dashed #aebbdb; }
+.nfg-mothers { max-width: 232px !important; } .nfg-mothers svg { display: block; width: 100%; height: auto; } .nfg-mothers svg .hair { fill: #aebcfa; } .nfg-mothers svg .one { fill: var(--c-nurse); } .nfg-mothers svg .round { fill: none; stroke: #8fa1e8; stroke-width: 1; } .nfg-mothers li i { border-radius: 50% !important; } .nfg-mothers li .hair { background: #aebcfa; } .nfg-mothers li .one { background: var(--c-nurse); } .nfg-mothers li .none { background: none; box-shadow: none; border: 1.5px dashed var(--c-pen-light); }
 
 /* Footage is a spot colour, and works only where it is what one looks at (the owner, 2026-12-29): at rest it is in the colours of all the rest (filmed.js; never its own ones washed: "like old sepia film"), and it gets its own when one points at it (`data-forward`: it takes a step forward then, travelling/forward.js), or when a word does
    (`lit`). Only where a drawing is about the recording itself it always has them: the views, what is missing from one, its settings and its sound, the two ways of looking, and the gloves. */
@@ -744,13 +752,14 @@
 
 /* What the studies found: a scale of a hundred needs some three hundred px, so until there is room for that beside its words it has a line of its own (63 and 77 stood on top of each other). */
 @media screen { @container (max-width: 760px) { .nfg-ba dl > div { grid-template-columns: minmax(0, 1fr); gap: 5px 0; padding: 15px 0; } .nfg-ba .nfg-track { margin-top: 4px; } .nfg-ba dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.07); } } }
+@media screen { @container (min-width: 481px) and (max-width: 760px) { .nfg-ba .signs > div { grid-template: auto 1fr / 164px minmax(0, 1fr); gap: 5px 20px; padding: 12px 0; } .nfg-ba .signs dt { grid-row: 1 / span 2; } } }
 
 /* On a phone a drawing is a beat (the owner, 2026-12-29: "it needs more space and beats, spacing it out"): as wide as the text, one at a time, and room before the next. And where many stand in one picture,
    each stands over its own words there. */
 .nfg-desk-of .own { display: none; }
 /* What there is to decide (desk.jsx): what stands on the desk stands small beside its own words too, so that one finds it back. */
 @container (min-width: 431px) {
-  .nfg-desk-of:not(.nfg-crew-of) .own { display: block; width: 100%; height: auto; border-radius: 10px; background: #edf2fc; overflow: hidden; }
+  .nfg-desk-of:not(.nfg-crew-of) .own { display: block; width: 100%; height: auto; border-radius: calc(10px * var(--corners)); background: var(--c-wash-light); overflow: hidden; }
   .nfg-desk-of:not(.nfg-crew-of) dl > div { grid-template-columns: 104px minmax(0, 3fr) minmax(0, 6fr) minmax(0, 4fr); align-items: center; padding: 14px 0; }
 }
 @container (min-width: 431px) and (max-width: 760px) {
@@ -758,29 +767,40 @@
 }
 /* Two ways in a narrow section: still beside each other, or there is nothing to compare; what it is about goes over the two. */
 @container (min-width: 431px) and (max-width: 640px) {
-  .nfg.nfg-ways thead { display: block; } .nfg.nfg-ways tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; } .nfg.nfg-ways thead td { display: none; } .nfg.nfg-ways thead th { display: block; padding: 0 0 14px; font-size: 18px; }
+  .nfg.nfg-ways thead { display: block; } .nfg.nfg-ways tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; } .nfg.nfg-ways thead td { display: none; } .nfg.nfg-ways thead th { display: block; padding: 0 0 14px; font-size: calc(18px * var(--letters)); }
   .nfg.nfg-ways tbody tr { padding: 16px 0 20px; } .nfg.nfg-ways tbody th { grid-column: 1 / -1; } .nfg.nfg-ways tbody td::before { content: none; }
 }
 /* Who one needs (crew.jsx): everybody beside their own words, and on a phone over them. */
-.nfg-crew-of .own { display: block; border-radius: 12px; background: #edf2fc; overflow: hidden; }
+.nfg-crew-of .own { display: block; border-radius: calc(12px * var(--corners)); background: var(--c-wash-light); overflow: hidden; }
 @container (min-width: 431px) {
   .nfg-crew-of .own { grid-row: 1 / span 3; width: 100%; height: auto; }
   .nfg-crew-of dl > div { grid-template-columns: minmax(0, 176px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 6px 26px; align-items: start; padding: 18px 0; } .nfg-crew-of :is(dt, dd, .more) { grid-column: 2; } .nfg-crew-of .more { margin-top: 4px; }
 }
 @media screen { @container (max-width: 480px) {
-  .nfg .nfg-ran-of { gap: 72px; } .nfg .nfg-ran-of > div { display: block; } .nfg .nfg-ran-of svg { max-width: none; margin-bottom: 18px; } .nfg-ran-of dt { font-size: 19px; } .nfg-ran-of dd { margin-top: 8px; font-size: 17px; line-height: 1.6; } .nfg-yours-of dd p { margin-top: 16px !important; }
-  .nfg .nfg-got-of, .nfg .nfg-teach-of { gap: 72px; } .nfg-got-of p, .nfg .nfg-teach-of p { font-size: 17px; line-height: 1.6; } .nfg-teach-of h3 { margin-top: 18px; font-size: 19px; } .nfg .nfg-teach-of p { margin-top: 8px; }
-  .nfg .nfg-grew-of { gap: 72px; } .nfg .nfg-grew-of svg { max-width: none; } .nfg-grew-of li:nth-child(n) svg { width: 100%; } .nfg-grew-of b { margin-top: 18px; } .nfg-grew-of p { margin-top: 8px; font-size: 17px; line-height: 1.6; } .nfg-grew-of small { margin-top: 8px; font-size: 15px; }
-  .nfg .nfg-stayed-of ol { gap: 64px; } .nfg-stayed-of h3 { font-size: 19px; margin-bottom: 6px; } .nfg-stayed-of p { font-size: 16.5px; }
-  .nfg-looking-of { gap: 72px; } .nfg-looking-of dl { gap: 18px; margin-top: 16px; } .nfg-looking-of dd { margin-top: 3px; font-size: 17px; line-height: 1.6; }
-  .nfg-moved li { padding: 40px 0; gap: 12px; } .nfg-moved li p { font-size: 16.5px; } .nfg-moved li p:not(.came) { padding: 12px 14px; } .nfg-moved .mid { margin: 14px 0; }
-  .nfg-desk-of > svg { display: none !important; } .nfg-desk-of dl { display: grid; gap: 64px; } .nfg-desk-of dl > div { padding: 0; background: none !important; box-shadow: none !important; } .nfg-desk-of .own { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: 14px; background: #edf2fc; overflow: hidden !important; }
-  .nfg-desk-of dt { font-size: 19px; } .nfg-desk-of dd { margin-top: 6px; font-size: 17px; line-height: 1.6; } .nfg-desk-of .more { margin-top: 12px; }
+  .nfg .nfg-by-step { padding-block: 20px 28px; } .nfg .nfg-by-step li { gap: 28px; padding: 52px 0; } .nfg .nfg-by-step li:first-child { padding-top: 16px; } .nfg .nfg-by-step li:last-child { padding-bottom: 12px; }
+  .nfg .nfg-by-step svg { width: min(100%, 216px); margin: 0 auto; } .nfg .nfg-by-step b { font-size: calc(19px * var(--letters)); line-height: 1.45; } .nfg .nfg-by-step p { margin-top: 14px; font-size: calc(17px * var(--letters)); line-height: 1.6; }
+  .nfg-helps .nfg-set-so { gap: 64px !important; } .nfg-helps .nfg-set-so li { grid-template-columns: minmax(0, 1fr); gap: 22px; } .nfg-helps .nfg-set-so svg { max-width: 216px; margin: 0 auto; } .nfg-helps .nfg-set-so p { font-size: calc(17px * var(--letters)); line-height: 1.6; }
+  .nfg .nfg-ran-of { gap: 72px; } .nfg .nfg-ran-of > div { display: block; } .nfg .nfg-ran-of svg { max-width: none; margin-bottom: 18px; } .nfg-ran-of dt { font-size: calc(19px * var(--letters)); } .nfg-ran-of dd { margin-top: 8px; font-size: calc(17px * var(--letters)); line-height: 1.6; } .nfg-yours-of dd p { margin-top: 16px !important; }
+  .nfg .nfg-got-of, .nfg .nfg-teach-of { gap: 72px; } .nfg-got-of p, .nfg .nfg-teach-of p { font-size: calc(17px * var(--letters)); line-height: 1.6; } .nfg-teach-of h3 { margin-top: 18px; font-size: calc(19px * var(--letters)); } .nfg .nfg-teach-of p { margin-top: 8px; }
+  .nfg .nfg-grew-of { gap: 72px; } .nfg .nfg-grew-of svg { max-width: none; } .nfg-grew-of li:nth-child(n) svg { width: 100%; } .nfg-grew-of b { margin-top: 18px; } .nfg-grew-of p { margin-top: 8px; font-size: calc(17px * var(--letters)); line-height: 1.6; } .nfg-grew-of small { margin-top: 8px; font-size: calc(15px * var(--letters)); }
+  .nfg .nfg-stayed-of ol { gap: 64px; } .nfg-stayed-of h3 { font-size: calc(19px * var(--letters)); margin-bottom: 6px; } .nfg-stayed-of p { font-size: calc(16.5px * var(--letters)); }
+  .nfg-looking-of { gap: 72px; } .nfg-looking-of dl { gap: 18px; margin-top: 16px; } .nfg-looking-of dd { margin-top: 3px; font-size: calc(17px * var(--letters)); line-height: 1.6; }
+  .nfg-moved li { padding: 40px 0; gap: 12px; } .nfg-moved li p { font-size: calc(16.5px * var(--letters)); } .nfg-moved li p:not(.came) { padding: 12px 14px; } .nfg-moved .mid { margin: 14px 0; }
+  .nfg-desk-of > svg { display: none !important; } .nfg-desk-of dl { display: grid; gap: 64px; } .nfg-desk-of dl > div { padding: 0; background: none !important; box-shadow: none !important; } .nfg-desk-of .own { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: calc(14px * var(--corners)); background: var(--c-wash-light); overflow: hidden !important; }
+  .nfg-desk-of dt { font-size: calc(19px * var(--letters)); } .nfg-desk-of dd { margin-top: 6px; font-size: calc(17px * var(--letters)); line-height: 1.6; } .nfg-desk-of .more { margin-top: 12px; }
   .nfg-budget-of tr { padding: 26px 0; }
-  .nfg-compare tbody tr { padding: 34px 0 !important; } .nfg-compare tbody td { padding: 0 !important; margin-top: 18px; font-size: 16.5px; } .nfg-compare tbody td::before { display: block; } .nfg-compare tbody th { font-size: 19px !important; }
-  .nfg-ways tbody tr { padding: 30px 0 !important; } .nfg-ways tbody th { padding: 0 0 4px !important; font-size: 19px !important; } .nfg-ways tbody td { padding: 0 !important; margin-top: 16px; font-size: 16.5px; line-height: 1.55; } .nfg-ways tbody td::before { display: block; margin-bottom: 2px; }
+  .nfg-compare tbody tr { padding: 34px 0 !important; } .nfg-compare tbody td { padding: 0 !important; margin-top: 18px; font-size: calc(16.5px * var(--letters)); } .nfg-compare tbody td::before { display: block; } .nfg-compare tbody th { font-size: calc(19px * var(--letters)) !important; }
+  .nfg-ways tbody tr { padding: 30px 0 !important; } .nfg-ways tbody th { padding: 0 0 4px !important; font-size: calc(19px * var(--letters)) !important; } .nfg-ways tbody td { padding: 0 !important; margin-top: 16px; font-size: calc(16.5px * var(--letters)); line-height: 1.55; } .nfg-ways tbody td::before { display: block; margin-bottom: 2px; }
   :is(.nfg-ways, .nfg-compare) tbody tr:first-child { border-top: 0 !important; padding-top: 6px !important; } :is(.nfg-ways, .nfg-compare) tbody tr:last-child { padding-bottom: 8px !important; }
-  .nfg-ba dl > div { padding: 24px 0; } .nfg-ba ul { gap: 28px; font-size: 16px; line-height: 1.55; } .nfg-ba section + section { margin-top: 34px; padding-top: 34px; }
+  .nfg .nfg-rounds-of ol { gap: 60px; } .nfg .nfg-rounds-of li { gap: 14px 8px; } .nfg .nfg-rounds-of b { font-size: calc(19px * var(--letters)); } .nfg .nfg-rounds-of em { font-size: calc(16.5px * var(--letters)); line-height: 1.5; } .nfg .nfg-rounds-of :is(.kinds, .says) { font-size: calc(17px * var(--letters)); line-height: 1.55; }
+  .nfg.nfg-asks .nfg-card { padding-block: 26px 34px; gap: 16px; } .nfg.nfg-asks dl { gap: 40px; } .nfg.nfg-asks dt { font-size: calc(18px * var(--letters)); } .nfg.nfg-asks dd { margin-top: 12px; font-size: calc(17px * var(--letters)); line-height: 1.6; } .nfg.nfg-asks svg { width: 74px; }
+  .nfg.nfg-views ul { gap: 44px; } .nfg.nfg-views li { padding-bottom: 14px; } .nfg.nfg-views h3 { font-size: calc(19px * var(--letters)); } .nfg.nfg-views p { font-size: calc(17px * var(--letters)); line-height: 1.6; } .nfg.nfg-views p + p { margin-top: 10px; }
+  .nfg .nfg-near-it { gap: 44px; } .nfg .nfg-near-it p { font-size: calc(17px * var(--letters)); line-height: 1.6; } .nfg .nfg-near-it p.asked { margin-top: 12px; font-size: calc(16px * var(--letters)); }
+  .nfg .nfg-missed-of { gap: 72px; } .nfg .nfg-missed-of li { gap: 20px; } .nfg .nfg-sound-of { gap: 72px; } .nfg :is(.nfg-missed-of, .nfg-sound-of) :is(h3) { font-size: calc(19px * var(--letters)); } .nfg :is(.nfg-missed-of, .nfg-sound-of) p { font-size: calc(17px * var(--letters)); }
+  .nfg .nfg-both section + section { margin-top: 72px; } .nfg .nfg-both h3 { font-size: calc(19px * var(--letters)); } .nfg .nfg-both dl { gap: 20px; } .nfg .nfg-both dd { font-size: calc(17px * var(--letters)); line-height: 1.6; }
+  .nfg.nfg-melbourne li { gap: 24px; padding: 48px 0; } .nfg.nfg-melbourne li:first-child { padding-top: 22px; } .nfg.nfg-melbourne li:last-child { padding-bottom: 22px; } .nfg.nfg-melbourne li > svg { width: min(100%, 230px); margin: 0 auto; } .nfg.nfg-melbourne b { font-size: calc(19px * var(--letters)); margin-bottom: 12px; } .nfg.nfg-melbourne p { font-size: calc(17px * var(--letters)); }
+  .nfg-along__piece + .nfg-along__piece { margin-top: 44px; } .nfg-along__piece > :not(svg) { margin-inline: 24px; } .nfg-along__piece p { font-size: calc(17px * var(--letters)); } .nfg-along__piece dl { gap: 14px; margin-block: 20px 26px; } .nfg-along__piece dl > div { max-width: 94%; padding: 11px 16px 12px; font-size: calc(16.5px * var(--letters)); line-height: 1.5; }
+  .nfg-ba dl > div { padding: 24px 0; } .nfg-ba ul { gap: 28px; font-size: calc(16px * var(--letters)); line-height: 1.55; } .nfg-ba section + section { margin-top: 34px; padding-top: 34px; }
 } }
 
 /* On paper: nothing over the edge of the page, nothing cut in two, no heading left behind, and two pieces of the half hour to a page. */
@@ -797,49 +817,54 @@
 
 /* How long is thirty seconds (guess.jsx): something to press, so not on paper. */
 .nfg-guess { margin-bottom: 30px; }
-.nfg-guess__card { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 34px; align-items: center; max-width: 720px; padding: 26px 34px 22px 26px; border-radius: 20px; background: #fff; }
-.nfg .nfg-guess__card svg { display: block; width: 100%; height: auto; } .nfg-guess__card text { font: 500 36px var(--display); fill: #8fa1f4; }
-.nfg-guess__card h3 { font: 500 20px/1.3 var(--display); color: var(--brand); }
-.nfg-guess__card p { margin-top: 10px; min-height: 4.8em; font-size: 16px; line-height: 1.6; color: var(--ink); } .nfg-guess__card p b { font-weight: 600; color: var(--brand); }
+.nfg-guess__card { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 34px; align-items: center; max-width: 720px; padding: 26px 34px 22px 26px; border-radius: calc(20px * var(--corners)); background: var(--c-card); }
+.nfg .nfg-guess__card svg { display: block; width: 100%; height: auto; } .nfg-guess__card text { font: 500 36px var(--display); fill: var(--c-doctor-cap); }
+.nfg-guess__card h3 { font: 500 calc(20px * var(--letters))/1.3 var(--display); color: var(--brand); }
+.nfg-guess__card p { margin-top: 10px; min-height: 4.8em; font-size: calc(16px * var(--letters)); line-height: 1.6; color: var(--ink); } .nfg-guess__card p b { font-weight: 600; color: var(--brand); }
 .nfg-guess__card button { margin-top: 10px; min-width: 120px; padding: 11px 22px; border: 0; border-radius: 99px; background: var(--brand); color: #fff; font: 600 15px var(--text); cursor: pointer; }
-.nfg-guess__card button:hover { background: #3f57cf; } .nfg-guess__card button:focus-visible { outline: 3px solid #8fa1f4; outline-offset: 3px; }
+.nfg-guess__card button:hover { background: #3f57cf; } .nfg-guess__card button:focus-visible { outline: 3px solid var(--c-doctor-cap); outline-offset: 3px; }
 @container (max-width: 480px) { .nfg-guess__card { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px 24px; } .nfg .nfg-guess__card svg { width: 210px; } .nfg-guess__card p { min-height: 8em; } }
 @media print { .nfg-guess { display: none; } }
 
 /* The hours for one's own ward (sum.jsx): with one's own numbers, so not on paper. */
 .nfg-sum { margin-top: 40px; }
-.nfg-sum__card { max-width: 720px; padding: 32px 36px 30px; border-radius: 20px; background: #fff; }
-.nfg-sum__card h3 { font: 500 22px/1.3 var(--display); color: var(--brand); }
+.nfg-sum__card { max-width: 720px; padding: 32px 36px 30px; border-radius: calc(20px * var(--corners)); background: var(--c-card); }
+.nfg-sum__card h3 { font: 500 calc(22px * var(--letters))/1.3 var(--display); color: var(--brand); }
 .nfg-sum__asks { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 20px 0 28px; }
-.nfg-sum__many { display: grid; grid-template-columns: auto 40px 34px 40px; align-items: center; } .nfg-sum__many span { margin-right: 14px; font-size: 16px; color: var(--ink); }
-.nfg-sum__many button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #e6ecfb; color: var(--brand); font: 500 21px/1 var(--display); cursor: pointer; } .nfg-sum__many button:hover:not(:disabled) { background: #d3dcfa; }
-.nfg-sum__many button:disabled { opacity: 0.4; cursor: default; } .nfg-sum__many button:focus-visible { outline: 3px solid #8fa1f4; outline-offset: 2px; }
+.nfg-sum__many { display: grid; grid-template-columns: auto 40px 34px 40px; align-items: center; } .nfg-sum__many span { margin-right: 14px; font-size: calc(16px * var(--letters)); color: var(--ink); }
+.nfg-sum__many button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--c-wash); color: var(--brand); font: 500 calc(21px * var(--letters))/1 var(--display); cursor: pointer; } .nfg-sum__many button:hover:not(:disabled) { background: #d3dcfa; }
+.nfg-sum__many button:disabled { opacity: 0.4; cursor: default; } .nfg-sum__many button:focus-visible { outline: 3px solid var(--c-doctor-cap); outline-offset: 2px; }
 .nfg-sum__many output { font: 500 20px var(--display); color: var(--brand); text-align: center; }
 .nfg .nfg-sum__card svg { display: block; width: 100%; height: auto; }
-.nfg-sum .hour .face { fill: #fff; stroke: #b9c5e6; stroke-width: 1.6; } .nfg-sum .hour .full { fill: #a9b8f6; } .nfg-sum .hour.chair .full { fill: #7f8fc4; }
+.nfg-sum .hour .face { fill: #fff; stroke: var(--c-pen-soft); stroke-width: 1.6; } .nfg-sum .hour .full { fill: var(--c-doctor-light); } .nfg-sum .hour.chair .full { fill: #7f8fc4; }
 .nfg-sum .hour.maybe .face { stroke-dasharray: 3.4 3.4; } .nfg-sum .hour.maybe .full { opacity: 0.35; }
-.nfg-sum__card p { margin-top: 12px; max-width: 34em; font-size: 16px; line-height: 1.6; color: var(--soft); } .nfg-sum__card .nfg-sum__is { margin-top: 26px; font-size: 19px; line-height: 1.5; color: var(--ink); } .nfg-sum__is b { font: 500 26px/1.3 var(--display); color: var(--brand); }
+.nfg-sum__card p { margin-top: 12px; max-width: 34em; font-size: calc(16px * var(--letters)); line-height: 1.6; color: var(--soft); } .nfg-sum__card .nfg-sum__is { margin-top: 26px; font-size: calc(19px * var(--letters)); line-height: 1.5; color: var(--ink); } .nfg-sum__is b { font: 500 calc(26px * var(--letters))/1.3 var(--display); color: var(--brand); }
 @container (max-width: 480px) { .nfg-sum__card { padding: 28px 22px; } .nfg-sum__many { width: 100%; grid-template-columns: minmax(0, 1fr) 40px 38px 40px; } }
 @media print { .nfg-sum { display: none; } }
 
 /* So many sessions, and so many recordings in them (room.jsx). */
-.nfg-sessions-of section span { display: block; margin: 7px 0 20px; font-size: 14px; color: var(--soft); } .nfg-sessions-of section span:last-child { margin-bottom: 0; }
-.nfg .nfg-sessions-of svg { display: block; width: 100%; height: auto; } .nfg-sessions-of .session { fill: #8fa1f4; } .nfg-sessions-of .recording rect { fill: #fff; stroke: #1f9298; stroke-width: 1.6; } .nfg-sessions-of .recording path { fill: #1f9298; }
+.nfg-sessions-of section span { display: block; margin: 7px 0 20px; font-size: calc(14px * var(--letters)); color: var(--soft); } .nfg-sessions-of section span:last-child { margin-bottom: 0; }
+.nfg .nfg-sessions-of svg { display: block; width: 100%; height: auto; } .nfg-sessions-of .session { fill: var(--c-doctor-cap); } .nfg-sessions-of .recording rect { fill: #fff; stroke: var(--c-nurse); stroke-width: 1.6; } .nfg-sessions-of .recording path { fill: var(--c-nurse); }
 
 /* The few that are otherwise are open squares: also without colour, or from a black-and-white printer, one sees which they are. */
-.nfg-count i.no { background: #fff; box-shadow: inset 0 0 0 3px #1f9298; } .nfg-count li i.no { box-shadow: inset 0 0 0 2.4px #1f9298; }
+.nfg-sign { width: 18px; height: 18px; flex: none; } .nfg-sign rect { fill: #fff; stroke: var(--c-pen); stroke-width: 1.5; } .nfg-sign path { fill: none; stroke: var(--c-ink-soft); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.nfg-sign.up rect { fill: var(--c-nurse); stroke: var(--c-nurse); } .nfg-sign.up path { stroke: #fff; } .nfg-sign.down rect { fill: #2c3a92; stroke: #2c3a92; } .nfg-sign.down path { stroke: #fff; } .nfg-sign.open rect { stroke-dasharray: 2.6 2.4; }
+.nfg-ba .signs ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; font-size: calc(15px * var(--letters)); line-height: 1.4; color: var(--ink); } .nfg-ba .signs li { display: flex; gap: 10px; margin: 0; } .nfg-ba .signs li::before { content: none; } .nfg-ba .signs .nfg-sign { margin-top: 1px; } .nfg-ba .signs > div { align-items: start; }
+.nfg-ba .nfg-key .nfg-sign { width: 15px; height: 15px; vertical-align: -2.5px; margin-right: 4px; }
+.nfg-stopwatch li { align-items: baseline; line-height: 1.35; margin-top: 5px; } .nfg-count i.twice { background: #2c3a92; } .nfg-count i.bit { background: #b3c0f9; box-shadow: inset 0 0 0 1px #8c9df0; } .nfg-count > p { margin: 12px 0 2px; font: 500 calc(14.5px * var(--letters))/1.35 var(--text); color: var(--ink); }
+.nfg-count i.no { background: var(--c-card); box-shadow: inset 0 0 0 3px var(--c-nurse); } .nfg-count li i.no { box-shadow: inset 0 0 0 2.4px var(--c-nurse); }
 
 /* Tables with something to look at in them (twice.jsx). */
-.nfg-in-cells table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.55; } .nfg-in-cells thead td { width: 27%; }
-.nfg-in-cells thead th { padding: 0 22px 14px 0; text-align: left; vertical-align: bottom; font: 500 16.5px/1.25 var(--display); color: var(--brand); }
+.nfg-in-cells table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: calc(15px * var(--letters)); line-height: 1.55; } .nfg-in-cells thead td { width: 27%; }
+.nfg-in-cells thead th { padding: 0 22px 14px 0; text-align: left; vertical-align: bottom; font: 500 calc(16.5px * var(--letters))/1.25 var(--display); color: var(--brand); }
 .nfg-in-cells tbody tr { break-inside: avoid; } .nfg-in-cells tbody tr > * { padding: 24px 22px 24px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); text-align: left; vertical-align: top; } .nfg-in-cells tr > :last-child { padding-right: 0; } .nfg-in-cells tbody tr:last-child > * { padding-bottom: 4px; }
-.nfg-in-cells tbody th { font: 500 16.5px/1.3 var(--display); color: var(--brand); }
+.nfg-in-cells tbody th { font: 500 calc(16.5px * var(--letters))/1.3 var(--display); color: var(--brand); }
 .nfg .nfg-in-cells svg { display: block; width: 100%; max-width: 128px; height: auto; margin-bottom: 12px; } .nfg-in-cells td span { display: block; }
 .nfg-by-row thead td { width: 27%; }
 @container (max-width: 640px) {
   .nfg-in-cells :is(table, tbody, tr, th, td) { display: block; } .nfg-in-cells thead { display: none; } .nfg-in-cells tbody tr { padding: 30px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); } .nfg-in-cells tbody tr:first-child { padding-top: 0; border-top: 0; }
-  .nfg-in-cells tbody tr > :is(th, td), .nfg-in-cells tbody tr:last-child > * { padding: 0; border: 0; } .nfg-in-cells tbody th { font-size: 19px; } .nfg-in-cells tbody td { margin-top: 18px; font-size: 16px; }
-  .nfg-in-cells tbody td::before { content: attr(data-head); display: block; margin-bottom: 3px; font-size: 13.5px; font-weight: 600; color: var(--soft); }
+  .nfg-in-cells tbody tr > :is(th, td), .nfg-in-cells tbody tr:last-child > * { padding: 0; border: 0; } .nfg-in-cells tbody th { font-size: calc(19px * var(--letters)); } .nfg-in-cells tbody td { margin-top: 18px; font-size: calc(16px * var(--letters)); }
+  .nfg-in-cells tbody td::before { content: attr(data-head); display: block; margin-bottom: 3px; font-size: calc(13.5px * var(--letters)); font-weight: 600; color: var(--soft); }
   .nfg-in-cells:not(.nfg-by-row) td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 18px; align-items: center; } .nfg-in-cells:not(.nfg-by-row) td::before { grid-column: 2; align-self: end; } .nfg .nfg-in-cells:not(.nfg-by-row) td svg { grid-area: 1 / 1 / span 2; margin: 0; } .nfg-in-cells:not(.nfg-by-row) td span { align-self: start; }
 }
 
@@ -849,15 +874,16 @@
 
 /* Steps with a small scene at each (together.jsx). */
 .nfg-by-step { display: grid; margin: 0; padding: 12px 34px; list-style: none; } .nfg-by-step li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 30px; align-items: start; padding: 26px 0; break-inside: avoid; } .nfg-by-step li:first-child { padding-top: 12px; } .nfg-by-step li:last-child { padding-bottom: 12px; } .nfg-by-step li + li { border-top: 1px solid rgba(28, 28, 110, 0.1); }
-.nfg-by-step svg { display: block; width: 100%; height: auto; } .nfg-by-step b { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; font: 500 18px/1.5 var(--display); color: var(--brand); }
-.nfg-by-step b i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #e3eafc; font: 600 14px/1 var(--text); } .nfg-by-step p { margin: 6px 0 0 40px; font-size: 16px; line-height: 1.6; color: var(--ink); }
-@container (max-width: 480px) { .nfg-by-step { padding: 8px 24px; } .nfg-by-step li { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-by-step svg { width: 132px; } .nfg-by-step p { margin-left: 0; } }
+.nfg-by-step svg { display: block; width: 100%; height: auto; } .nfg-by-step b { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; font: 500 calc(18px * var(--letters))/1.5 var(--display); color: var(--brand); }
+.nfg-by-step svg.agreed { margin-top: 26px; } .nfg-by-step .agreed circle { fill: #fff; stroke: #a9b8e6; stroke-width: 1.6; } .nfg-by-step .agreed circle.in { fill: var(--c-nurse); stroke: none; } .nfg-by-step p.agreed { margin: 8px 0 0; font: 500 calc(14px * var(--letters))/1.4 var(--text); }
+.nfg-by-step b i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c-wash); font: 600 calc(14px * var(--letters))/1 var(--text); } .nfg-by-step p { margin: 6px 0 0 40px; font-size: calc(16px * var(--letters)); line-height: 1.6; color: var(--ink); }
+@container (max-width: 480px) { .nfg .nfg-by-step p.agreed { margin-top: 10px; text-align: center; font-size: calc(15.5px * var(--letters)); } .nfg-by-step { padding: 8px 24px; } .nfg-by-step li { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-by-step svg { width: 132px; } .nfg-by-step p { margin-left: 0; } }
 
 /* Windows' high contrast (forced colours): every background goes, and with it bars, squares and marks. So those keep their colours, a drawing stands on a light plate of its own as a photograph would, a button
    has an edge, and what is pointed at has a line round it. (2026-12-29) */
 @media (forced-colors: active) {
   .nfg svg, .nfg i, .nfg-compare .pic s { forced-color-adjust: none; }
-  .nfg svg { background: #eef3fc; border-radius: 8px; }
+  .nfg svg { background: var(--c-wash-light); border-radius: 8px; }
   .nfg button { border: 2px solid ButtonText; } .nfg button:disabled { border-color: GrayText; }
   .nfg :is(.nfg-walk__beyond, .nfg-walk__soft, .nfg-walk__floor, .nfg-marker) { display: none !important; } .nfg .nfg-walk__picture svg { overflow: hidden !important; } /* (over what a walk says of them on a screen) */
   .nfg-stroke { background: none; } :is(.nfg-says.lit, .nfg-stroke.on) { outline: 2px solid Highlight; outline-offset: 2px; }

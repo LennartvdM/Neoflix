@@ -54,7 +54,7 @@ const BEFORE = { x: -1.24, z: 0.66, turn: 1.75 };
 const ASIDE = { x: -1.72, z: 1.0, turn: 1.45 };
 const OUT = v3(-0.5, 0.78, 0.98);
 /** The footage: over the shoulders of who stands before it; and which second of it is on when we arrive. */
-const REAL = { x: 3.05, y: 3.05, z: -2.6, from: -4.7 };
+const REAL = { x: 2.95, y: 2.85, z: -2.6, from: -4.7 };
 const BIG = 1.7; // it is small, and it is what this is about
 const SIDE = 0.125; // from its middle to its side, where a hand has it
 const CLOUD = { x: -2.1, y: 2.5, z: 1.0, s: 0.42 };
@@ -196,7 +196,7 @@ export default function offer({ scene }) {
   const who = thinker(scene);
   const lens = who.lens('offer');
   const them = stretched(company(scene));
-  const real = broll('glasses', { h: 3.2 });
+  const real = broll('glasses', { h: 4.9 });
   real.position.set(REAL.x, REAL.y, REAL.z);
   // The idea, and the thing.
   const mark = headset();

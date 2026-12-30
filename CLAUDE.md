@@ -137,6 +137,10 @@ working in; they're short, and GitHub renders them when browsing too.
 - **The second layer** → `website/wider/` (read `SHAPE.md`, then `LOG.md`): behind a
   question of the story, a page like a comic, with the same characters in small acts.
   The first is `/questions/what-changed`.
+- **The look** → `website/travelling/look.js` (2026-12-30): the 24 things one can choose and the 50 colours that follow, each with a name. Pages, drawings and the film's people listen to it: say `var(--c-doctor)`, never the number;
+  `look.css` is written from it (`scripts/travelling-look.mjs`, in `build.sh`). The pattern sheet with a control for each is at `/travelling/?look` (`Board.jsx`), and Framer has the same list.
+- **Peeks** → `website/travelling/peek/` (read its README): what one sees of a page, a section, a sheet or a paper by pointing at a link to it. How much is decided by two short lists
+  (`levels.js`: where the link stands, what it points at; the lower counts), never per link; a new section has one by itself.
 - **Our own parts** → `website/wider/OWN-PARTS.md`: what the old toolbox was used for, and where the new site does that itself; `scripts/own-parts.mjs` (in `build.sh`)
   counts what still leans on it. A sheet's size on paper is measured (`scripts/travelling-paper.mjs`, needs `dist/` served, then build again), and its Word file is made by the build.
 - **The site in Framer** → `website/framer/` on `claude/neoflix-framer`, for the Framer Awards (2026-12-29): a bridge that takes this site as it is; never a fork.

@@ -13,7 +13,7 @@ const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://lo
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 // (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing|ends|into`: one of them.)
-const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
+const only = process.argv.slice(2).find((a) => !a.startsWith('-') && !/^https?:/.test(a)) || null; // (with or without the `--only`: without it, a name was not heard, and all eight ran at once)
 const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
   const page = await context.newPage();
@@ -307,7 +307,7 @@ const inWindow = async (name, viewport, phone) => {
   const said = await marks();
   if (said.out || said.is.length !== 1) fault('the marks', `${said.out} of ${said.all} stand outside the strip, and ${said.is.length} say where one is`);
   if (!phone) {
-    for (const [slug, name] of [['the-room', 'The room'], ['to-decide', null]]) {
+    for (const [slug, name] of [['the-room', 'The room'], [ORDER.at(-1), null]]) {
       const label = await page.evaluate(([slug_, name_]) => { const all = [...document.querySelectorAll('.trv-pg__marks button')]; return (name_ ? all.find((x) => x.getAttribute('aria-label').startsWith(name_)) : all[all.length - 1])?.getAttribute('aria-label'); }, [slug, name]);
       if (!label) { fault('the marks', `none for ${slug}`); continue; }
       await page.click(`.trv-pg__marks button[aria-label="${label}"]`);
@@ -629,7 +629,7 @@ const intoAndBack = async () => {
     const how = `${at} at ${viewport.width}${more.reducedMotion ? ', without motion' : ''}`;
     await page.goto(`${base}/travelling/${at.startsWith('?') ? at : `?at=${at}`}`);
     await page.waitForSelector('.trv-film[data-plays]', { state: 'attached', timeout: 60000 }).catch(() => fault(`${how}: no film`));
-    const door = page.locator('.trv-wayin.shown .trv-wayin__more:not(.later), .trv-words__under :is(a, button)').first();
+    const door = page.locator('.trv-wayin.shown .trv-wayin__more:not(.later), .trv-sign.text, .trv-words__more').first();
     const opens = async () => { await door.click({ timeout: 60000 }).catch(() => fault(`${how}: no door`)); await page.waitForSelector('.trv-pg:not(.clears) h1', { state: 'attached', timeout: 15000 }).catch(() => fault(`${how}: does not open`)); };
     // (A busy machine takes its time to begin; once it has, it is a second.)
     const settles = async () => { await page.waitForTimeout(300); await page.waitForFunction(() => !document.querySelector('.trv-pg')?.hasAttribute('data-enters'), null, { timeout: 20000 }).catch(() => null); await page.waitForTimeout(500); };
@@ -648,7 +648,7 @@ const intoAndBack = async () => {
     }
     await page.locator('.trv-pg__band > .trv-pg__film').click();
     await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 8000 }).catch(() => fault(`${how}: the page stays after it is shut`));
-    if (!(await page.waitForFunction(() => document.activeElement?.matches('.trv-wayin__more, .trv-words__under *'), null, { timeout: 8000 }).catch(() => null))) fault(`${how}: back in the film the focus isn't on the door`);
+    if (!(await page.waitForFunction(() => document.activeElement?.matches('.trv-wayin__more, .trv-sign.text, .trv-words__under *'), null, { timeout: 8000 }).catch(() => null))) fault(`${how}: back in the film the focus isn't on the door`);
     if (await page.evaluate(() => { const el = document.querySelector('.trv-words:not(.gone)'); const own = getComputedStyle(el); return own.opacity !== '1' || !['none', '0px'].includes(own.translate); })) fault(`${how}: the film's own words don't come back`);
     // Shut while it still comes in, and opened again: then it is simply there. And a turn of the wheel during it is heard.
     await opens();

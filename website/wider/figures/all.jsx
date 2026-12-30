@@ -12,8 +12,9 @@ import { Teach } from './teach';
 import { Got } from './got';
 import { Stayed } from './stayed';
 import { Guess } from './guess';
-import { Cases, Guidelines, Keep, Newcomer, Rehearsed, Three, Unseen, Which, Write } from './own';
+import { Cases, Guidelines, Keep, Newcomer, Rehearsed, Three, Unseen, Which, Whose, Write } from './own';
 import { Moment } from './moments';
+import { Crumbs, Free, Pays, Share, Stays } from './faq';
 import { Edits, Twice } from './twice';
 import { Sum } from './sum';
 import { Rounds } from './rounds';
@@ -113,7 +114,7 @@ export default {
   'ran-into': RanInto,
   road: Road,
   guess: Guess,
-  keep: Keep, guidelines: Guidelines, three: Three, write: Write, cases: Cases, which: Which, newcomer: Newcomer, unseen: Unseen, rehearsed: Rehearsed,
+  keep: Keep, guidelines: Guidelines, three: Three, write: Write, cases: Cases, which: Which, newcomer: Newcomer, unseen: Unseen, rehearsed: Rehearsed, whose: Whose,
   moment: Moment,
   twice: Twice, edits: Edits,
   sum: Sum,
@@ -141,6 +142,7 @@ export default {
   ways: Ways,
   'who-sees': WhoSees,
   worries: Worries,
+  free: Free, pays: Pays, stays: Stays, crumbs: Crumbs, share: Share,
   works: Works,
   yours: Yours,
 };

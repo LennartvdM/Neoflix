@@ -50,7 +50,7 @@ Afterwards the researchers timed the same thing on the recordings.
 They compared 48 of them.
 
 In 44 the recording showed a longer time than the form.
-In half of all 48 it was at least a quarter longer.
+In more than half of all 48 it was at least a quarter longer.
 In five it was at least twice as long.
 
 The researchers found the written times too inaccurate to use in their first article.

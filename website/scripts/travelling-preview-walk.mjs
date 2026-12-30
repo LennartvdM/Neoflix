@@ -55,6 +55,12 @@ if (!wrong.length) {
   await page.waitForSelector('.trv-film.shown[data-plays]:not([data-old])', { timeout: 30000 }).catch(() => wrong.push('the graphics were taken away, and the film does not come back'));
   if ((await on()) !== was) wrong.push(`the graphics were taken away at ${was}, and now it is ${await on()}`);
 }
+// And a page of text, opened by its address: it comes, dressed, with its own scroll. (On 2026-12-30 the pages had lost their styles, and a walk through the film alone did not see it.)
+await page.setViewportSize({ width: 1185, height: 880 });
+await page.goto(`http://127.0.0.1:${server.address().port}/index.html?read=two-units`);
+await page.waitForSelector('.trv-pg h1', { timeout: 30000 }).catch(() => wrong.push('?read=two-units: no page'));
+const dressed = await page.evaluate(() => ({ h1: getComputedStyle(document.querySelector('.trv-pg h1') || document.body).fontFamily, scroll: getComputedStyle(document.querySelector('.trv-pg__scroll') || document.body).overflowY }));
+if (!dressed.h1.includes('Space Grotesk') || !/auto|scroll/.test(dressed.scroll)) wrong.push(`a page of text has lost its styles: ${JSON.stringify(dressed)}`);
 await browser.close();
 server.close();
 if (seen.length < ALL && !wrong.length) wrong.push(`came no further than ${seen.at(-1)}`);

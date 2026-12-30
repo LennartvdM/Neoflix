@@ -16,28 +16,24 @@
   --up-row: 1; /* and those in a row, where the stage is not wide either */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%; /* (the letters are as large as the stage is: a phone that enlarges them by itself has them run out of their place) */
-  --ink: #16163a;
+  --ink: var(--c-ink);
   /* Small letters are in soft, mute and teal: each at least 4.5 to 1 on the wall and on the page (EXPLORATION.md, round 171). */
-  --ink-soft: #454a6c;
-  --ink-mute: #5c6084;
-  --brand: #1c1c6e;
-  --accent: #3b5bdb;
-  --teal: #0c6a70;
+  --ink-soft: var(--c-ink-soft);
+  --ink-mute: var(--c-ink-mute);
+  --brand: var(--c-brand);
+  --accent: var(--c-accent);
+  --teal: var(--c-teal);
   --mint: #9fdde3;
-  --night: #0f1628;
+  --night: var(--c-night);
   --night-soft: #cfd8ee;
   --slate: #2c3857; /* a dark card that has been read */
-  --card: #ffffff;
-  --bg0: #eef3fb;
-  --bg1: #dfe7f3;
-  --bg2: #d3deed;
-  --page: #cfd9e8;
-  --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --text: 'Inter', system-ui, sans-serif;
+  --card: var(--c-card);
+  --bg0: var(--c-ground-light);
+  --bg1: var(--c-ground);
+  --bg2: var(--c-ground-deep);
+  --page: var(--c-ground-edge);
   --shadow: 0 1px 2px rgba(20, 20, 58, 0.05), 0 12px 34px rgba(20, 20, 58, 0.09);
   --shadow-hi: 0 2px 4px rgba(20, 20, 58, 0.08), 0 18px 44px rgba(20, 20, 58, 0.16);
-  /* A little overshoot: a card arrives and settles. */
-  --ease: cubic-bezier(0.2, 0.9, 0.25, 1.06);
 
   position: fixed;
   inset: 0;
@@ -250,10 +246,13 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-console.line.open { height: 158px; background: rgba(248, 251, 255, 0.92); }
 .line .trv-console__brand small { position: absolute; left: 0; top: 74px; margin: 0; transition: opacity 0.2s; }
 .line:not(.open) .trv-console__brand small { opacity: 0; }
+.trv-console__contents { left: 140px; top: 14px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(28, 28, 110, 0.05); color: var(--ink-soft); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.trv-console__contents:hover { color: var(--brand); background: rgba(59, 91, 219, 0.14); }
 .line .trv-console__ask { left: 164px; top: 10px; width: 372px; }
+.line.films .trv-console__ask { left: 246px; width: 300px; }
 .line .trv-console__ask h2 { font-size: 20px; }
 .line .trv-console__units { left: 556px; top: 15px; }
-.line .trv-console__note { left: auto; right: 112px; top: 21px; width: auto; white-space: nowrap; }
+.line .trv-console__note { left: auto; right: 112px; top: 30px; translate: 0 -50%; width: auto; max-width: calc(250px * var(--up-row)); text-align: right; text-wrap: balance; line-height: 1.25; } /* (one source stays on one line; two take two, or they run into the hospitals) */
 .line .trv-console__more { right: 20px; top: 13px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(28, 28, 110, 0.06); cursor: pointer; display: grid; place-items: center; transition: background-color 0.2s, opacity 0.6s 0.5s; }
 .trv-console__more:hover { background: rgba(59, 91, 219, 0.14); }
 .trv-console__more svg { width: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -612,6 +611,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-sign__tag { font: 600 calc(11.5px * (0.5 + 0.5 * var(--up)))/1.2 var(--text); letter-spacing: 0.07em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
 .trv-sign b { font: 500 17px/1.2 var(--display); color: var(--brand); white-space: nowrap; }
 .trv-sign i { position: absolute; right: 16px; top: 50%; margin-top: -10px; width: 20px; height: 20px; font: 400 18px/20px var(--text); text-align: center; color: var(--accent); }
+.trv-sign.text .trv-sign__face { padding-right: 18px; }
 .trv-sign:hover .trv-sign__face { background: #fff; }
 .trv-stage.is-aimed .trv-sign:hover .trv-sign__face { box-shadow: 0 0 0 2px var(--accent), var(--shadow-hi); }
 .trv-sign:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 16px; }
@@ -795,7 +795,13 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__more::after { content: ' →'; }
 .trv-words__more:hover { text-decoration-color: currentColor; }
 /* (Where the stage is not wide the row is one line: the way to the page and the first of what it rests on. The page has them all.) */
-:is(.snug, .pocket.upright, .lying) .trv-words__more ~ a ~ a { display: none; }
+:is(.snug, .pocket.upright, .lying) .trv-words__more ~ a ~ a,
+.snug .trv-words__under.doored a ~ a { display: none; }
+.trv-words__film + .trv-words__under.doored { margin-top: 8px !important; }
+.trv-words__parts ~ .trv-words__film:has(+ .doored) { margin-top: 10px !important; }
+.trv-words__parts:has(~ .doored) { margin-top: 11px !important; }
+.snug .trv-words__under.doored { margin-top: 6px !important; } /* (the card stands under it) */
+.snug .trv-words__film + .trv-words__under.doored { display: none; }
 .trv-words__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 .trv-words__under { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 calc(14px * var(--up))/1.3 var(--text); color: var(--ink-mute); margin-top: 22px !important; animation: trv-appear 0.6s ease-out both; }
 .trv-words__under a { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(59, 91, 219, 0.3); text-underline-offset: 3px; white-space: nowrap; }
@@ -851,9 +857,11 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    upright, with the film above and its caption at the foot. The same
    things in the same order (UPRIGHT in world.js). ─────────────────── */
 .snug .line .trv-console__ask { left: 154px; width: 314px; }
+.snug .line.films .trv-console__ask { left: 250px; width: 218px; }
+.snug .trv-console__contents { left: 138px; padding: 6px 11px; }
 .snug .line .trv-console__ask h2 { font-size: 17.5px; }
-.snug .line .trv-console__units { left: 474px; gap: 2px; }
-.snug .line .trv-console__units button { padding: 5px 10px; }
+.snug .line .trv-console__units { left: 469px; gap: 2px; }
+.snug .line .trv-console__units button { padding: 5px 8px; }
 .snug .line .trv-console__units button.all { margin-left: 4px; }
 .snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: calc(192px * var(--up-row)); white-space: normal; text-wrap: balance; font-size: calc(11px * var(--up-row)); line-height: 1.2; text-align: right; } /* (two lines, also with two sources: three run to the foot of the panel) */
 .snug .trv-words__label { font-size: calc(14px * var(--up-row)); --most: calc(150px * var(--up-row)); } /* (side by side: three of them come close to each other) */
@@ -866,14 +874,16 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .line .trv-console__brand { left: 22px; top: 26px; }
 .upright .line .trv-console__brand button { font-size: 0; }
 .upright .line .trv-console__mark { width: 24px; height: 5px; }
-.upright .line .trv-console__ask { left: 62px; top: 9px; width: auto; right: 70px; }
+.upright .line.line .trv-console__ask { left: 62px; top: 9px; width: auto; right: 70px; }
+.upright .line .trv-console__contents { left: auto; right: 66px; top: 13px; }
+.upright:not(.pocket) .line.line .trv-console__ask { right: 172px; }
 .upright .line .trv-console__ask h2 { font-size: 22px; }
 .upright .line .trv-console__more { top: 11px; }
 .upright .line .trv-moves { top: 11px; }
 .upright .line .trv-console__units { left: 18px; top: 54px; }
 .upright .line .trv-console__units button { padding: 5px 11px; }
 .upright .line .trv-console__units button.all { margin-left: 2px; }
-.upright .line .trv-console__note { left: auto; right: 24px; top: 61px; }
+.upright .line .trv-console__note { left: auto; right: 24px; top: 65px; }
 .upright .line .trv-console__brand small { left: 208px; top: 130px; }
 .upright .line .trv-console__depth { left: 14px; top: 106px; }
 .upright .line .trv-console__switch { left: 18px; right: auto; top: 146px; }
@@ -1004,7 +1014,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-console.line { height: 122px; }
 .pocket.upright .trv-console.line.open { height: 330px; }
 .pocket.upright .line .trv-console__brand { left: 18px; top: 22px; }
-.pocket.upright .line .trv-console__ask { left: 56px; top: 10px; right: 84px; }
+.pocket .trv-console__contents, .lying .trv-console__contents { display: none; }
+.pocket.upright .line.line .trv-console__ask { left: 56px; top: 10px; right: 84px; }
 .pocket.upright .line .trv-console__ask h2 { font-size: 29px; }
 .pocket.upright .line .trv-console__ask b { font-size: 19px; }
 .pocket.upright .line .trv-console__more { width: 62px; height: 62px; right: 12px; top: 4px; }
@@ -1020,7 +1031,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .line .trv-console__switch { left: 14px; top: 204px; }
 .pocket.upright .line .trv-console__switch button { font-size: 21px; padding: 9px 20px; }
 .pocket.upright .line.published .trv-console__switch { left: 14px; top: 62px; }
-.pocket.upright .line .trv-console__note { left: 22px; right: auto; top: 280px; font-size: 20px; }
+.pocket.upright .line .trv-console__note { left: 22px; right: auto; top: 280px; font-size: 20px; translate: none; max-width: none; white-space: nowrap; text-align: left; }
 .pocket.upright .line:not(.open) .trv-console__note { opacity: 0; pointer-events: none; }
 .pocket.upright .line .trv-console__whole { right: 24px; top: 210px; }
 .pocket.upright .trv-console.line.films.open { height: 192px; }
@@ -1099,10 +1110,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .line .trv-console__brand button { font-size: 0; }
 .lying .line .trv-console__mark { width: 26px; height: 6px; }
 .lying .line .trv-console__brand small { display: none; }
-.lying .line .trv-console__ask { left: 84px; top: 9px; width: 400px; }
+.lying .line.line .trv-console__ask { left: 84px; top: 9px; width: 400px; }
 .lying .line .trv-console__ask h2 { font-size: 23px; }
 .lying .line .trv-console__ask b { font-size: 15px; }
-.lying.tight .line .trv-console__ask { width: 246px; top: 7px; height: 40px; gap: 9px; }
+.lying.tight .line.line .trv-console__ask { width: 246px; top: 7px; height: 40px; gap: 9px; }
 .lying.tight .line .trv-console__ask h2 { font-size: 17px; line-height: 1.1; white-space: normal; text-wrap: balance; }
 .lying .line .trv-console__units { left: auto; right: 124px; top: 13px; gap: 2px; }
 .lying .line .trv-console__units button { font-size: 16.5px; padding: 7px 13px; }
@@ -1114,7 +1125,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .line .trv-console__switch { left: 84px; right: auto; top: 134px; }
 .lying .line.published .trv-console__switch { left: auto; right: 76px; top: 10px; }
 .lying .line .trv-console__switch button { font-size: 16.5px; }
-.lying .line .trv-console__note { right: 24px; top: 150px; font-size: 15px; }
+.lying .line .trv-console__note { right: 24px; top: 150px; font-size: 15px; translate: none; max-width: none; white-space: nowrap; }
 .lying .line:not(.open) .trv-console__note { opacity: 0; pointer-events: none; }
 .lying .trv-console.line.films.open { height: 128px; }
 .lying .line.films .trv-console__note { top: 88px; }
