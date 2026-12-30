@@ -926,6 +926,15 @@ The reader of 460 named worries the story never touches. **Asked:** does the sit
 page has it. Also nothing for "how long does it take", "AI", "subpoena", "if someone cries"; "complaint" lands on the family's page. All of it went to the wider site's session, whose text it is.
 **The ball** in the room where somebody learns to walk, which the same reader couldn't place: in its own act it is plain (two bars, a therapist walking backwards, and sat on it). Left alone.
 
+### 463. A part of a page has an address (2026-12-30)
+
+Found while looking at a new part ("Does it get in the way?", the wider site's answer to 462): its link, opened from outside, led to the top of the page. Inside the site a link to a part always worked, by the click; the address never said which part.
+For a site that colleagues are to send each other pieces of, that is the wrong half to have.
+**Built** (`site.js`: `partAddress`, `partAt`, `atPart`): `/questions/being-recorded#does-it-get-in-the-way`, made from the part's name, so a new part has one by itself. It opens there, on a phone too; every link to a part carries it (a new tab,
+"copy link"); and the address goes along with what one is reading, half a second later, without adding stops for Back. A name that is no more opens the page at its top.
+**Kept.** `travelling-pages.mjs address` tries it: from outside, loaded again, typed, followed, Back.
+**To know:** renaming a part changes its address. Once the site is live an old name may need a line that leads on.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

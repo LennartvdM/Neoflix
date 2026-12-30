@@ -32,7 +32,7 @@ import { find } from '../wider/find.js';
 import Figure, { GLANCE, MOMENT, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf, aloneOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
-import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress, pageUnder } from './site.js';
+import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, atPart, homeOf, pageAddress, pageUnder, partAddress, sameAddress } from './site.js';
 import { paced } from './phone.js';
 import { asPhone } from './phone-pages.js';
 import { STAGE } from './world.js';
@@ -82,7 +82,7 @@ function Go({ to, does, children, ...rest }) {
       event.preventDefault();
       does.onRead(slug, kind === 'sheets' ? `sheet-${name}` : part ? { part } : null);
     };
-    return <a href={to.split('#')[0]} data-peek={to} onClick={onClick} {...rest}>{children}</a>;
+    return <a href={kind === 'sheets' ? to.split('#')[0] : partAddress(slug, part)} data-peek={to} onClick={onClick} {...rest}>{children}</a>;
   }
   if (to.startsWith('/')) return <Link to={to} data-peek={to} onClick={does.onLeave} {...rest}>{children}</Link>;
   return <a href={to} data-peek={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
@@ -558,7 +558,8 @@ function Place({ slug, does, on, along, thread, side }) {
 
 /** Where on its page a part is: `part` is its name in more.js. (A part without a name, a quote, has no place of its own: then the page's top.) */
 const anchorOf = (page, part) => {
-  const n = part ? (MORE[page] || []).findIndex((x) => x.name === part) : -1;
+  const named = (is) => (MORE[page] || []).findIndex((x) => x.name && is(x.name));
+  const n = part ? Math.max(named((name) => name === part), named((name) => sameAddress(name, part))) : -1;
   return n >= 0 ? partId(n) : null;
 };
 /** A way straight to a part of a page, or to a sheet on its page. */
@@ -570,7 +571,7 @@ function To({ page, part, sheet, does, children, ...rest }) {
     event.preventDefault();
     does.onRead(slug, anchor);
   };
-  return <a href={pageAddress(slug)} data-peek={sheet ? `/sheets/${sheet}` : `/questions/${slug}${part ? `#${part}` : ''}`} onClick={onClick} {...rest}>{children}</a>;
+  return <a href={sheet ? `${pageAddress(slug)}#sheet-${sheet}` : partAddress(slug, part)} data-peek={sheet ? `/sheets/${sheet}` : `/questions/${slug}${part ? `#${part}` : ''}`} onClick={onClick} {...rest}>{children}</a>;
 }
 
 /**
@@ -1060,6 +1061,12 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   // Along a thread: { id, n: the stop, d: from which side }. It stays while one goes on reading, until it is closed.
   const [along, setAlong] = useState(null);
   const [reads, setReads] = useState({ slug, part: null }); // the section one is reading
+  // And the address says so too, for who sends it to somebody. (Not at every section one only passes.)
+  useEffect(() => {
+    if (isContents || reads.slug !== slug || shuts) return undefined;
+    const id = setTimeout(() => atPart(slug, reads.part, reads.sheet && Object.keys(SHEETS).find((name) => SHEETS[name].title === reads.sheet)), 500);
+    return () => clearTimeout(id);
+  }, [slug, reads, shuts]);
   const showsStrand = () => requestAnimationFrame(() => { const el = paperRef.current.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__strand'); if (el) bring(el, calm() ? 'auto' : 'smooth'); });
   const goesAlong = (thread, n, d) => {
     if (!thread) return void setAlong(null);
