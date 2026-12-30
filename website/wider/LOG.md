@@ -31,6 +31,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 137 · Halfway
+
+"Can I stop the recording?" (round 135) led nowhere good, because no page says it, and neither does any of our sources: they are about asking before and after. **Now** it is one of the questions on "What you could ask first", marked as ours, and it stands under
+what we don't know. The search leads there. Also merged: the footage session's second round, with the owner's own shots from the session film.
+
 ### 136 · The researcher's own strip
 
 From the own-parts session, at the owner's request: "In four pictures" on "Can two units watch together?", the strip from paper 6 (figure 1, CC BY) acted out. Read beside "How they went about it", which stands under it: the four say what to do, the six
