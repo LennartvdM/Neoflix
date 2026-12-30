@@ -43,7 +43,7 @@ function Keeps({ at: n, lit }) {
         {BARS.map(([is, d, long, where], k) => (
           <g key={is} data-is={is} className={`kept${k < rows ? ' on' : ''}${lit === is || (lit === 'small' && k < 2) ? ' lit' : ''}`} transform={`translate(0 ${TOP + k * ROW})`}>
             <text x="20" y="15" className="many">{long}</text><text x="20" y="32" className="where">{where}</text>
-            {d ? <g className="long" style={{ transform: `translate(${LEFT}px, 0px) scaleX(${wide(d) / LONG})` }}><rect width={LONG} height={HIGH} /></g> : <rect x={LEFT} y="0" width={LONG} height={HIGH} rx="6" className="unknown" />}
+            {d ? <g className="long" style={{ transform: `translate(${LEFT}px, 0px) scaleX(${wide(d) / LONG})` }}><rect width={LONG} height={HIGH} /></g> : <path d={`M${LEFT + LONG * 0.4} 0 H${LEFT + 6} q-6 0 -6 6 V${HIGH - 6} q0 6 6 6 H${LEFT + LONG * 0.4}`} className="unknown" />}
             {/* (Longer only if somebody agrees.) */}
             {k < 2 ? <rect x={LEFT + wide(d)} y="0" width={LONG * 0.12} height={HIGH} className={`more${n === 2 && lit === 'consent' ? ' on' : ''}`} /> : null}
           </g>

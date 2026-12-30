@@ -55,6 +55,22 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 147 · The picture stories, step by step, by somebody else (2026-12-30)
+
+The thirteen walks, every stop with its text, to a reader who hadn't seen them. All the counts were right. What was drawn wasn't:
+
+- *How it was for parents*: right after "Four of these children had died" the recording lost its colours, and the child in it turned white. It was meant to step back for the text. **It keeps its colours now, all the way.** The worst one, and I had
+  looked at it more than ten times, one stop at a time.
+- *On the day*: the doctor behind the bed was drawn in front of the child, and sat on it. The bed comes last now.
+- *What the units ask*: Melbourne's waiver had a signature, and so had the few sentences for one's own ward: as if parents had to sign where nobody asks them. A sheet with a tick, and a balloon. Somebody of the family is on the recording now as
+  soon as the text is about that, not only when it is pointed at. The ethics committee has bodies.
+- *The hours in Leiden*: seventeen come, and nine were drawn. All seventeen now, because the next stop multiplies by it.
+- *The first look*: others peeped round a corner; the door is closed now. A clock at four stood for "two to three hours"; two hours and a dotted third. The beginning and the end, which can go, hang loose before one points at them.
+- *How long*: Vienna's "not described" was a dashed bar of exactly seven years; it's open at the end. *A mistake*: the court's balloon is on the court's side, the director is no longer dressed as "you", and the questions aren't ticked yet.
+  *Does it work*: two times nineteen dots looked like a score that stayed the same; the title says that they are recordings.
+- Not taken in: "five times in fifteen months" against four marks in a year (it says "in a year"); that asking twice (Being recorded) and three times (Asking three times) differ: for the texts, passed on.
+- **Lesson:** look at a walk as a strip, all stops beside each other with their words. One at a time each was fine; the harm was in the step from one to the next. My first photographs for the reader were all of the first stop: look at what you send.
+
 ### 146 · Read by somebody who only had the pictures (2026-12-30)
 
 Two of the seven counts of today had to be put right by somebody else, so seventeen charts went to a reader who saw nothing but the picture and the heading over it, and was asked what the numbers are numbers of. What they misread:

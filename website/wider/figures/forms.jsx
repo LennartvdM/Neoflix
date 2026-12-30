@@ -22,7 +22,7 @@ const STOPS = [
   { title: 'Eighteen sessions' },
   { title: '179 forms', roles: true },
   { title: 'Safe enough to speak', not: 'safe' },
-  { title: 'Room to speak, and the rules', not: 'speak', or: 'rules' },
+  { title: 'Room to speak', not: 'speak', or: 'rules' },
   { title: 'Better care', not: 'better' },
   { title: 'Your ward', yours: true },
 ];
