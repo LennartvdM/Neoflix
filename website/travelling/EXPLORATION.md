@@ -805,6 +805,11 @@ only after the LAST place of a plan: a long plan is coarse everywhere else, and 
 A check is worth something once it has found the fault it is for.
 The child who leaps in the corridor (445) does so outside the picture: nothing to do.
 
+### 447. Merged, and the checks that hadn't run since the conversation (2026-12-30)
+
+The illustration's rounds 139 to 142 are in (the last repairs a blue face on "What you could keep count of"; on a phone no letter in a drawing is under 12 pixels any more). Not run since the story became a conversation (442), and all good now:
+`travelling-pages` (window, phone, paper), and the sweeps `desk` (96 places) and `beside` (80).
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
