@@ -14,7 +14,7 @@ const Clock = () => <><Stroke d="M-16 -6 L-22 0 M16 -6 L22 0" w={4} /><circle cy
 const Family = () => { const id = useId().replace(/:/g, ''); return (
   <>
     <rect x="-36" y="-62" width="72" height="62" rx="5" fill="#c6cffa" stroke={LINE} strokeWidth="1.8" /><rect x="-29" y="-55" width="58" height="48" rx="2" fill="#fff" />
-    <clipPath id={id}><rect x="-29" y="-55" width="58" height="48" /></clipPath><g clipPath={`url(#${id})`}><path d="M-27 -4 Q-26 -24 -13 -24 Q0 -24 1 -4 Z" fill="#a9b5d8" /><path d="M0 -4 Q1 -22 14 -22 Q27 -22 28 -4 Z" fill="#b9c8e4" /><Head x={-13} y={-34} k={0.62} as="parent" look={0.5} /><Head x={14} y={-32} k={0.58} as="partner" look={-0.5} /><Child x={3} y={-14} k={0.5} /></g>
+    <clipPath id={id}><rect x="-29" y="-55" width="58" height="48" /></clipPath><g clipPath={`url(#${id})`}><path d="M-27 -4 Q-26 -24 -13 -24 Q0 -24 1 -4 Z" fill="#a9b5d8" /><path d="M0 -4 Q1 -22 14 -22 Q27 -22 28 -4 Z" fill="#b9c8e4" /><Head x={-13} y={-34} k={0.62} as="parent" look={0.15} /><Head x={14} y={-32} k={0.58} as="partner" look={-0.15} /><Child x={3} y={-14} k={0.5} /></g>
   </>
 ); };
 const Safe = () => <><rect x="-32" y="-56" width="64" height="54" rx="7" fill="#dde6f3" stroke={LINE} strokeWidth="1.8" /><rect x="-25" y="-49" width="50" height="40" rx="4" fill="#f4f7fd" stroke={LINE} strokeWidth="1.4" /><circle cx="4" cy="-29" r="11" fill="#fff" stroke={LINE} strokeWidth="1.8" /><Stroke d="M4 -37 V-21 M-4 -29 H12" w={2.4} c="#5f76e6" /><Stroke d="M-18 -37 V-21" w={3.4} /><Stroke d="M-22 -1 H-16 M16 -1 H22" w={4} /></>;

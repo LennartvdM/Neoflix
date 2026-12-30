@@ -14,7 +14,7 @@ const Bedside = ({ x, y = 152, k = 1.15 }) => <g transform={`translate(${x} ${y}
 const SCENES = [
   [
     <><Person x={74} y={156} k={1.45} as="doctor" look={0.8} /><Bedside x={86} /><Person x={246} y={196} k={1.6} as="nurse" look={-0.75} hands={[[-22, -30], [24, -22]]} /><Cam x={214} runs /></>,
-    <><Person x={82} y={156} k={1.5} as="doctor" look={0.5} /><Person x={176} y={156} k={1.5} as="nurse" look={-0.5} /><Bedside x={130} k={1.25} /><Cam x={262} opacity="0.3" /></>,
+    <><Person x={82} y={156} k={1.5} as="doctor" look={0.2} /><Person x={176} y={156} k={1.5} as="nurse" look={-0.2} /><Bedside x={130} k={1.25} /><Cam x={262} opacity="0.3" /></>,
   ],
   [
     <><rect x="92" y="12" width="116" height="160" rx="6" fill="#dfe6f8" stroke={LINE} strokeWidth="2" /><rect x="116" y="32" width="68" height="40" rx="5" fill="#f7f9ff" stroke={LINE} strokeWidth="1.6" /><circle cx="196" cy="104" r="4.5" fill={LINE} /><Person x={56} y={206} k={1.55} as="nurse" turned /><Person x={244} y={206} k={1.55} as="nurse" turned /><Over x={56} y={206} k={1.55} says="ask" /><Over x={244} y={206} k={1.55} says="ask" /></>,

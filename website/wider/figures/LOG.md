@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 125 · Nobody kisses (2026-12-30)
+
+The story's session saw it in the new *What gets missed*: the two at the bed stood with their heads against each other. The owner has said of that in the film "it looks like they're kissing", and it is a rule there.
+
+- Those two now stand at the two ends of the table, with the child between them.
+- Then all drawings measured (`scripts/figures-pairs.mjs`, new): how far apart two heads are and which way they look, on the sheet with every figure and every stop, and on the contents. 23 pairs; one was a patient
+  lying down, and all the others are mended: *Who you need*, *Hardly any time to prepare*, *How it goes in Melbourne*, *Once in a while, together*, *Coaching in Melbourne*, the photo of a family on the
+  desk, three of the units' small pictures, the parents with their picture, and the two at the bed in *What people were hesitant about*. Most only had to look ahead. *The rule is in `BRIEF.md` now.*
+
 ### 124 · Why it isn't on the recording (2026-12-30)
 
 *What gets missed* said the least of all when small: four strips that look alike, the first one empty, and half the column free under each.
