@@ -31,6 +31,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 136 · The researcher's own strip
+
+From the own-parts session, at the owner's request: "In four pictures" on "Can two units watch together?", the strip from paper 6 (figure 1, CC BY) acted out. Read beside "How they went about it", which stands under it: the four say what to do, the six
+say how these two did it, with what a unit has to know before it starts (asking again, taking names out, sharing the screen). They don't get in each other's way. Both kept as they are.
+
 ### 135 · Asked as a colleague would
 
 Thirty-four things typed into the field on the contents page, as somebody on a ward would put them. Expected a few misses. Four gave nothing ("my boss says no", "shame", "punished", "hierarchy") and six led somewhere else: "does it save lives" to the equipment,
