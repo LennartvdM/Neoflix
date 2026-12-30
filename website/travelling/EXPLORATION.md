@@ -823,6 +823,11 @@ persuaded and in which order, what each place is there to do, the bend in the ca
 **Learned:** the storyboard and the words show what there is, not why, and without the why the first thing anybody proposes is a fault that a camera finds. And one real point came out of writing it: the words nowhere name the bend; only the pictures and the
 colleague's line beside place 10 do.
 
+### 450. On paper a source stays with its text (2026-12-30)
+
+Printed, two pages ended with a sheet that held one line, "From: ...", and three more sheets began with one. Now where something is from never begins a sheet, and the paragraph before it stays whole (`page.css`, print). The seven bad sheets are
+gone, for one sheet more on the whole site (139 to 140). **Learned:** `break-before: avoid` by itself moved one line of the paragraph along, against `widows: 3`; only when that paragraph isn't broken either does the heading come along too.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
