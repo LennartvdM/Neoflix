@@ -150,6 +150,7 @@ gets one or two walks, for what matters most on it.
 - **In high contrast** (forced colours) backgrounds go: draw a mark as `<i>` or in an `<svg>`, those keep their colour (the block at the end of `figures.css`).
 - **A number in a figure is counted in the source**, not taken from a word in the text. "Half", "most" and "a third" are roundings there: draw them as roughly as they are said, or look the number up (or ask the wider
   site's session, who counts it in the paper).
+- **A page can be read without a single drawing** (`Plain.jsx`; `node scripts/figures-without.mjs <address>`): their file may not come, and somebody may print before it has.
 - **Two without a face who stand close and turn to each other are kissing** (the owner, of the film). So room between their heads for more than half a head, or both look ahead, or down at what lies between them.
   `node scripts/figures-sheet.mjs <file>`, and then `node scripts/figures-pairs.mjs <file>` finds them, also in every stop of a walk; it takes a page's address as well.
 - **Colour never says it alone.** What counts is filled against open, or dark against light, and has its number beside it. A doctor is darker than a nurse, so that holds for whoever can't tell indigo from teal;
