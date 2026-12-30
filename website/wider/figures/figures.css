@@ -269,6 +269,10 @@
   .nfg:not(.in) .nfg-a-peek { transform: translateX(36px); }
   .nfg:not(.in) .nfg-a-pass { transform: translateX(-20px) rotate(-6deg); }
 }
+/* The drawings aren't here (Figure.jsx): their place is kept, and only if they don't come, or on paper, there are the plain words. */
+.nfg-plain { display: none; max-width: 68ch; font-size: calc(16px * var(--letters)); line-height: 1.6; } .failed > .nfg-plain { display: block; } .nfg-beside > .nfg.failed { display: none; }
+.nfg-plain section + section { margin-top: 22px; } .nfg-plain h3 { font: 500 calc(18px * var(--letters))/1.3 var(--display); color: var(--brand); } .nfg-plain p { margin: 6px 0 0; } .nfg-plain :is(ul, ol) { display: grid; gap: 10px; margin: 0; padding-left: 22px; } .nfg-plain ol { list-style: decimal; } .nfg-plain ul { list-style: disc; }
+@media print { .nfg.not-here { min-height: 0 !important; } .nfg-plain { display: block; } }
 @media print {
   .nfg .nfg-card { padding: 10px 0; break-inside: avoid; }
   .nfg *, .nfg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -848,10 +852,10 @@
 
 /* The few that are otherwise are open squares: also without colour, or from a black-and-white printer, one sees which they are. */
 .nfg-sign { width: 18px; height: 18px; flex: none; } .nfg-sign rect { fill: #fff; stroke: var(--c-pen); stroke-width: 1.5; } .nfg-sign path { fill: none; stroke: var(--c-ink-soft); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.nfg-sign.up rect { fill: var(--c-nurse); stroke: var(--c-nurse); } .nfg-sign.up path { stroke: #fff; } .nfg-sign.down rect { fill: #2c3a92; stroke: #2c3a92; } .nfg-sign.down path { stroke: #fff; } .nfg-sign.open rect { stroke-dasharray: 2.6 2.4; }
+.nfg-sign.up rect { fill: var(--c-nurse); stroke: var(--c-nurse); } .nfg-sign.up path { stroke: #fff; } .nfg-sign.down rect { fill: var(--c-brand); stroke: var(--c-brand); } .nfg-sign.down path { stroke: #fff; } .nfg-sign.open rect { stroke-dasharray: 2.6 2.4; }
 .nfg-ba .signs ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; font-size: calc(15px * var(--letters)); line-height: 1.4; color: var(--ink); } .nfg-ba .signs li { display: flex; gap: 10px; margin: 0; } .nfg-ba .signs li::before { content: none; } .nfg-ba .signs .nfg-sign { margin-top: 1px; } .nfg-ba .signs > div { align-items: start; }
 .nfg-ba .nfg-key .nfg-sign { width: 15px; height: 15px; vertical-align: -2.5px; margin-right: 4px; }
-.nfg-stopwatch li { align-items: baseline; line-height: 1.35; margin-top: 5px; } .nfg-count i.twice { background: #2c3a92; } .nfg-count i.bit { background: #b3c0f9; box-shadow: inset 0 0 0 1px #8c9df0; } .nfg-count > p { margin: 12px 0 2px; font: 500 calc(14.5px * var(--letters))/1.35 var(--text); color: var(--ink); }
+.nfg-stopwatch li { align-items: baseline; line-height: 1.35; margin-top: 5px; } .nfg-count i.twice { background: var(--c-brand); } .nfg-count i.bit { background: var(--c-doctor-light); box-shadow: inset 0 0 0 1px var(--c-doctor-cap); } .nfg-count > p { margin: 12px 0 2px; font: 500 calc(14.5px * var(--letters))/1.35 var(--text); color: var(--ink); }
 .nfg-count i.no { background: var(--c-card); box-shadow: inset 0 0 0 3px var(--c-nurse); } .nfg-count li i.no { box-shadow: inset 0 0 0 2.4px var(--c-nurse); }
 
 /* Tables with something to look at in them (twice.jsx). */
@@ -875,7 +879,7 @@
 /* Steps with a small scene at each (together.jsx). */
 .nfg-by-step { display: grid; margin: 0; padding: 12px 34px; list-style: none; } .nfg-by-step li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 30px; align-items: start; padding: 26px 0; break-inside: avoid; } .nfg-by-step li:first-child { padding-top: 12px; } .nfg-by-step li:last-child { padding-bottom: 12px; } .nfg-by-step li + li { border-top: 1px solid rgba(28, 28, 110, 0.1); }
 .nfg-by-step svg { display: block; width: 100%; height: auto; } .nfg-by-step b { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; font: 500 calc(18px * var(--letters))/1.5 var(--display); color: var(--brand); }
-.nfg-by-step svg.agreed { margin-top: 26px; } .nfg-by-step .agreed circle { fill: #fff; stroke: #a9b8e6; stroke-width: 1.6; } .nfg-by-step .agreed circle.in { fill: var(--c-nurse); stroke: none; } .nfg-by-step p.agreed { margin: 8px 0 0; font: 500 calc(14px * var(--letters))/1.4 var(--text); }
+.nfg-by-step svg.agreed { margin-top: 26px; } .nfg-by-step .agreed circle { fill: #fff; stroke: var(--c-doctor-light); stroke-width: 1.6; } .nfg-by-step .agreed circle.in { fill: var(--c-nurse); stroke: none; } .nfg-by-step p.agreed { margin: 8px 0 0; font: 500 calc(14px * var(--letters))/1.4 var(--text); }
 .nfg-by-step b i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c-wash); font: 600 calc(14px * var(--letters))/1 var(--text); } .nfg-by-step p { margin: 6px 0 0 40px; font-size: calc(16px * var(--letters)); line-height: 1.6; color: var(--ink); }
 @container (max-width: 480px) { .nfg .nfg-by-step p.agreed { margin-top: 10px; text-align: center; font-size: calc(15.5px * var(--letters)); } .nfg-by-step { padding: 8px 24px; } .nfg-by-step li { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-by-step svg { width: 132px; } .nfg-by-step p { margin-left: 0; } }
 
