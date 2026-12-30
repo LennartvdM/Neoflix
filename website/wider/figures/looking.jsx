@@ -36,7 +36,7 @@ const Wall = ({ one }) => {
       {one ? (
         <>
           <Person x={196} y={218} k={1.24} as="guide" look={-0.75} hands={[[22.4, -18.7]]} />
-          <Stroke d={`M${fx + 66} ${fy + 58} L${fx + 80} ${fy + 78}`} w={7} c="#6c7aa8" /><circle cx={fx + 42} cy={fy + 27} r="39" fill="#fff" fillOpacity="0.16" stroke="#6c7aa8" strokeWidth="5" /><Hand x={fx + 80} y={fy + 80} as="guide" />
+          <Stroke d={`M${fx + 66} ${fy + 58} L${fx + 80} ${fy + 78}`} w={7} c="var(--c-senior)" /><circle cx={fx + 42} cy={fy + 27} r="39" fill="#fff" fillOpacity="0.16" stroke="var(--c-senior)" strokeWidth="5" /><Hand x={fx + 80} y={fy + 80} as="guide" />
         </>
       ) : (
         <>

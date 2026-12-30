@@ -30,6 +30,7 @@ node scripts/own-parts.mjs
 node scripts/figures-check.mjs
 # The travelling map is laid out by rules: nothing on it may overlap, and
 # what comes up round a station must fit the window at every depth
+node scripts/travelling-look.mjs --check
 node scripts/travelling-check.mjs
 node scripts/travelling-near.mjs
 # What can be clicked in the film leads to a part of a page that is there

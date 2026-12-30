@@ -3,7 +3,7 @@ import React from 'react';
 import { Recorded } from './child';
 import { Head, Person } from './people';
 
-const L = '#8b9ac2';
+const L = 'var(--c-pen)';
 const line = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
 
 /** What to ask: as it is asked, and beside it why. */

@@ -21,7 +21,7 @@ const Lying = ({ x, y, k = 1, as = 'partner', cover = 'sheet' }) => (
 
 const Pace = () => (
   <Room>
-    <rect x="98" y="14" width="150" height="90" fill={real('low')} opacity="0.35" /><circle cx="44" cy="34" r="18" fill="#fff" stroke={edge('steel')} strokeWidth="2.4" /><Stroke d="M44 34 V22 M44 34 L53 39" w={2.6} c="#5d698a" />
+    <rect x="98" y="14" width="150" height="90" fill={real('low')} opacity="0.35" /><circle cx="44" cy="34" r="18" fill="#fff" stroke={edge('steel')} strokeWidth="2.4" /><Stroke d="M44 34 V22 M44 34 L53 39" w={2.6} c="var(--c-pen-dark)" />
     <Person x={104} y={122} k={0.94} as="nurse" look={-0.8} film hands={[]} />
     <Lying x={118} y={104} /><circle cx="72" cy="146" r="4.6" fill={edge('steel')} /><circle cx="164" cy="146" r="4.6" fill={edge('steel')} />
     <g transform="rotate(-7 214 140)"><Person x={214} y={142} k={1.2} as="doctor" look={-0.85} film hands={[]} /></g><Hand x={186} y={107} as="doctor" /><Stroke d="M236 58 h16 M242 72 h13 M238 118 h14" w={2.6} c="#fff" />
@@ -52,7 +52,7 @@ const Skin = () => (
 );
 const TimeOut = () => (
   <Room>
-    <Stroke d="M96 0 V10" w={4} /><rect x="58" y="10" width="76" height="46" rx="6" fill="#26325c" stroke={edge('steel')} strokeWidth="1.8" /><circle cx="96" cy="33" r="16" fill={real('baby')} opacity="0.8" /><circle cx="99" cy="31" r="6.5" fill="#26325c" opacity="0.7" />
+    <Stroke d="M96 0 V10" w={4} /><rect x="58" y="10" width="76" height="46" rx="6" fill="var(--c-screen)" stroke={edge('steel')} strokeWidth="1.8" /><circle cx="96" cy="33" r="16" fill={real('baby')} opacity="0.8" /><circle cx="99" cy="31" r="6.5" fill="var(--c-screen)" opacity="0.7" />
     <Person x={150} y={112} k={0.88} as="doctor" look={-0.6} film hands={[]} /><Lying x={134} y={106} as="parent" />
     <Person x={36} y={144} k={1.18} as="nurse" look={0.8} film hands={[]} /><g transform="translate(58 112) rotate(7)"><rect x="-15" y="-21" width="30" height="42" rx="3" fill="#fff" stroke={edge('steel')} strokeWidth="1.6" /><Stroke d="M-9 -11 l2.6 2.6 l4.6 -5 M-9 0 l2.6 2.6 l4.6 -5 M2 -11 h7 M2 0 h7 M-8 11 h17" w={2} c={edge('gloves')} /></g><Hand x={44} y={122} as="nurse" /><Hand x={72} y={121} as="nurse" />
     <Person x={224} y={144} k={1.18} as="guide" look={-0.85} film />
@@ -60,7 +60,7 @@ const TimeOut = () => (
 );
 const Arrest = () => (
   <Room>
-    <rect x="10" y="54" width="44" height="50" rx="6" fill={real('steel')} stroke={edge('steel')} strokeWidth="1.8" /><rect x="15" y="60" width="34" height="22" rx="3" fill="#26325c" /><Stroke d="M18 71 q4 -7 7 0 t7 0 t7 0 t7 0" w={2} c="#9fdde3" /><Stroke d="M54 92 Q70 96 84 84" w={2} />
+    <rect x="10" y="54" width="44" height="50" rx="6" fill={real('steel')} stroke={edge('steel')} strokeWidth="1.8" /><rect x="15" y="60" width="34" height="22" rx="3" fill="var(--c-screen)" /><Stroke d="M18 71 q4 -7 7 0 t7 0 t7 0 t7 0" w={2} c="var(--c-nurse-light)" /><Stroke d="M54 92 Q70 96 84 84" w={2} />
     <g transform="rotate(9 134 90)"><Person x={128} y={100} k={1.08} as="doctor" look={0.35} film hands={[]} /></g>
     <Lying x={132} y={112} k={1.04} />
     <Stroke d="M118 70 L131 88 M148 72 L136 88" w={10} c={edge('doctor')} /><Stroke d="M118 70 L131 88 M148 72 L136 88" w={7.4} c={real('doctor')} /><Hand x={134} y={91} as="doctor" r={8} />
@@ -76,7 +76,7 @@ export function Fields({ part, line }) {
         const It = FIELDS[field];
         return (
           <li key={field}>
-            {It ? <svg viewBox="0 0 260 152" aria-hidden="true"><clipPath id={`${id}${n}`}><rect width="260" height="152" rx="9" /></clipPath><g clipPath={`url(#${id}${n})`}><rect width="260" height="152" fill="#eef2fb" /><It /></g><path d="M10 22 V10 H22 M238 10 H250 V22 M250 130 V142 H238 M22 142 H10 V130" fill="none" stroke="#8b9ac2" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" /></svg> : null}
+            {It ? <svg viewBox="0 0 260 152" aria-hidden="true"><clipPath id={`${id}${n}`}><rect width="260" height="152" rx="9" /></clipPath><g clipPath={`url(#${id}${n})`}><rect width="260" height="152" fill="var(--c-wash-light)" /><It /></g><path d="M10 22 V10 H22 M238 10 H250 V22 M250 130 V142 H238 M22 142 H10 V130" fill="none" stroke="var(--c-pen)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" /></svg> : null}
             <h3>{field}</h3><p>{line(what)} <small>({study})</small></p>
           </li>
         );
