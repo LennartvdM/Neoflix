@@ -30,17 +30,33 @@ export const Stopwatch = () => (
     name="48 times that were written down and also timed on the recording. In five it took at least twice as long on the recording, in 22 more at least a quarter longer, in 17 longer by less than that, and in four shorter."
     kinds={[['twice', 5, '5 at least twice as long'], ['yes', 22, '22 others at least a quarter longer'], ['bit', 17, '17 longer, by less'], ['no', 4, '4 shorter']]} />
 );
-/** Ten centres, and before one of them the camera that was given up, under a cloth with a plant on it. Of the others it says nothing: some do it, and some never did. */
+/** Ten centres in three rows, for the 221 of the survey (Ellis 1999, the summary: 20 percent recorded, 10 had given it up, 70 never had), and under each row what they ran into, or expected to. The percentages are the paper's own;
+ *  a bar goes to the full width at 100. In front of the two stands a camera, in front of the one the camera that was given up, under a cloth with a plant on it. */
 const Centre = () => <><path d="M-16 0 V-34 Q-16 -37 -13 -37 H13 Q16 -37 16 -34 V0 Z" fill="var(--c-wash-light)" stroke="var(--c-pen-light)" strokeWidth="1.6" strokeLinejoin="round" /><path d="M-5 0 V-10 H5 V0" fill="#fff" stroke="var(--c-pen-light)" strokeWidth="1.4" strokeLinejoin="round" /><path d="M0 -31 V-21 M-5 -26 H5" stroke="var(--c-doctor-cap)" strokeWidth="2.6" strokeLinecap="round" /></>;
+const Legs = () => <path d="M0 -20 L-6.5 0 M0 -20 L6.5 0 M0 -20 V-2" fill="none" stroke="var(--c-pen)" strokeWidth="1.8" strokeLinecap="round" />;
+const Filming = () => <><Legs /><rect x="-9" y="-32" width="18" height="12" rx="3" fill="#fff" stroke="var(--c-pen)" strokeWidth="1.6" /><path d="M9 -28.5 L15 -31 V-21 L9 -23.5 Z" fill="var(--c-doctor-light)" stroke="var(--c-pen)" strokeWidth="1.4" strokeLinejoin="round" /><circle cx="-3" cy="-26" r="2.4" fill="var(--c-nurse)" /></>;
+const Covered = () => (
+  <g transform="scale(0.56)">
+    <path d="M0 -36 L-11 0 M0 -36 L11 0 M0 -36 V-4" fill="none" stroke="var(--c-pen)" strokeWidth="3" strokeLinecap="round" />
+    <path d="M-18 -60 Q0 -65 18 -60 L21 -22 Q16 -27 11 -21 Q5 -27 0 -21 Q-6 -27 -11 -21 Q-16 -27 -21 -22 Z" fill="var(--c-nurse-light)" stroke="var(--c-nurse)" strokeWidth="2.4" strokeLinejoin="round" />
+    <path d="M-6 -72 H6 L4.4 -62 H-4.4 Z" fill="#fff" stroke="var(--c-pen)" strokeWidth="2" strokeLinejoin="round" /><path d="M0 -72 V-80 M0 -76 Q-8 -78 -8 -85 Q0 -85 0 -77 M0 -78 Q7 -81 7 -88 Q0 -87 0 -79" fill="var(--c-nurse-glove)" stroke="var(--c-nurse)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+  </g>
+);
+const CENTRES = [
+  { many: 2, says: 'recorded', With: Filming, ran: [[40, 'too few people']] },
+  { many: 1, says: 'had stopped', With: Covered, ran: [[33, 'too little support'], [24, 'too few people']] },
+  { many: 7, says: 'never had', ran: [[34, 'expected legal problems']] },
+];
 export const Stopped = () => (
-  <svg viewBox="0 0 220 208" role="img" aria-label="Ten trauma centres. In front of one stands a camera under a cloth, with a plant on top: one in ten had recorded and given it up.">
-    {Array.from({ length: 10 }, (_, n) => <g key={n} transform={`translate(${24 + (n % 5) * 43} ${n < 5 ? 50 : 110})`}><Centre /></g>)}
-    <g transform="translate(153 202) scale(1.02)">
-      <path d="M0 -36 L-11 0 M0 -36 L11 0 M0 -36 V-4" fill="none" stroke="var(--c-pen)" strokeWidth="2.8" strokeLinecap="round" />
-      <path d="M-18 -60 Q0 -65 18 -60 L21 -22 Q16 -27 11 -21 Q5 -27 0 -21 Q-6 -27 -11 -21 Q-16 -27 -21 -22 Z" fill="var(--c-nurse-light)" stroke="var(--c-nurse)" strokeWidth="1.6" strokeLinejoin="round" /><path d="M-9 -56 Q-11 -40 -10 -30 M8 -56 Q10 -42 9 -31" fill="none" stroke="var(--c-nurse)" strokeWidth="1.1" strokeLinecap="round" opacity="0.6" />
-      <path d="M-6 -72 H6 L4.4 -62 H-4.4 Z" fill="#fff" stroke="var(--c-pen)" strokeWidth="1.5" strokeLinejoin="round" /><path d="M0 -72 V-80 M0 -76 Q-8 -78 -8 -85 Q0 -85 0 -77 M0 -78 Q7 -81 7 -88 Q0 -87 0 -79" fill="var(--c-nurse-glove)" stroke="var(--c-nurse)" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" />
-    </g>
-  </svg>
+  <div className="nfg-centres" role="img" aria-label="Out of every ten trauma centres two recorded, one had stopped and seven never had. Of those that recorded, 40 percent mentioned too few people. Of those that had stopped, 33 percent mentioned too little support from the staff and 24 percent too few people. Of those that never had, 34 percent expected legal problems.">
+    {CENTRES.map(({ many, says, With, ran }) => (
+      <div key={says}>
+        <svg viewBox="0 0 280 56" aria-hidden="true">{Array.from({ length: many }, (_, n) => <g key={n} transform={`translate(${18 + n * (With ? 94 : 40)} 53)`}><Centre />{With ? <g transform="translate(37 0)"><With /></g> : null}</g>)}</svg>
+        <p><b>{many} in 10</b> {says}</p>
+        {ran.map(([percent, what]) => <div key={what} className="ran"><i style={{ '--of': `${percent}%` }} /><span><b>{percent}%</b> {what}</span></div>)}
+      </div>
+    ))}
+  </div>
 );
 
 /** Two times on a watch that goes round in a minute: the guideline stops half way, and the attempts go all the way round and past it. */

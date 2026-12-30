@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 137 · What the others ran into (2026-12-30)
+
+- *Where it stopped* (to-keep-going) was seven numbers in prose, beside ten centres of which one had given it up. The ten are now in three rows, two that recorded, one that had stopped, seven that never had, and under each row what they
+  ran into in percent. So it shows what the text argues: centres that carried on were short of people more often (40) than the ones that stopped (24). It fills the room that stood empty beside the text.
+- Held against the summary of Ellis 1999, read again at PubMed: 221 centres, 20, 70 and 10 percent; 40; 33 and 24; 34. The 20 and the 70 aren't in our text, and are in the picture.
+- Not certain: the summary says "53% reported problems ... including lack of personnel (40%)", and that could be 40 percent of those with problems. Our text and the picture both take it as of all centres of that row; the whole paper would tell.
+- On a phone it comes after its words, as the other charts do. A chart before its own heading says nothing yet.
+- Looked at whole: to-keep-going, does-it-work, we-debrief.
+
 ### 136 · Four of how many (2026-12-30)
 
 - *When once wasn’t enough* (what-changed) told of four points that had to be done twice, and nothing said out of how many. On top of the table there are now the 120 points as dots: 25 came back, and the four of the table are dark.
