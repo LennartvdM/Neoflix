@@ -202,11 +202,15 @@
 .nfg-beside > .nfg { align-self: start; position: sticky; top: 70px; margin-top: 34px; }
 .nfg-beside > .nfg > svg { width: 100%; max-width: 250px; margin: 0 auto; }
 .nfg-beside.left > .nfg { order: -1; }
-/* (Two scenes beside one long text, each at its own half of it. They don’t move along: they would slide over each other. Where there is one place for it, a phone or a peek, it is the first.) */
+/* (Two scenes beside one long text, each at its own half of it. They don’t move along: they would slide over each other. Where there is one place for it, a peek, it is the first.) */
 .nfg-patient > svg + svg { display: none; }
 @media screen {
   .trv-pg:not(.phone) .nfg-beside > .nfg.nfg-patient:not(.not-here) { align-self: stretch; position: static; display: grid; grid-template-rows: 1fr 1fr; }
   .trv-pg:not(.phone) .nfg-beside > .nfg.nfg-patient > svg { display: block; align-self: start; }
+  /* (On a phone the first opens the text and the second closes it: their frame steps aside, so that each finds its own place in the column.) */
+  .trv-pg.phone .nfg-beside > .nfg.nfg-patient:not(.not-here, .failed) { display: contents; }
+  .trv-pg.phone .nfg-beside > .nfg.nfg-patient > svg { display: block; order: -1; width: min(100%, 230px); margin: 0 auto 40px; }
+  .trv-pg.phone .nfg-beside > .nfg.nfg-patient > svg + svg { order: 1; margin: 44px auto 0; }
 }
 @container part (max-width: 52.942em) { .nfg-beside > .nfg svg text { font-size: 16.5px; } .nfg-beside > .nfg svg tspan { font-size: 24px; } }
 

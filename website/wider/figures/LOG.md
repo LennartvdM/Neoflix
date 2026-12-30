@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 143 · The second drawing, on a phone (2026-12-30)
+
+- *If your patient can speak for themselves* (elsewhere) has two drawings beside its two halves, and a phone got only the first: five screens of text with nothing after it. The frame round them steps aside there (`display: contents`), so the
+  first opens the text and the second closes it.
+- Measured on a phone where the longest way without anything to look at is. What is left: two texts in a row where the first has its picture above and the second below (we-debrief), and that is the rule working as meant.
+
 ### 142 · A blue face (2026-12-30)
 
 - Whoever keeps count on the board (*What you could keep count of*, to-keep-going) had a blue face and blue hands, since round 138. The rows of dots there were called `nfg-tally`, and a figure's name is its class: this one is *tally*. They are `nfg-counted` now.
