@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 120 · The FAQ gets pictures (2026-12-30)
+
+`/questions/about-neoflix` came in with the last merge: eight answers and nothing to look at.
+
+- **What can we use and share?** was four paragraphs in which one has to find one's own case. Now by kind, with what one may do with it: the sheets, four papers, the other two, and the site itself. *Kept,
+  in place of the text*, which is folded under it in full. That a patient's recording is another question stands in the card, not only in the fold.
+- Four scenes beside answers: a price tag that says zero; two purses, one for the site and one for five of the six papers; a hospital with its recordings under lock; and an empty cookie tin. *Kept.*
+- "Only for neonatal units?", "Do we have to sign up?" and "Where can we send questions?" stay without: three lines each, and one is quicker to read than a picture.
+
 ### 119 · The rest of the phone (2026-12-30)
 
 - Twenty-one more, on all pages. Nineteen have the pace; *the gloves by the sink, round after round* (`rounds.jsx`) stood in letters of 14 with its three rounds on top of each other, and has it now.
