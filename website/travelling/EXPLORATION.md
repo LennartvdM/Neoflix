@@ -619,6 +619,10 @@ Merged: the FAQ about Neoflix itself (`/questions/about-neoflix`), the researche
 new shots), illustration 118, and the wider site's round 137. The owner wants the small real cards under the answers renewed from the fuller
 material: with the footage session.
 
+**Caught on the way:** in the built preview the pages of text had lost their styles. The builder took the first stylesheet it found for the main
+one, and with a new file name that was another one. It now asks for it by name, and `travelling-preview-walk.mjs` also opens a page of
+text and fails when it is bare (tried on the broken build: it does).
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
