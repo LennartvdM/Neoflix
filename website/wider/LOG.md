@@ -32,6 +32,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 145 · Twice or three times
+
+Somebody who read both noticed: on "Being recorded yourself" one is asked twice, and on "Is your team all right with it?" three times. The third is the chair, right before the session. It is on both now, with a link between them. (The interview paper says twice; question 6 for
+Veerle.) Also merged: the illustration session's picture stories, read as strips by somebody else, and mended.
+
 ### 144 · Eight of nine have what?
 
 The illustration session gave its charts to somebody who hadn't read the text. "Support from the legal department, 8 of 9" was read as eight that have it. That was my row, so it is mended in the table: "Too little support from". Looked up in Hill 2026: named as

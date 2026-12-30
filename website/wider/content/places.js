@@ -135,7 +135,7 @@ In practice, error is a smaller part of it than you might expect. Mostly it’s 
   },
   'being-recorded': {
     title: 'Being recorded yourself',
-    text: `In Leiden, a recording in which you can be recognised isn’t made or shown without you agreeing to it. You’re asked beforehand, and again when you’ve seen it. Below we go through it from the first question until it’s deleted.
+    text: `In Leiden, a recording in which you can be recognised isn’t made or shown without you agreeing to it. You’re asked [three times](/questions/the-staffs-say#Asking three times, as in Leiden): beforehand, when you’ve seen it, and once more before a session. Below we go through it from the first question until it’s deleted.
 
 People there saw things they did without being aware of it, and some took away a tip that they could use straight away.
 
