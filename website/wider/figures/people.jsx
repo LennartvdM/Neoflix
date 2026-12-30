@@ -51,7 +51,7 @@ export function Head({ x = 0, y = 0, k = 1, as = 'doctor', look = 0, turned, fil
   return (
     <g transform={`translate(${x} ${y}) scale(${k})`}>
       {turned ? null : knob}{turned || t.hair ? null : knot}
-      <circle r={R} fill={t.skin} stroke={t.line} strokeWidth={LINE} />
+      <circle r={R} data-look={turned ? undefined : look} fill={t.skin} stroke={t.line} strokeWidth={LINE} />
       <path d={onHead(t.hair ? 'hair' : 'cap', look, turned)} {...sheet} />
       <path d={SHADE} fill={t.line} opacity="0.2" />
       {turned ? knob : null}{turned && !t.hair ? knot : null}
@@ -91,7 +91,7 @@ export const Body = ({ look = 0, hair, bun }) => {
       <g transform={`translate(0 ${-NECK})`}>
         {bun ? <circle r={BUN} className="cap" style={{ transform: `translate(${at.x}px, ${at.y}px)` }} /> : null}
         {hair ? null : <Tie look={look} className="cap tie" />}
-        <circle r={R} className="face" />
+        <circle r={R} data-look={look} className="face" />
         <path d={d} style={{ d: `path("${d}")` }} className="cap" />
         <path d={SHADE} className="shade" />
         <ellipse cy="-18.6" rx="6.5" ry="2.7" className="shine" style={{ transform: `translateX(${shineAt(look)}px)` }} />

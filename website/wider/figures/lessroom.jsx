@@ -20,7 +20,7 @@ const Winter = () => (
 /** The meeting that is there already, and five minutes on whatever is at hand. */
 const Five = () => (
   <>
-    <Person x={36} y={108} k={1.02} as="doctor" look={0.75} /><Person x={164} y={108} k={1.02} as="other" look={-0.75} /><Person x={78} y={98} k={0.94} as="nurse" look={0.4} hands={[]} /><Person x={124} y={98} k={0.94} as="doctor" look={-0.4} hands={[]} />
+    <Person x={36} y={108} k={1.02} as="doctor" look={0.75} /><Person x={164} y={108} k={1.02} as="other" look={-0.75} /><Person x={78} y={98} k={0.94} as="nurse" look={0.12} hands={[]} /><Person x={124} y={98} k={0.94} as="doctor" look={-0.12} hands={[]} />
     <path d="M18 98 H182 L190 114 H10 Z" fill="#fff" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M24 115 V130 M176 115 V130" w={5} />
     <g transform="translate(101 89)"><rect x="-24" y="-16" width="48" height="31" rx="5" fill="#5d698a" /><svg x="-20" y="-13" width="40" height="25" viewBox="-60 -36 118 74" preserveAspectRatio="xMidYMid slice"><Recorded who={false} line={false} /></svg></g>
   </>

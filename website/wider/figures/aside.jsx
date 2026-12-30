@@ -47,8 +47,8 @@ const Chair = () => (
 const Two = () => (
   <Scene>
     <Shade x={110} w={84} />
-    <Person x={74} y={FLOOR - 12} k={1.25} as="guide" look={0.7} hands={[]} />
-    <Person x={146} y={FLOOR - 12} k={1.25} as="doctor" look={-0.7} hands={[]} />
+    <Person x={64} y={FLOOR - 12} k={1.25} as="guide" look={0.5} hands={[]} />
+    <Person x={156} y={FLOOR - 12} k={1.25} as="doctor" look={-0.5} hands={[]} />
     <rect x="18" y="168" width="184" height="10" rx="5" fill="#dde6f3" stroke={LINE} strokeWidth="1.6" /><path d="M36 178 V200 M184 178 V200" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
     <path d="M80 168 l5 -34 q1 -4 5 -4 h40 q4 0 5 4 l5 34 z" fill="#c9d4ea" stroke={LINE} strokeWidth="1.6" /><circle cx="110" cy="150" r="4" fill="#fff" />
     <Hand x={60} y={163} as="guide" /><g className="nfg-a-up"><Hand x={160} y={161} as="doctor" /></g>
@@ -89,7 +89,7 @@ const Glass = () => (
 const Few = () => (
   <Scene>
     <Shade x={110} w={90} />
-    {[36, 86, 136, 186].map((x, n) => <g key={x}><path d={`M${x - 15} 198 V168 M${x + 15} 198 V168`} stroke={LINE} strokeWidth="5" strokeLinecap="round" /><rect x={x - 19} y="126" width="38" height="34" rx="8" fill="#dde6f3" stroke={LINE} strokeWidth="1.8" /><rect x={x - 20} y="160" width="40" height="9" rx="4.5" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" />{n === 1 ? <Person x={x} y={172} k={1.1} as="nurse" look={0.8} /> : n === 2 ? <g className="nfg-a-pass"><Person x={x} y={172} k={1.1} as="doctor" look={-0.8} /></g> : null}</g>)}
+    {[36, 86, 136, 186].map((x, n) => <g key={x}><path d={`M${x - 15} 198 V168 M${x + 15} 198 V168`} stroke={LINE} strokeWidth="5" strokeLinecap="round" /><rect x={x - 19} y="126" width="38" height="34" rx="8" fill="#dde6f3" stroke={LINE} strokeWidth="1.8" /><rect x={x - 20} y="160" width="40" height="9" rx="4.5" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" />{n === 1 ? <Person x={x} y={172} k={1.1} as="nurse" look={0.15} /> : n === 2 ? <g className="nfg-a-pass"><Person x={x} y={172} k={1.1} as="doctor" look={-0.15} /></g> : null}</g>)}
   </Scene>
 );
 

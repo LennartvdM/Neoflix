@@ -52,9 +52,9 @@ export const GLANCES = {
   ],
   'the-room': [
     <>{[['doctor', 26, 0.7], ['nurse', 63, 0.4], ['nurse', 100, 0], ['doctor', 137, -0.4], ['nurse', 174, -0.7]].map(([as, x, look]) => <P key={x} as={as} x={x} look={look} />)}</>,
-    <>{[['doctor', 34, 0.7], ['nurse', 78, 0.4], ['other', 122, -0.3], ['guide', 166, -0.7]].map(([as, x, look]) => <P key={x} as={as} x={x} look={look} />)}</>,
+    <>{[['doctor', 34, 0.7], ['nurse', 78, 0.15], ['other', 122, -0.15], ['guide', 166, -0.7]].map(([as, x, look]) => <P key={x} as={as} x={x} look={look} />)}</>,
     <><P x={36} as="doctor" look={0.8} k={1} hands={[[-22.4, -18.7], [25, -34]]} />{[['nurse', 88], ['other', 118], ['doctor', 148], ['nurse', 178]].map(([as, x]) => <P key={x} x={x} as={as} look={-0.8} k={0.64} />)}</>,
-    <><rect x="96.5" y="4" width="7" height="88" rx="3" fill="#d3dcf0" stroke={LINE} strokeWidth="1.3" />{[['doctor', 28, 0.5], ['doctor', 68, -0.5], ['nurse', 132, 0.5], ['nurse', 172, -0.5]].map(([as, x, look]) => <P key={x} as={as} x={x} look={look} />)}</>,
+    <><rect x="96.5" y="4" width="7" height="88" rx="3" fill="#d3dcf0" stroke={LINE} strokeWidth="1.3" />{[['doctor', 28, 0.15], ['doctor', 68, -0.15], ['nurse', 132, 0.15], ['nurse', 172, -0.15]].map(([as, x, look]) => <P key={x} as={as} x={x} look={look} />)}</>,
   ],
   'the-staffs-say': [
     <>{[34, 100, 166].map((x, n) => <g key={x}><P x={x} as="nurse" look={0.5} k={0.72} /><Says x={x + 17} y={22} />{n < 2 ? <Stroke d={`M${x + 28} 76 h10 m-4 -4 l4 4 l-4 4`} w={2} /> : null}</g>)}</>,
@@ -63,7 +63,7 @@ export const GLANCES = {
     <><P x={44} as="doctor" look={0.6} /><Says x={64} y={20} is="yes" /><Stroke d="M88 72 h14 m-5 -5 l5 5 l-5 5" w={2.2} /><P x={144} as="doctor" look={0.6} k={0.9} hands={[[-22.4, -18.7]]} /><Paper x={172} y={66} w={26} h={34} /><Stroke d="M162 76 L168 70" w={3} c={BLUE} /><Hand x={162} y={78} as="doctor" /></>,
   ],
   'the-familys-say': [
-    <><Screen x={58} y={36}><rect x="-75" y="-43" width="150" height="86" rx="9" fill={real('wall')} /><Person x={-24} y={48} k={0.96} as="parent" look={0.5} film hands={[]} /><Person x={24} y={48} k={0.92} as="partner" look={-0.5} film hands={[]} /></Screen><P x={150} as="nurse" look={-0.8} k={0.96} /><Says left x={124} y={16} /></>,
+    <><Screen x={58} y={36}><rect x="-75" y="-43" width="150" height="86" rx="9" fill={real('wall')} /><Person x={-24} y={48} k={0.96} as="parent" look={0.15} film hands={[]} /><Person x={24} y={48} k={0.92} as="partner" look={-0.15} film hands={[]} /></Screen><P x={150} as="nurse" look={-0.8} k={0.96} /><Says left x={124} y={16} /></>,
     <><P x={64} as="parent" look={0.7} k={0.92} /><P x={140} as="partner" look={-0.7} k={0.92} /><Paper x={102} y={66} w={28} h={36} /><Hand x={87} y={72} as="parent" /><Hand x={117} y={72} as="partner" /></>,
     <><path d="M12 92 V8 H56 V92" fill="#dde6f3" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /><circle cx="48" cy="52" r="2.6" fill={LINE} /><P x={82} as="partner" look={0.7} /><P x={120} as="parent" look={0.7} hands={[[-22.4, -18.7]]} /><g transform="translate(164 58)"><Paper x={0} y={0} w={28} h={38} /><Stroke d="M-7 12 l4 4 l8 -9" w={2.6} c={TEAL} /></g><Hand x={148} y={66} as="parent" /></>,
     <><Screen x={100} /><Row of={[['doctor', 46], ['nurse', 82], ['doctor', 118], ['doctor', 154]]} /></>,
