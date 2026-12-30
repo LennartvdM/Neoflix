@@ -16,7 +16,6 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { QUESTIONS, STORY, UNITS } from '../travelling/places.js';
-import { PHONE } from '../travelling/phone.js';
 import { pageUnder, partUnder, titleOf } from '../travelling/site.js';
 import { BOARD } from '../travelling/film/storyboard.js';
 
@@ -81,8 +80,6 @@ const chapter = (p, i) => {
     `> DARK: ${p.h}${p.parts ? `\n>\n> (small, listed with it: ${p.parts.map((x) => x.h ?? x).join(' / ')})` : ''}\n>\n> BLUE: ${p.turn}`,
     then && `**What then happens**\n${then}`,
     p.board.stay && `**If you stay:** ${p.board.stay}`,
-    p.alone && `**Where the dark line stands by itself (contents page, or over the film beside a text):** ${p.alone}`,
-    `**On a phone, one swipe at a time:** ${PHONE[p.id].map((t, n, all) => (n === all.length - 1 && !p.forks ? `*(blue)* ${t}` : t)).join(' → ')}`,
     under && `**Card to read more:** ${under}`,
     p.leads && `**Button:** ${p.leads.label}`,
   ].filter(Boolean).join('\n\n');
