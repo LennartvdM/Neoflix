@@ -21,7 +21,7 @@ export const Pemba = () => (
           : <g key={n} transform={`translate(${x} ${y})`}><circle cx="2.4" cy="-6.6" r="2.7" className={n === 126 ? 'one' : 'hair'} /><circle r="6.4" className={n === 126 ? 'one' : 'hair'} /><path d="M-5.6 -1.6 Q0 -3.4 5.2 -3 A6 6 0 0 1 -2.6 5.4 A6 6 0 0 1 -5.6 -1.6 Z" fill="#fff" /><circle r="6.4" className="round" /></g>;
       })}
     </svg>
-    <ul aria-hidden="true"><li><i className="hair" />126 comfortable with it</li><li><i className="one" />1 wasn’t</li><li><i className="none" />12 didn’t answer</li></ul>
+    <ul aria-hidden="true"><li><i className="hair" />126 comfortable</li><li><i className="one" />1 wasn’t</li><li><i className="none" />12 didn’t answer</li></ul>
   </div>
 );
 /** How much longer, from dark to light: counted in the table of the paper (Olson 2022, case report form vs. video review). At least a quarter longer in 27, the five of at least twice as long among them; longer in 44. */

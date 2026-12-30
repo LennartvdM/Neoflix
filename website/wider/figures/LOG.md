@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 130 · Four sheets, four marks (2026-12-30)
+
+Four more pages looked at whole: *What if a mistake is on it?*, *Can the family see it too?*, *How the four compare* and *Can two units watch together?*. They hold.
+
+- On *How the four compare* the four units' own sheets stand under each other with their first part open, *What they record*, and each had the same mark there: a camera and a recording. That was on purpose, so that two
+  sheets can be laid side by side, but here it said that all four do the same. Now that one is each unit's own, in the signs of the table above it (`compare.jsx`, `RECORDS`). *Kept.* The other eight stay the same on
+  all four.
+- *With hardly any means*: its first line had a word on a line of its own ("126 comfortable with / it").
+
 ### 129 · Twenty of the 68 (2026-12-30)
 
 *From a recording to a study* (`other-uses`), step 3: ten lines beside a small drawing, and in them that 68 couples had agreed and twenty babies took part. *Kept*: a dot for each couple under the drawing, in what was
