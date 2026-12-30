@@ -33,15 +33,15 @@ const Asked = ({ who, many, yes, cap }) => (
 );
 export const Pemba = () => (
   <div className="nfg-count nfg-mothers" role="img" aria-label="Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t and twelve didn’t answer. Of the 26 staff, 24 were comfortable with it, one wasn’t and one didn’t answer.">
-    <Asked who="mothers" many={139} yes={126} />
-    <Asked who="staff" many={26} yes={24} cap />
+    <Asked who="mothers, on the camera" many={139} yes={126} />
+    <Asked who="staff, on the camera" many={26} yes={24} cap />
   </div>
 );
 /** How much longer, from dark to light: counted in the table of the paper (Olson 2022, case report form vs. video review). At least a quarter longer in 27, the five of at least twice as long among them; longer in 44. */
 export const Stopwatch = () => (
-  <Marks columns={8} head="On the recording"
+  <Marks columns={8} head="48 times: how long on the recording, against what was written down"
     name="48 times that were written down and also timed on the recording. In five it took at least twice as long on the recording, in 22 more at least a quarter longer, in 17 longer by less than that, and in four shorter."
-    kinds={[['twice', 5, '5 at least twice as long'], ['yes', 22, '22 others at least a quarter longer'], ['bit', 17, '17 longer, by less'], ['no', 4, '4 shorter']]} />
+    kinds={[['twice', 5, '5 at least twice as long'], ['yes', 22, '22 others at least a quarter longer'], ['bit', 17, '17 a little longer'], ['no', 4, '4 shorter']]} />
 );
 /** Ten centres in three rows, for the 221 of the survey (Ellis 1999, the summary: 20 percent recorded, 10 had given it up, 70 never had), and under each row what they ran into, or expected to. The percentages are the paper's own, and its summary doesn't say of whom: all the centres in that row, or only those with problems;
  *  a bar goes to the full width at 100. In front of the two stands a camera, in front of the one the camera that was given up, under a cloth with a plant on it. */
@@ -58,7 +58,7 @@ const Covered = () => (
 const CENTRES = [
   { many: 2, says: 'recorded', With: Filming, ran: [[40, 'too few people']] },
   { many: 1, says: 'had stopped', With: Covered, ran: [[33, 'too little support'], [24, 'too few people']] },
-  { many: 7, says: 'never had', ran: [[34, 'expected legal problems']] },
+  { many: 7, says: 'never recorded', ran: [[34, 'expected legal problems']] },
 ];
 export const Stopped = () => (
   <div className="nfg-centres" role="img" aria-label="Out of every ten trauma centres two recorded, one had stopped and seven never had. Among those that recorded, too few people came up (40 percent). Among those that had stopped, too little support from the staff (33 percent) and too few people (24 percent). Among those that never had, legal problems were expected (34 percent).">
@@ -88,7 +88,7 @@ export const Attempt = () => (<>
       <li><span><b>10</b> of 15, plain laryngoscope</span><Dots many={10} of={15} columns={15} as="doctors" /></li>
       <li><span><b>2</b> of 9, video laryngoscope</span><Dots many={2} of={9} columns={15} as="doctors" /></li>
     </ul>
-    <p className="note">With some of the twenty, both were tried.</p>
+    <p className="note">With some of the twenty babies, both were tried.</p>
   </div>
 </>);
 /** Of the programmes that use it and of those that don't: which have it somewhere else in the hospital. A square is a programme, as in What holds other units back. */
@@ -99,9 +99,9 @@ const Squares = ({ y, many, have, says }) => (
   </g>
 );
 export const Trauma = () => (
-  <svg viewBox="0 0 220 204" role="img" aria-label="Of the eight programmes that use it, four also have it elsewhere in the hospital. Of the 44 that don’t, three have it elsewhere.">
-    <Squares y={18} many={8} have={4} says={<><tspan>4</tspan> of the 8 that use it</>} />
-    <Squares y={82} many={44} have={3} says={<><tspan>3</tspan> of the 44 that don’t</>} />
-    <text x="4" y="196" className="s">have it elsewhere too</text>
+  <svg viewBox="0 0 220 234" role="img" aria-label="Video review elsewhere in the hospital: at four of the eight programmes that use it themselves, and at three of the 44 that don’t.">
+    <text x="4" y="16" className="s">Used elsewhere</text><text x="4" y="35" className="s">in the hospital</text>
+    <Squares y={74} many={8} have={4} says={<><tspan>4</tspan> of the 8 that use it</>} />
+    <Squares y={138} many={44} have={3} says={<><tspan>3</tspan> of the 44 that don’t</>} />
   </svg>
 );

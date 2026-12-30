@@ -31,8 +31,8 @@ const Row = ({ y, n, name, now }) => <><text x={at(n) + 33} y={y - 9}>{name}</te
 export const Discomfort = () => (
   <svg viewBox="0 0 220 262" role="img" aria-label="Discomfort about being recorded, on a scale from 1 to 5: 3 before they began, 2 a year later.">
     <path d="M22 122 L8 206 M22 122 L36 206 M22 122 V198" stroke="var(--c-pen)" strokeWidth="4" strokeLinecap="round" /><rect x="0" y="92" width="42" height="32" rx="7" fill="var(--c-rule)" stroke="var(--c-pen)" strokeWidth="1.9" /><circle cx="31" cy="108" r="8.6" fill="var(--c-pen-dark)" />
-    <Row y={100} n={3} name="before" /><g className="nfg-a-back"><Row y={204} n={2} name="a year later" now /></g>
+    <Row y={100} n={3} name="before" /><path d={`M${at(3)} 101 v10`} stroke="var(--c-doctor-cap)" strokeWidth="3.6" /><text x={at(3)} y="129" textAnchor="middle" className="n">3</text><g className="nfg-a-back"><Row y={204} n={2} name="a year later" now /></g>
     {[1, 2, 3, 4, 5].map((n) => <g key={n}><path d={`M${at(n)} 205 v10`} stroke={n === 2 ? 'var(--c-doctor)' : 'var(--c-pen-soft)'} strokeWidth={n === 2 ? 3.6 : 2} /><text x={at(n)} y="233" textAnchor="middle" className="n">{n}</text></g>)}
-    <text x={at(1) - 5} y="256">discomfort</text>
+    <text x={at(1) - 5} y="256">less</text><text x={at(5) + 9} y="256" textAnchor="end">more discomfort</text>
   </svg>
 );

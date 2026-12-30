@@ -35,16 +35,16 @@ const Arrow = ({ to }) => (
 export function Moved({ part, line }) {
   return (
     <div className="nfg-card">
-      <p className="nfg-key nineteen"><span className="row" aria-hidden="true">{Array.from({ length: 19 }, (_, n) => <i key={n} className={n < 7 ? 'yes' : undefined} />)}</span><span>Of nineteen relevant differences, these seven led to a change or a new insight. The arrow points to who changed something.</span></p>
-      <div className="head"><b><Dot as="other" look={0.7} /> Leiden</b><b>Vienna <Dot as="guide" look={-0.7} /></b></div>
+      <p className="nfg-key nineteen"><span className="row" aria-hidden="true">{Array.from({ length: 19 }, (_, n) => <i key={n} className={n < 7 ? 'yes' : undefined} />)}</span><span>Of nineteen relevant differences, these seven led to a change or a new insight. In the boxes is how each did it before, and the arrow points to who changed something.</span></p>
+      <div className="head"><b><Dot as="other" look={0.7} /> Leiden, before</b><b>Vienna, before <Dot as="guide" look={-0.7} /></b></div>
       <ol>
         {part.rows.map(([what, leiden, vienna, came], n) => (
           <li key={what}>
             <h3>{what}</h3>
-            <p className="came">{line(came)}</p>
-            <p className={/l|both/.test(MOVED[n]) ? 'moved' : undefined}><span className="nfg-hear">Leiden: </span>{line(leiden)}</p>
+            <p className={/l|both/.test(MOVED[n]) ? 'moved' : undefined}><span className="nfg-hear">Leiden, before: </span>{line(leiden)}</p>
             <span className="mid" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 74 48">{THINGS[n]}</svg><Arrow to={MOVED[n]} /></span>
-            <p className={/v|both/.test(MOVED[n]) ? 'moved' : undefined}><span className="nfg-hear">Vienna: </span>{line(vienna)}</p>
+            <p className={/v|both/.test(MOVED[n]) ? 'moved' : undefined}><span className="nfg-hear">Vienna, before: </span>{line(vienna)}</p>
+            <p className="came">{line(came)}</p>
           </li>
         ))}
       </ol>

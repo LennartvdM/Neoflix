@@ -86,13 +86,13 @@
 .nfg .nineteen .row { flex: none; display: grid; grid-template-columns: repeat(10, 14px); gap: 4px; }
 .nineteen .row i { width: 14px; height: 14px; border-radius: 4px; background: var(--none); }
 .nineteen .row .yes { background: var(--doctor); }
-.nfg-moved .head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.nfg-moved .head { display: flex; justify-content: space-between; gap: 28px; margin-bottom: 4px; } .nfg-moved .head b { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; } .nfg-moved .head b:last-child { text-align: right; } .nfg-moved .head svg { flex: none; }
 .nfg-moved .head b { display: flex; align-items: center; gap: 8px; font: 500 calc(18px * var(--letters))/1.2 var(--display); }
 .nfg-moved .head svg { width: 30px; height: 30px; }
 .nfg-moved li { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); gap: 7px 14px; padding: 18px 0 20px; border-top: 1px solid rgba(28, 28, 110, 0.1); break-inside: avoid; } .nfg-moved li:last-child { padding-bottom: 0; }
-.nfg-moved h3 { grid-area: 1 / 1; align-self: end; margin: 0; font: 500 calc(17px * var(--letters))/1.3 var(--display); } .nfg-moved .came { grid-area: 1 / 3; align-self: end; max-width: none; text-align: right; font-weight: 500; color: var(--brand); }
-.nfg-moved li p { font-size: calc(15px * var(--letters)); line-height: 1.4; } .nfg-moved li p:not(.came) { grid-row: 2; padding: 7px 12px 8px; border-radius: calc(10px * var(--corners)); background: var(--c-senior-skin); } .nfg-moved li .moved { background: var(--c-doctor-wash) !important; }
-.nfg-moved .mid { grid-area: 1 / 2 / 3; align-self: end; display: grid; gap: 6px; justify-items: center; } .nfg-moved .mid svg:first-child { width: 84px; } .nfg-moved .mid svg:last-child { width: 74px; } .nfg-moved .mid + p { text-align: right; }
+.nfg-moved h3 { grid-area: 1 / 1 / 2 / 4; margin: 0; font: 500 calc(17px * var(--letters))/1.3 var(--display); } .nfg-moved .came { grid-area: 3 / 1 / 4 / 4; max-width: none; font-weight: 500; color: var(--brand); }
+.nfg-moved li p { font-size: calc(15px * var(--letters)); line-height: 1.4; } .nfg-moved li p:not(.came) { grid-row: 2; align-content: center; padding: 7px 12px 8px; border-radius: calc(10px * var(--corners)); background: var(--c-senior-skin); } .nfg-moved li .moved { background: var(--c-doctor-wash) !important; }
+.nfg-moved .mid { grid-area: 2 / 2; align-self: center; display: grid; gap: 6px; justify-items: center; } .nfg-moved .mid svg:first-child { width: 84px; } .nfg-moved .mid svg:last-child { width: 74px; } .nfg-moved .mid + p { text-align: right; }
 .nfg-hear { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Nine hospitals. */
@@ -287,9 +287,9 @@
 }
 /* On paper a small scene beside a text stays away, but not one that counts something: that stands in the margin, next to the text that says it. (A card is white on white there, so its air goes to the margin.) */
 @media print {
-  .nfg-beside:has(> .nfg:is(.nfg-stopped, .nfg-pemba, .nfg-chair, .nfg-behind, .nfg-attempt, .nfg-stopwatch, .nfg-trauma, .nfg-discomfort):not(.not-here)) { display: grid !important; grid-template-columns: minmax(0, 1fr) 40mm !important; gap: 0 8mm; align-items: start; }
-  .nfg-beside:has(> .nfg:is(.nfg-stopped, .nfg-pemba, .nfg-chair, .nfg-behind, .nfg-attempt, .nfg-stopwatch, .nfg-trauma, .nfg-discomfort):not(.not-here)) > .trv-pg__history { padding: 0; }
-  .nfg-beside > .nfg:is(.nfg-stopped, .nfg-pemba, .nfg-chair, .nfg-behind, .nfg-attempt, .nfg-stopwatch, .nfg-trauma, .nfg-discomfort):not(.not-here) { display: block; position: static; order: 1; margin: 7mm 0 0; break-inside: avoid; }
+  .nfg-beside:has(> .nfg:is(.nfg-stopped, .nfg-pemba, .nfg-chair, .nfg-behind, .nfg-attempt, .nfg-stopwatch, .nfg-trauma, .nfg-discomfort, .nfg-whose):not(.not-here)) { display: grid !important; grid-template-columns: minmax(0, 1fr) 40mm !important; gap: 0 8mm; align-items: start; }
+  .nfg-beside:has(> .nfg:is(.nfg-stopped, .nfg-pemba, .nfg-chair, .nfg-behind, .nfg-attempt, .nfg-stopwatch, .nfg-trauma, .nfg-discomfort, .nfg-whose):not(.not-here)) > .trv-pg__history { padding: 0; }
+  .nfg-beside > .nfg:is(.nfg-stopped, .nfg-pemba, .nfg-chair, .nfg-behind, .nfg-attempt, .nfg-stopwatch, .nfg-trauma, .nfg-discomfort, .nfg-whose):not(.not-here) { display: block; position: static; order: 1; margin: 7mm 0 0; break-inside: avoid; }
   .nfg-beside > .nfg:is(.nfg-chair, .nfg-behind) > svg { display: none; }
   .nfg-beside > .nfg .nfg-counted { margin-top: 0; } .nfg-beside > .nfg.nfg-attempt .nfg-counted { margin-top: 4mm; }
 }
@@ -775,7 +775,8 @@
 .nfg-counted li { margin-top: 11px; } .nfg .nfg-counted p.note { margin-top: 14px; font-size: calc(13px * var(--letters)); color: var(--soft); } .nfg-counted li span { display: block; } .nfg-counted svg { display: block; width: 100%; height: auto; margin-top: 3px; } .nfg-counted circle { fill: var(--c-doctor-light); stroke: var(--c-doctor-cap); stroke-width: 1.2; } .nfg-counted .named circle { fill: var(--c-doctor); stroke: none; }
 .nfg .nfg-counted ol { margin: 9px 0 24px; padding: 0; list-style: none; } .nfg .nfg-counted ol li { display: grid; grid-template-columns: 1.9em minmax(0, 1fr); align-items: center; margin: 5px 0 0; padding: 0; } .nfg .nfg-counted ol li::before { content: none; } .nfg-counted ol svg { margin: 0; }
 .nfg-counted .any circle { fill: var(--c-pen-soft); stroke: none; } .nfg-counted .doctors .full { fill: var(--c-doctor); stroke: none; } .nfg-counted circle.open { fill: none; stroke: var(--c-doctor-cap); stroke-width: 1.4; } .nfg-counted .nurses circle.open { stroke: var(--c-nurse); }
-.trv-pg.phone .nfg-beside > .nfg:is(.nfg-chair, .nfg-behind) { order: 1; margin: 44px auto 0; }
+.trv-pg.phone .nfg-beside > .nfg:is(.nfg-chair, .nfg-behind, .nfg-whose) { order: 1; margin: 44px auto 0; }
+.nfg-whose .nfg-counted { margin-top: 14px; } .nfg-whose .nfg-counted li { margin-top: 5px; }
 .nfg .nfg-mothers > p { margin: 0 0 4px; } .nfg .nfg-mothers > ul + p { margin-top: 26px; } .nfg-mothers p b { font-weight: 600; } .nfg-mothers svg .end { fill: none !important; stroke: var(--c-doctor-light); } .nfg-mothers svg .one.end { stroke: var(--c-nurse); }
 .nfg-mothers { max-width: 232px !important; } .nfg-mothers svg { display: block; width: 100%; height: auto; } .nfg-mothers svg .hair { fill: var(--c-doctor-light); } .nfg-mothers svg .one { fill: var(--c-nurse); } .nfg-mothers svg .round { fill: none; stroke: var(--c-doctor-cap); stroke-width: 1; } .nfg-mothers li i { border-radius: 50% !important; } .nfg-mothers li .hair { background: var(--c-doctor-light); } .nfg-mothers li .one { background: var(--c-nurse); } .nfg-mothers li .none { background: none; box-shadow: none; border: 1.5px dashed var(--c-pen-light); }
 
