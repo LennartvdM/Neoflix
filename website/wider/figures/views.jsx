@@ -32,7 +32,7 @@ const VIEWS = {
   'A phone or tablet': (
     <>
       <g transform="rotate(-5 130 70)"><Behind x={76} y={62} as="doctor" look={0.7} /><Behind x={134} y={56} as="nurse" look={0} /><Behind x={194} y={62} as="doctor" look={-0.7} /><Baby x={128} y={100} k={0.8} /><Bed x={134} y={110} w={168} /></g>
-      <g className="nfg-a-drop"><rect x="58" y="7" width="144" height="30" rx="9" fill="#fff" stroke="#8b9ac2" strokeWidth="1.6" /><circle cx="75" cy="22" r="8" fill="#1f9298" /><path d="M92 18 h66 M92 27 h92" stroke="#b9c8e4" strokeWidth="4" strokeLinecap="round" /></g>
+      <g className="nfg-a-drop"><rect x="58" y="7" width="144" height="30" rx="9" fill="#fff" stroke="var(--c-pen)" strokeWidth="1.6" /><circle cx="75" cy="22" r="8" fill="var(--c-nurse)" /><path d="M92 18 h66 M92 27 h92" stroke="var(--c-pen-soft)" strokeWidth="4" strokeLinecap="round" /></g>
     </>
   ),
   'An action camera, such as a GoPro': (
@@ -48,7 +48,7 @@ const VIEWS = {
       <ellipse cx="158" cy="78" rx="104" ry="50" fill={real('towel')} stroke={edge('towel')} strokeWidth="2" /><circle cx="24" cy="74" r="42" fill={real('baby')} stroke={edge('baby')} strokeWidth="2" />
       <path d="M150 88 C160 66 176 56 198 34" fill="none" stroke={edge('nurse')} strokeWidth="4" strokeLinecap="round" />
       <circle cx="204" cy="38" r="23" {...HAND} /><circle cx="112" cy="112" r="24" {...HAND} />
-      <g className="nfg-a-look"><circle cx="150" cy="87" r="13" fill="none" stroke="#1c1c6e" strokeWidth="2.4" /><circle cx="150" cy="87" r="2.6" fill="#1c1c6e" /></g>
+      <g className="nfg-a-look"><circle cx="150" cy="87" r="13" fill="none" stroke="var(--c-brand)" strokeWidth="2.4" /><circle cx="150" cy="87" r="2.6" fill="var(--c-brand)" /></g>
     </>
   ),
   'The videolaryngoscope': (
@@ -60,10 +60,10 @@ const VIEWS = {
   ),
   'The respiratory function monitor': (
     <>
-      <rect width="260" height="140" fill="#26325c" />
+      <rect width="260" height="140" fill="var(--c-screen)" />
       <path d="M14 46 H246 M14 92 H246 M14 126 H246" stroke="#44538a" strokeWidth="1" />
-      <path className="nfg-a-draw" pathLength="1" d="M14 46 h12 q4 -28 10 -28 h14 q6 0 9 28 h18 q4 -28 10 -28 h14 q6 0 9 28 h18 q4 -28 10 -28 h14 q6 0 9 28 h18 q4 -28 10 -28 h14 q6 0 9 28 h16" fill="none" stroke="#9fdde3" strokeWidth="2.6" strokeLinejoin="round" />
-      <path className="nfg-a-draw" pathLength="1" d="M14 92 h12 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 16 -5 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 16 -5 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 16 -5 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 13 -5" fill="none" stroke="#a9b8f8" strokeWidth="2.6" strokeLinejoin="round" />
+      <path className="nfg-a-draw" pathLength="1" d="M14 46 h12 q4 -28 10 -28 h14 q6 0 9 28 h18 q4 -28 10 -28 h14 q6 0 9 28 h18 q4 -28 10 -28 h14 q6 0 9 28 h18 q4 -28 10 -28 h14 q6 0 9 28 h16" fill="none" stroke="var(--c-nurse-light)" strokeWidth="2.6" strokeLinejoin="round" />
+      <path className="nfg-a-draw" pathLength="1" d="M14 92 h12 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 16 -5 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 16 -5 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 16 -5 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 13 -5" fill="none" stroke="var(--c-doctor-light)" strokeWidth="2.6" strokeLinejoin="round" />
     </>
   ),
 };
