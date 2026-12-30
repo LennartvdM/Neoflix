@@ -26,6 +26,9 @@ const LATER = [
   <g transform="translate(676 88)"><rect x="-46" y="-30" width="92" height="60" rx="7" className="screen" />{[-26, 0, 26].map((x) => <circle key={x} cx={x} cy="0" r="10" className="paper" />)}</g>,
   <g transform="translate(616 270)">{[-10, -3, 5].map((turn, n) => <g key={turn} transform={`translate(${n * 5} ${-n * 6}) rotate(${turn})`}><rect x="-20" y="-26" width="40" height="52" rx="3" className="paper" /><path d="M-12 -15 h24 M-12 -6 h24 M-12 3 h16" className="written" /></g>)}</g>,
 ];
+/** The same things, one by one: on a phone nobody points at a row and the room is too small to find them in, so every row has its own two there. */
+const SEEN = [['247 14 250 160', '-65 140 234 150'], ['126 160 172 110', '-2 27 160 102'], ['266 172 232 148', '274 111 220 141'], ['470 29 172 110', '622 195 164 105'], ['97 22 172 110', '591 35 170 109'], ['464 168 172 110', '533 205 170 109']];
+const Own = ({ row, half }) => <svg viewBox={SEEN[row][half]} className={`own nfg-has${half ? ' far' : ''}`} aria-hidden="true">{(half ? LATER : THERE)[row]}</svg>;
 export function ThisWeek({ part, line }) {
   const [at, setAt] = useState(null); // [row, which half: 1 is what has to be there, 2 what can wait]
   const near = (row, half) => (at ? at[0] === row && (!at[1] || at[1] === half) : half === 1);
@@ -39,7 +42,7 @@ export function ThisWeek({ part, line }) {
       <table onPointerLeave={() => setAt(null)}>
         <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h}</th>)}</tr></thead>
         <tbody>{part.rows.map(([name, there, later], row) => (
-          <tr key={name}><th scope="row">{name}</th><td data-head={part.heads[1]} className={at && near(row, 1) ? 'on' : undefined} {...points(row, 1)}>{line(there)}</td><td data-head={part.heads[2]} className={at && near(row, 2) ? 'on' : undefined} {...points(row, 2)}>{line(later)}</td></tr>
+          <tr key={name}><th scope="row">{name}</th><td data-head={part.heads[1]} className={at && near(row, 1) ? 'on' : undefined} {...points(row, 1)}><Own row={row} half={0} />{line(there)}</td><td data-head={part.heads[2]} className={at && near(row, 2) ? 'on' : undefined} {...points(row, 2)}><Own row={row} half={1} />{line(later)}</td></tr>
         ))}</tbody>
       </table>
     </div>
