@@ -38,6 +38,8 @@ Thirty-four things typed into the field on the contents page, as somebody on a w
 sources does, looked, and one does: Walsh 2023, on operations. So "How long do you keep it?" has a part more: *Who does it belong to?*
 
 - **Lesson:** the words people are uneasy with are the ones a page avoids, and so the search didn't know them.
+Fifty more after it: another nine found their page (Hawthorne, lawsuit, insurance, anaesthesia, battery). "AI", "lunch", "twins" and "translation" still give nothing, and that is true: the site has nothing about them.
+
 - **And:** a question the search can't answer is a question for the material.
 
 ### 134 · Every named part has its picture
