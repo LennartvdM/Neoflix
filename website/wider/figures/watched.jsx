@@ -32,7 +32,6 @@ function Watched({ at: n, lit }) {
         <Three shot={BACK} team="team" lit={lit} turned />
       </Set>
       <Set on={front}>
-        <g className="window"><rect x="262" y="58" width="138" height="118" rx="8" /><path d="M331 58 V176" /></g>
         <Three shot={FRONT} team="contact" lit={lit} />
         <Still lit={lit === 'still' || lit === 'copy'} />
         <Says x={150} y={326} says={n === 4 && lit === 'contact' ? 'told' : null} />
