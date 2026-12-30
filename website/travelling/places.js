@@ -309,7 +309,8 @@ export const QUESTIONS = [
         b: "They watch it with the session’s chair before anyone else does, and decide whether it goes to a session.", // (the chair, not a coordinator: papers 2 to 4; paper 4, figure 2)
         film: { frame: "first", face: [0.63, 0.36], wide: 540, at: "0:57", who: "Colleague", line: "I’m curious. What do you remember about the procedure?" },
       },
-      null,
+      // (Until 2026-12-30: "Their answer isn’t here yet", while the page under it does say what is known. Ours, not theirs: hence no "we".)
+      { h: "They don’t say who sees it first.", b: "Staff see the recordings during a review. Whether the people in them get to see them before that isn’t described.", open: true },
       {
         h: "Whoever wants to.",
         b: "At our University hospital, staff can watch the recordings by themselves, or come to a session.",

@@ -975,7 +975,7 @@ function Mini({ q, u, depth, seen, trail, onGo }) {
           const here = i === q && j === u;
           const classes = [
             'trv-mini__cell',
-            !question.cells[j] && 'none',
+            answerOf(q, j).open && 'none',
             here && 'on',
             isNeighbour(i, j, q, u, depth) && 'nb',
             seen[`${i}:${j}`] && 'seen',
@@ -1095,7 +1095,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, d
           <button
             key={unit.id}
             type="button"
-            className={question.cells[j] ? undefined : 'none'}
+            className={answerOf(q, j).open ? 'none' : undefined}
             aria-pressed={j === u}
             tabIndex={tab}
             data-goto={j === u ? undefined : `${q}:${j}`}

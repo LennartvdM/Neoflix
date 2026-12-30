@@ -462,7 +462,7 @@ a class:
 | `next` | one step away: the other answers round the hub, and the unit's answer to the next and the last question | white; can be taken (click; Tab stops at the ones round the hub, which are in the window) |
 | `off` / `soon` | two steps away | half faded; brighter after 1.2 s of staying (out of the window at rest: see "Not yet verified") |
 | `far` | further | faint |
-| `none` | a place a unit has not answered | a ghost card, "Their answer isn't here yet." (`answerOf` in `places.js`), still a station you can go to |
+| `none` | a place a unit has not answered | a ghost card that says so (`open: true` in its cell; without a cell "Their answer isn't here yet.", `answerOf` in `places.js`), still a station you can go to |
 
 On a hop (`.is-hopping` on the map) every station is legible, so the
 pulled-out view reads as the whole map.
