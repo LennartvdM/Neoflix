@@ -32,6 +32,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 140 · Every other "half"
+
+After round 139 the other rounded numbers in our texts looked up again: the 68 points about the sessions (38 in the first three months; 24 on safety, 18 on logistics), the forms never filled in (118 of 297), the tips (84 of 120), the women on Pemba who couldn't be asked
+(36 percent), the trauma centres of 1999 (10, 90, 33, 24, 40 and 34 percent). **All right**, and nothing changed.
+
 ### 139 · Half isn't 24
 
 The illustration's round 126 draws *Even with a stopwatch* by how much, a good idea. For its 24 it had only our words, "in half of all 48 at least a quarter longer". Counted once more in the paper's table (PMC9666784): at least twice as long 5, at least a
