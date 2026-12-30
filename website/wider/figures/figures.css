@@ -169,6 +169,9 @@
 /* Who one needs. */
 
 /* Two ways, and what each tells. */
+.nfg-share ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 36px; margin: 0; padding: 0; list-style: none; } .nfg-share li > svg { display: block; width: 144px; height: auto; margin: 0 0 14px; }
+.nfg-share b { display: block; font: 500 18px/1.25 var(--display); color: var(--brand); } .nfg-share li p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; } .nfg.nfg-share .nfg-share-foot { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid rgba(28, 28, 110, 0.1); font-size: 15px; line-height: 1.6; }
+@container (max-width: 480px) { .nfg-share ul { grid-template-columns: minmax(0, 1fr); gap: 44px; } .nfg-share li p, .nfg.nfg-share .nfg-share-foot { font-size: 17px; } }
 .nfg-ways table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.55; }
 .nfg-ways thead td { width: 28%; } .nfg-ways thead th { padding: 0 28px 16px 0; text-align: left; font: 500 19px/1.2 var(--display); color: var(--brand); } .nfg-ways thead svg { display: inline-block; width: 66px; margin-right: 10px; vertical-align: middle; }
 .nfg-ways tbody tr > * { padding: 18px 28px 18px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); text-align: left; vertical-align: top; }
