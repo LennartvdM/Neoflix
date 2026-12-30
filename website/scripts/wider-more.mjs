@@ -33,7 +33,7 @@ for (const [slug, more] of Object.entries(MORE)) {
     const at = `${slug}, ${x.name || x.figure || x.kind}`;
     const no = (what) => wrong.push(`${at}: ${what}`);
     if (!KINDS[x.kind]) { no(`no such kind: ${x.kind}`); continue; }
-    for (const key of [...KINDS[x.kind], 'from']) if (!x[key]?.length) no(`no ${key}`);
+    for (const key of [...KINDS[x.kind], ...(x.own ? [] : ['from'])]) if (!x[key]?.length) no(`no ${key}`);
     for (const n of x.from || []) if (!NAMES[n] || !(LINKS[n] || SOURCES[n])) no(`the source ${n} has no name or leads nowhere`);
     for (const d of [x, ...(x.steps || [])].map((y) => y.draw).filter(Boolean)) if (!existsSync(resolve(root, `website/public/wider/${d}.webp`))) no(`no drawing ${d}`);
     if (x.kind === 'table') for (const row of x.rows) { if (row.length !== x.heads.length) no(`the row ${row[0]} has ${row.length} cells`); if (row[0].includes('](')) no(`the row ${row[0]} has a link in its first cell, where it isn't made one`); }
@@ -65,7 +65,9 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
   ['who do I contact', 'like-ours'], ['small hospital', 'like-ours'], ['how do I convince my manager', 'proposal', 'to-decide'], ['Monash', 'other-uses', 'the-room', 'a-session', 'like-ours'],
   // What led nowhere, or to the wrong page, on 2026-12-29.
   ['is it GDPR proof', 'the-familys-say'], ['who owns the recording', 'kept-for'], ['do parents have to sign', 'the-familys-say'], ['does it save lives', 'does-it-work'], ['what if the baby dies', 'a-mistake'], ['how long is a session', 'a-session'], ['my boss says no', 'proposal', 'to-decide'],
-  ['shame', 'being-recorded'], ['can I be punished', 'a-mistake', 'being-recorded'], ['hierarchy', 'the-room']]) {
+  ['shame', 'being-recorded'], ['can I be punished', 'a-mistake', 'being-recorded'], ['hierarchy', 'the-room'],
+  // About Neoflix itself (faq.js).
+  ['FAQ', 'about-neoflix'], ['is there a fee', 'about-neoflix'], ['is it free', 'about-neoflix'], ['who funds this', 'about-neoflix'], ['copyright', 'about-neoflix', 'kept-for'], ['cookies', 'about-neoflix'], ['feedback on the site', 'about-neoflix'], ['how do we join', 'about-neoflix']]) {
   const got = find(asked).slice(0, 2).map((x) => x.sheet || x.page);
   if (!where.some((w) => got.includes(w))) wrong.push(`looking up “${asked}” leads to ${got.join(' and ') || 'nothing'}`);
 }

@@ -19,13 +19,13 @@ for (const [where, x] of [...Object.entries(PLACES), ...Object.entries(MORE).map
 const uses = {};
 const only = [];
 let parts = 0;
-const count = (where, names) => names.filter(old).forEach((n) => (uses[n] ||= []).push(where));
+const count = (where, names) => (names || []).filter(old).forEach((n) => (uses[n] ||= []).push(where));
 for (const [slug, x] of Object.entries(PLACES)) count(slug, x.from);
 for (const [slug, all] of Object.entries(MORE)) {
   for (const x of all) {
     parts += 1;
     count(`${slug} · ${x.name || x.figure || x.who}`, x.from);
-    if (x.from.every(old)) only.push(`${slug} · ${x.name || x.figure || x.who} (${x.from.join(', ')})`);
+    if (x.from?.every(old)) only.push(`${slug} · ${x.name || x.figure || x.who} (${x.from.join(', ')})`);
   }
 }
 if (list) {
