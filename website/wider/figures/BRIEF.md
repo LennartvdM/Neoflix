@@ -148,4 +148,6 @@ gets one or two walks, for what matters most on it.
 - **Never by colour alone**: a word or a shape says it as well. Text at least 4.5 to 1.
 - **What can be pressed says what it does out of context** ("One person more"), works with the keyboard, and what comes of it is said once.
 - **In high contrast** (forced colours) backgrounds go: draw a mark as `<i>` or in an `<svg>`, those keep their colour (the block at the end of `figures.css`).
+- **Colour never says it alone.** What counts is filled against open, or dark against light, and has its number beside it. A doctor is darker than a nurse, so that holds for whoever can't tell indigo from teal;
+  keep it that way when a tone changes (`TONES` in `people.jsx`).
 - **Photograph it that way too**: read the page with `ariaSnapshot()`, and with `forcedColors: 'active'`.
