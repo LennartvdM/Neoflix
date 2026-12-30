@@ -434,6 +434,8 @@ const pictureOf = (slug, at) => {
   return { id, src: media(`travelling/places/${id}.webp`) };
 };
 const Seen = ({ slug }) => <Picture {...pictureOf(slug)} />;
+/** The contents are the wall with all the little rooms: everything there is, in one picture. */
+const ALL_OF_IT = { s: STORY.findIndex((one) => one.id === 'fork') };
 
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
@@ -472,7 +474,7 @@ function On({ slug, thread, does }) {
     const stop = thread.stops[n];
     return <Stop stop={stop} onGo={() => does.onAlong(thread, n, d)} className={d > 0 ? 'next seen' : 'seen'}><Seen slug={stop.page} /><span>{d > 0 ? 'Next' : 'Before'} · {thread.name}</span>{stop.says}</Stop>;
   };
-  const contents = (says, className) => <a href="#contents" className={className} onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><span>{says}</span>Contents</a>;
+  const contents = (says, className = '') => <a href="#contents" className={`${className} seen`} onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><Picture {...pictureOf(null, ALL_OF_IT)} /><span>{says}</span>Contents</a>;
   return (
     <nav className="trv-pg__on" aria-label="On from here">
       {was >= 0 ? along(was, -1) : before && !thread ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : contents('All of it')}
