@@ -285,6 +285,14 @@
   .nfg-words, .nfg-beside > .nfg { display: none; }
   .nfg-talk dl > div { break-inside: avoid; }
 }
+/* On paper a small scene beside a text stays away, but not one that counts something: that stands in the margin, next to the text that says it. (A card is white on white there, so its air goes to the margin.) */
+@media print {
+  .nfg-beside:has(> .nfg:is(.nfg-stopped, .nfg-pemba, .nfg-chair, .nfg-behind, .nfg-attempt, .nfg-stopwatch, .nfg-trauma, .nfg-discomfort):not(.not-here)) { display: grid !important; grid-template-columns: minmax(0, 1fr) 40mm !important; gap: 0 8mm; align-items: start; }
+  .nfg-beside:has(> .nfg:is(.nfg-stopped, .nfg-pemba, .nfg-chair, .nfg-behind, .nfg-attempt, .nfg-stopwatch, .nfg-trauma, .nfg-discomfort):not(.not-here)) > .trv-pg__history { padding: 0; }
+  .nfg-beside > .nfg:is(.nfg-stopped, .nfg-pemba, .nfg-chair, .nfg-behind, .nfg-attempt, .nfg-stopwatch, .nfg-trauma, .nfg-discomfort):not(.not-here) { display: block; position: static; order: 1; margin: 7mm 0 0; break-inside: avoid; }
+  .nfg-beside > .nfg:is(.nfg-chair, .nfg-behind) > svg { display: none; }
+  .nfg-beside > .nfg .nfg-counted { margin-top: 0; } .nfg-beside > .nfg.nfg-attempt .nfg-counted { margin-top: 4mm; }
+}
 
 /* Reading along with a picture (Walk.jsx): the text goes by, the picture stays, and whoever comes into it comes from where the text is. */
 .nfg-walk { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: 0 clamp(30px, 5cqw, 64px); }

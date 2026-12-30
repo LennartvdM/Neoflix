@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 145 · The numbers on paper too (2026-12-30)
+
+- On paper every small scene beside a text was left out. Right for somebody at a desk, but eight of them count something now: *Where it stopped*, *With hardly any means*, *What had to be adjusted*, *What staff in Melbourne said*, *Something they
+  hadn’t known*, *Even with a stopwatch*, *Ask the trauma bay*, *In a team that was new to it*. They stand in the margin now, next to the text; of the two with a scene above the numbers only the numbers.
+- It costs five sheets on the whole site (154 before). First it was seven: a card's air is worth nothing on paper, white on white, so it went to the margin.
+- From the wider site's session, on 144: of the twenty newborns some are in both rows. The figure says so now, and that is better than mine was.
+
 ### 144 · The first time (2026-12-30)
 
 - *Something they hadn’t known* (other-uses) tells of two surprises, and the picture had one, the 65 seconds. Under the watches is now the other: the first attempt worked in 10 of 15 with a plain laryngoscope and in 2 of 9 with a video one
