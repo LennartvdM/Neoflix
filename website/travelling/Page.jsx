@@ -23,6 +23,7 @@ import { NOW } from '../wider/content/from-toolbox.js';
 import Act, { Acts } from '../wider/Act';
 import { MORE } from '../wider/content/more.js';
 import { DRAWN } from '../wider/content/what-changed';
+import { DRAWN as COMIC } from '../wider/content/comic';
 import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
@@ -171,6 +172,7 @@ const countBefore = (more, n) => (more[n].kind === 'steps' && more[n].continues 
  */
 const DRAWINGS = {
   changed: { load: () => Promise.all([import('../wider/film/small.js'), import('../wider/film/changed.js')]).then(([{ small }, acts]) => ({ small, acts })), alts: Object.fromEntries(DRAWN.map((x) => [x.id, x.alt])) },
+  comic: { load: () => Promise.all([import('../wider/film/small.js'), import('../wider/film/comic.js')]).then(([{ small }, acts]) => ({ small, acts })), alts: Object.fromEntries(COMIC.map((x) => [x.id, x.alt])) },
 };
 const drawsOf = (more) => (more || []).flatMap((part) => [part.draw, ...(part.steps || []).map((step) => step.draw)]).filter(Boolean);
 const Lives = React.createContext(false);
