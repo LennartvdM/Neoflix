@@ -72,10 +72,10 @@ export function drawn(renderer) {
     depthTest: false,
     depthWrite: false,
     blending: THREE.NoBlending,
-    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, one: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, tint: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 }, sure: { value: 0.86 }, faint: { value: 0.22 }, was: { value: null }, all: { value: new THREE.Vector2(1, 1) }, fades: { value: 0 } },
+    uniforms: { map: { value: null }, deep: { value: null }, px: { value: new THREE.Vector2() }, one: { value: new THREE.Vector2() }, range: { value: new THREE.Vector2() }, tint: { value: new THREE.Color() }, far: { value: new THREE.Vector2() }, much: { value: 1 }, sure: { value: 0.86 }, faint: { value: 0.22 }, was: { value: null }, all: { value: new THREE.Vector2(1, 1) }, went: { value: new THREE.Vector3(1, 0, 0) }, bare: { value: new THREE.Vector4(0, 0, 1, 1) }, fades: { value: 0 } },
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }',
     // Of a flat thing the depth runs straight over the picture: only where it bends there is an edge.
-    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,one,range,far; uniform vec3 tint; uniform sampler2D was; uniform vec2 all; uniform float much,sure,faint,fades; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map,deep; uniform vec2 px,one,range,far; uniform vec3 tint; uniform sampler2D was; uniform vec2 all; uniform vec3 went; uniform vec4 bare; uniform float much,sure,faint,fades; varying vec2 vU;
       float by(vec2 p,vec2 o){ return texture2D(deep,vU+p+o*px).x+texture2D(deep,vU+p-o*px).x; }
       // How much of a line there is at a pixel (x), and whether there is an edge near it at all, on whichever side (y).
       vec2 edge(vec2 p){
@@ -110,7 +110,7 @@ export function drawn(renderer) {
       }
       void main(){
         gl_FragColor=seen();
-        if(fades>0.) gl_FragColor=mix(gl_FragColor,texture2D(was,gl_FragCoord.xy/all),fades);
+        if(fades>0.) { vec2 at=gl_FragCoord.xy/all*went.x+went.yz; vec2 in_=step(bare.xy,at)*step(at,bare.zw); gl_FragColor=mix(gl_FragColor,texture2D(was,at),fades*in_.x*in_.y); }
       }`,
   });
   const u = looks.uniforms;
@@ -160,6 +160,14 @@ export function drawn(renderer) {
       u.was.value = new THREE.FramebufferTexture(x, y);
       renderer.copyFramebufferToTexture(u.was.value);
       over = { from: performance.now(), ms };
+      u.went.value.set(1, 0, 0);
+    },
+    /**
+     * Where that picture lies by now: `k` times as large, from [x, y] (in parts of the window, from the foot). The camera goes on leaning in meanwhile, and the picture that goes has to lean in along with it, or one sees
+     * everybody twice. (The owner, 2026-12-30: "they don't scale and thus heavy ghosting shows … I mean scale synchronously".)
+     */
+    goes(k, x, y) {
+      u.went.value.set(k, x, y);
     },
     /**
      * `part`: only that much of the target, or of the window, is looked at ([x, y, w, h], in parts of it).
@@ -222,6 +230,9 @@ export function drawn(renderer) {
       u.fades.value = 0;
       if (over && !target) {
         const { x, y } = renderer.getDrawingBufferSize(all_);
+        // (Outside the strip that was drawn there is nothing of it.)
+        if (strip) u.bare.value.set((strip[0] + 1) / x, (y - strip[1] - strip[3] + 1) / y, (strip[0] + strip[2] - 1) / x, (y - strip[1] - 1) / y);
+        else u.bare.value.set(0, 0, 1, 1);
         const k = (performance.now() - over.from) / over.ms;
         if (k < 1 && x === u.all.value.x && y === u.all.value.y) u.fades.value = 1 - k * k * (3 - 2 * k);
         else {

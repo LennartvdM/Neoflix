@@ -181,7 +181,7 @@ async function clearOfSigns(page, screen, q, u) {
     const stage = document.querySelector('.trv-stage');
     const at = stage.getBoundingClientRect();
     const k = at.width / stage.offsetWidth;
-    return [...document.querySelectorAll('.trv-sign')].map((el) => el.getBoundingClientRect()).map((r) => [(r.left - at.left) / k, (r.top - at.top) / k]);
+    return [...document.querySelectorAll('.trv-sign:not(.text)')].map((el) => el.getBoundingClientRect()).map((r) => [(r.left - at.left) / k, (r.top - at.top) / k]);
   });
   if (!signs.length) return ['there are no signposts'];
   shapeStage(screen.width, screen.height); // (and read at once: the other windows are measured at the same time)

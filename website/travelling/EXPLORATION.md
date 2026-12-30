@@ -592,6 +592,33 @@ veil as well: too much, and it is gone. The film's last pass now washes only wha
 **Kept.** What it taught: "what is on film is the only warm thing there is" is a rule one can build on; no list of screens was needed.
 **After it:** with reduced motion the film draws one picture and no more, so it was never washed: the first one now is at once. And the small pictures lose less of their colour (0.7): with less left, a warm one went a muddy grey.
 
+### 425. The check of the whole story is green again, and two new sessions (2026-12-30)
+
+travelling-sweep had three complaints nobody had looked at. A click on a source: it used to open a card, and opens the page under the film now, so the check follows it there and back. "Toolbox 10.1" hung out of its card without a film (a title of three lines): the card grows with its words. The others
+were a busy machine. Merged: illustration 115 to 117 (a calendar, a scene at "Who does it belong to?", phone pace for the figures with a picture at every step), the wider site's new part, and the Framer bridge as a folder of its own (`website/framer/`; nothing on the site uses it).
+
+**The owner:** an FAQ "about Neoflix itself and not about the process" (a fee: absolutely not; paid by the KNAW Van Walree Fund; taking part, sharing, feedback, speakers), and previews as in the CMS and Gitzbook, but whose "complexity depends on the context in which its shown and also the target". Each has a
+session with a heartbeat: `claude/neoflix-faq`, `claude/neoflix-previews`.
+
+### 426. One picture that grows, and a card into the text (2026-12-30)
+
+The owner, about the small film beside a text: "there's a hover scale effect and a recoloring which is a second layer on top, that's fine
+[…] The problem is that they don't scale and thus heavy ghosting shows", and: "I mean scale synchronously".
+
+**Cause.** With the pointer over it the footage gets its colours back: the picture of that moment is kept and dissolves into the new one
+(`cel.keeps`). The camera already goes in at the same time (`lean`), and the kept picture stayed as large as it was. **Now** it is drawn every
+frame with the same scale and the same shift as the live one (`goes` in cel.js, worked out in stage.js). Seen in slow motion, old beside new:
+everybody double before, one clean picture now.
+
+The owner: "'Your Team' story slides don't have cards that point to the text sections, they only point to more story beats." True for all
+eight questions: there it was only a small link, "The whole story". **Now** they have the same card as the story, in the same spot: "Read more",
+with the question (`doorTo` in world.js). In a window lower than 600 px, upright and on a phone the words need that spot; there the
+link stays under them. In a narrow window one link stands under the words instead of two.
+
+Merged: the FAQ about Neoflix itself (`/questions/about-neoflix`), the researcher's strip in four pictures (two-units), the footage's second round (four
+new shots), illustration 118, and the wider site's round 137. The owner wants the small real cards under the answers renewed from the fuller
+material: with the footage session.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

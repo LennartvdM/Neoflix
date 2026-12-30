@@ -116,7 +116,7 @@ const inSize = async (size) => { // (each its own page, side by side)
   const before = await page.evaluate(() => window.sees());
   console.log(`${size}: the film before it was ${before.film?.join(' ')}`);
   if (!NUMBERS) { await page.evaluate(() => { window.painting = true; }); await go(34, 17); await page.evaluate(() => { window.painting = false; }); }
-  const door = await page.evaluate(() => { const el = [...document.querySelectorAll('.trv-wayin.shown .trv-wayin__more, .trv-words__more, .trv-words__read')].find((x) => x.getClientRects().length && !x.closest('[inert]')); el?.focus(); el?.click(); return !!el; });
+  const door = await page.evaluate(() => { const el = [...document.querySelectorAll('.trv-wayin.shown .trv-wayin__more, .trv-sign.text, .trv-words__more, .trv-words__read')].find((x) => x.getClientRects().length && !x.closest('[inert]')); el?.focus(); el?.click(); return !!el; });
   if (!door) console.log(`${size}: no door here`);
   await page.waitForTimeout(NUMBERS ? 400 : 700); // (the page's own code comes over the line: that is real time)
   await film('into');
