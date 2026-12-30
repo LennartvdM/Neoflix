@@ -40,15 +40,15 @@ const nine = (high) => standing(Array(9).fill(0), [], high).map(({ x, y, z, s, w
 
 const STORY = {
   // What is in the head on the one side; who cannot see it on the other.
-  moment: { film: [0.5, 0.49, 0.9], words: [0.05, 0.32, 0.235, 'middle'], turn: [0.79, 0.3, 0.17, 'middle'], at: [0, 1.6] },
+  moment: { film: [0.5, 0.49, 0.9], words: [0.05, 0.32, 0.235, 'middle'], turn: [0.752, 0.3, 0.208, 'middle'], at: [0, 1.6] },
   // The answer to the wish waits until what was said has come over, blurred.
   beside: { film: [0.635, 0.52, 0.76], words: [0.05, 0.345, 0.25, 'middle'], at: [-0.6, 3.2] },
   // What is asked is asked with the thing held out.
   offer: { film: [0.635, 0.52, 0.76], words: [0.05, 0.4, 0.25, 'middle'], at: [-3, 1.1] },
   // In the corridors the floor is the one quiet thing.
   rounds: { film: [0.5, 0.5, 0.93], words: [0.05, 0.835, 0.36, 'bottom'], at: [0.6, 1.6] }, // (first it turns off a wall full of doors; and "Read more" stands under them)
-  // Said while you see it being done; and then it is up there, out of the head.
-  onfilm: { film: [0.6, 0.5, 0.88], words: [0.05, 0.4, 0.27, 'middle'], at: [-5.2, 0] },
+  // As soon as what is seen there has become a screen.
+  onfilm: { film: [0.6, 0.5, 0.88], words: [0.05, 0.4, 0.27, 'middle'], at: [-2.2, 0.6] },
   desk: { film: [0.655, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 1.4] },
   notes: { film: [0.655, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 1.6] },
   peer: { film: [0.655, 0.51, 0.76], words: [0.045, 0.42, 0.25, 'middle'], at: [-1, 2.6] },
