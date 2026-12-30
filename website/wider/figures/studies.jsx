@@ -1,4 +1,4 @@
-/** studies.jsx — “Does it work?”: what was measured, before and after, in two groups: how people work, and how patients do. Nothing joins the two. */
+/** studies.jsx — “Does it work?”: what was measured, before and after, in two groups: how people work, and how patients do. Nothing joins the two. Under them the studies without a percentage, in the same rows. */
 import React from 'react';
 
 /** `at`: [before, after] in percent, on one scale from 0 to 100. `says`: measured, but not in a percentage. `faint`: could be chance. */
@@ -16,17 +16,27 @@ export const GROUPS = [
     { what: 'Survived', where: 'Cardiac arrest (Rolston)', at: [3, 7], faint: true, but: 'Small enough to be chance' },
   ] },
 ];
-/** Each with what speaks against it in the same breath, as in the table. */
+/**
+ * Measured without a percentage: what came out (`up` is better, whatever was counted; `same`; `down`; `open`: hardly any evidence), and what speaks against it. A sign for each outcome and not for each study, since
+ * in one study one thing may improve and another go down.
+ */
 const OTHERS = [
-  ['Resuscitation of newborns (Nadler)', 'From the first to the second half of nine months, teamwork improved, though only one point of it clearly. The guideline was followed hardly any better, and for intubation the score went down.'],
-  ['Trauma care (Scherer)', 'The guideline was followed better within a month, where feedback without a recording had changed nothing. The teams weren’t the same ones.'],
-  ['A new trauma team (Murray)', 'People rated communication and leadership higher. It’s what they thought of it themselves.'],
-  ['Cardiac arrest (Brooks)', 'Shorter interruptions for checking the pulse, in the same period. That doesn’t show it was because of the review.'],
-  ['Doctors in training (Robbrecht)', 'Something improved in most of eleven studies. Most had no group to compare with.'],
-  ['Practising in Uganda (Odongkara)', 'In the half year after a training, those who had looked at recordings of their practice scored somewhat higher. Who did so was decided by lot. It was on a mannequin, not at real births.'],
-  ['New doctors in Sydney (Wyer)', 'Learning to put on protective clothing, those who looked at recordings did no better than those who only talked it over. It was a small group.'],
-  ['Trauma teams, 28 studies (Othman)', 'Teams worked together better and kept to the protocol more. Little evidence that it lasts, or that patients are better off.'],
+  { what: 'Resuscitation of newborns', where: 'Nadler', out: [['up', 'Teamwork, though only one point of it clearly'], ['same', 'Following the guideline'], ['down', 'The score for intubation']], but: 'The first half of nine months against the second' },
+  { what: 'Trauma care', where: 'Scherer', out: [['up', 'Following the guideline, within a month']], but: 'Feedback without a recording had changed nothing, but the teams weren’t the same ones' },
+  { what: 'A new trauma team', where: 'Murray', out: [['up', 'Communication and leadership']], but: 'It’s what they thought of it themselves' },
+  { what: 'Cardiac arrest', where: 'Brooks', out: [['up', 'Shorter interruptions for checking the pulse']], but: 'In the same period, which doesn’t show that it was because of the review' },
+  { what: 'Doctors in training', where: 'Robbrecht, eleven studies', out: [['up', 'Something, in most of them']], but: 'Most had no group to compare with' },
+  { what: 'Practising in Uganda', where: 'Odongkara', out: [['up', 'The score, somewhat, in the half year after a training']], but: 'Who looked at recordings was decided by lot. On a mannequin, not at real births' },
+  { what: 'New doctors in Sydney', where: 'Wyer', out: [['same', 'Putting on protective clothing']], but: 'Compared with only talking it over. A small group' },
+  { what: 'Trauma teams', where: 'Othman, 28 studies', out: [['up', 'Working together, and keeping to the protocol'], ['open', 'Whether it lasts, and whether patients are better off']], but: 'Little evidence for the last two' },
 ];
+const SIGNS = {
+  up: ['better', <path key="s" d="M8 12.4 V4 M4.2 7.6 L8 3.8 L11.8 7.6" />],
+  same: ['no better', <path key="s" d="M4 6.2 H12 M4 9.8 H12" />],
+  down: ['worse', <path key="s" d="M8 3.6 V12 M4.2 8.4 L8 12.2 L11.8 8.4" />],
+  open: ['not known', <path key="s" d="M5.8 6 q0.3 -2.4 2.4 -2.4 q2.2 0 2.2 2 q0 1.5 -2.3 2.5 v0.7 M8.05 12 v0.1" />],
+};
+const Sign = ({ is }) => <svg viewBox="0 0 16 16" className={`nfg-sign ${is}`} aria-hidden="true"><rect x="0.8" y="0.8" width="14.4" height="14.4" rx="4.4" />{SIGNS[is][1]}</svg>;
 
 export function Studies() {
   return (
@@ -55,7 +65,16 @@ export function Studies() {
       ))}
       <section>
         <h3>Eight more, without a percentage</h3>
-        <ul>{OTHERS.map(([name, what]) => <li key={name}><b>{name}</b> {what}</li>)}</ul>
+        <p className="nfg-key" aria-hidden="true">{Object.keys(SIGNS).map((is) => <span key={is}><Sign is={is} /> {SIGNS[is][0]}</span>)}</p>
+        <dl className="signs">
+          {OTHERS.map(({ what, where, out, but }) => (
+            <div key={where}>
+              <dt>{what}<small>{where}</small></dt>
+              <dd><ul>{out.map(([is, says]) => <li key={says}><Sign is={is} /><span><span className="nfg-hear">{SIGNS[is][0]}: </span>{says}</span></li>)}</ul></dd>
+              <dd className="but">{but}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </div>
   );

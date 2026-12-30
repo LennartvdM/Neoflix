@@ -752,6 +752,7 @@
 
 /* What the studies found: a scale of a hundred needs some three hundred px, so until there is room for that beside its words it has a line of its own (63 and 77 stood on top of each other). */
 @media screen { @container (max-width: 760px) { .nfg-ba dl > div { grid-template-columns: minmax(0, 1fr); gap: 5px 0; padding: 15px 0; } .nfg-ba .nfg-track { margin-top: 4px; } .nfg-ba dl > div + div { border-top: 1px solid rgba(28, 28, 110, 0.07); } } }
+@media screen { @container (min-width: 481px) and (max-width: 760px) { .nfg-ba .signs > div { grid-template: auto 1fr / 164px minmax(0, 1fr); gap: 5px 20px; padding: 12px 0; } .nfg-ba .signs dt { grid-row: 1 / span 2; } } }
 
 /* On a phone a drawing is a beat (the owner, 2026-12-29: "it needs more space and beats, spacing it out"): as wide as the text, one at a time, and room before the next. And where many stand in one picture,
    each stands over its own words there. */
@@ -846,6 +847,10 @@
 .nfg .nfg-sessions-of svg { display: block; width: 100%; height: auto; } .nfg-sessions-of .session { fill: #8fa1f4; } .nfg-sessions-of .recording rect { fill: #fff; stroke: #1f9298; stroke-width: 1.6; } .nfg-sessions-of .recording path { fill: #1f9298; }
 
 /* The few that are otherwise are open squares: also without colour, or from a black-and-white printer, one sees which they are. */
+.nfg-sign { width: 18px; height: 18px; flex: none; } .nfg-sign rect { fill: #fff; stroke: #8b9ac2; stroke-width: 1.5; } .nfg-sign path { fill: none; stroke: #454a6c; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.nfg-sign.up rect { fill: #1f9298; stroke: #1f9298; } .nfg-sign.up path { stroke: #fff; } .nfg-sign.down rect { fill: #2c3a92; stroke: #2c3a92; } .nfg-sign.down path { stroke: #fff; } .nfg-sign.open rect { stroke-dasharray: 2.6 2.4; }
+.nfg-ba .signs ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; color: var(--ink); } .nfg-ba .signs li { display: flex; gap: 10px; margin: 0; } .nfg-ba .signs li::before { content: none; } .nfg-ba .signs .nfg-sign { margin-top: 1px; } .nfg-ba .signs > div { align-items: start; }
+.nfg-ba .nfg-key .nfg-sign { width: 15px; height: 15px; vertical-align: -2.5px; margin-right: 4px; }
 .nfg-stopwatch li { align-items: baseline; line-height: 1.35; margin-top: 5px; } .nfg-count i.twice { background: #2c3a92; } .nfg-count i.bit { background: #b3c0f9; box-shadow: inset 0 0 0 1px #8c9df0; } .nfg-count > p { margin: 12px 0 2px; font: 500 14.5px/1.35 var(--text); color: var(--ink); }
 .nfg-count i.no { background: #fff; box-shadow: inset 0 0 0 3px #1f9298; } .nfg-count li i.no { box-shadow: inset 0 0 0 2.4px #1f9298; }
 
