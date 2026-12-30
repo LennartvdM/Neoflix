@@ -100,8 +100,9 @@ const result = await build({
   ],
 });
 const code = Object.entries(result.metafile.outputs).map(([path, { entryPoint, imports }]) => ({ path: relative(out, resolve(path)), entryPoint, imports }));
-const styles = readFileSync(resolve(out, code.find(({ path }) => path.endsWith('.css')).path), 'utf8').trim();
-rmSync(resolve(out, code.find(({ path }) => path.endsWith('.css')).path));
+// (The page's own, which has all of them in it. A part that comes later may have a sheet too, and the first one found was not always the page's.)
+const styles = readFileSync(resolve(out, code.find(({ path }) => basename(path) === 'page.css').path), 'utf8').trim();
+rmSync(resolve(out, code.find(({ path }) => basename(path) === 'page.css').path));
 const page = code.find(({ path }) => basename(path) === 'page.js');
 const named = (kind) => page.imports.filter((i) => i.kind === kind).map((i) => relative(out, resolve(i.path)));
 // What the page needs, and then the film, with everything that needs in turn (and not the measuring panel: only who asks for it).

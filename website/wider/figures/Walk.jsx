@@ -18,12 +18,13 @@
  * In a panel a camera (frame.js) has what is to be seen at a stop large, and in the middle of its own part of it.
  * On arriving at a stop its words are gone through once, one after the other, so that one sees what belongs to what.
  */
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { paced } from '../../travelling/phone.js';
 import { STAGE } from '../../travelling/world.js';
 import { paragraphs } from '../content/places.js';
 import { beats } from './beats.js';
+import { Begins } from './where-it-begins.js';
 import { frame, seen as shows } from './frame.js';
 
 const bits = (text) => text.split(/(\{[\w-]+: [^}]+\})/).filter(Boolean).map((bit) => { const m = bit.match(/^\{([\w-]+): ([^}]+)\}$/); return m ? { is: m[1], words: m[2] } : bit; });
@@ -71,7 +72,7 @@ const SEEN = new Map();
 
 export default function Walk({ stops, line, Picture }) {
   const ref = useRef(null);
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useState(Math.min(useContext(Begins), stops.length - 1));
   const [led, setLed] = useState(null); // what the text is pointing at of its own accord
   const [own, setOwn] = useState(null); // what the reader points at
   const [seen, setSeen] = useState(false);
