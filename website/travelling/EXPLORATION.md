@@ -858,6 +858,15 @@ high; its page and Leiden's own room tell of gloves beside a sink. So does the w
 a suitcase, a shelf and a globe at once. The real footage "feels like it comes from another film" (from stills: how it comes and goes wasn't in them; how it looks is the owner's choice).
 **Learned:** a small act has to tell the same thing as what it leads to, or it is a riddle. And a reader without the words costs one question and finds what we can't see any more.
 
+### 454. The first monitor shows a way in, not a lump (2026-12-30)
+
+From the same reading as 453: the round picture on the first scene's monitor was "a heart or a tumour". It was five three-cornered folds with the darkest at the end; seen small, the dark one is the thing, and it has the shape of a heart.
+**Now** seven ribs, each with a light edge at its upper left, rounder and closer together the further they are, and the last a plain round dark. It moves as it did. **Kept.**
+**Learned:** depth is told by the edges and by what gets regular, not by getting darker. And flat layers this close together (two thousandths) drew a grain over each other: they are drawn by turns now (`renderOrder`, no `depthWrite`).
+The baked opening is made again with it (`travelling-opening.mjs`).
+**Also:** Vienna's place at "Who sees it first?" said "Their answer isn't here yet", while its page says what is known. It now says "They don't say who sees it first", and what they do say; an answer can be `open: true` with words of its own.
+The wider site's two drawings on `what-changed` are in: the box of gloves stands free of the nurse's face, and "One command, two meanings" is one laryngoscope lifted in two ways.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

@@ -56,7 +56,8 @@ import { EASY, from, since, springs, stands, toward } from './troupe.js';
  * The endoscope's own screen: a round picture on a deep ground, folds one
  * behind the other to where it bends out of sight, and the tip of what the
  * hand holds. (It was five circles in a pale rectangle: a washing machine. With
- * a fork at the end, two dark holes: a snout.)
+ * a fork at the end, two dark holes: a snout. With five of them, three-cornered, the darkest at the end: a heart, or a tumour, said somebody
+ * who saw it without the words, 2026-12-30. Now it is a way in: ribs with a light edge, rounder and closer the further they are.)
  */
 const VIEW = 0.42; // half of how large the round picture is
 const flat = (points, color, z) => {
@@ -64,11 +65,12 @@ const flat = (points, color, z) => {
   o.position.z = z;
   return o;
 };
-/** A fold: round, but not quite. */
+const FOLDS = 7;
+/** A fold: round, but not quite; the furthest are. */
 const fold = (i) => {
   const at = (k) => {
     const a = (k / 72) * Math.PI * 2;
-    const far = 1 + 0.085 * Math.cos(3 * a + 0.5 + i * 0.9) + 0.03 * Math.cos(5 * a + i * 2);
+    const far = 1 + (0.06 * Math.cos(2 * a + 0.5 + i * 0.35) + 0.022 * Math.cos(5 * a + i * 2)) * (1 - i / FOLDS);
     return new THREE.Vector2(far * Math.cos(a), far * Math.sin(a));
   };
   return new THREE.Shape(Array.from({ length: 72 }, (_, k) => at(k)));
@@ -86,13 +88,23 @@ function scope() {
   const inside = new THREE.Group();
   const [pale, deep] = [new THREE.Color('#e6eeff'), new THREE.Color('#5f78e0')];
   inside.add(flat(new THREE.Shape().absarc(0, 0, VIEW + 0.02, 0, Math.PI * 2), pale, 0));
-  const folds = [0, 1, 2, 3, 4].map((i) => flat(fold(i), pale.clone().lerp(deep, [0.14, 0.32, 0.52, 0.74, 1][i]), 0.002 + 0.002 * i));
+  const folds = Array.from({ length: FOLDS }, (_, i) => {
+    const o = flat(fold(i), pale.clone().lerp(deep, 0.16 + (0.84 * i) / (FOLDS - 1)), 0.004);
+    const edge = flat(fold(i), pale.clone().lerp(deep, 0.02 + (0.42 * i) / (FOLDS - 1)), 0);
+    edge.scale.setScalar(1.09);
+    edge.position.set(-0.02, 0.03, 0); // (the light comes from above)
+    // One over the other by turns, not by depth: so close together that was a grain.
+    [edge, o].forEach((m, n) => { m.material.depthWrite = false; m.renderOrder = 1 + 2 * i + n; });
+    o.add(edge);
+    return o;
+  });
   const tip = new THREE.Group();
   const rod = pill(0.036, 0.3, clay('#ffffff'));
   rod.position.y = -0.2;
   const end = pill(0.04, 0.07, clay(INK.teal));
   tip.add(rod, end);
   tip.scale.z = 0.12;
+  [rod, end].forEach((m) => (m.renderOrder = 1 + 2 * FOLDS));
   inside.add(...folds, tip);
   inside.position.z = 0.064;
   // Round it: it hides whatever sticks out.
@@ -120,8 +132,8 @@ function scope() {
     const u = (clock / 6.5) * Math.PI * 2;
     const [x, y, goes] = [0.13 * Math.sin(u), 0.08 * Math.sin(u * 2 + 0.7), 0.42 * Math.sin(u + 1.1)]; // where to, and how far in
     folds.forEach((o, i) => {
-      const far = 1 / (1 + 0.5 * (i - goes));
-      const bends = 0.012 * i * i; // away to the side, the further the more
+      const far = 1 / (1 + 0.42 * (i - goes));
+      const bends = 0.006 * i * i; // away to the side, the further the more
       o.position.set((x + bends) * (1 - far) - 0.05, (y + 0.7 * bends) * (1 - far), o.position.z);
       o.scale.setScalar(0.38 * far);
       o.rotation.z = 0.1 * Math.sin(u + i);
