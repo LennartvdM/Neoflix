@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 163 · Beside its words, or as large as they are (2026-12-30)
+
+First the chapters behind the sixteen slides, as one lands on them in the owner's window: on nearly all the first screen is text and a card with sources. The film plays beside that, so it stays as it is (31 and 122).
+
+- *Cutting and blurring* (the-first-look): a picture of 120 px on top of every row, with nothing beside it. **In a section beside the film its words stand beside it now**, so that the six can be gone through by their pictures.
+  **On a phone each has a ground of its own and the full width**, as in *Who you need* and *Your first one*. In a wide window it is a table, as before.
+- The squares over the face stay inside it: nobody had seen that they didn't, at 60 px.
+
 ### 162 · What each question brings up (2026-12-30)
 
 The owner sent the story's lines (`travelling/SIXTEEN-SLIDES.md`), and each slide has a door to its own chapter. Some chapters are one part of a page, so such a part is now the first thing somebody sees of it. The three of those were looked at.
