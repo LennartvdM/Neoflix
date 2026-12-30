@@ -599,7 +599,7 @@
 /* What a recording doesn't have (gaps.jsx). */
 .nfg :is(.nfg-missed-of, .nfg-sound-of) { list-style: none; margin: 0; padding: 0; display: grid; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li { padding: 0; } .nfg :is(.nfg-missed-of, .nfg-sound-of) li::before { content: none; }
 :is(.nfg-missed-of, .nfg-sound-of) h3 { font: 500 18px/1.25 var(--display); color: var(--brand); } :is(.nfg-missed-of, .nfg-sound-of) p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--ink); }
-.nfg-missed-of { gap: 38px; } .nfg-missed-of li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 0 34px; align-items: start; break-inside: avoid; } .nfg-missed-of li > svg { width: 100%; height: auto; }
+.nfg-missed-of { gap: 38px; } .nfg-missed-of li { display: grid; grid-template-columns: minmax(0, min(47%, 330px)) minmax(0, 1fr); gap: 0 34px; align-items: start; break-inside: avoid; } .nfg-missed-of li > svg { width: 100%; height: auto; }
 .nfg-missed-of .frame { fill: #e4ebfb; stroke: #8b9ac2; stroke-width: 1.6; } .nfg-missed-of .none .frame { fill: none; stroke: #aebbdb; stroke-dasharray: 5 6; stroke-linecap: round; }
 .nfg-sound-of { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } .nfg-sound-of li > svg { display: block; width: 100%; height: auto; } .nfg-sound-of li > svg:first-child { width: 78%; }
 .nfg-sound-of :is(h3, p) { padding-right: 24px; } .nfg-sound-of .line { margin: 16px 0 14px; }

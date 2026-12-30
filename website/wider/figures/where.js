@@ -168,7 +168,7 @@ export const WHERE = {
     'On the day': { shows: 2, figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
     Settings: { figure: 'settings', how: 'instead', whole: true, high: 420, holds: ['1080p if your storage allows it, and at least 720p.', 'Thirty frames a second, or sixty if you want to look closely at quick movements.'] },
-    'What gets missed': { figure: 'missed', how: 'instead', whole: true, high: 420 },
+    'What gets missed': { figure: 'missed', how: 'instead', whole: true, high: 860 },
     'The sound in Leiden': { figure: 'sound', how: 'instead', whole: true, high: 330 },
   },
 };

@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 124 · Why it isn't on the recording (2026-12-30)
+
+*What gets missed* said the least of all when small: four strips that look alike, the first one empty, and half the column free under each.
+
+- Under each strip now what happened: nobody has come to the camera; somebody comes running; somebody switches it off while the two are still busy; somebody stands in front of it. The two at the bed are the same
+  every time, so one sees at once what differs. *Kept.* In the owner's window it mostly stands in what was free beside the text; in a wide one the part is higher than it was.
+
 ### 123 · Colour-blind, more room between letters, and paper (2026-12-30)
 
 Three ways of looking I hadn't tried, or not since the FAQ.
