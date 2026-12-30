@@ -77,6 +77,12 @@ for (const [file, text] of Object.entries(sources)) for (const [tag] of text.rep
   }
   for (const figure of Object.keys(ALT)) if (!used.has(figure)) wrong.push(`alt.js: ${figure} stands on no page`);
 }
+/** A figure's name is its class (`nfg-<name>`, Figure.jsx). A part inside another figure with that name takes its colours along to it: that gave the one who keeps count a blue face, for three rounds. */
+{
+  const names = new Set(Object.values(WHERE).flatMap((at) => Object.values(at)).map((it) => it.figure));
+  const of = Object.fromEntries([...all.matchAll(/(?:'([\w-]+)'|(\w+)):\s*(\w+)/g)].map(([, a, b, component]) => [a || b, component])); // (in its own drawing it may)
+  for (const [file, text] of Object.entries(sources)) for (const [, said] of text.matchAll(/className=\{?["'`]([^"'`]+)["'`]/g)) for (const one of said.split(/\s+/)) if (one.startsWith('nfg-') && names.has(one.slice(4)) && !new RegExp(`export (?:const|function) ${of[one.slice(4)]}\\b`).test(text)) wrong.push(`${file}: a part of a drawing is called “${one}”, and that is a figure's own name`);
+}
 /** Red well over blue, or nearly black. */
 for (const file of readdirSync(here).filter((f) => /\.(css|jsx?)$/.test(f))) {
   for (const [hex] of readFileSync(new URL(file, here), 'utf8').matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {

@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 142 · A blue face (2026-12-30)
+
+- Whoever keeps count on the board (*What you could keep count of*, to-keep-going) had a blue face and blue hands, since round 138. The rows of dots there were called `nfg-tally`, and a figure's name is its class: this one is *tally*. They are `nfg-counted` now.
+- `scripts/figures-check.mjs` (in the build) refuses a part inside a drawing that is called after another drawing.
+- `scripts/figures-changed.mjs <before> <after>` lays two sheets with all figures over each other and says which look different. Over six rounds nothing else had changed by accident. From now on after every round.
+- Found on photographs of whole pages on a phone: to-keep-going, two-units, elsewhere. My rounds looked at the figure I was working on, and not at the others.
+
 ### 141 · Letters one can read on a phone (2026-12-30)
 
 - Photographed whole pages on the owner's phone. The pace is good; the letters in the drawings weren't: in all nine walks 10.7 pixels, in *What people said afterwards* 9.8, and *preparation* and *time-out* on the recording's bar 8. Nobody had

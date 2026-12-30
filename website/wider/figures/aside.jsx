@@ -37,7 +37,7 @@ const TIMES = [['1', 11], ['2', 3], ['3', 3], ['4', 1], ['5+', 4]];
 const Asked = () => (
   <>
     <Behind />
-    <div className="nfg-tally" aria-hidden="true">
+    <div className="nfg-counted" aria-hidden="true">
       <p><b>22 people</b>, by how many sessions they had been to</p>
       <ol>{TIMES.map(([times, many]) => <li key={times}><span>{times}</span><Dots many={many} as="any" /></li>)}</ol>
       <p>Had gone through <b>their own recording</b></p>
@@ -64,7 +64,7 @@ const ABOUT = [[24, 'a safe place to learn'], [18, 'logistics'], [10, 'across pr
 const Adjusted = () => (
   <>
     <Chair />
-    <div className="nfg-tally" aria-hidden="true">
+    <div className="nfg-counted" aria-hidden="true">
       <p><b>68 points</b>, about</p>
       <ul>{ABOUT.map(([many, what], at) => <li key={what} className={at < 2 ? 'named' : undefined}><span><b>{many}</b> {what}</span><svg aria-hidden="true" viewBox={`0 0 180 ${Math.ceil(many / 12) * 15}`}>{Array.from({ length: many }, (_, n) => <circle key={n} cx={6.5 + (n % 12) * 15} cy={7.5 + Math.floor(n / 12) * 15} r="5" />)}</svg></li>)}</ul>
     </div>
