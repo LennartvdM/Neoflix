@@ -6,6 +6,8 @@ import { STAGE, VIEW, SEAMS_OPEN_AT, cellOf, roomOf, sceneOf } from './world.js'
 import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
 import { real } from './film/palette.js';
+import { AWAY, FINISHED, OVER, THEN, UNFINISHED, finishedAt, letters, unfinishedIn } from './film/unfinished.js';
+import { HOOK, STARTS, lettersAt, printFor } from './film/smallprint.js';
 import { firstGoes } from './first.js';
 import { PHONE, paced, replies } from './phone.js';
 import { ROUTE_META } from '../shared/routeMeta.js';
@@ -22,9 +24,9 @@ export function saidAt(name) {
   if (a === 's') {
     const beat = STORY[b];
     // (A phone says it in its own words, and nothing with them.)
-    if (STAGE.phone) return { scene: sceneOf(Number(b)), unit: 0, story: true, id: beat.id, h: PHONE[beat.id][0], beats: PHONE[beat.id], parts: beat.closes ? beat.parts : undefined, closes: beat.closes, rooms: beat.parts, forks: beat.forks };
+    if (STAGE.phone) return { scene: sceneOf(Number(b)), unit: 0, story: true, id: beat.id, h: PHONE[beat.id][0], beats: PHONE[beat.id], film: beat.also && beat.film, also: beat.also, parts: beat.closes ? beat.parts : undefined, closes: beat.closes, rooms: beat.parts, forks: beat.forks };
     const proof = beat.film || (beat.proof && cellOf(beat.proof.q, beat.proof.u)?.film);
-    return { scene: sceneOf(Number(b)), unit: 0, story: true, tag: beat.tag, h: beat.h, turn: beat.turn, parts: beat.parts, closes: beat.closes, rooms: beat.parts, film: proof, forks: beat.forks };
+    return { scene: sceneOf(Number(b)), unit: 0, story: true, tag: beat.tag, h: beat.h, id: beat.id, turn: beat.turn, parts: beat.parts, closes: beat.closes, rooms: beat.parts, film: proof, also: beat.also, forks: beat.forks };
   }
   const [q, u] = [Number(a), Number(b)];
   const [cell, unit] = [answerOf(q, u), UNITS[u]];
@@ -69,6 +71,55 @@ const place = ({ x, y, w, hold }, card = null) => {
 const TIGHT = [/leave space/, /your time,/, /\(not affiliated\)/];
 const whole = (text) => TIGHT.reduce((t, r) => t.replace(r, (bit) => bit.replace(/ /g, '\u00a0')), text).split(/(\S+-\S+)/).map((bit, n) => (n % 2 ? <span key={bit} className="trv-whole">{bit}</span> : bit));
 
+/** The same, with what one can point at in it as a button. */
+const hooked = (text, hook) => {
+  const [before, after] = text.split(HOOK);
+  return after === undefined || !hook ? whole(text) : <>{whole(before)}<button type="button" className="trv-hook" {...hook}>{HOOK.replace(/ /g, '\u00a0')}</button>{whole(after)}</>;
+};
+/**
+ * What the lawyer reads out, beside him: one grey block, as far down as he is (film/smallprint.js, film/lawyer.js). `by`: how he was called, or null.
+ * Where nothing moves he doesn't come, and all of it is there at once. A screen reader has it in one piece.
+ */
+const BLOCK = { w: 460, gap: 12, edge: 14, at: [0.98, 1.72, 2.15], under: [0.98, -0.2, 2.15], foot: 0.09 }; // (on a phone there is no room above him: under him, and the words make way; `foot`: of the picture, for what stands at its bottom)
+function SmallPrint({ by, flightRef, still, frame }) {
+  const ref = useRef(null);
+  const lines = useRef([]);
+  const [last, setLast] = useState(by);
+  if (by && by !== last) setLast(by);
+  useLayoutEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const el = ref.current;
+      const t = still || !flightRef.current.prints ? (by ? 99 : null) : flightRef.current.prints('offer');
+      const on = t !== null && t > 0;
+      el.classList.toggle('on', on);
+      if (!on) return;
+      const n = STARTS.findLastIndex((at) => t >= at);
+      lines.current.forEach((p, i) => p?.classList.toggle('on', i <= n));
+      const end = lines.current.at(-1);
+      const says = printFor(last).at(-1).slice(0, lettersAt(t));
+      if (end.textContent !== says) end.textContent = says;
+      const till = lines.current[n];
+      el.style.setProperty('--till', `${till.offsetTop + till.offsetHeight + 12}px`);
+      // Above him, as near as it goes; what has been read stays where it is.
+      const p = flightRef.current.where?.(...(STAGE.phone ? BLOCK.under : BLOCK.at)) ?? { x: frame.x, y: frame.y };
+      const x = Math.max(BLOCK.edge, Math.min(STAGE.w - BLOCK.edge - el.offsetWidth, p.x - el.offsetWidth / 2));
+      el.style.transform = `translate(${x.toFixed(1)}px, ${(STAGE.phone ? Math.min(p.y + BLOCK.gap, STAGE.h * (1 - BLOCK.foot) - el.offsetHeight) : Math.max(VIEW.top + BLOCK.edge, p.y - el.offsetHeight - BLOCK.gap)).toFixed(1)}px)`;
+    };
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [by, last, still, frame.x, frame.y]);
+  return (
+    <>
+      <div ref={ref} className="trv-print" aria-hidden="true" style={{ width: STAGE.phone ? STAGE.w - 2 * BLOCK.edge : BLOCK.w }}>
+        {printFor(last || 'hover').map((text, n, all) => <p key={n} ref={(el) => (lines.current[n] = el)}>{n < all.length - 1 ? text : null}</p>)}
+      </div>
+      <div className="trv-print__said" role="status">{by ? printFor(by).map((text) => <p key={text}>{text}</p>) : null}</div>
+    </>
+  );
+}
+
 /** The page behind a question (website/wider), once it is there: every route is in routeMeta. */
 const pageOf = (q) => (ROUTE_META[`/questions/${QUESTIONS[q].slug}`] ? `/questions/${QUESTIONS[q].slug}` : null);
 /** That page, opened under the film (site.js); `onRead` is not there where there is no film to stay above it. */
@@ -89,16 +140,58 @@ function Further({ parts, onLeave, onRead, door }) {
 
 /** A moment of a real session: its picture small, whoever says it in the middle, and the line. */
 const STILL = { w: 128, h: 86, near: 0.62 };
-function Moment({ film }) {
+function Moment({ film, waits, two }) { // (`waits`: its room is there already, or the words above it would make a jump when it comes)
   const w = film.wide * STILL.near;
   const h = (w * 406) / 720;
   const at = (want, size, room) => Math.round(Math.max(room - size, Math.min(0, room / 2 - want * size)));
   return (
-    <figure className="trv-words__film" title="Word for word from the session film’s subtitles">
+    <figure className={`trv-words__film${waits ? ' waits' : ''}${two ? ' two' : ''}`} title="Word for word from the session film’s subtitles">
       <i style={{ width: STILL.w, height: STILL.h, backgroundImage: `url(${media(`videos/session/${film.frame}.webp`)})`, backgroundSize: `${w}px auto`, backgroundPosition: `${at(film.face[0], w, STILL.w)}px ${at(film.face[1], h, STILL.h)}px` }} />
       <figcaption><b>{film.who} · {film.at}</b>{film.line}</figcaption>
     </figure>
   );
+}
+
+/** The sentence that doesn't fit, on the first slide: in the picture until the crew has got rid of it (film/unfinished.js). Nobody needs it: a screen reader is told what happens. */
+function Unfinished({ flightRef, frame, onThere }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const p = unfinishedIn(frame, flightRef.current.since?.('moment') ?? 0);
+      if (!p) return void (ref.current.style.display = 'none');
+      ref.current.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%) rotate(${p.turn.toFixed(2)}deg)`;
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    onThere();
+    return () => cancelAnimationFrame(raf);
+  }, [frame.x, frame.y, frame.tall]);
+  return <p ref={ref} className="trv-unfinished" aria-hidden="true" style={{ fontSize: Math.round(frame.tall * letters(STAGE.upright)) }}>{UNFINISHED.map((line) => <span key={line}>{line}</span>)}</p>;
+}
+
+/** And that sentence to its end, where they sit round the table. */
+function Finished({ flightRef, frame, still, name }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const el = ref.current;
+      const [t, over] = [still ? 99 : flightRef.current.since?.(name), flightRef.current.where?.(...OVER)];
+      const is = t == null || !over ? null : finishedAt(t);
+      el.style.opacity = is ? is.there : 0;
+      if (!is) return;
+      const [w, h] = [el.offsetWidth, el.offsetHeight];
+      const beside = STAGE.upright && !STAGE.phone ? 300 + w / 2 : 0; // (there the sign to the page stands at the top left)
+      const x = Math.min(Math.max(over.x, beside), STAGE.w - w / 2 - 14);
+      const y = Math.max(over.y - h, 68); // (right under the bar, so that it leaves the recording free)
+      el.style.transform = `translate(${x.toFixed(1)}px, ${(y + is.y * h).toFixed(1)}px) translateX(-50%)`;
+    };
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [name, still, frame.x, frame.y, frame.tall]);
+  return <p ref={ref} className="trv-unfinished whole" style={{ fontSize: Math.round(frame.tall * letters(STAGE.upright) * (!STAGE.upright ? 0.86 : STAGE.phone ? 0.74 : 0.67)) }}>{FINISHED.map((line) => <React.Fragment key={line}><span>{line}</span>{' '}</React.Fragment>)}</p>;
 }
 
 /** Where the labels of a place stood last: who leaves it leaves them there. (What goes is drawn anew, and without this they all lay in the corner.) */
@@ -109,7 +202,7 @@ const STOOD = {};
  * words, 2 the turn (or the rest of an answer). `gone`: we have walked on;
  * `stays`: only to another unit, the room is the same; `swift`: back into the lens, and the screen comes to the front past them.
  */
-export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, flightRef, onLeave, asked, onPath, onRead, doored }) {
+export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, flightRef, onLeave, asked, onPath, onRead, doored, still }) {
   const said = saidAt(name);
   const at = arrange(said.scene, said.unit);
   const ref = useRef(null);
@@ -220,6 +313,29 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
     };
   }, [name, !!opens]);
   const on = (n) => (cue >= n ? ' on' : '');
+  // "(not affiliated)": whoever points at it, taps it or presses it calls the lawyer; and then moves away, taps elsewhere, or presses it again.
+  const [by, setBy] = useState(null);
+  const hooks = !!said.story && !gone && said.h.includes(HOOK);
+  const called = hooks && beat === 0 ? by : null;
+  useEffect(() => { if (hooks) flightRef.current.picks?.(said.scene, called ? 0 : -1); }, [called, hooks]);
+  useEffect(() => {
+    if (!called || called === 'hover') return undefined;
+    const away = (event) => {
+      if (event.type === 'keydown' ? event.key !== 'Escape' : event.target.closest?.('.trv-hook')) return;
+      if (event.type === 'keydown') event.stopPropagation(); // (that is for him, and not for the page)
+      setBy(null);
+    };
+    const on = ['pointerdown', 'keydown'];
+    on.forEach((what) => window.addEventListener(what, away, true));
+    return () => on.forEach((what) => window.removeEventListener(what, away, true));
+  }, [called]);
+  const hook = hooks && cue >= 1 ? {
+    'aria-expanded': !!called,
+    onPointerEnter: (event) => event.pointerType === 'mouse' && setBy('hover'),
+    onPointerLeave: (event) => event.pointerType === 'mouse' && setBy(null),
+    onBlur: () => setBy((was) => (was === 'keys' ? null : was)),
+    onClick: (event) => { const how = event.detail === 0 ? 'keys' : 'tap'; setBy((was) => (was === 'hover' ? was : was ? null : how)); },
+  } : null;
   const invites = said.forks && asked?.some(Boolean) ? leftOf(asked) : said.turn ?? said.beats?.[1];
   const turn = invites && !said.beats ? <p key={said.forks ? invites : undefined} className={`trv-words__turn${on(2)}`} style={said.parts && !said.forks && !said.closes ? { '--d': `${0.6 + said.parts.length * 0.35}s` } : undefined}>{whole(invites)}</p> : null; // (the second voice comes after all of what was said)
   const deep = cue >= 2 && depth >= SEAMS_OPEN_AT;
@@ -233,7 +349,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
           <small>Our own note, not {UNITS[said.unit].name}’s. <Link to={aside.to} onClick={(event) => { if (!onRead || event.metaKey || event.ctrlKey || event.shiftKey) { onLeave?.(event); return; } event.preventDefault(); onRead(readOf(aside.to), { part: aside.part }); }}>{aside.name}</Link></small>
         </p>
       ) : null}
-      {said.film && !aside && (said.story ? cue >= 2 : deep) ? <Moment film={said.film} /> : null}
+      {said.film && !aside && (said.beats ? cue >= 1 && beat === said.beats.length - 1 : said.story || deep) ? [said.film, said.also].filter(Boolean).map((film) => <Moment key={film.at} film={film} waits={cue < 2 && !said.beats} two={!!said.also} />) : null}
       {(said.further?.length || (said.more && !doored)) && !said.beats && deep ? <Further parts={said.further || []} onLeave={onLeave} onRead={onRead} door={said.more && !doored ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}>The whole story</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}>The whole story</Link>) : null} /> : null}
     </>
   );
@@ -243,8 +359,8 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         {said.tag ? <span className={`trv-words__tag${on(1)}`}>{said.tag}</span> : null}
         {said.ask ? <p className={`trv-words__ask${on(1)}`}>{said.ask}</p> : null}
         {said.beats
-          ? said.beats.map((says, n) => [says, said.forks && n ? invites : says]).map(([says, text], n) => <p key={says} className={`trv-words__h beat${said.id && replies(said.id, n) ? ' second' : ''}${n === beat ? on(1) : ''}`} aria-hidden={n !== beat} role={n === beat && !gone ? 'heading' : undefined} aria-level={n === beat && !gone ? 1 : undefined}>{text}</p>)
-          : <p className={`trv-words__h${on(1)}`} role={gone ? undefined : 'heading'} aria-level={gone ? undefined : 1}>{whole(said.h)}</p>}
+          ? said.beats.map((says, n) => [says, said.forks && n ? invites : says]).map(([says, text], n) => <p key={says} className={`trv-words__h beat${said.id && replies(said.id, n) ? ' second' : ''}${n === beat ? on(1) : ''}`} aria-hidden={n !== beat} role={n === beat && !gone ? 'heading' : undefined} aria-level={n === beat && !gone ? 1 : undefined}>{text.includes(HOOK) ? hooked(text, n === beat ? hook : null) : text}</p>)
+          : <p className={`trv-words__h${on(1)}`} role={gone ? undefined : 'heading'} aria-level={gone ? undefined : 1}>{hooked(said.h, hook)}</p>}
         {said.beats && said.more && beat === said.beats.length - 1 && cue >= 1 && onRead ? <button type="button" className="trv-words__read" onClick={() => onRead(readOf(said.more))}>Read more</button> : null}
         {said.closes && !at.turn && !said.beats ? turn : null}
         {said.parts && !labels && (!said.beats || beat === said.beats.length - 1) ? (
@@ -256,6 +372,8 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         {said.b ? <p className={`trv-words__b${on(2)}`}>{said.b}</p> : null}
         {at.foot ? null : foot}
       </div>
+      {said.id === 'together' && !gone ? <Finished flightRef={flightRef} frame={at.film} still={still} name={said.scene} /> : null}
+      {hooks ? <SmallPrint by={called} flightRef={flightRef} still={still} frame={at.film} /> : null}
       {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
       {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot, doored)}>{foot}</div> : null}
       {labels ? said.parts.map((part, n) => (
@@ -303,8 +421,13 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
  * the journey are still to go, or null when it is over (Travelling.jsx).
  */
 const OUT = 2000;
+const NEVER = 12000; // ms: so long the first words wait for a film
 export default function WordsIn({ name, beat = 0, shown, lit, depth, back, still, flightRef, onLeave, asked, onPath, onRead, doored }) {
   const said = saidAt(name);
+  // Whoever opens the site at its beginning; not who comes back there, or wants no motion.
+  const [fresh, setFresh] = useState(name === 's:0' && !back && !still);
+  if (fresh && (name !== 's:0' || still)) setFresh(false);
+  const begins = fresh && shown;
   // Who comes back to a sentence has heard it: all of it is there at once.
   // And the way back is short: they come as it ends, not before it has begun.
   const cues = arrange(said.scene, said.unit).at.map((at) => (back ? Math.max(Math.min(at, 0), -0.6) : at));
@@ -333,19 +456,30 @@ export default function WordsIn({ name, beat = 0, shown, lit, depth, back, still
   useEffect(() => {
     if (!lit || !shown) return undefined;
     if (still) return pass(2);
+    // At the very beginning they wait until that sentence is gone: by the film's own clock, that may still be a video, or not be there yet. (It isn't coming? Then neither do they wait.)
+    if (begins) {
+      const from = performance.now();
+      const id = setInterval(() => {
+        const t = flightRef.current.since?.('moment') ?? (performance.now() - from > NEVER ? AWAY : 0);
+        THEN.forEach((at, n) => t >= at && pass(n + 1));
+        if (t >= THEN[1]) clearInterval(id);
+      }, 50);
+      return () => clearInterval(id);
+    }
     const timers = cues.map((at, n) => setTimeout(() => pass(n + 1), Math.max(at, 0) * 1000));
     return () => timers.forEach(clearTimeout);
   }, [name, lit, shown, still]);
   // What stood in the page before there was any code (first.js).
-  const heard = name === 's:0' && shown ? cue >= 1 : null;
+  const heard = name === 's:0' && shown ? begins || cue >= 1 : null;
   useLayoutEffect(() => {
-    if (heard !== false) firstGoes(heard);
+    if (heard !== false && !begins) firstGoes(heard);
   }, [heard]);
   if (!shown) return null;
   return (
     <>
+      {begins ? <Unfinished flightRef={flightRef} frame={arrange(said.scene).film} onThere={() => firstGoes(true)} /> : null}
       {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} beat={o.beat} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} swift={saidAt(o.name).scene === 'onfilm' && said.scene === 'rounds'} flightRef={flightRef} />)}
-      <Words key={name} name={name} cue={cue} beat={beat} there={lit} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={onRead} doored={doored} />
+      <Words key={name} name={name} cue={cue} beat={beat} there={lit} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={onRead} doored={doored} still={still} />
     </>
   );
 }

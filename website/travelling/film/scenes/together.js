@@ -236,11 +236,12 @@ export default function together({ scene }) {
     arrive: WALK[1] - 1.1,
     journey: JOURNEY,
     still: JOURNEY + DONE + 1,
-    update({ t, entered: e, out, left, clock, hero, cam, away }) {
+    update({ tells, t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
-      photo.plays(again ? e - AGAIN : now + 1.5, 1 - clamp(out * 4), !!left);
+      tells.since = again ? 99 : t; // (for the sentence above the table: film/unfinished.js)
+      photo.plays(again ? e - AGAIN : now + 3.4, 1 - clamp(out * 4), !!left);
       photo.position.set(3.15 + (left ? 0 : away), 4.0, -3.2);
       const here = 1 - out;
       const act = LIVES(Math.max(now - DONE, 0));

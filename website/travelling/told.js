@@ -1,30 +1,30 @@
 /**
  * told.js — what is to be seen, for whoever cannot see it.
  *
- * The film is the real slide, and to a screen reader it was not there. One or two sentences per picture: what
- * happens, no more than that; what it means is in the words. It is read out after them (`.trv-sr`, Travelling.jsx).
+ * The film is the real slide, and to a screen reader it was not there. A few sentences per picture: what
+ * happens, and what is funny about it (the owner, SIXTEEN-SLIDES.md: "including the gags"); what it means is in the words. It is read out after them (`.trv-sr`, Travelling.jsx).
  * They are small round figures without faces; "the doctor" is the one we follow, always in blue.
  *
  * Who changes what happens in a scene (film/scenes) changes its line here.
  * `travelling-check` wants one for every place.
  */
 const STORY = {
-  moment: 'A doctor bends over a child, with a team around them. None of the team can see the hands. In a thought above the doctor’s head it is all quite clear.',
-  beside: 'The team stands around the doctor in the corridor. The thought is sharp, but what the others get to hear is a blur.',
-  offer: 'The one who could not see it at the table holds out a small camera. The doctor puts it on their forehead.',
-  rounds: 'We look through that camera. We walk the corridors of a hospital, past nurses, visitors and somebody mopping the floor, and past portraits of famous doctors who all look the same.',
-  onfilm: 'Through the nearest door is the operating room. We see two gloved hands at work, as the doctor sees them. Then that view turns into a screen, and the doctor is holding it up.',
-  desk: 'The doctor sits alone at a desk over the city with the recording, looks out of the window, and fetches coffee.',
-  notes: 'The doctor jumps up, draws the movement of the hand on a whiteboard, with one loop too many, and sticks notes on the recording.',
-  peer: 'A colleague watches it and does not follow the drawing. The doctor wipes it out and draws it again, simpler. Now they both have it.',
-  plan: 'The doctor holds the recording up, and nobody is there. On a large calendar they look for the one hour at which everybody can come.',
-  together: 'Five people sit round a table before the recording. At first each has a different picture of it over their head. In the end it is the same one.',
-  packet: 'The recording stands on the table with a ribbon round it. A copy goes into a bookcase, and a globe turns above them.',
-  wider: 'Three rooms open one by one: a talk at a bedside, somebody learning to walk again, and a baby put into a parent’s arms. In each of them somebody wears the camera.',
-  teach: 'The doctor shows others how it is done, on a whiteboard on which the drawings move: the whole story again, in marker.',
-  units: 'The same recording in four units. In Leiden a full hall watches it together. In Vienna a mother and a doctor bend over a tablet. In Philadelphia somebody watches alone, at a computer. In Melbourne somebody has it on a phone, with their coach beside them.',
-  fork: 'A wall of nine small open rooms, like a page of a comic. In each a few figures do one small thing: look at a screen, ask a nurse something, bend over a cot, watch the leaves come off a calendar, reach for a box that is just too high. The last one holds out a camera to you.',
-  yours: 'The first table again. A phone on a stand is put down before it to film, and slowly tips over.',
+  moment: 'A doctor bends over a child on a table, with a team of masked colleagues around them. A half-finished sentence hangs in the doctor’s place: “So if I put a small bend in the catheter here, it”. The team needs the room, and pushes it out of the picture as they work. Above the doctor’s head a thought shows exactly how the hands should move. None of the others can see it. A pale small colleague tries anyway: over the doctor’s shoulder, under the elbow, by jumping. The doctor’s back is in the way every time.',
+  beside: 'The operation is over. The masks come off, and four colleagues put their heads together. The doctor’s own thought is sharp, but the copies that are thrown to the others blur on the way. The doctor jumps to take the sharp one down, and can’t reach it.',
+  offer: 'The pale colleague who couldn’t see a thing thinks of a camera, picks it out of the thought and holds it out. “Me?” The others nod. The doctor puts it on their forehead and looks round, and everyone it points at quickly tidies their cap. Nobody quite knows what to say about how it looks. The words “not affiliated” are a button: a lawyer with a briefcase comes in with the small print, everybody freezes, and two of the team walk him out before he has finished.',
+  rounds: 'We go in through the back of the doctor’s head and see what the camera sees: the corridors of a hospital. We politely make way for a wheelchair and a bed, and pass nurses, visitors and somebody mopping the floor. The famous doctors in the portraits on the wall all look the same.',
+  onfilm: 'Through the nearest door is the operating room, where most of the team is looking elsewhere. Two gloved hands do their work, seen as the doctor sees them. Then that view gets an edge and turns out to be a screen, and the doctor is holding it up. If you stay, the doctor starts spinning it, like somebody with an advertising sign beside the road.',
+  desk: 'The doctor carries the screen to a room of their own, high over the city, and watches it alone. From close by, from the left, from the right. They look behind the screen to see if there is more. There isn’t. So they look out of the window, and get a coffee.',
+  notes: 'The doctor stops the film, and rolls over to a whiteboard, chair and all. There they draw the movement of the hand, a looping line, with one loop too many. They write notes as well, and carry those back to the screen: one in each hand, and one stuck to their forehead.',
+  peer: 'A colleague looks round the door and is waved in. They watch the film, try to follow the drawing, and tilt their head: that loop makes no sense. The doctor wipes it out with a sleeve and draws the line again, without it. Now they both have it, and they clap hands so hard that the doctor’s chair rolls all the way home.',
+  plan: 'The doctor holds the recording up: here it is! Four empty stools. So out comes a large calendar, and it is full. Day after day somebody shakes their head. On one day only a single appointment is in the way. The doctor pulls it out, and puts the session in. If you stay, they go on moving other people’s appointments, and everybody objects.',
+  together: 'Five people sit round a table and watch the recording. Over each head is what they make of it, and it isn’t the same: one has it upside down. The film stops, the doctor draws the line in the air, and two of them turn the last one round until it fits. Now all five have the same picture, and above the table hangs the sentence from the first slide, finished this time.',
+  packet: 'The recording stands on the table with a ribbon round it, like a present. Copies of it leave: one is carried to another group, one is thrown all the way round a globe, and one goes into a cabinet and is pushed until it stands straight. If you stay, somebody packs one into a suitcase that won’t shut, and has to sit on it.',
+  wider: 'Three open rooms, one after another, and in each somebody has a camera on their forehead. At a bedside, somebody is reading their papers while the patient wants to say something; they put the papers down and sit, until they are at eye level. Somebody learns to walk again, with a helper close by who doesn’t hold on. And a parent is shown how to hold their child, and then does it alone.',
+  teach: 'The doctor and the pale colleague wheel in a whiteboard, and a class comes running. Two taps with the marker, and the drawing on the board starts to move: it is the whole story so far, as a small cartoon. At the end the doctor is in it too, drawn, in front of a class with a whiteboard. The real one looks at that, looks at us, wipes it all off, and it starts again.',
+  units: 'The same recording in four units. In Leiden a full hall watches it together. In Vienna a mother and a doctor bend over a tablet. In Philadelphia somebody watches alone, at a computer. In Melbourne somebody has it on a phone, with their coach beside them. Then they notice you, and one after another they look up. Somebody in the hall is late.',
+  fork: 'A wall of nine small open rooms, like a page of a comic, one for each of the eight questions and one for how to start. In each a few figures do one small thing: look at a screen, bend over a cot, watch the leaves come off a calendar, reach for a box that is just too high. In the room about whether your team is all right with it, a doctor with a clipboard asks a nurse, and the lawyer sits quietly beside them, his briefcase at his feet.',
+  yours: 'The table from the first slide again, with the child and the team. The pale colleague comes running with a phone on a stand, and sets it up to film. It slowly tips over, and somebody puts it right. What was in the doctor’s head is now over every head in the room. Then the pale one walks to the front, puts a small camera down within your reach, and goes back to work.',
 };
 
 /** In the order of the units: Leiden, Vienna, Philadelphia, Melbourne. */

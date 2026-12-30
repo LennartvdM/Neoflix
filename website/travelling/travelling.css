@@ -769,6 +769,25 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__ask + .trv-words__h { margin-top: 13px !important; }
 .trv-words__turn { color: var(--accent); }
 .trv-words__h + .trv-words__turn { margin-top: 0.42em !important; }
+/* The sentence that doesn't fit (film/unfinished.js): a thing one can push. It stands in the page before any of this does: the same in first.js. */
+.trv-unfinished { position: absolute; left: 0; top: 0; z-index: 3; margin: 0; padding: 0.42em 0.62em 0.5em; border-radius: 0.62em; background: rgba(255, 255, 255, 0.94); box-shadow: 0 0.22em 0.9em rgba(60, 80, 160, 0.16); font-family: var(--display); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; white-space: nowrap; text-align: center; color: var(--brand); pointer-events: none; will-change: transform; }
+.trv-unfinished span { display: block; }
+.trv-words__film + .trv-words__film { margin-top: 14px !important; }
+.trv-words__film.waits { visibility: hidden; animation: none; }
+/* "(not affiliated)", and what the lawyer reads out (Words.jsx, film/smallprint.js). */
+.trv-hook { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: help; pointer-events: auto; text-decoration: underline dotted; text-decoration-thickness: 0.05em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.16em; -webkit-tap-highlight-color: transparent; }
+.trv-hook:is(:hover, [aria-expanded='true']) { text-decoration-color: currentColor; }
+.trv-hook:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.trv-print { position: absolute; left: 0; top: 0; z-index: 3; box-sizing: border-box; padding: 12px 16px; border-radius: 6px; background: #e4e6eb; color: #555b69; font: 400 13.5px/1.42 var(--text); --till: 0px; clip-path: inset(0 0 calc(100% - var(--till)) 0 round 6px); opacity: 0; transition: clip-path 0.3s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.2s; }
+.trv-print.on { opacity: 1; }
+.trv-words .trv-print p { opacity: 0; transition: opacity 0.25s; }
+.trv-words .trv-print p + p { margin-top: 5px; }
+.trv-words .trv-print p.on { opacity: 1; }
+.trv-words .trv-print p:last-child { min-height: 1.42em; }
+.pocket .trv-print { padding: 16px 20px; border-radius: 10px; font-size: 19.5px; line-height: 1.36; }
+.pocket .trv-print p + p { margin-top: 6px; }
+.pocket .trv-print.on ~ .trv-words__at, .pocket .trv-words__at:has(~ .trv-print.on) { opacity: 0; transition: opacity 0.2s; }
+.trv-print__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .trv-words__parts + .trv-words__turn { margin-top: 0.5em !important; }
 .trv-words__b { font: 400 19px/1.5 var(--text); color: var(--ink-soft); margin-top: 20px !important; text-wrap: pretty; }
 .trv-words__parts { list-style: none; padding: 0; margin-top: 20px !important; font: 400 18px/1.42 var(--text); color: var(--ink-soft); }
@@ -829,6 +848,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
   .trv-words__aside + .trv-words__under > :not(.trv-words__more) { display: none; }
 }
 .trv-words__film { display: flex; align-items: center; gap: 14px; margin: 22px 0 0; animation: trv-appear 0.8s ease-out both; text-align: left; }
+.trv-stage:not(.pocket) .trv-words__film.two { margin-right: -44px; }
 .trv-words__film i { flex: none; border-radius: 10px; background-repeat: no-repeat; box-shadow: 0 0 0 3px #fff, var(--shadow); }
 .trv-words__film figcaption { font: 400 calc(14.5px * var(--up))/1.38 var(--text); color: var(--ink-soft); }
 .trv-words__film b { display: block; font: 600 calc(12px * var(--up))/1.3 var(--text); letter-spacing: 0.05em; color: var(--teal); margin-bottom: 2px; }

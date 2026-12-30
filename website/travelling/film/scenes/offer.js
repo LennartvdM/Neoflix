@@ -41,6 +41,7 @@ import { SCREEN_DEEP } from '../hero.js';
 import { jumps } from '../handheld.js';
 import { glances, improv, settles } from '../improv.js';
 import { BROW, headset, notion, thinker } from '../thinker.js';
+import { lawyer } from '../lawyer.js';
 import { MIDDLE } from './beside.js';
 import { EASY, from, onHead, since, stretched, toward } from './troupe.js';
 
@@ -210,6 +211,10 @@ export default function offer({ scene }) {
   const [q, turned] = [new THREE.Quaternion(), new THREE.Quaternion()];
   const e3 = new THREE.Euler();
   let had = false;
+  // Somebody points at "(not affiliated)": in comes a lawyer, and for as long as that takes no time goes by for the others (`lag`).
+  const he = lawyer();
+  group.add(he.group);
+  let [called, lag, was] = [false, 0, { e: 0, clock: null }];
 
   return {
     group,
@@ -217,11 +222,23 @@ export default function offer({ scene }) {
     journey: JOURNEY,
     arrive: 1,
     still: JOURNEY + 1.2,
-    update({ t, entered: e, out, left, clock, hero, cam, away }) {
+    both: true, // (what one points at there answers all the same)
+    picks(n) { called = n >= 0; },
+    update({ tells, t, entered: e, out, left, clock: runs, hero, cam, away }) {
+      if (e < was.e - 0.5) {
+        he.clears();
+        [lag, called] = [0, false];
+      }
+      const dt = was.clock === null ? 0 : clamp(runs - was.clock, 0, 0.1);
+      was = { e, clock: runs };
+      he.wants(called && !left && t >= JOURNEY + 0.2);
+      lag += dt * he.goes(dt);
+      tells.print = left ? null : he.reads();
+      const clock = runs - lag;
       Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
       Object.assign(cam, ROOMS.beside);
       const again = t - e > 0.5;
-      const now = t - JOURNEY + (again ? DONE : 0);
+      const now = t - lag - JOURNEY + (again ? DONE : 0);
       const there = left ? 0 : away;
       const rest = now > DONE;
       const act = verdicts(Math.max(now - DONE, 0));
@@ -230,12 +247,14 @@ export default function offer({ scene }) {
       const gone = 1 - seg(out, 0, 0.7);
 
       if (!left) {
-        if (!them.holds(group)) had = them.take(group, since(e, clock));
-        who.take(group, since(e, clock));
+        if (!them.holds(group)) had = them.take(group, since(e, runs));
+        who.take(group, since(e, runs));
       }
       // (Before its beginning it waits with its first picture, past its end with its last.)
-      real.plays(again ? e - AGAIN : now + REAL.from, 1 - clamp(out * 4), !!left);
+      real.plays(again ? e - lag - AGAIN : now + REAL.from, 1 - clamp(out * 4), !!left);
       real.position.x = REAL.x + there;
+
+      he.shows(runs, there, gone);
 
       // ── how everyone stands ──
       const doc = { x: MIDDLE.x, z: MIDDLE.z, ...doctor(now) };
@@ -354,7 +373,7 @@ export default function offer({ scene }) {
         const [glance, low] = again || now > LIT
           ? [sees(0, one, face), rest ? mix(one.down, -0.05, asks) + mute[0].down : one.down]
           : [jumps(now, [[-9, one.look], [-3.32, one.look], [-2.7, one.look], [PLUCK + 0.3, 0], [-0.9, face], [0.05, eyes], [0.55, face], [1.9, face], [3.0, eyes], [3.4, face], [TAKES, eyes], [4.4, face]], { pace: 9, loose: 0.75 }), one.down];
-        them.put(0, { ...one, tone: undefined, size: shown(0), x: one.x + there, look: glance, down: low, tilt: one.tilt, l: both(-1), r: both(1) }, clock);
+        them.put(0, { ...one, tone: undefined, size: shown(0), x: one.x + there, look: glance, down: low, tilt: one.tilt, l: both(-1), r: both(1) }, runs);
 
         [1, 2].forEach((i) => {
           const o = others[i - 1](now);
@@ -368,7 +387,7 @@ export default function offer({ scene }) {
           const stiff = again ? 0 : span(now, 10.95, 11.1, 11.75, 12.2);
           const awaits = again ? 0 : span(now, 5.6 + i * 0.1, 5.95, 7.7, 8.0);
           const hands = (x) => hold(x < 0 ? EASY.l : EASY.r, [[awaits, [x * 0.13, 0.84, 0.33]], [stiff, i === 2 && x < 0 ? [-0.3, 1.38 + 0.03 * Math.sin(now * 15), 0.12] : [x * 0.33, 0.42, 0.02]], ...mutes(i, x)]);
-          them.put(i, { size: shown(i), ...me, x: me.x + there, tall: o.tall * mute[i].tall, lean: o.lean + mute[i].lean, tilt: mute[i].tilt, roll: o.roll, y: o.y, look, down: o.down + mute[i].down - (now > -3.3 && now < 0.6 && !again ? 0.3 * span(now, -3.2, -2.9, -2.0, -1.6) : 0), l: hands(-1), r: hands(1) }, clock);
+          them.put(i, he.moves(i - 1, { size: shown(i), ...me, x: me.x + there, tall: o.tall * mute[i].tall, lean: o.lean + mute[i].lean, tilt: mute[i].tilt, roll: o.roll, y: o.y, look, down: o.down + mute[i].down - (now > -3.3 && now < 0.6 && !again ? 0.3 * span(now, -3.2, -2.9, -2.0, -1.6) : 0), l: hands(-1), r: hands(1) }), runs);
         });
         // What they had heard goes.
         them.heard.forEach((o) => {
@@ -409,7 +428,7 @@ export default function offer({ scene }) {
         ...doc, ...hands, x: doc.x + there, size: gone, cam: worn ? 1 : 0, lit,
         bx: mix(brow.x - doc.x, MIDDLE.bx, into), by: mix(brow.y - doc.y, MIDDLE.by, into) + 1.5 * Math.max(doc.tall - 1, 0) * into, bz: mix(brow.z - doc.z, MIDDLE.bz, into),
         bubble: MIDDLE.bubble * into * gone * (1 + 0.08 * swells),
-      }, clock);
+      }, runs);
       who.one.parts.head.rotation.z = doc.tilt;
 
       camera.visible = !worn && !left && plucked;

@@ -74,7 +74,7 @@ function measure(view) {
     const px = lines.length ? (parseFloat(getComputedStyle(el).fontSize) * el.getBoundingClientRect().width) / (el.offsetWidth || Infinity) : Infinity;
     if (px > 0 && px < view.least) wrong.push(`only ${px.toFixed(1)} px: "${node.data.trim().slice(0, 40)}"`);
     if (inPanel && lines.some((r) => r.bottom > edge.bottom - 10)) wrong.push(`runs to the panel's edge: "${node.data.trim().slice(0, 40)}"`);
-    if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b, .trv-words__h') || el, lines });
+    if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b, .trv-words__h, .trv-unfinished') || el, lines });
   };
   const inFilm = !!document.querySelector('.trv-words');
   if (view.film !== inFilm) wrong.push(view.film ? 'the words are not in the picture' : 'without a film there are no cards');
@@ -96,6 +96,7 @@ function measure(view) {
       if (there < 0.95) wrong.push(`only ${there} there: "${el.textContent}"`);
     });
     each(words, (node) => {
+      if (node.parentElement.closest('.trv-print')) return undefined; // the lawyer's: only when asked for
       if (node.parentElement.matches('.beat:not(.on)')) return undefined; // (on a phone one beat at a time)
       if (seen(node.parentElement) < 0.15) return wrong.push(`never said: "${node.data.trim().slice(0, 40)}"`);
       for (const r of boxes(node)) {

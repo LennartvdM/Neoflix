@@ -506,6 +506,10 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     says: (name) => (now?.name === name ? told.now : -1),
     /** Where the things are that an answer names, if they do not stay where they are (`tells.at`: x, y, z, and if need be half the width a name has, and its free side), or null. */
     names: (name) => (now?.name === name ? (told.at ?? null) : null),
+    /** For how many seconds the slide has been open, where the page goes along with that (`tells.since`; unfinished.js), or null. */
+    since: (name) => (now?.name === name && now.start != null ? (told.since ?? null) : null),
+    /** How far somebody is with what they read out (`tells.print`; smallprint.js), or null. */
+    prints: (name) => (now?.name === name ? (told.print ?? null) : null),
     /** And where what opens is at this moment (`tells.opens`): the middle of its foot, how wide and high, and how far it is open. */
     opens: (name) => (now?.name === name ? (told.opens ?? null) : null),
     /** The visitor points at thing `n` in scene `name` (-1: at none any more). */
@@ -565,6 +569,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       told.now = -1;
       told.at = null;
       told.opens = null;
+      told.since = null;
+      told.print = null;
       // (What a scene gets, it gets as well while it is being left: whatever is missing there stops the film.)
       const trails = (secs) => building.where(t - secs) - building.where(t);
       s.update({ tells: told, high: frame.h > frame.w, t: t - now.start, entered: t - (back ? now.start : now.from), backs: back ? t - now.from : 99, came: now.came, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: back || rides ? 0 : far, trails, ...state });
@@ -674,7 +680,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       camera.setViewOffset(wide, tall, wide / 2 - x, tall / 2 - y, w, h); // also updates the projection
       seenLast = seen;
       pointing.looks(s.group, more);
-      const answers = !whole && !s.picks && api.arrived(t);
+      const answers = !whole && (!s.picks || s.both) && api.arrived(t);
       let it = led && answers ? pointing.thing(led, seen) : null;
       while (it && !it.userData.gives) it = it.parent;
       notice.on(s.group, answers ? point : null, t, seen, more, it);

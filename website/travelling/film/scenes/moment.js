@@ -51,6 +51,7 @@ import { work } from '../work.js';
 import { cable } from '../cable.js';
 import { company } from '../company.js';
 import { EASY, from, since, springs, stands, toward } from './troupe.js';
+import { DUCKS, HEAVES, LATE, PEEKS, SHOVE } from '../unfinished.js';
 
 /**
  * The endoscope's own screen: a round picture on a deep ground, folds one
@@ -145,6 +146,7 @@ function scope() {
 }
 
 const JOURNEY = 2.4;
+const THINKS = 4.35; // what couldn't be said is all still in that head
 const DONE = 17.4;
 const { out: quick, in: falls, land } = ease;
 /** Who stands there. One looks across the table, one has what is needed, one is behind that back. */
@@ -187,7 +189,12 @@ const back = poses([
   [14.8, { roll: 0 }], [15.2, { roll: -0.07, lean: 0.12 }], [16.1, { roll: -0.07, lean: 0.12 }], [16.7, { roll: 0, lean: 0 }],
 ]);
 const NEAR = { x: -1.76, z: 0.5, turn: 1.5 };
+const at_ = (s) => s - JOURNEY - LATE; // a second of unfinished.js
 const pale = poses([
+  // That sentence is shoved in front of them. Hello? Over the top of it: aha. Down, and out with it.
+  [at_(SHOVE[0] + 0.1), { x: BEHIND.x, z: BEHIND.z, turn: BEHIND.turn, y: 0, tall: 1, lean: 0.1, roll: 0, down: 0.05, look: 0 }], [at_(SHOVE[0] + 0.35), { tall: 0.9, lean: -0.3, roll: 0.08 }, quick], [at_(PEEKS - 0.12), { tall: 0.84, lean: 0.1, roll: 0 }],
+  [at_(PEEKS + 0.1), { tall: 1.24, y: 0.3, turn: 0.55, down: 0.35, look: -0.25 }, quick], [at_(DUCKS - 0.2), { tall: 1.2, y: 0.3, look: 0.3, turn: 0.55 }], [at_(DUCKS + 0.02), { tall: 0.78, y: 0, turn: -1.15, look: 0, lean: 0.2, down: 0.1 }, quick], [at_(HEAVES), { tall: 0.76, x: BEHIND.x + 0.12, turn: -1.3, lean: 0.05 }],
+  [at_(HEAVES + 0.26), { tall: 1.12, x: BEHIND.x - 0.3, lean: 0.85 }, quick], [at_(HEAVES + 0.7), { tall: 1, x: BEHIND.x - 0.3, lean: 0.35, turn: -1.3 }], [at_(HEAVES + 1.1), { lean: 0, tall: 1.03, turn: -0.6, down: 0.2 }], [at_(HEAVES + 1.6), { x: BEHIND.x, turn: 0.4, tall: 1 }],
   [0.9, { x: BEHIND.x, z: BEHIND.z, turn: BEHIND.turn, y: 0, tall: 1, lean: 0.1, roll: 0, down: 0.05, look: 0 }],
   // Nearer. Over the shoulder?
   [1.15, { tall: 0.93, lean: 0.25 }], [1.35, { y: 0.06, tall: 1.05 }, quick], [1.6, { ...NEAR, y: 0, tall: 0.9 }], [1.85, { tall: 0.86, lean: 0.2 }],
@@ -437,13 +444,14 @@ export default function moment({ scene }) {
     group,
     lens,
     journey: JOURNEY,
-    still: JOURNEY + 2.6,
-    update({ t, entered: e, out, left, clock, hero, cam, away }) {
+    still: JOURNEY + LATE + 2.6,
+    update({ tells, t, entered: e, out, left, clock, hero, cam, away }) {
       Object.assign(hero, { deep: SCREEN_DEEP, box: 0, doing: 0, hands: 0, glass: 0, light: 0, s: 1, y: 1.4 });
       Object.assign(cam, FIRST);
       const here = seg(e, 0, 1) * (1 - out);
       const again = t - e > 0.5;
-      const now = t - JOURNEY + (again ? DONE : 0);
+      const now = t - JOURNEY + (again ? DONE : -LATE); // (first there is a sentence to be got out of the way: unfinished.js)
+      tells.since = again || left ? null : t;
       const rest = now > DONE;
       const [act, plays] = [tries(Math.max(now - DONE, 0)), plan(tries(Math.max(now - DONE, 0)))];
       const hand = rest ? piece(wants(now - DONE)) : now; // where in the hand's piece they are
@@ -505,7 +513,7 @@ export default function moment({ scene }) {
         off.x += 0.055 * wags;
       }
       const [l, r] = [hold(grasp(doc, tip.toArray()), [[waits, EASY.l]]), hold(grasp(doc, off.toArray()), [[waits, EASY.r]])];
-      lens.on = who.holds(group) && who.put({ ...doc, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], bx: 1.35, by: 2.66, bz: -0.5, bubble: seg(t, 0.5, 1.7, ease.out) * (1 - out) }, clock) && out < 0.99;
+      lens.on = who.holds(group) && who.put({ ...doc, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2], bx: 1.35, by: 2.66, bz: -0.5, bubble: seg(t, again ? 0.5 : THINKS, again ? 1.7 : THINKS + 1.1, ease.out) * (1 - out) }, clock) && out < 0.99;
       table.show({ here, ink: seg(t, 1.2, 2.2) * (1 - out) }, clock);
 
       screen.sees(clock);
@@ -520,7 +528,7 @@ export default function moment({ scene }) {
       // The one behind: see `pale`. After that, on their toes once in a while; and then there is only the screen.
       {
         const p = { ...BEHIND, ...pale(now) };
-        const m = rest ? { ...IDLE, ...(plays ? plays.they(act.k) : {}) } : { perch: span(now, 1.9, 2.15, 2.95, 3.15), crouch: span(now, 3.05, 3.25, 3.75, 3.95), winds: Math.max(span(now, 3.9, 4.0, 4.05, 4.15), span(now, 4.56, 4.7, 4.76, 4.88)), shrugs: span(now, 6.45, 6.7, 6.95, 7.2), waves: 0, copies: 0, stool: 0 };
+        const m = rest ? { ...IDLE, ...(plays ? plays.they(act.k) : {}) } : { perch: span(now, 1.9, 2.15, 2.95, 3.15), crouch: span(now, 3.05, 3.25, 3.75, 3.95), winds: Math.max(span(now, 3.9, 4.0, 4.05, 4.15), span(now, 4.56, 4.7, 4.76, 4.88)), shrugs: span(now, 6.45, 6.7, 6.95, 7.2), heaves: span(now, at_(DUCKS), at_(HEAVES), at_(HEAVES + 0.4), at_(HEAVES + 0.75)), dusts: span(now, at_(HEAVES + 0.8), at_(HEAVES + 0.95), at_(HEAVES + 1.45), at_(HEAVES + 1.7)), waves: 0, copies: 0, stool: 0 };
         if (rest) {
           // In between: the hands, the screen, the others; and what they will try next.
           const [look, down] = glances(now, [[0, 0.05], at(p, SCOPE), at(p, HOLDS), [0.15, 0.3]], { seed: 12, every: [1.4, 3.6] });
@@ -552,6 +560,8 @@ export default function moment({ scene }) {
           [m.joy, [x * 0.5, 1.5 + 0.08 * x * Math.sin(clock * 12), 0.1]],
           [m.heels, [x * 0.6, 0.86 + 0.06 * x * Math.sin(clock * 10), 0.24]],
           [m.gasps, [x * 0.13, 1.06, 0.4]],
+          [m.heaves, [x * 0.26, 0.98, 0.62]],
+          [m.dusts, [x * 0.07, 0.8 + 0.08 * x * Math.sin(now * 11), 0.46]],
           [m.copies, x < 0 ? [-0.26, 0.66, 0.42] : [0.24 + 0.13 * Math.sin(turns), 0.82 + 0.07 * Math.sin(turns * 2), 0.44]],
         ]);
         guy = p;
@@ -641,7 +651,8 @@ export default function moment({ scene }) {
         const { size, in: k } = comes(0);
         // (How would I know?)
         const shrugs = span(hand, 13.2, 13.45, 13.85, 14.15) * (1 - busy);
-        const both = (x) => hold([x * 0.34, 0.66, 0.3], [[shrugs, [x * 0.56, 0.9, 0.24]]]);
+        const shoves = rest ? 0 : span(now, at_(SHOVE[0] - 0.35), at_(SHOVE[0] - 0.02), at_(SHOVE[0] + 0.3), at_(SHOVE[1] + 0.35)); // (their eyes stay on the work)
+        const both = (x) => hold([x * 0.34, 0.66, 0.3], [[shrugs, [x * 0.56, 0.9, 0.24]], [shoves, [x * 0.2, 1.0, 0.44 + 0.34 * seg(now, at_(SHOVE[0] - 0.05), at_(SHOVE[0] + 0.12), quick)]]]);
         const leaps = span(hand, 10.0, 10.3, 15.9, 16.5) * (1 - busy);
         let points = 0;
         const me = { ...p, tall: k * (1 + 0.06 * shrugs) * (goes ? goes.tall : 1) };
@@ -663,7 +674,7 @@ export default function moment({ scene }) {
           finger.position.copy(from({ ...me, size }, r)).addScaledVector(goes.shows > 0 ? spot : you, 0.15);
           points = seg(Math.max(goes.shows, goes.warns), 0.6, 1) * size;
         }
-        stands(team[0], walksBack(0, { ...me, size, look, down, tilt: wonders, lean: p.lean + breathes(0) + 0.1 * leaps, l, r }, were?.[ALSO[0]], e, there), clock, 1);
+        stands(team[0], walksBack(0, { ...me, size, look, down, tilt: wonders, lean: p.lean + breathes(0) + 0.1 * leaps + 0.55 * shoves * seg(now, at_(SHOVE[0] - 0.05), at_(SHOVE[0] + 0.12), quick), l, r }, were?.[ALSO[0]], e, there), clock, 1);
         lends(0, { ...me, size, look, down });
         grow(finger, points);
       }

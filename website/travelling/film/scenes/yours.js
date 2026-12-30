@@ -19,10 +19,10 @@
  * again, over the second head, the third, the fourth: the same picture.
  * What was in one head is in four.
  *
- * AND THEN YOU. The pale one comes up to the front, gets something from behind their back, and
- * holds it out to whoever is watching: a camera. All heads turn: "What else is still only in there?"
- * It is how it began (`offer`), and now it is you it is offered to. Nobody takes it; so they
- * go back with it, and try again some other time.
+ * AND THEN YOU. The pale one comes round behind the phone to the front, gets something from behind their back, and
+ * puts it down there, within reach of whoever is watching: a camera. It is how it began (`offer`).
+ * And they go back to work: nobody is asked anything. (The owner, SIXTEEN-SLIDES.md, 16; until then it was held out to
+ * you, all heads turned, and they tried again some other time.) It stays where it is.
  *
  * What has been passed on is not taken back. So BETWEEN THOSE they simply stand
  * there with it, and each has it in their own way (improv.js): one draws along
@@ -78,10 +78,11 @@ const OVER = 0.67; // how far it tips: until its corner is on the floor
 const ON = 7.2; // the second its light comes on
 const REAL = 7.45; // the second at which the clip begins: the phone stands, its light is on; they let go of it together
 const DONE = 12.4;
-const after = improv({ offers: [15, 17.5], nudge: [3.4, 4.4], nods: [2.4, 3.2], draws: [3.6, 5.4], leans: [3, 4.6], slips: [4.8, 6], us: [2.4, 3.2] }, { seed: 17, pause: [2.2, 6], first: 'offers' });
-/** Where the pale one stands with it: before all the rest, and wholly in the picture (on the left are the words). */
-const FRONT = { x: 2.02, z: 3.3, turn: -0.27 };
-const YOU = [0, 10.7];
+const after = improv({ nudge: [3.4, 4.4], nods: [2.4, 3.2], draws: [3.6, 5.4], leans: [3, 4.6], slips: [4.8, 6], us: [2.4, 3.2] }, { seed: 17, pause: [2.2, 6] });
+/** The camera that stays: from when on, how long it takes, where the pale one puts it down, and where they stand to do that. */
+const [LAYS, TAKES] = [DONE + 0.5, 7.6];
+const FRONT = { x: 0.62, z: 1.8, turn: 0.04 };
+const LIES = { x: 0.6, y: 0.2, z: 2.75 };
 /** Which way that is, from where they stand. */
 const toward = ({ x, z, turn }, tx, tz) => Math.max(-1.2, Math.min(1.2, Math.atan2(Math.sin(Math.atan2(tx - x, tz - z) - turn), Math.cos(Math.atan2(tx - x, tz - z) - turn))));
 const WORK = [0.1, 0.8];
@@ -156,7 +157,8 @@ export default function yours({ scene }) {
       const again = T - entered > 0.5;
       const there = left ? 0 : away; // it all stands there when they come
       Object.assign(hero, { s: 0.001, y: -3, box: 0, light: 0, glass: 0 });
-      const it = after(Math.max(t - DONE, 0));
+      const it = after(Math.max(t - LAYS - TAKES, 0));
+      const q = again ? 99 : t - LAYS;
       const rest = seg(t, DONE, DONE + 0.9);
       const w = whole(it, 0.6, 0.7);
       const is = (name) => (it.is === name ? w : 0);
@@ -231,17 +233,18 @@ export default function yours({ scene }) {
       rig.position.set(mix(bears.x + sin * 1.12 + FOOT, PIVOT.x + there, puts), (0.26 + up_) * (1 - puts), mix(bears.z + cos * 1.12, PIVOT.z, puts));
       const inHands = again ? 0 : 1 - seg(T, PUTS[1], PUTS[1] + 0.25);
       // Up to the front, round to us; out with it; and back.
-      const offers = is('offers');
-      const goes = within('offers', 0.3, 1.9, -1.7, -0.2);
-      const faces = within('offers', 1.1, 1.9, -1.9, -1.2);
-      const strides = steps(it.is === 'offers' ? it.k : 0, 0.3, 1.9, { every: 0.42 });
-      const returns = steps(it.is === 'offers' ? it.k : 0, it.lasts - 1.7, it.lasts - 0.2, { every: 0.42 });
-      const step = it.k < it.lasts / 2 ? strides : returns;
-      const behind = within('offers', 1.5, 2.0, -2.5, -1.9); // the hand, behind the back
-      const out_ = within('offers', 2.2, 3.1, -3.4, -2.5); // and with it before them
-      const again_ = within('offers', 6.2, 6.6, 7.2, 7.8) + within('offers', 9.6, 10.0, 10.8, 11.4); // go on
-      grow(gift, within('offers', 1.95, 2.15, -2.35, -2.1) * enter, 1.55);
-      camera.lit(within('offers', 3.0, 3.5, -4.0, -3.5));
+      const lays = q > 0 && q < TAKES;
+      const goes = span(q, 0.2, 1.7, 5.4, 6.9);
+      const nears = span(q, 1.2, 1.9, 5.2, 5.8);
+      const faces = span(q, 1.3, 1.8, 5.1, 5.6);
+      const step = q < 3 ? steps(Math.max(q, 0), 0.2, 1.9, { every: 0.42 }) : steps(Math.min(q, TAKES), 5.2, 6.9, { every: 0.42 });
+      const w_ = q - 0.6; // (they stand there)
+      const behind = span(w_, 1.15, 1.6, 1.75, 2.2); // the hand, behind the back
+      const bends = span(w_, 2.1, 2.9, 3.35, 4.0); // and down with it
+      const lies = seg(w_, 2.75, 2.95); // it stands
+      const own_ = lays ? 1 - Math.min(seg(q, 0, 0.3), 1 - seg(q, TAKES - 0.4, TAKES)) : 1; // (their own small life waits that long)
+      grow(gift, seg(w_, 1.5, 1.75) * enter, 1.25);
+      camera.lit(span(w_, 3.0, 3.4, 5.0, 5.8)); // its light goes on: it works
       people.forEach(({ p, same, i, x, z, up, toPhone, c, s }) => {
         const runner = i === KEEPER && !again;
         p.position.set(x + there, 0, z);
@@ -262,24 +265,25 @@ export default function yours({ scene }) {
         const mine = i === one ? 1 : 0;
         const his = i === other ? 1 : 0;
         const [alarm, nods, draws, leans, us] = [Math.max(is('slips'), i === KEEPER ? is('nudge') : 0), (mine + his) * is('nods'), mine * is('draws'), mine * is('leans'), mine * is('us')];
-        const asks = offers * (i === KEEPER ? 1 : within('offers', 2.6 + 0.35 * i, 3.4 + 0.35 * i, -4.2, -3.2)); // they, or all who look at you with them
+        const asks = i === KEEPER && lays ? 1 - own_ : 0;
         const busy = Math.max(alarm, nods, draws, leans, us, asks);
         const own = rest * (1 - busy);
         const pal = PEOPLE[mine ? other : one];
         let [side, low] = [mix(toPhone * eyes, s_.look, rest), 0];
-        side = mix(side, alarm * toPhone + nods * toward(me, pal.x, pal.z) + leans * toward(me, ...WORK) + us * Math.max(-1.2, Math.min(1.2, -me.turn)) + asks * (i === KEEPER ? 0.12 * again_ : toward(me, ...YOU)), busy);
-        low = mix(s_.down, 0.45 * alarm + nods * 0.35 * Math.max(0, Math.sin(it.k * 5.5)) * within('nods', 0.8, 1.0, -1.0, -0.7) - 0.4 * draws + 0.5 * leans + us * 0.3 * within('us', 1.1, 1.3, 1.4, 1.7) + (i === KEEPER ? 0.32 * within('offers', 2.1, 2.7, 3.2, 3.8) - 0.12 * out_ + 0.3 * within('offers', -4.2, -3.7, -3.2, -2.6) : 0), busy);
+        side = mix(side, alarm * toPhone + nods * toward(me, pal.x, pal.z) + leans * toward(me, ...WORK) + us * Math.max(-1.2, Math.min(1.2, -me.turn)), busy);
+        low = mix(s_.down, 0.45 * alarm + nods * 0.35 * Math.max(0, Math.sin(it.k * 5.5)) * within('nods', 0.8, 1.0, -1.0, -0.7) - 0.4 * draws + 0.5 * leans + us * 0.3 * within('us', 1.1, 1.3, 1.4, 1.7) + asks * (0.25 * faces + 0.35 * bends), busy);
         p.scale.y *= 1 + rest * ((s_.tall - 1) * (1 - busy) + 0.05 * leans);
         p.rotation.z = rest * s_.roll * (1 - busy) + (runner ? f.roll * 0.05 : 0);
-        if (i === KEEPER && it.is === 'offers' && rest > 0) {
-          p.position.set(mix(x, FRONT.x, goes ** 3) + there, // (round the phone)
-            Math.max(step.y, -0.2) * 0.09, mix(z, FRONT.z, goes));
-          p.rotation.y = mix(mix(me.turn, it.k < it.lasts / 2 ? -0.15 : -3.0, goes * (1 - faces)), FRONT.turn, faces);
-          p.rotation.z += step.roll * 0.05 + 0.09 * again_;
+        if (i === KEEPER && lays) {
+          p.position.set(mix(x, FRONT.x, goes) + there,
+            Math.max(step.y, -0.2) * 0.09, mix(z + 0.1 * goes, FRONT.z, nears));
+          p.rotation.y = mix(mix(me.turn, q < 3 ? -1.5 : 1.5, clamp(span(q, 0, 0.4, 6.8, TAKES)) * (1 - faces)), FRONT.turn, faces);
+          p.rotation.z += step.roll * 0.05;
+          p.scale.y *= 1 - 0.1 * bends;
         }
-        p.look(side, mix(0.35 * (1 - eyes), low, rest) + yes * 0.8 + eyes * (0.15 + 0.4 * span(t, 4.75 + i * 0.1, 5.0 + i * 0.1, 6.0, 6.5))).lean(0.1 + yes * 0.1 + (i === KEEPER ? 0.45 * near + 0.16 * out_ + 0.08 * again_ : 0) + 0.55 * leans + 0.06 * Math.sin(clock * 0.5 + i)).bob(clock, i);
+        p.look(side, mix(0.35 * (1 - eyes), low, rest) + yes * 0.8 + eyes * (0.15 + 0.4 * span(t, 4.75 + i * 0.1, 5.0 + i * 0.1, 6.0, 6.5))).lean(0.1 + yes * 0.1 + (i === KEEPER ? 0.45 * near + 1.0 * bends : 0) + 0.55 * leans + 0.06 * Math.sin(clock * 0.5 + i)).bob(clock, i);
         same.position.set(p.position.x + (i === KEEPER ? 0.02 : 0.14), up + 0.03 * Math.sin(clock * 1.1 + i * 2), p.position.z - 0.1);
-        grow(same, k * enter, SMALL);
+        grow(same, k * enter * (i === KEEPER ? 1 - span(q, 0.1, 0.5, 6.6, 7.2) : 1), SMALL); // (out of the way of the others' while they walk past)
         const turns = it.k * 2.2;
         const [l, r] = idly([-0.4, 0.55, 0.12], hold([0.4, 0.55, 0.12], [[draws, [0.24 + 0.13 * Math.sin(turns), 0.86 + 0.07 * Math.sin(turns * 2), 0.44]]]), s_, own);
         p.hands(l, r);
@@ -293,16 +297,19 @@ export default function yours({ scene }) {
           p.hands(l.map((v, d) => mix(v, by[0][d], inHands)), r.map((v, d) => mix(v, by[1][d], inHands)));
           return;
         }
-        if (it.is === 'offers' && rest > 0) {
-          // Round their side with it, not through them.
-          const at_ = hold(hold([0.4, 0.55, 0.12], [[behind, [0.14, 0.62, -0.42]]]), [[out_, [0.13, 0.6 + 0.12 * again_, 0.92 + 0.14 * again_]]]);
-          at_[0] += 0.42 * Math.sin(Math.PI * out_);
-          const both = seg(out_, 0.6, 1);
-          p.hands(l.map((v, d) => mix(v, [at_[0] - 0.3, at_[1], at_[2]][d], both)), at_);
+        // Out from behind their back, round their side and not through them, and down.
+        gift.position.set(LIES.x + there, LIES.y, LIES.z);
+        gift.rotation.set(-0.12, FRONT.turn - 0.08, 0);
+        if (lays) {
           p.updateMatrixWorld(true);
-          gift.position.copy(group.worldToLocal(p.parts.upper.localToWorld(tip.set(...onBody([at_[0] - 0.15 * both, at_[1] + 0.05 + 0.12 * both, at_[2] + 0.03 * both])))));
-          gift.rotation.set(-0.1 - 0.42 * both, // on their hands, not before their eye: it is for you
-            p.rotation.y + 0.1, 0.06 * Math.sin(clock * 1.3) * both);
+          const holds = seg(w_, 1.75, 2.75);
+          const at_ = hold([0.4, 0.55, 0.12], [[behind, [0.14, 0.62, -0.42]], [span(w_, 2.0, 2.4, 3.0, 3.6), [0.16, 0.6 - 0.1 * bends, 0.8]]]);
+          at_[0] += 0.42 * Math.sin(Math.PI * seg(w_, 1.75, 2.3));
+          p.hands(l.map((v, d) => mix(v, [-0.16, 0.6 - 0.1 * bends, 0.8][d], span(w_, 2.1, 2.5, 3.0, 3.6))), at_);
+          if (lies < 1) {
+            group.worldToLocal(p.parts.upper.localToWorld(tip.set(...onBody([at_[0] - 0.16 * holds, at_[1] + 0.05, at_[2] + 0.06]))));
+            gift.position.lerp(tip, 1 - lies);
+          }
           return;
         }
         const [dx, dz] = [tip.x - x, tip.z - z];

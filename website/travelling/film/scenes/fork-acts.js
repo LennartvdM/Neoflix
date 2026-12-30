@@ -14,6 +14,7 @@ import { grasp, hold, wide } from '../acting.js';
 import { life } from '../life.js';
 import { improv, settles, whole } from '../improv.js';
 import { headset, worn } from '../thinker.js';
+import { briefcase, counsel } from '../lawyer.js';
 import { makeCalendar } from '../calendar.js';
 import { makeCot } from '../cot.js';
 import { tick } from '../blind.js';
@@ -163,7 +164,7 @@ function clipboard() {
   g.add(board, sheet, clip);
   return g;
 }
-/** Your team: is it all right with you? A moment's thought. And yes. */
+/** Your team: is it all right with you? A moment's thought. And yes. Behind them, with his case at his feet and his hands folded, sits the lawyer of slide 3: here he is in his place, and is quiet. */
 function staff(room) {
   const [him, nurse] = [person({ tone: ROLE.doctor }), person({ tone: ROLE.nurse })];
   const board = clipboard();
@@ -173,18 +174,24 @@ function staff(room) {
   const mark = tick(clay('#2f9e94'), 0.95);
   mark.position.set(0.02, 0, 0.13);
   yes.add(round, mark);
-  room.add(him, nurse, board, yes);
+  const [he, box] = [counsel(), briefcase()];
+  const stool = at(slab(0.62, 0.3, 0.46, clay('#c3cfe6'), { r: 0.06 }), 1.22, 0.15, -0.44);
+  box.scale.setScalar(0.72);
+  room.add(him, nurse, board, yes, he, box, stool);
   return (clock, h, k) => {
     const asks = 0.5 + 0.5 * h;
     const thinks = h * span(k, 0.35, 0.7, 1.3, 1.6);
     const nods = h * span(k, 1.55, 1.7, 2.3, 2.5) * (0.5 + 0.5 * Math.sin(k * 9.5));
-    const hand = [-0.12, 0.72 + 0.05 * h, 0.3];
+    const hand = [-0.5, 0.72 + 0.05 * h, 0.3];
     at(board, ...hand);
     board.rotation.set(-0.35, 1.0 - 0.75 * h, 0);
-    stands(him, clock, 41, { x: -0.85, z: 0, turn: 1.0, down: 0.25 * (1 - h), lean: 0.12 * asks, free: 0.5, l: [[1, [-0.3, 0.68, 0.28]]], r: [[1, [0.06, 0.66, 0.24]]] });
-    stands(nurse, clock, 42, { x: 0.86, z: 0.1, turn: -0.95, down: 0.3 - 0.75 * thinks + 0.55 * nods, look: 0.35 * thinks, roll: 0.05 * thinks, free: 1 - h, r: [[h * seg(k, 0.4, 0.7) * (1 - seg(k, 1.4, 1.7)), [0.56, 0.62, 0.5]]] });
+    stands(him, clock, 41, { x: -1.18, z: 0, turn: 1.0, down: 0.25 * (1 - h), lean: 0.12 * asks, free: 0.5, l: [[1, [-0.66, 0.68, 0.28]]], r: [[1, [-0.32, 0.66, 0.24]]] });
+    stands(nurse, clock, 42, { x: 0.22, z: 0.12, turn: -0.95, down: 0.3 - 0.75 * thinks + 0.55 * nods, look: 0.35 * thinks, roll: 0.05 * thinks, free: 1 - h, r: [[h * seg(k, 0.4, 0.7) * (1 - seg(k, 1.4, 1.7)), [-0.08, 0.62, 0.52]]] });
+    const [sits, on] = [{ x: 1.22, y: 0.28, z: -0.38, turn: -0.22 }, [1.08, 0, -0.02]];
+    stands(he, clock, 43, { ...sits, down: 0.12 * (1 - h), look: h * (-0.15 * thinks - 0.45 * (1 - thinks)), free: 0.4, size: 0.8, l: [[1, [1.05, 0.62, -0.08]]], r: [[1, [1.21, 0.62, -0.06]]] });
+    at(box, ...on).rotation.y = -0.22;
     grow(yes, h * pops(clamp((k - 1.75) / 0.5)));
-    at(yes, 0.05, 1.52 + 0.03 * Math.sin(clock * 2), 0.25);
+    at(yes, -0.4, 1.52 + 0.03 * Math.sin(clock * 2), 0.25);
   };
 }
 /** The family: one on either side of a cot. And a question over their heads. (Behind it, the child was before a face.) */

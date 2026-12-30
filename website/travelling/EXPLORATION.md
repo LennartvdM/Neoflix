@@ -942,6 +942,15 @@ A phone takes the same two from the same list ("No separate text"), one per swip
 "On film" waits with its words until there is a film ("Now everyone can see"): they came five seconds earlier, with the camera still on the forehead. Lines break where a person would pause: "a procedure", "(not affiliated)".
 Checks: `tale` 183 places, all good. Still to build: the sentence that doesn't fit, the lawyer, the sentence finished, the camera that stays, the alt texts.
 
+### 465. The sixteen slides: what was extra (2026-12-30)
+
+All the extras of `SIXTEEN-SLIDES.md` are in. **1**: the sentence that doesn't fit stands in the lead's place and the crew shoves it off, letters tumbling (`film/unfinished.js`; the opening video is baked again with it). **3**: the lawyer (`film/lawyer.js`, his text in
+`film/smallprint.js`), by mouse, finger or keyboard; everybody holds still by one clock that stops, so nothing jumps when he has gone. On a phone his block has the full width under him and the slide's own lines step aside. Without motion the whole block is there at once, without him.
+**10**: the sentence finished, right under the bar, so that the recording stays free, and beside the sign in a narrow window; two quotes from the film. **15**: he sits in the room about your team, says nothing, case at his feet (with it on his knees it was a camera before his face). **16**: the pale one puts the camera down in front
+and goes back to work. **What a screen reader hears** (`told.js`) is written again for all sixteen, gags included.
+Checks: `tale` 183 and `phone` 96 places, all good (they time out when something else draws at the same time); nothing in anybody's head: the check found his in the back wall of that little room. The storyboard's beats are changed with it.
+**The owner, the same evening: "too many sessions running indefinitely while their role has been mostly saturated".** The heartbeats of illustration, the wider site and this session are off.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

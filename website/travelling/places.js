@@ -190,6 +190,7 @@ export const STORY = [
     h: "Everyone’s round the table.",
     turn: "Finally, some space to talk.",
     film: { frame: "bend", face: [0.35, 0.33], wide: 560, at: "4:32", who: "Colleague", line: "I noticed you used a curve, and it worked really well. Do you do that often?" },
+    also: { frame: "takeaway", face: [0.39, 0.22], wide: 660, at: "5:25", who: "Ruben", line: "For me the key takeaway is the catheter bend. I’ll definitely do that next time, you saw how much easier it made things." },
     on: "Pack it up",
   },
   {
