@@ -8,6 +8,8 @@
  *   node scripts/travelling-heads.mjs --plan offer@0,rounds@20,onfilm@60 [--for 40]     exactly this (as film-strip.mjs writes it; `!` comes back to it)
  *        [--all] also what is accepted, and the grazes    [--top 40]    [--json file]    [--pages 3]
  *
+ *   node scripts/travelling-heads.mjs --pairs …            something else: who stand close and turned to each other, as if they kiss (heads.js, `pairs`). A list to look at, not a verdict
+ *
  * It draws nothing and looks at the real shapes. A head is a ball: ten times a second (five once a place has been on for 16 s), of every head in the picture, in its own measure, it asks
  * whether a triangle of anything else comes inside, and how deep (1: to its middle). What hangs from that head, or sits round the very same
  * point (caps in a crowd), belongs to it. Where the thing goes in there is a seam, and that is what one sees: of points on it a ray
@@ -30,7 +32,7 @@ const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const opt = (name, other) => { const i = args.indexOf(`--${name}`); return i < 0 ? other : args.splice(i, 2)[1]; };
 const flag = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 && !!args.splice(i, 1); };
-const [phone, all, times] = [flag('phone'), flag('all'), flag('times')];
+const [phone, all, times, two] = [flag('phone'), flag('all'), flag('times'), flag('pairs')];
 const [top, json, pages, own, lasts] = [Number(opt('top', 40)), opt('json', null), Number(opt('pages', 3)), opt('plan', null), Number(opt('for', 40))];
 
 /** From this score on it is one somebody sees who isn't looking for it. */
@@ -90,7 +92,7 @@ const { outputFiles } = await build({
       const titled = (name, make) => Object.assign((o) => { const s = make(o); s.group.userData.scene = name; return s; }, make);
       const FILMED = Object.fromEntries(Object.entries(FILM).map(([n, s]) => [n, titled(n, s)]));
       const FPS = 10;
-      const { look } = heads({ THREE, HEAD });
+      const { look, pairs } = heads({ THREE, HEAD });
       window.proves = () => {
         const camera = new THREE.PerspectiveCamera(26, 1.6, 0.1, 80); camera.position.set(0, 1.2, 12); camera.lookAt(0, 1, 0);
         const tries = {
@@ -106,7 +108,7 @@ const { outputFiles } = await build({
         const said = {};
         return Object.entries(tries).filter(([n, [makes, ok]]) => { const s = new THREE.Scene(); makes(s); s.updateMatrixWorld(true); camera.updateMatrixWorld(); const r = look(s, camera, 1440, 900, { full: true }); said[n] = r; return !ok(r); }).map(([n]) => n + " " + JSON.stringify(said[n]));
       };
-      window.run = ({ plan, from, to, phone }) => {
+      window.run = ({ plan, from, to, phone, two }) => {
         const k = phone ? shapeStage(384, 700) : shapeStage(1408, 876);
         const stage = makeStage(document.createElement('canvas'), FILMED, { shadows: 64 });
         const { renderer } = stage; const found = new Map(); let [t, on, at] = [0, false, 0]; let done = new Set(); let [most, n, spent, drew] = [0, 0, 0, 0];
@@ -121,7 +123,7 @@ const { outputFiles } = await build({
           const clip = on_ ? [on_.scissor.x / on_.width, on_.scissor.y / on_.height, (on_.scissor.x + on_.scissor.z) / on_.width, (on_.scissor.y + on_.scissor.w) / on_.height].map((x) => x * 2 - 1) : undefined;
           const small = ours || renderer.covered ? 1 : on_ ? Math.min(1, (0.35 * on_.height) / on_.scissor.w) : 0.35;
           const t0 = performance.now();
-          const hits = look(scene, camera, STAGE.w * k * small, STAGE.h * k * small, { full: true, clip, count: (c) => { most = Math.max(most, c); } }); spent += performance.now() - t0;
+          const hits = (two ? pairs : look)(scene, camera, STAGE.w * k * small, STAGE.h * k * small, { full: true, clip, count: (c) => { most = Math.max(most, c); } }); spent += performance.now() - t0;
           for (const r of hits) {
             const id = (ours ? '' : 'filmed: ') + r.id; if (!found.has(id)) found.set(id, []);
             found.get(id).push([t, r.deep, r.px, r.shows, r.at]);
@@ -155,7 +157,7 @@ let most = 0;
 await Promise.all(Array.from({ length: Math.min(todo.length, pages) }, async () => {
   while (todo.length) {
     const job = todo.shift(); const page = await opens(); const t0 = Date.now();
-    const r = await page.evaluate((o) => window.run(o), { ...job, phone }); await page.close(); most = Math.max(most, r.most); if (times) console.log(`${job.plan.map((p) => `${p.name}:${p.unit}`).join(' ').slice(0, 60).padEnd(60)} ${job.to} s of film: ${((Date.now() - t0) / 1000).toFixed(1)} s, looking ${(r.spent / 1000).toFixed(1)}, playing ${((r.drew - r.spent) / 1000).toFixed(1)}`);
+    const r = await page.evaluate((o) => window.run(o), { ...job, phone, two }); await page.close(); most = Math.max(most, r.most); if (times) console.log(`${job.plan.map((p) => `${p.name}:${p.unit}`).join(' ').slice(0, 60).padEnd(60)} ${job.to} s of film: ${((Date.now() - t0) / 1000).toFixed(1)} s, looking ${(r.spent / 1000).toFixed(1)}, playing ${((r.drew - r.spent) / 1000).toFixed(1)}`);
     for (const [id, at] of r.found) {
       let last = null;
       const ends = (e) => { // one time that it happens
@@ -180,7 +182,7 @@ const list = [...lines.values()];
 if (json) writeFileSync(json, JSON.stringify(list, null, 1));
 let [bad, judged, shown] = [0, 0, 0];
 for (const r of list) {
-  const why = ACCEPTED.find(([re]) => re.test(`${r.scene.replace('!', '')} ${r.id}`)); const wrong = r.score >= (r.long < BRIEF ? BAD_BRIEF : BAD);
+  const why = !two && ACCEPTED.find(([re]) => re.test(`${r.scene.replace('!', '')} ${r.id}`)); const wrong = r.score >= (r.long < BRIEF ? BAD_BRIEF : BAD);
   if (wrong) why ? (judged += 1) : (bad += 1);
   if ((!all && (why || !wrong)) || shown >= top) continue;
   shown += 1;

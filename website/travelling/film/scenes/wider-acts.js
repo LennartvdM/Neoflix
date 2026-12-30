@@ -225,11 +225,14 @@ export function bedside(into) {
 const RAIL = { y: 0.46, front: 0.4, back: -0.4, from: -1.4, to: 0.18 };
 const APART = 0.12; // (heads as large as these want some room between them)
 const BALL = { x: 1.1, z: -0.04, r: 0.26 };
-const steps = [[1.35, -0.97], [2.2, -0.79], [3.05, -0.6], [5.45, -0.41], [6.05, -0.23], [6.55, -0.06]];
-const walkRows = [[1.1, { x: -1.14 }]];
-steps.forEach(([at, x], i) => walkRows.push([at, { x: i ? steps[i - 1][1] : -1.14 }], [at + (i < 3 ? 0.62 : 0.42), { x }]));
+const BACK = 0.14; // (and whoever learns to walk stays this much further off: head to head the two seemed to kiss)
+/** Where a step or a hand is then. (By the wall there is no room behind them: hardly.) */
+const off = (x) => x - mix(0.03, BACK, clamp((x + 1.14) / 0.6));
+const steps = [[1.35, -0.97], [2.2, -0.79], [3.05, -0.6], [5.45, -0.41], [6.05, -0.23], [6.55, -0.06]].map(([at, x]) => [at, off(x)]);
+const walkRows = [[1.1, { x: off(-1.14) }]];
+steps.forEach(([at, x], i) => walkRows.push([at, { x: i ? steps[i - 1][1] : off(-1.14) }], [at + (i < 3 ? 0.62 : 0.42), { x }]));
 const walks = poses([
-  ...walkRows, [7.5, { x: -0.06 }], [7.85, { x: 0.05 }, quick],
+  ...walkRows, [7.5, { x: -0.06 - BACK }], [7.85, { x: 0.05 - BACK }, quick],
 ]);
 const mood = poses([
   [0, { down: 0.8, lean: 0.35, tall: 0.96, roll: 0, see: 1.5, y: 0 }], [0.5, { down: 0.8 }], [0.8, { down: 0 }], [1.05, { tall: 1, lean: 0.1, down: 0 }], [1.3, { tall: 0.93, lean: 0.35, down: 0.6 }],
@@ -254,8 +257,8 @@ const lands = poses([
   [10.05, { tall: 0.84, y: 0.36, lean: 0.5 }], [10.28, { x: 0.9, y: 0.62, z: 0.08, tall: 1.16, lean: 0.1 }, quick], [10.5, { x: 0.86, z: 0.12, y: 0, tall: 1.05 }, falls], [10.6, { tall: 0.82 }, quick], [10.8, { tall: 0.92, lean: -0.2 }], [11.0, { tall: 1.13, lean: 0.35 }, quick], [11.35, { tall: 0.96, lean: 0 }], [11.7, { tall: 1, lean: 0.1, see: -1.5 }],
 ]);
 /** Hand over hand: [from, till, where]; `s` seconds in. */
-const LEFT = [[1.3, 1.75, -0.74], [3.0, 3.45, -0.35], [5.95, 6.25, 0.0]]; // on the bar behind
-const RIGHT = [[2.15, 2.6, -0.56], [5.4, 5.75, -0.17], [6.45, 6.75, 0.13]]; // on the one before us
+const LEFT = [[1.3, 1.75, -0.74], [3.0, 3.45, -0.35], [5.95, 6.25, 0.0]].map(([a, b, x]) => [a, b, off(x - 0.2) + 0.2]); // on the bar behind
+const RIGHT = [[2.15, 2.6, -0.56], [5.4, 5.75, -0.17], [6.45, 6.75, 0.13]].map(([a, b, x]) => [a, b, off(x - 0.2) + 0.2]); // on the one before us
 const along = (rows, first, s, z) => {
   let [x, y] = [first, RAIL.y + 0.05];
   for (const [a, b, to] of rows) {
@@ -298,17 +301,20 @@ export function walking(into) {
     const [look1, low1] = quietly(s) ? glances(s - 13, [[0, 0], [0.5, 0.3], [0, 0.1], [0.25, 0]], { seed: 72, every: [2.5, 6] }) : [0, 0];
     const [look2, low2] = quietly(s) ? glances(s - 13, [[0, 0], [0, 0.35], [-0.5, 0.05], [0.9, 0.3]], { seed: 73, every: [2.2, 6] }) : [0, 0];
     const fives = it.t('five', 0.5, 0.95, -1.2, -0.7);
+    // Done: side by side, and out to us. (Forehead to forehead they seemed to kiss; `travelling-heads.mjs --pairs`.) To each other only for what they do together.
+    const five1 = it.t('five', 0.2, 0.7, -0.8, -0.2);
+    const outward = quiet * (1 - Math.max(five1, 0.7 * stands_, 0.6 * free));
     const going = steps.reduce((k, [at], i) => k + beat(s, at, i < 3 ? 0.62 : 0.42), 0);
     const foot = steps.reduce((k, [at], i) => k + (i % 2 ? -1 : 1) * beat(s, at, i < 3 ? 0.62 : 0.42), 0);
-    walker.put({ ...m, x: w.x + 0.08 * there_, z: 0, turn: mix(1.25, 0.75, proud), y: 0.035 * going + 0.12 * jolt, roll: m.roll + 0.06 * foot + 0.16 * stands_, down: m.down + 0.12 * proud + low1 * (1 - proud) + 0.35 * free - 0.1 * sits, see: mix(m.see - 0.6 * look1, -1.2, proud), tall: m.tall + 0.03 * stands_ + 0.06 * fives, lean: m.lean + 0.15 * fives }, clock);
+    walker.put({ ...m, x: w.x + 0.08 * there_, z: 0, turn: mix(mix(1.25, 0.5, outward), 0.75, proud * (1 - outward)), y: 0.035 * going + 0.12 * jolt, roll: m.roll + 0.06 * foot + 0.16 * stands_, down: m.down + 0.12 * proud + low1 * (1 - proud) + 0.35 * free - 0.1 * sits, see: mix(mix(m.see, 0.4, outward) - 0.6 * look1, -1.2, proud), tall: m.tall + 0.03 * stands_ + 0.06 * fives, lean: m.lean + 0.15 * fives }, clock);
 
     const on = s > 6.97;
     const g = on ? lands(s) : guides(s);
-    if (!on) g.x = w.x + g.gap;
+    if (!on) g.x = w.x + BACK + g.gap;
     g.x += APART;
     const nods = 0.35 * it.t('looks', 1.4, 1.7, 1.9, 2.3) + 0.3 * it.t('steps', -1.0, -0.7, -0.5, -0.1);
-    Object.assign(g, { x: g.x + makesWay + 0.16 * ease.sine(clamp(sits)), z: g.z - 0.36 * ease.sine(clamp(sits)), y: g.y + 0.41 * clamp(sits) + 0.26 * air + bounces, tall: g.tall + 0.1 * air - 0.09 * it.t('sits', 0.25, 0.42, 0.45, 0.55) - 0.08 * it.t('sits', -1.4, -1.25, -1.2, -1.05) - 0.12 * it.t('sits', -0.7, -0.62, -0.58, -0.35) + 0.6 * (bounces - 0.03 * (sits > 0.99 ? 1 : 0)) + 0.05 * fives, roll: g.roll + 0.1 * copies + 0.08 * wobbles, lean: g.lean + 0.05 * free + 0.15 * fives, down: g.down + low2 + 0.2 * stands_ - 0.1 * sits, see: g.see + 0.7 * look2 });
-    guide.put({ ...g, turn: -1.2, y: g.y + (on ? 0 : 0.03 * going) + 0.12 * jolt, roll: g.roll - (on ? 0.05 * Math.sin((s - 7.3) * 7) * (1 - seg(s, 7.4, 8.6)) : 0.05 * foot), down: g.down + nods }, clock);
+    Object.assign(g, { x: g.x + makesWay + 0.16 * ease.sine(clamp(sits)), z: g.z - 0.36 * ease.sine(clamp(sits)), y: g.y + 0.41 * clamp(sits) + 0.26 * air + bounces, tall: g.tall + 0.1 * air - 0.09 * it.t('sits', 0.25, 0.42, 0.45, 0.55) - 0.08 * it.t('sits', -1.4, -1.25, -1.2, -1.05) - 0.12 * it.t('sits', -0.7, -0.62, -0.58, -0.35) + 0.6 * (bounces - 0.03 * (sits > 0.99 ? 1 : 0)) + 0.05 * fives, roll: g.roll + 0.1 * copies + 0.08 * wobbles, lean: g.lean + 0.05 * free + 0.15 * fives, down: g.down + low2 + 0.2 * stands_ - 0.1 * sits, see: mix(g.see, -0.35, outward) + 0.7 * look2 });
+    guide.put({ ...g, turn: mix(-1.2, -0.45, outward), y: g.y + (on ? 0 : 0.03 * going) + 0.12 * jolt, roll: g.roll - (on ? 0.05 * Math.sin((s - 7.3) * 7) * (1 - seg(s, 7.4, 8.6)) : 0.05 * foot), down: g.down + nods }, clock);
 
     // The ball gives, and comes back; and afterwards it rolls aside.
     const under = on ? clamp((guide.p.position.y - 0.41) / 0.3 + 0.12, -0.3, 0) * span(s, 7.3, 7.6, 10.0, 10.15) : 0;
@@ -328,11 +334,10 @@ export function walking(into) {
     const meet = (z) => [(w.x + 0.86 + APART) / 2, 1.34 - 0.02 * claps, z];
     const ready = 1 - seg(s, 11.7, 12.3);
     // (Again. It was good.) Up, back a little, and together.
-    const five1 = it.t('five', 0.2, 0.7, -0.8, -0.2);
     const high = (z, me) => [mix(me < 0 ? w.x + 0.12 : 0.78, (w.x + 0.86 + APART) / 2 + 0.055 * me, it.t('five', 0.95, 1.15, 1.3, 1.6)), 1.34, z];
     walker.p.hands(
-      hold(walker.to(along(LEFT, -0.94, s, RAIL.back)), [[lets, walker.to([w.x + 0.44, 0.46, -0.2])], [own, walker.to([w.x + 0.42, 0.5, -0.12])], [lifts, walker.to([w.x + 0.03, 1.36, -0.22])], [claps, walker.to(meet(-0.1).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [1 - ready, [-0.4, 0.55, 0.14]], [Math.max(free, stands_), [-0.6, 0.86, 0.12]], [five1, walker.to(high(-0.1, -1))]]),
-      hold(walker.to(along(RIGHT, -0.92, s, RAIL.front)), [[lets, walker.to([w.x + 0.44, 0.46, 0.26])], [own, walker.to([w.x + 0.42, 0.5, 0.14])], [lifts, walker.to([w.x + 0.03, 1.36, 0.36])], [claps, walker.to(meet(0.2).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [seg(s, 11.7, 12.3), walker.to([0.12, RAIL.y + 0.05, RAIL.front])], [Math.max(free, stands_), [0.6, 0.86, 0.12]], [five1, walker.to(high(0.2, -1))]])
+      hold(walker.to(along(LEFT, -0.97, s, RAIL.back)), [[lets, walker.to([w.x + 0.44, 0.46, -0.2])], [own, walker.to([w.x + 0.42, 0.5, -0.12])], [lifts, walker.to([w.x + 0.03, 1.36, -0.22])], [claps, walker.to(meet(-0.1).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [-0.52, 0.9, 0.3]], [1 - ready, [-0.4, 0.55, 0.14]], [Math.max(free, stands_), [-0.6, 0.86, 0.12]], [five1, walker.to(high(-0.1, -1))]]),
+      hold(walker.to(along(RIGHT, -0.95, s, RAIL.front)), [[lets, walker.to([w.x + 0.44, 0.46, 0.26])], [own, walker.to([w.x + 0.42, 0.5, 0.14])], [lifts, walker.to([w.x + 0.03, 1.36, 0.36])], [claps, walker.to(meet(0.2).map((v, i) => v - (i ? 0 : 0.055)))], [parts, [0.52, 0.9, 0.3]], [seg(s, 11.7, 12.3), walker.to([0.12, RAIL.y + 0.05, RAIL.front])], [Math.max(free, stands_), [0.6, 0.86, 0.12]], [five1, walker.to(high(0.2, -1))]])
     );
     const dart = span(s, 3.66, 3.88, 4.8, 5.3);
     const shows = span(s, 5.0, 5.35, 6.6, 6.95); // both palms: that was all you

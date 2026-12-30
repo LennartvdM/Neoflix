@@ -679,6 +679,13 @@ hospitals stand a little closer in a narrow window: at least 10 px free.
 Merged from the illustration session: a small scene under each strip of "What gets missed"; 22 pairs of heads that were close and turned to each other, moved or turned (the owner's
 "it looks like they're kissing"; `scripts/figures-pairs.mjs` finds them); the squares of "Even with a stopwatch" show by how much.
 
+### 434. Heads together, looked for in the whole film (2026-12-30)
+
+The illustration session measured its drawings for two faceless heads close and turned to each other; the film, where the owner's remark came from, had never been measured. `travelling-heads.mjs
+--pairs` does that now: all 67 minutes in 41 seconds. Eleven times it lasts longer than a second; nine are people passing, talking in the back row, or a parent and somebody else over a
+child. One was wrong, up to fifteen seconds at a time: the middle room of `wider`, therapist and patient forehead to forehead at the bars. Whoever walks now stays a step further off (hardly at the
+wall, where there is no room), and when it is done the two stand side by side and look out, proud, and at each other only for what they do together. **Learnt:** `turn` is the body, `see` the head.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
