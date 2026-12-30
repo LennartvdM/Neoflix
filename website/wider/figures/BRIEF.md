@@ -145,6 +145,7 @@ gets one or two walks, for what matters most on it.
 
 - **It has a name or it is hidden, on purpose.** A scene beside a text gets one sentence in `alt.js`: what is in the picture, plainly, and no more than is in it. A chart says its numbers, as a list, a table or an
   `aria-label`. What only repeats the words right beside it is `aria-hidden`. `scripts/figures-check.mjs` fails on a drawing with neither, and on a scene without its sentence.
+- **When a drawing changes, its sentence does too.** They stand under each other on the sheet (`figures-sheet.mjs`, "Read aloud").
 - **Never by colour alone**: a word or a shape says it as well. Text at least 4.5 to 1.
 - **What can be pressed says what it does out of context** ("One person more"), works with the keyboard, and what comes of it is said once.
 - **In high contrast** (forced colours) backgrounds go: draw a mark as `<i>` or in an `<svg>`, those keep their colour (the block at the end of `figures.css`).
