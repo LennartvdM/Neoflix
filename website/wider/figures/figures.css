@@ -86,7 +86,7 @@
 .nfg .nineteen .row { flex: none; display: grid; grid-template-columns: repeat(10, 14px); gap: 4px; }
 .nineteen .row i { width: 14px; height: 14px; border-radius: 4px; background: var(--none); }
 .nineteen .row .yes { background: var(--doctor); }
-.nfg-moved .head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.nfg-moved .head { display: flex; justify-content: space-between; gap: 28px; margin-bottom: 4px; } .nfg-moved .head b { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; } .nfg-moved .head b:last-child { text-align: right; } .nfg-moved .head svg { flex: none; }
 .nfg-moved .head b { display: flex; align-items: center; gap: 8px; font: 500 calc(18px * var(--letters))/1.2 var(--display); }
 .nfg-moved .head svg { width: 30px; height: 30px; }
 .nfg-moved li { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); gap: 7px 14px; padding: 18px 0 20px; border-top: 1px solid rgba(28, 28, 110, 0.1); break-inside: avoid; } .nfg-moved li:last-child { padding-bottom: 0; }
