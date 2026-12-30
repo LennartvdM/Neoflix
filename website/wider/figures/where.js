@@ -90,7 +90,7 @@ export const WHERE = {
     'When there’s less room for it': { figure: 'less-room', how: 'instead', whole: true, high: 330, holds: ['Skip a session, rather than the first look', 'Show five minutes of one recording in a meeting you already have.', 'Six sessions a year is also a rhythm.', 'Stop collecting new ones for a while, and finish two.'] },
     'What helps, according to Leiden': { figure: 'helps', how: 'instead', whole: true, high: 420, holds: ['More than one person who leads it', 'a camera that only has to be switched on', 'Telling everybody what came out of it', 'Recording the same procedure again after a few months'] },
     'Once in a while, together': beside('few'),
-    'Where it stopped': { ...beside('stopped'), holds: ['one in ten had recorded resuscitations and given it up'] },
+    'Where it stopped': { ...beside('stopped'), high: 430, holds: ['one in ten had recorded resuscitations and given it up', 'A third of them mentioned a lack of support from the staff, and a quarter a lack of people to help run it.', 'of the centres that still did it, four in ten mentioned a lack of people too', 'Among centres that had never done it, a third expected legal problems.'] },
   },
   'other-uses': {
     'Introducing something new': beside('newcomer'),
