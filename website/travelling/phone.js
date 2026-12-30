@@ -10,25 +10,25 @@
  * What is a fact there is a fact here, and there is nothing here that isn't there. Node-safe (first.js).
  */
 export const PHONE = {
-  moment: ['You’ve done this many times before.', 'By now you hardly think about how you do it.', 'So the best of it stays in your head.', 'Why not just explain it?'],
-  beside: ['You can try.', 'But once you put it into words, it gets blurry.', 'Then what does work?'],
-  offer: ['One of them has an idea.', 'A camera?'],
-  rounds: ['Yes, a small one.', 'It sees what you see, wherever you go.', 'And the thinking behind it?'],
-  film: ['You say that part out loud.', 'Then all of it is on film.', 'Your hands, your words, and how you are with a patient.', 'And who gets to see it?'],
+  moment: ['You’ve done this many times before.', 'By now you hardly think about how you do it.', 'And the best of it stays in your head.', 'So nobody else ever sees it.'],
+  beside: ['You can explain it.', 'But once you put it into words, it gets blurry.', 'Then it has to be shown.'],
+  offer: ['One of them has an idea.', 'A camera, then.'],
+  rounds: ['Yes, a small one.', 'It sees what you see, wherever you go.', 'But not the thinking behind it.'],
+  film: ['You say that part out loud.', 'Then all of it is on film.', 'Your hands, your words, and how you are with a patient.', 'It takes some nerve to show that.'],
   desk: ['You see it first.', 'So take your time.', 'What is there to look for?'],
-  notes: ['Write down what went well.', 'And what didn’t.', 'Does anyone else have to see it?'],
-  peer: ['That’s up to you.', 'You could start with one colleague.', 'What if they can’t follow it?'],
-  plan: ['Then it’s worth showing the whole team.', 'When does everyone have time?'],
-  together: ['It may take a while.', 'But then you’re watching it together.', 'They can ask about what they see, and you can show them.', 'And whoever wasn’t there?'],
-  packet: ['Keep what you learned from it.', 'Then they can use it too.', 'Is this only for surgery?'],
-  wider: ['No. Film anything you want to pass on.', 'It could be a talk at the bedside.', 'Or learning to walk again.', 'Or everyday care.', 'Is it all up to one person?'],
-  teach: ['At first.', 'Then you show others how, and it starts again.', 'Does anyone really do this?'],
-  units: ['Four units do.', 'Leiden, Vienna, Philadelphia and Melbourne.', 'Each in its own way.', 'How do they do it?'],
+  notes: ['Write down what went well.', 'And what didn’t.', 'Not all of that is for everyone.'],
+  peer: ['That’s up to you.', 'You could start with one colleague.', 'If they can’t follow it, others can’t either.'],
+  plan: ['Then it’s worth showing the whole team.', 'They’re never all free at once.'],
+  together: ['It may take a while.', 'But then you’re watching it together.', 'They can ask about what they see, and you can show them.', 'They see things you’ve stopped noticing.'],
+  packet: ['Keep what you learned from it.', 'Then others can use it too.', 'Does it work outside surgery?'],
+  wider: ['Yes. Film anything you want to pass on.', 'It could be a talk at the bedside.', 'Or learning to walk again.', 'Or everyday care.', 'That’s a lot for one person.'],
+  teach: ['At first.', 'Then you show others how, and it starts again.', 'Easier said than done.'],
+  units: ['Four units do it already.', 'Leiden, Vienna, Philadelphia and Melbourne.', 'Each in its own way.', 'Then they’ll know what to watch out for.'],
   fork: ['Ask them. Here are eight questions, start with any you like.'],
-  yours: ['Start small.', 'Pick something routine, agree on it with the others, and use a phone.', 'Then it’s in more heads than yours.', 'And what’s still unsaid?'],
+  yours: ['Start small.', 'Pick something routine, agree on it with the others, and use a phone.', 'Then it’s in more heads than yours.', 'And there’s more where that came from.'],
 };
-/** It is a conversation here too (places.js, `IT IS A CONVERSATION`): what is asked is in blue, in nobody's name, and a beat of its own; the next place begins with the answer. */
-export const asks = (text) => text.endsWith('?');
+/** It is a conversation here too (places.js, `IT IS A CONVERSATION`). The second voice, in blue, has the last beat of a place, with the same words as in a window; the next place goes into that. (At the fork the eight questions are what it says.) */
+export const replies = (id, n) => id !== 'fork' && n === PHONE[id].length - 1;
 /** So many seconds after one has come somewhere the first beat is said. */
 export const BREATH = 0.9;
 /** What the film does at a beat, where it can: at `wider` each beat has its room, and that one opens. */

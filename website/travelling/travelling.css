@@ -939,7 +939,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket .trv-words.story .trv-words__at { display: grid; }
 .pocket .trv-words__h.beat { grid-area: 1 / 1; align-self: start; font-size: 42px; font-weight: 400; line-height: 1.32; letter-spacing: -0.01em; text-wrap: balance; margin-top: 0 !important; animation: none; transition: opacity 0.35s ease-in; }
 .pocket.lying .trv-words__h.beat { font-size: 32px; }
-.trv-words__h.beat.asks { color: var(--accent); }
+.trv-words__h.beat.second { color: var(--accent); }
 .pocket .trv-words__h.beat.on { transition: opacity 1.1s 0.55s ease-out; }
 .pocket .trv-words__h.beat.on:first-child { transition-delay: 0s; }
 .trv-begins .trv-words__h.beat.on { transition: none; }
@@ -1081,6 +1081,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .trv-words__h { margin-top: 7px !important; }
 .lying .trv-words__h,
 .lying .trv-words__turn { font-size: min(var(--size, 50px), 46px); }
+.lying .trv-words.story :is(.trv-words__h, .trv-words__turn):not(.beat) { font-size: min(var(--size, 50px), 38px); } /* (what is said and what is asked, one under the other, in hardly any height) */
 .lying .trv-words:not(.story) .trv-words__h { font-size: 38px; }
 .lying .trv-words__ask { font-size: 22px; margin-top: 5px !important; }
 .lying .trv-words__b,

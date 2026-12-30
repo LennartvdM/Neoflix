@@ -178,27 +178,28 @@ outline of 2026-12-22, not the researcher's; `WAY_IN` in `world.js` lays them
 out on the side of the network with the most room):
 
 **It is a conversation** (the owner, 2026-12-30: "Dark text makes claims, lighter blue texts asks clarifying questions that the dark text
-then clarifies in the next slide"). Dark is a colleague who has done it, to "you"; blue asks what a busy doctor would ask right there, in
-nobody's name ("I don't think the second voice should be first person"). So a line is never changed without a look at its neighbours. The
-eight questions go on the same way: blue asks, dark answers. The build holds blue to it: a question, no "I", no "we", the same on the phone.
+then clarifies in the next slide"; then: "The second voice shouldn't just ask questions, it should have its own conclusions"). Dark is a
+colleague who has done it, to "you". Blue thinks along: it draws a conclusion, doubts, or asks when there is something to ask, in nobody's
+name ("I don't think the second voice should be first person"). The next dark line goes into that, so a line is never changed without a look
+at its neighbours. The build holds two things: no "I" or "we" in blue, and the same words on the phone.
 (The scenes' own heads in `film/scenes/` quote the lines they were first drawn for.)
 
-1. The best of what you know happens in your head. *Why not just explain it?*
-2. You can try. But in words it gets blurry. *Then what does work?*
-3. One of them has an idea. *A camera?*
-4. Yes. It sees what you see. *And the thinking behind it?*
-5. You say that part out loud. *And who gets to see it?*
+1. The best of what you know happens in your head. *So nobody else ever sees it.*
+2. You can explain it. But in words it gets blurry. *Then it has to be shown.*
+3. One of them has an idea. *A camera, then.*
+4. It sees what you see. *But not the thinking behind it.*
+5. You say that part out loud. *It takes some nerve to show that.*
 6. You see it first. *What is there to look for?*
-7. Write down what went well, and what didn’t. *Does anyone else have to see it?*
-8. That’s up to you. Start with one colleague. *What if they can’t follow it?*
-9. Then it’s worth showing the whole team. *When does everyone have time?*
-10. It may take a while. Then you watch it together. *And whoever wasn’t there?*
-11. Pack up what you learned, so they can use it too. *Is this only for surgery?*
-12. No. Film anything you want to pass on. *Is it all up to one person?*
-13. At first. Then you show others how. *Does anyone really do this?*
-14. Four units do, each in its own way. *How do they do it?*
+7. Write down what went well, and what didn’t. *Not all of that is for everyone.*
+8. That’s up to you. Start with one colleague. *If they can’t follow it, others can’t either.*
+9. Then it’s worth showing the whole team. *They’re never all free at once.*
+10. It may take a while. Then you watch it together. *They see things you’ve stopped noticing.*
+11. Pack that up, so others can use it too. *Does it work outside surgery?*
+12. Yes. Film anything you want to pass on. *That’s a lot for one person.*
+13. At first. Then you show others how. *Easier said than done.*
+14. Four units do it already, each in its own way. *Then they’ll know what to watch out for.*
 15. Ask them. Here are eight questions. *Which one first?*
-16. Start small. Then it’s in more heads than yours. *And what’s still unsaid?*
+16. Start small. Then it’s in more heads than yours. *And there’s more where that came from.*
 
 Meeting protocol is left out (the owner: the researcher's film "focussed a
 bit too much on the meeting protocols than is appropriate for an intro").
