@@ -725,6 +725,18 @@ baked. The opening video is baked too: with another look the film begins without
 
 **A trap:** `.trv` has `justify-items: center`, and browsers now do that to plain blocks as well: what stands in a `.trv` without a width of its own shrinks to nothing.
 
+### 438. The board to its ends (2026-12-30)
+
+**Expected:** whoever gets a slider drags it to its end, so every page has to hold there too: letters 0.85 to 1.25, lines 480 to 820 px, corners 0 to 2, sections close together and far apart.
+
+**Tried:** `scripts/travelling-layout.mjs --look letters=1.25,measure=480,air=0.3,corners=2`: the check there was, in another look. With our own words four spots gave way, all with the largest
+letters: the road a recording takes (kept-for), the sound in Leiden and a table (what-is-recorded), and "Afterwards", broken in two (a-session).
+
+**The cause was one:** a section goes by the room its frame has, but that room was in pixels, and with larger letters the same pixels are less room. So the frames are measured in letters now (`em`):
+80 breakpoints, 640 px is 37.65 letters. At our own size nothing moved; larger letters fold a section sooner, as a narrower frame would. The build refuses a new one in px.
+
+**Kept.** With texts twice as long *and* the largest letters some cards are still squeezed; that is two extremes at once, and left.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

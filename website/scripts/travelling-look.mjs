@@ -23,6 +23,7 @@ for (const dir of ['travelling', 'travelling/peek', 'wider/figures']) {
       uses[colour] = (uses[colour] ?? 0) + 1;
       if (!(colour in colours())) wrong.push(`${dir}/${name}: there is no colour called ${colour}`);
     }
+    if (/@container[^{]*px/.test(text)) wrong.push(`${dir}/${name}: a frame is measured in letters (px / 17 em), not in px: ${text.match(/@container[^{]*px[^{]*/)[0].trim()}`);
     if (dir === 'wider/figures') plain += (text.match(/#[0-9a-f]{6}\b/gi) ?? []).length;
   }
 }

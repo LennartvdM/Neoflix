@@ -2,15 +2,18 @@
  * travelling-layout.mjs — holds every section of every page to the rules of travelling/layout.css, in windows of all sorts and with texts of all sorts: as they are, far too short and far too long
  * (one day a CMS fills them: travelling/SECTIONS.md). It fails where text lies over text, where something stands out of its section, where text is cut off, or is squeezed into a column of a few letters.
  * Needs dist/ served:  node scripts/travelling-layout.mjs [http://localhost:4179] [--only <slug,…>] [--widths 836,1160] [--texts as-is,short,long]
+ *   [--look letters=1.25,measure=480]   in another look than ours (look.js): as far as the board lets one go, it has to hold as well
  */
 import { createRequire } from 'node:module';
 import { CONTENTS_PAGE, ORDER } from '../travelling/site.js';
+import { LOOK, lookOf } from '../travelling/look.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1].split(',') : null);
 const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
 const WIDTHS = (arg('--widths') || ['384', '620', '836', '1000', '1100', '1185', '1250', '1440', '1890']).map(Number);
 const TEXTS = arg('--texts') || ['as-is', 'short', 'long'];
+const CHOSEN = lookOf(Object.fromEntries((arg('--look') || []).map((one) => one.split('=')).map(([name, is]) => [name, LOOK.find((it) => it.name === name).type === 'number' ? Number(is) : is])));
 const SLUGS = arg('--only') || [CONTENTS_PAGE, ...ORDER];
 
 /** In the page: the texts of its sections made short or long. (What is drawn in a figure is drawn for its words, and stays.) */
@@ -98,6 +101,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     await page.goto(`${base}/questions/${slug === CONTENTS_PAGE ? '' : `${slug}/`}`);
     await page.waitForSelector('.trv-pg h1', { timeout: 20000 });
     await page.waitForFunction(() => [...document.querySelectorAll('.nfg')].every((x) => x.childElementCount) && document.fonts.status === 'loaded');
+    await page.evaluate((look) => Object.entries(look).forEach(([name, is]) => document.querySelector('.trv').style.setProperty(name, is)), CHOSEN);
     if (text !== 'as-is') await page.evaluate(fill, text);
     // A sheet to print shows its beginning (Page.jsx, `Sheet`): is there anything to read between its head and the button, in every width? Then open them, so that all their words are looked at.
     for (const width of (await page.$('.trv-pg__sheet.closed')) ? WIDTHS : []) {
