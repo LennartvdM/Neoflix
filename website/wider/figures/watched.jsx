@@ -27,8 +27,8 @@ function Watched({ at: n, lit }) {
   return (
     <Room title={TITLES[n]}>
       <Set on={!front}>
-        {/* (The recording is what it's about as long as they watch; when the text goes on to the parents it steps back.) */}
-        <g transform="translate(280 152) scale(2.2)" className={n < 2 ? 'watched' : ''}><rect x="-76" y="-44" width="152" height="88" rx="8" className="screen" /><Recorded who={false} /></g>
+        {/* (It keeps its colours as long as they watch. For a while they went when the text came to the parents: right after four of the children had died, the child in the picture turned white.) */}
+        <g transform="translate(280 152) scale(2.2)" className="watched"><rect x="-76" y="-44" width="152" height="88" rx="8" className="screen" /><Recorded who={false} /></g>
         <Three shot={BACK} team="team" lit={lit} turned />
       </Set>
       <Set on={front}>
