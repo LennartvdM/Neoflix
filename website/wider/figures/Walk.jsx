@@ -161,6 +161,8 @@ export default function Walk({ stops, line, Picture }) {
         px('--step', Math.max(220, room * STEP));
         it.svg = el.querySelector('.nfg-walk__picture svg').clientWidth;
       }
+      // Where the words scroll along under it (a phone), the picture is a card by itself: the camera has all of that.
+      if (!it && !each) { const { clientWidth: across, clientHeight: tall } = el.querySelector('.nfg-walk__picture > div'); it = { lies: 'flow', wide: across, high: tall, svg: across }; }
       setPanel((was) => (JSON.stringify(was) === JSON.stringify(it) ? was : it));
       stays();
     };
@@ -181,13 +183,14 @@ export default function Walk({ stops, line, Picture }) {
   useLayoutEffect(() => {
     if (probe >= 0) { const svg = ref.current.querySelector('.nfg-walk__probe svg'); const floor = svg.querySelector(':scope > .floor'); edges[probe] = Object.assign(shows(svg) || [0, 0, 1, 0.7], { floor: !!floor && Number(getComputedStyle(floor).opacity) > 0.5 }); setProbe(-1); return undefined; }
     if (missing < 0) return undefined;
-    if (missing === at) { setProbe(at); return undefined; }
+    if (missing === at && panel.lies !== 'flow') { setProbe(at); return undefined; }
     const idle = window.requestIdleCallback ? window.requestIdleCallback(() => setProbe(missing), { timeout: 4000 }) : window.setTimeout(() => setProbe(missing), 600);
     return () => (window.cancelIdleCallback || window.clearTimeout)(idle);
   }, [probe, missing, at]);
   /** The picture's own part of the panel. */
   const box = () => {
     const { lies, wide, high, above } = panel;
+    if (lies === 'flow') return { x: wide * 0.05, y: high * 0.09, w: wide * 0.9, h: high * 0.82, least: 1, most: 1.4 }; // (never smaller than drawn: the letters are as small as they may be)
     if (lies === 'under') return { x: wide * 0.05, y: 26, w: wide * 0.9, h: above - 26 - 14 };
     const [air, w] = [0.045 * wide, wide * (wide > 980 ? 0.54 : 0.51)];
     return { x: left(at) ? air : wide - air - w, y: Math.min(air, high * 0.1), w, h: high - 2 * Math.min(air, high * 0.1) };

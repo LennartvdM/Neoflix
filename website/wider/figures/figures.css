@@ -365,7 +365,10 @@
 @media screen { .nfg-walk[data-lies='flow'] {
   display: flex; flex-direction: column-reverse;
   .nfg-walk__picture { position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 26px 8px 8px; background: linear-gradient(var(--c-senior-skin) calc(100% - 14px), rgba(244, 248, 254, 0)); }
-  .nfg-walk__picture > div { position: static; max-width: max(300px, 62vh); margin: 0 auto; }
+  .nfg-walk__picture > div { position: relative; top: 0; isolation: isolate; overflow: hidden; padding-bottom: 4%; max-width: max(300px, 62vh); margin: 0 auto; border-radius: calc(20px * var(--corners)); background: var(--c-card); }
+  .nfg-walk__picture > div > svg { display: block; overflow: visible; transform-origin: 0 0; transform: var(--view, none); transition: transform 0.62s cubic-bezier(0.5, 0, 0.12, 1); }
+  .nfg-room > .card { fill: none; } .nfg-walk__picture .nfg-room > .floor { display: none; }
+  .nfg-walk__floor { position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--c-wash-light) 26%, transparent 60%); transform: translate(0, var(--horizon)); transition: transform 0.62s cubic-bezier(0.5, 0, 0.12, 1), opacity 0.6s; }
   .nfg-walk__stop { min-height: max(300px, 46vh); }
 } }
 @media (prefers-reduced-motion: reduce) { .nfg-walk.nfg-walk.nfg-walk :is(.nfg-walk__picture > div > svg, .nfg-walk__soft, .nfg-walk__floor, .nfg-walk__stop) { transition: none; } }

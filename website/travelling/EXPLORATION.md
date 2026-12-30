@@ -895,6 +895,10 @@ The owner: "the initial story boards didn't match the site at all. Give the stor
 `scripts/travelling-plates.mjs <folder>` photographs the built page: every place when both voices are there, three moments of the same visit under it, one question with its four answers, and the page the story ends on. **Kept.**
 **Learned:** whoever has to judge the site gets photographs of the site. The film on its own is a drawing of it.
 
+### 459. The scrollytell's camera on a phone too (2026-12-30)
+
+In a wide window the camera of a scrollytell brings whoever it is about near (`figures/frame.js`). On a phone it stood still: three small people low in an empty card. The illustration session worked out what it takes; tried here on four pages, twelve stops, beside what was. **Kept**: people are up to 1.4 times as large, never smaller than drawn (the letters in it are as small as they may be), and the card's foot fades into the page.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

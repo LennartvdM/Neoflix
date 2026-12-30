@@ -35,7 +35,7 @@ export function seen(svg) {
 
 /** Never so near that three people fill the panel, nor so far off that a crowd is only dots. */
 const [LEAST, MOST] = [0.78, 1.6];
-export function frame([x0, y0, x1, y1], { x, y, w, h }, svg) {
-  const z = Math.min(Math.max(LEAST, Math.min(MOST, w / ((x1 - x0) * svg), h / ((y1 - y0) * svg))), w / ((x1 - x0) * svg));
+export function frame([x0, y0, x1, y1], { x, y, w, h, least = LEAST, most = MOST }, svg) {
+  const z = Math.min(Math.max(least, Math.min(most, w / ((x1 - x0) * svg), h / ((y1 - y0) * svg))), least < 1 ? w / ((x1 - x0) * svg) : Infinity);
   return { x: x + w / 2 - (z * svg * (x0 + x1)) / 2, y: y + h / 2 - (z * svg * (y0 + y1)) / 2, z };
 }
