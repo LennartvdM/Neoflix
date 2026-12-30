@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 162 · What each question brings up (2026-12-30)
+
+The owner sent the story's lines (`travelling/SIXTEEN-SLIDES.md`), and each slide has a door to its own chapter. Some chapters are one part of a page, so such a part is now the first thing somebody sees of it. The three of those were looked at.
+
+- *Three more questions, and why* (the-first-look, behind slide 7, "Start with what went well."): somebody who asks, and beside that only words. **Every answer has its own small picture now**: a piece of the recording with a tick; one with a ring round
+  what one hadn't seen, and a stopwatch; and the bend in the catheter with a question mark. That last one is Ruben's own question in the film, and the bend runs through the owner's whole story (slides 1 and 10).
+- In a section beside the film, and on a phone, the answer stands under its question.
+- *Ruben looks back* (slide 8) and *What people remember afterwards* (slide 2) stand well as they are.
+
 ### 161 · A sum that reads as one (2026-12-30)
 
 *And for your own ward?* (what-it-costs), where one fills in how many people come: a row of heads, a row of three circles, and a head with two and a half. Not a word beside them, and on a phone 18 px each.
