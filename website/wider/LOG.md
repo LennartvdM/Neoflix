@@ -35,7 +35,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 ### 139 · Half isn't 24
 
 The illustration's round 126 draws *Even with a stopwatch* by how much, a good idea. For its 24 it had only our words, "in half of all 48 at least a quarter longer". Counted once more in the paper's table (PMC9666784): at least twice as long 5, at least a
-quarter longer **27**, longer 44, shorter 4. "Half" was rounded down, and the drawing made it exact and so wrong. Now "more than half" in the text, and 5, 22, 17 and 4 in the drawing. The phone still says "half" (asked).
+quarter longer **27**, longer 44, shorter 4. "Half" was rounded down, and the drawing made it exact and so wrong. Now "more than half" in the text, and 5, 22, 17 and 4 in the drawing. The phone says so too.
 
 - **Lesson:** what can be drawn has to be written as a number, not as "half".
 
