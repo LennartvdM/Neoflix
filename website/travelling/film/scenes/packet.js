@@ -14,9 +14,10 @@
  * that but it's eating a lot of time".)
  * PLACE. There is not one of it. It stays where it is, and three leave, each a small screen with a
  * ribbon: one is carried to another group, who bend over it at once; one is thrown to the community,
- * all round the world; and one is put into the cabinet, and pushed until it is in line.
+ * all round the world; and one is put into the cabinet, and pushed until it is in line. Each of the three is only there when it is its turn
+ * (they all came before there was a bow on it, with the case beside them: "a gift, a suitcase, a bookshelf and a globe", said somebody who saw it without the words, 2026-12-30).
  *   AFTER THAT they stay with it (`LIVES`, improv.js): first of all someone packs one to take along
- * (`packs`; "it's fun as an idle animation"). It does not fit. Pushed shut: no. Again: no. So they sit on it.
+ * (`packs`; "it's fun as an idle animation"), and the case comes in for that. It does not fit. Pushed shut: no. Again: no. So they sit on it.
  * It holds. They get off. And then they look where it all went, and now and then do something about it.
  */
 import * as THREE from 'three';
@@ -239,7 +240,7 @@ export default function packet({ scene }) {
     return p;
   });
   // It comes up out of the floor with them on it.
-  const step_ = mesh(new THREE.CylinderGeometry(GROUP.r, GROUP.r + 0.04, GROUP.up, 64), clay('#ffffff'));
+  const step_ = mesh(new THREE.CylinderGeometry(GROUP.r, GROUP.r + 0.04, GROUP.up, 64), clay('#dbe4f6')); // (as the floor: white it was a podium)
   place.add(step_);
   // The community: the world, and who is in it.
   const globe = leads(gives(new THREE.Group(), 'spins'), 'globe', { ball: WORLD.r });
@@ -318,7 +319,7 @@ export default function packet({ scene }) {
     arrive: 1,
     alone: 'back',
     along: 'together', // the same room: what they thought there goes with it
-    still: JOURNEY + DONE + 0.6,
+    still: OVER - FROM - 0.2, // (before the case)
     update({ t: real, entered: e, out, left, clock, hero, cam, away }) {
       const again = real - e > 0.5;
       const here = 1 - out;
@@ -378,7 +379,7 @@ export default function packet({ scene }) {
       grow(seal, left ? 1 - seg(clock - gone, 0, 0.05) : 1);
 
       // ── three leave ──
-      const comes = again ? 1 : seg(t, 8.5, 9.6, ease.out);
+      const comes = again ? 1 : seg(t, 11.9, 13.0, ease.out);
       const dents = 1 - 0.16 * span(t, LANDS[1] - 0.02, LANDS[1] + 0.07, LANDS[1] + 0.08, LANDS[1] + 0.35) + 0.05 * span(t, LANDS[1] + 0.3, LANDS[1] + 0.42, LANDS[1] + 0.45, LANDS[1] + 0.7);
       const taken = copies.map((o, i) => {
         const t = theirs(i === 2 ? 1 : 0, now);
@@ -452,8 +453,8 @@ export default function packet({ scene }) {
       const p = life > 0 && act.is === 'packs' ? act.k : -1;
       const lying = seg(p, 0.95, 1.75) * (1 - seg(p, 10.0, 10.8));
       const { lid } = lids(p);
-      // Rolled in with who comes in there; and past them on the table side, not through them.
-      const rolls = again ? 1 : seg(t, 7.8, 9.9, ease.sine);
+      // Rolled in when they are done, and only then: until then it says nothing. Past them on the table side, not through them.
+      const rolls = seg(life, 0.3, 2.3, ease.sine);
       valise_.position.copy(CASE_AT[0]).lerp(CASE_AT[1], lying);
       valise_.position.x -= 5 * (1 - rolls);
       valise_.position.y += 0.5 * 4 * lying * (1 - lying);
@@ -655,7 +656,7 @@ export default function packet({ scene }) {
       });
       const swings = again || t < LANDS[1] ? 0 : Math.exp(-(t - LANDS[1]) * 2.4) * Math.sin((t - LANDS[1]) * 9);
       // From where such things come from: down, in, and on foot. (Nothing grows out of nothing.)
-      const down_ = again ? 1 : seg(t, 8.3, 9.7, ease.out);
+      const down_ = again ? 1 : seg(t, 10.2, 11.5, ease.out);
       const large = mix(1, SWELLS, again ? 1 : seg(t, LANDS[1] + 0.06, LANDS[1] + 1.1, ease.land));
       globe.position.set(WORLD.x, WORLD.y - WORLD.r * (large - 1) + 3.4 * (1 - down_) - 0.07 * swings, WORLD.z - 0.12 * swings);
       grow(globe, down_ > 0 ? here : 0, large);
@@ -666,7 +667,7 @@ export default function packet({ scene }) {
       arcs.forEach((o, i) => o.show(0, again ? 1 : seg(spreads, i * 0.25, 0.9 + i * 0.25, ease.sine), again || spreads > i * 0.25 ? here : 0, 0.1));
       pins.forEach(({ pin }, i) => pin.scale.setScalar(1 + 0.5 * span(spreads, 0.3 + i * 0.2, 0.6 + i * 0.2, 0.8 + i * 0.2, 1.4 + i * 0.2) + 0.6 * does('travels', 0.6 + i * 0.35, 0.95 + i * 0.35, T - 1.6 - (8 - i) * 0.06, T - 0.9 - (8 - i) * 0.06)));
       cabinet.position.x = CABINET.x + 5.2 * (1 - comes);
-      cabinet.rotation.z = -0.035 * span(t, 8.6, 9.0, 9.2, 9.6) * (again ? 0 : 1);
+      cabinet.rotation.z = -0.035 * span(t, 12.0, 12.4, 12.6, 13.0) * (again ? 0 : 1);
       grow(cabinet, comes > 0 ? here : 0);
 
       Object.assign(cam, ROOMS.together);

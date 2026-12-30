@@ -867,6 +867,14 @@ The baked opening is made again with it (`travelling-opening.mjs`).
 **Also:** Vienna's place at "Who sees it first?" said "Their answer isn't here yet", while its page says what is known. It now says "They don't say who sees it first", and what they do say; an answer can be `open: true` with words of its own.
 The wider site's two drawings on `what-changed` are in: the box of gloves stands free of the nurse's face, and "One command, two meanings" is one laryngoscope lifted in two ways.
 
+### 455. One thing at a time when it is passed on, and nothing drawn under the text (2026-12-30)
+
+**`packet`.** The last of 453: "a gift, a suitcase, a bookshelf and a globe" at once. All of them came in while the ribbon was still being tied, some two to four seconds before anybody did anything with them, and the case is only for a joke much later.
+**Now** each comes when it is its turn: the bow, the others, the world, the cabinet. The case rolls in once they are done. What the others stand on has the floor's colour (white it was a podium). The picture at rest has no case in it. **Kept.**
+**Learned:** a stage may be full in the end if it filled up one by one; what stands there before it is needed is a question.
+**The film under the text, on a phone.** The illustration session measured that a page scrolls half as fast with the film above it. The film did stop once the text lay over it, but only when everybody in it had got where they were going, and they were drawn until then:
+just while somebody begins to scroll. Now their clock runs on and nothing is drawn. Slowed down four times, from four seconds after opening: 153 pictures in eight seconds before, 294 after. Whoever goes back up finds everybody seated. **Kept.** (Not measured on a real phone.)
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
