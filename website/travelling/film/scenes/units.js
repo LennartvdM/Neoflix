@@ -223,7 +223,7 @@ export default function units({ scene }) {
     still: JOURNEY + 1.4,
     update({ tells, t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5; // from the other side
-      const now = again ? 6 + e : t - JOURNEY;
+      const now = again ? 1.2 + e : t - JOURNEY; // (whoever comes back, or by a link, is seen as well)
       const life = Math.max(now - GOES_ON, 0);
       const notices = ([from, till], quick = 0.38) => span(now, from, from + quick, till, till + 0.6);
       const act = LIVES(life);
