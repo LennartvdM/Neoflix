@@ -925,6 +925,12 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 4', 'Paper 2', 'Leiden', 'film', 'Weimar 2025'],
     },
     {
+      kind: 'text', name: 'Does it get in the way?',
+      text: 'In Leiden several people had been nervous, and all of them said that they forgot about the camera once they were working. Whether the work itself goes any differently wasn’t looked at there.\n\nAround Edinburgh, whoever leads a resuscitation outside the hospital wears a camera. Of the ambulance staff around them who filled in a survey, most didn’t think that it got in the way of their own work. One of them wrote: “I usually forget there is a camera present and work as I normally would.” Another felt self-conscious and hesitant because of it. And 11 of the 67 who answered that question had once asked for the camera to be switched off, probably all in the first few weeks.\n\nYou don’t have to talk more than you normally would. The old toolbox advises to say what the care needs and leave out the rest. What you’d like to explain about it can wait until you look at the recording together.',
+      note: 'About one in five of the ambulance staff filled in the survey, and they weren’t the ones who wore the camera. We didn’t find a study on whether talking during a procedure distracts. Leaving the explanation until afterwards is our own suggestion.',
+      from: ['Paper 2', 'Dewar 2019', 'Toolbox 8.3'],
+    },
+    {
       kind: 'list', name: 'What you could ask first',
       lines: [
         'Has it been agreed that this won’t be used to assess me?',
@@ -934,7 +940,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         'Can I sit in on a session before I decide?',
         'Can I have the camera stopped halfway, if I’d rather not after all?',
       ],
-      note: 'The last one is ours. We didn’t find anything about it in what the units have written, so it’s worth agreeing on.',
+      note: 'The last one is ours. We didn’t find anything about it in what the units have written, although some ambulance staff in Scotland did ask for it. So it’s worth agreeing on.',
       from: ['Paper 2', 'Paper 4'],
     },
     {
