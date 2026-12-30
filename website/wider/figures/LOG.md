@@ -55,6 +55,20 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 142 · A blue face (2026-12-30)
+
+- Whoever keeps count on the board (*What you could keep count of*, to-keep-going) had a blue face and blue hands, since round 138. The rows of dots there were called `nfg-tally`, and a figure's name is its class: this one is *tally*. They are `nfg-counted` now.
+- `scripts/figures-check.mjs` (in the build) refuses a part inside a drawing that is called after another drawing.
+- `scripts/figures-changed.mjs <before> <after>` lays two sheets with all figures over each other and says which look different. Over six rounds nothing else had changed by accident. From now on after every round.
+- Found on photographs of whole pages on a phone: to-keep-going, two-units, elsewhere. My rounds looked at the figure I was working on, and not at the others.
+
+### 141 · Letters one can read on a phone (2026-12-30)
+
+- Photographed whole pages on the owner's phone. The pace is good; the letters in the drawings weren't: in all nine walks 10.7 pixels, in *What people said afterwards* 9.8, and *preparation* and *time-out* on the recording's bar 8. Nobody had
+  measured them, because a drawing's letters shrink with the drawing and the stylesheet says 18.
+- Now none is under 12. That took room: the bar in *On the day* begins further on, "somebody came" stands closer to the seats, *time-out* begins at its mark.
+- New: `scripts/figures-letters.mjs`, over all pages, for size, for running out, and for letters over letters. Clean at 384 and at 836. It is a rule in `BRIEF.md` now.
+
 ### 140 · Who the 22 were (2026-12-30)
 
 - Every text went past a small count (scratch script): how many numbers it says, and which figure stands beside it. Longest without: *What staff in Melbourne said* (the-room). The nurse behind the doctor stays; under them the 22 by the number

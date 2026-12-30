@@ -58,9 +58,9 @@ function Day({ at: n, lit }) {
       {[0, 1, 2].map((k) => <Says key={k} x={people[k]?.x ?? 0} y={people[k]?.y ?? FRONT} says={says(k)} />)}
       <Set on={!!now.tape}>
         <text x="20" y="384" className="many">The recording</text>
-        <rect x="140" y="372" width="392" height="13" rx="6.5" className="tape" />
-        <g className="taped" style={{ transform: `translate(${140 + from * 392}px, 372px) scaleX(${to - from})` }}><rect width="392" height="13" rx="6.5" /></g>
-        {[['start', 0.06, 'preparation'], ['timeout', 0.4, 'time-out']].map(([is, m, name]) => <g key={is} data-is={is} className={`mark${n === 2 ? ' on' : ''}${lit === is ? ' lit' : ''}`}><circle cx={140 + m * 392} cy="378.5" r="7" /><text x={140 + m * 392} y="362" textAnchor={is === 'start' ? 'start' : 'middle'} dx={is === 'start' ? -8 : 0}>{name}</text></g>)}
+        <rect x="168" y="372" width="364" height="13" rx="6.5" className="tape" />
+        <g className="taped" style={{ transform: `translate(${168 + from * 364}px, 372px) scaleX(${to - from})` }}><rect width="364" height="13" rx="6.5" /></g>
+        {[['start', 0.06, 'preparation'], ['timeout', 0.4, 'time-out']].map(([is, m, name]) => <g key={is} data-is={is} className={`mark${n === 2 ? ' on' : ''}${lit === is ? ' lit' : ''}`}><circle cx={168 + m * 364} cy="378.5" r="7" /><text x={168 + m * 364} y="362" dx={-8}>{name}</text></g>)}
       </Set>
     </Room>
   );
