@@ -55,6 +55,20 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 148 · The small ones, by somebody else (2026-12-30)
+
+The third and last batch: every drawing that stands still, on its page with its text. Eleven of the 21 pages were fine. Mended:
+
+- *How long do you keep it?*, Leiden: the recording that goes into the bin had only hands on it, and those are the ones that stay. **The opposite of the rule.** It has a face now.
+- *What the units use*, Melbourne: "the whole room" was the picture with three faces, and there one sees hands and arms. It has a picture of its own.
+- *Is your team all right with it?*, Leiden: whoever is asked three times had the question mark over their own head. A tick and a cross now: it's up to them.
+- *When once wasn’t enough*: the foot with the pulse oximeter was a thumbs-up; it has toes. *A session*, the last five minutes: a signed sheet where nobody signs; a list now, with who takes each point. *Can the family see it too?*: the blurred one
+  was a mother, and the text is about staff. *Knowing you’re recorded*: hands together in front looked like eyes; they hang down, stiff.
+- And: a chair that seemed to be fought over (an arrow), a nurse who seemed to be hugged, a stopwatch held up at somebody who is talking (a clock on the wall), the box beside the ventilator (it is for questions), the hands that tuck a child in,
+  the fellow who towered over the others, "nine of the eleven" publications.
+- Passed on, because the pictures are the film's: the glove box before a face (*The gloves by the sink*), and no laryngoscope to be seen in *One command, two meanings*.
+- **Lesson of the three batches:** 137 drawings, some 35 mended, and four said the opposite of their text. All four I had drawn as *something* (a recording, a sheet, a foot) and not as *that one*.
+
 ### 147 · The picture stories, step by step, by somebody else (2026-12-30)
 
 The thirteen walks, every stop with its text, to a reader who hadn't seen them. All the counts were right. What was drawn wasn't:

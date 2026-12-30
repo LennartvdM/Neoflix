@@ -8,7 +8,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LINKS, paragraphs } from '../content/places.js';
 import { Person } from './people';
-import { Folk, Says, Screen, Sheet } from './props';
+import { Folk, Says, Screen } from './props';
 import { edge, real } from './filmed.js';
 
 const [H, FRONT, BACK] = [206, 194, 142];
@@ -27,7 +27,7 @@ const SCENES = [
   { back: <g className="watched" transform="translate(310 150) scale(0.84) translate(-310 -148)"><rect x="196" y="6" width="228" height="142" rx="12" fill="var(--c-wash-light)" /><g className="nfg-film"><rect x="196" y="6" width="228" height="142" rx="12" className="screen" style={{ fill: real('wall') }} /><path d="M196 40 C262 40 268 44 300 62 C330 79 322 108 352 118" className="tube" style={{ stroke: edge('nurse', 0.8) }} /><path d="M352 118 C372 124 396 122 424 122" className="tube thin" style={{ stroke: edge('nurse', 0.8) }} /></g><circle cx="318" cy="84" r="30" className="ring" /></g>, people: [p('chair', 60, FRONT, 300, 'says'), p('other', 146, FRONT, 520, 'says'), p('doctor', 540, FRONT, 146, 'says')] },
   { people: [...behind(96), p('nurse', 96, FRONT, 520, 'says'), p('doctor', 524, FRONT, 96, 'says')] },
   { people: [p('nurse', 136, FRONT, 480, 'one'), p('chair', 292, FRONT, 136, 'says'), p('doctor', 470, FRONT, 292), p('nurse', 400, BACK, 136), p('other', 548, BACK, 136)], says: [[136, 'told'], [292, 'ask']] },
-  { back: <Sheet x={232} y={88} />, people: [p('chair', 104, FRONT, 330, 'says'), p('nurse', 330, FRONT, 104, 'takes'), p('doctor', 404, FRONT, 104), p('nurse', 478, BACK + 20, 620), p('doctor', 552, FRONT, 700)], says: [[330, 'yes']] },
+  { back: <g transform="translate(232 88)"><rect x="-42" y="-54" width="84" height="108" rx="8" fill="#fff" stroke="var(--c-pen)" strokeWidth="1.8" />{[[-28, 'var(--c-nurse)'], [0, 'var(--c-doctor)'], [28, 'var(--c-nurse)']].map(([y, c]) => <g key={y}><circle cx="-24" cy={y} r="7" fill={c} /><path d={`M-8 ${y} H26`} stroke="var(--c-pen-soft)" strokeWidth="5" strokeLinecap="round" /></g>)}</g>, people: [p('chair', 104, FRONT, 330, 'says'), p('nurse', 330, FRONT, 104, 'takes'), p('doctor', 404, FRONT, 104), p('nurse', 478, BACK + 20, 620), p('doctor', 552, FRONT, 700)], says: [[330, 'yes']] },
   { back: <g transform="translate(372 96)"><Screen x={0} y={0} /></g>, people: [p('nurse', 232, FRONT, 390, 'says')] },
 ];
 const SIDE = { Ruben: 'right' };

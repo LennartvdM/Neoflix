@@ -12,7 +12,7 @@ const THINGS = [
   // A mask, from the side.
   <><path d="M12 41 Q10 38 13 36 Q20 20 30 15 H44 Q54 20 61 36 Q64 38 62 41 Z" fill="var(--c-nurse-wash)" stroke={TEAL} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M11 40 H63" w={5.4} c={TEAL} /><Stroke d="M11 40 H63" w={2.8} c="var(--c-nurse-light)" /><path d="M31 15 V4 H43 V15" fill="#fff" stroke={L} strokeWidth="1.8" strokeLinejoin="round" /></>,
   // Held, while it breathes for itself.
-  <><g transform="translate(37 27) scale(0.86)"><Child /></g><Stroke d="M4 44 Q12 47 20 39 M70 44 Q62 47 54 39" w={7.6} c={TEAL} /><Stroke d="M4 44 Q12 47 20 39 M70 44 Q62 47 54 39" w={5} c="var(--c-nurse-light)" /></>,
+  <><g transform="translate(37 27) scale(0.86)"><Child /></g><Stroke d="M4 44 Q12 47 20 39 M70 44 Q62 47 54 39" w={9.4} c="var(--c-doctor)" /><Stroke d="M4 44 Q12 47 20 39 M70 44 Q62 47 54 39" w={6.6} c="var(--c-doctor-light)" /></>,
   // The clamp on the cord.
   <><Stroke d="M4 36 Q20 30 34 24 T70 12" w={9.6} c="var(--c-pen-light)" /><Stroke d="M4 36 Q20 30 34 24 T70 12" w={6.8} c="var(--c-senior-skin)" /><g transform="rotate(68 37 23)"><Stroke d="M18 19 H56 M18 27 H56" w={5.6} c={TEAL} /><Stroke d="M18 19 H56 M18 27 H56" w={3} c="var(--c-nurse-light)" /><circle cx="17" cy="23" r="4.6" fill="var(--c-nurse-light)" stroke={TEAL} strokeWidth="1.4" /></g></>,
   // Ultrasound.
