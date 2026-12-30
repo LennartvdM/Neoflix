@@ -9,7 +9,6 @@ is in `README.md`; this file is why they were tried.
 
 - **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). A phone has them in the contents and under a section (369). What is offered goes by what sections say (370). The list in the contents answers to the one chosen, and Back leads along the way one came (375).
 
-- **The children who pass** (445): `travelling-motion.mjs onfilm desk@16 --from 16` says one leaps as the corridor goes (17.6; also `teach units@16`, 18.6), and it did before. Is it to be seen, or is it behind something by then?
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
@@ -795,6 +794,21 @@ The other thin place of the storyboard: at the desk, after "What is there to loo
 look behind the screen. A head comes round its edge: it goes on, there at the front. Back to the chair, and bored it is (`searches` in `scenes/idle.js`, second of the first minute; after that it comes round like the rest).
 A dead end first: looking over the top of it from the chair. Seen from behind, somebody who stretches is somebody who sits, a little larger; a face past an edge one reads at once. Whoever scrolls on meanwhile sees them walk back round
 the desk and begin (looked at, at the worst moment).
+
+### 446. The two new acts on a phone, and a screen that stood beside its stand (2026-12-30)
+
+Looked at 444 and 445 on a phone (384 by 700): both read. But by a link, or back from the eight questions, one came in after everybody at the four units had looked up; now it happens then too (`now` in `scenes/units.js`).
+Those pictures showed something older: back from the eight questions, on a computer, the large screen stood at the right edge for about five seconds, its foot bare, and then leapt onto it. At the fork it is put away out of sight, and who
+goes back takes nothing along, so it was kept "where it was", which is just inside a wide window of the four units. What was out of sight on leaving isn't kept any more (`had` in `film/stage.js`).
+Two wrong turnings, for whoever looks next. (1) "A machine that skips pictures": the page never goes on by more than a tenth of a second (`Film.jsx`), so a check for that was written and thrown away. (2) `--step` of film-strip draws finely
+only after the LAST place of a plan: a long plan is coarse everywhere else, and two coarse strips agree on the same fault. One passage at a time, then, wide (520 by 200) against narrow (300 by 200): all 46, and this was the only one.
+A check is worth something once it has found the fault it is for.
+The child who leaps in the corridor (445) does so outside the picture: nothing to do.
+
+### 447. Merged, and the checks that hadn't run since the conversation (2026-12-30)
+
+The illustration's rounds 139 to 142 are in (the last repairs a blue face on "What you could keep count of"; on a phone no letter in a drawing is under 12 pixels any more). Not run since the story became a conversation (442), and all good now:
+`travelling-pages` (window, phone, paper), and the sweeps `desk` (96 places) and `beside` (80).
 
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 

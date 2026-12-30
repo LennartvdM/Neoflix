@@ -218,7 +218,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     // Whoever holds the camera goes on from where the picture is: halfway to somewhere it jumped to the next, halfway into someone's eyes it jumped back.
     if (now) {
       by.leaves(dove ?? undefined);
-      leaving = [...leaving.filter((s) => s.name !== name), { ...now, left: t, short: building.away(now.name) ?? 0 }];
+      leaving = [...leaving.filter((s) => s.name !== name), { ...now, left: t, short: building.away(now.name) ?? 0, had: inSight(shown.hero.x) }];
       caught = { hero: { ...shown.hero }, cam: { ...shown.cam } };
       // Put away for good (kept.js, in its drawer): it stays there, and what is brought to the next place comes with who brings it.
       if (at === 'start' && built[now.name].put?.()) Object.assign(caught.hero, HOME, { x: -9.5, z: -2.5 });
@@ -579,7 +579,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         const x = building.away(last.name);
         // (Or, if they never got there, on the way to it: it is about where it stands, and not about that room.)
         const at = x == null ? null : caught.hero.x + x - last.short;
-        last.holds = at != null && (inSight(x) || inSight(at));
+        // (What was put away there, out of sight, isn't kept: in a wide window it stood at the edge of the next place for seconds, and then leapt onto its stand.)
+        last.holds = at != null && last.had && (inSight(x) || inSight(at));
         Object.assign(shown.hero, last.holds ? { ...caught.hero, x: at } : state.hero);
       }
       leaving = leaving.filter((old) => {
