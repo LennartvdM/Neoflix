@@ -156,3 +156,5 @@ The assets are in folders: People, Colours, Text styles, Links tables quotes, Co
 **A sample needs some seconds** to load on the canvas; a picture of the sheet taken at once has empty places. A top frame on a design page doesn't grow by itself: its height is a number (6480).
 
 **The site as of 6b53362 is in the project, not published**: the owner's yes first. New in it: a 22nd page ("about-neoflix"), four clips, the comic. Programs now go up as a file and are run from there (`send.mjs` with two addresses → `programs.json`): much shorter. The CMS made eleven items by itself.
+
+**No other looks on show** (the owner, about a test picture in other colours: "I definitely don't like whatever this is"; passed on by the story's session): everything stands in our own look, no example variants on the canvas or in the entry's pictures. The two other corners went off the sheet.
