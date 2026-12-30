@@ -21,6 +21,8 @@
  * (sheets.js). `moments`: places in the session film, `at` in seconds, `still` in public/videos/session/. What is for whoever makes the pages, and never for a visitor, is in notes.js.
  */
 
+import { FAQ, FAQ_PLACE } from './faq.js';
+
 /** A text's paragraphs; and one of them in pieces: strings, and `{ words, to }` for what leads somewhere. */
 export const paragraphs = (text) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 export const cut = (text) => text.split(/(\[[^\]]+\]\([^)]+\))/).filter(Boolean).map((bit) => {
@@ -61,6 +63,7 @@ export const GROUPS = [
     intro: 'For heads of department, for a first recording, and for later.',
     places: ['to-decide', 'like-ours', 'how-to-begin', 'to-keep-going', 'other-uses', 'two-units', 'elsewhere'],
   },
+  { name: 'About Neoflix', intro: 'Who pays for it, and what you may use.', places: [FAQ] },
 ];
 
 export const PLACES = {
@@ -82,11 +85,11 @@ The most important thing you can do beforehand is to agree that recordings will 
 
 The film from Leiden gives a fair impression, although it was made to explain Neoflix and has a voice-over for that reason. In it, Ruben goes back over a MIST, in which surfactant is given through a thin catheter while the baby breathes for itself. It was during an evening shift, and the catheter kept slipping back and the baby desaturated in the meantime. It’s in Dutch with English subtitles and takes about seven minutes, with the session itself starting around 1:54.`,
     moments: [
-      { at: 57, still: 'p023', text: 'Ruben goes through it with a colleague first, who asks what Ruben remembers.' },
-      { at: 114, still: 'p047', text: 'The chair opens with the rules: be specific, describe the situation, and don’t judge.' },
-      { at: 202, still: 'p078', text: 'A senior nurse asks Ruben, “How can it be that you just didn’t stop?”. The room goes quiet, and the chair asks for another way to put it.' },
-      { at: 270, still: 'p109', text: 'A colleague asks about the bend in the catheter, and whether others do that too.' },
-      { at: 340, still: 'p135', text: 'The chair sums up, and asks everybody to fill in a few questions before they leave.' },
+      { at: 57, still: 'first', text: 'Ruben goes through it with a colleague first, who asks what Ruben remembers.' },
+      { at: 114, still: 'rules', text: 'The chair opens with the rules: be specific, describe the situation, and don’t judge.' },
+      { at: 202, still: 'asks', text: 'A senior nurse asks Ruben, “How can it be that you just didn’t stop?”. The room goes quiet, and the chair asks for another way to put it.' },
+      { at: 270, still: 'bend', text: 'A colleague asks about the bend in the catheter, and whether others do that too.' },
+      { at: 340, still: 'form', text: 'The chair sums up, and asks everybody to fill in a few questions before they leave.' },
     ],
     open: 'What a session looks like in Vienna and Philadelphia.',
     from: ['film'],
@@ -116,7 +119,7 @@ The people who attend are mostly positive about it. In Leiden nearly all of the 
     title: 'What does it take?',
     text: `Mostly time: in Leiden about eleven hours of staff time for one session, most of it from the seventeen people who come for half an hour. The largest share for one person is the chair’s. Following up on what comes out of it is extra, and that’s easy to underestimate.
 
-For equipment you can start with a phone that belongs to the ward.`,
+For equipment you can start with a phone that belongs to the ward. [Neoflix itself](/questions/about-neoflix#Is there a fee?) is free.`,
     open: 'What it costs in money for a unit like Leiden’s, whether the chair’s hours are paid time, and who covers the beds during a session.',
     from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Philadelphia'],
   },
@@ -137,7 +140,7 @@ In practice, error is a smaller part of it than you might expect. Mostly it’s 
 People there saw things they did without being aware of it, and some took away a tip that they could use straight away.
 
 If you’ve never been to a session, and there aren’t any where you work yet, [the film](/questions/a-session) shows what one is like.`,
-    open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves.',
+    open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves. And whether you can have the camera stopped halfway.',
     from: ['Paper 2', 'Paper 4', 'Leiden'],
   },
   'what-is-recorded': {
@@ -236,7 +239,7 @@ Further down each of them has a page of its own, with everything they say about 
     title: 'How do we start?',
     text: `It’s easiest with a few people from different professions who don’t mind being recorded first. Take a routine procedure and a phone that belongs to the ward, and watch it afterwards with the people who were there. Management, legal and IT need to be involved early on.
 
-Below we go through it one step at a time. You don’t have to call it Neoflix, by the way. Leiden picked that name because it sounded positive.`,
+Below we go through it one step at a time. You don’t have to call it Neoflix, by the way. Leiden picked that name because it sounded positive. There’s no fee and nothing to sign up for either, and what else people ask about Neoflix itself is in [the FAQ](/questions/about-neoflix).`,
     open: 'How it goes when one person wants it and the others don’t. Nobody has described that, as far as we know.',
     from: ['Quick-start', 'Paper 2', 'Hill 2026'],
     sheets: ['overview', 'proposal'],
@@ -283,6 +286,7 @@ If you try it in your own field, we’d be interested to hear how it went.`,
     open: 'How it goes in a unit outside neonatal care that has begun with these pages.',
     from: ['Paper 1', 'Toolbox 1.3'],
   },
+  [FAQ]: FAQ_PLACE,
 };
 
 /** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */

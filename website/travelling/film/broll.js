@@ -28,7 +28,10 @@ import { prefersReducedMedia } from '../../lib/utils/reducedMedia.js';
 /** What there is: how wide for its height, and how long. */
 export const BROLL = {
   glasses: { ratio: 480 / 720, lasts: 4.4 }, // takes them up, puts them on, and looks
-  shows: { ratio: 720 / 540, lasts: 3.3 }, // through the glasses: a colleague comes over and shows, on a phone, what was just filmed
+  notes: { ratio: 720 / 540, lasts: 3.85 }, // a hand writes, beside the screen with the clips
+  points: { ratio: 896 / 504, lasts: 3 }, // points at one of the clips, and a colleague writes it down
+  plans: { ratio: 720 / 540, lasts: 3.95 }, // the next session, on the board
+  watch: { ratio: 720 / 540, lasts: 4.15 }, // in a row at the table, looking at the same screen
   setup: { ratio: 640 / 336, lasts: 4.55 }, // lets go of the camera, steps back, looks whether it sees him, and goes to the others
 };
 

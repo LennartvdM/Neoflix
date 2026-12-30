@@ -50,6 +50,7 @@ import {
   wideCamera,
   SIGN,
   signposts,
+  doorTo,
   sceneOf,
   FLIGHT,
   goesBack,
@@ -827,22 +828,24 @@ function LaidOut({ pile, u: unit, onGo }) {
  * On the glass, along the foot of the film: a signpost for every way on.
  * Pressing one, or a tick of the wheel over it, goes there.
  */
-function Signposts({ signs, onGo, onStory }) {
-  return signs.map((sign, i) => {
-    const [a, b] = sign.goto.split(':');
+function Signposts({ signs, door, onGo, onStory, onRead }) {
+  const all = door ? [door, ...signs] : signs; // (in the order they lie there, for the Tab key)
+  return all.map((sign, i) => {
+    const { goto } = sign;
+    const [a, b] = (goto || '').split(':');
     return (
       <button
-        key={sign.goto}
+        key={goto || 'text'}
         type="button"
-        className={`trv-sign${sign.same ? ' same' : ''}`}
+        className={`trv-sign${sign.same ? ' same' : ''}${goto ? '' : ' text'}`}
         style={{ left: sign.box.x, top: sign.box.y, width: sign.box.w, height: sign.box.h, '--d': `${i * 110}ms` }}
-        data-goto={sign.goto}
-        onClick={() => (a === 's' ? onStory(Number(b)) : onGo(Number(a), Number(b)))}
+        data-goto={goto}
+        onClick={() => (!goto ? onRead() : a === 's' ? onStory(Number(b)) : onGo(Number(a), Number(b)))}
       >
         <span className="trv-sign__face">
           <span className="trv-sign__tag">{sign.tag}</span>
           <b>{sign.name}</b>
-          <i aria-hidden="true">{sign.way}</i>
+          {sign.way ? <i aria-hidden="true">{sign.way}</i> : null}
         </span>
       </button>
     );
@@ -1497,7 +1500,7 @@ export default function Travelling() {
     const finds = window.setInterval(() => {
       tries += 1;
       if (document.activeElement && document.activeElement !== document.body) { window.clearInterval(finds); return; }
-      const door = [openerRef.current, ...document.querySelectorAll('.trv-wayin__more, .trv-words__more, .trv-words__read')].find((el) => el?.isConnected && el !== document.body && el.getClientRects().length && !el.closest('[inert]'));
+      const door = [openerRef.current, ...document.querySelectorAll('.trv-wayin__more, .trv-sign.text, .trv-words__more, .trv-words__read')].find((el) => el?.isConnected && el !== document.body && el.getClientRects().length && !el.closest('[inert]'));
       door?.focus({ preventScroll: true });
       if (door || tries > 40) window.clearInterval(finds);
     }, 150);
@@ -1859,6 +1862,8 @@ export default function Travelling() {
     return () => clearTimeout(id);
   }, [filmed, lit]);
   const under = pageUnder(onStory ? { s } : { q });
+  const signs = onStory ? [] : signposts(q, u, seen);
+  const door = onStory || !under ? null : doorTo(q, signs);
   const cell = cellOf(q, u);
   const up = lift(form, scale);
   // On a narrow screen only the place and its ways on, as a stack.
@@ -1932,12 +1937,12 @@ export default function Travelling() {
             </div>
           ) : null}
           {filmed ? <div className="trv-shield" onClick={() => flightRef.current.hurry?.()} /> : null}
-          {flow || noFilm ? null : <WordsIn name={place} beat={beat} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug, to = null) => read(slug, to, true)} />}
+          {flow || noFilm ? null : <WordsIn name={place} beat={beat} shown={filmed} lit={lit} depth={depth} back={comesBack} still={reduced} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={(slug, to = null) => read(slug, to, true)} doored={!!door} />}
           {flow || noFilm || STAGE.phone ? null : <Leads scene={scene} unit={onStory ? 0 : u} live={filmed && lit && !reading} flightRef={flightRef} tells onLead={follow} />}
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
-              {lit && !onStory && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signposts(q, u, seen)} onGo={go} onStory={toStory} /> : null}
+              {lit && !onStory && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signs} door={door} onGo={go} onStory={toStory} onRead={() => read(under, null, true)} /> : null}
             </div>
           ) : null}
 

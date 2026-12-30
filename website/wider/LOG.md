@@ -31,6 +31,16 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 137 · Halfway
+
+"Can I stop the recording?" (round 135) led nowhere good, because no page says it, and neither does any of our sources: they are about asking before and after. **Now** it is one of the questions on "What you could ask first", marked as ours, and it stands under
+what we don't know. The search leads there. Also merged: the footage session's second round, with the owner's own shots from the session film.
+
+### 136 · The researcher's own strip
+
+From the own-parts session, at the owner's request: "In four pictures" on "Can two units watch together?", the strip from paper 6 (figure 1, CC BY) acted out. Read beside "How they went about it", which stands under it: the four say what to do, the six
+say how these two did it, with what a unit has to know before it starts (asking again, taking names out, sharing the screen). They don't get in each other's way. Both kept as they are.
+
 ### 135 · Asked as a colleague would
 
 Thirty-four things typed into the field on the contents page, as somebody on a ward would put them. Expected a few misses. Four gave nothing ("my boss says no", "shame", "punished", "hierarchy") and six led somewhere else: "does it save lives" to the equipment,
@@ -38,6 +48,8 @@ Thirty-four things typed into the field on the contents page, as somebody on a w
 sources does, looked, and one does: Walsh 2023, on operations. So "How long do you keep it?" has a part more: *Who does it belong to?*
 
 - **Lesson:** the words people are uneasy with are the ones a page avoids, and so the search didn't know them.
+Fifty more after it: another nine found their page (Hawthorne, lawsuit, insurance, anaesthesia, battery). "AI", "lunch", "twins" and "translation" still give nothing, and that is true: the site has nothing about them.
+
 - **And:** a question the search can't answer is a question for the material.
 
 ### 134 · Every named part has its picture

@@ -24,7 +24,7 @@ export const STAGE = { w: 1440, h: 900, upright: false, lying: false };
  * Everything here reads STAGE and VIEW when it is asked, not before. (`STAGE.phone`: Travelling.jsx, `isPhone`. Then the story has words of its own, phone.js.)
  */
 /** `least`: and in a window as low as this, as with a browser at 200%, it gets lower still, for the letters' sake. */
-export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120, least: { at: 520, low: 730 } };
+export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120, least: { at: 520, low: 730 }, words: 600 }; // (`words`: lower than this they take the whole height, and a card can't stand under them)
 /**
  * NEXT TO SOMETHING ELSE (the owner, 2026-12-22: "an awkward breakpoint
  * that requires me to move the preview in the sidebar every time we want to
@@ -48,6 +48,7 @@ export function shapeStage(w, h) {
   const ratio = w / h;
   STAGE.upright = ratio < UPRIGHT.below;
   STAGE.lying = !STAGE.upright && h < LYING.at;
+  STAGE.under = h < SHAPE.words;
   const to = STAGE.upright ? UPRIGHT : STAGE.lying ? LYING : { ...SHAPE, w: Math.max(SHAPE.snug, Math.min(SHAPE.w, SHAPE.h * ratio)), h: Math.max(SHAPE.h, SHAPE.snug / ratio), low: h < SHAPE.least.at ? SHAPE.least.low : SHAPE.low };
   const scale = Math.min(w / to.w, h / to.low);
   STAGE.w = Math.round(Math.max(to.w, Math.min(to.wide, w / scale)));
@@ -743,6 +744,17 @@ export function signposts(q, u, seen = {}) {
     right -= w + SIGN.gap;
     return { ...way, box };
   });
+}
+/**
+ * And into the text under this question, on the other side, where the story has the same card (the owner, 2026-12-30: "'Your Team' story slides don't have cards that point to the text sections, they only point to more story beats"). In a narrow or a
+ * low window there is no room for it: there it stands under the words (Words.jsx). `signs`: what `signposts` gave.
+ */
+export function doorTo(q, signs) {
+  if (STAGE.upright || STAGE.lying || STAGE.under) return null;
+  const { question } = QUESTIONS[q];
+  const w = signWidth('Read more', question) - 26; // (no arrow)
+  const { y, h } = signs[0].box;
+  return 60 + w + SIGN.gap <= Math.min(...signs.map(({ box }) => box.x)) ? { tag: 'Read more', name: question, box: { x: 60, y, w, h } } : null;
 }
 
 /**

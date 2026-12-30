@@ -46,7 +46,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 - **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
-- **The researcher's film as a file** (an .mp4): then its own shots can be used, moving. The shot list, with times: `film/REAL-FOOTAGE.md`.
+- **Real footage:** the owner's shots from the session film are in (2026-12-29). What is still wanted, two things: `film/REAL-FOOTAGE.md`.
 - **"A yes can still be taken back later"** (Leiden, "Your team"): from the toolbox (3.1, consent may be withdrawn at any time), not from Leiden's own page. Do they stand behind it?
 - **"Wait, do I have to become a film director?"** (Leiden, "What do you record?") is our own note, on your remark about AI on a computer of one's own. It says so.
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed
@@ -599,6 +599,25 @@ were a busy machine. Merged: illustration 115 to 117 (a calendar, a scene at "Wh
 
 **The owner:** an FAQ "about Neoflix itself and not about the process" (a fee: absolutely not; paid by the KNAW Van Walree Fund; taking part, sharing, feedback, speakers), and previews as in the CMS and Gitzbook, but whose "complexity depends on the context in which its shown and also the target". Each has a
 session with a heartbeat: `claude/neoflix-faq`, `claude/neoflix-previews`.
+
+### 426. One picture that grows, and a card into the text (2026-12-30)
+
+The owner, about the small film beside a text: "there's a hover scale effect and a recoloring which is a second layer on top, that's fine
+[…] The problem is that they don't scale and thus heavy ghosting shows", and: "I mean scale synchronously".
+
+**Cause.** With the pointer over it the footage gets its colours back: the picture of that moment is kept and dissolves into the new one
+(`cel.keeps`). The camera already goes in at the same time (`lean`), and the kept picture stayed as large as it was. **Now** it is drawn every
+frame with the same scale and the same shift as the live one (`goes` in cel.js, worked out in stage.js). Seen in slow motion, old beside new:
+everybody double before, one clean picture now.
+
+The owner: "'Your Team' story slides don't have cards that point to the text sections, they only point to more story beats." True for all
+eight questions: there it was only a small link, "The whole story". **Now** they have the same card as the story, in the same spot: "Read more",
+with the question (`doorTo` in world.js). In a window lower than 600 px, upright and on a phone the words need that spot; there the
+link stays under them. In a narrow window one link stands under the words instead of two.
+
+Merged: the FAQ about Neoflix itself (`/questions/about-neoflix`), the researcher's strip in four pictures (two-units), the footage's second round (four
+new shots), illustration 118, and the wider site's round 137. The owner wants the small real cards under the answers renewed from the fuller
+material: with the footage session.
 
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 

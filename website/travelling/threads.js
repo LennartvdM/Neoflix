@@ -232,6 +232,16 @@ export const BESIDE = [
   ['what-is-recorded', 'What you can’t tell from the picture', [['does-it-help', 'we-debrief', 'What you get from each']]],
   ['other-uses', 'Introducing something new', [['other-departments', 'elsewhere', 'A protocol that was acted out first'], ['doctors-and-nurses', 'what-changed', 'How it came to a time-out']]],
   ['other-uses', 'From a recording to a study', [['does-it-help', 'does-it-work', 'What we know so far'], ['asking-first', 'the-familys-say', 'What the units ask']]],
+  // The FAQ is about Neoflix itself: its words are like those of nothing else, so all of it is by hand.
+  ['about-neoflix', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['does-it-help', 'does-it-work', 'What we know so far']]],
+  ['about-neoflix', 'Is there a fee?', [['time-and-money', 'what-it-costs', 'What keeps it small'], ['time-and-money', 'what-it-costs', 'The hours in Leiden']]],
+  ['about-neoflix', 'Who pays for it?', [['does-it-help', 'does-it-work', 'What we know so far']]],
+  ['about-neoflix', 'Is it only for neonatal units?', [['other-departments', 'elsewhere', 'Where else it has been done'], ['other-departments', 'the-staffs-say', 'In a team that was new to it']]],
+  ['about-neoflix', 'Do we have to sign up?', [['your-own-ward', 'how-to-begin', 'Step by step']]],
+  ['about-neoflix', 'Do our recordings go to Neoflix?', [['who-sees-it', 'kept-for', 'To arrange with IT'], ['who-sees-it', 'kept-for', 'How long, where, and for whom']]],
+  ['about-neoflix', 'What can we use and share?', [['asking-first', 'other-uses', 'Before any other use']]],
+  ['about-neoflix', 'Does this site keep track of visitors?', [['who-sees-it', 'kept-for', 'How long, where, and for whom']]],
+  ['about-neoflix', 'Where can we send questions or suggestions?', [['your-own-ward', 'like-ours', 'If you write to one of them']]],
 ];
 export const threadOf = (id) => THREADS.find((thread) => thread.id === id);
 /** The threads through one section: [{ thread, n }], `n` which of its stops that is. */
