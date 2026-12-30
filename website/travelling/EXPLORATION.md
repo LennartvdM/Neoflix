@@ -669,6 +669,13 @@ Found by the illustration session: between two sections there should be 56 px on
 how it is in a window. The distance is now decided in one file, for both (`layout.css`). All 22 pages together: 140 sheets, from 156. Looked at: does-it-work, what-changed,
 the-familys-say, about-neoflix. **Learnt:** when a value moves to another file, its exceptions move along.
 
+### 433. A night of merges, checked; and the source note (2026-12-30)
+
+Run again after some twenty merges: opening (0.04% other than the film), gestures, the story on a phone, the walk, behind the words: all good. (Four heavy ones at once made two of
+them fail; alone they pass.) Left was what `travelling-behind` had been saying for days: "staff:0: the source note touches All four". Measured for all 32 answers in seven windows
+it was more: the three Leiden answers with two sources ran into the hospitals, or nearly, at 821 to 927, just above 1330 and upright. Such a note takes two lines now, everywhere, and the
+hospitals stand a little closer in a narrow window: at least 10 px free.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

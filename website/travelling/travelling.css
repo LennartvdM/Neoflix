@@ -256,7 +256,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .line.films .trv-console__ask { left: 246px; width: 300px; }
 .line .trv-console__ask h2 { font-size: 20px; }
 .line .trv-console__units { left: 556px; top: 15px; }
-.line .trv-console__note { left: auto; right: 112px; top: 21px; width: auto; white-space: nowrap; }
+.line .trv-console__note { left: auto; right: 112px; top: 30px; translate: 0 -50%; width: auto; max-width: calc(250px * var(--up-row)); text-align: right; text-wrap: balance; line-height: 1.25; } /* (one source stays on one line; two take two, or they run into the hospitals) */
 .line .trv-console__more { right: 20px; top: 13px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(28, 28, 110, 0.06); cursor: pointer; display: grid; place-items: center; transition: background-color 0.2s, opacity 0.6s 0.5s; }
 .trv-console__more:hover { background: rgba(59, 91, 219, 0.14); }
 .trv-console__more svg { width: 18px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -864,8 +864,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .snug .line.films .trv-console__ask { left: 250px; width: 218px; }
 .snug .trv-console__contents { left: 138px; padding: 6px 11px; }
 .snug .line .trv-console__ask h2 { font-size: 17.5px; }
-.snug .line .trv-console__units { left: 474px; gap: 2px; }
-.snug .line .trv-console__units button { padding: 5px 10px; }
+.snug .line .trv-console__units { left: 469px; gap: 2px; }
+.snug .line .trv-console__units button { padding: 5px 8px; }
 .snug .line .trv-console__units button.all { margin-left: 4px; }
 .snug .line .trv-console__note { right: 104px; top: 28px; translate: 0 -50%; width: calc(192px * var(--up-row)); white-space: normal; text-wrap: balance; font-size: calc(11px * var(--up-row)); line-height: 1.2; text-align: right; } /* (two lines, also with two sources: three run to the foot of the panel) */
 .snug .trv-words__label { font-size: calc(14px * var(--up-row)); --most: calc(150px * var(--up-row)); } /* (side by side: three of them come close to each other) */
@@ -887,7 +887,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .line .trv-console__units { left: 18px; top: 54px; }
 .upright .line .trv-console__units button { padding: 5px 11px; }
 .upright .line .trv-console__units button.all { margin-left: 2px; }
-.upright .line .trv-console__note { left: auto; right: 24px; top: 61px; }
+.upright .line .trv-console__note { left: auto; right: 24px; top: 65px; }
 .upright .line .trv-console__brand small { left: 208px; top: 130px; }
 .upright .line .trv-console__depth { left: 14px; top: 106px; }
 .upright .line .trv-console__switch { left: 18px; right: auto; top: 146px; }
@@ -1035,7 +1035,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .line .trv-console__switch { left: 14px; top: 204px; }
 .pocket.upright .line .trv-console__switch button { font-size: 21px; padding: 9px 20px; }
 .pocket.upright .line.published .trv-console__switch { left: 14px; top: 62px; }
-.pocket.upright .line .trv-console__note { left: 22px; right: auto; top: 280px; font-size: 20px; }
+.pocket.upright .line .trv-console__note { left: 22px; right: auto; top: 280px; font-size: 20px; translate: none; max-width: none; white-space: nowrap; text-align: left; }
 .pocket.upright .line:not(.open) .trv-console__note { opacity: 0; pointer-events: none; }
 .pocket.upright .line .trv-console__whole { right: 24px; top: 210px; }
 .pocket.upright .trv-console.line.films.open { height: 192px; }
@@ -1129,7 +1129,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .line .trv-console__switch { left: 84px; right: auto; top: 134px; }
 .lying .line.published .trv-console__switch { left: auto; right: 76px; top: 10px; }
 .lying .line .trv-console__switch button { font-size: 16.5px; }
-.lying .line .trv-console__note { right: 24px; top: 150px; font-size: 15px; }
+.lying .line .trv-console__note { right: 24px; top: 150px; font-size: 15px; translate: none; max-width: none; white-space: nowrap; }
 .lying .line:not(.open) .trv-console__note { opacity: 0; pointer-events: none; }
 .lying .trv-console.line.films.open { height: 128px; }
 .lying .line.films .trv-console__note { top: 88px; }
