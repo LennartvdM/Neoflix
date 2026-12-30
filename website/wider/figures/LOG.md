@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 117 · The same pace on a phone (2026-12-30)
+
+- The figures of 2026-12-29 with a scene at every step (`together.jsx`) came after the phone had got its own pace, and didn't have it: pictures of 132 wide, letters of 16, one step right on top of the next. Now a step is a beat
+  there too: its picture in the middle and larger, 17 for the words, and room before the next. The same for *What helps, according to Leiden*, whose lines were too long to stand beside a picture.
+- Lines that are short stay beside their picture (camera settings, to arrange with IT, when once wasn't enough): there it is a list one looks through.
+
 ### 116 · Whose it is (2026-12-30)
 
 - **Who does it belong to?** (kept-for, new from the wider site's session; `own.jsx`, `Whose`): a recording with a label, and a question mark on it. A parent, the hospital and a colleague stand round it, none of them nearer: the
