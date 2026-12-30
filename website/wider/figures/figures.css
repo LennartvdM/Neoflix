@@ -751,6 +751,15 @@
 @container (max-width: 28.236em) { .nfg-looking-of { grid-template-columns: minmax(0, 1fr); } }
 
 /* 139 mothers (counts.jsx, Pemba). */
+.nfg-centres { width: 100%; max-width: 232px; margin: 0 auto; } .nfg-centres > div + div { margin-top: 24px; } .nfg-centres svg { display: block; width: 100%; height: auto; overflow: visible; }
+.nfg .nfg-centres p { margin: 6px 0 0; font: 400 calc(14.5px * var(--letters))/1.35 var(--text); color: var(--ink); } .nfg-centres p b { font-weight: 600; }
+/* A chart, so on a phone it comes after its words, as the others in travelling/page.css. */
+.trv-pg.phone .nfg-beside > .nfg.nfg-stopped { order: 1; margin: 44px auto 0; }
+.nfg-centres .ran { margin-top: 8px; font: 400 calc(13.5px * var(--letters))/1.35 var(--text); color: var(--ink); } .nfg-centres .ran b { font-weight: 600; }
+.nfg-centres .ran i { display: block; height: 6px; margin-bottom: 3px; border-radius: 3px; background: linear-gradient(var(--c-doctor), var(--c-doctor)) no-repeat 0 0 / var(--of) 100% var(--c-rule); }
+.nfg-tally { width: 100%; max-width: 206px; margin: 22px auto 0; color: var(--ink); font: 400 calc(13.5px * var(--letters))/1.35 var(--text); } .nfg .nfg-tally p { margin: 0; font-size: calc(14.5px * var(--letters)); } .nfg-tally b { font-weight: 600; }
+.nfg-tally li { margin-top: 11px; } .nfg-tally li span { display: block; } .nfg-tally svg { display: block; width: 100%; height: auto; margin-top: 3px; } .nfg-tally circle { fill: var(--c-doctor-light); stroke: var(--c-doctor-cap); stroke-width: 1.2; } .nfg-tally .named circle { fill: var(--c-doctor); stroke: none; }
+.trv-pg.phone .nfg-beside > .nfg.nfg-chair { order: 1; margin: 44px auto 0; }
 .nfg-mothers { max-width: 232px !important; } .nfg-mothers svg { display: block; width: 100%; height: auto; } .nfg-mothers svg .hair { fill: var(--c-doctor-light); } .nfg-mothers svg .one { fill: var(--c-nurse); } .nfg-mothers svg .round { fill: none; stroke: var(--c-doctor-cap); stroke-width: 1; } .nfg-mothers li i { border-radius: 50% !important; } .nfg-mothers li .hair { background: var(--c-doctor-light); } .nfg-mothers li .one { background: var(--c-nurse); } .nfg-mothers li .none { background: none; box-shadow: none; border: 1.5px dashed var(--c-pen-light); }
 
 /* Footage is a spot colour, and works only where it is what one looks at (the owner, 2026-12-29): at rest it is in the colours of all the rest (filmed.js; never its own ones washed: "like old sepia film"), and it gets its own when one points at it (`data-forward`: it takes a step forward then, travelling/forward.js), or when a word does

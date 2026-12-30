@@ -43,6 +43,18 @@ const Chair = () => (
   </Scene>
 );
 
+/** And under it what the 68 points were about, a dot for each (the guideline, 2024: 24, 18, 10, 10 and 6). The two the text names are dark, the others light. */
+const ABOUT = [[24, 'safety'], [18, 'logistics'], [10, 'across professions'], [10, 'technical things'], [6, 'improving care']];
+const Adjusted = () => (
+  <>
+    <Chair />
+    <div className="nfg-tally" aria-hidden="true">
+      <p><b>68 points</b>, about</p>
+      <ul>{ABOUT.map(([many, what], at) => <li key={what} className={at < 2 ? 'named' : undefined}><span><b>{many}</b> {what}</span><svg aria-hidden="true" viewBox={`0 0 180 ${Math.ceil(many / 12) * 15}`}>{Array.from({ length: many }, (_, n) => <circle key={n} cx={6.5 + (n % 12) * 15} cy={7.5 + Math.floor(n / 12) * 15} r="5" />)}</svg></li>)}</ul>
+    </div>
+  </>
+);
+
 /** The two of them at a screen, before anybody else. */
 const Two = () => (
   <Scene>
@@ -146,4 +158,4 @@ export const SCENES = {
   presented: Presented,
   known: Known,
   blur: Blur, glass: Glass, few: Few,
-  cover: Cover, behind: Behind, chair: Chair, two: Two };
+  cover: Cover, behind: Behind, chair: Adjusted, two: Two };

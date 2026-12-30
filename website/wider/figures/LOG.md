@@ -55,6 +55,23 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 138 · What the 68 points were about (2026-12-30)
+
+- *What had to be adjusted* (the-room) says 68 points, more than half, a third and a quarter, and beside it a chair was handed on. The chair stays, and under it are the 68, a dot for each: 24 safety, 18 logistics, 10 across professions,
+  10 technical, 6 improving care. Word for word in the guideline (`practicalguidance.json`, results-8), and they add up. The two the text names are dark. The first three months (38) stay in the text: two ways of dividing the same dots is one too many.
+- On a phone after its words, as in 137.
+- 137 mended after the wider site's session read it: what a screen reader hears no longer says of whom the percentages are.
+- Looked at whole: elsewhere, a-mistake, the-room, other-uses. *If it ended badly* (a-mistake) is long with one quiet picture, and it should be quiet.
+
+### 137 · What the others ran into (2026-12-30)
+
+- *Where it stopped* (to-keep-going) was seven numbers in prose, beside ten centres of which one had given it up. The ten are now in three rows, two that recorded, one that had stopped, seven that never had, and under each row what they
+  ran into in percent. So it shows what the text argues: centres that carried on were short of people more often (40) than the ones that stopped (24). It fills the room that stood empty beside the text.
+- Held against the summary of Ellis 1999, read again at PubMed: 221 centres, 20, 70 and 10 percent; 40; 33 and 24; 34. The 20 and the 70 aren't in our text, and are in the picture.
+- Not certain: the summary says "53% reported problems ... including lack of personnel (40%)", and that could be 40 percent of those with problems. The wider site's session put that in the note under the text, with the percentages as they are; what a screen reader hears of the picture leaves it open too.
+- On a phone it comes after its words, as the other charts do. A chart before its own heading says nothing yet.
+- Looked at whole: to-keep-going, does-it-work, we-debrief.
+
 ### 136 · Four of how many (2026-12-30)
 
 - *When once wasn’t enough* (what-changed) told of four points that had to be done twice, and nothing said out of how many. On top of the table there are now the 120 points as dots: 25 came back, and the four of the table are dark.

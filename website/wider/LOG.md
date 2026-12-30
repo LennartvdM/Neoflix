@@ -32,6 +32,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 142 · Forty percent of what
+
+The illustration session, drawing *Where it stopped*, saw that the summary of Ellis 1999 leaves open what its percentages are of: all the centres in a group, or those that had problems. Our text had chosen ("four in ten of the centres that still did it").
+In round 140 I had found that all right. **Now** the percentages stand as the summary gives them, and the note says what it doesn't tell. The picture gives the shares of recording centres as well, 20, 70 and 10 percent: those are plain.
+
+- **Lesson:** checking a number isn't enough; check what it is a part of.
+
 ### 141 · A sign for every outcome
 
 The illustration's round 131, on "What the studies found": the eight studies without a percentage in rows, with better, no better, worse or not known for each outcome. Held against the summaries once more: right, the "worse" with Nadler too (the score for

@@ -1186,8 +1186,8 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'history', name: 'Where it stopped',
-      text: 'In a survey among 221 trauma centres in the United States, published in 1999, one in ten had recorded resuscitations and given it up. Nine out of ten of those had run into problems. A third of them mentioned a lack of support from the staff, and a quarter a lack of people to help run it. But of the centres that still did it, four in ten mentioned a lack of people too, so that alone doesn’t explain it. Among centres that had never done it, a third expected legal problems.\n\nOf the 52 neonatal training programmes that answered a survey in 2024 and 2025, four had used video review and no longer did. Why they stopped isn’t reported.',
-      note: 'Of the first survey we have only read the summary.',
+      text: 'In a survey among 221 trauma centres in the United States, published in 1999, one in ten had recorded resuscitations and given it up. Nine out of ten of those had run into problems, such as a lack of support from the staff (33 percent) and of people to help run it (24 percent). But a lack of people came up at the centres that still did it as well (40 percent), so that alone doesn’t explain it. Most centres that had never done it expected problems too, legal ones among them (34 percent).\n\nOf the 52 neonatal training programmes that answered a survey in 2024 and 2025, four had used video review and no longer did. Why they stopped isn’t reported.',
+      note: 'Of the first survey we have only read the summary. It doesn’t say whether these percentages are of all the centres in that group, or only of those that had problems.',
       from: ['Ellis 1999', 'Hill 2026'],
     },
     {
