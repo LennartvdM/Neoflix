@@ -8,7 +8,6 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 - **Fifteen questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
-- **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
 - **The PowerPoint** compares care to Formula 1. Keep that?
 - **The FAQ** has no answer yet to six questions, among them whether there are speakers and who writes this: `FAQ.md`.
@@ -31,6 +30,15 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### Where this stands (2026-12-30, the heartbeats are off)
+
+The owner: the sessions' role "has been mostly saturated so they're currently looking for busywork, they should probably end their heartbeats". True of the last rounds here. The 22 pages, the contents, the sheets and the lookup are finished as far as the papers, the toolbox and the film go, and all of it is in the overview.
+
+- **Waits for the owner:** the list at the top. (The questions the story didn't ask are off it: in the sixteen slides, "Does it work?", "What if a mistake is on it?" and "What does it take?" are doors now.)
+- **Waits for Veerle:** `QUESTIONS.md`, fifteen, not sent. The ones that change what a page says: 1 and 7 (are parents and staff asked beforehand), 2 (when is it deleted), 3 (was the filmed session acted), 5 (a serious incident).
+- **Still open, small:** Melbourne's fourteen coaching sessions beside ten come from two papers; nothing here is about AI, so the lookup finds nothing for it.
+- **Whoever goes on:** merge the story's branch, `bash build.sh`, then `scripts/travelling-pages.mjs` with `dist/` served, then the overview (`scripts/wider-overview.mjs`), and open it: it broke once without the build noticing.
 
 ### 149 · The owner's sixteen slides
 
