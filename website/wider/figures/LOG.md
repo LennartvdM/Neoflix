@@ -55,6 +55,25 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 128 · Every number that is drawn, at its source (2026-12-30)
+
+After the wrong stopwatch: all counts and percentages in the figures held against the papers, not against our text. Nothing else was wrong.
+
+| Figure | Held against |
+|---|---|
+| 297, 179 (72, 104, 3), 173, 169, 161; 101 and 80 of 125; fourteen and one | The guideline (2024), word for word in `system/content/readings/` |
+| 120 points, 84 of them variation; 19 differences, 7 of them a change; 93 percent closed | Record, reflect and refine; Leiden and Vienna; the vocal cords: the same place |
+| 95, 52, 8, 44, 9; 8, 7, 6, 5, 4 and 1 of 9; 4 and 2 of 9 hospitals; 4 of 8 and 3 of 44 | Hill 2026, in full |
+| 126, 1 and 12 of 139 | Holm-Hansen 2022, table 2 |
+| 65 and 30 seconds | Hill 2025, in full (64.8, over 37 attempts) |
+| 63 to 77, 39 to 65; 42 and 170 births | Root 2019, results |
+| 196 to 144 seconds, 77 to 89; 26 to 41, 3 to 7; 70 to 95 (69.6 and 95.3); 3 to 2 | Skåre 2018, Rolston 2020, Raphael 2019, Murray 2025: the summaries |
+| 2, 4, 1 and 2 of eleven | Walsh 2023, results |
+| One in ten centres | Ellis 1999, the summary: it is all that we have of it |
+| 5, 22, 17 and 4 of 48 | Olson 2022, table 1, counted (round 126) |
+
+Not looked up again: what the four units say about themselves (their sessions, and how long they keep a recording), which comes from their own pages.
+
 ### 127 · Two, four, one, and two who don't know (2026-12-30)
 
 Every text with numbers in it laid beside its figure, as the stopwatch had asked for: does the figure say what the text counts? Fourteen of them.
