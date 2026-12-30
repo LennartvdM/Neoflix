@@ -44,8 +44,8 @@ function Day({ at: n, lit }) {
       {/* What it sees. */}
       <g clipPath={`url(#${clip})`} style={filmed} className={`nfg-view nfg-filmed${now.view ? ' on' : ''}${late ? ' late' : ''}`}>
         <rect x="40" y="62" width="480" height="264" className="wall" /><rect x="40" y="264" width="480" height="62" className="ground" />
-        <Set on><Bed x={284} y={290} film /></Set>
         {now.view ? folk : null}
+        <Set on><Bed x={284} y={290} film /></Set>
         <g data-is="front" className={`nfg-front${n === 0 ? ' on' : ''}${lit === 'front' || lit === 'sound' ? ' aside' : ''}`}><Person x={330} y={436} k={4.5} as="doctor" turned film /></g>
       </g>
       <Set on={now.view}>
