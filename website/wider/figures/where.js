@@ -113,7 +113,7 @@ export const WHERE = {
     'What there is to decide': { figure: 'decide', how: 'instead', whole: true, high: 400 },
   },
   'we-debrief': {
-    'Even with a stopwatch': { ...beside('stopwatch'), holds: ['In 44 the recording showed a longer time than the form'] },
+    'Even with a stopwatch': { ...beside('stopwatch'), holds: ['In 44 the recording showed a longer time than the form, and in half of all 48 it was at least a quarter longer. In five it was at least twice as long.'] },
     'What people remember afterwards': { ...beside('narrow'), holds: ['they sometimes see little more than their own task'] },
     'What you get from each': { figure: 'ways', how: 'instead', whole: true, high: 420, holds: ['What people remember, each from where they stood', 'The order and the times can be looked up', 'This is where you hear it', 'Not in the picture, unless they’re there to tell it', 'Somebody can say so', 'Mostly not in the picture either'] },
     'Doing both': { figure: 'doing-both', how: 'instead', whole: true, high: 760, holds: ['Debrief as you always do', 'Ask whether the recording can be used', 'Look at it together', 'Bring it to a session'] },
