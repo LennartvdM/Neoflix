@@ -72,7 +72,7 @@ const walks = poses([
 ]);
 const COMES = 1.1; // seconds, to the front and back
 /** When each begins, after arriving. The one before stays at the front until its point is made: eyes level, off the ball. */
-const BEGINS = [0.2, 14.2, 26.4];
+const BEGINS = [0.2, 15.2, 27.4];
 const DONE = BEGINS[2] + ENDS.holding + 1;
 /** What goes on in there afterwards: one thing at a time, in one of the three. */
 const after = improv(Object.fromEntries(Object.entries(LIVES).flatMap(([where, all]) => Object.entries(all).map(([is, lasts]) => [`${where} ${is}`, lasts]))), { seed: 6, pause: [2.2, 6] });

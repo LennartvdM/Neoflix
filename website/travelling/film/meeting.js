@@ -18,6 +18,18 @@ import { INK, ROLE, clay, grow, mesh, pill, person } from './kit.js';
 export const TEAM = [ROLE.doctor, ROLE.nurse, ROLE.other, ROLE.guide, '#a5b4f5'];
 export const TABLE = { x: 0, y: 0.53, z: 0.75, r: 1.75 };
 export const STOOL = 0.18; // how much higher than standing
+/** One stool. (The empty ones by the calendar had a leg that came up through the seat: pan lids with a knob, said somebody who saw them without the words.) */
+export function seatFor() {
+  const o = new THREE.Group();
+  const seat = mesh(new THREE.CylinderGeometry(0.36, 0.33, 0.08, 40), clay('#c6d1f6'));
+  seat.position.y = STOOL - 0.03;
+  const leg = pill(0.07, 0.04, clay('#a9b8ea'));
+  leg.position.y = 0.09;
+  const base = mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.05, 36), clay('#a9b8ea'));
+  base.position.y = 0.025;
+  o.add(seat, leg, base);
+  return o;
+}
 /** Round the table, from where it is nearest to us; in front it stays free, so that we see what they see. */
 const SEATS = [0.222, 0.362, -0.383, -0.217, 0.07].map((k) => k * Math.PI * 2);
 /** Over head `i`: of those at the back a little to the side and higher, so that no one hangs before another, or before the screen. */
@@ -47,14 +59,7 @@ function make() {
   g.add(table);
   const people = SEATS.map((a, i) => {
     const [x, z] = [TABLE.x + Math.sin(a) * (TABLE.r + 0.42), TABLE.z + Math.cos(a) * (TABLE.r + 0.42)];
-    const stool = new THREE.Group();
-    const seat = mesh(new THREE.CylinderGeometry(0.36, 0.33, 0.08, 40), clay('#c6d1f6'));
-    seat.position.y = STOOL - 0.03;
-    const leg = pill(0.07, 0.04, clay('#a9b8ea'));
-    leg.position.y = 0.09;
-    const base = mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.05, 36), clay('#a9b8ea'));
-    base.position.y = 0.025;
-    stool.add(seat, leg, base);
+    const stool = seatFor();
     stool.position.set(x, 0, z);
     g.add(stool);
     const p = i ? person({ tone: TEAM[i] }) : null;

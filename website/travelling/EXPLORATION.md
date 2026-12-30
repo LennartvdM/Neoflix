@@ -875,6 +875,20 @@ The wider site's two drawings on `what-changed` are in: the box of gloves stands
 **The film under the text, on a phone.** The illustration session measured that a page scrolls half as fast with the film above it. The film did stop once the text lay over it, but only when everybody in it had got where they were going, and they were drawn until then:
 just while somebody begins to scroll. Now their clock runs on and nothing is drawn. Slowed down four times, from four seconds after opening: 153 pictures in eight seconds before, 294 after. Whoever goes back up finds everybody seated. **Kept.** (Not measured on a real phone.)
 
+### 456. By the bed one sees who isn't listening (2026-12-30)
+
+From 453 as well: in `wider`, "what is done at the bed is unreadable". The act is good: somebody reads about the one lying there, who has something to say; the papers go down, a stool that is too high, down with it, a hand on a hand. But the papers were held
+behind the end of the bed (since the heads grew nobody had looked), and the patient spoke while the room was still coming forward. So it began with somebody bent over nothing.
+**Now** the papers are a quarter larger, before the face, the lines to us; it begins a second later, and the two other rooms with it, so the hand on the hand is still played to its end. **Kept.**
+**Learned:** an act nobody understands may only lack its first second. Look at what the first gesture is about, and whether that is to be seen, before writing another act.
+
+### 457. Stools, and one question mark (2026-12-30)
+
+The last two of that reading (453). **By the calendar** "pan lids, or bedpans": the four empty stools had a leg that came up through the seat, a knob in the middle. There is one stool now (`seatFor` in `meeting.js`), the same they sit on a scene later.
+**Round the table** a wrong thought looked like a question mark, with a real one beside it: half of the loop, on its side. Two of the four think something else now, still wrong. **Kept.**
+Left as it is: whoever plans wipes a colleague's shift "high-handed"; that is the joke of `plan` (the owner, 2026-12-28), and they do object.
+**Learned:** what stands empty is looked at as a thing. Whatever people sit on, hold or stand behind has to be seen once without them.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

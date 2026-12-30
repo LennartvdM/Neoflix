@@ -51,8 +51,8 @@ const DONE = 19;
 /** The screen, at the head of the table; `packet` takes it from there. */
 export const STANDS = { x: 0, y: 2.95, z: -2.0, rx: 0, ry: 0, rz: 0, s: 1.12 };
 const SPEEDS = [[0, 1], [1.4, 0], [4.5, -1.4], [5.6, 0.5], [6.6, 0], [16.6, 1]];
-/** What each makes of it at first: how it is turned, how large, how much of it. */
-const MAKES = [null, [0.5, 0.95, 1], [-1.9, 0.8, 0.72], [2.7, 1, 0.9], [1.2, 0.7, 0.6]];
+/** What each makes of it at first: how it is turned, how large, how much of it. (Not half of it on its side: that is a question mark, and there is a real one beside it.) */
+const MAKES = [null, [0.5, 0.95, 1], [1.5, 0.85, 1], [2.7, 1, 0.9], [-0.7, 0.95, 0.5]];
 /** And when they see it. The one who has it upside down has to turn it over. */
 const SEES = [null, [5.9, 6.35], [6.2, 6.75], null, [6.75, 7.25]];
 export const facing = ([x, z], [tx, tz] = [0, 0.3]) => Math.atan2(tx - x, tz - z);
