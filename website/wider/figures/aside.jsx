@@ -58,14 +58,16 @@ const Chair = () => (
   </Scene>
 );
 
-/** And under it what the 68 points were about, a dot for each (the guideline, 2024: 24, 18, 10, 10 and 6). The two the text names are dark, the others light. */
-const ABOUT = [[24, 'a safe place to learn'], [18, 'logistics'], [10, 'all professions there'], [10, 'technical things'], [6, 'improving care']];
+/** And under it what the 68 points were about (the guideline, 2024: 24, 18, 10, 10 and 6): all of them in one block, so that "a third" and "a quarter" in the text are to be seen as that. The two it names are filled. */
+const ABOUT = [['safe', 24, 'a safe place to learn'], ['log', 18, 'logistics'], ['open', 26, 'the rest: all professions there (10), technical things (10) and improving care (6)']];
+const POINTS = ABOUT.flatMap(([kind, many]) => Array(many).fill(kind));
 const Adjusted = () => (
   <>
     <Chair />
     <div className="nfg-counted" aria-hidden="true">
       <p>The <b>68 points</b> were about</p>
-      <ul>{ABOUT.map(([many, what], at) => <li key={what} className={at < 2 ? 'named' : undefined}><span><b>{many}</b> {what}</span><svg aria-hidden="true" viewBox={`0 0 180 ${Math.ceil(many / 12) * 15}`}>{Array.from({ length: many }, (_, n) => <circle key={n} cx={6.5 + (n % 12) * 15} cy={7.5 + Math.floor(n / 12) * 15} r="5" />)}</svg></li>)}</ul>
+      <svg aria-hidden="true" viewBox="0 0 180 90" className="block">{POINTS.map((kind, n) => <circle key={n} cx={6.5 + (n % 12) * 15} cy={7.5 + Math.floor(n / 12) * 15} r="5" className={kind} />)}</svg>
+      <ul className="key">{ABOUT.map(([kind, many, what]) => <li key={kind}><svg aria-hidden="true" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" className={kind} /></svg><span><b>{many}</b> {what}</span></li>)}</ul>
     </div>
   </>
 );
