@@ -676,6 +676,9 @@ them fail; alone they pass.) Left was what `travelling-behind` had been saying f
 it was more: the three Leiden answers with two sources ran into the hospitals, or nearly, at 821 to 927, just above 1330 and upright. Such a note takes two lines now, everywhere, and the
 hospitals stand a little closer in a narrow window: at least 10 px free.
 
+Merged from the illustration session: a small scene under each strip of "What gets missed"; 22 pairs of heads that were close and turned to each other, moved or turned (the owner's
+"it looks like they're kissing"; `scripts/figures-pairs.mjs` finds them); the squares of "Even with a stopwatch" show by how much.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
