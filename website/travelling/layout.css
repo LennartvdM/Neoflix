@@ -8,6 +8,7 @@
 /* `--apart`: between one section and the next, by the height of the window: when one comes to its place the one before it is out of sight (sections.js; the owner, 2026-12-29: "more vertical space between the sections"). */
 .trv-pg { --measure: 660px; --apart: clamp(120px, 21vh, 210px); overflow-wrap: break-word; }
 .trv-pg__leaf { --apart: clamp(120px, 21vh, 210px); }
+@media print { .trv-pg, .trv-pg__leaf, .phone .trv-pg__leaf { --apart: 56px; } } /* (nothing comes to its place on paper; here and not in page.css, which is read first and lost) */
 .trv-pg__part { container: part / inline-size; }
 .trv-pg__part:empty { display: none; }
 

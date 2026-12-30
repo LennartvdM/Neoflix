@@ -663,6 +663,12 @@ and keeps the door in the pages.
 
 Merged: a second scene beside the longest text on "Outside neonatology"; the team's sheet half a point smaller on paper.
 
+### 432. Paper had the window's air (2026-12-30)
+
+Found by the illustration session: between two sections there should be 56 px on paper, and there were some 200. `page.css` said so, but `layout.css` is read after it and says
+how it is in a window. The distance is now decided in one file, for both (`layout.css`). All 22 pages together: 140 sheets, from 156. Looked at: does-it-work, what-changed,
+the-familys-say, about-neoflix. **Learnt:** when a value moves to another file, its exceptions move along.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

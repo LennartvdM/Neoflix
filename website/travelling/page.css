@@ -575,7 +575,6 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg, .trv-pg__leaves, .trv-pg__leaf, .trv-pg__scroll { position: static; display: block; width: 100%; height: auto; overflow: visible; animation: none; }
   .trv-pg__leaf.goes, .trv-pg__leaf::before, .trv-pg__leaf::after { display: none; }
   .trv-pg { --edge: 20px; } /* (the paper has a margin of its own) */
-  .trv-pg, .trv-pg__leaf, .phone .trv-pg__leaf { --apart: 56px; }
   .trv-pg__scroll > div { padding-bottom: 0; }
   .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__before, .trv-pg__here, .trv-pg__lookup { display: none; }
   .trv-pg__sheet-of-paper { display: block; position: static; overflow: visible; box-shadow: none; background: #fff; }
