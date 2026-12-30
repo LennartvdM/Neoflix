@@ -41,10 +41,12 @@ CUTS = {
     'clips/glasses-on': {'film': RUBEN, 'parts': [(0, 12.0)], 'size': '540:960', 'fps': 30, 'crf': 23, 'still': 10.6},
     'clips/through-the-glasses': {'film': TOBII, 'parts': [(33.4, 56.0)], 'size': '960:540', 'fps': 25, 'crf': 23, 'look': DARK, 'still': 14.2},
 }
-# The five photographs on "What does a session look like?": the clip, and the second of it.
+# Photographs: the clip, and the second of it. Five on "What does a session look like?"; and `first`, `rules`, `bend` and the last two
+# beside what somebody says there, in the film (`film` in travelling/places.js): always the one who says it, while they do.
 STILLS = {
-    'session/first': ('08-office-colleague-listens', 0.6), 'session/rules': ('16-debrief-opening', 1.2), 'session/asks': ('21-debrief-interruption', 3.2),
+    'session/first': ('08-office-colleague-listens', 0.6), 'session/rules': ('16-debrief-opening', 1.6), 'session/asks': ('21-debrief-interruption', 3.2),
     'session/bend': ('23-debrief-catheter-question', 17.6), 'session/form': ('29-debrief-feedback-form', 10.6),  # (here the code on the wall can't be scanned)
+    'session/working': ('02-nicu-overhead-selfie', 1.2), 'session/takeaway': ('27-debrief-takeaway', 7.0),
 }
 OUT = 'format=yuv420p'
 
