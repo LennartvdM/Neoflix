@@ -28,6 +28,8 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
+- **Talking while you work (462):** the story says "You say that part out loud." The old toolbox (8.3) advises the opposite: "Avoid unnecessary commentary during recording; focus on essential communication related to patient care."
+  Is it: say what you'd say for the care anyway, and the rest afterwards over the recording? Or does Veerle's team want people to explain while they work? The sentence stays until you say so.
 - **The film's panel (410):** the arrow with "As published", "a design study" and the 32 dots is gone on a computer. Do you miss any of it?
 - **From the film into the text has a session of its own** (2026-12-29: "clunky and inhumane"; the page has to assemble, swiftly and with care, in deference to the film that made way): branch
   `claude/neoflix-into-the-text`, notes in `travelling/INTO-THE-TEXT.md`. Until it is merged nobody else changes how a page opens and shuts.
@@ -916,6 +918,13 @@ The reader of 460 would have left at the fourth screen: nothing had said what th
 **Built:** "Looking back at recordings of your own work. / From the neonatal unit in Leiden." (`WHAT` in `places.js`), in the text's letter, small, under the name; at the first place only, gone with the first step. Upright and on a phone on its side it stands beside the name, where there is no room under it.
 **Kept.** One sees it after the picture and the sentence, which is the right order; it takes nothing from them.
 **Caught:** in a narrow upright window it lay under "Read more", and nothing said so: the sweep only knew the words in the picture. It looks at this line now, and found a second one by itself (a laptop at 200%).
+
+### 462. Fifty worries, typed into the lookup (2026-12-30)
+
+The reader of 460 named worries the story never touches. **Asked:** does the site answer them when somebody types them? Some fifty, from "disciplinary" to "faces blurred". **Most do**, on the right page.
+**Not:** whether a camera on you, or talking while you work, gets in the way. The sources do say something (narrative review: staff with a body-worn camera didn't think it interfered with their job; Leiden: they forgot about it), and no
+page has it. Also nothing for "how long does it take", "AI", "subpoena", "if someone cries"; "complaint" lands on the family's page. All of it went to the wider site's session, whose text it is.
+**The ball** in the room where somebody learns to walk, which the same reader couldn't place: in its own act it is plain (two bars, a therapist walking backwards, and sat on it). Left alone.
 
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
