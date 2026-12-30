@@ -2,7 +2,7 @@
  * travelling-storyboard.mjs — the whole story as a storyboard: every place with its two voices, and the beats before and
  * after it (travelling/film/storyboard.js), drawn out of the film itself (film-strip.mjs).
  *
- *   node scripts/travelling-storyboard.mjs <folder> [place …]      (only those are drawn again; the page is always written)
+ *   node scripts/travelling-storyboard.mjs <folder> [place …]      (only those are drawn again; `page` draws none, and writes the page)
  *
  * Into <folder>: index.html, and a picture for every beat in frames/<place>-<n>.webp. The eight questions after the fork have
  * the pictures there are of them already (public/travelling/places, scripts/travelling-stills.mjs).
@@ -53,14 +53,14 @@ const row = (p, i) => {
   const strip = (name, some) => (some.length ? `<div class="strip"><h3>${name}</h3><div class="row">${some.join('')}</div></div>` : '');
   return `<section id="${p.id}">
 ${strip('On the way', all.slice(0, k))}
-<div class="place">${all[k]}<div class="words"><p class="no">${i + 1}. ${safe(p.tag)}</p><h2>${safe(p.h)}</h2><p class="turn">${safe(p.turn)}</p>${p.parts ? `<ul>${p.parts.map((x) => `<li>${safe(x.h ?? x)}</li>`).join('')}</ul>` : ''}</div></div>
+<div class="place">${all[k]}<div class="words"><p class="no">${i + 1}. ${safe(p.tag)}</p><h2>${safe(p.h)}</h2>${p.parts ? `<ul>${p.parts.map((x) => `<li>${safe(x.h ?? x)}</li>`).join('')}</ul>` : ''}<p class="turn">${safe(p.turn)}</p></div></div>
 ${strip('Then', all.slice(k + 1))}
-${p.board.stay ? `<p class="stay"><b>For who stays:</b> ${safe(p.board.stay)}</p>` : ''}
+${p.board.stay ? `<p class="stay"><b>If you stay:</b> ${safe(p.board.stay)}</p>` : ''}
 </section>`;
 };
 const asked = QUESTIONS.map((q) => {
-  copyFileSync(resolve(site, `public/travelling/places/${q.scene ?? q.id}.webp`), resolve(dir, `frames/q-${q.id}.webp`));
-  return picture(`frames/q-${q.id}.webp`, q.ask);
+  copyFileSync(resolve(site, `public/travelling/places/${q.slug}.webp`), resolve(dir, `frames/q-${q.slug}.webp`));
+  return picture(`frames/q-${q.slug}.webp`, q.question);
 });
 const count = places.reduce((n, p) => n + p.beats.length, 0);
 writeFileSync(resolve(dir, 'index.html'), `<!DOCTYPE html>
@@ -83,7 +83,7 @@ figure{margin:0}img{display:block;width:100%;height:auto;border-radius:12px;back
 figcaption{margin-top:8px;font-size:14.5px;line-height:1.4;color:var(--soft);text-wrap:pretty}
 .place{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
 .strip+.place,.place+.strip{margin-top:28px}
-.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 18px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px 18px}
 ul{list-style:none;margin:18px 0 0;padding:0;color:var(--soft)}li{padding:5px 0;border-top:1px solid #c9d2ec}
 .stay{margin:24px 0 0;color:var(--soft);font-size:15px;max-width:75ch}.stay b{color:var(--ink)}
 @media(max-width:620px){.place{grid-template-columns:minmax(0,1fr);gap:16px}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}figcaption{font-size:14px}}
