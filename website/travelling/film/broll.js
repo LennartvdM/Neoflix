@@ -7,8 +7,9 @@
  *
  * - It moves, or it isn't here. (A photograph that posed as a shot was most of what was wrong with it.)
  * - One way in and one way out, everywhere: `KEYS`. Nothing else happens to it, neither here nor in the clip.
- * - A screen like the other screens in the film: a hard edge, round corners, always whole. Never see-through.
- * - Once a visit, never with sound, and in front of nothing: it stands clear of the recording, of hands and of the words.
+ * - A suggestion (the owner, 2026-12-30: "impressionistic, just vibes and brief social proof … Full colour, yes, but everything else
+ *   about it should be a suggestion"): no frame, no side, no corner. In focus at its heart, and from there it dissolves into the room.
+ * - Once a visit, never with sound, large, and behind everything: never behind the words.
  *
  *   const real = broll('glasses', { h: 3.3 })   public/videos/broll/glasses.mp4, and .webp: the one picture of it
  *   group.add(real)
@@ -21,24 +22,25 @@
  * left out that visit. For who wants less motion or has a slow line the film stands still; where that is during a shot, it is its one picture.
  */
 import * as THREE from 'three';
+import { LINED } from './haze.js';
 import { clamp } from './kit.js';
 import { assetUrl } from '../../lib/utils/assetUrl.js';
 import { prefersReducedMedia } from '../../lib/utils/reducedMedia.js';
 
 /** What there is: how wide for its height, and how long. */
 export const BROLL = {
-  glasses: { ratio: 480 / 720, lasts: 4.4 }, // takes them up, puts them on, and looks
-  notes: { ratio: 720 / 540, lasts: 3.85 }, // a hand writes, beside the screen with the clips
+  glasses: { ratio: 480 / 854, lasts: 4.4 }, // takes them up, puts them on, and looks
+  notes: { ratio: 800 / 500, lasts: 3.85 }, // a hand writes, beside the screen with the clips
   points: { ratio: 896 / 504, lasts: 3 }, // points at one of the clips, and a colleague writes it down
-  plans: { ratio: 720 / 540, lasts: 3.95 }, // the next session, on the board
-  watch: { ratio: 720 / 540, lasts: 4.15 }, // in a row at the table, looking at the same screen
+  plans: { ratio: 720 / 516, lasts: 3.95 }, // the next session, on the board
+  watch: { ratio: 896 / 504, lasts: 4.15 }, // in a row at the table, looking at the same screen
   setup: { ratio: 640 / 336, lasts: 4.55 }, // lets go of the camera, steps back, looks whether it sees him, and goes to the others
 };
 
-/** Seconds. It is there at once, out of focus, and finds its focus; and the other way round. */
-export const KEYS = { comes: 0.4, goes: 0.3 };
-const FAR = 0.07; // how far out of focus, in parts of its height
-const CORNER = 0.045; // as round as the corners of the film's own screens, in parts of its height
+/** Seconds. It comes up out of the blur and goes back into it: a glance, not a memory. */
+export const KEYS = { comes: 0.7, goes: 0.6 };
+const FAR = 0.09; // how far out of focus, in parts of its height
+const HEART = [0.42, 1]; // from its middle (0) to the end of the picture (1): whole up to the first, nothing left at the second
 const AHEAD = 9; // so many seconds before it is to be seen it is fetched
 const soft = (k) => k * k * (3 - 2 * k);
 
@@ -50,28 +52,39 @@ export const real = { k: 1 };
 
 export function broll(name, { h = 3, on = false } = {}) {
   const { ratio, lasts } = BROLL[name];
-  const uniforms = { map: { value: null }, blur: { value: 0 }, ratio: { value: ratio }, corner: { value: on ? 0.1 : CORNER } };
+  const uniforms = { map: { value: null }, k: { value: 0 }, blur: { value: 0 }, ratio: { value: ratio }, heart: { value: new THREE.Vector2(...(on ? [0.75, 1.35] : HEART)) } };
   const o = new THREE.Mesh(new THREE.PlaneGeometry(h * ratio, h), new THREE.ShaderMaterial({
     uniforms,
-    transparent: true, // (for its edge only)
+    transparent: true,
+    depthWrite: false,
+    // The line round things is drawn afterwards, by their depth (cel.js): so also of what is behind this, straight through it. As far as this covers
+    // it, it says what a line round somebody says: not one more here. And it covers nowhere quite: from 0.95 up a pixel is a solid one there, with an edge.
+    blending: THREE.CustomBlending,
+    blendSrc: THREE.SrcAlphaFactor,
+    blendDst: THREE.OneMinusSrcAlphaFactor,
+    blendSrcAlpha: THREE.ConstantAlphaFactor,
+    blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
+    blendAlpha: 1 - LINED,
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D map; uniform float ratio,corner,blur; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map; uniform float ratio,blur,k; uniform vec2 heart; varying vec2 vU;
       void main(){
-        vec2 p=(vU-.5)*vec2(ratio,1.); // from its middle, in parts of its height
-        vec2 c=abs(p)-vec2(ratio,1.)*.5+corner;
-        float d=length(max(c,0.))-corner;
-        float e=1.-smoothstep(-fwidth(d),0.,d);
+        // How far from its heart, by a shape between a round one and the picture's own: nowhere a side, nowhere a corner.
+        vec2 q=abs(vU-.5)*2.; float a=atan(vU.y-.5,(vU.x-.5)*ratio);
+        float r=pow(pow(q.x,2.6)+pow(q.y,2.6),1./2.6)*(1.+.05*sin(a*3.+1.)+.04*sin(a*5.+4.));
+        float e=1.-smoothstep(heart.x,heart.y,r); e*=.94*k;
         if (e<.004) discard;
+        // In focus at its heart; the further out, the less.
+        float soft=max(blur,.7*smoothstep(heart.x*.8,heart.y,r));
         vec3 ink=texture2D(map,vU).rgb; // as it was filmed: no light of ours on it
-        if (blur>.01) { // out of focus: all that lies round it, each out of a coarser picture of it, so that they join up
-          ink=vec3(0.); float far=${FAR.toFixed(3)}*blur; float lod=log2(max(far*.45*float(textureSize(map,0).y),1.));
-          for (int i=0;i<16;i++) { float a=float(i)*2.4; float r=far*sqrt((float(i)+.5)/16.); ink+=textureLod(map,clamp(vU+r*vec2(cos(a)/ratio,sin(a)),0.,1.),lod).rgb; }
-          ink/=16.;
+        if (soft>.001) { // all that lies round it, each out of a coarser picture of it, so that they join up
+          vec3 all=vec3(0.); float far=${FAR.toFixed(3)}*soft; float lod=log2(max(far*.45*float(textureSize(map,0).y),1.));
+          for (int i=0;i<12;i++) { float t=float(i)*2.4; float d=far*sqrt((float(i)+.5)/12.); all+=textureLod(map,clamp(vU+d*vec2(cos(t)/ratio,sin(t)),0.,1.),lod).rgb; }
+          ink=mix(ink,all/12.,smoothstep(0.,.25,soft));
         }
         gl_FragColor=vec4(ink,e);
       }`,
   }));
-  o.renderOrder = -1;
+  o.renderOrder = 1; // (after the lines of what is behind it: else those run through it)
   o.visible = false;
   const photograph = prefersReducedMedia();
   let [asked, begun, was] = [false, false, -1];
@@ -99,7 +112,9 @@ export function broll(name, { h = 3, on = false } = {}) {
     const comes = photograph ? 1 : clamp(second / KEYS.comes);
     const goes = Math.min(photograph ? 1 : clamp((lasts - second) / KEYS.goes), left, real.k);
     uniforms.map.value = map;
-    uniforms.blur.value = 1 - Math.min(soft(comes), soft(goes));
+    const there_ = Math.min(comes, goes);
+    uniforms.blur.value = 1 - soft(there_);
+    uniforms.k.value = soft(clamp(there_ * 1.5)); // (there before it is sharp)
     o.visible = there && second > 0 && second < lasts && goes > 0;
     if (!video || !map) return o;
     if (!o.visible) {
