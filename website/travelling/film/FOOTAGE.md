@@ -117,6 +117,7 @@ The pictures of the places (`public/travelling/places`) and the owner's sheet ma
 
 The owner, of the operating room: "either the floor or the table needs to be desaturated purple, both brown is lacking contrast". The floor is (`floorIn`), the table stays brown. And "the kids have a ghoulish skin colour": one face was missing from
 the table, and every skin went blue-grey in the shade. Its shaded side is warmer now (`cel.js`; there is skin only on film).
+Since 2026-12-30 the other cameras see that floor too (`floorLit`): it is one room.
 
 **Next:** nothing large left. The two people drawn on a screen by hand in the newest figures (`gaps.jsx`, `aside.jsx`): the figures' session does those.
 

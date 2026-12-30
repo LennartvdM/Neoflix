@@ -39,7 +39,7 @@ export const REAL = {
   low: ['#b5abbb', '#8c7896', '#6f5780'],
   floor: ['#c6b1a8', '#a87d66', '#965c42'],
   floorIn: ['#aaa8c2', '#807ea8', '#625f94'], // where they operate: the table is brown there, and brown on brown is nothing (the owner, 2026-12-28; and then: "floor should also be colder hue")
-  floorLit: ['#d9cbc8', '#c39c89', '#b07a62'], // where the floor is only what is behind everybody: no light of its own falls on it
+  floorLit: ['#c9c7da', '#a9a5c8', '#8c87b6'], // the same floor where it is only what is behind everybody: no light of its own falls on it (brown at first, while it was purple through the glasses)
   under: ['#f5f1f5', '#f6eef3', '#f2e4ec'], // under words that stand in it: its floor, much lighter
   ceiling: ['#ebe6ec', '#e5dce8', '#dacbe0'],
   white: ['#faf8f6', '#fcf6ef', '#faeee1'],
