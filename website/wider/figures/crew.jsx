@@ -42,12 +42,13 @@ const Three = () => (
     <g transform="translate(26 -28)"><path d="M-7 -9 v-6 a7 7 0 0 1 14 0 v6" fill="none" stroke="var(--c-senior)" strokeWidth="3.2" /><rect x="-12" y="-10" width="24" height="19" rx="4" fill="var(--c-doctor-cap)" stroke="var(--c-doctor)" strokeWidth="1.8" /><circle cy="-2" r="2.6" fill="#fff" /></g><Hand x={13} y={-24} as="doctor" r={7} />
   </>
 );
+/** (`low`: nothing over their heads. Under each other on a phone that room is taken off the top, figures.css.) */
 const THEM = { 'A few people who go first': First, 'Somebody to chair': Chair, 'A small group behind it': Group, Management, 'Legal, privacy and IT': Three };
 
 export const Need = ({ part, line }) => (
   <div className="nfg-desk-of nfg-crew-of">
     <dl>
-      {part.rows.map(([who, what, leiden]) => { const Them = THEM[who]; return <div key={who}>{Them ? <svg className="own" viewBox="-92 -156 184 166" aria-hidden="true"><Them /></svg> : null}<dt>{who}</dt><dd>{line(what)}</dd><dd className="more"><b>{part.heads[2]}</b> {line(leiden)}</dd></div>; })}
+      {part.rows.map(([who, what, leiden]) => { const Them = THEM[who]; return <div key={who}>{Them ? <svg className={`own${Them === Chair ? '' : ' low'}`} viewBox="-92 -156 184 166" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><Them /></svg> : null}<dt>{who}</dt><dd>{line(what)}</dd><dd className="more"><b>{part.heads[2]}</b> {line(leiden)}</dd></div>; })}
     </dl>
   </div>
 );

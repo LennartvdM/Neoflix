@@ -55,6 +55,22 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 160 · Forgotten, and not (2026-12-30)
+
+The wider site's session wrote a new part: *Does it get in the way?* (being-recorded). Most people forget the camera, and one stays aware of it.
+
+- **Two at a table, side by side**: one works on and doesn't look up, the other looks at the camera. Somebody has hung a stethoscope on it, as one does with a thing nobody notices any more. The joke is in the picture only.
+- Not drawn: the 11 of 67 who once asked for it to be switched off. It is one sentence, and the cap on the camera is already the picture of saying no (the-staffs-say).
+- First the table stood in front of their faces. A person of 1.2 is some 100 high: whoever stands behind something has to stand up there, and that thing needs a front.
+
+### 159 · No empty room over their heads (2026-12-30)
+
+Measured on a phone: of every drawing, how much of its height at the top has nothing in it. Loose drawings beside a text may have that, it is white space. In a panel with a ground of its own it looks like something is missing.
+
+- *Who you need* and *How it grew in Leiden* (how-to-begin): the panels are as high as the highest one needs, for a row in a window. Under each other on a phone four of the eight had a third of nothing on top. **That is taken off there**; the drawings are as large as they were.
+- Somebody to chair keeps the full height, for the screen beside them. In a window nothing changes.
+- The other drawing one points at (*In the United States*) has its groups named in the picture itself, so it says everything on a phone too (after 158).
+
 ### 158 · A picture one points at, for who can't point (2026-12-30)
 
 *If your first one is this week* (a-session) is one room with everything in it: what has to be there is in focus, what can wait is not, and at a row its things come forward. In a window that works.
