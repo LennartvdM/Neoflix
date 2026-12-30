@@ -29,10 +29,11 @@ import * as THREE from 'three';
 import { ROOMS } from '../operator.js';
 import { clamp, ease, grow, mix, seg, span, v3 } from '../kit.js';
 import { grasp, hold, poses } from '../acting.js';
+import { AGAIN, broll } from '../broll.js';
 import { NOTE, NOTES, OPEN, headcam, note } from '../headcam.js';
 import { placed } from '../carry.js';
 import { playback } from '../playback.js';
-import { BOARD, CUP, DESK, MONITOR, SEAT, office } from '../office.js';
+import { BOARD, CUP, DESK, MONITOR, SEAT, WALL, office } from '../office.js';
 import { BROW, reach, thinker } from '../thinker.js';
 import { glances } from '../improv.js';
 import { REST, left as leftBy, near, script, stands, steams } from './idle.js';
@@ -202,6 +203,8 @@ export default function notes({ scene }) {
   const room = office(scene);
   if (!room.group.parent) room.take(group); // so that it can be made ready with the scene
   const lens = { ...inner, of: 'notes', on: false, whole: false };
+  const photo = broll('notes', { h: 2.1 }); // on the window: a real hand that writes something down, while they draw it on the board
+  group.add(photo);
   const slips = NOTES.map(({ tone }) => {
     const o = note(tone);
     group.add(o);
@@ -232,6 +235,8 @@ export default function notes({ scene }) {
     update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5; // from the other side: they are done, and still there
       const now = again ? e + DONE : own(t);
+      photo.plays(again ? e - AGAIN : own(t) - DRAW[0] - 0.1, 1 - clamp(out * 4), !!left);
+      photo.position.set(0.4 + (left ? 0 : away), 3.62, WALL.z + 0.5);
       const there = left ? 0 : away; // (it is the same room; but if we were still on our way to it, they come along with it)
       const comes = !again && now < GO + 0.25; // on their way back to the chair
       const rest = now > DONE;

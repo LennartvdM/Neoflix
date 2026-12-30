@@ -46,15 +46,34 @@ baked in. With those gone it reads as what was asked for. A bare cut was not tri
 
 `wider/pages/WhatChanged.jsx` has p131 in it, but the page at `/questions/what-changed` doesn't show it.
 
-## What there is now
+## What there is now (round 2, 2026-12-29: the owner's own shots are in)
+
+The owner sent thirty shots from the session film, "Neoflix web clips": full HD, no titles, no sound. Too large to keep in here (170 MB);
+`scripts/broll-cut.py` says which second of which file each cut is. Two rules came with them: **their colour is final** (no grading, no opening up),
+and **nothing out of `patient-check-first/`** (04, 10, 12) until the owner has cleared it.
 
 | Shot | Where | Out of | What happens |
 |---|---|---|---|
 | `glasses`, 4.5 s | `offer`, while the drawn one puts the camera on | *Ruben zet bril op*, 5.75–8.6 and 9.95–11.6 | takes them up, on they go, and he looks. The cut lies where both hands are behind the head |
-| `shows`, 3.4 s | `peer` | *opzetten tobii bril*, 45.65–49.0 | through the glasses: a colleague comes over with a phone, and on it is the clip that was just made of the wearer. Two people looking at a recording together |
+| `notes`, 3.9 s | `notes`, while the drawn pen is on the board | 13, 8.7–12.6 | a hand writes, beside the screen with the clips. Cropped so that no badge can be read |
+| `points`, 3 s | `peer` | 11, whole | points at one of the clips; the colleague writes it down |
+| `plans`, 4 s | `plan`, on the wall beside the calendar | 05, 0.2–4.2 | writes the next session on the board |
+| `watch`, 4.2 s | `together`, beside the recording | 16, 11.4–15.6 | in a row at the table, and all of them look at the same screen |
 | `setup`, 4.6 s | `yours`, on the phone once it stands | *GoPro aangezet*, 5.3–9.9 | lets go, steps back, a hand before the lens to see whether it works, and off to the others |
 
-On the page the three films are whole but for what is empty (the first 33 seconds of the glasses' own recording are a table): 1.9, 1.3 and 2.8 MB, no sound.
+In `watch` the screen they look at is out of the picture; at that moment it has the opening slides on it, not the recording. The shots in which the recording itself is on
+the wall (17, 18, 19, 23) show the procedure faintly, and mostly backs of heads.
+
+`shows` (the glasses' own recording: a colleague with a phone) was at `peer` for one round. `points` says the same at a glance, sharp and in daylight; `shows` had to be
+explained. Out, so its colleague is now only on the page, in the glasses' own film.
+
+**The five photographs on "What does a session look like?"** are taken again out of the same shots, at 1200 px (`STILLS` in the script). The last one now shows what its
+words say: everybody with their phone up, filling in the questions. In 23 the wall behind the one who speaks was looked at: a player's buttons, nothing of the procedure.
+
+**Looked at and left out:** 02 (blue, a viewfinder drawn over it, people dissolving into each other; the GoPro shows it better), 03 (the same as `glasses`, with blur baked in),
+06 and 07 (the ward: beautiful, but they say "Leiden" and nothing about recording), 14 (the board from further off), 15 (somebody on the phone), 20 to 22 and 25 to 28 (talk round the table: good for a page, too slow for three seconds).
+
+On the page "What do you record?" the three films are whole but for what is empty (the first 33 seconds of the glasses' own recording are a table): 1.9, 1.3 and 2.8 MB, no sound.
 
 **Found:** what the glasses recorded was the same occasion as *Ruben zet bril op*; that very clip is on the phone in it. The page said "on another occasion"; corrected.
 
@@ -66,24 +85,18 @@ On the page the three films are whole but for what is empty (the first 33 second
 ## The shot list, for the owner
 
 Four to six seconds each, a second extra on both sides, landscape, 1280×720 or larger, no sound needed, without subtitles or titles in the picture.
-Easiest of all: the whole session film as one .mp4. Times are read off the stills, so roughly.
 
-| | What it shows | Where, and what it does there | From | Until then |
-|---|---|---|---|---|
-| **1** | The table while the recording plays: faces watching. No real baby in view | `together`, "Then watch it together." The heart of it, and now it has nobody real | session film, 4:18–4:28, or else 5:06–5:18 | the colleague's face and line beside the words |
-| **2** | The hand writing the next session on the board | `plan`, "So find a time that suits everyone." | session film, 0:28–0:35 | nothing |
-| **3** | Through the glasses or a head camera: hands practising on a doll, or walking the ward. No patient | `rounds`, "Show what you see." Nothing real shows yet what such a camera sees of the work | not in the session film, as far as the stills show | nothing |
-| **4** | One shot each from Vienna, Philadelphia and Melbourne: their own people recording or watching | `units`, "Four units already do this." All there is, is Leiden's | those units | nothing |
-| 5 | Somebody alone, looking at their own recording | `desk`, "You see it first." | session film, somewhere in 0:51–1:22, if there is a moment without the baby on the screen | nothing |
+| | What it shows | Where, and what it does there | Until then |
+|---|---|---|---|
+| **1** | Through the glasses or a head camera: hands practising on a doll, or walking the ward. No patient | `rounds`, "Show what you see." Nothing real shows yet what such a camera sees of the work | nothing |
+| **2** | One shot each from Vienna, Philadelphia and Melbourne: their own people recording or watching | `units`, "Four units already do this." All there is, is Leiden's | nothing |
 
-Dropped from the earlier wishes: the camera starting (0:05), which the GoPro shows better; the corridor (0:40), which says "Leiden" and nothing about recording;
-two before a screen (1:23), for which `shows` is a real moment.
+The rest of the first list came on 2026-12-29.
 
 **To put one in:** a line in `CUTS` (`scripts/broll-cut.py`), a line in `BROLL`, and in the scene `broll(name, { h })`, `.plays(second)` and a place that is clear.
-Where they stood before: `git show 20aadf0 -- website/travelling/film/scenes/`.
 
 ## Waits for the owner
 
 - The shots above.
-- Do the people in it agree to being seen on this site? They are recognisable. In `shows` that is new: a colleague, masked, close by.
+- Do the people in it agree to being seen on this site? They are recognisable, and in the glasses' own film on the page a colleague, masked, comes close by.
 - The old toolbox's own page still offers the three films whole, with sound (`docs-content` is a mirror; only GitBook can change that).
