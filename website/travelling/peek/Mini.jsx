@@ -31,20 +31,22 @@ function useDrawn() {
 }
 
 const HIGH = 138; // px: a drawing is shrunk until it is no higher than this
-/** The drawing itself: as it stands on its page, shrunk. A scrollytell is its picture, halfway: at its first stop there is little to see yet. What is more than a drawing (a table of them, a strip of scenes) is laid out as wide as on a page and shrunk whole. */
-function Drawing({ page, part, wide }) {
-  const { figure } = figureAt(page, part);
-  const It = useDrawn()?.[figure];
+/** The drawing itself: as it stands on its page, shrunk. A scrollytell is its picture, at the stop that says most (`shows` in where.js) or else halfway: at its first there is little to see yet. What is more than a drawing (a table of them, a strip of scenes) is laid out as wide as on a page and shrunk whole. */
+function Drawing({ page, part, wide, otherwise }) {
+  const { figure, shows } = figureAt(page, part);
+  const all = useDrawn();
+  const It = all?.[figure];
   const ref = useRef(null);
   useLayoutEffect(() => {
     const box = ref.current;
-    if (!It) return;
+    if (!It || !box) return;
     box.classList.toggle('wide', wide || (!!part.tells && !box.querySelector('.nfg-walk')));
     const own = box.firstElementChild;
     own.style.removeProperty('scale');
     if (!box.classList.contains('wide') && own.offsetHeight > HIGH) own.style.scale = `${HIGH / own.offsetHeight}`;
   }, [It, figure, part]);
-  return <div ref={ref} className="pk-drawing">{It ? <div className={`nfg nfg-${figure} in`}><Begins.Provider value={part.tells ? Math.floor(part.tells.length / 2) : 0}><It part={part} line={plain} /></Begins.Provider></div> : null}</div>;
+  if (all && !It) return otherwise; // (named, but not drawn yet: then as if it had none)
+  return <div ref={ref} className="pk-drawing">{It ? <div className={`nfg nfg-${figure} in`}><Begins.Provider value={part.tells ? shows ?? Math.floor(part.tells.length / 2) : 0}><It part={part} line={plain} /></Begins.Provider></div> : null}</div>;
 }
 
 const Table = ({ part }) => {
@@ -62,9 +64,13 @@ const Words = ({ children, quote, who }) => <div className={`pk-words${quote ? '
 
 function Section({ page, part }) {
   const look = looksLike(page, part);
-  if (look === 'drawing' || look === 'figure') return <Drawing page={page} part={part} wide={look === 'figure'} />;
+  if (look === 'drawing' || look === 'figure') return <Drawing page={page} part={part} wide={look === 'figure'} otherwise={<Plain part={part} />} />;
   if (look === 'act') { const src = file(`/wider/${part.draw || part.steps.find((step) => step.draw).draw}.webp`); if (src) return <img className="pk-picture" src={src} alt="" />; }
   if (look === 'clip') { const srcs = (part.clips || [part]).slice(0, 2).map((clip) => file(`travelling/clips/${clip.src.split('/').pop().replace(/\.\w+$/, '')}.webp`)).filter(Boolean); return <div className="pk-clips">{srcs.map((src) => <img key={src} src={src} alt="" />)}</div>; }
+  return <Plain part={part} />;
+}
+/** By its kind, from its data. */
+function Plain({ part }) {
   if (part.kind === 'table') return <Table part={part} />;
   if (part.kind === 'steps') return <Lines numbered lines={part.steps.map((step) => step.title)} />;
   if (part.kind === 'list') return <Lines lines={part.lines.map(plain)} />;
