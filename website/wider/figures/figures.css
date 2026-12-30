@@ -682,8 +682,10 @@
 @container (max-width: 37.648em) { .nfg-of { grid-template-columns: minmax(0, 1fr); } }
 
 @container (max-width: 28.236em) {
-  .nfg-moved li { grid-template-columns: minmax(0, 1fr); } .nfg-moved li > * { grid-area: auto !important; text-align: left !important; } .nfg-moved .mid { justify-self: center; } .nfg-moved .mid svg:last-child { rotate: 90deg; margin: 20px 0; width: 56px; }
-  .nfg-moved .nfg-hear { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; } .nfg-moved .head { display: none; }
+  /* (The two stay side by side here as well, under the thing it is about: over each other one can't compare them, and it went on for four screens.) */
+  .nfg-moved li { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nfg-moved li > :is(h3, .mid, .came) { grid-area: auto / 1 / auto / 3; } .nfg-moved li > p:not(.came) { grid-area: 3 / 1; text-align: left; align-content: start; } .nfg-moved li > .mid + p { grid-area: 3 / 2; }
+  .nfg-moved .mid { justify-self: center; } .nfg-moved li > .came { grid-row: 4; }
+  .nfg-moved .nfg-hear { display: block; position: static; width: auto; height: auto; margin: 0 0 3px; clip-path: none; white-space: normal; font-weight: 600; font-size: 0.92em; } .nfg-moved li p { overflow-wrap: anywhere; } .nfg-moved .head { display: none; }
 }
 /* A section beside the film at the owner's usual window is about 550 px (the story's session, 2026-12-29): no phone, so what belongs side by side stays there. */
 @container (min-width: 28.235em) and (max-width: 37.648em) {
@@ -827,7 +829,7 @@
   .nfg .nfg-grew-of { gap: 72px; } .nfg .nfg-grew-of svg { max-width: none; } .nfg-grew-of li:nth-child(n) svg { width: 100%; } .nfg-grew-of b { margin-top: 18px; } .nfg-grew-of p { margin-top: 8px; font-size: calc(17px * var(--letters)); line-height: 1.6; } .nfg-grew-of small { margin-top: 8px; font-size: calc(15px * var(--letters)); }
   .nfg .nfg-stayed-of ol { gap: 64px; } .nfg-stayed-of h3 { font-size: calc(19px * var(--letters)); margin-bottom: 6px; } .nfg-stayed-of p { font-size: calc(16.5px * var(--letters)); }
   .nfg-looking-of { gap: 72px; } .nfg-looking-of dl { gap: 18px; margin-top: 16px; } .nfg-looking-of dd { margin-top: 3px; font-size: calc(17px * var(--letters)); line-height: 1.6; }
-  .nfg-moved li { padding: 40px 0; gap: 12px; } .nfg-moved li p { font-size: calc(16.5px * var(--letters)); } .nfg-moved li p:not(.came) { padding: 12px 14px; } .nfg-moved .mid { margin: 14px 0; }
+  .nfg-moved li { padding: 40px 0; gap: 12px; } .nfg-moved li p { font-size: calc(16.5px * var(--letters)); } .nfg-moved li p:not(.came) { padding: 12px; font-size: calc(15.5px * var(--letters)); hyphens: manual; } .nfg-moved .mid { margin: 14px 0 4px; }
   .nfg-desk-of > svg { display: none !important; } .nfg-desk-of dl { display: grid; gap: 64px; } .nfg-desk-of dl > div { padding: 0; background: none !important; box-shadow: none !important; } .nfg-desk-of .own { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: calc(14px * var(--corners)); background: var(--c-wash-light); overflow: hidden !important; }
   .nfg-desk-of dt { font-size: calc(19px * var(--letters)); } .nfg-desk-of dd { margin-top: 6px; font-size: calc(17px * var(--letters)); line-height: 1.6; } .nfg-desk-of .more { margin-top: 12px; }
   .nfg-budget-of tr { padding: 26px 0; }
