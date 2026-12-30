@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 153 · Nothing that says nothing, and once is enough (2026-12-30)
+
+The story's session wrote about the film: "what stands there before it is needed is a question". So all fourteen walks were looked at as strips, for things that no text speaks about.
+
+- *How it was for parents in Leiden*: behind the parents with their picture there was a window, two pale empty rectangles. No text says anything about it. Gone; it's quieter there.
+- **On a phone a picture had a name in its corner, and the heading right under it said the same**: "Something to keep" over "Something to keep". In a window it was left out already, now on a phone too, in every walk. A name that says more ("One session, in Leiden", over bars) stays.
+- On the sheet with all figures there was a pale smear in the corner of the parents' circles, where that name would have been. It was never on the site.
+- **A proposal for the story's session** (`Walk.jsx` and `frame.js` are theirs): the camera that has what matters large in a window did nothing on a phone, so three people stood small and low in an empty card. With the name gone it can. Tried in all
+  fourteen walks: up to 1.4 times as large, never smaller than drawn, and no slower when one scrolls (the-room, slowed down four times: 457 and 510 frames with it, 462 and 503 without). They have the lines.
+
 ### 152 · A barrier that stands open (2026-12-30)
 
 - *FAQ about Neoflix*: two answers without a picture. *Is it only for neonatal units?*: one camera between a baby and somebody larger. *Do we have to sign up?*: a barrier that stands wide open, and a nurse who walks through with a few sheets.

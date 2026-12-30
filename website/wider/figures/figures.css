@@ -315,6 +315,8 @@
 .nfg-walk__picture > div { position: sticky; top: 46px; }
 .nfg-walk__picture svg { width: 100%; height: auto; }
 .nfg-walk__soft { display: none; }
+/* (`said`: the heading right beside or under it says the same. Others say more, "in percent", and stay.) */
+.nfg-walk .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
 .nfg-walk__probe { position: absolute; left: 0; top: 0; width: 560px; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; } .nfg-walk__probe * { transition: none !important; animation: none !important; }
 /* One panel that stands still in the window (`data-lies`, Walk.jsx: beside or under), with the picture and the words of one stop in it. The camera (`--view`, frame.js) has what is to be seen large and in the
    middle of its own part. Behind the words there is the floor, or the circles, and nobody. */
@@ -332,8 +334,6 @@
     .nfg-walk__picture .nfg-room > .floor { display: none; }
     .nfg-walk__picture > div { isolation: isolate; }
     .nfg-walk__floor { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; background: var(--c-wash-light); transform: translate(0, var(--horizon)); transition: transform var(--goes), opacity 0.6s; }
-    /* (`said`: the heading right beside it says the same. Others say more, "in percent", and stay.) */
-    .nfg-room :is(.title.said, .nfg-soft.title) { display: none; }
     .nfg-room > .title { font-size: calc(17px * var(--letters)); }
     /* The words of one stop at a time: those one leaves are gone before the picture is there, the next come up where it was. */
     .nfg-walk__stop { position: absolute; box-sizing: border-box; min-height: 0; padding: 0; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 0.18s, transform 0s 0.2s; }
@@ -413,7 +413,7 @@
 .nfg-who :is(.body, .cap, .face) { transition: fill 0.7s 0.2s, stroke 0.7s 0.2s, transform 0.6s, d 0.6s; }
 /* Watching with the parents (watched.jsx): quiet. */
 .nfg-watched .nfg-who :is(.nfg-who__hops, .nfg-who__walks, .hand) { animation: none !important; } .nfg-watched .nfg-who { transition-duration: 2.4s; }
-.nfg .watched .nfg-film { --film: 1; } .nfg-watched .window rect { fill: var(--c-wash); } .nfg-watched .window path { fill: none; stroke: #fff; stroke-width: 7; }
+.nfg .watched .nfg-film { --film: 1; }
 .nfg-has .baby { fill: #fff; stroke: var(--c-pen); stroke-width: 1.5; }
 
 /* The family (family.jsx). */
