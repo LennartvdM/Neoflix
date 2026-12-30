@@ -25,15 +25,15 @@ DARK = 'eq=gamma=1.65:contrast=1.1:saturation=1.2'  # what the glasses filmed, i
 CUTS = {
     # In the film (travelling/film/broll.js). `crop`: w:h:x:y of the original.
     'broll/glasses': {  # takes them up and puts them on; and the eyes come up. The cut lies where both hands are behind the head, in both.
-        'film': RUBEN, 'parts': [(5.75, 8.6), (9.95, 11.6)], 'crop': '720:1080:0:130', 'size': '480:720', 'fps': 30},
+        'film': RUBEN, 'parts': [(5.75, 8.6), (9.95, 11.6)], 'size': '480:854', 'fps': 30},
     'broll/notes': {  # a hand that writes, beside the screen with the clips. (Cropped so that nobody's badge can be read.)
-        'film': OWNER / '13-desk-reflecting-notes.mp4', 'parts': [(8.7, 12.6)], 'crop': '1040:780:300:300', 'size': '720:540', 'fps': 25},
+        'film': OWNER / '13-desk-reflecting-notes.mp4', 'parts': [(8.7, 12.6)], 'crop': '960:600:480:480', 'size': '800:500', 'fps': 25},
     'broll/points': {  # at the same desk: points at one of them, and the colleague beside him writes it down
         'film': OWNER / '11-desk-pointing-at-clips.mp4', 'parts': [(0, 3.04)], 'size': '896:504', 'fps': 25},
     'broll/plans': {  # writes the next session on the board
-        'film': OWNER / '05-whiteboard-sessie-20.mp4', 'parts': [(0.2, 4.2)], 'crop': '1440:1080:160:0', 'size': '720:540', 'fps': 25},
+        'film': OWNER / '05-whiteboard-sessie-20.mp4', 'parts': [(0.2, 4.2)], 'crop': '1200:860:380:20', 'size': '720:516', 'fps': 25},
     'broll/watch': {  # in a row at the table, and all of them look at the same screen
-        'film': OWNER / '16-debrief-opening.mp4', 'parts': [(11.4, 15.6)], 'crop': '1440:1080:480:0', 'size': '720:540', 'fps': 25},
+        'film': OWNER / '16-debrief-opening.mp4', 'parts': [(11.4, 15.6)], 'size': '896:504', 'fps': 25},
     'broll/setup': {  # lets go of the camera, steps back, looks whether it sees him, and goes to the others
         'film': GOPRO, 'parts': [(5.3, 9.9)], 'crop': '1040:546:200:70', 'size': '640:336', 'fps': 30, 'look': 'eq=gamma=1.25:saturation=1.1'},
     # On the page "What do you record?", to be started by hand (travelling/Page.jsx, Clip).
