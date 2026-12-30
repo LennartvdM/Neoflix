@@ -1,5 +1,5 @@
 /**
- * faq.jsx — for the questions about Neoflix itself (content/faq.js): four scenes beside the answers (220 wide, on a floor at y = 200, as in own.jsx; what each shows is said in alt.js), and what one may
+ * faq.jsx — for the questions about Neoflix itself (content/faq.js): six scenes beside the answers (220 wide, on a floor at y = 200, as in own.jsx; what each shows is said in alt.js), and what one may
  * do with the material, by kind, in place of four paragraphs. The words of that one are shorter than the page's own, which are folded under it; the last line is the page's.
  */
 import React from 'react';
@@ -84,4 +84,25 @@ export const Share = ({ part, line: say }) => (
     <ul role="list">{KINDS.map(([what, may, pic]) => <li key={what}>{pic}<div><b>{what}</b><p>{say(may)}</p></div></li>)}</ul>
     <p className="nfg-share-foot">{say(part.text.slice(part.text.indexOf(LAST)).replaceAll('\n\n', ' '))}</p>
   </div>
+);
+
+/** Is it only for neonatal units? One camera, between a baby and a patient who is somewhat larger. */
+export const Larger = () => (
+  <Scene>
+    <Shade x={42} w={34} /><Shade x={110} w={22} /><Shade x={178} w={40} />
+    <Stroke d="M20 172 V198 M64 172 V198" w={4.4} /><rect x="8" y="163" width="68" height="10" rx="5" fill="var(--c-wash)" stroke={LINE} strokeWidth="1.7" /><Child x={42} y={151} k={0.92} />
+    <Stroke d="M110 128 L98 198 M110 128 L122 198 M110 128 V194" w={4} /><rect x="99" y="92" width="22" height="38" rx="5" fill="var(--c-pen-dark)" /><circle cx="106" cy="100" r="2.6" fill="var(--c-nurse-light)" />
+    <Stroke d="M152 172 V198 M206 172 V198" w={4.4} /><rect x="140" y="163" width="76" height="10" rx="5" fill="var(--c-wash)" stroke={LINE} strokeWidth="1.7" />
+    <path d="M168 163 Q172 134 196 140 Q214 145 215 163 Z" fill="#fff" stroke="var(--c-senior-body)" strokeWidth="1.8" strokeLinejoin="round" /><g transform="rotate(-72 158 142)"><Head x={158} y={142} k={0.82} as="partner" look={0.2} /></g>
+  </Scene>
+);
+
+/** Do we have to sign up? There is a barrier, and it stands wide open: somebody walks through with what they need. */
+export const Through = () => (
+  <Scene>
+    <Shade x={42} w={20} /><Shade x={140} w={34} />
+    <rect x="30" y="140" width="24" height="58" rx="5" fill="var(--c-wash-cool)" stroke={LINE} strokeWidth="1.9" /><circle cx="42" cy="152" r="5.4" fill="#fff" stroke={LINE} strokeWidth="1.8" />
+    <g transform="rotate(-74 42 152)"><rect x="42" y="147" width="142" height="10" rx="5" fill="#fff" stroke={LINE} strokeWidth="1.8" />{[62, 96, 130, 164].map((x) => <path key={x} d={`M${x} 148 h12 l-6 8 h-12 Z`} fill="var(--c-doctor-light)" />)}</g>
+    <g className="nfg-a-pass"><g transform="rotate(4 140 200)"><Person x={140} y={FLOOR} k={1.4} as="nurse" look={0.85} hands={[[-22.4, -18.7]]} /><Sheet x={170} y={164} w={30} h={38} turn={10} /><Sheet x={164} y={162} w={30} h={38} turn={-4} /><Hand x={161} y={176} as="nurse" r={8} /></g></g>
+  </Scene>
 );

@@ -14,7 +14,7 @@ import { Stayed } from './stayed';
 import { Guess } from './guess';
 import { Cases, Guidelines, Keep, Newcomer, Rehearsed, Three, Unseen, Which, Whose, Write } from './own';
 import { Moment } from './moments';
-import { Crumbs, Free, Pays, Share, Stays } from './faq';
+import { Crumbs, Free, Pays, Share, Stays, Larger, Through } from './faq';
 import { Edits, Twice } from './twice';
 import { Sum } from './sum';
 import { Rounds } from './rounds';
@@ -142,7 +142,7 @@ export default {
   ways: Ways,
   'who-sees': WhoSees,
   worries: Worries,
-  free: Free, pays: Pays, stays: Stays, crumbs: Crumbs, share: Share,
+  free: Free, pays: Pays, stays: Stays, crumbs: Crumbs, larger: Larger, through: Through, share: Share,
   works: Works,
   yours: Yours,
 };
