@@ -34,7 +34,7 @@ const under = (x, n, all) => `<div class="m" id="${idOf(x)}">${x.name ? `<h4>${e
   dialogue: () => `<dl class="d">${x.lines.map((l) => `<dt>${esc(l.who)}</dt><dd>${esc(l.text)}</dd>`).join('')}</dl>`,
   clip: () => `<div class="cl">${x.clips.map((c) => `<figure><img alt="${esc(c.alt)}" src="data:image/webp;base64,${readFileSync(resolve(docs, '../website/public/travelling/clips', `${c.src.split('/').pop().replace('.mp4', '')}.webp`)).toString('base64')}"><figcaption>${esc(c.what)}</figcaption></figure>`).join('')}</div>`,
   history: () => p(paragraphs(x.text)), text: () => p(paragraphs(x.text)),
-}[x.kind]()}<p class="n">${x.note ? `${line(x.note)} ` : ''}From: ${x.from.map((n) => esc(nameOf(n))).join('; ')}.</p></div>`;
+}[x.kind]()}<p class="n">${x.note ? `${line(x.note)} ` : ''}${x.from ? `From: ${x.from.map((n) => esc(nameOf(n))).join('; ')}.` : ''}</p></div>`;
 const known = GROUPS.flatMap((g) => g.places);
 for (const slug of Object.keys(PLACES)) if (!known.includes(slug)) throw new Error(`${slug} is in no group`);
 const place = (slug) => {
@@ -42,7 +42,7 @@ const place = (slug) => {
   return `<section id="${slug}"><div class="t"><h3>${esc(x.title)}</h3>${p(paragraphs(x.text))}
 ${x.moments ? `<ul>${x.moments.map((m) => `<li>${Math.floor(m.at / 60)}:${String(m.at % 60).padStart(2, '0')} ${esc(m.text)}</li>`).join('')}</ul>` : ''}
 ${x.page ? `<p><a class="go" href="drawn.html#what-changed">See it with its drawings</a></p>` : ''}
-<dl><dt>Not known</dt><dd>${esc(x.open)}</dd>${x.sheets ? `<dt>To take along</dt><dd>${x.sheets.map((s) => `<a href="#sheet-${s}">${esc(SHEETS[s].title)}</a>`).join(', ')}</dd>` : ''}<dt>From</dt><dd>${x.from.map((n) => esc(nameOf(n))).join('; ')}</dd>${x.check ? `<dt class="c">To settle</dt><dd>${esc(x.check)}</dd>` : ''}</dl></div>
+<dl>${x.open ? `<dt>Not known</dt><dd>${esc(x.open)}</dd>` : ''}${x.sheets ? `<dt>To take along</dt><dd>${x.sheets.map((s) => `<a href="#sheet-${s}">${esc(SHEETS[s].title)}</a>`).join(', ')}</dd>` : ''}<dt>From</dt><dd>${x.from.map((n) => esc(nameOf(n))).join('; ')}</dd>${x.check ? `<dt class="c">To settle</dt><dd>${esc(x.check)}</dd>` : ''}</dl></div>
 ${x.board ? `<ol class="b" aria-label="Rough storyboard">${x.board.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>` : x.plain ? `<p class="nb">No drawing. ${esc(x.plain)}</p>` : ''}${MORE[slug] ? `<div class="under">${MORE[slug].map(under).join('')}</div>` : ''}</section>`;
 };
 // A sheet nobody leads to, or one after a page that isn't there, is a mistake.

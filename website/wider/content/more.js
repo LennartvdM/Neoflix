@@ -13,6 +13,8 @@
  * Links in a text are written as in places.js. A passage is verbatim, from the four open papers, the film's subtitles or the toolbox.
  * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
  */
+import { FAQ, FAQ_PARTS } from './faq.js';
+
 export const MORE = {
   'what-is-recorded': [
     {
@@ -1279,4 +1281,5 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 3'],
     },
   ],
+  [FAQ]: FAQ_PARTS,
 };

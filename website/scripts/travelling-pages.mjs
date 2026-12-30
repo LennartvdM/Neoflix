@@ -307,7 +307,7 @@ const inWindow = async (name, viewport, phone) => {
   const said = await marks();
   if (said.out || said.is.length !== 1) fault('the marks', `${said.out} of ${said.all} stand outside the strip, and ${said.is.length} say where one is`);
   if (!phone) {
-    for (const [slug, name] of [['the-room', 'The room'], ['to-decide', null]]) {
+    for (const [slug, name] of [['the-room', 'The room'], [ORDER.at(-1), null]]) {
       const label = await page.evaluate(([slug_, name_]) => { const all = [...document.querySelectorAll('.trv-pg__marks button')]; return (name_ ? all.find((x) => x.getAttribute('aria-label').startsWith(name_)) : all[all.length - 1])?.getAttribute('aria-label'); }, [slug, name]);
       if (!label) { fault('the marks', `none for ${slug}`); continue; }
       await page.click(`.trv-pg__marks button[aria-label="${label}"]`);

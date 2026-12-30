@@ -21,6 +21,7 @@ import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { NOW } from '../wider/content/from-toolbox.js';
 import Act, { Acts } from '../wider/Act';
+import { FAQ } from '../wider/content/faq.js';
 import { MORE } from '../wider/content/more.js';
 import { DRAWN } from '../wider/content/what-changed';
 import { DRAWN as COMIC } from '../wider/content/comic';
@@ -493,10 +494,12 @@ function Place({ slug, does, on, along, thread, side }) {
   const outline = outlineOf({ home, more, sheets });
   const aside = (
     <>
-      <div>
-        <h2>What we don’t know</h2>
-        <p>{open}</p>
-      </div>
+      {open ? (
+        <div>
+          <h2>What we don’t know</h2>
+          <p>{open}</p>
+        </div>
+      ) : null}
       <div>
         {STAGE.phone ? null : <h2>Where this is from</h2>}
         <Folds name="Where this is from" says={from.length === 1 ? 'one source' : `${from.length} sources`}>
@@ -524,7 +527,7 @@ function Place({ slug, does, on, along, thread, side }) {
         <div className="trv-pg__answer">
           <Prose text={text} does={does} />
         </div>
-        <aside className="trv-pg__aside">{aside}</aside>
+        {open || from.length ? <aside className="trv-pg__aside">{aside}</aside> : null}
         {outline ? <Outline outline={outline} /> : null}
         <div className="trv-pg__main">
           {figureAt(slug, 'top') ? <Section kind="figure"><Figure {...figureAt(slug, 'top')} line={(text_) => <Line text={text_} does={does} />} /></Section> : null}
@@ -676,7 +679,7 @@ function Contents({ does, side, thread }) {
         ))}
       </ol>
       <Section kind="tools"><Tools does={does} /></Section>
-      <footer><p>{WELCOME.who}</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p></footer>
+      <footer><p>{WELCOME.who}</p><p><Go to={`/questions/${FAQ}`} does={does}>FAQ about Neoflix</Go>: whether there’s a fee, who pays for it, what you can use.</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p></footer>
       {thread ? null : <nav className="trv-pg__on" aria-label="On from here"><Go to={`/questions/${ORDER[0]}`} does={does} className="next seen"><Seen slug={ORDER[0]} /><span>From the beginning</span>{PLACES[ORDER[0]].title}</Go></nav>}
     </article>
   );

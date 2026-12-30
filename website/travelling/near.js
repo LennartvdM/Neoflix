@@ -55,7 +55,7 @@ function rank() {
     [null, ...(MORE[page] || []).map((part) => part.name).filter(Boolean)].forEach((part) => {
       const id = idOf(page, part);
       const { all, few } = rowsAt(page, part);
-      const alone = part && !through(page, part).length ? likest(page, part, alike) : [];
+      const alone = !through(page, part).length ? likest(page, part, alike) : [];
       if (alone.length) { ranked.set(id, alone); return; }
       const points = (stop) => {
         const to = idOf(stop.page, stop.part);

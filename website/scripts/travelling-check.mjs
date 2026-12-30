@@ -215,7 +215,7 @@ for (const [id, part] of Object.entries(PARTS)) {
   if (!(MORE[page] || []).some((x) => x.name === part)) problems.push(`site.js, PARTS: there is no “${part}” under ${id}, on ${page}`);
 }
 BESIDE.forEach(([page, part, all]) => {
-  if (!MORE[page]?.some((x) => x.name === part)) problems.push(`threads.js, BESIDE: ${page} has no section ${part}`);
+  if (part ? !MORE[page]?.some((x) => x.name === part) : !PLACES[page]) problems.push(`threads.js, BESIDE: ${page} has no section ${part}`);
   else if (through(page, part).length) problems.push(`threads.js, BESIDE: ${page}, ${part} lies on a thread itself by now`);
   all.forEach(([id, to, name]) => { if (!THREADS.find((x) => x.id === id)?.stops.some((stop) => stop.page === to && stop.part === name)) problems.push(`threads.js, BESIDE: ${id} doesn't come by ${to}, ${name}`); });
 });

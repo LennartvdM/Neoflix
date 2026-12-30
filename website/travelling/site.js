@@ -24,7 +24,7 @@ const HOMES = [
   ['units', 'like-ours'],
 ];
 /** After the eight questions: what is yours. */
-const YOURS = ['how-to-begin', 'to-keep-going', 'to-decide'];
+const YOURS = ['how-to-begin', 'to-keep-going', 'to-decide', 'about-neoflix'];
 
 const named = [...HOMES.map(([, page]) => page), ...QUESTIONS.map((x) => x.slug), ...YOURS];
 /** Every page, in the order one reads them. (A page nobody has given a home comes last, so that none is lost.) */
@@ -94,11 +94,12 @@ export function toStory(url) {
 }
 export const pageAddress = (slug) => (slug === CONTENTS_PAGE ? '/questions' : `/questions/${slug}`);
 
-/** Looking something up takes a whole question too (wider/find.js): four that show it, under the empty field on the contents, for whoever does not know
+/** Looking something up takes a whole question too (wider/find.js): five that show it, under the empty field on the contents, for whoever does not know
     yet what to type. Each has to find its page (scripts/travelling-pages.mjs). */
 export const ASK = [
   ['Can parents refuse?', 'the-familys-say'],
   ['What if a mistake is on the recording?', 'a-mistake'],
   ['How long do we keep a recording?', 'kept-for'],
   ['Which camera do we need?', 'what-is-recorded'],
+  ['Is there a fee?', 'about-neoflix'],
 ];
