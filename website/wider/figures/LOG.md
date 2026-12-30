@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 158 · A picture one points at, for who can't point (2026-12-30)
+
+*If your first one is this week* (a-session) is one room with everything in it: what has to be there is in focus, what can wait is not, and at a row its things come forward. In a window that works.
+On a phone nobody points at a row. What was left was a room of 332 px in which a certificate was as large as a letter, over a list.
+
+- **Now every row has its own two there**, the same drawings: what has to be there sharp, what can wait beside it, out of focus, with its words under it. The room itself is only in wider sections. The list is taller for it, and there is something to see at each step.
+- **Learned:** what a drawing says when one points at it, it doesn't say on a phone. Ask of each of those what is left of it there.
+
 ### 157 · "Side by side" is that on a phone too (2026-12-30)
 
 The lesson of 156 held against everything that is tall on a phone, sixteen figures measured. Most are steps, or things by themselves, and belong under each other. Two compare.
