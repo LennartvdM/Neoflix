@@ -143,7 +143,7 @@ export const WHERE = {
   'the-staffs-say': {
     '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 },
     'What people were hesitant about': { figure: 'worries', how: 'instead', whole: true, high: 1400, holds: ['They forgot about it once they were working.', 'Trust grew once they had sat in on a few, among nurses in particular.', 'The trainees saw it as one more chance to learn.'] },
-    'Asking three times, as in Leiden': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be used', 'Somebody who agreed earlier can still say no.'] },
+    'Asking three times, as in Leiden': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be shown', 'Somebody who agreed earlier can still say no.'] },
     'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
     'If somebody says no': beside('cover'),
     'What people asked in Toronto': { ...beside('presented'), holds: ['Hardly anybody knew, although there had been several presentations.'] },

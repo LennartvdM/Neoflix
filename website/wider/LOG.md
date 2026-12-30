@@ -32,6 +32,26 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 146 · Each page right by itself
+
+Round 145 was one slip of a kind, so somebody who hadn't written it read all 22 pages, the sheets, the film's words and the drawings' descriptions with a table of facts beside them. **Expected:** small numbers. **Found:** thirteen places, and the numbers
+were nearly all fine; it's the arrangements that differed.
+
+- **Are parents in Vienna and Leiden asked beforehand?** The units' own accounts say no, the paper on their joint sessions says yes (Leiden: for recordings in which people can be recognised). Both stood here as if settled. It's named now, at the table and under what we don't know, and question 7 for Veerle asks about both.
+- "Nobody refused" and "not all could be shown" on two pages: now it says that there were more recordings than sessions. The number 48 is out here too, since two papers differ.
+- Asked three times also on the agreement sheet and in the first steps; the second question is about showing it, on both pages.
+- The list of first steps has the volunteers second, near where the picture story has them.
+- "Staff more than the law" was about trauma centres that had stopped; units that have to begin mention the legal department. Both are in the answer now.
+- Vienna: part of the weekly routine, also on its sheet. Leiden before Neoflix: weekly, and three a month in 2018. Comfort: both units give sucrose, Vienna relied on it more. Sixteen people or seventeen: gone. Delete or mark: whichever was promised. Stopping the camera because somebody wants to: added.
+- The overview opened empty after merging the story's film that stands still: the page called something the overview didn't have. It listens to nothing it doesn't know now.
+- Left: fourteen coaching sessions beside ten in Melbourne (two papers).
+- **Lesson:** checking against the source doesn't find this; both sides had a source. After a stretch of adding, read across.
+
+### 145 · Twice or three times
+
+Somebody who read both noticed: on "Being recorded yourself" one is asked twice, and on "Is your team all right with it?" three times. The third is the chair, right before the session. It is on both now, with a link between them. (The interview paper says twice; question 6 for
+Veerle.) Also merged: the illustration session's picture stories, read as strips by somebody else, and mended.
+
 ### 144 · Eight of nine have what?
 
 The illustration session gave its charts to somebody who hadn't read the text. "Support from the legal department, 8 of 9" was read as eight that have it. That was my row, so it is mended in the table: "Too little support from". Looked up in Hill 2026: named as

@@ -19,7 +19,7 @@ The new pages behind the Neoflix story are written, from your papers, the toolbo
 
 **About the others**
 
-7. Vienna: their page in the toolbox says that parents aren't asked beforehand but can opt out. Your paper with Vienna says that consent was obtained before recording. Which is right, or was that only for the study?
+7. Vienna: their page in the toolbox says that parents aren't asked beforehand but can opt out. Your paper with Vienna says that consent was obtained before recording. Which is right, or was that only for the study? And Leiden: your page in the toolbox says that parents aren't asked beforehand when staff can be recognised, only if family is in the picture. The same paper says that consent was obtained before recording with the glasses or the GoPro.
 8. The Neoflix network: does it exist, and how does a unit join?
 9. The pictures from Melbourne in the toolbox show a newborn in full view. Do we have permission to use them on other pages?
 10. After the joint session on intubation, who took over whose face masks? Section 3.3 of the paper says Leiden did, and Table 1 says Vienna did.

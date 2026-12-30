@@ -82,7 +82,7 @@ export const SHEETS = {
       { name: 'What we agree', lines: [
         'We record to learn from how we work. We won’t use a recording for appraisal, assessment or discipline.',
         'A court or an inspectorate may be able to demand a recording. If that happens we tell you first, if we’re allowed to. Nobody else gets it for another purpose.',
-        'Taking part is voluntary. We ask before we record, and again before anything is shown. You can also say no in private, to somebody who isn’t your manager.',
+        'Taking part is voluntary. We ask before we record, once you’ve seen it, and before a session. You can say no in private, to somebody who isn’t your manager.',
         'You see a recording first if you’re in it. If one of you says no, we don’t show it and we delete it, unless the legal department says it has to be kept. Then it’s locked away, and you know who can open it.',
         'Parents may ask to see a recording of their child, and may have a right to. You know that before you’re recorded.',
         'We don’t repeat who said what in a session. If it turns out that a child was harmed, or could have been, it’s reported in the usual way, and we tell you first.',

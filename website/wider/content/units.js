@@ -27,7 +27,7 @@ export const UNIT_SHEETS = {
       ] },
       { name: 'What families are asked', lines: [
         'No consent for the recordings of hands, which are part of the medical record.',
-        'None either for the others, since they’re only made to improve care. But if family can be seen, they’re asked before it’s used in a session.',
+        'None either for the others, since they’re only made to improve care. But if family can be seen, they’re asked before it’s reviewed.',
       ] },
       { name: 'Can parents see them?', lines: [
         'Yes, and they can ask for a copy or a still.',
@@ -69,7 +69,7 @@ export const UNIT_SHEETS = {
       { name: 'Can parents see them?', lines: [
         'Yes, recordings are also watched with parents.',
       ] },
-      { name: 'Who looks at them', lines: ['Staff from more than one discipline, to improve care. How often isn’t described here.'] },
+      { name: 'Who looks at them', lines: ['Staff from more than one discipline, to improve care. It’s part of the weekly routine, according to the paper with Leiden. How a session goes isn’t described.'] },
       { name: 'Where they’re kept, and how long', lines: [
         'Without names, on a computer of the study team with a password, which only they can open.',
         'They aren’t part of the medical record. How long they’re kept isn’t described.',

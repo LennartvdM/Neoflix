@@ -38,6 +38,8 @@ for (const clip of parts.flatMap((part) => (part.kind === 'clip' ? part.clips ||
 for (const name of ['inter-latin', 'space-grotesk-latin']) take(`fonts/${name}.woff2`);
 
 const day = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
+// Everything the page can tell the film, by name, out of the page's own code.
+const TOLD = [...new Set(['Page', 'Column'].flatMap((f) => (readFileSync(resolve(site, `travelling/${f}.jsx`), 'utf8').match(/\bon[A-Z][a-z]+\b/g) || [])))].filter((name) => name !== 'onAlong');
 const { metafile } = await build({
   stdin: {
     contents: `import React, { useEffect, useState } from 'react'; import { createRoot } from 'react-dom/client';
@@ -50,7 +52,9 @@ const { metafile } = await build({
         const [at, go] = useState(here);
         useEffect(() => { const f = () => go((now) => { const to = here(); return now.slug === to.slug && !to.anchor ? now : to; }); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
         const read = (slug, anchor = null) => { go({ slug, anchor }); if (location.hash.slice(1) !== slug) location.hash = slug; };
-        const n = all.indexOf(at.slug), none = () => {};
+        const n = all.indexOf(at.slug);
+        // Whatever else the page tells the film: there is no film here, so nobody listens. (Also to what is new since; it broke on that once.)
+        const quiet = (does) => ({ ...Object.fromEntries(${JSON.stringify(TOLD)}.map((name) => [name, () => {}])), ...does });
         // The column beside the text, with where else it is about this, as wide as on the site; only the film over it isn't here (\`foot\`: the bar at the top, and the air under it).
         const wide = () => { try { return besidePage(null, 0, innerWidth, innerHeight).side; } catch { return innerWidth >= 760 && innerHeight >= 560 ? Math.round(Math.min(340, Math.max(224, innerWidth * 0.27))) : 0; } };
         const [side, setSide] = useState(wide);
@@ -65,7 +69,7 @@ const { metafile } = await build({
             <span>As it was on ${day}</span>
           </header>
           <div className="trv"><Page slug={at.slug} anchor={at.anchor} band={0} side={side} foot={side ? 80 : 0} said={{ tag: '', h: '' }} is={{ s: null, q: null, u: null, slug: null }}
-            does={{ onRead: read, onShut: (to) => read(CONTENTS_PAGE), onLeave: none, onPlace: none, onUnit: none, onAside: none, onWalk: (axis, d) => { const to = all[n + d]; if (to) read(to); }, onLean: none, onFollow: (lead) => read(lead.page, lead.sheet ? 'sheet-' + lead.sheet : { part: lead.part }), onNamed: none, onReads: none, onCalm: none, onTucks: none, onPast: none }} /></div>
+            does={quiet({ onRead: read, onShut: (to) => read(CONTENTS_PAGE), onWalk: (axis, d) => { const to = all[n + d]; if (to) read(to); }, onFollow: (lead) => read(lead.page, lead.sheet ? 'sheet-' + lead.sheet : { part: lead.part }) })} /></div>
         </>);
       }
       createRoot(document.getElementById('root')).render(<Overview />);`,
