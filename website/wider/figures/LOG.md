@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 131 · Eight studies that were eight blocks of text (2026-12-30)
+
+*What the studies found* (`does-it-work`) begins with bars, and ended in eight small paragraphs, each with a result and what speaks against it.
+
+- Now they have the rows of the studies above them: what it was about, what came out, what to bear in mind, and a sign for each outcome: better, no better, worse, or not known. *Kept.* A sign for each *outcome* and not for
+  each study, because with Nadler one thing improved, one stayed as it was and one went down. The three sentences that were there are in it, shorter; the full ones are in the table under it.
+- The signs differ in shape as well as in colour, and a screen reader hears the word.
+- In the owner's window it is some 250 px higher than it was: with the name above the outcome it was 500.
+
 ### 130 · Four sheets, four marks (2026-12-30)
 
 Four more pages looked at whole: *What if a mistake is on it?*, *Can the family see it too?*, *How the four compare* and *Can two units watch together?*. They hold.
