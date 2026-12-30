@@ -22,13 +22,14 @@ export default function Figure({ figure, part, line, how, high = 240 }) {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => { if (figure && !drawn) coming.then(again); }, [figure]);
-  // It moves once, when it comes into the window (figures.css, `.in`).
+  const here = !!(figure && drawn?.[figure]);
+  // It moves once, when it comes into the window (figures.css, `.in`). A frame that steps aside (`display: contents`) is nowhere to be seen, so then it goes by the drawing in it. (Or 240 pixels of it: a very high one never has an eighth of itself in the window.)
   useEffect(() => {
     if (!figure || seen || !ref.current) return undefined;
-    const looks = new IntersectionObserver(([it]) => { if (it.isIntersecting) { setSeen(true); looks.disconnect(); } }, { rootMargin: '0px 0px -18% 0px', threshold: 0.12 });
-    looks.observe(ref.current);
+    const looks = new IntersectionObserver(([it]) => { if (it.intersectionRatio >= 0.12 || it.intersectionRect.height > 240) { setSeen(true); looks.disconnect(); } }, { rootMargin: '0px 0px -18% 0px', threshold: [0.01, 0.03, 0.06, 0.12] });
+    looks.observe(getComputedStyle(ref.current).display === 'contents' ? ref.current.firstElementChild : ref.current);
     return () => looks.disconnect();
-  }, [figure, seen]);
+  }, [figure, seen, here]);
   if (!figure) return null;
   const It = drawn?.[figure];
   if (!It) {
