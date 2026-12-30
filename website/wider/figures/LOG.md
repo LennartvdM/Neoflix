@@ -71,8 +71,7 @@ After the wrong stopwatch: all counts and percentages in the figures held agains
 | 2, 4, 1 and 2 of eleven | Walsh 2023, results |
 | One in ten centres | Ellis 1999, the summary: it is all that we have of it |
 | 5, 22, 17 and 4 of 48 | Olson 2022, table 1, counted (round 126) |
-
-Not looked up again: what the four units say about themselves (their sessions, and how long they keep a recording), which comes from their own pages.
+| 58 sessions, 113 recordings; Melbourne 64: 37, 9, 8 and 10; 28 days, 45 days, seven years | The units' own pages, in `docs-content/` |
 
 ### 127 · Two, four, one, and two who don't know (2026-12-30)
 
