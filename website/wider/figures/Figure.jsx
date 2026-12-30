@@ -7,6 +7,7 @@ import React, { useEffect, useReducer, useRef, useState } from 'react';
 import { GLANCE, MOMENT, figureAt, sheetMark } from './where.js';
 import { ALT } from './alt.js';
 import Plain from './Plain.jsx';
+import '../../travelling/look.css';
 import './figures.css';
 
 export { GLANCE, MOMENT, figureAt, sheetMark };

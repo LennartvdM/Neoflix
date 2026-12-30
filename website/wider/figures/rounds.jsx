@@ -20,7 +20,7 @@ const Tube = () => (
 /** A pair of gloves on their paper. */
 const Gloves = ({ x, y }) => (
   <g transform={`translate(${x} ${y})`}>
-    <path d="M-19 7 L-14 -7 H16 L21 7 Z" fill="#fff" stroke="#8b9ac2" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M-19 7 L-14 -7 H16 L21 7 Z" fill="#fff" stroke="var(--c-pen)" strokeWidth="1.2" strokeLinejoin="round" />
     {[-6, 8].map((at) => <path key={at} d={`M${at - 4} 4 V-2 M${at} 4 V-4 M${at + 3.4} 4 V-2`} stroke={edge('gloves')} strokeWidth="5" strokeLinecap="round" />)}
     {[-6, 8].map((at) => <path key={at} d={`M${at - 4} 4 V-2 M${at} 4 V-4 M${at + 3.4} 4 V-2`} stroke={real('gloves')} strokeWidth="3.2" strokeLinecap="round" />)}
   </g>

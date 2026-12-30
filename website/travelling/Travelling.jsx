@@ -77,6 +77,7 @@ import {
 import { toldOf } from './told.js';
 import { WHEEL, stepper } from './gesture.js';
 import { OPENS_AT } from './phone.js';
+import './look.css';
 import './travelling.css';
 import './into.css'; // (here, and not with the page: the stage needs it before there is one)
 import './page.css';

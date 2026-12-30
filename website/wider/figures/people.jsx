@@ -7,14 +7,14 @@ import React, { useRef } from 'react';
 import { AT, BUN, NECK, PALM, R, TRUNK, behind, onHead, shade, shineAt } from './shape';
 
 export const TONES = {
-  doctor: { cap: '#8fa1f4', body: '#8296f0', line: '#5f76e6', skin: '#f3f5ff' },
-  nurse: { cap: '#86d3d9', body: '#74bcc6', line: '#1f9298', skin: '#f3fafb' },
-  other: { cap: '#c3cfe8', body: '#b9c8e4', line: '#8b9ac2', skin: '#f8faff' },
-  guide: { cap: '#a9b5d8', body: '#93a0c8', line: '#6c7aa8', skin: '#f5f7fd' },
+  doctor: { cap: 'var(--c-doctor-cap)', body: 'var(--c-doctor-body)', line: 'var(--c-doctor)', skin: 'var(--c-doctor-skin)' },
+  nurse: { cap: 'var(--c-nurse-cap)', body: 'var(--c-nurse-body)', line: 'var(--c-nurse)', skin: 'var(--c-nurse-skin)' },
+  other: { cap: 'var(--c-colleague-cap)', body: 'var(--c-colleague-body)', line: 'var(--c-colleague)', skin: 'var(--c-colleague-skin)' },
+  guide: { cap: 'var(--c-senior-cap)', body: 'var(--c-senior-body)', line: 'var(--c-senior)', skin: 'var(--c-senior-skin)' },
   // (no caps: who doesn't work on the ward has hair, and is in white, as in the film)
-  parent: { cap: '#a9b8de', body: '#eef3fc', line: '#8292bd', skin: '#fbfcff', hair: true },
-  partner: { cap: '#6f7fae', body: '#e6ecf9', line: '#66749f', skin: '#fbfcff', hair: true, bun: true },
-  nobody: { cap: '#e9eef8', body: '#e9eef8', line: '#b9c5de', skin: '#fdfdff' },
+  parent: { cap: 'var(--c-senior-cap)', body: 'var(--c-wash-light)', line: '#8292bd', skin: 'var(--c-wash-white)', hair: true },
+  partner: { cap: '#6f7fae', body: 'var(--c-wash)', line: '#66749f', skin: 'var(--c-wash-white)', hair: true, bun: true },
+  nobody: { cap: '#e9eef8', body: '#e9eef8', line: 'var(--c-pen-soft)', skin: 'var(--c-wash-white)' },
 };
 /** The same people on film: their real colours (travelling/film/palette.js). */
 export const FILMED = Object.fromEntries(['doctor', 'nurse', 'other', 'guide'].map((as) => [as, { cap: real(as), body: real(as), line: edge(as), skin: real(`${as}Skin`) }]));
@@ -65,7 +65,7 @@ export function Person({ x = 0, y = 0, k = 1, as = 'doctor', look = 0, turned, f
   const t = (film && FILMED[as]) || TONES[as];
   return (
     <g transform={`translate(${x} ${y}) scale(${k})`}>
-      <ellipse cx="4" cy="0.6" rx="19" ry="3.4" fill="#2a3a72" opacity="0.1" />
+      <ellipse cx="4" cy="0.6" rx="19" ry="3.4" fill="var(--c-screen-light)" opacity="0.1" />
       <path d={TRUNK} fill={t.body} stroke={t.line} strokeWidth={LINE} />
       <path d="M16.6 -8 C16.8 -1.6 14.6 0.6 9.5 0.9 C4 1.5 -4 1.5 -9.5 0.9 C1 -1 11 -3.4 16.6 -8 Z" fill={t.line} opacity="0.28" />
       <Head y={-NECK} as={as} look={look} turned={turned} film={film} />

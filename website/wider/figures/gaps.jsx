@@ -9,29 +9,29 @@ import { Person, TONES } from './people';
 
 /** Per step, picture by picture: there, not there, or somebody in front of it. */
 const STRIPS = [['', '', '', ''], ['', '', 'on', 'on'], ['on', 'on', 'on', ''], ['on', 'behind', 'behind', 'on']];
-const LINE = '#8b9ac2'; const FLOOR = 186;
-const Hand = ({ x, y, as, r = 6.6 }) => <circle cx={x} cy={y} r={r} fill="#fbfcff" stroke={TONES[as].line} strokeWidth="1.8" />;
-const Shade = ({ x, w = 30 }) => <ellipse cx={x} cy={FLOOR + 1} rx={w} ry="4.6" fill="#2a3a72" opacity="0.1" />;
+const LINE = 'var(--c-pen)'; const FLOOR = 186;
+const Hand = ({ x, y, as, r = 6.6 }) => <circle cx={x} cy={y} r={r} fill="var(--c-wash-white)" stroke={TONES[as].line} strokeWidth="1.8" />;
+const Shade = ({ x, w = 30 }) => <ellipse cx={x} cy={FLOOR + 1} rx={w} ry="4.6" fill="var(--c-screen-light)" opacity="0.1" />;
 /** The camera on its stand, looking to the left: `on`, and then it sees something, or not. */
 const Camera = ({ x = 292, on }) => (
   <g>
-    {on ? <path d={`M${x - 16} 108 L96 96 V170 Z`} fill="#9fdde3" opacity="0.32" /> : null}<Shade x={x} w={24} />
+    {on ? <path d={`M${x - 16} 108 L96 96 V170 Z`} fill="var(--c-nurse-light)" opacity="0.32" /> : null}<Shade x={x} w={24} />
     <path d={`M${x} 122 L${x - 17} ${FLOOR} M${x} 122 L${x + 17} ${FLOOR} M${x} 122 V${FLOOR - 4}`} stroke={LINE} strokeWidth="4" strokeLinecap="round" />
-    <rect x={x - 18} y="92" width="38" height="28" rx="6" fill="#d5dff3" stroke={LINE} strokeWidth="1.8" /><rect x={x - 26} y="99" width="10" height="14" rx="3" fill={on ? '#5d698a' : '#fff'} stroke={LINE} strokeWidth="1.8" /><circle cx={x + 11} cy="100" r="3.2" fill={on ? '#1f9298' : '#fff'} stroke={on ? '#1f9298' : LINE} strokeWidth="1.4" />
+    <rect x={x - 18} y="92" width="38" height="28" rx="6" fill="var(--c-rule)" stroke={LINE} strokeWidth="1.8" /><rect x={x - 26} y="99" width="10" height="14" rx="3" fill={on ? 'var(--c-pen-dark)' : '#fff'} stroke={LINE} strokeWidth="1.8" /><circle cx={x + 11} cy="100" r="3.2" fill={on ? 'var(--c-nurse)' : '#fff'} stroke={on ? 'var(--c-nurse)' : LINE} strokeWidth="1.4" />
   </g>
 );
 /** The two who are busy, one on each side of the baby: the same in all four. (Close together and turned to each other they would be kissing.) */
 const Busy = () => (
   <g>
     <Shade x={86} w={72} /><Person x={38} y={FLOOR - 6} k={1.12} as="doctor" look={0.4} hands={[]} /><Person x={134} y={FLOOR - 6} k={1.12} as="nurse" look={-0.4} hands={[]} />
-    <path d="M24 164 V186 M148 164 V186" stroke={LINE} strokeWidth="4.6" strokeLinecap="round" /><rect x="8" y="155" width="156" height="10" rx="5" fill="#e4ebfb" stroke={LINE} strokeWidth="1.7" /><Child x={90} y={145} k={0.94} />
+    <path d="M24 164 V186 M148 164 V186" stroke={LINE} strokeWidth="4.6" strokeLinecap="round" /><rect x="8" y="155" width="156" height="10" rx="5" fill="var(--c-wash)" stroke={LINE} strokeWidth="1.7" /><Child x={90} y={145} k={0.94} />
     <Hand x={66} y={128} as="doctor" /><Hand x={110} y={134} as="nurse" />
   </g>
 );
 /** Why it isn't there: nobody has come to the camera; somebody comes running; somebody has switched it off already; somebody stands in front of it. */
 const WHY = [
   <><Busy /><Camera /></>,
-  <><Busy /><Camera /><Shade x={222} /><g className="nfg-a-up"><g transform="rotate(12 222 186)"><Person x={222} y={FLOOR - 2} k={1.16} as="other" look={0.85} hands={[[-26, -26]]} /></g><Hand x={260} y={122} as="other" /></g><path d="M178 124 h15 M172 138 h18" stroke="#b9c8e4" strokeWidth="3" strokeLinecap="round" /></>,
+  <><Busy /><Camera /><Shade x={222} /><g className="nfg-a-up"><g transform="rotate(12 222 186)"><Person x={222} y={FLOOR - 2} k={1.16} as="other" look={0.85} hands={[[-26, -26]]} /></g><Hand x={260} y={122} as="other" /></g><path d="M178 124 h15 M172 138 h18" stroke="var(--c-pen-soft)" strokeWidth="3" strokeLinecap="round" /></>,
   <><Busy /><Camera /><Shade x={240} /><Person x={240} y={FLOOR} k={1.16} as="other" look={0.8} hands={[[-22.4, -18.7]]} /><Hand x={288} y={88} as="other" /></>,
   <><Camera on /><Busy /><Shade x={214} /><Person x={212} y={FLOOR + 3} k={1.36} as="doctor" turned /></>,
 ];

@@ -3,6 +3,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import '../../index.css';
+import '../look.css';
 import '../travelling.css';
 import '../page.css';
 import '../column.css';

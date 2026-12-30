@@ -6,9 +6,9 @@ import React, { useId } from 'react';
 import { edge, real } from './filmed.js';
 import { Head } from './people';
 
-const LINE = '#1f9298';
+const LINE = 'var(--c-nurse)';
 /** What is on a screen has its real colours, as in the film (travelling/film/FOOTAGE.md); a child in a room, and what somebody only thinks of, is as pale as all the rest. */
-const PALE = { cloth: '#f6f8fc', skin: '#fbfdff', hat: '#8fdbe0', line: LINE, sleeve: '#8296f0', cuff: '#74cdd4', glove: '#97e0e5', sleeves: '#5f76e6', gloves: LINE };
+const PALE = { cloth: 'var(--c-senior-skin)', skin: 'var(--c-wash-white)', hat: '#8fdbe0', line: LINE, sleeve: 'var(--c-doctor-body)', cuff: 'var(--c-nurse-glove)', glove: 'var(--c-nurse-light)', sleeves: 'var(--c-doctor)', gloves: LINE };
 const FILM = { cloth: real('towel'), skin: real('baby'), hat: real('hat'), line: edge('hat', 0.6), sleeve: real('doctor'), cuff: edge('gloves', 0.86), glove: real('gloves'), sleeves: edge('doctor'), gloves: edge('gloves') };
 /**
  * On its back, its head to the left, its middle at (x, y) and lying on y + 11.2: 68 long beside somebody of 75. As in the film since 2026-12-28 (the owner: "I like the swaddled one"): a head as large
@@ -48,7 +48,7 @@ export function Recorded({ left = true, right = true, who = true, line = true, b
   const c = bare ? PALE : FILM;
   return (
     <g clipPath={bare ? undefined : `url(#${id})`}>
-      {bare ? null : <rect x="-75" y="-43" width="150" height="86" fill="#eef2fb" />}
+      {bare ? null : <rect x="-75" y="-43" width="150" height="86" fill="var(--c-wash-light)" />}
       <g className={bare ? undefined : 'nfg-film'}>
       {bare ? null : (
         <>
@@ -62,7 +62,7 @@ export function Recorded({ left = true, right = true, who = true, line = true, b
       <Child x={-1} y={9} k={0.58} c={c} />
       {left ? <Glove c={c} /> : null}
       {right ? <g transform="scale(-1 1)"><Glove c={c} /></g> : null}
-      {bare || !line ? null : <><path d="M-76 27 H76 V44 H-76 Z" fill="#fbfcff" stroke="#c9d5ec" strokeWidth="1" /><path d="M-68 36 q6.5 -9 13 0 t13 0 t13 0 t13 0 t13 0 t13 0 t13 0 t13 0" fill="none" stroke={LINE} strokeWidth="2.4" strokeLinecap="round" /></>}
+      {bare || !line ? null : <><path d="M-76 27 H76 V44 H-76 Z" fill="var(--c-wash-white)" stroke="#c9d5ec" strokeWidth="1" /><path d="M-68 36 q6.5 -9 13 0 t13 0 t13 0 t13 0 t13 0 t13 0 t13 0 t13 0" fill="none" stroke={LINE} strokeWidth="2.4" strokeLinecap="round" /></>}
       </g>
     </g>
   );

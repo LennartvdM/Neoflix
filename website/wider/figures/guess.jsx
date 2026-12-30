@@ -15,9 +15,9 @@ const Picture = ({ on, took }) => (
   <svg viewBox="0 0 230 176" aria-hidden="true">
     <Person x={64} y={166} k={1.6} as="nurse" look={on ? -0.75 : 0.6} hands={on ? undefined : [[-26, -22], [30, -34]]} />
     <g transform="translate(166 92)">
-      <path d="M0 -50 V-60 M-9 -61 H9" stroke="#8b9ac2" strokeWidth="5" strokeLinecap="round" /><circle r="48" fill="#fff" stroke="#8b9ac2" strokeWidth="2.4" />
-      {on ? <text y="13" textAnchor="middle">?</text> : took == null ? <path d={slice(LONG)} fill="#8fd3d8" /> : (
-        <>{took >= 60 ? <circle r={R} fill="#c6d0fb" /> : null}{took % 60 >= 0.5 ? <path d={slice(took % 60)} fill="#8fa1f4" /> : null}<path d={`M0 ${R - 9} V${R + 7}`} stroke="#1f9298" strokeWidth="4" strokeLinecap="round" /></>
+      <path d="M0 -50 V-60 M-9 -61 H9" stroke="var(--c-pen)" strokeWidth="5" strokeLinecap="round" /><circle r="48" fill="#fff" stroke="var(--c-pen)" strokeWidth="2.4" />
+      {on ? <text y="13" textAnchor="middle">?</text> : took == null ? <path d={slice(LONG)} fill="var(--c-nurse-cap)" /> : (
+        <>{took >= 60 ? <circle r={R} fill="var(--c-doctor-pale)" /> : null}{took % 60 >= 0.5 ? <path d={slice(took % 60)} fill="var(--c-doctor-cap)" /> : null}<path d={`M0 ${R - 9} V${R + 7}`} stroke="var(--c-nurse)" strokeWidth="4" strokeLinecap="round" /></>
       )}
     </g>
   </svg>

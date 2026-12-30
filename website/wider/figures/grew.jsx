@@ -13,7 +13,7 @@ const Research = () => (
   <>
     <Person x={46} y={132} k={1.12} as="guide" look={0.75} hands={[]} />
     <Stroke d="M20 118 V148 M136 118 V148" w={5} /><rect x="10" y="108" width="136" height="11" rx="5" fill="#fff" stroke={LINE} strokeWidth="1.8" />
-    <rect x="80" y="64" width="58" height="40" rx="5" fill="#5d698a" /><svg x="84" y="68" width="50" height="32" viewBox="-60 -36 118 74" preserveAspectRatio="xMidYMid slice"><Recorded who={false} line={false} /></svg><path d="M74 103 H144 L140 108 H78 Z" fill="#b9c8e4" stroke={LINE} strokeWidth="1.6" strokeLinejoin="round" />
+    <rect x="80" y="64" width="58" height="40" rx="5" fill="var(--c-pen-dark)" /><svg x="84" y="68" width="50" height="32" viewBox="-60 -36 118 74" preserveAspectRatio="xMidYMid slice"><Recorded who={false} line={false} /></svg><path d="M74 103 H144 L140 108 H78 Z" fill="var(--c-pen-soft)" stroke={LINE} strokeWidth="1.6" strokeLinejoin="round" />
   </>
 );
 const Weekly = () => (
@@ -32,7 +32,7 @@ const Whole = () => (
       <Stroke d="M108 66 V84 M146 66 V84" w={3} c={edge('steel')} /><rect x="98" y="60" width="58" height="7" rx="3.5" fill={real('sheet')} stroke={edge('sheet')} strokeWidth="1.2" /><Child x={127} y={53} k={0.56} film />
       <Person x={70} y={84} k={0.72} as="doctor" look={0.8} film /><Person x={188} y={84} k={0.72} as="nurse" look={-0.8} film />
     </g>
-    <rect x="44" y="5" width="168" height="84" rx="8" fill="none" stroke={LINE} strokeWidth="1.8" /><Stroke d="M34 36 q-6 11 0 22 M25 30 q-10 17 0 34 M222 36 q6 11 0 22 M231 30 q10 17 0 34" w={2.8} c="#5f76e6" />
+    <rect x="44" y="5" width="168" height="84" rx="8" fill="none" stroke={LINE} strokeWidth="1.8" /><Stroke d="M34 36 q-6 11 0 22 M25 30 q-10 17 0 34 M222 36 q6 11 0 22 M231 30 q10 17 0 34" w={2.8} c="var(--c-doctor)" />
     {[['nurse', 28], ['doctor', 78], ['nurse', 128], ['doctor', 178], ['nurse', 228]].map(([as, x]) => <Back key={x} x={x} y={114} k={0.78} as={as} />)}
   </>
 );
