@@ -33,6 +33,6 @@ const Later = () => (
 export const Budget = ({ part, line }) => (
   <table className="nfg-budget-of">
     <thead><tr><td />{[Begin, Later].map((It, n) => <th key={part.heads[n + 1]} scope="col"><It />{part.heads[n + 1]}</th>)}</tr></thead>
-    <tbody>{part.rows.map(([what, begin, later]) => <tr key={what}><th scope="row">{what}</th><td>{line(begin)}</td><td>{line(later)}</td></tr>)}</tbody>
+    <tbody>{part.rows.map(([what, begin, later]) => <tr key={what}><th scope="row">{what}</th><td data-head={part.heads[1]}>{line(begin)}</td><td data-head={part.heads[2]}>{line(later)}</td></tr>)}</tbody>
   </table>
 );

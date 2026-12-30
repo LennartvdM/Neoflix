@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 135 · At the ends of the board (2026-12-30)
+
+All pages tried with the largest letters, the shortest lines, the least air and the roundest corners the owner's board allows (`travelling-layout.mjs --look …`): 43 faults, 21 of them in or round a figure.
+
+- Five figures had columns that got too narrow for large letters, on a phone or in the owner's window: *What to put in a budget*, *And some that stayed*, *What a family will want to know*, *In the United States* and *When once
+  wasn't enough*. They fold sooner now, and where two columns become one each says which it was ("To begin with", "Later on"). *Kept.*
+- Two overlaps are left, both only with the test's doubled texts: a name of a stop against "you" (`does-it-work`) and against "Asked" (`the-staffs-say`).
+- With the board as it is, nothing looks different.
+
 ### 134 · Sheets with one line on them (2026-12-30)
 
 Every printed sheet measured for how far down it is filled. Four pages are a sheet shorter: *Outside neonatology*, *How long do you keep it?*, *For a head of department* and *Does it work?*; 154 together, from 158.
