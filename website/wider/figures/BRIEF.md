@@ -158,6 +158,7 @@ gets one or two walks, for what matters most on it.
 - **No letter in a drawing is smaller than 12 pixels**, on a phone neither (there a unit of a walk is 0.6 pixel). `BASE=<address> node scripts/figures-letters.mjs [page]` measures them at every stop, and finds the ones
   that run out of the drawing or into each other; `WIDTH=836` for the owner's window.
 - **A rule for one figure can reach another.** Keep the sheet of the round before; `node scripts/figures-changed.mjs <before.html> <after.html> <folder>` says what looks different now, and lays both pictures in the folder.
+- **A chart says by itself what it counts, and which way is good.** Give it, with only its heading, to somebody who hasn't read the text, and ask what the numbers are numbers of. A filled mark is read as "has it".
 - **Two without a face who stand close and turn to each other are kissing** (the owner, of the film). So room between their heads for more than half a head, or both look ahead, or down at what lies between them.
   `node scripts/figures-sheet.mjs <file>`, and then `node scripts/figures-pairs.mjs <file>` finds them, also in every stop of a walk; it takes a page's address as well.
 - **Colour never says it alone.** What counts is filled against open, or dark against light, and has its number beside it. A doctor is darker than a nurse, so that holds for whoever can't tell indigo from teal;

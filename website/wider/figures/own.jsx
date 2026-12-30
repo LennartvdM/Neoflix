@@ -112,7 +112,7 @@ export const Rehearsed = () => (
  * counts them: two, four (one of them with a reservation: dotted) and one; the two by the label see no clear owner. The other two of the eleven only say that it shouldn't be in the medical record, and not whose it is: they aren't here.
  */
 const Says = ({ x, y, c = LINE, unsure }) => <g transform={`translate(${x} ${y})`}><rect x="-9" y="-12" width="18" height="24" rx="2.6" fill="#fff" stroke={c} strokeWidth="1.8" strokeDasharray={unsure ? '3.4 2.8' : undefined} /><path d="M-4.6 -5.4 h9.2 M-4.6 0 h9.2 M-4.6 5.4 h5" stroke={c} strokeWidth="2" strokeLinecap="round" opacity="0.5" /></g>;
-export const Whose = () => (
+export const Whose = () => (<>
   <Scene>
     {[19, 41].map((x) => <Says key={x} x={x} y={97} c="var(--c-senior)" />)}{[120, 143, 166, 189].map((x, n) => <Says key={x} x={x} y={43} c={BLUE} unsure={n === 3} />)}<Says x={190} y={97} c={TONES.doctor.line} />{[82, 138].map((x) => <Says key={x} x={x} y={97} unsure />)}
     <g transform="translate(-40 -12)"><path d="M84 84 V32 H136 V84 Z" fill="#fff" stroke={LINE} strokeWidth="1.9" strokeLinejoin="round" /><path d="M100 32 V18 H120 V32" fill="var(--c-doctor-pale)" stroke={LINE} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M110 21 v8 M106 25 h8" w={2.4} c={BLUE} />{[44, 60].flatMap((y) => [92, 105.5, 119].map((x) => <rect key={`${x}${y}`} x={x} y={y} width="9" height="9" rx="1.8" fill="var(--c-wash-deep)" />))}</g>
@@ -122,4 +122,8 @@ export const Whose = () => (
     <rect x="77" y="116" width="66" height="45" rx="6" fill="#fff" stroke={LINE} strokeWidth="1.9" /><Child x={112} y={141} k={0.68} />
     <g className="nfg-a-up"><path d="M110 119 q-4 -4 0 -8" fill="none" stroke={BLUE} strokeWidth="1.8" strokeLinecap="round" /><g transform="translate(110 97)"><path d="M-11 9 L-6 14 H6 L11 9 V-13 H-11 Z" fill="#fff" stroke={BLUE} strokeWidth="1.8" strokeLinejoin="round" /><circle cy="10" r="1.6" fill={BLUE} /><path d="M-3.2 -5.4 q0.4 -3.4 3.6 -3.4 q3.2 0 3.2 2.8 q0 1.8 -3.2 3.2" fill="none" stroke="var(--c-brand)" strokeWidth="2" strokeLinecap="round" /><circle cx="0.4" cy="2.6" r="1.3" fill="var(--c-brand)" /></g></g>
   </Scene>
-);
+  <div className="nfg-counted" aria-hidden="true">
+    <p><b>Nine publications</b>, by whose they say it is</p>
+    <ul><li><span><b>2</b> the patient’s</span></li><li><span><b>4</b> perhaps the hospital’s</span></li><li><span><b>1</b> perhaps the surgeon’s</span></li><li><span><b>2</b> no clear owner</span></li></ul>
+  </div>
+</>);
