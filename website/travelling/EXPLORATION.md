@@ -889,6 +889,12 @@ The last two of that reading (453). **By the calendar** "pan lids, or bedpans": 
 Left as it is: whoever plans wipes a colleague's shift "high-handed"; that is the joke of `plan` (the owner, 2026-12-28), and they do object.
 **Learned:** what stands empty is looked at as a thing. Whatever people sit on, hold or stand behind has to be seen once without them.
 
+### 458. Three plates, of the site itself (2026-12-30)
+
+The owner: "the initial story boards didn't match the site at all. Give the story in 3 plates". The storyboard has bare film with the words beside it; on the site the words stand in the picture, and that is half of what the page is.
+`scripts/travelling-plates.mjs <folder>` photographs the built page: every place when both voices are there, three moments of the same visit under it, one question with its four answers, and the page the story ends on. **Kept.**
+**Learned:** whoever has to judge the site gets photographs of the site. The film on its own is a drawing of it.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
