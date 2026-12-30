@@ -243,6 +243,12 @@ export const BESIDE = [
   ['about-neoflix', 'Does this site keep track of visitors?', [['who-sees-it', 'kept-for', 'How long, where, and for whom']]],
   ['about-neoflix', 'Where can we send questions or suggestions?', [['your-own-ward', 'like-ours', 'If you write to one of them']]],
 ];
+/**
+ * Beside these sections the film comes to a standstill: [page, section]. A corridor somebody strolls through, past people in bow ties, doesn't belong beside a text about a child that died.
+ * It goes on with the next section, or as soon as one points at it.
+ */
+const SILENT = [['a-mistake', 'If it ended badly']];
+export const silentBy = (page, part) => SILENT.some(([slug, name]) => slug === page && name === part);
 export const threadOf = (id) => THREADS.find((thread) => thread.id === id);
 /** The threads through one section: [{ thread, n }], `n` which of its stops that is. */
 export const through = (page, part) => THREADS.map((thread) => ({ thread, n: thread.stops.findIndex((stop) => stop.page === page && (!part || stop.part === part)) })).filter(({ n }) => n >= 0);

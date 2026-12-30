@@ -40,7 +40,7 @@ import Leads from './Leads.jsx';
 import Column from './Column.jsx';
 import './column.css';
 import { Crosses, Stop, Strand, Threads } from './Thread.jsx';
-import { ABOUT, threadOf, through } from './threads.js';
+import { ABOUT, silentBy, threadOf, through } from './threads.js';
 import { WHEEL, gait, stepper } from './gesture.js';
 import './layout.css';
 import { assembles, clears, lifted, topOf } from './into.js';
@@ -1119,6 +1119,8 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const strand = along && threadOf(along.id);
   const about = threadOf(ABOUT[slug]);
   const part = reads.slug === slug ? reads.part : null;
+  const silent = !shuts && silentBy(slug, part);
+  useEffect(() => { does.onSilent(silent); return () => does.onSilent(false); }, [silent]);
   const here = strand ? [strand.stops.findIndex((stop) => stop.page === slug && stop.part === part), strand.stops[along.n]?.page === slug ? along.n : -1, strand.stops.findIndex((stop) => stop.page === slug)].find((n) => n >= 0) ?? null : null;
   const goes = (thread, n) => goesAlong(thread, n, here == null || strand !== thread ? (ORDER.indexOf(thread.stops[n].page) > ORDER.indexOf(slug) ? 1 : -1) : Math.sign(n - here));
   const wides = useRef({});

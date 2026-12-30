@@ -837,6 +837,15 @@ places in a row somebody stops the film because of exactly that.
 **Kept.** The storyboard that was sent still has the sign in the middle.
 **Checked besides:** `travelling-layout.mjs`, the last one still to run since the story became a conversation (448): 621 looks, nothing over, out of, cut off or squeezed.
 
+### 452. Silence, beside a text about a child that died (2026-12-30)
+
+The illustration session found (their round 147) that in "How it was for parents in Leiden" the recording lost its colours right after "Four of these children had died": the child in it turned white. Mended there, and
+merged; their advice was to look at the film in the same way. **Looked at:** every text that speaks of a death, with what stands beside it. Beside the parents the film is calm: two parents with their child in their arms, watching. Beside
+"If it ended badly" (a mistake) it wasn't: "Sometimes nobody made a mistake, and the child died", and next to it somebody strolled on through the corridor, past granny and the people in bow ties.
+**Made:** beside such a section the film comes to a standstill, in a second and a half (`SILENT` in `threads.js`, one line per section; `Film.jsx`, `hush`). Pointed at it goes on, and with the next section too.
+**Measured:** the same picture four times in a row there; before it, after it, under the pointer and back in the film it moves. **Kept.**
+**Learned:** what is right beside most of a page can be wrong beside one paragraph of it. The film goes by the page, the text by the paragraph.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

@@ -60,6 +60,7 @@ const MOST = 2; // device pixels per pixel, at most
 /** A phone has three of them per pixel, and little to draw them with. */
 const isLight = () => !!window.matchMedia?.('(pointer: coarse)').matches;
 const QUIET = { light: 20, else: 30 }; // pictures a second, then
+const HUSH = 1.6; // (s) so long it takes to come to a standstill
 const LIES = 1000; // (ms) the page has come to rest by then (into.js), and the picture has glided to its place beside it
 /** `?perf`: what it costs, on the page (perf.js). Asked once: the address goes along with where you are. */
 const looksIn = typeof window !== 'undefined' && (/[?&]perf\b/.test(window.location.search) || !!window.__PERF);
@@ -386,7 +387,9 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       // Time runs on by what was really there to see: not while the tab was away.
       const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
-      timeRef.current += step * flightRef.current.pace;
+      // (Beside some sections it stands still, threads.js. It comes to that, and gets going again, by itself: only once everybody is there, and not while somebody points at it.)
+      hush += Math.sign((flightRef.current.silent && quiet ? 0 : 1) - hush) * Math.min(step / HUSH, Math.abs((flightRef.current.silent && quiet ? 0 : 1) - hush));
+      timeRef.current += step * flightRef.current.pace * hush;
       stageRef.current.clips(!bare, step);
       // A machine that cannot keep up gives something up (pace.js).
       // Before it is drawn: another size empties the canvas.
@@ -422,6 +425,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       perf.frame(between, ours, { place: playedRef.current, moves: !stageRef.current.arrived(timeRef.current), is: givesRef.current });
     };
     let lasted = 0;
+    let hush = 1; // how fast it goes beside such a section
     raf = requestAnimationFrame(tick);
     return () => {
       live = false;
