@@ -374,11 +374,12 @@ async function walk() {
     if (before.split(' | ').length !== 4) found.push(`walk: three steps left another pile: ${before}`);
     await deepest(page);
     await page.waitForTimeout(1000);
+    // (What it rests on is a part of the page under it: that opens over the film, and leads back to it.)
     await page.locator('.trv-words__under a[href^="/"]').first().click();
-    await page.locator('.walk-card__back').click();
+    await page.locator('.trv-pg__band > .trv-pg__film').click({ timeout: 30000 });
+    await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 15000 });
     await page.waitForTimeout(1500);
-    if ((await state()) !== before) found.push(`walk: back from a source is not where it left: ${await state()}`);
-    if (await page.locator('.walk-card').count()) found.push('walk: the card is still there after coming back');
+    if ((await state()) !== before) found.push(`walk: back from the page is not where it left: ${await state()}, and it was ${before}`);
   } catch (e) {
     found.push(`walk: ${e.message.split('\n')[0]}`);
   }
