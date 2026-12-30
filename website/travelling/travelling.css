@@ -1081,7 +1081,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .trv-words__h { margin-top: 7px !important; }
 .lying .trv-words__h,
 .lying .trv-words__turn { font-size: min(var(--size, 50px), 46px); }
-.lying .trv-words.story :is(.trv-words__h, .trv-words__turn):not(.beat) { font-size: min(var(--size, 50px), 38px); } /* (what is said and what is asked, one under the other, in hardly any height) */
+.lying .trv-words.story :is(.trv-words__h, .trv-words__turn):not(.beat) { font-size: min(var(--size, 50px), 38px); }
+.lying .trv-words.story:has(.trv-words__parts) :is(.trv-words__h, .trv-words__turn):not(.beat) { font-size: 33px; } /* (what is said and what is asked, one under the other, in hardly any height) */
 .lying .trv-words:not(.story) .trv-words__h { font-size: 38px; }
 .lying .trv-words__ask { font-size: 22px; margin-top: 5px !important; }
 .lying .trv-words__b,

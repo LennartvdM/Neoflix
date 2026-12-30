@@ -216,7 +216,7 @@ export const STORY = [
     mark: "All",
     h: "Yes. Film anything you want to pass on.",
     turn: "That’s a lot for one person.",
-    alone: "Film anything you want to pass on.",
+    alone: "It works outside surgery too.",
     parts: ["At the bedside.", "Learning to walk again.", "Everyday care."],
     on: "Pass it on",
   },
