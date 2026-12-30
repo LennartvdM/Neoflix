@@ -7,7 +7,7 @@ import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
 import { real } from './film/palette.js';
 import { firstGoes } from './first.js';
-import { PHONE, paced } from './phone.js';
+import { PHONE, asks, paced } from './phone.js';
 import { ROUTE_META } from '../shared/routeMeta.js';
 
 /**
@@ -51,7 +51,7 @@ export const beatsAt = (name) => saidAt(name).beats?.length ?? 1;
 
 /** The nine rooms of the fork: each question as one asks it, and one for whoever wants to begin. (By its name only where a question would lie over the faces: a phone on its side.) */
 const PATHS = [...QUESTIONS.map(({ short, question }) => ({ name: short, ask: question })), { name: 'How to start', ask: 'How do we start?' }];
-const COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+const COUNT = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 
 const sizeOf = (said) => (said.story ? (said.h.length > 50 ? 40 : 50) : said.h.length <= 12 ? 84 : said.h.length <= 20 ? 60 : 48);
 const place = ({ x, y, w, hold }, card = null) => {
@@ -215,8 +215,8 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
   }, [name, !!opens]);
   const on = (n) => (cue >= n ? ' on' : '');
   const heard = said.forks && asked ? asked.filter(Boolean).length : 0;
-  const invites = !said.forks ? said.turn : heard === 0 ? said.turn : heard < QUESTIONS.length ? `${COUNT[QUESTIONS.length - heard]} to go.` : 'That was all of them. Now you.';
-  const turn = invites ? <p key={said.forks ? invites : undefined} className={`trv-words__turn${on(2)}`}>{invites}</p> : null;
+  const invites = !said.forks ? said.turn : heard === 0 ? said.turn : heard < QUESTIONS.length ? heard === QUESTIONS.length - 1 ? 'And the last one?' : `And the other ${COUNT[QUESTIONS.length - heard]}?` : 'And how to start?';
+  const turn = invites ? <p key={said.forks ? invites : undefined} className={`trv-words__turn${on(2)}`} style={said.parts && !said.forks ? { '--d': `${0.6 + said.parts.length * 0.35}s` } : undefined}>{invites}</p> : null; // (what is asked is asked after all of what was said)
   const deep = cue >= 2 && depth >= SEAMS_OPEN_AT;
   const aside = said.aside && replied === name && !gone ? said.aside : null;
   const foot = (
@@ -238,15 +238,15 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         {said.tag ? <span className={`trv-words__tag${on(1)}`}>{said.tag}</span> : null}
         {said.ask ? <p className={`trv-words__ask${on(1)}`}>{said.ask}</p> : null}
         {said.beats
-          ? said.beats.map((text, n) => <p key={text} className={`trv-words__h beat${n === beat ? on(1) : ''}`} aria-hidden={n !== beat} role={n === beat && !gone ? 'heading' : undefined} aria-level={n === beat && !gone ? 1 : undefined}>{text}</p>)
+          ? said.beats.map((text, n) => <p key={text} className={`trv-words__h beat${asks(text) ? ' asks' : ''}${n === beat ? on(1) : ''}`} aria-hidden={n !== beat} role={n === beat && !gone ? 'heading' : undefined} aria-level={n === beat && !gone ? 1 : undefined}>{text}</p>)
           : <p className={`trv-words__h${on(1)}`} role={gone ? undefined : 'heading'} aria-level={gone ? undefined : 1}>{whole(said.h)}</p>}
         {said.beats && said.more && beat === said.beats.length - 1 && cue >= 1 && onRead ? <button type="button" className="trv-words__read" onClick={() => onRead(readOf(said.more))}>Read more</button> : null}
-        {at.turn ? null : turn}
         {said.parts && !labels ? (
           <ul className={`trv-words__parts${on(2)}`}>
             {said.parts.map((part, n) => <li key={part} ref={(el) => (partRef.current[n] = el)} style={{ '--d': `${0.25 + n * 0.35}s` }}>{part}</li>)}
           </ul>
         ) : null}
+        {at.turn ? null : turn}
         {said.b ? <p className={`trv-words__b${on(2)}`}>{said.b}</p> : null}
         {at.foot ? null : foot}
       </div>

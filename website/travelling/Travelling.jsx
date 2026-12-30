@@ -9,7 +9,7 @@ import WordsIn, { beatsAt, saidAt } from './Words.jsx';
 import Leads from './Leads.jsx';
 import { arrange, besidePage } from './captions.js';
 import { BACK } from './into.js';
-import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, answerOf } from './places.js';
+import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
 import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
@@ -1866,7 +1866,7 @@ function Story({ look }) {
     band: beside?.band ?? 0,
     side: beside?.side ?? 0,
     foot: beside?.foot ?? 0,
-    said: onStory ? { tag: STORY[s].tag, h: STORY[s].h } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h },
+    said: onStory ? { tag: STORY[s].tag, h: aloneOf(s) } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h },
     is: { s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null },
     does: { onCalm: (k) => { flightRef.current.calm = k; }, onCovers: (is) => { flightRef.current.covered = is; }, onPlace: toMark, onUnit: moveTo, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow },
     leads: filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null,

@@ -44,7 +44,7 @@ const STORY = {
   // The answer to the wish waits until what was said has come over, blurred.
   beside: { film: [0.635, 0.52, 0.76], words: [0.05, 0.345, 0.25, 'middle'], at: [-0.6, 3.2] },
   // What is asked is asked with the thing held out.
-  offer: { film: [0.635, 0.52, 0.76], words: [0.05, 0.4, 0.25, 'middle'], at: [-3, 0.3] },
+  offer: { film: [0.635, 0.52, 0.76], words: [0.05, 0.4, 0.25, 'middle'], at: [-3, 1.1] },
   // In the corridors the floor is the one quiet thing.
   rounds: { film: [0.5, 0.5, 0.93], words: [0.05, 0.835, 0.36, 'bottom'], at: [0.6, 1.6] }, // (first it turns off a wall full of doors; and "Read more" stands under them)
   // Said while you see it being done; and then it is up there, out of the head.
@@ -60,7 +60,7 @@ const STORY = {
   units: { film: [0.645, 0.5, 0.78], words: [0.045, 0.42, 0.25, 'middle'], at: [-1.2, 2], on: [1.1, -3.3, -1.25, 3.1].map((x) => [x, 0, 2.5]), names: true },
   fork: { film: [0.645, 0.5, 0.735], words: [0.045, 0.42, 0.245, 'middle'], at: [-1.2, 1.2], opens: nine(false) },
   // The questions they will meet are laid along the foot (world.js, laidOut).
-  yours: { film: [0.645, 0.4, 0.66], words: [0.045, 0.4, 0.26, 'middle'], at: [-0.6, 1.4] },
+  yours: { film: [0.645, 0.4, 0.66], words: [0.045, 0.43, 0.26, 'middle'], at: [-0.6, 1.4] },
 };
 // To the left whoever brought the recording goes off (film/brings.js); the words come where they went.
 const after = (s) => ({ at: [s, s + 1.1] });
