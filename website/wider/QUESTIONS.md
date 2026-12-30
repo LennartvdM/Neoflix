@@ -1,6 +1,6 @@
 # Questions for Veerle
 
-Thirteen things the new pages can't find out from the papers, the toolbox or the film. Written so that it can be sent as it is. Nothing has been sent.
+Fifteen things the new pages can't find out from the papers, the toolbox or the film. Written so that it can be sent as it is. Nothing has been sent.
 
 ---
 
@@ -25,13 +25,15 @@ The new pages behind the Neoflix story are written, from your papers, the toolbo
 10. After the joint session on intubation, who took over whose face masks? Section 3.3 of the paper says Leiden did, and Table 1 says Vienna did.
 
 13. Each of the four units has a page of its own on the new site now, with the address it gave for the old one: neoflix@lumc.nl and r.witlox@lumc.nl, michael.b.wagner@meduniwien.ac.at, herrickh@chop.edu and doug.blank@monash.edu. Do these still hold, and is it all right with them that they stand there?
+14. The story says about the four units: “Four units already have this up and running. They’ve figured out the awkward parts, so you don’t have to.” Their own pages leave some questions open, Vienna’s and Philadelphia’s mostly. Would all four be happy with that sentence?
 
 **About the text**
 
 11. "This comes out of the PhD research of Dr. Veerle Heesters at the neonatal department of Leiden University Medical Center, under the guidance of Professor Arjan te Pas and Dr. Ruben Witlox. The KNAW Van Walree Fund supported the website." Is that right, and complete?
 12. We wrote a new, plainer introduction to each of your six papers, which also says what the study can't tell. Would you like to look at them? They would only replace the current ones if you want that.
+15. In the story a lawyer reads out some absurd small print about GoPro, and is led away at the words “With regard to the name Neofl”. Is that all right with you all in Leiden?
 
 ---
 
 What changes with each answer: 1 "Being recorded yourself" and "Is your team all right with it?", and the story; 2 "How long do you keep it?"; 3 "What does a session look like?"; 4 and 5 "What does it take?" and "What if a mistake is on it?"; 6 nothing visible; 7 "Is the family all right with it?", and the
-story; 8 whether the toolbox's page about it goes; 9 nothing until then, they aren't used; 10 "Can two units watch together?"; 11 the foot of the contents page; 12 `/publications`; 13 the four units’ sheets on "How the four compare".
+story; 8 whether the toolbox's page about it goes; 9 nothing until then, they aren't used; 10 "Can two units watch together?"; 11 the foot of the contents page; 12 `/publications`; 13 the four units’ sheets on "How the four compare"; 14 and 15 the story.

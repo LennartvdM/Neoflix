@@ -6,7 +6,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
-- **Thirteen questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
+- **Fifteen questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
@@ -31,6 +31,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 149 · The owner's sixteen slides
+
+The story has the owner's own lines now (`travelling/SIXTEEN-SLIDES.md`). Held against the pages: the sixteen chapters it names all exist by those names, and nothing here leaned on an old line. From its list "To check before it goes live": the filmed session was question 3 for Veerle already; the sentence about
+the four units and the lawyer's last line are 14 and 15 now.
 
 ### 148 · Does it get in the way?
 
