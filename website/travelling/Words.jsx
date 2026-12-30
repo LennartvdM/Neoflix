@@ -77,7 +77,7 @@ function Further({ parts, onLeave, onRead, door }) {
 }
 
 /** A moment of a real session: its picture small, whoever says it in the middle, and the line. */
-const STILL = { w: 128, h: 86, near: 0.4 };
+const STILL = { w: 128, h: 86, near: 0.62 };
 function Moment({ film }) {
   const w = film.wide * STILL.near;
   const h = (w * 406) / 720;
