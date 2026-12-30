@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 157 · "Side by side" is that on a phone too (2026-12-30)
+
+The lesson of 156 held against everything that is tall on a phone, sixteen figures measured. Most are steps, or things by themselves, and belong under each other. Two compare.
+
+- *Side by side* (like-ours): four units under each other, seven times. Whoever read about Melbourne had Leiden no longer in view. **Now two by two**: all four at once, and a third shorter (4,240 to 2,832 px). The bar for 28 or 45 days lies beside the one for seven years. *Kept.*
+- *What you get from each* (we-debrief): tried the same, talking it over beside the recording. **Not kept**: it has longer sentences and a name that takes two lines, so it got higher and the dots no longer stood level.
+- **Learned:** beside each other is for a few words. With whole sentences a column of 130 px costs more than it gives.
+
 ### 156 · Side by side on a phone too (2026-12-30)
 
 Four whole pages looked at on a phone, as somebody scrolls through them. *Seven differences* (two-units) was the longest stretch: Leiden's way in a box, a drawing, an arrow down or up, Vienna's way in a box, seven times.
