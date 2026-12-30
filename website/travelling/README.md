@@ -180,30 +180,27 @@ The story is fourteen stations on one track that leads to the fork, and one that
 outline of 2026-12-22, not the researcher's; `WAY_IN` in `world.js` lays them
 out on the side of the network with the most room):
 
-**It is a conversation** (the owner, 2026-12-30: "Dark text makes claims, lighter blue texts asks clarifying questions that the dark text
-then clarifies in the next slide"; then: "The second voice shouldn't just ask questions, it should have its own conclusions"). Dark is a
-colleague who has done it, to "you". Blue thinks along: it draws a conclusion, doubts, or asks when there is something to ask, in nobody's
-name ("I don't think the second voice should be first person"). The next dark line goes into that, so a line is never changed without a look
-at its neighbours. The build holds two things: no "I" or "we" in blue, and the same words on the phone.
-(The scenes' own heads in `film/scenes/` quote the lines they were first drawn for.)
+**The lines are the owner's own** (2026-12-30, `SIXTEEN-SLIDES.md`, which "replaces all earlier versions"): "Dark says it, blue finishes the thought." Each
+place works by itself, there is no sound, nobody is persuaded, and the comedy is in the pictures. They are in `places.js`, once; the phone takes them from
+there. Don't change a word of them. (The scenes' own heads in `film/scenes/` quote the lines they were first drawn for.)
 All of it with the beats in between, as a storyboard: `node scripts/travelling-storyboard.mjs <folder>` (the beats are named in `film/storyboard.js`).
 
-1. The best of what you know happens in your head. *So nobody else ever sees it.*
-2. You can explain it. But in words it gets blurry. *Then it has to be shown.*
-3. One of them has an idea. *A camera, then.*
-4. It sees what you see. *But not the thinking behind it.*
-5. You say that part out loud. *It takes some nerve to show that.*
-6. You see it first. *What is there to look for?*
-7. Write down what went well, and what didn’t. *Not all of that is for everyone.*
-8. That’s up to you. Start with one colleague. *If they can’t follow it, others can’t either.*
-9. Once they follow it, show the whole team. *They’re never all free at once.*
-10. It may take a while. Then you watch it together. *They see things you’ve stopped noticing.*
-11. Pack up what you learned, so others can use it too. *Does it work outside surgery?*
-12. Yes. Film anything you want to pass on. *That’s a lot for one person.*
-13. At first. Then you show others how. *Easier said than done.*
-14. Four units do it already, each in its own way. *Then they’ll know what to watch out for.*
-15. Ask them. Here are eight questions. *Which one first?*
-16. Start small. Then it’s in more heads than yours. *And the very first step?*
+1. Procedures rarely leave space for lectures. *Everyone is locked in.*
+2. Everything leans on the lead’s perspective. *But that’s quite hard to share in hindsight.*
+3. So GoPro (not affiliated) to your forehead. *And off you go!*
+4. It goes wherever you go. *And it sees what you see.*
+5. Now everyone can see what you saw. *Your hands, your words, your way with a patient.*
+6. Have a look at it yourself first. *Take your time, nobody else has seen it yet.*
+7. Jot down what stands out. *Start with what went well.*
+8. Then grab a colleague. *See if they can follow what you did.*
+9. Now find a time that suits everyone. *That may take a few tries.*
+10. Everyone’s round the table. *Finally, some space to talk.*
+11. Found something useful? Wrap it up and share it. *Someone else might be looking for it.*
+12. It doesn’t have to be a procedure. *A chat at the bedside counts too.*
+13. Someone else wants a go? *Show them how you did it.*
+14. Four units already have this up and running. *They’ve figured out the awkward parts, so you don’t have to.*
+15. Consent, storage, planning, it’s all in here. *Just pick whatever you’re curious about.*
+16. Already got a star team? Great, carry on. *Otherwise, help yourself.*
 
 Meeting protocol is left out (the owner: the researcher's film "focussed a
 bit too much on the meeting protocols than is appropriate for an intro").

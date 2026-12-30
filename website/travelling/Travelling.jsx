@@ -12,7 +12,7 @@ import { BACK } from './into.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, WHAT, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
-import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
+import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partAt, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
 import { firstGoes } from './first.js';
 import {
   LYING,
@@ -1433,7 +1433,7 @@ function Story({ look }) {
   // journey"). The film stays, as a band above; the page is an ordinary one, under it. It has its own address (/questions/<slug>; site.js), and one
   // Back shuts it; walking from page to page adds no stops, and the film walks to where each page is at home.
   const [reading, setReading] = useState(() => readAt(window.location));
-  const [anchor, setAnchor] = useState(null);
+  const [anchor, setAnchor] = useState(() => (readAt(window.location) ? partAt(window.location) : null));
   const [way, setWay] = useState(0); // which way one walked to it: on (1), back (-1), or neither
   const readRef = useRef(reading);
   readRef.current = reading;
@@ -1551,7 +1551,8 @@ function Story({ look }) {
       const slug = readAt(window.location);
       walkedRef.current = 0;
       setReading(slug);
-      setAnchor({ back: true }); // (where one was reading on it: Page.jsx, `kept`)
+      // (Where one was reading on it: Page.jsx, `kept`. An address somebody types, or changes, has no state of ours: then the part it says.)
+      setAnchor((!window.history.state && partAt(window.location)) || { back: true });
       setWay(0);
       if (slug && slug !== CONTENTS_PAGE) moveTo(homeOf(slug));
     };

@@ -6,7 +6,7 @@
  */
 import React, { useLayoutEffect, useRef } from 'react';
 import { PLACES } from '../wider/content/places.js';
-import { ORDER, pageAddress } from './site.js';
+import { ORDER, partAddress } from './site.js';
 import { elsewhere } from './near.js';
 import { THREADS } from './threads.js';
 import Picture from './Picture.jsx';
@@ -18,7 +18,7 @@ export function Stop({ stop, onGo, children, ...rest }) {
     event.preventDefault();
     onGo();
   };
-  return <a href={pageAddress(stop.page)} data-peek={`/questions/${stop.page}#${stop.part}`} onClick={onClick} {...rest}>{children}</a>;
+  return <a href={partAddress(stop.page, stop.part)} data-peek={`/questions/${stop.page}#${stop.part}`} onClick={onClick} {...rest}>{children}</a>;
 }
 
 /** Under a section: where else it is about this, chosen as in the column (`elsewhere`), fewer of them. `but`: the thread that lies over it already. */

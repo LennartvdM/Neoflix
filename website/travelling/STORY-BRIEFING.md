@@ -76,38 +76,34 @@ There are no villains, nobody is shown up, and the humour is in the pictures: so
 
 ## 6. The two voices
 
-Since today the words are a conversation.
+Since 30 December 2026 the lines are the owner's own (`SIXTEEN-SLIDES.md`, which replaces all earlier versions).
 
-- **Dark** makes the claims. It has done this before, is calm, and says “you”.
-- **Blue** thinks along, a second or two later. It draws its own conclusions, has doubts, and asks only when there is something to ask. It never says “I”.
-- The next dark line goes into what blue has just said, so the lines carry the visitor from one place to the next.
-
-How it got there: until last night there was one voice in two steps. Then blue asked the visitor’s questions in the first person (“Couldn’t I just explain it?”), which felt wrong. Then it only asked questions, and was there just to hand dark the next line. Now it has thoughts of its own, and says what the visitor may be thinking anyway: “They’re never all free at once.”
-
-**“We” is not free to use.** On this site “we” is what the four units say in their answers, paraphrased from their own pages and papers, and it says so there. A story told as “we” would put words in the mouth of the Leiden team.
+- **Dark** says it. **Blue** finishes the thought.
+- They are light and cheerful, but no jokes: the comedy is in the pictures.
+- Every slide works alone. People stop halfway, go back, or land on slide 9 from a link.
+- Nobody is persuaded, praised or reassured. “The lead” is whoever does the procedure.
+- There is no sound, and nothing may depend on it.
 
 ## 7. The sixteen places
 
-### 1. In your head
+### 1. In the room
 
 - **What it’s there to do:** Make a visitor who is good at their work notice, without blame, that the best of it can’t be seen by the people beside them. Everything after this depends on it: somebody who doesn’t feel this has no reason to want a camera.
 - **What you see when the words come:** The doctor at work. All of it is there in a thought over their head, and nowhere else.
 - **Then:** The pale one wants to see it too, and tries over the doctor’s shoulder. No. Then under the elbow. No. The pale one looks at us. The monitor shows the airway, not what the hands do. The doctor holds out a hand for an instrument, without saying which.
 - **If you stay:** The pale one keeps trying, and steps in front of the camera until a colleague walks them back.
-- **Words now (dark / blue):** “The best of what you know happens in your head.” / “So nobody else ever sees it.”
+- **Words now (dark / blue; a phone has the same two):** “Procedures rarely leave space for lectures.” / “Everyone is locked in.”
 - **Words last night:** “The best of what you know happens in your head.” / “Nobody else can see it.”
-- **On a phone, one swipe at a time:** You’ve done this many times before. → By now you hardly think about how you do it. → And the best of it stays in your head. → So nobody else ever sees it.
 - **Page under it:** We already debrief
 
-### 2. Beside you
+### 2. Afterwards
 
 - **What it’s there to do:** Take away the obvious answer, “then I’ll just explain it”. They do try. It is not unwillingness: words are the wrong means.
 - **On the way:** Time-out. The mask comes off. The doctor walks on; the crew hurries after. Heads together.
 - **What you see when the words come:** The doctor takes a step back, and wants to tell the other three.
 - **Then:** The doctor says it, and a small copy of the thought comes out. It’s thrown to the others, and blurs on its way. So this is what the three of them have: something blurry. The doctor jumps to take down the sharp one. It stays out of reach.
-- **Words now (dark / blue):** “You can explain it. But in words it gets blurry.” / “Then it has to be shown.”
+- **Words now (dark / blue; a phone has the same two):** “Everything leans on the lead’s perspective.” / “But that’s quite hard to share in hindsight.”
 - **Words last night:** “If only you could just hand it over.” / “Put into words, it blurs.”
-- **On a phone, one swipe at a time:** You can explain it. → But once you put it into words, it gets blurry. → Then it has to be shown.
 - **Page under it:** We already debrief
 
 ### 3. An idea
@@ -117,9 +113,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** The camera is held out to the doctor. “Me?” The other two nod.
 - **Then:** The doctor takes it, and turns it the right way round. On it goes. Behind them, a real doctor does the same. The thought over the doctor’s head goes into the camera. The doctor looks round with it. Everyone it points at tidies their cap.
 - **If you stay:** Nobody quite knows what to say about how it looks.
-- **Words now (dark / blue):** “One of them has an idea.” / “A camera, then.”
+- **Words now (dark / blue; a phone has the same two):** “So GoPro (not affiliated) to your forehead.” / “And off you go!”
 - **Words last night:** “The next best thing is simple.” / “Would you wear this?”
-- **On a phone, one swipe at a time:** One of them has an idea. → A camera, then.
 - **Page under it:** Being recorded yourself
 
 ### 4. A camera on
@@ -129,9 +124,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** From here we see the hospital through the doctor’s eyes.
 - **Then:** Past a wheelchair, politely. Past a colleague and a bed.
 - **If you stay:** The doctor walks the corridors for as long as you like.
-- **Words now (dark / blue):** “It sees what you see.” / “But not the thinking behind it.”
+- **Words now (dark / blue; a phone has the same two):** “It goes wherever you go.” / “And it sees what you see.”
 - **Words last night:** “Show what you see.” / “No more looking at your back.”
-- **On a phone, one swipe at a time:** Yes, a small one. → It sees what you see, wherever you go. → But not the thinking behind it.
 - **Page under it:** What if a mistake is on it?
 
 ### 5. On film
@@ -140,9 +134,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **On the way:** You scroll on. Over the nearest door a light comes on. It opens, and there is the operating room. The crew is at its posts, most of them looking elsewhere. Gloves on. The doctor works, and says out loud what they’re doing. We step back out: the picture gets an edge, and is a screen.
 - **What you see when the words come:** The doctor holds the screen up where the thought was. Now everyone can see it.
 - **If you stay:** After a while the doctor starts spinning the screen, like a sign spinner along the road.
-- **Words now (dark / blue):** “You say that part out loud.” / “It takes some nerve to show that.” (with the list: Your hands. Your words. Your way with a patient.)
+- **Words now (dark / blue; a phone has the same two):** “Now everyone can see what you saw.” / “Your hands, your words, your way with a patient.”
 - **Words last night:** “Explain what you do.” / “Now it’s out of your head.”
-- **On a phone, one swipe at a time:** You say that part out loud. → Then all of it is on film. → Your hands, your words, and how you are with a patient. → It takes some nerve to show that.
 - **Page under it:** Does it work?
 
 ### 6. Your desk
@@ -152,9 +145,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** The doctor watches it, alone.
 - **Then:** Closer, then. One side, the other side. Is there more of it behind the screen? No. It goes on at the front. The doctor turns round on the chair. And now what?
 - **If you stay:** The doctor looks out of the window, and gets a fresh coffee.
-- **Words now (dark / blue):** “You see it first.” / “What is there to look for?”
+- **Words now (dark / blue; a phone has the same two):** “Have a look at it yourself first.” / “Take your time, nobody else has seen it yet.”
 - **Words last night:** “You see it first.” / “And now?”
-- **On a phone, one swipe at a time:** You see it first. → So take your time. → What is there to look for?
 - **Page under it:** Who sees it first?
 
 ### 7. Your notes
@@ -163,9 +155,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **On the way:** There! The doctor stops the film. And rolls over to the whiteboard, chair and all.
 - **What you see when the words come:** The doctor draws the movement of their hands: a looping line.
 - **Then:** It’s almost right, but has a loop too many. Notes go up beside it. The doctor takes them off again: one in each hand, one on the forehead. And sticks them on the screen, where they belong.
-- **Words now (dark / blue):** “Write down what went well, and what didn’t.” / “Not all of that is for everyone.”
+- **Words now (dark / blue; a phone has the same two):** “Jot down what stands out.” / “Start with what went well.”
 - **Words last night:** “Write down what you see.” / “What goes further is up to you.”
-- **On a phone, one swipe at a time:** Write down what went well. → And what didn’t. → Not all of that is for everyone.
 - **Page under it:** Who sees it first?
 
 ### 8. One colleague
@@ -175,9 +166,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** The colleague watches the film; the doctor watches the colleague.
 - **Then:** The colleague thinks of the line on the board, extra loop and all, and can’t follow it. So it’s the drawing. The doctor wipes it off and starts again. Without the loop this time. Now the colleague has it too. Both cheer.
 - **If you stay:** The colleague gets a coffee, and asks about one of the notes.
-- **Words now (dark / blue):** “That’s up to you. Start with one colleague.” / “If they can’t follow it, others can’t either.”
+- **Words now (dark / blue; a phone has the same two):** “Then grab a colleague.” / “See if they can follow what you did.”
 - **Words last night:** “Then show one colleague.” / “Can they follow it?”
-- **On a phone, one swipe at a time:** That’s up to you. → You could start with one colleague. → If they can’t follow it, others can’t either.
 - **Page under it:** Who sees it first?
 
 ### 9. On the calendar
@@ -187,9 +177,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** So, a calendar. It’s full.
 - **Then:** Not this day, and not that one either: there’s always someone who can’t. On this day only one appointment is in the way. The doctor pulls it out. And the session goes in. That’s settled.
 - **If you stay:** The doctor tries to move other people’s appointments, and they object.
-- **Words now (dark / blue):** “Once they follow it, show the whole team.” / “They’re never all free at once.”
+- **Words now (dark / blue; a phone has the same two):** “Now find a time that suits everyone.” / “That may take a few tries.”
 - **Words last night:** “Nobody is waiting for it.” / “So find a time that suits everyone.”
-- **On a phone, one swipe at a time:** Once they follow it, show the whole team. → They’re never all free at once.
 - **Page under it:** What does it take?
 
 ### 10. Round the table
@@ -198,9 +187,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **On the way:** The day has come. The doctor takes the screen along. This time someone is waiting.
 - **What you see when the words come:** Five people round a table, watching it together.
 - **Then:** Over every head is what each makes of it, and it’s not the same. A question. The film stops. The doctor draws the line in the air, for everyone. One of them sees it differently, and puts that on the table. The two of them turn it, until it fits. Now they all have it.
-- **Words now (dark / blue):** “It may take a while. Then you watch it together.” / “They see things you’ve stopped noticing.”
+- **Words now (dark / blue; a phone has the same two):** “Everyone’s round the table.” / “Finally, some space to talk.”
 - **Words last night:** “Then watch it together.” / “They ask. Now they see it too.”
-- **On a phone, one swipe at a time:** It may take a while. → But then you’re watching it together. → They can ask about what they see, and you can show them. → They see things you’ve stopped noticing.
 - **Beside it, a still from the real film (4:32):** Colleague: “I noticed you used a curve, and it worked really well. Do you do that often?”
 - **Page under it:** What does a session look like?
 
@@ -211,9 +199,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** The recording as a present. It stays, and copies can go anywhere.
 - **Then:** One to another group. One to the community, all over the world. One into the cabinet, with the documentation.
 - **If you stay:** Somebody packs one to take along, and has to sit on the case to shut it.
-- **Words now (dark / blue):** “Pack up what you learned, so others can use it too.” / “Does it work outside surgery?” (with the list: Other groups. The community. Documentation.)
+- **Words now (dark / blue; a phone has the same two):** “Found something useful? Wrap it up and share it.” / “Someone else might be looking for it.”
 - **Words last night:** “Pack up what you learned.” / “So others can use it too.”
-- **On a phone, one swipe at a time:** Keep what you learned from it. → Then others can use it too. → Does it work outside surgery?
 - **Page under it:** Can two units watch together?
 
 ### 12. Not only surgery
@@ -222,9 +209,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **On the way:** They throw it, and the doctor catches it. And takes it to three open rooms, side by side.
 - **What you see when the words come:** In each of them somebody is good at something.
 - **Then:** At the bedside: sitting down until your eyes are level. Learning to walk again: close by, without holding on. Everyday care: showing a parent how to hold their child. And then let go.
-- **Words now (dark / blue):** “Yes. Film anything you want to pass on.” / “That’s a lot for one person.” (with the list: At the bedside. Learning to walk again. Everyday care.)
+- **Words now (dark / blue; a phone has the same two):** “It doesn’t have to be a procedure.” / “A chat at the bedside counts too.”
 - **Words last night:** “It isn’t only about surgery.” / “Film what you want to pass on.”
-- **On a phone, one swipe at a time:** Yes. Film anything you want to pass on. → It could be a talk at the bedside. → Or learning to walk again. → Or everyday care. → That’s a lot for one person.
 - **Page under it:** Outside neonatology
 
 ### 13. Your turn to teach
@@ -233,9 +219,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **On the way:** The doctor and the pale one wheel in a whiteboard. The class comes running.
 - **What you see when the words come:** The doctor, who kept it all to themselves once, stands before a class.
 - **Then:** The drawing on the board starts to move: it’s the whole story again. In the drawing the camera goes on. Then the table, and the questions. And there’s the doctor, drawn, before a class. The doctor wipes it all off, and it starts again.
-- **Words now (dark / blue):** “At first. Then you show others how.” / “Easier said than done.”
+- **Words now (dark / blue; a phone has the same two):** “Someone else wants a go?” / “Show them how you did it.”
 - **Words last night:** “Then others want to do it too.” / “Show them how. And it starts again.”
-- **On a phone, one swipe at a time:** At first. → Then you show others how, and it starts again. → Easier said than done.
 - **Page under it:** What else can you use it for?
 
 ### 14. Four units
@@ -245,9 +230,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** Four units: on a tablet, at a desk, in a hall, on a phone.
 - **Then:** They notice you. One after another they look up, and the hall turns round. One of them is late, as the others go on watching.
 - **If you stay:** A tablet turns round, and two heads with it.
-- **Words now (dark / blue):** “Four units do it already, each in its own way.” / “Then they’ll know what to watch out for.” (with the list: Leiden, Vienna, Philadelphia, Melbourne)
+- **Words now (dark / blue; a phone has the same two):** “Four units already have this up and running.” / “They’ve figured out the awkward parts, so you don’t have to.”
 - **Words last night:** “Four units already do this.” / “Each in its own way. Ask them how.”
-- **On a phone, one swipe at a time:** Four units do it already. → Leiden, Vienna, Philadelphia and Melbourne. → Each in its own way. → Then they’ll know what to watch out for.
 - **Page under it:** How the four compare
 
 ### 15. Eight questions
@@ -255,9 +239,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What it’s there to do:** Hand over to the visitor. From here nobody is led any more; they ask what they want to know.
 - **On the way:** The doctor walks on. Where they’ve passed, a little room opens. And another.
 - **What you see when the words come:** Eight questions, and a ninth room for whoever wants to begin.
-- **Words now (dark / blue):** “Ask them. Here are eight questions.” / “Which one first?”
+- **Words now (dark / blue; a phone has the same two):** “Consent, storage, planning, it’s all in here.” / “Just pick whatever you’re curious about.”
 - **Words last night:** “What do you want to ask them?” / “Start anywhere.”
-- **On a phone, one swipe at a time:** Ask them. Here are eight questions, start with any you like.
 
 ### 16. Your unit
 
@@ -266,9 +249,8 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** The phone tips over, slowly. Somebody puts it right.
 - **Then:** It records. On it, a real doctor sets one up. What was in the doctor’s head is now in four. The pale one comes up to us, and holds out a camera.
 - **If you stay:** Nobody takes it, so the pale one tries again later.
-- **Words now (dark / blue):** “Start small. Then it’s in more heads than yours.” / “And the very first step?” (with the list: Agree on it first. A routine procedure. A phone will do.)
+- **Words now (dark / blue; a phone has the same two):** “Already got a star team? Great, carry on.” / “Otherwise, help yourself.”
 - **Words last night:** “Now it’s in more heads than yours.” / “What else is still only in there?”
-- **On a phone, one swipe at a time:** Start small. → Pick something routine, agree on it with the others, and use a phone. → Then it’s in more heads than yours. → And the very first step?
 - **Page under it:** How do we start?
 
 ## 8. What comes after the story
@@ -338,6 +320,8 @@ This matters for the story: **the sixteen places are also the site’s structure
 
 ## 11. What is fixed, and what is open
 
+(Written before the sixteen slides of 30 December 2026; the lines quoted here are the old ones.)
+
 **Fixed**
 - It starts with what somebody is good at, and with noticing that others can’t see it.
 - The camera is offered by the one who couldn’t see.
@@ -383,19 +367,4 @@ This matters for the story: **the sixteen places are also the site’s structure
 
 ## 14. If you make a proposal
 
-It can be used straight away if it says, for each place it changes:
-
-- what the place has to do (section 7), and whether that changes;
-- the dark line and the blue line, and how the next dark line goes into the blue one;
-- what is to be seen, in one or two sentences, without faces, text or small details;
-- the phone version, one thought at a time;
-- if a place goes: where its job and its page go.
-
-And before you send it, try it on these:
-
-1. Would somebody who is good at their work, and slightly wary, feel recognised or caught?
-2. Is there any point at which the camera is the one who finds the fault?
-3. Does it still work for a nurse, a surgeon and a physiotherapist?
-4. Does it work if somebody looks for four seconds and scrolls on? And if they come in at place 9?
-5. Is everything it says about real people and units in the sources?
-6. Is it better than what is there now, or only different?
+The sixteen slides are settled (`SIXTEEN-SLIDES.md`). A proposal is about what is to be seen, or it goes to the owner first.

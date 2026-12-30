@@ -4,15 +4,16 @@
  * and shutting it leaves the film. Needs dist/ served:  node scripts/travelling-pages.mjs [http://localhost:4179]
  */
 import { createRequire } from 'node:module';
+import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
-import { ASK, CONTENTS_PAGE, ORDER } from '../travelling/site.js';
+import { ASK, CONTENTS_PAGE, ORDER, partAddress } from '../travelling/site.js';
 import { find } from '../wider/find.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing|ends|into`: one of them.)
+// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing|ends|into|address`: one of them.)
 const only = process.argv.slice(2).find((a) => !a.startsWith('-') && !/^https?:/.test(a)) || null; // (with or without the `--only`: without it, a name was not heard, and all eight ran at once)
 const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
@@ -667,6 +668,51 @@ const intoAndBack = async () => {
   await Promise.all([0, 1].map(async (n) => { for (const one of all.filter((_, k) => k % 2 === n)) await looks(one); }));
 };
 
+/** A part of a page has an address (site.js, `partAddress`): it opens there, the address goes along with what one reads, and Back and a link know it too. */
+const byAddress = () => Promise.all([[1185, 860], [384, 700]].map(async ([width, height]) => {
+  const phone = width < 480;
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', ...(phone ? { hasTouch: true, isMobile: true } : {}) });
+  const page = await context.newPage();
+  const fault = (what) => faults.push(`address, ${width} wide: ${what}`);
+  /** What the address says, and which part stands near the top. */
+  const at = () => page.evaluate(() => {
+    const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
+    const [up, mark] = [el?.getBoundingClientRect().top, (x) => x.querySelector('[id^="part-"], [id^="sheet-"]')];
+    const part = [...(el?.querySelectorAll('.trv-pg__part') || [])].filter((x) => mark(x)).find((x) => Math.abs(mark(x).getBoundingClientRect().top - up - 60) < 90);
+    return { hash: window.location.hash, page: window.location.pathname.replace(/\/$/, ''), part: part ? mark(part).textContent.trim() : null, top: el?.scrollTop };
+  });
+  const comes = async (how, page_, hash, part) => {
+    let got;
+    for (let n = 0; n < 40; n += 1) {
+      got = await at();
+      if (got.page === `/questions/${page_}` && got.hash === hash && (part ? got.part?.startsWith(part) : got.top < 5)) return;
+      await page.waitForTimeout(300);
+    }
+    fault(`${how}: ${JSON.stringify(got)}`);
+  };
+  const [slug, name] = ['a-mistake', 'If it ended badly'];
+  const own = partAddress(slug, name);
+  await page.goto(base + own);
+  await comes('a link from outside', slug, '#if-it-ended-badly', name);
+  await page.reload();
+  await comes('loaded again', slug, '#if-it-ended-badly', name);
+  await page.evaluate((to) => { window.location.hash = to; }, 'Two ways of looking');
+  await comes('typed, by its name', slug, '#two-ways-of-looking', 'Two ways of looking');
+  await page.locator('.trv-pg__leaf:not(.goes) .trv-pg__scroll').evaluate((el) => { el.dispatchEvent(new Event('wheel')); el.scrollTo(0, 0); });
+  await comes('at the top again', slug, '', null);
+  const link = page.locator('.trv-pg__leaf:not(.goes) .trv-pg__main a[href*="/questions/"][href*="#"]').first();
+  const to = (await link.getAttribute('href').catch(() => null))?.match(/^\/questions\/([\w-]+)(#[\w-]+)$/);
+  if (!to) return void fault('no link to a part on this page');
+  await link.evaluate((a) => a.click());
+  await comes(`the link to ${to[0]}`, to[1], to[2], MORE[to[1]].find((x) => x.name && partAddress(to[1], x.name) === to[0])?.name || ' ');
+  await page.goBack();
+  await comes('Back', slug, '', null);
+  await page.goto(`${base}/questions/${slug}#nothing-by-that-name`);
+  await page.waitForSelector('.trv-pg h1');
+  await comes('a part that is no more', slug, '', null);
+  await context.close();
+}));
+
 await Promise.all([
   ['window', () => inWindow('window', { width: 927, height: 640 }, false)],
   ['phone', () => inWindow('phone', { width: 384, height: 700 }, true)],
@@ -676,6 +722,7 @@ await Promise.all([
   ['ends', byEnds],
   ['pointing', byPointing],
   ['into', intoAndBack],
+  ['address', byAddress],
 ].filter(([name]) => !only || name === only).map(([, part]) => part()));
 await browser.close();
 console.log(faults.length ? faults.map((f) => `✗ ${f}`).join('\n') : `[travelling-pages] ${ORDER.length + 1} pages in two windows and on paper, all good`);

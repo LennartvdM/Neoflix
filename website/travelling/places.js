@@ -68,16 +68,11 @@
  * not as reading: "if only they could read your mind" had, the owner,
  * 2026-12-23, "a creepy interpretation".)
  *
- * IT IS A CONVERSATION (the owner, 2026-12-30: "Dark text makes claims, lighter blue texts asks clarifying questions that the dark text then
- * clarifies in the next slide"; and then "The second voice shouldn't just ask questions, it should have its own conclusions"). `h` is the dark voice: a
- * colleague who has done it, calm, to "you". `turn` is the blue one: somebody busy and a little hesitant who thinks along. It draws its own conclusion from what
- * was just said, has a doubt, or asks when there really is something to ask; never in the first person (the owner: "I don't think the second voice should
- * be first person"): no "I", no "we". The next `h` goes into that, so neither can be changed without a look at its neighbour. `alone` is the dark line where
- * nobody has just said anything: in the contents, and over the film beside a text (`aloneOf`).
- * The eight questions go on in the same two colours: blue asks, dark answers. The phone has it in beats (phone.js).
+ * THE LINES ARE THE OWNER'S OWN (2026-12-30, SIXTEEN-SLIDES.md: "This replaces all earlier versions"), to the letter. `h` is the dark line, `turn` the
+ * blue one: "Dark says it, blue finishes the thought." Each place works by itself ("People stop halfway, go back, or land on slide 9 from a link"), so no line
+ * leans on the one before it. Light, but no jokes: "the comedy is in the pictures". Nobody is persuaded, praised or reassured. "The lead" is whoever does the
+ * procedure. A phone has the same two lines (phone.js). Before that it was a conversation of two voices (EXPLORATION.md, 446 to 461).
  *
- * These are Claude's words after the owner's outline, NOT the
- * researcher's.
  * `on` is the button: what you do next, in your own story (never a bare "On": beside a pause button that is a switch).
  * `mark` is the word that stands huge and faint behind it. The film
  * beside it (film/DIRECTION.md) shows who stands there and what the box
@@ -122,65 +117,61 @@
 export const WHAT = ['Looking back at recordings of your own work.', 'From the neonatal unit in Leiden.'];
 
 export const STORY = [
-  { id: "moment", tag: "In your head", mark: "You", h: "The best of what you know happens in your head.", turn: "So nobody else ever sees it." },
+  { id: "moment", tag: "In the room", mark: "You", h: "Procedures rarely leave space for lectures.", turn: "Everyone is locked in." },
   {
     id: "beside",
-    tag: "Beside you",
+    tag: "Afterwards",
     mark: "They",
-    h: "You can explain it. But in words it gets blurry.",
-    turn: "Then it has to be shown.",
-    alone: "In words it gets blurry.",
+    h: "Everything leans on the lead’s perspective.",
+    turn: "But that’s quite hard to share in hindsight.",
     on: "Find a way",
   },
   {
     id: "offer",
     tag: "An idea",
     mark: "Here",
-    h: "One of them has an idea.",
-    turn: "A camera, then.",
+    h: "So GoPro (not affiliated) to your forehead.",
+    turn: "And off you go!",
     on: "Put it on",
   },
   {
     id: "rounds",
     tag: "A camera on",
     mark: "See",
-    h: "It sees what you see.",
-    turn: "But not the thinking behind it.",
+    h: "It goes wherever you go.",
+    turn: "And it sees what you see.",
     on: "Take a door",
   },
   {
     id: "film",
     tag: "On film",
     mark: "Film",
-    h: "You say that part out loud.",
-    turn: "It takes some nerve to show that.",
-    alone: "Say out loud what you’re thinking.",
-    parts: ["Your hands.", "Your words.", "Your way with a patient."],
+    h: "Now everyone can see what you saw.",
+    turn: "Your hands, your words, your way with a patient.",
     on: "Take it to your desk",
   },
   {
     id: "desk",
     tag: "Your desk",
     mark: "First",
-    h: "You see it first.",
-    turn: "What is there to look for?",
+    h: "Have a look at it yourself first.",
+    turn: "Take your time, nobody else has seen it yet.",
     on: "Take notes",
   },
   {
     id: "notes",
     tag: "Your notes",
     mark: "Why",
-    h: "Write down what went well, and what didn’t.",
-    turn: "Not all of that is for everyone.",
+    h: "Jot down what stands out.",
+    turn: "Start with what went well.",
     on: "Show a colleague",
   },
   {
     id: "peer",
     tag: "One colleague",
     mark: "Two",
-    h: "That’s up to you. Start with one colleague.",
-    turn: "If they can’t follow it, others can’t either.",
-    alone: "Start with one colleague.",
+    h: "Then grab a colleague.",
+    turn: "See if they can follow what you did.",
     proof: { q: 1, u: 0 },
     on: "Plan a session",
   },
@@ -188,18 +179,16 @@ export const STORY = [
     id: "plan",
     tag: "On the calendar",
     mark: "When",
-    h: "Once they follow it, show the whole team.",
-    turn: "They’re never all free at once.",
-    alone: "Show it to the whole team.",
+    h: "Now find a time that suits everyone.",
+    turn: "That may take a few tries.",
     on: "Take it to the table",
   },
   {
     id: "together",
     tag: "Round the table",
     mark: "We",
-    h: "It may take a while. Then you watch it together.",
-    turn: "They see things you’ve stopped noticing.",
-    alone: "Then you watch it together.",
+    h: "Everyone’s round the table.",
+    turn: "Finally, some space to talk.",
     film: { frame: "bend", face: [0.35, 0.33], wide: 560, at: "4:32", who: "Colleague", line: "I noticed you used a curve, and it worked really well. Do you do that often?" },
     on: "Pack it up",
   },
@@ -207,8 +196,8 @@ export const STORY = [
     id: "packet",
     tag: "Passed on",
     mark: "On",
-    h: "Pack up what you learned, so others can use it too.",
-    turn: "Does it work outside surgery?",
+    h: "Found something useful? Wrap it up and share it.",
+    turn: "Someone else might be looking for it.",
     parts: ["Other groups.", "The community.", "Documentation."],
     on: "Look further",
   },
@@ -216,9 +205,8 @@ export const STORY = [
     id: "wider",
     tag: "Not only surgery",
     mark: "All",
-    h: "Yes. Film anything you want to pass on.",
-    turn: "That’s a lot for one person.",
-    alone: "It works outside surgery too.",
+    h: "It doesn’t have to be a procedure.",
+    turn: "A chat at the bedside counts too.",
     parts: ["At the bedside.", "Learning to walk again.", "Everyday care."],
     on: "Pass it on",
   },
@@ -226,17 +214,16 @@ export const STORY = [
     id: "teach",
     tag: "Your turn to teach",
     mark: "Again",
-    h: "At first. Then you show others how.",
-    turn: "Easier said than done.",
-    alone: "Then you show others how.",
+    h: "Someone else wants a go?",
+    turn: "Show them how you did it.",
     on: "Meet four units",
   },
   {
     id: "units",
     tag: "Four units",
     mark: "Four",
-    h: "Four units do it already, each in its own way.",
-    turn: "Then they’ll know what to watch out for.",
+    h: "Four units already have this up and running.",
+    turn: "They’ve figured out the awkward parts, so you don’t have to.",
     parts: ["Leiden", "Vienna", "Philadelphia", "Melbourne"],
     on: "Ask them",
   },
@@ -245,16 +232,16 @@ export const STORY = [
     forks: true, // (from here to any of the eight questions, and back to it when they have all been asked)
     tag: "Eight questions",
     mark: "Ask",
-    h: "Ask them. Here are eight questions.",
-    turn: "Which one first?",
+    h: "Consent, storage, planning, it’s all in here.",
+    turn: "Just pick whatever you’re curious about.",
   },
   {
     id: "yours",
     closes: true,
     tag: "Your unit",
     mark: "Now",
-    h: "Start small. Then it’s in more heads than yours.",
-    turn: "And the very first step?",
+    h: "Already got a star team? Great, carry on.",
+    turn: "Otherwise, help yourself.",
     parts: ["Agree on it first.", "A routine procedure.", "A phone will do."],
     leads: { to: "/questions/how-to-begin", label: "How to start, step by step" },
   },
@@ -594,5 +581,5 @@ export const TOOLBOX_TREE = [
   {"id": "c17", "label": "17. Continuous Improvement", "sub": false, "to": "/toolbox/level-3-growth/17.-continuous-improvement"},
   {"id": "c18", "label": "18. Expanding Your Video Program", "sub": false, "to": "/toolbox/level-3-growth/18.-expanding-your-video-program"},
 ];
-/** A place of the story in one line, where the one before it isn't heard. */
-export const aloneOf = (s) => STORY[s].alone ?? STORY[s].h;
+/** A place of the story in one line. */
+export const aloneOf = (s) => STORY[s].h;

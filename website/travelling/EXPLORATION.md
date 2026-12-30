@@ -28,8 +28,8 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **Talking while you work (462):** the story says "You say that part out loud." The old toolbox (8.3) advises the opposite: "Avoid unnecessary commentary during recording; focus on essential communication related to patient care."
-  Is it: say what you'd say for the care anyway, and the rest afterwards over the recording? Or does Veerle's team want people to explain while they work? The sentence stays until you say so.
+- **To check before it goes live (the owner's own list, `SIXTEEN-SLIDES.md`):** slide 14, are all four units happy with "They've figured out the awkward parts" (Vienna's and Philadelphia's pages leave some of the eight questions
+  open)? Slide 3, show Leiden the lawyer's last line, about the name Neoflix. Slide 10, was the filmed session partly acted?
 - **The film's panel (410):** the arrow with "As published", "a design study" and the 32 dots is gone on a computer. Do you miss any of it?
 - **From the film into the text has a session of its own** (2026-12-29: "clunky and inhumane"; the page has to assemble, swiftly and with care, in deference to the film that made way): branch
   `claude/neoflix-into-the-text`, notes in `travelling/INTO-THE-TEXT.md`. Until it is merged nobody else changes how a page opens and shuts.
@@ -925,6 +925,22 @@ The reader of 460 named worries the story never touches. **Asked:** does the sit
 **Not:** whether a camera on you, or talking while you work, gets in the way. The sources do say something (narrative review: staff with a body-worn camera didn't think it interfered with their job; Leiden: they forgot about it), and no
 page has it. Also nothing for "how long does it take", "AI", "subpoena", "if someone cries"; "complaint" lands on the family's page. All of it went to the wider site's session, whose text it is.
 **The ball** in the room where somebody learns to walk, which the same reader couldn't place: in its own act it is plain (two bars, a therapist walking backwards, and sat on it). Left alone.
+
+### 463. A part of a page has an address (2026-12-30)
+
+Found while looking at a new part ("Does it get in the way?", the wider site's answer to 462): its link, opened from outside, led to the top of the page. Inside the site a link to a part always worked, by the click; the address never said which part.
+For a site that colleagues are to send each other pieces of, that is the wrong half to have.
+**Built** (`site.js`: `partAddress`, `partAt`, `atPart`): `/questions/being-recorded#does-it-get-in-the-way`, made from the part's name, so a new part has one by itself. It opens there, on a phone too; every link to a part carries it (a new tab,
+"copy link"); and the address goes along with what one is reading, half a second later, without adding stops for Back. A name that is no more opens the page at its top.
+**Kept.** `travelling-pages.mjs address` tries it: from outside, loaded again, typed, followed, Back.
+**To know:** renaming a part changes its address. Once the site is live an old name may need a line that leads on.
+
+### 464. The sixteen slides, the owner's own lines (2026-12-30)
+
+The owner sent the story's text as a document that "replaces all earlier versions" (`SIXTEEN-SLIDES.md`, word for word). All sixteen titles and pairs of lines are in, and the build compares them with its table.
+A phone takes the same two from the same list ("No separate text"), one per swipe; it had 3 or 4 of its own. The three words under "On film" are the blue line now. At the fork blue counts down, on a phone too.
+"On film" waits with its words until there is a film ("Now everyone can see"): they came five seconds earlier, with the camera still on the forehead. Lines break where a person would pause: "a procedure", "(not affiliated)".
+Checks: `tale` 183 places, all good. Still to build: the sentence that doesn't fit, the lawyer, the sentence finished, the camera that stays, the alt texts.
 
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 

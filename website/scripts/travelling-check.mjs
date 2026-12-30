@@ -6,10 +6,10 @@
 // window.
 //
 //   node scripts/travelling-check.mjs
+import { readFileSync } from 'node:fs';
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { phoneFaults } from '../travelling/phone-pages.js';
-import { PHONE } from '../travelling/phone.js';
 import { ORDER, PARTS, pageUnder } from '../travelling/site.js';
 import { ABOUT, BESIDE, THREADS, through } from '../travelling/threads.js';
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
@@ -232,10 +232,12 @@ for (const [page, id] of Object.entries(ABOUT)) {
   else if (!thread?.stops.some((stop) => stop.page === page)) problems.push(`threads.js, ABOUT: ${page} is about ${id}, which doesn't come by there`);
 }
 
-// The story is a conversation (places.js): the second voice, in blue, speaks in nobody's name, and says the same on a phone, as the last thing there (not at the fork: there it has the eight questions).
-for (const { id, turn, forks } of STORY) {
-  if (/\b(I|me|my|mine|we|us|our|ours)\b/i.test(turn)) problems.push(`the story, ${id}: “${turn}” is in the first person`);
-  if (!forks && PHONE[id].at(-1) !== turn) problems.push(`the story, ${id}: a phone says “${PHONE[id].at(-1)}”, and a window “${turn}”`);
+// The story's lines are the owner's, to the letter (SIXTEEN-SLIDES.md); a phone takes the same ones (phone.js).
+{
+  const straight = (text) => text.replace(/[’‘]/g, "'");
+  const rows = [...readFileSync(new URL('../travelling/SIXTEEN-SLIDES.md', import.meta.url), 'utf8').matchAll(/^\| (\d+) \| (.+?) \| (.+?) \| (.+?) \| (.+?) \|$/gm)].map((row) => row.slice(2, 5));
+  if (rows.length !== STORY.length) problems.push(`the story has ${STORY.length} places, and SIXTEEN-SLIDES.md ${rows.length}`);
+  STORY.forEach(({ id, tag, h, turn }, n) => [tag, h, turn].forEach((says, k) => straight(says) !== rows[n]?.[k] && problems.push(`the story, ${id}: “${says}”, and the owner wrote “${rows[n]?.[k]}”`)));
 }
 
 // A page told for a phone (phone-pages.js) has the numbers and the links of the page itself.
