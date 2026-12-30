@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 152 · A barrier that stands open (2026-12-30)
+
+- *FAQ about Neoflix*: two answers without a picture. *Is it only for neonatal units?*: one camera between a baby and somebody larger. *Do we have to sign up?*: a barrier that stands wide open, and a nurse who walks through with a few sheets.
+- *Where can we send questions?* stays without: it's an address, and a letter is on its way in *If you write to one of them* already. The passages in somebody's own words stay without too, but for one: they are where the page is quiet.
+- With that every part of every page that can use a picture has one. What comes next is new material, or making older ones better.
+
 ### 151 · 297 heads on a phone (2026-12-30)
 
 - Scrolled through pages as on a phone four times slowed down. Most of what hangs there is the film, on a computer without a graphics card, so that says little. Without the film one place was ours: *What people said afterwards* (the-room),

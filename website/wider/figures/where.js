@@ -19,6 +19,8 @@ export const WHERE = {
   'about-neoflix': {
     'Is there a fee?': { ...beside('free'), holds: ['No, absolutely none.'] },
     'Who pays for it?': { ...beside('pays'), holds: ['supported the making of this website', 'Five of the six papers mention a grant', 'had no specific grant'] },
+    'Is it only for neonatal units?': { ...beside('larger'), holds: ['Trauma teams, operating theatres and others have worked with recordings too.'] },
+    'Do we have to sign up?': { ...beside('through'), holds: ['You can use what’s here without telling anybody'] },
     'Do our recordings go to Neoflix?': { ...beside('stays'), holds: ['They stay in your own hospital'] },
     'What can we use and share?': { figure: 'share', how: 'instead', words: 'In full', high: 420, holds: ['Print them, hand them out, and change what doesn’t fit your ward.', 'four are open access. You can pass those on and reuse them if you name the authors, though the guideline from 2024 not for commercial purposes. The interviews with staff and “Record, reflect and refine” are under a publisher’s licence, so for those it’s better to send the link than the PDF.', 'You’re welcome to send colleagues the link.', 'first.\n\nAll of this is about our material.'] },
     'Does this site keep track of visitors?': { ...beside('crumbs'), holds: ['It sets no cookies'] },

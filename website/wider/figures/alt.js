@@ -38,6 +38,8 @@ export const ALT = {
   pays: 'Two purses. A line goes from one to this website, and from the other to five of the six papers.',
   stays: 'A hospital from the inside. Two colleagues watch a recording there, and the others are in a cabinet with a lock on it.',
   crumbs: 'Somebody lifts the lid of a cookie tin and looks in. It is empty.',
+  larger: 'One camera on a stand between two beds. In one lies a baby, in the other a grown-up.',
+  through: 'A barrier stands wide open. A nurse walks through with a few sheets under one arm.',
   cases: 'Somebody opens a drawer in a wall of files. There are only two folders in it.',
   rehearsed: 'A colleague lies on a bed, plays the patient and says that all is well. A doctor stands beside it, and a phone on a stand records it.',
   whose: 'A recording lies on a table, with a label that has a question mark on it. Around it are a patient, the hospital and a doctor. Nine of the eleven publications lie beside them: two say it’s the patient’s, four that it’s perhaps the hospital’s, one that it’s perhaps the surgeon’s, and two see no clear owner.',
