@@ -867,6 +867,8 @@
 /* Tables with something to look at in them (twice.jsx). */
 .nfg-in-cells table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: calc(15px * var(--letters)); line-height: 1.55; } .nfg-in-cells thead td { width: 27%; }
 .nfg-in-cells thead th { padding: 0 22px 14px 0; text-align: left; vertical-align: bottom; font: 500 calc(16.5px * var(--letters))/1.25 var(--display); color: var(--brand); }
+.nfg-back { margin-bottom: 30px; break-inside: avoid; break-after: avoid; } .nfg .nfg-in-cells .nfg-back svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0; } .nfg-back circle { fill: #fff; stroke: var(--c-pen-pale); stroke-width: 1.3; } .nfg-back .back { fill: var(--c-doctor-light); stroke: none; } .nfg-back .these { fill: var(--c-brand); stroke: none; }
+.nfg-back p { margin-top: 14px; font-size: calc(15.5px * var(--letters)); line-height: 1.5; color: var(--ink); } .nfg-back b { font-weight: 600; color: var(--brand); }
 .nfg-in-cells tbody tr { break-inside: avoid; } .nfg-in-cells tbody tr > * { padding: 24px 22px 24px 0; border-top: 1px solid rgba(28, 28, 110, 0.1); text-align: left; vertical-align: top; } .nfg-in-cells tr > :last-child { padding-right: 0; } .nfg-in-cells tbody tr:last-child > * { padding-bottom: 4px; }
 .nfg-in-cells tbody th { font: 500 calc(16.5px * var(--letters))/1.3 var(--display); color: var(--brand); }
 .nfg .nfg-in-cells svg { display: block; width: 100%; max-width: 128px; height: auto; margin-bottom: 12px; } .nfg-in-cells td span { display: block; }

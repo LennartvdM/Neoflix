@@ -43,8 +43,16 @@ const TWICE = [
     <><Child x={62} y={52} k={0.62} /><Heads of={['nurse', 'doctor', 'nurse']} y={24} gap={30} x={56} /><Tick x={108} y={48} /><Stroke d="M36 66 H88" w={5} c="var(--c-pen-pale)" /></>,
   ],
 ];
+/** All 120 points, a dot each: the 25 that came back after something had been done about them, and in the darkest the four that stand below, since those are the ones the paper describes. */
+const Back = () => (
+  <div className="nfg-back">
+    <svg viewBox="0 0 300 40" aria-hidden="true">{Array.from({ length: 120 }, (_, n) => <circle key={n} cx={5 + (n % 30) * 10} cy={5 + Math.floor(n / 30) * 10} r={n < 25 ? 3.9 : 3.2} className={n < 4 ? 'these' : n < 25 ? 'back' : undefined} />)}</svg>
+    <p><b>25 of the 120 points</b> came back. These are four of them.</p>
+  </div>
+);
 export const Twice = ({ part, line }) => (
   <div className="nfg-card nfg-in-cells">
+    <Back />
     <table>
       <thead><tr>{part.heads.map((h, n) => (h ? <th key={h} scope="col">{h}</th> : <td key={n} />))}</tr></thead>
       <tbody>{part.rows.map(([name, ...cells], r) => <tr key={name}><th scope="row">{name}</th>{cells.map((cell, n) => <td key={part.heads[n + 1]} data-head={part.heads[n + 1]}><Pic>{TWICE[r]?.[n]}</Pic><span>{line(cell)}</span></td>)}</tr>)}</tbody>

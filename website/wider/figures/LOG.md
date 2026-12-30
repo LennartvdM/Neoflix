@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 136 · Four of how many (2026-12-30)
+
+- *When once wasn’t enough* (what-changed) told of four points that had to be done twice, and nothing said out of how many. On top of the table there are now the 120 points as dots: 25 came back, and the four of the table are dark.
+  Counted in the paper: "Twenty-five points came back after a first action and needed another round". That the four are the ones the paper describes is in the sentence `where.js` holds.
+- The dots are filled, light or open, so the colour doesn't say it alone. The words under it say the same, and the drawing itself is silent for a screen reader.
+- Learnt: a card of small drawings (`.nfg-in-cells`) keeps every svg at 128 px. A drawing over the whole card has to say so itself.
+- Five pages looked at whole again: being-recorded, the-first-look, kept-for, the-familys-say, what-changed. All hold.
+
 ### 135 · At the ends of the board (2026-12-30)
 
 All pages tried with the largest letters, the shortest lines, the least air and the roundest corners the owner's board allows (`travelling-layout.mjs --look …`): 43 faults, 21 of them in or round a figure.
