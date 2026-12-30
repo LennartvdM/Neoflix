@@ -30,7 +30,7 @@ export const Stopwatch = () => (
     name="48 times that were written down and also timed on the recording. In five it took at least twice as long on the recording, in 22 more at least a quarter longer, in 17 longer by less than that, and in four shorter."
     kinds={[['twice', 5, '5 at least twice as long'], ['yes', 22, '22 others at least a quarter longer'], ['bit', 17, '17 longer, by less'], ['no', 4, '4 shorter']]} />
 );
-/** Ten centres in three rows, for the 221 of the survey (Ellis 1999, the summary: 20 percent recorded, 10 had given it up, 70 never had), and under each row what they ran into, or expected to. The percentages are the paper's own;
+/** Ten centres in three rows, for the 221 of the survey (Ellis 1999, the summary: 20 percent recorded, 10 had given it up, 70 never had), and under each row what they ran into, or expected to. The percentages are the paper's own, and its summary doesn't say of whom: all the centres in that row, or only those with problems;
  *  a bar goes to the full width at 100. In front of the two stands a camera, in front of the one the camera that was given up, under a cloth with a plant on it. */
 const Centre = () => <><path d="M-16 0 V-34 Q-16 -37 -13 -37 H13 Q16 -37 16 -34 V0 Z" fill="var(--c-wash-light)" stroke="var(--c-pen-light)" strokeWidth="1.6" strokeLinejoin="round" /><path d="M-5 0 V-10 H5 V0" fill="#fff" stroke="var(--c-pen-light)" strokeWidth="1.4" strokeLinejoin="round" /><path d="M0 -31 V-21 M-5 -26 H5" stroke="var(--c-doctor-cap)" strokeWidth="2.6" strokeLinecap="round" /></>;
 const Legs = () => <path d="M0 -20 L-6.5 0 M0 -20 L6.5 0 M0 -20 V-2" fill="none" stroke="var(--c-pen)" strokeWidth="1.8" strokeLinecap="round" />;
@@ -48,7 +48,7 @@ const CENTRES = [
   { many: 7, says: 'never had', ran: [[34, 'expected legal problems']] },
 ];
 export const Stopped = () => (
-  <div className="nfg-centres" role="img" aria-label="Out of every ten trauma centres two recorded, one had stopped and seven never had. Of those that recorded, 40 percent mentioned too few people. Of those that had stopped, 33 percent mentioned too little support from the staff and 24 percent too few people. Of those that never had, 34 percent expected legal problems.">
+  <div className="nfg-centres" role="img" aria-label="Out of every ten trauma centres two recorded, one had stopped and seven never had. Among those that recorded, too few people came up (40 percent). Among those that had stopped, too little support from the staff (33 percent) and too few people (24 percent). Among those that never had, legal problems were expected (34 percent).">
     {CENTRES.map(({ many, says, With, ran }) => (
       <div key={says}>
         <svg viewBox="0 0 280 56" aria-hidden="true">{Array.from({ length: many }, (_, n) => <g key={n} transform={`translate(${18 + n * (With ? 94 : 40)} 53)`}><Centre />{With ? <g transform="translate(37 0)"><With /></g> : null}</g>)}</svg>
