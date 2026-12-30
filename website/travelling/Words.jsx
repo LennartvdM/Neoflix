@@ -66,7 +66,7 @@ const readOf = (to) => to.split('/').pop();
 /** Where an answer goes on: first the way to its page, and then two parts of our own pages, that open under the film. (What it rests on stands on the page, and in the panel.) */
 function Further({ parts, onLeave, onRead, door }) {
   return (
-    <p className="trv-words__under">
+    <p className={`trv-words__under${door ? '' : ' doored'}`}>
       {door}
       {parts.map(([page, part, says]) => {
         const opens = (event) => { if (!onRead || event.metaKey || event.ctrlKey || event.shiftKey) { onLeave?.(event); return; } event.preventDefault(); onRead(page, { part }); };
@@ -98,7 +98,7 @@ const STOOD = {};
  * words, 2 the turn (or the rest of an answer). `gone`: we have walked on;
  * `stays`: only to another unit, the room is the same; `swift`: back into the lens, and the screen comes to the front past them.
  */
-export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, flightRef, onLeave, asked, onPath, onRead }) {
+export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, flightRef, onLeave, asked, onPath, onRead, doored }) {
   const said = saidAt(name);
   const at = arrange(said.scene, said.unit);
   const ref = useRef(null);
@@ -224,7 +224,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         </p>
       ) : null}
       {said.film && !aside && (said.story ? cue >= 2 : deep) ? <Moment film={said.film} /> : null}
-      {(said.further || said.more) && !said.beats && deep ? <Further parts={said.further || []} onLeave={onLeave} onRead={onRead} door={said.more ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}>The whole story</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}>The whole story</Link>) : null} /> : null}
+      {(said.further?.length || (said.more && !doored)) && !said.beats && deep ? <Further parts={said.further || []} onLeave={onLeave} onRead={onRead} door={said.more && !doored ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}>The whole story</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}>The whole story</Link>) : null} /> : null}
     </>
   );
   return (
@@ -292,7 +292,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
  * the journey are still to go, or null when it is over (Travelling.jsx).
  */
 const OUT = 2000;
-export default function WordsIn({ name, beat = 0, shown, lit, depth, back, still, flightRef, onLeave, asked, onPath, onRead }) {
+export default function WordsIn({ name, beat = 0, shown, lit, depth, back, still, flightRef, onLeave, asked, onPath, onRead, doored }) {
   const said = saidAt(name);
   // Who comes back to a sentence has heard it: all of it is there at once.
   // And the way back is short: they come as it ends, not before it has begun.
@@ -334,7 +334,7 @@ export default function WordsIn({ name, beat = 0, shown, lit, depth, back, still
   return (
     <>
       {leaving.filter((o) => o.name !== name).map((o) => <Words key={o.id} name={o.name} cue={o.cue} beat={o.beat} depth={1} gone stays={roomOf(saidAt(o.name).scene) === roomOf(said.scene)} swift={saidAt(o.name).scene === 'onfilm' && said.scene === 'rounds'} flightRef={flightRef} />)}
-      <Words key={name} name={name} cue={cue} beat={beat} there={lit} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={onRead} />
+      <Words key={name} name={name} cue={cue} beat={beat} there={lit} depth={lit ? depth : 1} flightRef={flightRef} onLeave={onLeave} asked={asked} onPath={onPath} onRead={onRead} doored={doored} />
     </>
   );
 }
