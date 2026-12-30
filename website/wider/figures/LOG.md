@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 119 · The rest of the phone (2026-12-30)
+
+- Twenty-one more, on all pages. Nineteen have the pace; *the gloves by the sink, round after round* (`rounds.jsx`) stood in letters of 14 with its three rounds on top of each other, and has it now.
+  *Three more questions, and why* (`tables.jsx`, `Asks`) as well. With rounds 117 and 118 every figure that is not a walk has been looked at on a phone, apart from the small counts and the marks at the heads of sheets.
+
 ### 118 · And the others (2026-12-30)
 
 Fourteen more figures looked at on a phone, on the seven pages that are mine. Seven already had the pace; seven stood with 10 to 40 px between their parts and in letters of 15 or 16: the equipment, what gets missed, the
