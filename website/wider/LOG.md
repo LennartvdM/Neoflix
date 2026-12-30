@@ -32,6 +32,13 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 144 · Eight of nine have what?
+
+The illustration session gave its charts to somebody who hadn't read the text. "Support from the legal department, 8 of 9" was read as eight that have it. That was my row, so it is mended in the table: "Too little support from". Looked up in Hill 2026: named as
+barriers, "legal team discomfort and lack of … buy-in". And Melbourne's camera takes in the whole room while only hands and arms are seen: both are in the unit's own description. The note under the table says so now.
+
+- **Lesson:** a row has to say which way is bad without its heading.
+
 ### 143 · Safe for whom
 
 The illustration's 138: the 68 points about the sessions, by subject. The counts are the guideline's. Its label "safety" came from our text, and on a ward that is the patient's; the paper means the safe learning environment. Now it says so, in both.
