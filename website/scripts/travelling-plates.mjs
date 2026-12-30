@@ -29,7 +29,7 @@ const WINDOW = { width: Number(process.env.W) || 1185, height: Number(process.en
 
 /** Per place: when both voices stand there (in seconds from the step), and the three moments under it. */
 const PLATES = {
-  moment: [9.5, 5.5, 7.5, 12.5], beside: [11.6, 2.7, 12.8, 18.4], offer: [12, 1.8, 10.1, 15.7], rounds: [8.7, 1.8, 2.7, 5.9],
+  moment: [11.9, 4.6, 9.9, 14.9], beside: [11.6, 2.7, 12.8, 18.4], offer: [12, 1.8, 10.1, 15.7], rounds: [8.7, 1.8, 2.7, 5.9],
   onfilm: [21, 3.6, 9, 13.5], desk: [12.5, 1.8, 6.3, 21.5], notes: [10.5, 1.8, 12.9, 22], peer: [10.4, 2.7, 7.8, 16.2],
   plan: [14, 6.3, 18, 21], together: [11.4, 4.5, 14.2, 19.8], packet: [10.6, 0.9, 6.4, 7.8], wider: [11, 4.5, 26, 36],
   teach: [10.5, 4.5, 11, 32], units: [13, 4.5, 8.6, 11.4], fork: [11.5, 2.7, 4.5, 5.4], yours: [11, 2.7, 13.3, 20.3],

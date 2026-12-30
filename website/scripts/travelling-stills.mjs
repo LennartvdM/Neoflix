@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** place of the story (or a question's page) → [scene, the second]. */
 export const MOMENTS = {
-  moment: ['moment', 3],
+  moment: ['moment', 5.6],
   offer: ['offer', 6],
   rounds: ['rounds', 10],
   film: ['onfilm', 10],
@@ -27,7 +27,7 @@ export const MOMENTS = {
   teach: ['teach', 15],
   units: ['units', 15],
   fork: ['fork', 15],
-  yours: ['yours', 15],
+  yours: ['yours', 14.1],
   // The eight questions, each in Leiden's room, under their page's own name: for the way on at the foot of a page (travelling/Page.jsx, pictureOf).
   'what-is-recorded': ['recorded', 12],
   'the-first-look': ['firstlook', 12],
