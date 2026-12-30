@@ -109,7 +109,7 @@ export const Rehearsed = () => (
 
 /**
  * Whose a recording is (How long do you keep it?): it has a label, and nothing on it yet. A patient, the hospital and a doctor stand round it, and with each lie the publications that give it to them, as the text
- * counts them: two, four (one of them with a reservation: dotted) and one; the two by the label see no clear owner. What the other two of the eleven say about it isn't in the text, so they aren't here either.
+ * counts them: two, four (one of them with a reservation: dotted) and one; the two by the label see no clear owner. The other two of the eleven only say that it shouldn't be in the medical record, and not whose it is: they aren't here.
  */
 const Says = ({ x, y, c = LINE, unsure }) => <g transform={`translate(${x} ${y})`}><rect x="-9" y="-12" width="18" height="24" rx="2.6" fill="#fff" stroke={c} strokeWidth="1.8" strokeDasharray={unsure ? '3.4 2.8' : undefined} /><path d="M-4.6 -5.4 h9.2 M-4.6 0 h9.2 M-4.6 5.4 h5" stroke={c} strokeWidth="2" strokeLinecap="round" opacity="0.5" /></g>;
 export const Whose = () => (
