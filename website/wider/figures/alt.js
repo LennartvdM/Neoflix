@@ -40,7 +40,7 @@ export const ALT = {
   crumbs: 'Somebody lifts the lid of a cookie tin and looks in. It is empty.',
   cases: 'Somebody opens a drawer in a wall of files. There are only two folders in it.',
   rehearsed: 'A colleague lies on a bed, plays the patient and says that all is well. A doctor stands beside it, and a phone on a stand records it.',
-  whose: 'A recording lies on a table, with a label that has a question mark on it. Around it are a parent, a doctor and the hospital.',
+  whose: 'A recording lies on a table, with a label that has a question mark on it. Around it are a patient, the hospital and a doctor. Beside each are the publications that would give it to them: two, four and one. Two more lie by the question mark.',
   unseen: 'Somebody points at a recording with the monitor in it. On the other recording there is only the baby, with a question mark above it.',
   which: 'Somebody points at one recording out of five.',
   newcomer: 'A nurse in front of a new device that still has a ribbon round it. Beside it lies a very thick manual.',
