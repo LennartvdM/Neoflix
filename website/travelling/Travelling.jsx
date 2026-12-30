@@ -1065,6 +1065,8 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, d
         </button>
         {films ? null : <small>a design study</small>}
       </h1>
+      {/* The same door in words, in the same spot as on the way in. (Not on a phone: no room. Not without a film: there the question itself stands here, in full.) */}
+      {narrow || !films ? null : <button type="button" className="trv-console__contents" onClick={onAll} tabIndex={tab} title="Everything on these pages, and looking something up">Contents</button>}
       <div className="trv-console__ask">
         <b>{number(q)}</b>
         {/* Where the words stand in the film the question is among them, over its answer: then this is its name, as on the wall and on the route. */}

@@ -250,7 +250,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-console.line.open { height: 158px; background: rgba(248, 251, 255, 0.92); }
 .line .trv-console__brand small { position: absolute; left: 0; top: 74px; margin: 0; transition: opacity 0.2s; }
 .line:not(.open) .trv-console__brand small { opacity: 0; }
+.trv-console__contents { left: 140px; top: 14px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(28, 28, 110, 0.05); color: var(--ink-soft); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.trv-console__contents:hover { color: var(--brand); background: rgba(59, 91, 219, 0.14); }
 .line .trv-console__ask { left: 164px; top: 10px; width: 372px; }
+.line.films .trv-console__ask { left: 246px; width: 300px; }
 .line .trv-console__ask h2 { font-size: 20px; }
 .line .trv-console__units { left: 556px; top: 15px; }
 .line .trv-console__note { left: auto; right: 112px; top: 21px; width: auto; white-space: nowrap; }
@@ -858,6 +861,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    upright, with the film above and its caption at the foot. The same
    things in the same order (UPRIGHT in world.js). ─────────────────── */
 .snug .line .trv-console__ask { left: 154px; width: 314px; }
+.snug .line.films .trv-console__ask { left: 250px; width: 218px; }
+.snug .trv-console__contents { left: 138px; padding: 6px 11px; }
 .snug .line .trv-console__ask h2 { font-size: 17.5px; }
 .snug .line .trv-console__units { left: 474px; gap: 2px; }
 .snug .line .trv-console__units button { padding: 5px 10px; }
@@ -873,7 +878,9 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .line .trv-console__brand { left: 22px; top: 26px; }
 .upright .line .trv-console__brand button { font-size: 0; }
 .upright .line .trv-console__mark { width: 24px; height: 5px; }
-.upright .line .trv-console__ask { left: 62px; top: 9px; width: auto; right: 70px; }
+.upright .line.line .trv-console__ask { left: 62px; top: 9px; width: auto; right: 70px; }
+.upright .line .trv-console__contents { left: auto; right: 66px; top: 13px; }
+.upright:not(.pocket) .line.line .trv-console__ask { right: 172px; }
 .upright .line .trv-console__ask h2 { font-size: 22px; }
 .upright .line .trv-console__more { top: 11px; }
 .upright .line .trv-moves { top: 11px; }
@@ -1011,7 +1018,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-console.line { height: 122px; }
 .pocket.upright .trv-console.line.open { height: 330px; }
 .pocket.upright .line .trv-console__brand { left: 18px; top: 22px; }
-.pocket.upright .line .trv-console__ask { left: 56px; top: 10px; right: 84px; }
+.pocket .trv-console__contents, .lying .trv-console__contents { display: none; }
+.pocket.upright .line.line .trv-console__ask { left: 56px; top: 10px; right: 84px; }
 .pocket.upright .line .trv-console__ask h2 { font-size: 29px; }
 .pocket.upright .line .trv-console__ask b { font-size: 19px; }
 .pocket.upright .line .trv-console__more { width: 62px; height: 62px; right: 12px; top: 4px; }
@@ -1106,10 +1114,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .line .trv-console__brand button { font-size: 0; }
 .lying .line .trv-console__mark { width: 26px; height: 6px; }
 .lying .line .trv-console__brand small { display: none; }
-.lying .line .trv-console__ask { left: 84px; top: 9px; width: 400px; }
+.lying .line.line .trv-console__ask { left: 84px; top: 9px; width: 400px; }
 .lying .line .trv-console__ask h2 { font-size: 23px; }
 .lying .line .trv-console__ask b { font-size: 15px; }
-.lying.tight .line .trv-console__ask { width: 246px; top: 7px; height: 40px; gap: 9px; }
+.lying.tight .line.line .trv-console__ask { width: 246px; top: 7px; height: 40px; gap: 9px; }
 .lying.tight .line .trv-console__ask h2 { font-size: 17px; line-height: 1.1; white-space: normal; text-wrap: balance; }
 .lying .line .trv-console__units { left: auto; right: 124px; top: 13px; gap: 2px; }
 .lying .line .trv-console__units button { font-size: 16.5px; padding: 7px 13px; }

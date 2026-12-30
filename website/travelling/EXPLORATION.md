@@ -18,7 +18,7 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
-- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); "Contents" in the panel of the questions too; the old toolbox's pages leading on to their new page; 
+- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); the old toolbox's pages leading on to their new page; 
   Substance on the pages (`more`) is asked of the wider site's session: look at what it brings and merge it.
 
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
@@ -654,6 +654,14 @@ beat on and waited for the next place. It now goes beat by beat there too: 201 p
 **Learnt:** a fault that is always the same one isn't the machine.
 
 Merged: the second round of the previews (a read-along picture is shown at the stop that says most; none is ever empty).
+
+### 431. "Contents" on the questions too (2026-12-30)
+
+At every place of the story there is a button "Contents"; at the questions it was gone, and the name Neoflix led there without saying so. It stands in the panel now, in the
+same spot beside the name; upright beside the pause button. Measured with the longest name ("The family sees it") in nine windows: nothing touches. A phone has no room for it
+and keeps the door in the pages.
+
+Merged: a second scene beside the longest text on "Outside neonatology"; the team's sheet half a point smaller on paper.
 
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
