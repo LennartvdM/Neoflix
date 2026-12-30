@@ -783,6 +783,12 @@
   .nfg-compare tbody tr { padding: 34px 0 !important; } .nfg-compare tbody td { padding: 0 !important; margin-top: 18px; font-size: 16.5px; } .nfg-compare tbody td::before { display: block; } .nfg-compare tbody th { font-size: 19px !important; }
   .nfg-ways tbody tr { padding: 30px 0 !important; } .nfg-ways tbody th { padding: 0 0 4px !important; font-size: 19px !important; } .nfg-ways tbody td { padding: 0 !important; margin-top: 16px; font-size: 16.5px; line-height: 1.55; } .nfg-ways tbody td::before { display: block; margin-bottom: 2px; }
   :is(.nfg-ways, .nfg-compare) tbody tr:first-child { border-top: 0 !important; padding-top: 6px !important; } :is(.nfg-ways, .nfg-compare) tbody tr:last-child { padding-bottom: 8px !important; }
+  .nfg.nfg-views ul { gap: 44px; } .nfg.nfg-views li { padding-bottom: 14px; } .nfg.nfg-views h3 { font-size: 19px; } .nfg.nfg-views p { font-size: 17px; line-height: 1.6; } .nfg.nfg-views p + p { margin-top: 10px; }
+  .nfg .nfg-near-it { gap: 44px; } .nfg .nfg-near-it p { font-size: 17px; line-height: 1.6; } .nfg .nfg-near-it p.asked { margin-top: 12px; font-size: 16px; }
+  .nfg .nfg-missed-of { gap: 72px; } .nfg .nfg-missed-of li { gap: 20px; } .nfg .nfg-sound-of { gap: 72px; } .nfg :is(.nfg-missed-of, .nfg-sound-of) :is(h3) { font-size: 19px; } .nfg :is(.nfg-missed-of, .nfg-sound-of) p { font-size: 17px; }
+  .nfg .nfg-both section + section { margin-top: 72px; } .nfg .nfg-both h3 { font-size: 19px; } .nfg .nfg-both dl { gap: 20px; } .nfg .nfg-both dd { font-size: 17px; line-height: 1.6; }
+  .nfg.nfg-melbourne li { gap: 24px; padding: 48px 0; } .nfg.nfg-melbourne li:first-child { padding-top: 22px; } .nfg.nfg-melbourne li:last-child { padding-bottom: 22px; } .nfg.nfg-melbourne li > svg { width: min(100%, 230px); margin: 0 auto; } .nfg.nfg-melbourne b { font-size: 19px; margin-bottom: 12px; } .nfg.nfg-melbourne p { font-size: 17px; }
+  .nfg-along__piece + .nfg-along__piece { margin-top: 44px; } .nfg-along__piece > :not(svg) { margin-inline: 24px; } .nfg-along__piece p { font-size: 17px; } .nfg-along__piece dl { gap: 14px; margin-block: 20px 26px; } .nfg-along__piece dl > div { max-width: 94%; padding: 11px 16px 12px; font-size: 16.5px; line-height: 1.5; }
   .nfg-ba dl > div { padding: 24px 0; } .nfg-ba ul { gap: 28px; font-size: 16px; line-height: 1.55; } .nfg-ba section + section { margin-top: 34px; padding-top: 34px; }
 } }
 

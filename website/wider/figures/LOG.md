@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 118 · And the others (2026-12-30)
+
+Fourteen more figures looked at on a phone, on the seven pages that are mine. Seven already had the pace; seven stood with 10 to 40 px between their parts and in letters of 15 or 16: the equipment, what gets missed, the
+sound in Leiden, how the units arrange it, what parents can see, how it goes in Melbourne, and the half hour. Now 44 between cards, 72 between what has no card, 17 for the words, and what is said in the
+film no longer smaller than the rest. All of it in the one block for a phone at the end of figures.css.
+
 ### 117 · The same pace on a phone (2026-12-30)
 
 - The figures of 2026-12-29 with a scene at every step (`together.jsx`) came after the phone had got its own pace, and didn't have it: pictures of 132 wide, letters of 16, one step right on top of the next. Now a step is a beat
