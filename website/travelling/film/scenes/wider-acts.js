@@ -92,7 +92,8 @@ const beat = (s, at, long = 0.3) => Math.sin(Math.PI * clamp((s - at) / long));
  * something to say. They look up. The papers go down on the blanket, a
  * stool comes over; up they hop, and now they sit even higher. So down it
  * goes, slowly, until their eyes are level. A hand on a hand. And another
- * on top of that, which is the patient's.
+ * on top of that, which is the patient's. (The papers are large and before their face: held low they were behind the end
+ * of the bed, and without them nobody could say what was going on. 2026-12-30.)
  */
 const BED = { y: 0.38, z: 0.2 };
 const HELD = [0.09, 0.68, 0.2]; // where their hands meet, on the blanket
@@ -100,10 +101,10 @@ const HIGH = 0.5;
 const LOW = 0.2;
 const AT_BED = { x: -0.68, z: -0.06 };
 const bedMoves = poses([
-  [0, { x: -0.72, z: 0, y: 0, turn: 0.95, see: 0.9, down: 0.95, lean: 0.25, roll: 0, tall: 1 }],
-  [1.7, { see: 0.9, down: 0.95, lean: 0.25 }], [1.95, { see: 1.4, down: 0.2, lean: 0, tall: 1.05 }, quick], [2.4, { tall: 1, see: 1.4, down: 0.2 }],
+  [0, { x: -0.72, z: 0, y: 0, turn: 0.95, see: 0.95, down: 0.3, lean: 0.12, roll: 0, tall: 1 }],
+  [1.7, { see: 0.95, down: 0.3, lean: 0.12 }], [1.95, { see: 1.4, down: 0.2, lean: 0, tall: 1.05 }, quick], [2.4, { tall: 1, see: 1.4, down: 0.2 }],
   // Away with that.
-  [2.55, { lean: -0.2, down: 0.1 }], [2.9, { lean: 0.35, down: 0.5, tall: 0.97 }], [3.15, { lean: 0.35, down: 0.5 }], [3.45, { lean: 0, down: 0.1, tall: 1.03 }, quick],
+  [2.55, { lean: -0.2, down: 0.1 }], [2.9, { lean: 0.12, down: 0.4, tall: 0.97 }], [3.15, { lean: 0.12, down: 0.4 }], [3.45, { lean: 0, down: 0.1, tall: 1.03 }, quick],
   // The stool: a hand behind them, and a pull.
   [3.6, { x: -0.72, z: 0, see: 1.4, turn: 0.95 }], [3.95, { x: -0.8, z: 0.1, see: 2.4, turn: 1.3, down: 0.5, lean: 0.5, tall: 0.94 }], [4.15, { lean: 0.55 }], [4.5, { x: -0.84, lean: -0.35, tall: 1.05, down: 0.4, see: 2.0 }, quick], [4.75, { see: 1.6, lean: 0, tall: 1, x: -0.9, z: 0.1, y: 0 }],
   // And up.
@@ -134,6 +135,7 @@ export function bedside(into) {
   const one = actor({ tone: ROLE.doctor }, 1);
   worn(one.p);
   const board = bake(together(slab(0.27, 0.36, 0.025, white, { r: 0.04 }), put(slab(0.11, 0.05, 0.05, clay(INK.indigo), { r: 0.02, bevel: 0.01 }), 0, 0.17, 0.01), ...[0.07, 0, -0.07].map((y, i) => put(slab(0.18 - 0.05 * (i === 2), 0.018, 0.012, clay(INK.sky), { r: 0.006, bevel: 0.003 }), -0.01, y, 0.016))));
+  board.scale.setScalar(1.25);
   const stool = new THREE.Group();
   const seat = mesh(new THREE.CylinderGeometry(0.21, 0.19, 0.06, 32), white);
   const column = mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 16), steel);
@@ -147,7 +149,8 @@ export function bedside(into) {
   const e = new THREE.Euler();
 
   const talks = improv({ tells: [2.4, 6] }, { seed: 14, pause: [1.6, 6] });
-  return (s, clock, jolt, act) => {
+  return (since, clock, jolt, act) => {
+    const s = since - 1; // (first one has to see that they read)
     const it = playing(act);
     const listens = seg(s, 10.9, 11.3);
     // They have something to say; not now, it seems; and then they have.
@@ -186,11 +189,11 @@ export function bedside(into) {
 
     // Their hands: the board, the stool, the lever; and then the other's.
     const reads = 1 - seg(s, 3.0, 3.2);
-    const [lh, rh] = [[-0.17, 0.56, 0.62], [0.17, 0.56, 0.62]];
+    const [lh, rh] = [[-0.25, 1.1, 0.96], [0.25, 1.1, 0.96]];
     const down = seg(s, 2.6, 2.98);
-    const lies_ = [-0.1, 0.66, 0.3];
-    const held = lerp(one.on([0, 0.64, 0.66]), lies_, down);
-    a.setFromEuler(e.set(-0.85, 0, 0)).premultiply(q.setFromEuler(e.set(one.p.rotation.x, one.p.rotation.y, 0, 'YXZ')));
+    const lies_ = [-0.1, 0.66, 0.27];
+    const held = lerp(one.on([0, 1.2, 1.0]), lies_, down);
+    a.setFromEuler(e.set(-0.2, 0, 0)).premultiply(q.setFromEuler(e.set(one.p.rotation.x, one.p.rotation.y, 0, 'YXZ')));
     board.quaternion.copy(a).slerp(q.setFromEuler(e.set(-1.42, 0, 1.45, 'YXZ')), down);
     board.position.set(...held);
     board.position.y += 0.1 * Math.sin(Math.PI * down) + 0.06 * jolt;
@@ -199,8 +202,8 @@ export function bedside(into) {
     const [atBoard, take, pulls] = [reads * down, seg(s, 10.1, 10.7), span(s, 3.65, 4.05, 4.6, 4.8)];
     const falls_ = span(s, 5.02, 5.2, 5.4, 5.75); // up go the arms
     one.p.hands(
-      hold(FREE_L, [[reads, lh], [atBoard, one.to([lies_[0] - 0.13, lies_[1] + 0.03, lies_[2] + 0.02])], [falls_, [-0.6, 0.95, 0.1]], [seg(s, 9.5, 10.2), [-0.3, 0.66, 0.36]], [papers, one.to([lies_[0] - 0.06, lies_[1] + 0.06, lies_[2] + 0.02])], [away_, [-0.42, 0.9, 0.2]]]),
-      hold(FREE_R, [[reads, rh], [atBoard, one.to([lies_[0] + 0.13, lies_[1] + 0.03, lies_[2] - 0.04])], [pulls, one.to(rim_)], [falls_, [0.6, 0.95, 0.1]], [span(s, 7.55, 7.8, 9.2, 9.5), one.to([stool.position.x + 0.24, seat.position.y - 0.03, stool.position.z + 0.2])], [take, one.to([HELD[0], HELD[1] + 0.045 - 0.02 * pat, HELD[2]])], [pumping, one.to([stool.position.x + 0.24, seat.position.y - 0.03 + 0.05 * (beat(it.k, act ? act.lasts - 2.5 : 1e9) + beat(it.k, act ? act.lasts - 1.95 : 1e9)), stool.position.z + 0.2])]])
+      hold(FREE_L, [[reads, lh], [atBoard, one.to([lies_[0] - 0.17, lies_[1] + 0.03, lies_[2] + 0.02])], [falls_, [-0.6, 0.95, 0.1]], [seg(s, 9.5, 10.2), [-0.3, 0.66, 0.36]], [papers, one.to([lies_[0] - 0.06, lies_[1] + 0.06, lies_[2] + 0.02])], [away_, [-0.42, 0.9, 0.2]]]),
+      hold(FREE_R, [[reads, rh], [atBoard, one.to([lies_[0] + 0.17, lies_[1] + 0.03, lies_[2] - 0.04])], [pulls, one.to(rim_)], [falls_, [0.6, 0.95, 0.1]], [span(s, 7.55, 7.8, 9.2, 9.5), one.to([stool.position.x + 0.24, seat.position.y - 0.03, stool.position.z + 0.2])], [take, one.to([HELD[0], HELD[1] + 0.045 - 0.02 * pat, HELD[2]])], [pumping, one.to([stool.position.x + 0.24, seat.position.y - 0.03 + 0.05 * (beat(it.k, act ? act.lasts - 2.5 : 1e9) + beat(it.k, act ? act.lasts - 1.95 : 1e9)), stool.position.z + 0.2])]])
     );
     const over = seg(s, 11.2, 11.75);
     const grows = it.s('large', 1.2, 2.6); // and it was this large
