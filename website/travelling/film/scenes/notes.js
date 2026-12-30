@@ -203,7 +203,7 @@ export default function notes({ scene }) {
   const room = office(scene);
   if (!room.group.parent) room.take(group); // so that it can be made ready with the scene
   const lens = { ...inner, of: 'notes', on: false, whole: false };
-  const photo = broll('notes', { h: 2.1 }); // on the window: a real hand that writes something down, while they draw it on the board
+  const photo = broll('notes', { h: 3.6 }); // on the window: a real hand that writes something down, while they draw it on the board
   group.add(photo);
   const slips = NOTES.map(({ tone }) => {
     const o = note(tone);
@@ -236,7 +236,7 @@ export default function notes({ scene }) {
       const again = t - e > 0.5; // from the other side: they are done, and still there
       const now = again ? e + DONE : own(t);
       photo.plays(again ? e - AGAIN : own(t) - DRAW[0] - 0.1, 1 - clamp(out * 4), !!left);
-      photo.position.set(0.4 + (left ? 0 : away), 3.62, WALL.z + 0.5);
+      photo.position.set(1.0 + (left ? 0 : away), 3.7, WALL.z + 0.5);
       const there = left ? 0 : away; // (it is the same room; but if we were still on our way to it, they come along with it)
       const comes = !again && now < GO + 0.25; // on their way back to the chair
       const rest = now > DONE;
