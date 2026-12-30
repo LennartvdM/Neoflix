@@ -1,31 +1,25 @@
 /**
  * sum.jsx — the hours for one's own ward (What does it take?). The page adds them up for Leiden, and for six people; here one does it with one's own numbers. Only what the page gives:
- * half an hour for everybody who comes, and two to three hours for whoever chairs. A full circle is an hour. The hours afterwards aren't in it, and it says so. Nothing is kept. Not on paper.
+ * half an hour for everybody who comes, and two to three hours for whoever chairs. A full clock is an hour. The hours afterwards aren't in it, and it says so. Nothing is kept. Not on paper.
  */
 import React, { useEffect, useState } from 'react';
 import { Head } from './people';
 
-const [WIDE, STEP] = [15, 36];
 const half = (n) => (n % 1 ? `${Math.floor(n) || ''}½` : `${n}`);
 const span = (low, high) => `${half(low)} to ${half(high)}`;
 
-/** One hour, the first half of one, or one that may not be needed. */
-const Hour = ({ x, y, is, part = 1 }) => (
-  <g transform={`translate(${x} ${y})`} className={`hour ${is}`}><circle r="13" className="face" />{part === 1 ? <circle r="9.6" className="full" /> : <path d="M0 -9.6 A9.6 9.6 0 0 1 0 9.6 Z" className="full" />}</g>
-);
+/** An hour of somebody's time as a small clock: all of it, half of it, or one that may not be needed. */
+const Hour = ({ y, is, part = 1 }) => <g transform={`translate(18 ${y})`} className={`hour ${is}`}><circle r="13" className="face" />{part === 1 ? <circle r="9.6" className="full" /> : <path d="M0 -9.6 A9.6 9.6 0 0 1 0 9.6 Z" className="full" />}</g>;
 
-function Picture({ people }) {
-  const rows = Math.ceil(people / WIDE);
-  const top = rows * 38 + 24;
-  return (
-    <svg viewBox={`0 0 ${WIDE * STEP + 8} ${top + 78}`} aria-hidden="true">
-      {Array.from({ length: people }, (_, k) => <Head key={k} x={22 + (k % WIDE) * STEP} y={20 + Math.floor(k / WIDE) * 38} k={0.62} as={k === 0 ? 'guide' : k % 2 ? 'nurse' : 'doctor'} />)}
-      {Array.from({ length: Math.ceil(people / 2) }, (_, k) => <Hour key={k} x={22 + k * STEP} y={top + 8} is="all" part={k < Math.floor(people / 2) ? 1 : 0.5} />)}
-      <Head x={22} y={top + 54} k={0.62} as="guide" />
-      {[0, 1, 2].map((k) => <Hour key={k} x={22 + (k + 1) * STEP} y={top + 54} is={k === 2 ? 'chair maybe' : 'chair'} />)}
-    </svg>
-  );
-}
+/** Whoever comes, each with their own half hour under them; and whoever chairs, with the hours it takes them. Both rows say what they are: for a while they didn't, and nobody could have told. */
+const Rows = ({ people }) => (
+  <dl className="nfg-sum__rows">
+    <div><dt>Everybody who comes, half an hour each</dt><dd><b>{half(people / 2)} {people === 2 ? 'hour' : 'hours'}</b></dd>
+      <dd className="them" aria-hidden="true">{Array.from({ length: people }, (_, k) => <svg key={k} aria-hidden="true" viewBox="0 0 36 68"><Head x={18} y={18} k={0.62} as={k === 0 ? 'guide' : k % 2 ? 'nurse' : 'doctor'} /><Hour y={52} is="all" part={0.5} /></svg>)}</dd></div>
+    <div><dt>Whoever chairs, to prepare it</dt><dd><b>2 to 3 hours</b></dd>
+      <dd className="them" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 36 36"><Head x={18} y={18} k={0.62} as="guide" /></svg>{[0, 1, 2].map((k) => <svg key={k} aria-hidden="true" viewBox="0 0 36 36"><Hour y={18} is={k === 2 ? 'chair maybe' : 'chair'} /></svg>)}</dd></div>
+  </dl>
+);
 
 function Many({ says, one, n, set, least, most }) {
   return (
@@ -53,10 +47,10 @@ export function Sum() {
         <Many says="People who come" one="person" n={people} set={setPeople} least={2} most={30} />
         <Many says="Sessions a month" one="session a month" n={times} set={setTimes} least={1} most={8} />
       </div>
-      <Picture people={people} />
+      <Rows people={people} />
       <p className="nfg-sum__is"><b>{span(low, high)} hours</b> for a session{times > 1 ? <>, and <b>{span(low * times, high * times)} hours</b> a month</> : null}</p>
       <p className="nfg-hear" role="status">{aloud}</p>
-      <p>A circle is an hour of somebody’s time, for one session. That’s half an hour for everybody who comes, and two to three hours for whoever chairs, as in Leiden. The people in the recording also need time to look at it beforehand, and what has to be done afterwards comes on top.</p>
+      <p>With the hours as they are in Leiden. The people in the recording also need time to look at it beforehand, and what has to be done afterwards comes on top.</p>
     </div>
   );
 }

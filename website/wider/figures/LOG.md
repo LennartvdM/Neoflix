@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 161 · A sum that reads as one (2026-12-30)
+
+*And for your own ward?* (what-it-costs), where one fills in how many people come: a row of heads, a row of three circles, and a head with two and a half. Not a word beside them, and on a phone 18 px each.
+Only the paragraph under it said what a circle was. It is our own rule that a chart says that by itself (after 141); this one was from before.
+
+- **Now it is a sum**: everybody who comes, each with their own half hour under them, and how much that is; whoever chairs, to prepare it; and the total under the line. The paragraph lost the half of it that explained the picture.
+- The heads are as large on a phone as in a window, and go on on the next line. For a screen reader the two lines are words now, where there was only the total.
+- Checked with 17 people: 10½ to 11½ hours, and the page says about eleven for Leiden.
+
 ### 160 · Forgotten, and not (2026-12-30)
 
 The wider site's session wrote a new part: *Does it get in the way?* (being-recorded). Most people forget the camera, and one stays aware of it.
