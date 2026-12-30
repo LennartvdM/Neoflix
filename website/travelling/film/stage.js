@@ -188,6 +188,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const pointing = makePointing(camera);
   let led = null; // the name of what leads somewhere and is pointed at (../Leads.jsx)
   let seenLast = null; // the picture as it was drawn last: { w, h, tall }
+  let keptAt = null; // where the camera held what goes over into other colours (`calms`)
   let since = HURRY.every - 2; // how many times by a link since somebody was in a hurry
   let hurried = 0; // and how often they were
   const more = [hero, blind.touch, ...blind.ticks]; // what stands in every scene and is in none of them
@@ -280,6 +281,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       if (seenLast && now && !atOnce) {
         api.draw(second);
         cel.keeps(COLOURS);
+        keptAt = { ...seenLast };
       }
       colours(yes);
     },
@@ -673,6 +675,11 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         key.shadow.needsUpdate = !whole && !renderer.spares?.shadow && (shaded > 3 || (shaded > 1 && (!films || filmed)));
         if (key.shadow.needsUpdate) shaded = 0;
         filmed = films;
+      }
+      if (keptAt) {
+        // What goes over into this one leans in just as far.
+        const k = keptAt.tall / tall;
+        cel.goes(k, (keptAt.x - x * k) / w, 1 - k - (keptAt.y - y * k) / h);
       }
       const much = 1 - (inner?.covers?.() ?? 0);
       if (!bare) return void cel.render(scene, camera, null, null, much);
