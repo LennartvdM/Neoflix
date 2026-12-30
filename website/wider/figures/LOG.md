@@ -7,10 +7,14 @@ stands where; `scripts/figures-check.mjs` (in `build.sh`) fails when the words a
 
 ## Next
 
-- Since 2026-12-28 text and picture of a page come from one hand. Mine: a-session, what-is-recorded, the-first-look, the-staffs-say (its walk is there), the-familys-say, kept-for, the-family-sees-it.
-- All seven of mine have their walk. Now each page whole, from the answer to the sheet: what comes before the walk and after it still are the figures of the first day, and some say the same thing twice. One page a round. Done: the-staffs-say, the-familys-say, a-session.
-- Not another walk unless it is worth it (`BRIEF.md`, "When every page has a walk"). All seven have been read from top to bottom once (round 28). What is left: the walks themselves at a reader's pace, and the first screen of each page.
-- `props.jsx` has the people and the things of my walks (the wider site's session has its own, `stage.jsx`): a new picture is mostly who stands where.
+**Stopped on 2026-12-30, after round 163**: the owner found that the sessions which run by themselves have mostly done what they were for. No round was open. Whoever goes on, begins when the owner asks for something.
+
+Every part of the question pages that can use a picture has one (109 in `where.js`). Open:
+
+- **Never tried with the real thing**: a phone in somebody's hand, Safari, a screen reader. Everything was looked at in Chromium, also the phone and what is read aloud.
+- **A new part gets its drawing by hand**: `where.js` says where, `alt.js` what is read aloud. `figures-check.mjs` fails when words a drawing hangs on change, not when a part has none.
+- **The scrollytells and the first screens** were left calm on purpose (31, 122, 163).
+- The sheet with all figures (the owner has it as an artifact) is made with `scripts/figures-sheet.mjs`, and `figures-changed.mjs` says whether it has to be made again.
 
 ## For the owner
 
