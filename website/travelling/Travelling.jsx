@@ -778,7 +778,7 @@ function Satellites({ q, u, depth, flow, onLeave }) {
   return (
     <>
       {question.under.slice(0, at.slips.length).map((source, i) => (
-        <Slip key={`s${q}:${u}:${i}`} source={source} onLeave={onLeave} style={{ ...box(at.slips[i]), '--d': `${i * 90}ms` }} />
+        <Slip key={`s${q}:${u}:${i}`} source={source} onLeave={onLeave} style={{ ...box(at.slips[i]), height: 'auto', minHeight: at.slips[i].h, '--d': `${i * 90}ms` }} />
       ))}
       {cell?.film ? (
         <div

@@ -55,6 +55,26 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 117 · The same pace on a phone (2026-12-30)
+
+- The figures of 2026-12-29 with a scene at every step (`together.jsx`) came after the phone had got its own pace, and didn't have it: pictures of 132 wide, letters of 16, one step right on top of the next. Now a step is a beat
+  there too: its picture in the middle and larger, 17 for the words, and room before the next. The same for *What helps, according to Leiden*, whose lines were too long to stand beside a picture.
+- Lines that are short stay beside their picture (camera settings, to arrange with IT, when once wasn't enough): there it is a list one looks through.
+
+### 116 · Whose it is (2026-12-30)
+
+- **Who does it belong to?** (kept-for, new from the wider site's session; `own.jsx`, `Whose`): a recording with a label, and a question mark on it. A parent, the hospital and a colleague stand round it, none of them nearer: the
+  eleven publications don't agree, and don't add up either, so nothing is counted. In the first version the label hung on the doctor's side, and then it was theirs.
+
+### 115 · The walks of the others (2026-12-30)
+
+The other 58 stops looked at as well, at 836: the six walks of the wider site's session, and both of *Who is in the room?*. With the 34 of round 114 that is every stop of every walk with a stage; *What does a session look
+like?* goes by itself and isn't among them.
+
+- **For a head of department** (`decides.jsx`): *What only you can promise* and *And then you look again* had the same picture. The second is about a day, so it has a calendar now (`Calendar`, `stage.jsx`). Since today the
+  drawings in the walks of the wider site's session may be changed here; when words have to change with them, tell that session.
+- **What people said afterwards**, the last stop (`forms.jsx`): the floor ended in a line right over the heading. A walk only sees a floor that stands right under the card; there it is now, and runs on under the words.
+
 ### 114 · Nobody behind the words (2026-12-29)
 
 All 34 stops of six walks looked at in the real layout, at 836.

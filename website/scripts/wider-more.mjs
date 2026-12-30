@@ -62,7 +62,10 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
   // As a visitor would ask it, in a whole sentence.
   ['can parents refuse', 'the-familys-say'], ['what if someone makes a mistake on video', 'a-mistake'], ["my colleagues don't want to be filmed", 'the-staffs-say', 'being-recorded'], ['who watches the video', 'kept-for', 'the-room'],
   ['how long do you keep the videos', 'kept-for'], ['template', 'agreement', 'proposal'], ['mortality', 'does-it-work'], ['residents', 'the-room', 'the-first-look', 'what-it-costs'], ['where do I start', 'how-to-begin'], ['Which camera do we need?', 'what-is-recorded'], ['proof', 'does-it-work'], ['cheap camera', 'what-it-costs', 'what-is-recorded'], ['low resource', 'like-ours'], ['simulation', 'elsewhere'], ['can I practise without a patient', 'elsewhere'], ['tunnel vision', 'we-debrief'], ['adult patients', 'elsewhere'], ['death of a baby', 'a-mistake'], ['stress after a bad outcome', 'a-mistake'], ['operating room', 'elsewhere'], ['my colleagues are not interested', 'how-to-begin'], ['new colleagues', 'other-uses'], ['another department', 'elsewhere'],
-  ['who do I contact', 'like-ours'], ['small hospital', 'like-ours'], ['how do I convince my manager', 'proposal', 'to-decide'], ['Monash', 'other-uses', 'the-room', 'a-session', 'like-ours']]) {
+  ['who do I contact', 'like-ours'], ['small hospital', 'like-ours'], ['how do I convince my manager', 'proposal', 'to-decide'], ['Monash', 'other-uses', 'the-room', 'a-session', 'like-ours'],
+  // What led nowhere, or to the wrong page, on 2026-12-29.
+  ['is it GDPR proof', 'the-familys-say'], ['who owns the recording', 'kept-for'], ['do parents have to sign', 'the-familys-say'], ['does it save lives', 'does-it-work'], ['what if the baby dies', 'a-mistake'], ['how long is a session', 'a-session'], ['my boss says no', 'proposal', 'to-decide'],
+  ['shame', 'being-recorded'], ['can I be punished', 'a-mistake', 'being-recorded'], ['hierarchy', 'the-room']]) {
   const got = find(asked).slice(0, 2).map((x) => x.sheet || x.page);
   if (!where.some((w) => got.includes(w))) wrong.push(`looking up “${asked}” leads to ${got.join(' and ') || 'nothing'}`);
 }

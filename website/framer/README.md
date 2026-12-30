@@ -1,0 +1,48 @@
+# website/framer/ — the site in Framer
+
+For the Framer Awards 2026 (the owner, 2026-12-29). neoflix.care stays on Netlify as it is; this is the bridge to a project in Framer. The log: `LOG.md`.
+
+```bash
+cd website
+node framer/build.mjs                    # everything Framer needs → framer/out/ (not in git)
+node framer/stand-in.mjs                 # Framer's part played by us: server render, then the browser
+node framer/look.mjs <folder> '/@9000'   # pictures of that, and what goes wrong or is fetched
+npm i --no-save framer-api@5.2.1
+node framer/push.mjs --dry               # the whole way, nobody at the other end
+FRAMER_PROJECT=… FRAMER_API_KEY=… node framer/push.mjs   # into the project. Never publishes.
+```
+
+A newer version of the site drops in by running `build` and `push` again; without a key: `build`, `stand-in` to look, `send`, upload `code.json` and `content.json`, run `in-framer.js` and `cms-in-framer.js` with those addresses, publish. Nothing of the site is copied or forked; the few swaps are listed at the top of `build.mjs`.
+
+## What is native, what is code (to say so in the entry)
+
+| Framer's own | Code components |
+|---|---|
+| Pages, their addresses (`/questions/<slug>`), navigation, layout, breakpoints | `NeoflixStory`: the 3D film one walks through, with its own captions and buttons |
+| All text of the pages: two CMS collections, Pages and Parts, in Framer's text styles | `NeoflixScene`: one living place of that film above a page; the place comes out of the CMS |
+| Tables, lists, sources, page before and next | `NeoflixFigure`: the drawing that belongs to a part; about 50 of them hold the words of that part as well |
+
+`NeoflixFrame` stands between the two; `NeoflixEngine` and `engine/` are three.js and our own source, bundled. The engine is handed Framer's React.
+`NeoflixLookup` is the search on the contents.
+Overrides on what is Framer's own: `NeoflixBack` (back to that place in the film), `NeoflixParts` (an address for each part), `NeoflixUse` (the lines of "What there is to use" lead to a part).
+
+## The pages in Framer
+
+`stand-in.mjs` draws them as they are to be made there; its CSS is the measure.
+
+- `/` is `NeoflixStory`, all of the window.
+- `/questions`: the collection Pages as three lists by Chapter (The story, Eight questions, Your unit): Picture, Tag, Title.
+- `/questions/<slug>`, the page of the collection Pages. Left, the text: Title, Answer with Not known and Sources beside it; where Has units is on, four cards (Leiden, Vienna, Philadelphia, Melbourne), each with `NeoflixFigure`, Unit 0 to 3; then
+  the collection Parts, filtered on Page, by Order: Name, Text beside `NeoflixFigure` (Figure is its Part; Text only where Says all is off), From. Right, 340 wide and sticky: `NeoflixScene` with Place, "Back to the film" (Film address), before and next.
+- Text styles: Space Grotesk 500 at 58, 30 and 18; Inter at 17, 15 and 13; labels Inter 600 at 12, wide, #0c6a70. Ink #16163a, headings #1c1c6e, links #3b5bdb, ground #dfe7f3.
+
+## Rights
+
+The owner, 2026-12-29: "Everything on the site is copyright to either Veerle or me … she owns the rights, but the design is all mine … outside of us there's no copyrighted work." So copyright holds nothing back. Veerle's yes to entering it is
+the owner's to get. And: "The movie is public. And the old version of the site is
+public." So the footage in the film, the stills of the session film and the units' mail addresses are in; `--no-footage` and `--no-mail` leave them out. The toolbox's three clips aren't taken along yet. There is no hospital logo. Going live stays the owner's yes.
+
+## The key
+
+Site Settings → General → API keys. The client signs in at `api.framer.com` with `Authorization: Token <key>`, over a WebSocket. In a Claude cloud session the key is saved with
+the secure form (`request_credential`: that host, header Authorization, prefix Token) and never seen by anybody; `FRAMER_API_KEY` is then any word.

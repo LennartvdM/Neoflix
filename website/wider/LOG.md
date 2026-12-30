@@ -31,10 +31,19 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 135 · Asked as a colleague would
+
+Thirty-four things typed into the field on the contents page, as somebody on a ward would put them. Expected a few misses. Four gave nothing ("my boss says no", "shame", "punished", "hierarchy") and six led somewhere else: "does it save lives" to the equipment,
+"what if the baby dies" too. **Now** all ten lead to the page one means, and they are in the build's test. No text changed. "Who owns the recording" led to a page that didn't say. I had written here that none of our
+sources does, looked, and one does: Walsh 2023, on operations. So "How long do you keep it?" has a part more: *Who does it belong to?*
+
+- **Lesson:** the words people are uneasy with are the ones a page avoids, and so the search didn't know them.
+- **And:** a question the search can't answer is a question for the material.
+
 ### 134 · Every named part has its picture
 
 The illustration's round 113 merged and read beside the text: "What helps, according to Leiden" (four pictures, one a line) and "In your own department" (a colleague plays the patient). Both say what the text says. In a window of 1026 the four stand as
-three and one; two and two would be calmer. Told.
+three and one; two and two would be calmer. Told, and done.
 
 ### 133 · The first sentence on the contents
 

@@ -768,6 +768,9 @@
   .nfg-crew-of dl > div { grid-template-columns: minmax(0, 176px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 6px 26px; align-items: start; padding: 18px 0; } .nfg-crew-of :is(dt, dd, .more) { grid-column: 2; } .nfg-crew-of .more { margin-top: 4px; }
 }
 @media screen { @container (max-width: 480px) {
+  .nfg .nfg-by-step { padding-block: 20px 28px; } .nfg .nfg-by-step li { gap: 28px; padding: 52px 0; } .nfg .nfg-by-step li:first-child { padding-top: 16px; } .nfg .nfg-by-step li:last-child { padding-bottom: 12px; }
+  .nfg .nfg-by-step svg { width: min(100%, 216px); margin: 0 auto; } .nfg .nfg-by-step b { font-size: 19px; line-height: 1.45; } .nfg .nfg-by-step p { margin-top: 14px; font-size: 17px; line-height: 1.6; }
+  .nfg-helps .nfg-set-so { gap: 64px !important; } .nfg-helps .nfg-set-so li { grid-template-columns: minmax(0, 1fr); gap: 22px; } .nfg-helps .nfg-set-so svg { max-width: 216px; margin: 0 auto; } .nfg-helps .nfg-set-so p { font-size: 17px; line-height: 1.6; }
   .nfg .nfg-ran-of { gap: 72px; } .nfg .nfg-ran-of > div { display: block; } .nfg .nfg-ran-of svg { max-width: none; margin-bottom: 18px; } .nfg-ran-of dt { font-size: 19px; } .nfg-ran-of dd { margin-top: 8px; font-size: 17px; line-height: 1.6; } .nfg-yours-of dd p { margin-top: 16px !important; }
   .nfg .nfg-got-of, .nfg .nfg-teach-of { gap: 72px; } .nfg-got-of p, .nfg .nfg-teach-of p { font-size: 17px; line-height: 1.6; } .nfg-teach-of h3 { margin-top: 18px; font-size: 19px; } .nfg .nfg-teach-of p { margin-top: 8px; }
   .nfg .nfg-grew-of { gap: 72px; } .nfg .nfg-grew-of svg { max-width: none; } .nfg-grew-of li:nth-child(n) svg { width: 100%; } .nfg-grew-of b { margin-top: 18px; } .nfg-grew-of p { margin-top: 8px; font-size: 17px; line-height: 1.6; } .nfg-grew-of small { margin-top: 8px; font-size: 15px; }

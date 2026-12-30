@@ -601,6 +601,7 @@ illustration session's round 114: at "Asking three times" the heads of the front
 
 The second round of the transition, merged, on the owner's "fading is allowed but it can't be what carries it". Nothing on the page fades in any more. The paper is laid upwards right behind the film's feet as that withdraws, over the film's sentence; the name, the answer and what stands
 beside it start apart and come to lie against each other; what frames it comes down from the top, last. Back, the paper sinks and uncovers the sentence, which had never left. Looked at every 60 ms, there and back, at 1185: with every fade taken out it reads the same.
+**The owner, on the recording of it: "yes that's much better".** The merge had missed its last fix (at 927 the box under the answer lay over the answer's last lines on the way up); that came in just after round 424.
 
 ### 422. The two cards at the end of a page are alike (2026-12-29)
 
