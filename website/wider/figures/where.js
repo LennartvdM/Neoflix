@@ -96,7 +96,7 @@ export const WHERE = {
     'Introducing something new': beside('newcomer'),
     'For teaching': { figure: 'teach', how: 'instead', whole: true, high: 330 },
     'From a recording to a study': { figure: 'study', how: 'instead', whole: true, high: 1000, holds: ['Something keeps coming back', 'It becomes a question', 'You look at it properly', 'There’s an answer', 'And you can look again', '68 couples had agreed, and in the end twenty babies could take part', 'In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation.'] },
-    'Something they hadn’t known': { ...beside('attempt'), holds: ['An attempt took 65 seconds on average, while the guideline there says 30.'] },
+    'Something they hadn’t known': { ...beside('attempt'), high: 300, holds: ['An attempt took 65 seconds on average, while the guideline there says 30.', 'With a video laryngoscope the first attempt succeeded less often than without one'] },
     'Before any other use': beside('blur'),
     'Coaching in Melbourne': beside('two'),
     'On your own ward': beside('keep'),
