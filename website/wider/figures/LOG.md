@@ -57,7 +57,7 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ### 127 · Two, four, one, and two who don't know (2026-12-30)
 
-Every text with numbers in it laid beside its figure, as the stopwatch had asked for: does the figure say what the text counts? Fifteen of them.
+Every text with numbers in it laid beside its figure, as the stopwatch had asked for: does the figure say what the text counts? Fourteen of them.
 
 - *Who does it belong to?* (`kept-for`) didn't. It had a patient, the hospital and a doctor round a recording with a question mark, and the text says how many publications give it to whom. Now those lie with each of
   them, one of the hospital's four dotted because it makes a reservation, and two by the question mark. *Kept.* That is nine of the eleven; what the other two say isn't in the text, so it isn't in the picture.
