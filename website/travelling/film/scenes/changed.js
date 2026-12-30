@@ -38,7 +38,7 @@ import { FLAT, monitored, screenOf } from '../carry.js';
 import { hold, poses } from '../acting.js';
 import { improv, whole } from '../improv.js';
 import { idly, life, onFoot, reel } from '../life.js';
-import { bake, together } from './changed-bits.js';
+import { bake, together, water } from './changed-bits.js';
 import { balloon, chat } from './asks.js';
 
 const JOURNEY = 5.2;
@@ -104,15 +104,7 @@ const SAFE = 0.68; // where the box goes: dry
 // (Each of the three is one thing that leads somewhere, with who is at it: pointing.js.)
 function gloves() {
   const g = leads(new THREE.Group(), 'gloves');
-  const bowl = mesh(new THREE.LatheGeometry(new THREE.SplineCurve([[0, 0.4], [0.2, 0.42], [0.33, 0.52], [0.36, 0.62], [0.33, 0.625], [0.27, 0.54], [0.14, 0.48], [0, 0.47]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(40), 40), clay('#ffffff'));
-  const foot = mesh(new THREE.CylinderGeometry(0.09, 0.17, 0.42, 28), clay(INK.sky));
-  foot.position.y = 0.21;
-  const pipe = pill(0.034, 0.52, clay(INK.slate));
-  pipe.position.set(0, 0.72, -0.34);
-  const bend = mesh(new THREE.TorusGeometry(0.13, 0.034, 12, 24, Math.PI), clay(INK.slate));
-  bend.rotation.y = Math.PI / 2;
-  bend.position.set(0, 0.98, -0.21);
-  const basin = bake(together(bowl, foot, pipe, bend));
+  const basin = bake(water());
   basin.position.x = -0.48;
   const shelf = slab(0.96, 0.42, 0.06, clay(INK.sky), { r: 0.1 });
   shelf.rotation.x = -Math.PI / 2;

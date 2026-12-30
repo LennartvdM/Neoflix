@@ -846,6 +846,18 @@ merged; their advice was to look at the film in the same way. **Looked at:** eve
 **Measured:** the same picture four times in a row there; before it, after it, under the pointer and back in the film it moves. **Kept.**
 **Learned:** what is right beside most of a page can be wrong beside one paragraph of it. The film goes by the page, the text by the paragraph.
 
+### 453. The film, seen by somebody without its words (2026-12-30)
+
+What the illustration session did with the drawings, done with the film: somebody who knows nothing of us got the sixteen places as pictures only, in order, and said of each what they saw.
+**It carries by itself.** Their story: "A doctor finds she can't pass on what she experienced during an operation. She films it from her forehead, reviews it, simplifies it and discusses it with her team. The recording spreads,
+others learn the method, and in the end everyone carries the same picture." `beside` and `peer` were the clearest. The looping line they were sure of only at `peer`, the eighth.
+**Mended:** on the wall of the fork, the room of "What changed because of it?" ("a green room with an empty table and a small object on the wall means nothing to me"). There was a joke of ours in it, a box on a shelf just too
+high; its page and Leiden's own room tell of gloves beside a sink. So does the wall now: somebody washes, shakes their hands, the drops land on the gloves; who looks sees a colleague put them where it is dry. The basin is made in one place
+(`water` in `changed-bits.js`). `travelling-heads.mjs`: first the basin's edge in a head, then nothing, on a phone neither. **Kept.**
+**Left, from the same reading:** the round picture on the first scene's monitor was taken for a heart or a tumour: it should be a way in, not a lump (it is in the baked opening as well: `travelling-opening.mjs`, some 25 minutes). `packet`: a ribbon,
+a suitcase, a shelf and a globe at once. The real footage "feels like it comes from another film" (from stills: how it comes and goes wasn't in them; how it looks is the owner's choice).
+**Learned:** a small act has to tell the same thing as what it leads to, or it is a riddle. And a reader without the words costs one question and finds what we can't see any more.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

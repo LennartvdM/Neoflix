@@ -6,7 +6,7 @@
  * 2,000. Given two poses it can go from one to the other (`.open(k)`).
  */
 import * as THREE from 'three';
-import { GROUND, capGeometry, clay, hand, mix, person, stands, thread, v3 } from '../kit.js';
+import { GROUND, INK, capGeometry, clay, hand, mesh, mix, person, pill, stands, thread, v3 } from '../kit.js';
 import { tieOf } from '../ties.js';
 
 /** The same shape as `geo` with fewer facets, where that is known how. */
@@ -86,6 +86,19 @@ export const together = (...all) => {
   g.add(...all);
   return g;
 };
+
+/** A basin on a foot, with its tap: 0.36 to either side, its edge at 0.62. */
+export function water() {
+  const bowl = mesh(new THREE.LatheGeometry(new THREE.SplineCurve([[0, 0.4], [0.2, 0.42], [0.33, 0.52], [0.36, 0.62], [0.33, 0.625], [0.27, 0.54], [0.14, 0.48], [0, 0.47]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(40), 40), clay('#ffffff'));
+  const foot = mesh(new THREE.CylinderGeometry(0.09, 0.17, 0.42, 28), clay(INK.sky));
+  foot.position.y = 0.21;
+  const pipe = pill(0.034, 0.52, clay(INK.slate));
+  pipe.position.set(0, 0.72, -0.34);
+  const bend = mesh(new THREE.TorusGeometry(0.13, 0.034, 12, 24, Math.PI), clay(INK.slate));
+  bend.rotation.y = Math.PI / 2;
+  bend.position.set(0, 0.98, -0.21);
+  return together(bowl, foot, pipe, bend);
+}
 
 /** A small person in two pieces: the body, and a head that can still turn. `.look(x, y)`, `.lean(k)`. `pose(p)`: what they wear and hold. */
 export function figure({ tone, size = 1, hands = true, pose = null }) {
