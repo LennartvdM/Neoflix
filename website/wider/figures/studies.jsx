@@ -25,9 +25,9 @@ const OTHERS = [
   { what: 'Trauma care', where: 'Scherer', out: [['up', 'Following the guideline, within a month']], but: 'Feedback without a recording had changed nothing, but the teams weren’t the same ones' },
   { what: 'A new trauma team', where: 'Murray', out: [['up', 'Communication and leadership']], but: 'It’s what they thought of it themselves' },
   { what: 'Cardiac arrest', where: 'Brooks', out: [['up', 'Shorter interruptions for checking the pulse']], but: 'In the same period, which doesn’t show that it was because of the review' },
-  { what: 'Doctors in training', where: 'Robbrecht, eleven studies', out: [['up', 'Something, in most of them']], but: 'Most had no group to compare with' },
+  { what: 'Doctors in training', where: 'Robbrecht, eleven studies', out: [['up', 'Knowledge, skills or behaviour, in most of them']], but: 'Most had no group to compare with' },
   { what: 'Practising in Uganda', where: 'Odongkara', out: [['up', 'The score, somewhat, in the half year after a training']], but: 'Who looked at recordings was decided by lot. On a mannequin, not at real births' },
-  { what: 'New doctors in Sydney', where: 'Wyer', out: [['same', 'Putting on protective clothing']], but: 'Compared with only talking it over. A small group' },
+  { what: 'New doctors in Sydney', where: 'Wyer', out: [['same', 'Putting on protective clothing']], but: 'Compared with only talking it over: both groups improved somewhat. A small study' },
   { what: 'Trauma teams', where: 'Othman, 28 studies', out: [['up', 'Working together, and keeping to the protocol'], ['open', 'Whether it lasts, and whether patients are better off']], but: 'Little evidence for the last two' },
 ];
 const SIGNS = {

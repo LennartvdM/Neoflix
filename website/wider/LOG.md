@@ -32,6 +32,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 141 · A sign for every outcome
+
+The illustration's round 131, on "What the studies found": the eight studies without a percentage in rows, with better, no better, worse or not known for each outcome. Held against the summaries once more: right, the "worse" with Nadler too (the score for
+intubation went down, and clearly so, the authors write). Two lines of ours made clearer: what improved in Robbrecht's eleven studies, and that in Sydney both groups improved.
+
 ### 140 · Every other "half"
 
 After round 139 the other rounded numbers in our texts looked up again: the 68 points about the sessions (38 in the first three months; 24 on safety, 18 on logistics), the forms never filled in (118 of 297), the tips (84 of 120), the women on Pemba who couldn't be asked
