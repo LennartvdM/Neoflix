@@ -169,7 +169,21 @@ const Deleted = () => (
   </Scene>
 );
 
+/** Most of them forget that it is there: one works on, and somebody has hung a stethoscope on it. One doesn't forget (Being recorded yourself). */
+const Forgotten = () => (
+  <Scene>
+    <Shade x={76} w={72} /><Shade x={178} w={28} />
+    <Person x={37} y={FLOOR - 26} k={1.2} as="doctor" look={0.45} hands={[]} /><Person x={103} y={FLOOR - 26} k={1.2} as="nurse" look={0.95} hands={[]} />
+    <path d="M26 190 V200 M122 190 V200" stroke={LINE} strokeWidth="5" strokeLinecap="round" /><path d="M16 164 H132 V184 Q132 190 126 190 H22 Q16 190 16 184 Z" fill="var(--c-wash)" stroke={LINE} strokeWidth="1.8" /><rect x="10" y="158" width="128" height="10" rx="5" fill="#fff" stroke={LINE} strokeWidth="1.8" />
+    <g transform="translate(74 149) scale(0.8)"><Child /></g><Hand x={50} y={151} as="doctor" /><Hand x={34} y={155} as="doctor" /><Hand x={114} y={155} as="nurse" />
+    <path d="M178 112 L162 200 M178 112 L194 200 M178 112 V192" stroke={LINE} strokeWidth="4" strokeLinecap="round" /><path d="M180 112 L208 122" stroke={LINE} strokeWidth="4.6" strokeLinecap="round" />
+    <rect x="154" y="74" width="48" height="36" rx="8" fill="var(--c-pen-soft)" stroke={LINE} strokeWidth="1.8" /><circle cx="164" cy="92" r="11" fill="var(--c-pen-dark)" />
+    <g fill="none" stroke="var(--c-senior)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M201 117 Q194 136 198 156" /><path d="M201 117 Q212 128 210 142 M210 142 Q204 148 205 156 M210 142 Q216 148 215 156" /></g><circle cx="198" cy="160" r="6" fill="var(--c-wash-cool)" stroke="var(--c-senior)" strokeWidth="2" />
+  </Scene>
+);
+
 export const SCENES = {
+  forgotten: Forgotten,
   beforehand: Beforehand, deleted: Deleted,
   presented: Presented,
   known: Known,

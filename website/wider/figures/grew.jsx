@@ -41,7 +41,7 @@ export const Grew = ({ part }) => (
   <ol className="nfg-grew-of">
     {part.rows.map(([from, what, why], n) => {
       const [It, wide] = SCENES[n];
-      return <li key={from}><svg viewBox={`0 0 ${wide} 150`} aria-hidden="true"><It /></svg><b>{from}</b><p>{what === 'The same' ? 'The same recordings' : what}.</p><small>{why}</small></li>;
+      return <li key={from}><svg viewBox={`0 0 ${wide} 150`} preserveAspectRatio="xMidYMax slice" className={n ? undefined : 'low'} aria-hidden="true"><It /></svg><b>{from}</b><p>{what === 'The same' ? 'The same recordings' : what}.</p><small>{why}</small></li>;
     })}
   </ol>
 );
