@@ -641,6 +641,11 @@ because only there its own height is known). In a narrow window an answer with a
 
 Merged: the five small portraits beside a quote, new from the owner's own shots, each of who says it while they say it.
 
+### 429. Pictures for the FAQ (2026-12-30)
+
+Merged and looked at (1185 and 384 wide), from the illustration session: a price tag with a nought, the recordings behind a lock in one's own hospital, an empty cookie jar, and
+"What can we use and share?" as a card by kind of material, with its text in full folded under it. No words changed.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
