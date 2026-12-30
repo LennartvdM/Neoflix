@@ -27,7 +27,7 @@ const plugins = [{
   setup(b) {
     b.onResolve({ filter: /^framer$/ }, () => ({ path: 'framer', namespace: 'given' }));
     b.onLoad({ filter: /.*/, namespace: 'given' }, () => ({ contents: FRAMER, resolveDir: here }));
-    b.onLoad({ filter: /NeoflixMedia\.tsx$/ }, ({ path }) => ({ contents: readFileSync(path, 'utf8').replaceAll('__MEDIA__/', '/media/'), loader: 'tsx' }));
+    b.onLoad({ filter: /NeoflixMedia\.tsx$/ }, ({ path }) => ({ contents: `export default ${JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(readFileSync(resolve(from, 'media.json'), 'utf8'))).map(([file, { name }]) => [file, `/media/${name}`])))}`, loader: 'tsx' }));
   },
 }];
 const PAGE = `import * as React from 'react'; import Story from './code/NeoflixStory.tsx'; import Scene from './code/NeoflixScene.tsx'; import Figure from './code/NeoflixFigure.tsx'; import Lookup from './code/NeoflixLookup.tsx';
@@ -54,8 +54,8 @@ await build({ ...common, stdin: { contents: `import React from 'react'; import {
 const { render } = await import(pathToFileURL(resolve(out, '../server/server.mjs')));
 // The layout as it is to be made in Framer, with Framer's own frames and text styles (README.md, "The pages in Framer").
 const CSS = `body{margin:0;background:#dfe7f3;color:#16163a;font:17px/1.7 Inter,system-ui} a{color:#3b5bdb;text-underline-offset:3px} nav{font-size:15px;color:#454a6c} nav a{color:#454a6c;text-decoration:none}
-.page{display:grid;grid-template-columns:minmax(0,1fr) 340px} .text{background:linear-gradient(#f7f9fd,#edf2fa);border-radius:0 24px 24px 0;padding:22px 52px 140px} aside{position:sticky;top:0;height:100vh;box-sizing:border-box;padding:0 22px;display:flex;flex-direction:column;gap:18px}
-.film{height:340px;margin:0 -22px} .back{align-self:start;padding:8px 14px;border-radius:99px;background:#c3d0ea;color:#1c1c6e;font:600 14px Inter;text-decoration:none} aside nav{display:grid;gap:14px} aside nav a{font:500 18px/1.3 'Space Grotesk',Inter;color:#1c1c6e;border-top:1px solid #c3cee4;padding-top:10px}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 340px} .text{background:linear-gradient(#f7f9fd,#edf2fa);border-radius:0 24px 24px 0;padding:22px 52px 140px} .page>aside{position:sticky;top:0;height:100vh;box-sizing:border-box;padding:0 22px;display:flex;flex-direction:column;gap:18px}
+.film{height:340px;margin:0 -22px} .back{align-self:start;padding:8px 14px;border-radius:99px;background:#c3d0ea;color:#1c1c6e;font:600 14px Inter;text-decoration:none} .page>aside>nav{display:grid;gap:14px} .page>aside>nav a{font:500 18px/1.3 'Space Grotesk',Inter;color:#1c1c6e;border-top:1px solid #c3cee4;padding-top:10px}
 i{display:block;font:600 12px/1.6 Inter;letter-spacing:.12em;text-transform:uppercase;color:#0c6a70}
 h1{font:500 58px/1.05 'Space Grotesk',Inter;color:#1c1c6e;letter-spacing:-.02em;margin:60px 0 30px;max-width:16em} h2{font:500 30px/1.15 'Space Grotesk',Inter;color:#1c1c6e;margin:0 0 24px} h3{font:600 17px/1.4 Inter;color:#1c1c6e;margin:20px 0 4px} section{margin-top:110px;max-width:1000px}
 .answer{display:grid;grid-template-columns:minmax(0,660px) 230px;gap:0 90px;max-width:1000px} .notes{font-size:13px;line-height:1.5;color:#454a6c;border-left:1px solid #c3cee4;padding-left:20px} .notes h3{font-size:13px;margin-top:0} .notes ul{list-style:none;padding:0} .notes p{margin:4px 0 18px}

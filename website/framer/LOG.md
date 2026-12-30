@@ -129,3 +129,13 @@ The owner added the record; it worked at once, certificate and all, without publ
 `NeoflixLookup` stands on the contents, under the introduction: the site's own search (`wider/find.js`), its own examples and its own dress; what it finds leads to that part here. Only its few lines of markup are written again (`engine/lookup.jsx`), because `Lookup` in `Page.jsx` isn't exported. Seen on story.neoflix.care at 1440 and 390: it finds, the link opens, no errors; all 24 addresses at 390 again: nothing too wide.
 
 **Left:** the toolbox's clip; Safari and a real phone; the whole site's description in the browser (harmless). Apart from those: the sprint.
+
+## 11 · The current build, whole (2026-12-30)
+
+The owner: "The framer site lacks a ton of things that the current build has." Right: I had cut the site's own pages out of the interface and made plain ones in Framer in their place, so "Read more" left the film, and the column, the threads, "On this page", the dots, the moments, the clips, the sheets and the page-by-page turning were gone.
+**Now `Page.jsx` is not swapped any more.** A page opens beside the film, which goes on, as on the site; its address is `/?read=<slug>`, the way `site.js` itself has it where it has no addresses. So a next sprint brings everything along by itself.
+**Framer's own pages stay** at `/questions/<slug>`, out of the CMS, for links, for search and to edit; their button now is "Read this beside the film" and opens that same page there. Who walks in by the film doesn't meet them: say so honestly in the entry.
+**Brought in:** claude/vigilant-gates-7qrzzs as of 57ce417b, code and CMS. The CMS program ran for real for the first time: 54 items changed, none new, none gone.
+**On the way:** a pale picture is found by its file's name, which Framer changes (`paleOf`). `on-framer.json` keeps what is on Framer's servers by its contents: only what changed goes up. Sheets to write in stand in the code as data. On paper Framer's boxes cut a page off after one sheet: opened for print.
+**Seen live:** opening a page out of the film, Back and Forward, a line of "What there is to use" landing on its part, column and dots, a phone, the way from a Framer page to the film; 24 addresses at 390 without errors. Printing whole seen in the stand-in.
+**Left:** the plain pages lack the clips. Safari, a real phone.

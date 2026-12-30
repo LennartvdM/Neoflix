@@ -18,7 +18,7 @@ A newer version of the site drops in by running `build` and `push` again; withou
 
 | Framer's own | Code components |
 |---|---|
-| Pages, their addresses (`/questions/<slug>`), navigation, layout, breakpoints | `NeoflixStory`: the 3D film one walks through, with its own captions and buttons |
+| Pages, their addresses (`/questions/<slug>`), navigation, layout, breakpoints | `NeoflixStory`: the site's whole interface: the 3D film one walks through, and beside it the pages (`/?read=<slug>`) with their column, threads and sheets |
 | All text of the pages: two CMS collections, Pages and Parts, in Framer's text styles | `NeoflixScene`: one living place of that film above a page; the place comes out of the CMS |
 | Tables, lists, sources, page before and next | `NeoflixFigure`: the drawing that belongs to a part; about 50 of them hold the words of that part as well |
 

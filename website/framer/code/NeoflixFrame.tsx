@@ -25,6 +25,7 @@ const OURS = `
 .trv.nfx-scene { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; overflow: hidden; background: none; display: block; }
 .trv.nfx-figure { position: static; inset: auto; z-index: auto; overflow: visible; animation: none; min-height: 0; height: auto; width: 100%; padding: 0; background: none; display: block; place-items: normal; place-content: normal; font: 17px/1.6 var(--text); container: part leaf / inline-size; }
 .trv-words__film { display: none !important; }
+@media print { *:has(.trv-pg__leaf):not(.trv):not(.trv *) { display: block !important; position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; transform: none !important; contain: none !important; } }
 `
 
 class Falls extends React.Component<{ children: React.ReactNode }, { wrong: boolean }> {

@@ -12,9 +12,10 @@ const code = {};
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(resolve(dir, e.name)) : (code[relative(resolve(out, 'code'), resolve(dir, e.name))] = readFileSync(resolve(dir, e.name), 'utf8'))));
 walk(resolve(out, 'code'));
 const media = JSON.parse(readFileSync(resolve(out, 'media.json'), 'utf8'));
-const images = Object.fromEntries(Object.entries(media).filter(([path]) => path.endsWith('.webp')).map(([path, { name }]) => [path, `data:image/webp;base64,${readFileSync(resolve(out, 'media', name)).toString('base64')}`]));
+const there = JSON.parse(readFileSync(resolve(out, '../on-framer.json'), 'utf8'));
+const images = Object.fromEntries(Object.entries(media).filter(([path, { sha }]) => path.endsWith('.webp') && there[path]?.sha !== sha).map(([path, { name }]) => [path, `data:image/webp;base64,${readFileSync(resolve(out, 'media', name)).toString('base64')}`]));
 for (const [name, it] of Object.entries({ code, images, content: JSON.parse(readFileSync(resolve(out, 'content.json'), 'utf8')) })) {
   writeFileSync(resolve(out, `send/${name}.json`), JSON.stringify(it));
   console.log(`${name}.json ${Math.round(statSync(resolve(out, `send/${name}.json`)).size / 1024)} kB`);
 }
-console.log('by themselves:', Object.entries(media).filter(([path]) => !path.endsWith('.webp')).map(([path, { name }]) => `${path} (${name})`).join(', '));
+console.log('by themselves:', Object.entries(media).filter(([path, { sha }]) => !/\.(webp|docx)$/.test(path) && there[path]?.sha !== sha).map(([path, { name }]) => `${path} (${name})`).join(', '));
