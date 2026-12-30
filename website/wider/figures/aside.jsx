@@ -66,8 +66,8 @@ const Adjusted = () => (
     <Chair />
     <div className="nfg-counted" aria-hidden="true">
       <p>The <b>68 points</b> were about</p>
-      <svg viewBox="0 0 180 90" className="block">{POINTS.map((kind, n) => <circle key={n} cx={6.5 + (n % 12) * 15} cy={7.5 + Math.floor(n / 12) * 15} r="5" className={kind} />)}</svg>
-      <ul className="key">{ABOUT.map(([kind, many, what]) => <li key={kind}><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" className={kind} /></svg><span><b>{many}</b> {what}</span></li>)}</ul>
+      <svg aria-hidden="true" viewBox="0 0 180 90" className="block">{POINTS.map((kind, n) => <circle key={n} cx={6.5 + (n % 12) * 15} cy={7.5 + Math.floor(n / 12) * 15} r="5" className={kind} />)}</svg>
+      <ul className="key">{ABOUT.map(([kind, many, what]) => <li key={kind}><svg aria-hidden="true" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" className={kind} /></svg><span><b>{many}</b> {what}</span></li>)}</ul>
     </div>
   </>
 );
