@@ -6,7 +6,8 @@ is laid out by what it is and never by hand: `Page.jsx` puts each in the same fr
 ## The four rules (`layout.css`)
 
 1. **A section goes by the room its frame has**, never by the window. The same section stands on a page as wide as the window, beside the film, in a side panel and on a phone. So a new breakpoint
-   is `@container` (the frame), and never `@media (width)`.
+   is `@container` (the frame), and never `@media (width)`. The width is said in letters
+   (`em`, px / 17): with larger letters a section then has less room, and lies as it does in a narrower frame.
 2. **There are two widths.** What one reads is at most `--measure` wide; what one looks at is as wide as the page. Everything ends at one of two edges.
 3. **Cards fill their row**, however many there are: three in a row or one by one, four in a row or two and two, five as two and three. Cards of different lengths are columns and not a grid.
 4. **Short or long, it holds.** Nothing has a height, a long word breaks, and a figure that needs room asks for it.

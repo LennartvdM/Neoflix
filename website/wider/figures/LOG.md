@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 134 · Sheets with one line on them (2026-12-30)
+
+Every printed sheet measured for how far down it is filled. Four pages are a sheet shorter: *Outside neonatology*, *How long do you keep it?*, *For a head of department* and *Does it work?*; 154 together, from 158.
+
+- **A mistake of mine**, since round 122: the two scenes of *If your patient can speak for themselves* were printed, large and by themselves, where no other scene beside a text is. That layout is for a screen only now.
+- *What there is to decide*: the desk smaller on paper, and its rows closer. The page ends with its last row now, and not with that row on a sheet of its own; it is the one page that is likely to be printed for a meeting.
+- *What the studies found* is longer than a sheet and may break between its parts.
+- To count sheets, let the drawings come first: printed before that a page has the plain words (round 132) and is shorter.
+
 ### 133 · In another colour (2026-12-30)
 
 The owner's board (`travelling/look.js`) changes a colour everywhere at once. Tried on the sheet with all figures: a purple doctor, a green nurse.
