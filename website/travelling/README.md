@@ -173,26 +173,32 @@ no call: **the visit opens on a station**, on the map, with the track
 running on and the next station at the window's edge. The first scroll
 is already a hop. By the time the questions come, hopping is a habit.
 
-The story is fourteen stations on one track that leads to the first
-question's hub (`STORY` in `places.js`; Claude's words after the owner's
+The story is fourteen stations on one track that leads to the fork, and one that closes it (`STORY` in `places.js`; Claude's words after the owner's
 outline of 2026-12-22, not the researcher's; `WAY_IN` in `world.js` lays them
 out on the side of the network with the most room):
 
-1. The best of what you know happens in your head. Nobody else can see it.
-2. If only you could just hand it over. Put into words, it blurs.
-3. The next best thing is simple. "Would you wear this?" (The one who only
-   ever saw your back offers a camera; the same one sets the phone upright at
-   the end.)
-4. Show what you see. No more looking at your back.
-5. Explain what you do. Now it's out of your head.
-6. You see it first. What goes further is up to you.
-7. Then show one colleague. Can they follow it?
-8. Nobody is waiting for it. So find a time that suits everyone.
-9. Then watch it together. They ask. Now they see it too.
-10. Pack up what you learned. So others can use it too.
-11. It isn't only about surgery. Film what you want to pass on.
-12. Who may see it? How long is it kept? Four neonatal units had to decide.
-    Ask them how.
+**It is a conversation** (the owner, 2026-12-30: "Dark text makes claims, lighter blue texts asks clarifying questions that the dark text
+then clarifies in the next slide"). Dark is a colleague who has done it, to "you"; blue asks what a busy doctor would ask right there, in
+nobody's name ("I don't think the second voice should be first person"). So a line is never changed without a look at its neighbours. The
+eight questions go on the same way: blue asks, dark answers. The build holds blue to it: a question, no "I", no "we", the same on the phone.
+(The scenes' own heads in `film/scenes/` quote the lines they were first drawn for.)
+
+1. The best of what you know happens in your head. *Why not just explain it?*
+2. You can try. But in words it gets blurry. *Then what does work?*
+3. One of them has an idea. *A camera?*
+4. Yes. It sees what you see. *And the thinking behind it?*
+5. You say that part out loud. *And who gets to see it?*
+6. You see it first. *What is there to look for?*
+7. Write down what went well, and what didn’t. *Does anyone else have to see it?*
+8. That’s up to you. Start with one colleague. *What if they can’t follow it?*
+9. Then it’s worth showing the whole team. *When does everyone have time?*
+10. It may take a while. Then you watch it together. *And whoever wasn’t there?*
+11. Pack up what you learned, so they can use it too. *Is this only for surgery?*
+12. No. Film anything you want to pass on. *Is it all up to one person?*
+13. At first. Then you show others how. *Does anyone really do this?*
+14. Four units do, each in its own way. *How do they do it?*
+15. Ask them. Here are eight questions. *Which one first?*
+16. Start small. Then it’s in more heads than yours. *And what’s still unsaid?*
 
 Meeting protocol is left out (the owner: the researcher's film "focussed a
 bit too much on the meeting protocols than is appropriate for an intro").

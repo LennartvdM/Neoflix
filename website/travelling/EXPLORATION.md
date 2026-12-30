@@ -745,6 +745,12 @@ touched the film, so that one grows less than the rest; and the space under "Bac
 At the end of a page both ways on have a picture of where they go; only "Contents", on the first page and the last and where a thread ends, had none, and stood there like a card that hadn't loaded.
 It has the wall with the nine little rooms now: everything there is, in one picture. **Kept.**
 
+### 441. One room, one floor (2026-12-30)
+
+On "What do you record?" the same operating room had a purple floor through the glasses and a brown one from every other camera, and in the collage they lie side by side. The owner had said it of the first
+("floor should also be colder hue", 2026-12-28); it goes for the others as well (`floorLit`, `film/palette.js`). **Seen**, in all four units: the faces and the child stand out, where they lay on their own colour. **Kept.**
+Looked at in the same round and left: in `together` the real shot passes partly behind the screen (it gives depth, and one sees who it is), and somebody's flat head there is a hop, drawn on purpose.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

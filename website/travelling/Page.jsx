@@ -30,7 +30,7 @@ import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
 import Figure, { GLANCE, MOMENT, figureAt, sheetMark } from '../wider/figures/Figure';
-import { QUESTIONS, SOURCES, STORY, UNITS, answerOf } from './places.js';
+import { QUESTIONS, SOURCES, STORY, UNITS, answerOf, aloneOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, homeOf, pageAddress, pageUnder } from './site.js';
 import { paced } from './phone.js';
@@ -668,7 +668,7 @@ function Contents({ does, side, thread }) {
               {/* The place as the film shows it (scripts/travelling-stills.mjs): the contents is the story, in pictures. */}
               <Picture src={media(`travelling/places/${STORY[s].id}.webp`)} />
               <span>{STORY[s].tag}</span>
-              <strong>{STORY[s].h}</strong>
+              <strong>{aloneOf(s)}</strong>
             </button>
             <ul>
               {pages.map((slug) => (

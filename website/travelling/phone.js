@@ -10,27 +10,29 @@
  * What is a fact there is a fact here, and there is nothing here that isn't there. Node-safe (first.js).
  */
 export const PHONE = {
-  moment: ['You’ve done this many times before.', 'By now you hardly think about how you do it.', 'And the people beside you can’t see that.'],
-  beside: ['You’d like to just hand it over.', 'But once you put it into words, it gets blurry.'],
-  offer: ['Then one of them has an idea.', '“Would you wear this?”'],
-  rounds: ['It’s a small camera.', 'It sees what you see, wherever you go.'],
-  film: ['Say what you’re doing as you go.', 'Then all of it is on film.', 'Your hands, your words, and how you are with a patient.'],
-  desk: ['Nobody else has seen it yet.', 'So take your time.'],
-  notes: ['Write down what you notice.', 'What you show to anybody else is up to you.'],
-  peer: ['Start with one colleague.', 'Can they follow what you did?', 'If they can’t, you explain it once more.'],
-  plan: ['Then you’d like a few more people to see it.', 'Finding a time that suits everyone may take a while.'],
-  together: ['But then you’re watching it together.', 'They can ask about what they see.', 'And this time you can show them.'],
-  packet: ['Keep what you learned from it.', 'Then people who weren’t there can use it too.'],
-  wider: ['It doesn’t have to be surgery.', 'It could be a talk at the bedside.', 'Or learning to walk again.', 'Or everyday care.'],
-  teach: ['After a while somebody else wants to try it.', 'You show them how, and it starts again.'],
-  units: ['Four units already work this way.', 'Leiden, Vienna, Philadelphia and Melbourne.', 'Each does it a little differently.'],
-  fork: ['Here are eight questions you could ask them. Start with any you like.'],
-  yours: ['Now you’re not the only one who knows.', 'What else do only you know?', 'Pick something routine, agree on it with the others, and use a phone.'],
+  moment: ['You’ve done this many times before.', 'By now you hardly think about how you do it.', 'So the best of it stays in your head.', 'Why not just explain it?'],
+  beside: ['You can try.', 'But once you put it into words, it gets blurry.', 'Then what does work?'],
+  offer: ['One of them has an idea.', 'A camera?'],
+  rounds: ['Yes, a small one.', 'It sees what you see, wherever you go.', 'And the thinking behind it?'],
+  film: ['You say that part out loud.', 'Then all of it is on film.', 'Your hands, your words, and how you are with a patient.', 'And who gets to see it?'],
+  desk: ['You see it first.', 'So take your time.', 'What is there to look for?'],
+  notes: ['Write down what went well.', 'And what didn’t.', 'Does anyone else have to see it?'],
+  peer: ['That’s up to you.', 'You could start with one colleague.', 'What if they can’t follow it?'],
+  plan: ['Then it’s worth showing the whole team.', 'When does everyone have time?'],
+  together: ['It may take a while.', 'But then you’re watching it together.', 'They can ask about what they see, and you can show them.', 'And whoever wasn’t there?'],
+  packet: ['Keep what you learned from it.', 'Then they can use it too.', 'Is this only for surgery?'],
+  wider: ['No. Film anything you want to pass on.', 'It could be a talk at the bedside.', 'Or learning to walk again.', 'Or everyday care.', 'Is it all up to one person?'],
+  teach: ['At first.', 'Then you show others how, and it starts again.', 'Does anyone really do this?'],
+  units: ['Four units do.', 'Leiden, Vienna, Philadelphia and Melbourne.', 'Each in its own way.', 'How do they do it?'],
+  fork: ['Ask them. Here are eight questions, start with any you like.'],
+  yours: ['Start small.', 'Pick something routine, agree on it with the others, and use a phone.', 'Then it’s in more heads than yours.', 'And what’s still unsaid?'],
 };
+/** It is a conversation here too (places.js, `IT IS A CONVERSATION`): what is asked is in blue, in nobody's name, and a beat of its own; the next place begins with the answer. */
+export const asks = (text) => text.endsWith('?');
 /** So many seconds after one has come somewhere the first beat is said. */
 export const BREATH = 0.9;
 /** What the film does at a beat, where it can: at `wider` each beat has its room, and that one opens. */
-export const OPENS_AT = { wider: [null, 0, 1, 2] };
+export const OPENS_AT = { wider: [null, 0, 1, 2, null] };
 
 /**
  * A page's paragraph as a phone sets it: the same words, a thought or two at a time, with room between them. Sentence by sentence into pieces of about

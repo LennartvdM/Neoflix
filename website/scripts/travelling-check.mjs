@@ -9,6 +9,7 @@
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { phoneFaults } from '../travelling/phone-pages.js';
+import { PHONE, asks } from '../travelling/phone.js';
 import { ORDER, PARTS, pageUnder } from '../travelling/site.js';
 import { ABOUT, BESIDE, THREADS, through } from '../travelling/threads.js';
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
@@ -229,6 +230,18 @@ for (const [page, id] of Object.entries(ABOUT)) {
   const thread = THREADS.find((x) => x.id === id);
   if (!ORDER.includes(page)) problems.push(`threads.js, ABOUT: there is no page ${page}`);
   else if (!thread?.stops.some((stop) => stop.page === page)) problems.push(`threads.js, ABOUT: ${page} is about ${id}, which doesn't come by there`);
+}
+
+// The story is a conversation (places.js): blue only asks, in nobody's name, and asks the same on a phone (the fork, where the eight questions stand, asks nothing there); dark only says.
+for (const { id, h, turn, alone, forks } of STORY) {
+  const beats = PHONE[id];
+  const blue = [turn, ...beats.filter(asks)];
+  blue.forEach((says) => {
+    if (!asks(says)) problems.push(`the story, ${id}: “${says}” doesn’t ask anything`);
+    if (/\b(I|me|my|mine|we|us|our|ours)\b/i.test(says)) problems.push(`the story, ${id}: “${says}” is in the first person`);
+  });
+  [h, alone, ...beats.slice(0, -1)].filter(Boolean).forEach((says) => asks(says) && problems.push(`the story, ${id}: “${says}” is a question in the dark voice, or not the last beat`));
+  if (!forks && beats.at(-1) !== turn) problems.push(`the story, ${id}: a phone asks “${beats.at(-1)}”, and a window “${turn}”`);
 }
 
 // A page told for a phone (phone-pages.js) has the numbers and the links of the page itself.
