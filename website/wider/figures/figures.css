@@ -498,6 +498,8 @@
 .nfg-one.doctor { --cap: var(--c-doctor-cap); --line: var(--c-doctor); } .nfg-one.nurse { --cap: var(--c-nurse-cap); --line: var(--c-nurse); } .nfg-one.other { --cap: var(--c-none); --line: var(--c-senior); }
 .nfg-one.none { --cap: var(--c-wash-light); --line: var(--c-pen-pale); } .nfg-one.unsure { --cap: #fff; --line: color-mix(in oklab, var(--c-doctor) 74%, var(--c-brand)); }
 .nfg-one.dim { opacity: 0.28; }
+.nfg-one.crowd path { stroke-width: 1.1; } .nfg-one.crowd .round { fill: var(--c-wash-white); stroke-width: 1.2; }
+@media screen and (prefers-reduced-motion: no-preference) { .nfg-one.crowd { animation: nfg-crowd 0.7s; } } @keyframes nfg-crowd { from { opacity: 0; } }
 .nfg-forms__all { transition: opacity 0.8s; } .nfg-forms__all.gone { opacity: 0; pointer-events: none; }
 .nfg-code { fill: var(--c-doctor); } .nfg-code .screen { transition: fill 0.4s; } .nfg-code.lit .screen { fill: var(--c-doctor-pale); }
 .nfg-fills .phone { fill: #fff; stroke: var(--c-pen-dark); stroke-width: 1.8; }

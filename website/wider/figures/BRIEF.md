@@ -162,6 +162,7 @@ gets one or two walks, for what matters most on it.
 - **A chart says by itself what it counts, and which way is good.** Give it, with only its heading, to somebody who hasn't read the text, and ask what the numbers are numbers of. A filled mark is read as "has it".
 - **See a walk as a strip**: all its stops beside each other, with their words (they stand on the sheet of `figures-sheet.mjs`). What changes from one stop to the next says something too, also when it was only meant as calm. Around a child that
   has died nothing changes at all.
+- **Some fifty things may move at once on a phone, not three hundred.** What stands in a crowd is one shape there (`Crowd` in `forms.jsx`).
 - **Two without a face who stand close and turn to each other are kissing** (the owner, of the film). So room between their heads for more than half a head, or both look ahead, or down at what lies between them.
   `node scripts/figures-sheet.mjs <file>`, and then `node scripts/figures-pairs.mjs <file>` finds them, also in every stop of a walk; it takes a page's address as well.
 - **Colour never says it alone.** What counts is filled against open, or dark against light, and has its number beside it. A doctor is darker than a nurse, so that holds for whoever can't tell indigo from teal;

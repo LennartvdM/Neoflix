@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 151 · 297 heads on a phone (2026-12-30)
+
+- Scrolled through pages as on a phone four times slowed down. Most of what hangs there is the film, on a computer without a graphics card, so that says little. Without the film one place was ours: *What people said afterwards* (the-room),
+  half a second at every step. 297 heads that each move and change their cap and their outline are 891 transitions at once.
+- On a phone all heads of one kind are one shape now, and one picture fades into the next. It looks the same; nearly twice as many frames. In a window they still walk to their places.
+- **For a next one:** more than some fifty things that move at once is too much for a phone. Measure without the film (`getContext` gives nothing for webgl) and with the processor slowed down.
+
 ### 150 · What Vienna doesn’t say (2026-12-30)
 
 - *Who sees it first?* had no answer for Vienna, and so no drawing in its card. Now the card says what is known: they see it at a review, and whether the people in it see it before that isn't described. Drawn like that: the review, and before it

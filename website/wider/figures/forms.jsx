@@ -5,6 +5,7 @@
 import React from 'react';
 import Walk from './Walk';
 import { Person } from './people';
+import { STAGE } from '../../travelling/world.js';
 import { onHead } from './shape';
 
 const W = 560;
@@ -37,6 +38,23 @@ function place({ seat, gone, n }, at, not) {
   return n < yes ? { xy: cell(n, 17, 33, 72, 20, 19), is: not } : { xy: cell(n - yes, 9, 33, 322, 20, 20), is: 'not', as: 'unsure' };
 }
 
+/**
+ * On a phone the heads don't walk to their places: all of one kind are one shape, and one picture fades into the next. 297 heads that each move and change colour are 891 things at once, and that is too much for it
+ * (measured, four times slowed down: it hung for half a second at every step). A cap has fewer points there; at this size nobody sees that.
+ */
+const CAPS = [0, 1, 2, 3, 4].map((k) => onHead('cap', k / 3 - 0.7).match(/-?[\d.]+ -?[\d.]+/g).map((p) => p.split(' ').map((v) => Number(v) * 0.34)).filter((_, n) => n % 3 === 0));
+const n1 = (v) => Math.round(v * 10) / 10;
+function Crowd({ at, not, dim }) {
+  const kinds = {};
+  HEADS.forEach((head) => {
+    const { xy: [x, y], is, as = '' } = place(head, at, not);
+    const kind = (kinds[`${is} ${as}`] ||= { is, as, rounds: '', caps: '' });
+    kind.rounds += `M${n1(x - 8.2)} ${n1(y)}a8.2 8.2 0 1 0 16.4 0a8.2 8.2 0 1 0 -16.4 0z`;
+    kind.caps += `M${CAPS[(head.seat * 7) % 5].map(([a, b]) => `${n1(x + a)} ${n1(y + b)}`).join('L')}Z`;
+  });
+  return Object.entries(kinds).map(([key, { is, as, rounds, caps }]) => <g key={`${at} ${not} ${key}`} data-is={is} className={`nfg-one crowd ${as}${dim(is) ? ' dim' : ''}`}><path className="round" d={rounds} /><path d={caps} /></g>);
+}
+
 function Forms({ at, lit }) {
   const stop = STOPS[at];
   const not = stop.or && lit === stop.or ? stop.or : stop.not;
@@ -48,7 +66,7 @@ function Forms({ at, lit }) {
       {stop.yours ? <rect x="0" y="244" width={W} height="96" className="floor" /> : null}{/* (right under the card, or the walk doesn't see that there is one: it lets it run on under the words) */}
       <text x="20" y="36" className={`title${stop.yours ? ' said' : ''}`}>{stop.title}</text>
       <g className={`nfg-forms__all${stop.yours ? ' gone' : ''}`}>
-        {HEADS.map((head) => {
+        {STAGE.phone ? <Crowd at={stop.yours ? 4 : at} not={not || 'better'} dim={(is) => has && lit !== is} /> : HEADS.map((head) => {
           const { xy: [x, y], is, as = '' } = place(head, stop.yours ? 4 : at, not || 'better');
           return <g key={head.seat} data-is={is} className={`nfg-one ${as}${has && lit !== is ? ' dim' : ''}`} style={{ transform: `translate(${x}px, ${y}px)`, '--n': Math.floor(head.seat / 17) }}><circle r="8.2" /><path d={onHead('cap', ((head.seat * 7) % 5) / 3 - 0.7)} transform="scale(0.34)" /></g>;
         })}
