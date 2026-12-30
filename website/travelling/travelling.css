@@ -119,6 +119,13 @@
 .trv-wayin__brand { position: absolute; left: 38px; top: 34px; display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); cursor: pointer; }
 /* (a finger needs more than the letters) */
 .trv-wayin__brand::after { content: ''; position: absolute; inset: -14px -12px; }
+.trv-wayin__what { position: absolute; left: 38px; top: 66px; margin: 0; font: 400 calc(14px * var(--up))/1.45 var(--text); color: var(--ink-soft, var(--brand)); white-space: nowrap; transition: opacity 0.4s; }
+.trv-wayin__what span { display: block; }
+.trv-wayin__what.gone { opacity: 0; transition-duration: 0.2s; }
+.upright .trv-wayin__what { left: 156px; top: 25px; }
+.pocket.upright .trv-wayin__what { left: 30px; top: 78px; font-size: 23px; }
+.lying .trv-wayin__what { left: 302px; top: 17px; font-size: 15px; }
+.pocket.lying .trv-wayin__what { left: 306px; top: 15px; font-size: 17px; }
 .trv-wayin__brand svg { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
 .trv-wayin__skip { position: absolute; right: 78px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
 .trv-moves { position: absolute; border: 0; border-radius: 50%; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; cursor: pointer; background: rgba(28, 28, 110, 0.06); transition: background-color 0.2s; }

@@ -9,7 +9,7 @@ import WordsIn, { beatsAt, saidAt } from './Words.jsx';
 import Leads from './Leads.jsx';
 import { arrange, besidePage } from './captions.js';
 import { BACK } from './into.js';
-import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
+import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, WHAT, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
 import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
@@ -1982,6 +1982,8 @@ function Story({ look }) {
                 </svg>
                 Neoflix
               </button>
+              {/* What this is and where it comes from, for who has never heard of it: at the first place only (EXPLORATION.md, 461). */}
+              <p className={`trv-wayin__what${s === 0 ? '' : ' gone'}`} aria-hidden={s === 0 ? undefined : true}>{WHAT.map((line) => <span key={line}>{line} </span>)}</p>
               {/* Everything there is, and looking something up: one door, in the same spot at every place of the way in. (Upright there is only room for it at the wall.) */}
               <button type="button" className={`trv-wayin__all${s === FORK ? ' fork' : ''}`} onClick={() => read(CONTENTS_PAGE, null, true)} title="Everything on these pages, and looking something up">Contents</button>
               {noFilm ? null : <Moves />}

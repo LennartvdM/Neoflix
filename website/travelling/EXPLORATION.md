@@ -910,6 +910,13 @@ A reader who knew nothing got the three plates (458) and was asked to read them 
 **For the owner:** "Film anything you want to pass on", over a patient in a bed, sounded careless to them without a word on permission. What we may say there depends on what the units do, and that is a question to Veerle already (`wider/QUESTIONS.md` 7).
 **Learned:** a line that answers the one before it has to answer the words, not what happened in the picture in between.
 
+### 461. What this is, under the name (2026-12-30)
+
+The reader of 460 would have left at the fourth screen: nothing had said what this is, who is behind it or which specialty. **Expected:** two quiet lines do that without a slide of their own, and the story still begins where it begins.
+**Built:** "Looking back at recordings of your own work. / From the neonatal unit in Leiden." (`WHAT` in `places.js`), in the text's letter, small, under the name; at the first place only, gone with the first step. Upright and on a phone on its side it stands beside the name, where there is no room under it.
+**Kept.** One sees it after the picture and the sentence, which is the right order; it takes nothing from them.
+**Caught:** in a narrow upright window it lay under "Read more", and nothing said so: the sweep only knew the words in the picture. It looks at this line now, and found a second one by itself (a laptop at 200%).
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
