@@ -31,14 +31,13 @@ const Behind = () => (
 );
 
 /** And under it who the 22 were (Weimar 2025, table 1 and the paragraph above it): to how many sessions they had been, 11, 3, 3, 1 and 4, and who had gone through a recording of their own, four of the eleven doctors and none of the nurses.
- *  Which of them were doctors isn't said for the first, so there the dots have nobody's colour. */
-const TIMES = [['1', 11], ['2', 3], ['3', 3], ['4', 1], ['5+', 4]];
+ *  Which of them were doctors isn't said for the first, so there the dots have nobody's colour; and they stand eleven in a row, so that the ones who came once are the half the text speaks of. */
 const Asked = () => (
   <>
     <Behind />
     <div className="nfg-counted" aria-hidden="true">
       <p><b>22 people</b>, by how many sessions they had been to</p>
-      <ol>{TIMES.map(([times, many]) => <li key={times}><span>{times}</span><Dots many={many} as="any" /></li>)}</ol>
+      <ul className="half"><li><span><b>11</b> to one</span><Dots many={11} as="once" /></li><li><span><b>11</b> to more, four of them to five or more</span><Dots many={11} as="any" /></li></ul>
       <p>Had gone through <b>their own recording</b></p>
       <ul><li><span><b>4</b> of 11 doctors</span><Dots many={4} of={11} as="doctors" /></li><li><span><b>0</b> of 11 nurses</span><Dots many={0} of={11} as="nurses" /></li></ul>
     </div>
