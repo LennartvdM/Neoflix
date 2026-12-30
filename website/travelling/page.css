@@ -592,6 +592,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg h2, .trv-pg h3, .trv-pg__sheet > header { break-after: avoid; }
   .trv-pg__main { display: block; } .trv-pg__main > * + :not([data-kind='sheet']) { margin-top: var(--apart); } /* (a browser moves a whole part of a grid on to the next sheet rather than break it) */
   .trv-pg__history, .trv-pg__text { orphans: 3; widows: 3; }
+  .trv-pg__small, .trv-pg p:has(+ .trv-pg__small) { break-inside: avoid; } .trv-pg__small { break-before: avoid; } /* (where it is from belongs to what it is about: it was alone on a sheet) */
   .trv-pg:not([data-prints]) .trv-pg__part[data-kind='sheet'] { break-before: page; } /* (a sheet to take along is a sheet of paper by itself, also with the whole page) */
   .trv-pg__units article, .trv-pg__table tr, .trv-pg__steps li, .trv-pg__list li, .trv-pg__number, .trv-pg__passage, .trv-pg__draw, .trv-pg__drawn, .trv-pg__clips figure,
   .trv-pg__moments li, .trv-pg__said-there, .trv-pg__sheet > div > div, .trv-pg__aside { break-inside: avoid; }
