@@ -897,7 +897,7 @@
 .nfg-sum__many button:disabled { opacity: 0.4; cursor: default; } .nfg-sum__many button:focus-visible { outline: 3px solid var(--c-doctor-cap); outline-offset: 2px; }
 .nfg-sum__many output { font: 500 20px var(--display); color: var(--brand); text-align: center; }
 .nfg .nfg-sum__card svg { display: block; width: 100%; height: auto; }
-.nfg-sum__rows { margin: 0; } .nfg-sum__rows > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: baseline; padding: 16px 0 18px; border-top: 1px solid rgba(28, 28, 110, 0.1); }
+.nfg-sum__rows { margin: 0; } .nfg-sum__rows > div { display: grid; grid-template-columns: minmax(9.5em, 1fr) fit-content(45%); gap: 10px 16px; align-items: baseline; padding: 16px 0 18px; border-top: 1px solid rgba(28, 28, 110, 0.1); }
 .nfg-sum__rows :is(dt, dd) { margin: 0; font-size: calc(16px * var(--letters)); line-height: 1.45; color: var(--ink); } .nfg-sum__rows b { font-weight: 600; color: var(--brand); }
 .nfg-sum__rows .them { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 2px; margin-left: -2px; } .nfg .nfg-sum__rows .them svg { flex: none; width: 34px; }
 .nfg-sum .hour .face { fill: #fff; stroke: var(--c-pen-soft); stroke-width: 1.6; } .nfg-sum .hour .full { fill: var(--c-doctor-light); } .nfg-sum .hour.chair .full { fill: var(--c-pen); }
