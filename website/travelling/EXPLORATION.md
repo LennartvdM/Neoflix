@@ -689,6 +689,13 @@ wall, where there is no room), and when it is done the two stand side by side an
 Merged: in "Even with a stopwatch" it is *more than* half of the 48 (27, counted once more in the paper's table by the wider site's session), on the page, in the drawing (5, 22, 17, 4) and now on the
 phone too; "Who does it belong to?" shows with whom each publication leaves the recording.
 
+### 435. The baked pictures, held against the film (2026-12-30)
+
+The film was measured in 434; what is baked from it wasn't. The 24 pictures of the small acts (`public/wider`): nobody forehead to forehead. The 40 pictures of the places, drawn again and compared
+pixel by pixel: 38 the same, only `wider` was one round behind, and is renewed. So they can be made again at any time and nothing else moves (`travelling-stills.mjs`, two and a half minutes).
+
+Merged: "Who does it belong to?" now accounts for all eleven publications; the wider site's session looked up our other rounded numbers again.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
