@@ -66,6 +66,8 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
   // What led nowhere, or to the wrong page, on 2026-12-29.
   ['is it GDPR proof', 'the-familys-say'], ['who owns the recording', 'kept-for'], ['do parents have to sign', 'the-familys-say'], ['does it save lives', 'does-it-work'], ['what if the baby dies', 'a-mistake'], ['how long is a session', 'a-session'], ['my boss says no', 'proposal', 'to-decide'],
   ['shame', 'being-recorded'], ['can I be punished', 'a-mistake', 'being-recorded'], ['hierarchy', 'the-room'], ['Hawthorne', 'does-it-work'], ['can I stop the recording', 'being-recorded'], ['can I withdraw consent', 'being-recorded', 'the-staffs-say'], ['lawsuit', 'a-mistake'], ['insurance', 'a-mistake'], ['what if I disagree', 'the-room'], ['anaesthesia', 'elsewhere'], ['failure', 'to-keep-going'], ['battery', 'what-is-recorded'], ['CPR', 'we-debrief', 'what-is-recorded', 'like-ours', 'elsewhere', 'does-it-work'],
+  // The worries of a wary doctor, 2026-12-30.
+  ['does it get in the way', 'being-recorded'], ['do I have to talk', 'being-recorded'], ['is it distracting', 'being-recorded'], ['how long does it take', 'what-it-costs'], ['subpoena', 'a-mistake'], ['can it be hacked', 'kept-for'], ['what if someone cries', 'a-mistake'], ['ICU', 'elsewhere'], ['complaint', 'a-mistake'], ['can it be used against me', 'a-mistake'],
   // About Neoflix itself (faq.js).
   ['FAQ', 'about-neoflix'], ['is there a fee', 'about-neoflix'], ['is it free', 'about-neoflix'], ['who funds this', 'about-neoflix'], ['copyright', 'about-neoflix', 'kept-for'], ['cookies', 'about-neoflix'], ['feedback on the site', 'about-neoflix'], ['how do we join', 'about-neoflix']]) {
   const got = find(asked).slice(0, 2).map((x) => x.sheet || x.page);
