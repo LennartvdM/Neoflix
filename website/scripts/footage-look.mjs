@@ -12,7 +12,7 @@ import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const flag = (name, or) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? or : process.argv[i + 1]; };
 const back = process.argv.includes('--back');
-const STATIONS = [['offer', 'glasses'], ['peer', 'shows'], ['yours', 'setup']];
+const STATIONS = [['offer', 'glasses'], ['notes', 'notes'], ['peer', 'points'], ['plan', 'plans'], ['together', 'watch'], ['yours', 'setup']];
 const ORDER = ['moment', 'beside', 'offer', 'rounds', 'film', 'desk', 'notes', 'peer', 'plan', 'together', 'packet', 'wider', 'teach', 'units', 'questions', 'yours'];
 const folder = process.argv[2];
 const only = flag('only', null)?.split(',');

@@ -82,11 +82,11 @@ The most important thing you can do beforehand is to agree that recordings will 
 
 The film from Leiden gives a fair impression, although it was made to explain Neoflix and has a voice-over for that reason. In it, Ruben goes back over a MIST, in which surfactant is given through a thin catheter while the baby breathes for itself. It was during an evening shift, and the catheter kept slipping back and the baby desaturated in the meantime. It’s in Dutch with English subtitles and takes about seven minutes, with the session itself starting around 1:54.`,
     moments: [
-      { at: 57, still: 'p023', text: 'Ruben goes through it with a colleague first, who asks what Ruben remembers.' },
-      { at: 114, still: 'p047', text: 'The chair opens with the rules: be specific, describe the situation, and don’t judge.' },
-      { at: 202, still: 'p078', text: 'A senior nurse asks Ruben, “How can it be that you just didn’t stop?”. The room goes quiet, and the chair asks for another way to put it.' },
-      { at: 270, still: 'p109', text: 'A colleague asks about the bend in the catheter, and whether others do that too.' },
-      { at: 340, still: 'p135', text: 'The chair sums up, and asks everybody to fill in a few questions before they leave.' },
+      { at: 57, still: 'first', text: 'Ruben goes through it with a colleague first, who asks what Ruben remembers.' },
+      { at: 114, still: 'rules', text: 'The chair opens with the rules: be specific, describe the situation, and don’t judge.' },
+      { at: 202, still: 'asks', text: 'A senior nurse asks Ruben, “How can it be that you just didn’t stop?”. The room goes quiet, and the chair asks for another way to put it.' },
+      { at: 270, still: 'bend', text: 'A colleague asks about the bend in the catheter, and whether others do that too.' },
+      { at: 340, still: 'form', text: 'The chair sums up, and asks everybody to fill in a few questions before they leave.' },
     ],
     open: 'What a session looks like in Vienna and Philadelphia.',
     from: ['film'],

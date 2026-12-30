@@ -316,7 +316,7 @@ someone claps, alone; the pale one, who thought of it, looks at us.
 
 ### Footage of real people (`broll.js`)
 
-Three short shots, at `offer`, `peer` and `yours`: evidence that people already do this, while the drawn ones do the same. They move, come
+Six short shots, at `offer`, `notes`, `peer`, `plan`, `together` and `yours`: evidence that people already do this, while the drawn ones do the same. They move, come
 once a visit, one way in and one way out, and stand clear of everything. The rules, the stock-taking and what is still wanted: `REAL-FOOTAGE.md`.
 
 ### rounds: "Show what you see. No more looking at your back."
