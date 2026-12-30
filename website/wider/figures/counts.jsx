@@ -74,7 +74,7 @@ export const Stopped = () => (
 
 /** Two times on a watch that goes round in a minute: the guideline stops half way, and the attempts go all the way round and past it. */
 const Watch = ({ x, children }) => <g transform={`translate(${x} 60)`}><path d="M0 -50 V-43 M-7 -51 H7" stroke="var(--c-pen)" strokeWidth="4" strokeLinecap="round" /><circle r="42" fill="#fff" stroke="var(--c-pen)" strokeWidth="2" />{children}{[0, 90, 180, 270].map((r) => <path key={r} d="M0 -39 v5" transform={`rotate(${r})`} stroke="var(--c-pen)" strokeWidth="1.8" strokeLinecap="round" />)}</g>;
-/** And under them the first attempt, without a video laryngoscope and with one: 67 percent of 15 and 22 percent of 9 (Hill 2025, table 1), which can only be ten and two. */
+/** And under them the first attempt, without a video laryngoscope and with one: 67 percent of 15 and 22 percent of 9 (Hill 2025, table 1), which can only be ten and two. It is the first attempt with that kind, not the baby's first: 15 and 9 are 24, of twenty newborns, so some are in both rows (of all twenty the very first attempt worked in 45 percent). */
 export const Attempt = () => (<>
   <svg viewBox="0 0 220 158" role="img" aria-label="An attempt took 65 seconds on average. The guideline there says 30.">
     <Watch x={54}><circle r="32" fill="var(--c-doctor-light)" /><path d="M0 0 L0 -32 A32 32 0 0 1 16.00 -27.71 Z" fill="var(--c-doctor)" /></Watch>
@@ -82,12 +82,13 @@ export const Attempt = () => (<>
     <text x="54" y="130" textAnchor="middle"><tspan>65</tspan> sec.</text><text x="54" y="150" textAnchor="middle">on average</text>
     <text x="166" y="130" textAnchor="middle"><tspan>30</tspan> sec.</text><text x="166" y="150" textAnchor="middle">guideline</text>
   </svg>
-  <div className="nfg-counted" role="img" aria-label="The first attempt worked in ten of the fifteen with a plain laryngoscope, and in two of the nine with a video laryngoscope.">
+  <div className="nfg-counted" role="img" aria-label="The first attempt with a plain laryngoscope worked in ten of the fifteen newborns it was tried on, and the first with a video laryngoscope in two of nine. Some newborns are in both.">
     <p>Worked <b>the first time</b></p>
     <ul>
-      <li><span><b>10</b> of 15 with a plain laryngoscope</span><Dots many={10} of={15} columns={15} as="doctors" /></li>
-      <li><span><b>2</b> of 9 with a video laryngoscope</span><Dots many={2} of={9} columns={15} as="doctors" /></li>
+      <li><span><b>10</b> of 15, plain laryngoscope</span><Dots many={10} of={15} columns={15} as="doctors" /></li>
+      <li><span><b>2</b> of 9, video laryngoscope</span><Dots many={2} of={9} columns={15} as="doctors" /></li>
     </ul>
+    <p className="note">With some of the twenty, both were tried.</p>
   </div>
 </>);
 /** Of the programmes that use it and of those that don't: which have it somewhere else in the hospital. A square is a programme, as in What holds other units back. */
