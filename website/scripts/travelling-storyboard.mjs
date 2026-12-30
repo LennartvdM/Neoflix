@@ -4,7 +4,8 @@
  *
  *   node scripts/travelling-storyboard.mjs <folder> [place …]      (only those are drawn again; `page` draws none, and writes the page)
  *
- * Into <folder>: index.html, and a picture for every beat in frames/<place>-<n>.webp. The eight questions after the fork have
+ * Into <folder>: story.md, all of it in words, for whoever judges it without having seen it (the owner, 2026-12-30: "a textual compendium, that way I can check it with
+ * another session"); index.html, and a picture for every beat in frames/<place>-<n>.webp. The eight questions after the fork have
  * the pictures there are of them already (public/travelling/places, scripts/travelling-stills.mjs).
  */
 import { execFile } from 'node:child_process';
@@ -12,7 +13,9 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { QUESTIONS, STORY } from '../travelling/places.js';
+import { QUESTIONS, STORY, UNITS } from '../travelling/places.js';
+import { PHONE } from '../travelling/phone.js';
+import { pageUnder, partUnder, titleOf } from '../travelling/site.js';
 import { BOARD } from '../travelling/film/storyboard.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -63,6 +66,90 @@ const asked = QUESTIONS.map((q) => {
   return picture(`frames/q-${q.slug}.webp`, q.question);
 });
 const count = places.reduce((n, p) => n + p.beats.length, 0);
+// ── in words ──
+const line = (b) => `- ${b.says}`;
+const chapter = (p, i) => {
+  const [way, then] = ['way', 'then'].map((when) => p.beats.filter((b) => b.when === when).map(line).join('\n'));
+  const at = p.beats.find((b) => b.when === 'at');
+  const under = p.forks || p.closes ? null : partUnder({ s: i }) ?? titleOf(pageUnder({ s: i }));
+  return [
+    `### ${i + 1}. ${p.tag}`,
+    way && `**On the way there**\n${way}`,
+    `**The picture where the words appear:** ${at.says}`,
+    `> DARK: ${p.h}${p.parts ? `\n>\n> (small, listed with it: ${p.parts.map((x) => x.h ?? x).join(' / ')})` : ''}\n>\n> BLUE: ${p.turn}`,
+    then && `**What then happens**\n${then}`,
+    p.board.stay && `**If you stay:** ${p.board.stay}`,
+    p.alone && `**Where the dark line stands by itself (contents page, or over the film beside a text):** ${p.alone}`,
+    `**On a phone, one swipe at a time:** ${PHONE[p.id].map((t, n, all) => (n === all.length - 1 && !p.forks ? `*(blue)* ${t}` : t)).join(' → ')}`,
+    under && `**Card to read more:** ${under}`,
+    p.leads && `**Button:** ${p.leads.label}`,
+  ].filter(Boolean).join('\n\n');
+};
+const answers = QUESTIONS.map((q, i) => `### ${i + 1}. ${q.question}\n\n${q.cells.map((c, u) => `- **${UNITS[u].name}:** ${c ? `“${c.h}” ${c.b}` : 'Their page doesn’t say.'}${c?.aside ? ` (An afterthought there, not from the unit: “${c.aside.ask}” “${c.aside.says}”)` : ''}`).join('\n')}`).join('\n\n');
+const inWords = `# Neoflix: the story in words
+
+Everything a visitor sees and reads in the opening story of the new Neoflix site, written out in order. It is meant for someone who has not seen the site and is asked for a cold, critical read.
+
+## What this is
+
+Neoflix is a method from neonatal intensive care: a professional records their own procedure (often with a small camera on the head), looks at it themselves first, then with one colleague, then with the team, and passes on what was learned. It began in Leiden; units in Vienna, Philadelphia and Melbourne each do it their own way.
+
+The site opens with a story told as a 3D cartoon. You scroll, and the film walks on to the next place; there are sixteen. The words stand in the picture. Beside most places a card leads to a page with more text. After the story come eight practical questions, each answered by the four units.
+
+**Who it is for:** doctors and nurses, mostly experienced ones, with some hesitant interest and little time. They are peers, not customers. The story should not assume they already want to share; first they have to notice that the best of what they do stays out of sight.
+
+## Who is in it
+
+Small, faceless figures with large heads, in surgical caps.
+
+- **The doctor** (blue): good at the work, and keeps it all in their head. Not out of selfishness; there was never a good way to share it.
+- **The pale one:** can’t see what the doctor does, keeps trying, and is the one who comes up with the camera. At the end they hold it out to the visitor.
+- **Two more of the crew,** the colleague who looks in, and later a team, a class, patients and parents.
+- Now and then a short, soft-edged glimpse of real footage, once, as evidence that people really do this.
+
+One shape keeps coming back: a looping line, for the movement of the hands. It is what gets drawn, misunderstood, corrected and finally shared.
+
+## The two voices
+
+- **DARK** makes the claims. It has done this before, is calm, and says “you”.
+- **BLUE** thinks along, a moment later. It draws its own conclusions, has doubts, and asks only when there is something to ask. It never speaks in the first person.
+- The next DARK line goes into what BLUE has just said, so the lines are meant to be read as one conversation, across the places.
+
+## The conversation by itself
+
+${places.map((p, i) => `${i + 1}. DARK: ${p.h}\n   BLUE: ${p.turn}`).join('\n')}
+
+At place 15 BLUE changes with how many questions have been asked: “And the other seven?”, then fewer, “And the last one?”, and after all eight “That leaves getting started.”
+
+## The story, place by place
+
+${places.map(chapter).join('\n\n')}
+
+## Behind the fork: the eight questions
+
+Each question is a place in the film with four answers. The answers are paraphrased from each unit’s own published page, in its own “we”. They are not literal quotes, and the site says so.
+
+${answers}
+
+## What holds for the words
+
+- A calm, businesslike and conversational tone, among colleagues. No sales talk, slogans, riddles or accusations, and no forced jokes. The humour is in the pictures.
+- Short sentences. The story has to be understood in passing.
+- It is not only about hands or surgery, but about anything one does with a patient.
+- Facts about the units come from their own pages or from papers. Suggest other wording, but don’t add facts.
+- “Your hands. Your words. Your way with a patient.” and the other small lists stay as they are unless there is a good reason.
+
+## What to look at
+
+1. Read only the conversation by itself. Does each line really go into the one before it? Where does it jump?
+2. Is BLUE somebody with thoughts of their own, or only there to hand DARK the next line?
+3. Would an experienced, busy doctor or nurse recognise themselves, or feel talked down to?
+4. Where do the words say what the picture already shows? Where does the picture need words it doesn’t have?
+5. Which place could go without being missed? What is missing?
+6. Is the phone version calm enough, and does it say the same?
+`;
+writeFileSync(resolve(dir, 'story.md'), inWords);
+
 writeFileSync(resolve(dir, 'index.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Neoflix storyboard</title>
 <meta name="claude:search" content="Storyboard of the Neoflix story: sixteen places in order, each with the two voices that speak there, the beats on the way to it and the beats that follow. Read it from top to bottom, like a comic. Pictures in soft blues and greens with small faceless figures.">
@@ -74,7 +161,7 @@ writeFileSync(resolve(dir, 'index.html'), `<!DOCTYPE html>
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 header,section{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1240px)/2),4vw)}
 h1,h2,.turn{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,52px)}header p{max-width:62ch;margin:14px 0 0;color:var(--soft)}header b{color:var(--blue)}
+h1{font-size:clamp(32px,5vw,52px)}header p{max-width:62ch;margin:14px 0 0;color:var(--soft)}header b,a{color:var(--blue)}
 section:nth-of-type(odd){background:var(--field)}
 h2{font-size:clamp(25px,3.1vw,40px)}.turn{font-size:clamp(25px,3.1vw,40px);color:var(--blue);margin-top:.45em}
 h3{font:600 15px/1.3 Inter,sans-serif;margin:0 0 10px;color:var(--soft)}
@@ -86,11 +173,15 @@ figcaption{margin-top:8px;font-size:14.5px;line-height:1.4;color:var(--soft);tex
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px 18px}
 ul{list-style:none;margin:18px 0 0;padding:0;color:var(--soft)}li{padding:5px 0;border-top:1px solid #c9d2ec}
 .stay{margin:24px 0 0;color:var(--soft);font-size:15px;max-width:75ch}.stay b{color:var(--ink)}
+button{font:600 16px/1 Inter,sans-serif;color:#fff;background:var(--ink);border:0;border-radius:22px;min-height:44px;padding:0 22px;cursor:pointer}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+textarea{display:block;width:100%;margin-top:16px;padding:16px;font:16px/1.5 Inter,sans-serif;color:var(--soft);background:#fff;border:1px solid #c9d2ec;border-radius:12px;resize:vertical}
 @media(max-width:620px){.place{grid-template-columns:minmax(0,1fr);gap:16px}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}figcaption{font-size:14px}}
 </style></head><body>
-<header><h1>The story, beat by beat</h1><p>Sixteen places and ${count} beats, in the order in which you see them. The large picture is where the words stand. The dark voice has done it before; the <b>blue one</b> thinks along, and the next place goes into what it said.</p></header>
+<header><h1>The story, beat by beat</h1><p>Sixteen places and ${count} beats, in the order in which you see them. The large picture is where the words stand. The dark voice has done it before; the <b>blue one</b> thinks along, and the next place goes into what it said.</p><p><a href="#in-words">All of it in words, to copy</a></p></header>
 ${places.map(row).join('\n')}
 <section id="questions"><h2>And behind the fork: eight questions</h2><p class="stay">Each has four answers, one per unit. After the last one the story goes on to its closing place, “${safe(STORY.at(-1).tag)}”.</p><div class="row" style="margin-top:24px">${asked.join('')}</div></section>
+<section id="in-words"><h2>All of it in words</h2><p class="stay">For whoever judges the story without having seen it: what it is, who is in it, both voices, every beat, the phone’s own words, and the eight questions with their answers.</p><p><button id="copy" type="button">Copy the text</button></p><textarea id="text" readonly rows="16" aria-label="The story in words">${safe(inWords)}</textarea></section>
+<script>{const b=document.getElementById('copy'),t=document.getElementById('text');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t.value);b.textContent='Copied'}catch{t.focus();t.select();b.textContent='Selected: copy it with your keyboard'}setTimeout(()=>{b.textContent='Copy the text'},2500)})}</script>
 </body></html>
 `);
 console.log(`${resolve(dir, 'index.html')}: ${places.length} places, ${count} beats`);

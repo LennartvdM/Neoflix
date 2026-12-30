@@ -765,6 +765,20 @@ All sixteen places are written again (`places.js`; the lines stand under each ot
 - Longer lines: at 200% zoom three of them ran under the buttons; the letters are smaller there.
 **For the owner to feel:** whether the moment between the two voices (now one to two seconds) is right.
 
+### 443. The storyboard, with what happens in between (2026-12-30)
+
+The owner: "Can you show the entire story as a storyboard, you already gave the main slides but what I need is, where they exist, the intermediary beats that are relevant as well."
+
+`film/storyboard.js` names the beats of every place (on the way, where the words stand, what follows, what there is for who stays), and `scripts/travelling-storyboard.mjs <folder>` draws them out of the film itself and sets
+the two voices beside them, from `places.js`. So a changed sentence or scene is a run away from a right board (`page` as the place writes only the words again). 103 beats; the owner has it as a page of its own ("Neoflix storyboard").
+What it shows when it all lies side by side:
+- **The weight is where it should be:** the most happens on the way into the operating room (six beats before a word is said) and round the table (six after).
+- **Two places are thin:** the desk ("and again", "and now what?", which is the joke, but it is one joke), and the four units, where nothing follows once everyone is watching.
+- The words now come before what they are about, nearly everywhere: "it gets blurry" and then it blurs; "if they can't follow it" and then the colleague can't. The second voice sees it coming.
+It is there in words as well (`story.md`; the owner: "also add a textual compendium, that way I can check it with another session"): what the site is, who is in it, both voices, every beat, the phone's words and the eight questions,
+for whoever has not seen it. Writing that made the captions better too: "they" was now the doctor, now the crew, and only the picture knew.
+Also: in the contents "Film anything you want to pass on" stood by itself and raised the question it answers in the film (anything? without asking?), as the wider site's session saw; there it is now "It works outside surgery too."
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

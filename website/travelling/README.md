@@ -183,6 +183,7 @@ colleague who has done it, to "you". Blue thinks along: it draws a conclusion, d
 name ("I don't think the second voice should be first person"). The next dark line goes into that, so a line is never changed without a look
 at its neighbours. The build holds two things: no "I" or "we" in blue, and the same words on the phone.
 (The scenes' own heads in `film/scenes/` quote the lines they were first drawn for.)
+All of it with the beats in between, as a storyboard: `node scripts/travelling-storyboard.mjs <folder>` (the beats are named in `film/storyboard.js`).
 
 1. The best of what you know happens in your head. *So nobody else ever sees it.*
 2. You can explain it. But in words it gets blurry. *Then it has to be shown.*
