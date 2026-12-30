@@ -623,6 +623,14 @@ material: with the footage session.
 one, and with a new file name that was another one. It now asks for it by name, and `travelling-preview-walk.mjs` also opens a page of
 text and fails when it is bare (tried on the broken build: it does).
 
+### 427. Previews at the links, and the real shots as a glimpse (2026-12-30)
+
+Merged and looked at. **Previews** (`peek/README.md`; the owner: "the preview thumbnail's complexity depends on the context in which its shown and also
+the target that it is showing"): a tag in running text, the drawing or table itself beside a list, a page's parts at "Next".
+**Real footage, round 3** (the owner: "impressionistic, just vibes and brief social proof"): no frame and no corner, sharp at its heart,
+dissolving into the room. Seen at 1185 in all five places. In `together` it passes partly behind the screen; there it still reads.
+Not tried: a real phone, a real graphics card.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
