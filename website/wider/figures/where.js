@@ -61,7 +61,7 @@ export const WHERE = {
   },
   'kept-for': {
     'The team in Leiden, on what deleting costs (VR is video review)': beside('deleted'),
-    'Who does it belong to?': { ...beside('whose'), holds: ['found eleven publications about it, and they don’t agree. Two say that the recording belongs to the patient. Four would put it in the medical record, which may make it the hospital’s, although one of them adds', 'One thinks that the surgeon may have a claim to it, and two don’t see a clear owner.'] },
+    'Who does it belong to?': { ...beside('whose'), holds: ['found eleven publications about it, and they don’t agree. Two say that the recording belongs to the patient. Four would put it in the medical record, which may make it the hospital’s, although one of them adds', 'One of those three thinks that the surgeon may have a claim to it. The last two don’t see a clear owner.'] },
     'To arrange with IT': { figure: 'road', how: 'instead', whole: true, high: 280, holds: ['encrypted and over the hospital’s network, so not on a USB stick', 'whether you can see afterwards who did', 'A backup, and what happens to that when the recording is deleted.', 'Fixed names for the files', 'Who deletes, and when.'] },
     'How long, where, and for whom': { figure: 'how-long', how: 'instead', words: 'All of it in a table, with where it’s kept and who can open it', high: 2800, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
   },
