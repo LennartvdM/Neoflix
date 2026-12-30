@@ -22,6 +22,7 @@ await Promise.all([0, 1, 2, 3].map(async () => {
     await page.goto(`${base}/questions/${slug}/`, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction((n) => { const all = [...document.querySelectorAll('.nfg:not(.nfg-glance, .nfg-mark)')]; return all.length === n && all.every((x) => x.childElementCount) && [...document.querySelectorAll('.nfg-glance')].every((x) => x.childElementCount); }, Object.keys(WHERE[slug]).length, { timeout: 20000 });
     // A scrollytell (Walk.jsx) is one picture that changes as one reads: in a low window every stop has its own, over its words.
+    await page.waitForTimeout(700); // (a walk comes a moment after its place)
     if (await page.locator('.nfg-walk').count()) {
       await page.setViewportSize({ width: 1440, height: 300 });
       await page.waitForFunction(() => { const all = [...document.querySelectorAll('.nfg-walk__stop')]; return all.length && all.every((stop) => stop.querySelector('.nfg-walk__still svg')); }, null, { timeout: 20000 });
@@ -64,4 +65,6 @@ ${css}
 <nav>${pages.map((slug) => `<a href="#${slug}">${PLACES[slug].title}</a>`).join('')}</nav></header>
 <main>${pages.map((slug) => { const big = got[slug].filter((x) => !x.small); const small = got[slug].filter((x) => x.small); return `<section class="page" id="${slug}"><h2>${PLACES[slug].title}</h2>${big.map((x) => `<div class="sheet-one">${x.name ? `<h3>${x.name}</h3>` : ''}${away(x.html)}</div>`).join('')}${small.length ? `<div class="scenes">${small.map((x) => `<figure>${x.html}<figcaption>${x.name}${x.aloud ? `<span>Read aloud: ${x.aloud}</span>` : ''}</figcaption></figure>`).join('')}</div>` : ''}</section>`; }).join('')}
 <footer>Drawn from the numbers and words on the pages. Nothing here is estimated.</footer></main></body></html>`);
+const missed = pages.filter((slug) => got[slug].some((x) => x.html.includes('nfg-walk__stop')));
+if (missed.length) { console.error(`[figures] not laid out stop by stop: ${missed.join(', ')}. Once more, please.`); process.exit(1); }
 console.log(`[figures] ${all.length} on one sheet: ${process.argv[2]}`);
