@@ -24,11 +24,11 @@ export const Pemba = () => (
     <ul aria-hidden="true"><li><i className="hair" />126 comfortable with it</li><li><i className="one" />1 wasn’t</li><li><i className="none" />12 didn’t answer</li></ul>
   </div>
 );
-/** How much longer, from dark to light: the darkest three rows of the six are the half in which it was at least a quarter. (The five are in the text's half; 19 and 20 are what is left of 24 and of 44.) */
+/** How much longer, from dark to light: counted in the table of the paper (Olson 2022, case report form vs. video review). At least a quarter longer in 27, the five of at least twice as long among them; longer in 44. */
 export const Stopwatch = () => (
   <Marks columns={8} head="On the recording"
-    name="48 times that were written down and also timed on the recording. In five it took at least twice as long on the recording, in 19 more at least a quarter longer, in 20 longer by less than that, and in four shorter."
-    kinds={[['twice', 5, '5 at least twice as long'], ['yes', 19, '19 others at least a quarter longer'], ['bit', 20, '20 longer, by less'], ['no', 4, '4 shorter']]} />
+    name="48 times that were written down and also timed on the recording. In five it took at least twice as long on the recording, in 22 more at least a quarter longer, in 17 longer by less than that, and in four shorter."
+    kinds={[['twice', 5, '5 at least twice as long'], ['yes', 22, '22 others at least a quarter longer'], ['bit', 17, '17 longer, by less'], ['no', 4, '4 shorter']]} />
 );
 /** Ten centres, and before one of them the camera that was given up, under a cloth with a plant on it. Of the others it says nothing: some do it, and some never did. */
 const Centre = () => <><path d="M-16 0 V-34 Q-16 -37 -13 -37 H13 Q16 -37 16 -34 V0 Z" fill="#eef2fb" stroke="#aebbdb" strokeWidth="1.6" strokeLinejoin="round" /><path d="M-5 0 V-10 H5 V0" fill="#fff" stroke="#aebbdb" strokeWidth="1.4" strokeLinejoin="round" /><path d="M0 -31 V-21 M-5 -26 H5" stroke="#8fa1f4" strokeWidth="2.6" strokeLinecap="round" /></>;
