@@ -9,6 +9,7 @@
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { phoneFaults } from '../travelling/phone-pages.js';
+import { PHONE } from '../travelling/phone.js';
 import { ORDER, PARTS, pageUnder } from '../travelling/site.js';
 import { ABOUT, BESIDE, THREADS, through } from '../travelling/threads.js';
 import { QUESTIONS, UNITS, STORY } from '../travelling/places.js';
@@ -229,6 +230,12 @@ for (const [page, id] of Object.entries(ABOUT)) {
   const thread = THREADS.find((x) => x.id === id);
   if (!ORDER.includes(page)) problems.push(`threads.js, ABOUT: there is no page ${page}`);
   else if (!thread?.stops.some((stop) => stop.page === page)) problems.push(`threads.js, ABOUT: ${page} is about ${id}, which doesn't come by there`);
+}
+
+// The story is a conversation (places.js): the second voice, in blue, speaks in nobody's name, and says the same on a phone, as the last thing there (not at the fork: there it has the eight questions).
+for (const { id, turn, forks } of STORY) {
+  if (/\b(I|me|my|mine|we|us|our|ours)\b/i.test(turn)) problems.push(`the story, ${id}: “${turn}” is in the first person`);
+  if (!forks && PHONE[id].at(-1) !== turn) problems.push(`the story, ${id}: a phone says “${PHONE[id].at(-1)}”, and a window “${turn}”`);
 }
 
 // A page told for a phone (phone-pages.js) has the numbers and the links of the page itself.

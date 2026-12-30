@@ -751,6 +751,20 @@ On "What do you record?" the same operating room had a purple floor through the 
 ("floor should also be colder hue", 2026-12-28); it goes for the others as well (`floorLit`, `film/palette.js`). **Seen**, in all four units: the faces and the child stand out, where they lay on their own colour. **Kept.**
 Looked at in the same round and left: in `together` the real shot passes partly behind the screen (it gives depth, and one sees who it is), and somebody's flat head there is a hop, drawn on purpose.
 
+### 442. The story is a conversation (2026-12-30)
+
+The owner: "The story's narration can be better and it can work like a dialogue. Dark text makes claims, lighter blue texts asks clarifying questions that the dark text then clarifies in the next slide." On the first version, where the
+blue voice was the reader's ("Couldn't I just explain it?"): "I don't think the second voice should be first person." On the second, all questions: "The second voice shouldn't just ask questions, it should have its own conclusions."
+
+All sixteen places are written again (`places.js`; the lines stand under each other in README.md). What it taught:
+- **Three versions, and each remark made the second voice more of a person.** With only questions it was there to hand the other one his lines. With a conclusion of its own ("If they can't follow it, others can't either.") the next slide has
+  something to go into ("Then it's worth showing the whole team."), and the reader is met in what they were thinking anyway: "Not all of that is for everyone", "They're never all free at once", "Easier said than done".
+- **What the story is for is now said by the doubter:** at the table, beside a colleague's real remark, "They see things you've stopped noticing." That is the gain for the one who is good at it, and it is worth more from that side.
+- A line that goes into another is nothing by itself, so where a place stands alone (the contents, the film beside a text) it has a line of its own (`alone`).
+- What goes with a claim (your hands, your words) stands under the claim, and the second voice comes after all of it, a moment later. On a phone it has the last beat of a place.
+- Longer lines: at 200% zoom three of them ran under the buttons; the letters are smaller there.
+**For the owner to feel:** whether the moment between the two voices (now one to two seconds) is right.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
