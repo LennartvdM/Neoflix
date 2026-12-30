@@ -933,6 +933,9 @@
   .nfg-in-cells tbody td::before { content: attr(data-head); display: block; margin-bottom: 3px; font-size: calc(13.5px * var(--letters)); font-weight: 600; color: var(--soft); }
   .nfg-in-cells:not(.nfg-by-row) td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 18px; align-items: center; } .nfg-in-cells:not(.nfg-by-row) td::before { grid-column: 2; align-self: end; } .nfg .nfg-in-cells:not(.nfg-by-row) td svg { grid-area: 1 / 1 / span 2; margin: 0; } .nfg-in-cells:not(.nfg-by-row) td span { align-self: start; }
 }
+/* (One picture to a row: beside its words, and on a phone over them, as large as in the other parts.) */
+@container (min-width: 28.236em) and (max-width: 37.648em) { .nfg-by-row tbody tr { position: relative; padding-left: 150px !important; min-height: 78px; } .nfg .nfg-by-row th > svg { position: absolute; left: 0; top: 30px; width: 124px; margin: 0; } .nfg .nfg-by-row tr:first-child th > svg { top: 0; } }
+@container (max-width: 28.235em) { .nfg .nfg-by-row th > svg { box-sizing: border-box; max-width: none; aspect-ratio: 2; margin-bottom: 18px; padding: 14px 0; border-radius: calc(14px * var(--corners)); background: var(--c-wash-light); } .nfg-by-row tbody tr { padding: 40px 0; } }
 
 /* At the head of each list under What there is to use (moments.jsx). */
 .nfg-moment { margin: -4px 0 14px; } .nfg .nfg-moment svg, .nfg-moment svg { display: block; width: 100%; max-width: 230px; height: auto; }
