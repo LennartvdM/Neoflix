@@ -81,7 +81,7 @@ export const Newcomer = () => (
     <Stroke d="M134 140 V190 M116 196 H152" w={6} /><rect x="96" y="44" width="76" height="98" rx="9" fill="#fff" stroke={LINE} strokeWidth="2" /><rect x="105" y="54" width="58" height="36" rx="4" fill="var(--c-screen)" /><Stroke d="M110 78 h7 q3 -16 7 -16 h5 q4 0 6 16 h6 q3 -16 7 -16 h4 q3 0 5 14" w={2.4} c="var(--c-nurse-light)" />
     {[114, 134, 154].map((x) => <circle key={x} cx={x} cy="103" r="5" fill="var(--c-wash)" stroke={LINE} strokeWidth="1.6" />)}
     <path d="M96 118 H172 V127 H96 Z" fill="var(--c-doctor-light)" /><g transform="translate(134 122)" fill="var(--c-doctor-pale)" stroke={BLUE} strokeWidth="1.8" strokeLinejoin="round"><path d="M0 0 C-8 -16 -26 -14 -22 -2 C-20 6 -8 6 0 0 Z" /><path d="M0 0 C8 -16 26 -14 22 -2 C20 6 8 6 0 0 Z" /><circle r="4.6" /></g>
-    <g transform="translate(194 178)"><rect x="-20" y="-6" width="40" height="28" rx="3" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M-20 0 h40 M-20 6 h40 M-20 12 h40 M-20 17 h40" stroke="var(--c-pen-pale)" strokeWidth="1.6" /><path d="M-22 -14 h42 q4 0 4 4 v4 h-46 z" fill="var(--c-doctor-cap)" stroke={BLUE} strokeWidth="1.6" strokeLinejoin="round" /></g>
+    <g transform="translate(194 178)"><rect x="-20" y="-6" width="40" height="28" rx="3" fill="#fff" stroke={LINE} strokeWidth="1.8" /><path d="M-4 3.5 q0.5 -4 4.5 -4 q4 0 4 3.6 q0 2.6 -4 4.6 M0.5 15 v0.1" fill="none" stroke={BLUE} strokeWidth="2.6" strokeLinecap="round" /><path d="M-22 -14 h42 q4 0 4 4 v4 h-46 z" fill="var(--c-doctor-cap)" stroke={BLUE} strokeWidth="1.6" strokeLinejoin="round" /></g>
   </Scene>
 );
 /** What do you record: the same child twice. How it is doing can't be told from the one; beside the other is the monitor. */
@@ -123,7 +123,7 @@ export const Whose = () => (<>
     <g className="nfg-a-up"><path d="M110 119 q-4 -4 0 -8" fill="none" stroke={BLUE} strokeWidth="1.8" strokeLinecap="round" /><g transform="translate(110 97)"><path d="M-11 9 L-6 14 H6 L11 9 V-13 H-11 Z" fill="#fff" stroke={BLUE} strokeWidth="1.8" strokeLinejoin="round" /><circle cy="10" r="1.6" fill={BLUE} /><path d="M-3.2 -5.4 q0.4 -3.4 3.6 -3.4 q3.2 0 3.2 2.8 q0 1.8 -3.2 3.2" fill="none" stroke="var(--c-brand)" strokeWidth="2" strokeLinecap="round" /><circle cx="0.4" cy="2.6" r="1.3" fill="var(--c-brand)" /></g></g>
   </Scene>
   <div className="nfg-counted" aria-hidden="true">
-    <p><b>Nine publications</b>, by whose they say it is</p>
+    <p><b>Nine of the eleven</b>, by whose they say it is</p>
     <ul><li><span><b>2</b> the patient’s</span></li><li><span><b>4</b> perhaps the hospital’s</span></li><li><span><b>1</b> perhaps the surgeon’s</span></li><li><span><b>2</b> no clear owner</span></li></ul>
   </div>
 </>);
