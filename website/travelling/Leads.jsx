@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { leadsAt } from './leads.js';
-import { pageAddress } from './site.js';
+import { pageAddress, partAddress } from './site.js';
 import { STAGE } from './world.js';
 
 /**
@@ -235,7 +235,7 @@ export default function Leads({ scene, unit, live, flightRef, tells = false, onL
       {all.map((lead) => (
         <a
           key={lead.thing}
-          href={pageAddress(lead.page)}
+          href={lead.sheet ? `${pageAddress(lead.page)}#sheet-${lead.sheet}` : partAddress(lead.page, lead.part)}
           data-lead={lead.thing}
           className={on === lead.thing ? 'on' : undefined}
           onFocus={(event) => event.target.matches(':focus-visible') && shows(lead.thing, 'key')}

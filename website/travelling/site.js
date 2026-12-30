@@ -82,6 +82,7 @@ export function readAt(where) {
 const onSite = (pathname) => PAGES.test(pathname) || STORY_AT.test(pathname);
 /** The address of a page, from where one is (`url`, changed in place): the site's own, or ?read= where there are none. */
 export function toPage(url, slug) {
+  url.hash = ''; // (at which part: the page says that itself, once one is there: `atPart`)
   if (!onSite(url.pathname)) return void url.searchParams.set(READ, slug);
   url.pathname = slug === CONTENTS_PAGE ? '/questions' : `/questions/${slug}`;
   url.search = '';
@@ -89,10 +90,34 @@ export function toPage(url, slug) {
 }
 /** And back to the story's own address (what place it is at, the story says itself: backs.js). */
 export function toStory(url) {
+  url.hash = '';
   url.searchParams.delete(READ);
   if (PAGES.test(url.pathname)) url.pathname = '/travelling';
 }
 export const pageAddress = (slug) => (slug === CONTENTS_PAGE ? '/questions' : `/questions/${slug}`);
+/**
+ * A part of a page has an address of its own, to send to somebody: /questions/being-recorded#does-it-get-in-the-way. It is made from its name (more.js), so a new part has one by itself;
+ * a sheet's is #sheet-<its name>. `sameAddress`: a name, or what somebody made of it, against a name.
+ */
+const plain = (name) => name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+export const partAddress = (slug, part) => `${pageAddress(slug)}${part ? `#${plain(part)}` : ''}`;
+export const sameAddress = (a, b) => plain(a) === plain(b);
+/** The part an address is of, as a page is opened at one (Page.jsx, `anchor`); null: its top. */
+export function partAt({ hash = '' } = {}) {
+  if (hash.length < 2) return null;
+  let says = hash.slice(1);
+  try { says = decodeURIComponent(says); } catch { /* (as it stands) */ }
+  return /^(sheet-[\w-]+|part-\d+)$/.test(says) ? says : { part: says }; // (`part-3`: what “On this page” has in its links)
+}
+/** Reading on, the address goes along: the part one is at, or a sheet. No stop of its own, and only on the page it is of. */
+export function atPart(slug, part, sheet) {
+  try {
+    const url = new URL(window.location.href);
+    if (readAt(url) !== slug) return;
+    url.hash = sheet ? `sheet-${sheet}` : part ? plain(part) : '';
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+  } catch { /* A sandboxed frame may refuse; the address is a convenience. */ }
+}
 
 /** Looking something up takes a whole question too (wider/find.js): five that show it, under the empty field on the contents, for whoever does not know
     yet what to type. Each has to find its page (scripts/travelling-pages.mjs). */
