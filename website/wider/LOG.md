@@ -36,6 +36,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 From its own session (`FAQ.md`), at the owner's request: eight questions, on a page at the end of the row. Read through; the grants and "no specific grant" looked up again in the papers: they hold. Six questions wait for the owner there (speakers, the network, who reads the
 mail, reuse, who keeps the site up, who "we" is). Question 8 for Veerle, about the network, is one of them. **Kept** as it is.
+The illustration's scenes for it are in as well: counted against the text (five papers with a grant, four one may pass on), right.
 
 ### 137 · Halfway
 
