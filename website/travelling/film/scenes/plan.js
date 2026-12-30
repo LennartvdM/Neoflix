@@ -43,7 +43,7 @@ import { LONG } from '../building.js';
 import { AGAIN, broll } from '../broll.js';
 import { MONITOR, SEAT, office } from '../office.js';
 import { thinker } from '../thinker.js';
-import { STOOL, TEAM } from '../meeting.js';
+import { STOOL, TEAM, seatFor } from '../meeting.js';
 import { glances, settles } from '../improv.js';
 import { colleague, enters, leaves } from './peer.js';
 import { stands } from './idle.js';
@@ -373,16 +373,11 @@ export default function plan({ scene }) {
   group.add(board, session, other, photo);
   // Nobody sits there.
   const row = new THREE.Group();
-  const [cloth, white] = [clay('#c6d1f6'), clay('#ffffff')];
+  const white = clay('#ffffff');
   STOOLS.forEach(([x, z]) => {
-    const seat = mesh(new THREE.CylinderGeometry(0.4, 0.37, 0.1, 40), cloth);
-    const foot = clay('#a9b8ea'); // (as in meeting.js)
-    const leg = pill(0.07, 0.1, foot);
-    const base = mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.05, 36), foot);
-    seat.position.set(x, STOOL - 0.03, z);
-    leg.position.set(x, 0.13, z);
-    base.position.set(x, 0.025, z);
-    row.add(seat, leg, base);
+    const stool = seatFor(); // (the ones they will sit on in the meeting)
+    stool.position.set(x, 0, z);
+    row.add(stool);
   });
   group.add(row);
 
