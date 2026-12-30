@@ -156,7 +156,7 @@ export const MORE = {
     },
     {
       kind: 'history', name: 'What had to be adjusted',
-      text: `In nine months the study group in Leiden wrote down 68 points about how the sessions themselves were going, more than half of them in the first three months. About a third were about safety, and a quarter about logistics.
+      text: `In nine months the study group in Leiden wrote down 68 points about how the sessions themselves were going, more than half of them in the first three months. About a third were about keeping it a safe place to learn, and a quarter about logistics.
 
 So the sessions changed along the way. They added a closing round, in which the chair repeats what was learned and people agree on what follows from it. The chairing went round among doctors and nurses who had been trained for it, partly to share out the two to three hours of preparation. A newsletter was started for those who couldn’t be there.`,
       from: ['Paper 4'],

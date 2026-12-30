@@ -32,6 +32,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 143 · Safe for whom
+
+The illustration's 138: the 68 points about the sessions, by subject. The counts are the guideline's. Its label "safety" came from our text, and on a ward that is the patient's; the paper means the safe learning environment. Now it says so, in both.
+
+Also merged: the story is a conversation now (442). Its lines come back on the contents and in the film beside a page.
+
 ### 142 · Forty percent of what
 
 The illustration session, drawing *Where it stopped*, saw that the summary of Ellis 1999 leaves open what its percentages are of: all the centres in a group, or those that had problems. Our text had chosen ("four in ten of the centres that still did it").
