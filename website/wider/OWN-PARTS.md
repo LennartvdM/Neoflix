@@ -65,6 +65,17 @@ The heartbeats are off. What is left isn't this session's to do:
 
 Newest first.
 
+### 10 · The researcher's own strip
+
+The owner, 2026-12-30: "I believe veerle has a webcomic like illustration in one of her papers. That's where the whole large head style is coming from it would be cool to recreate her comic in the current animated style".
+**Found:** two. Figure 1 of paper 6 (with Vienna; CC BY) is a strip in four panels, Leiden in blue and Vienna in green; figure 2 of paper 2 (the interviews) is a longer roadmap with the same people. Very large heads without a face, a coat, the body small: indeed.
+**Made:** the first, acted out by the story's people, `film/comic.js`, on "Can two units watch together?" as "In four pictures". What is in her panels is in ours: the two camera frames with the same procedure, one list with three ticks and room for comments, the
+calendar, the two moderators in directors' chairs with their clapperboards. What they do in between is ours: they see each other from frame to frame; each so kindly takes the other's day; the handshake lasts. Her red is not here (no warm colours).
+In hers colour is the hospital, in ours the profession; the note under it says which it is here. **Kept.**
+
+- **For later:** the roadmap of paper 2. Its drawing is under a publisher's licence, so acting it out panel by panel asks Veerle and BMJ first; its advice is on the pages already.
+- **Changed outside my own files:** one line in `travelling/Page.jsx` (`DRAWINGS`, so that a page can have these acts), and `--from` in `scripts/wider-stills.mjs`.
+
 ### 9 · The other papers
 
 **Expected:** little, since four of them are here word for word. **Read:** papers 1, 4 and 6 again, asking what somebody could use and isn't here. Paper 5's one study is on the pages. **Made:** one short text, from paper 1: what you can't tell from the
