@@ -50,7 +50,7 @@ const Two = () => (
     <Person x={64} y={FLOOR - 12} k={1.25} as="guide" look={0.5} hands={[]} />
     <Person x={156} y={FLOOR - 12} k={1.25} as="doctor" look={-0.5} hands={[]} />
     <rect x="18" y="168" width="184" height="10" rx="5" fill="var(--c-wash-cool)" stroke={LINE} strokeWidth="1.6" /><path d="M36 178 V200 M184 178 V200" stroke={LINE} strokeWidth="5" strokeLinecap="round" />
-    <path d="M80 168 l5 -34 q1 -4 5 -4 h40 q4 0 5 4 l5 34 z" fill="#c9d4ea" stroke={LINE} strokeWidth="1.6" /><circle cx="110" cy="150" r="4" fill="#fff" />
+    <path d="M80 168 l5 -34 q1 -4 5 -4 h40 q4 0 5 4 l5 34 z" fill="var(--c-colleague-cap)" stroke={LINE} strokeWidth="1.6" /><circle cx="110" cy="150" r="4" fill="#fff" />
     <Hand x={60} y={163} as="guide" /><g className="nfg-a-up"><Hand x={160} y={161} as="doctor" /></g>
   </Scene>
 );

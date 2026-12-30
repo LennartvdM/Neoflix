@@ -47,7 +47,7 @@ export const Stopped = () => (
 const Watch = ({ x, children }) => <g transform={`translate(${x} 60)`}><path d="M0 -50 V-43 M-7 -51 H7" stroke="var(--c-pen)" strokeWidth="4" strokeLinecap="round" /><circle r="42" fill="#fff" stroke="var(--c-pen)" strokeWidth="2" />{children}{[0, 90, 180, 270].map((r) => <path key={r} d="M0 -39 v5" transform={`rotate(${r})`} stroke="var(--c-pen)" strokeWidth="1.8" strokeLinecap="round" />)}</g>;
 export const Attempt = () => (
   <svg viewBox="0 0 220 178" role="img" aria-label="An attempt took 65 seconds on average. The guideline there says 30.">
-    <Watch x={54}><circle r="32" fill="#aebcfa" /><path d="M0 0 L0 -32 A32 32 0 0 1 16.00 -27.71 Z" fill="var(--c-doctor)" /></Watch>
+    <Watch x={54}><circle r="32" fill="var(--c-doctor-light)" /><path d="M0 0 L0 -32 A32 32 0 0 1 16.00 -27.71 Z" fill="var(--c-doctor)" /></Watch>
     <Watch x={166}><path d="M0 0 L0 -32 A32 32 0 0 1 0.00 32.00 Z" fill="var(--c-nurse-cap)" /></Watch>
     <text x="54" y="130" textAnchor="middle"><tspan>65</tspan> sec.</text><text x="54" y="150" textAnchor="middle">on average</text>
     <text x="166" y="130" textAnchor="middle"><tspan>30</tspan> sec.</text><text x="166" y="150" textAnchor="middle">guideline</text>

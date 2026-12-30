@@ -27,6 +27,7 @@ import { gloves } from './hands.js';
 import { hazed } from './haze.js';
 import { headcam } from './headcam.js';
 import { softens } from './soften.js';
+import { makeTints } from './tints.js';
 import { gives, makeNotice } from './notice.js';
 import { leads, makePointing } from './pointing.js';
 
@@ -136,6 +137,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   renderer.localClippingEnabled = true;
   renderer.light = light; // (a phone: headcam.js)
   const cel = drawn(renderer);
+  const tints = makeTints();
   colours(true);
   let second = 0; // the one it was drawn at last
 
@@ -284,6 +286,12 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         keptAt = { ...seenLast };
       }
       colours(yes);
+    },
+    /** The people in the colours of the look, as that stands on `el` (tints.js). */
+    looks(el) {
+      if (!tints.reads(el)) return;
+      Object.values(built).forEach((s) => tints.paints(s.group));
+      tints.paints(scene);
     },
     /** It is pointed at, or has the focus: it answers (notice.js). Null: none. */
     leads(name) {
@@ -537,6 +545,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       second = t;
       notice.off();
       const s = on(now.name);
+      if (tints.is()) tints.paints(scene);
       if (now.next != null && t - now.since >= turnOf(now.name, now.prev, now.unit)) now = { ...now, prev: now.unit, prevSince: now.since, unit: now.next, since: t, next: null };
       const state = { hero: Object.assign(spare.hero, HOME), cam: Object.assign(spare.cam, CAMERA_HOME) };
       building.draw(t);

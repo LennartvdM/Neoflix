@@ -77,6 +77,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   const openRef = useRef(true);
   const [opening] = useState(begins); // came in there (`begins` is no longer so once they go on)
   const bakedRef = useRef(null); // the opening as a video
+  const looksRef = useRef(null); // whatever says what the look is, when it is another (look.js)
   const calmRef = useRef(null); // everybody is in, or it is not going to play: only then does everything heavy begin
   const [baked, setBaked] = useState(false); // it plays
   if (!calmRef.current) {
@@ -104,6 +105,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
         const makes = () => {
           stageRef.current = makeStage(canvasRef.current, FILM, { shadows: isLight() ? 1024 : 2048, checks: false, airs: false });
           stageRef.current.thrift(isLight());
+          if (looksRef.current) stageRef.current.looks(looksRef.current);
         };
         // Its shaders are made while the page goes on (the ring turns): drawn at once, it stood still for each of them.
         const from = performance.now();
@@ -200,6 +202,10 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   flightRef.current.leadBox = (name) => (open && shown && stageRef.current?.leadBox(name, timeRef.current)) || null;
   flightRef.current.leadCrowd = () => (open && shown && stageRef.current?.leadCrowd(timeRef.current)) || [];
   flightRef.current.leads = (name) => stageRef.current?.leads(name);
+  flightRef.current.looks = (el) => {
+    looksRef.current = el;
+    stageRef.current?.looks(el);
+  };
   flightRef.current.open = open && shown; // whether there is a film to be seen at all
   flightRef.current.where = (...point) => {
     const p = stageRef.current?.where(...point);

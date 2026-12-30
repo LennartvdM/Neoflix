@@ -121,7 +121,7 @@ export const Later = () => (
     {[40, 180].map((x) => <g key={x}><path d={`M${x - 15} 198 V168 M${x + 15} 198 V168`} stroke={LINE} strokeWidth="5" strokeLinecap="round" /><rect x={x - 20} y="164" width="40" height="9" rx="4.5" fill="var(--c-pen-soft)" stroke={LINE} strokeWidth="1.6" /></g>)}
     <Person x={40} y={168} k={1.15} as="nurse" look={0.7} /><Person x={180} y={168} k={1.15} as="doctor" look={-0.7} />
     <path d="M110 170 V198 M92 198 H128" stroke={LINE} strokeWidth="5" strokeLinecap="round" /><ellipse cx="110" cy="168" rx="36" ry="6.5" fill="var(--c-wash-cool)" stroke={LINE} strokeWidth="1.6" />
-    <rect x="92" y="156" width="36" height="7" rx="3.5" fill="#c9d4ea" stroke={LINE} strokeWidth="1.6" />
+    <rect x="92" y="156" width="36" height="7" rx="3.5" fill="var(--c-colleague-cap)" stroke={LINE} strokeWidth="1.6" />
   </Scene>
 );
 

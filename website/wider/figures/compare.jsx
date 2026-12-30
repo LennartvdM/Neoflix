@@ -17,7 +17,7 @@ const Heads = ({ of }) => of.map((as, n) => <Dot key={n} as={as} look={((n * 7) 
 const Baby = (at) => <svg {...at} aria-hidden="true" viewBox="-41 -20 78 34"><Child /></svg>;
 const Tube = (at) => <svg {...at} aria-hidden="true" viewBox="0 0 24 22" fill="none" strokeLinecap="round"><path d="M5 5 q0 12 14 13" stroke={L} strokeWidth="5.4" /><path d="M5 6 q0.6 11 14 12" stroke="#fff" strokeWidth="2.4" /><path d="M1.6 2.6 h7" stroke={L} strokeWidth="3" /></svg>;
 /** A line, and what goes in by it. */
-const Drip = (at) => <svg {...at} aria-hidden="true" viewBox="0 0 24 22" fill="none" stroke={L} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 1.5 h9 v8 q0 2 -2 2 h-5 q-2 0 -2 -2 z" fill="#cdeef0" stroke="var(--c-nurse)" /><path d="M8.5 12 v3 q0 5 5 5 h9" /></svg>;
+const Drip = (at) => <svg {...at} aria-hidden="true" viewBox="0 0 24 22" fill="none" stroke={L} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 1.5 h9 v8 q0 2 -2 2 h-5 q-2 0 -2 -2 z" fill="var(--c-nurse-pale)" stroke="var(--c-nurse)" /><path d="M8.5 12 v3 q0 5 5 5 h9" /></svg>;
 const More = (at) => <svg {...at} aria-hidden="true" viewBox="0 0 16 22"><path d="M3 11 h10 M8 6 v10" stroke={L} strokeWidth="2" strokeLinecap="round" /></svg>;
 const Signed = () => <svg aria-hidden="true" viewBox="0 0 18 22"><rect x="1" y="1" width="16" height="20" rx="3" fill="#fff" stroke={L} strokeWidth="1.6" /><path d="M5 6 h8 M5 10 h8 M5 16.5 q2 -4 3.4 -0.6 q1.4 2.4 4.4 -0.8" fill="none" stroke={L} strokeWidth="1.5" strokeLinecap="round" /></svg>;
 /** One can say no. */

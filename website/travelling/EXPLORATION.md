@@ -704,6 +704,27 @@ spacing, which counted as "doesn't land". Each wrong one waited 50 seconds, twic
 
 Also run again: memory on a phone (228 MB at most over 24 slides, no more than before the new footage) and heads (67 minutes: nothing in anybody's head).
 
+### 437. A board for the look (2026-12-30)
+
+**The owner:** "Framer probably wants to see one of those design pattern sheets that break down all the elements and allow them to be tweaked through it all like a control board … it
+demonstrates clear ontology, so let's give them that."
+
+**What it needed first:** one list. Colours stood as numbers in some 850 places. Now `look.js` has 24 things one can choose, in six groups (people, colours, type, space, corners, movement), each with
+a sentence on what it is for, and 50 colours that go along with them. Pages, drawings and peeks say a colour by its name (`var(--c-doctor)`); `look.css` is written from the list, and
+`scripts/travelling-look.mjs` (in the build) fails on a name that isn't there. Held against the build before it: every element of 23 pages in two widths looks as it did.
+
+**The film listens as well** (`film/tints.js`): whoever is the doctor, the nurse or the senior is so by one colour, so their clothes, skin, mask, gloves and the line round them can go along. What is
+on a recording keeps its own colours: that is real. The room does too.
+
+**The board** is at `/travelling/?look` (`Board.jsx`): left the controls, right everything from small to large: people, colours, letters, things, a text with a drawing, steps, a table, what was said, a
+passage, a sheet, what leads somewhere, and a living scene. None of it is a copy: they are the parts of the pages, with their own words. Pointing at a colour says in how many places each has it, and
+whoever hasn't steps back.
+
+**Not in it:** shadows (they differ per thing, and nothing is gained by turning them all at once), the colours of footage (the owner has settled those), and the small pictures of the places, which are
+baked. The opening video is baked too: with another look the film begins without it.
+
+**A trap:** `.trv` has `justify-items: center`, and browsers now do that to plain blocks as well: what stands in a `.trv` without a width of its own shrinks to nothing.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

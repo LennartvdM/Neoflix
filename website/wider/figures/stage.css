@@ -1,8 +1,8 @@
 /* stage.css — what a walk's room has (stage.jsx) beside its people, who are in figures.css. */
 .nfg-stage .leg { fill: none; stroke: var(--c-pen); stroke-width: 4; stroke-linecap: round; }
-.nfg-stage .device { fill: #5b6aa6; stroke: #46538a; stroke-width: 1.6; }
-.nfg-stage .light { fill: #c9d3ee; }
-.nfg-stage .light.on { fill: #7fe3df; }
+.nfg-stage .device { fill: var(--c-pen-dark); stroke: var(--c-ink-mute); stroke-width: 1.6; }
+.nfg-stage .light { fill: var(--c-colleague-cap); }
+.nfg-stage .light.on { fill: var(--c-nurse-light); }
 .nfg-stage .sees { fill: url(#nfg-sees); }
 .nfg-stage .knob { fill: var(--c-pen); }
 .nfg-stage .balloon { fill: #fff; stroke: var(--c-pen); stroke-width: 1.8; stroke-linejoin: round; }
@@ -12,17 +12,17 @@
 .nfg-stage .nfg-you { font: 600 14px var(--text); fill: var(--brand); }
 .nfg-stage .thing :is(.screen, .balloon, .paper, .device, .half) { transition: fill 0.4s, stroke 0.4s; }
 .nfg-stage .thing.lit :is(.screen, .balloon, .paper) { fill: var(--c-doctor-wash); stroke: var(--c-doctor); }
-.nfg-stage .thing.lit .device { fill: #3f57cf; }
+.nfg-stage .thing.lit .device { fill: color-mix(in oklab, var(--c-doctor) 74%, var(--c-brand)); }
 .nfg-stage .thing.lit .half { fill: var(--c-doctor-cap); }
 .nfg-stage .dots circle { fill: var(--c-doctor-light); transition: fill 0.4s; }
 .nfg-stage .thing[data-is='rest'] .dots circle { fill: var(--c-pen-pale); }
 .nfg-stage .thing.lit .dots circle { fill: var(--c-doctor); }
-.nfg-stage .nfg-who.office, .nfg-who.parent { --cap: var(--c-senior-cap); --body: var(--c-wash-light); --line: #8292bd; }
+.nfg-stage .nfg-who.office, .nfg-who.parent { --cap: var(--c-senior-cap); --body: var(--c-wash-light); --line: var(--c-pen); }
 .nfg-stage .dots.pale circle, .nfg-stage .thing.lit .dots.pale circle { fill: var(--c-wash); }
 .nfg-stage .long { fill: var(--c-doctor-cap); transition: fill 0.4s; }
 .nfg-stage .pale .long { fill: var(--c-pen-pale); }
-.nfg-stage .thing.lit .long { fill: #3f57cf; }
-.nfg-stage .thing[data-is='change'] .dots circle { fill: #7cc7cd; }
+.nfg-stage .thing.lit .long { fill: color-mix(in oklab, var(--c-doctor) 74%, var(--c-brand)); }
+.nfg-stage .thing[data-is='change'] .dots circle { fill: var(--c-nurse-glove); }
 .nfg-stage .thing.lit[data-is='change'] .dots circle { fill: var(--c-nurse); }
 .nfg-stage .gone-from { fill: none; stroke: var(--c-pen-soft); stroke-width: 2.4; stroke-dasharray: 7 8; stroke-linecap: round; transition: stroke 0.4s; }
 .nfg-stage .thing.lit .gone-from { stroke: var(--c-doctor); }

@@ -13,7 +13,7 @@ const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://lo
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 // (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing|ends|into`: one of them.)
-const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
+const only = process.argv.slice(2).find((a) => !a.startsWith('-') && !/^https?:/.test(a)) || null; // (with or without the `--only`: without it, a name was not heard, and all eight ran at once)
 const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
   const page = await context.newPage();
