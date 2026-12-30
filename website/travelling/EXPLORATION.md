@@ -9,6 +9,7 @@ is in `README.md`; this file is why they were tried.
 
 - **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). A phone has them in the contents and under a section (369). What is offered goes by what sections say (370). The list in the contents answers to the one chosen, and Back leads along the way one came (375).
 
+- **The children who pass** (445): `travelling-motion.mjs onfilm desk@16 --from 16` says one leaps as the corridor goes (17.6; also `teach units@16`, 18.6), and it did before. Is it to be seen, or is it behind something by then?
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
@@ -787,6 +788,13 @@ watching, and one in the hall only then turns round (`NOTICES` in `scenes/units.
 What it taught: whoever holds something turns only their head. The first time the tablet's hands went round with the body and hung beside it in the air; the turns of `sees` had that all along. And who sits with their back to us turns
 round by their own side of the row, or two next to each other look each other in the face.
 And the movement check earned its keep: a pointing hand that used to begin while it was already up now began from nothing, and jumped. No picture showed it.
+
+### 445. The doctor looks behind the screen (2026-12-30)
+
+The other thin place of the storyboard: at the desk, after "What is there to look for?", they only watched. Expected: one small act that is that question. So they lean in, one side, the other side; and then they get up, walk round, and
+look behind the screen. A head comes round its edge: it goes on, there at the front. Back to the chair, and bored it is (`searches` in `scenes/idle.js`, second of the first minute; after that it comes round like the rest).
+A dead end first: looking over the top of it from the chair. Seen from behind, somebody who stretches is somebody who sits, a little larger; a face past an edge one reads at once. Whoever scrolls on meanwhile sees them walk back round
+the desk and begin (looked at, at the worst moment).
 
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 

@@ -42,6 +42,8 @@ const GAP = { x: 1.8, z: -1.2 };
 const BEHIND = { x: 1.72, z: -2.3 };
 const FURTHER = { x: 1.5, z: -4.0 };
 const AROUND = { x: 0.3, z: -4.1 }; // behind the desk, on the way to the other side of it
+const BACK = { x: -0.5, z: -2.5 }; // behind the screen, out of sight
+const PEEPS = { x: -1.95, z: -2.35 }; // and past its edge
 const WINDOW = { x: -3.65, z: -5.65 }; // left of the screen: the coffee is on the right
 const MAKES = { x: 0.94, z: -4.9 }; // before the machine
 const [CX, , CZ] = CUP.tray;
@@ -294,6 +296,16 @@ const THINGS = {
     const long = s.beats.length > 2 ? 1 : 0.3; // (the first time it is soon seen)
     s.wait((1.2 + 1.2 * r(3)) * long).to(0.4, { tilt: 0.18 }).wait((0.9 + r(4)) * long).to(0.45, { tilt: 0 }).to(0.7, { lean: 0.06, tall: 1 });
   } },
+  // What is there to look for? Nearer, then: one side, the other side. Or is there more of it behind?
+  searches: { then(s, r) {
+    s.also(0, 0.4, { free: 0 }).to(0.5, { lean: 1.05, tall: 0.94, down: 0.05 }).wait(0.3);
+    s.to(0.45, { roll: 0.2, tilt: 0.3 }).wait(0.35 + 0.3 * r(1)).to(0.55, { roll: -0.2, tilt: -0.3 }).wait(0.35 + 0.3 * r(2));
+    s.to(0.4, { roll: 0, tilt: 0, lean: 0.06, tall: 1 }).wait(0.25);
+    s.gets_up().walk([GAP, BEHIND, BACK], 1.75, Math.PI * 2);
+    // Nothing at the back. And round the edge of it: it goes on, there at the front.
+    s.wait(0.35).to(0.5, { ...PEEPS, roll: 0.22, look: 0.75, down: 0.1 }).wait(0.75 + 0.4 * r(3)).to(0.3, { tall: 1.08, look: 0.2, down: -0.05 }).wait(0.5);
+    s.to(0.45, { ...BACK, roll: 0, look: 0, down: 0.05, tall: 1 }).back_to_desk(1.7).sits_down().settles().also(0, 0.4, { off: 0 });
+  } },
   // On one hand. On that hand they slowly go down.
   bored: { then(s, r) {
     s.also(0, 0.4, { free: 0 }).to(0.7, { chin: 1, lean: 0.5, tilt: 0.2, tall: 0.96 });
@@ -380,7 +392,7 @@ function brings_back(s) {
 }
 
 /** How the first minute goes; after that whatever comes. */
-const FIRST = ['watches', 'bored', 'spins', 'cold', 'window'];
+const FIRST = ['watches', 'searches', 'bored', 'spins', 'cold', 'window'];
 export function idler({ seed = 3 } = {}) {
   const s = new Script(REST, 0);
   s.cup = 'desk';
