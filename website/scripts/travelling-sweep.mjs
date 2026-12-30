@@ -389,6 +389,7 @@ async function walk() {
 /** The story, sentence by sentence, to the closing station: in this window. */
 async function tale(n) {
   const screen = SCREENS[n];
+  const inBeats = screen.touch || screen.width < 480; // (as `isPhone` in Travelling.jsx: as narrow as a phone it is told as on one, with a mouse as well)
   const page = await open({ viewport: { width: screen.width, height: screen.height }, isMobile: !!screen.touch, hasTouch: !!screen.touch });
   let at = 'the story';
   page.on('pageerror', (e) => found.push(`${at}: ${e.message}`));
@@ -413,7 +414,7 @@ async function tale(n) {
     await page.waitForSelector('.trv-film.shown[data-plays]');
     for (let k = 0; k < FORK; k += 1) {
       // (On a phone a place has beats, travelling/phone.js: all of them first, and each is measured as well.)
-      if (k && screen.touch) {
+      if (k && inBeats) {
         for (let beat = 1; beat < PHONE[SCENES.story[k - 1] === 'onfilm' ? 'film' : SCENES.story[k - 1]].length; beat += 1) {
           await page.keyboard.press('ArrowDown');
           await said(`s:${k - 1}`);
@@ -421,7 +422,7 @@ async function tale(n) {
       }
       if (k) await on();
       // (At `wider` the first step is held once: the rooms nobody opened come forward.)
-      if (!screen.touch && k === SCENES.story.indexOf('wider') + 1) {
+      if (!inBeats && k === SCENES.story.indexOf('wider') + 1) {
         await page.waitForTimeout(1500);
         await on();
       }

@@ -646,6 +646,15 @@ Merged: the five small portraits beside a quote, new from the owner's own shots,
 Merged and looked at (1185 and 384 wide), from the illustration session: a price tag with a nought, the recordings behind a lock in one's own hospital, an empty cookie jar, and
 "What can we use and share?" as a card by kind of material, with its text in full folded under it. No words changed.
 
+### 430. The one red spot in the story's check was the check (2026-12-30)
+
+`travelling-sweep.mjs tale` had timed out at "narrow: s:1" since the phone got its own pace, and everybody, I as well, took it for a slow machine. Run alone it failed every time.
+In a window as narrow as a phone the story is told in beats, also with a mouse (`isPhone`: under 480); the check only counted on them with a touch screen, went one
+beat on and waited for the next place. It now goes beat by beat there too: 201 places instead of 167, all good.
+**Learnt:** a fault that is always the same one isn't the machine.
+
+Merged: the second round of the previews (a read-along picture is shown at the stop that says most; none is ever empty).
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
