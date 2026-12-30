@@ -139,3 +139,8 @@ The owner: "The framer site lacks a ton of things that the current build has." R
 **On the way:** a pale picture is found by its file's name, which Framer changes (`paleOf`). `on-framer.json` keeps what is on Framer's servers by its contents: only what changed goes up. Sheets to write in stand in the code as data. On paper Framer's boxes cut a page off after one sheet: opened for print.
 **Seen live:** opening a page out of the film, Back and Forward, a line of "What there is to use" landing on its part, column and dots, a phone, the way from a Framer page to the film; 24 addresses at 390 without errors. Printing whole seen in the stand-in.
 **Left:** the plain pages lack the clips. Safari, a real phone.
+
+## 12 · A sheet with everything on it, to come (2026-12-30)
+
+The owner, to the story's session (passed on by it): "Framer probably wants to see one of those design pattern sheets that break down all the elements and allow them to be tweaked through it all like a control board … it demonstrates clear ontology, so let's give them that." The story's session makes the list of everything the look is made of, and the specimens; here come the styles by the same names, the controls by the same groups, and the page on the canvas.
+**Tried on the canvas, and taken away:** a colour style given to a control reaches the component as `var(--token-…)` and works on as a CSS variable; controls in groups (`ControlType.Object`) work; two components side by side don't touch each other if the variables stand on their own root; a component does run its effects on the canvas. The controls of a new file are there only in a later program.
