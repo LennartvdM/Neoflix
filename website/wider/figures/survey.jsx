@@ -34,11 +34,11 @@ export function HoldsBack({ part }) {
   return (
     <div className="nfg-card nfg-survey">
       {FLOWS.map((it) => <Flow key={it.is} {...it} />)}
-      <p className="nfg-ask">What is missing or difficult, for those nine</p>
+      <p className="nfg-ask">What stands in the way, for those nine</p>
       <dl>
         {part.rows.map(([what, cell]) => {
           const [n, all] = cell.match(/\d+/g).map(Number);
-          return <div key={what}><dt>{what}</dt><dd><span aria-hidden="true">{Array.from({ length: all }, (_, k) => <i key={k} className={k < n ? 'yes' : undefined} style={{ '--n': k }} />)}</span><b>{cell}</b></dd></div>;
+          return <div key={what}><dt>{what.replace(/^Support from/, 'Too little support from')}</dt><dd><span aria-hidden="true">{Array.from({ length: all }, (_, k) => <i key={k} className={k < n ? 'yes' : undefined} style={{ '--n': k }} />)}</span><b>{cell}</b></dd></div>;
         })}
       </dl>
     </div>

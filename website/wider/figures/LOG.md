@@ -55,6 +55,18 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 146 · Read by somebody who only had the pictures (2026-12-30)
+
+Two of the seven counts of today had to be put right by somebody else, so seventeen charts went to a reader who saw nothing but the picture and the heading over it, and was asked what the numbers are numbers of. What they misread:
+
+- *What holds other units back*: "Support from the legal department, 8 of 9", with eight squares filled, reads as if eight have it. **The opposite of what it says.** Now "too little support from", under "What stands in the way".
+- *Seven differences*: the boxes say how each did it *before*, and nothing said so; and what changed stood over Vienna's box, also when it was Leiden that changed. Now "Leiden, before", and what came of it under both, over the whole width.
+- *Who does it belong to?*: sheets of paper round a table, and not a word. Counted out under it now (2, 4, 1 and 2).
+- *In a team that was new to it*: which end is bad? "less" and "more discomfort", and the 3 stands under the one before.
+- *Ask the trauma bay*: the sentence began at the bottom ("have it elsewhere too"). *Even with a stopwatch*: longer than what? *What had to be adjusted*: "68 points, about" is also "roughly 68".
+- Not taken in: that percentages in *Where it stopped* don't say of what (the paper doesn't either, and the note says so); questions about the words of a table, which are the wider site's.
+- **Lesson:** a filled mark is read as "has it". If it means "lacks it", the word beside it has to say that. And a chart is ready when somebody without the text says what it counts.
+
 ### 145 · The numbers on paper too (2026-12-30)
 
 - On paper every small scene beside a text was left out. Right for somebody at a desk, but eight of them count something now: *Where it stopped*, *With hardly any means*, *What had to be adjusted*, *What staff in Melbourne said*, *Something they

@@ -9,7 +9,7 @@ export const ALT = {
   acted: 'Somebody lies on the floor, a nurse bends towards them, and a phone on a stand records it. Above them six ticks, for six times.',
   alike: 'Two doctors: one has seen a recording of themselves, the other has only talked about it. Between them a sign for “about the same”.',
   patient: 'A doctor and a patient who sits on an examination table. They both have a question. Further down, a doctor helps a patient in an emergency. Above them are three publications: one says not to record, and two that it is allowed, one of those if you ask before it is used.',
-  chair: 'A doctor hands a chair over to a nurse. Under it are the 68 points as dots: 24 about keeping it a safe place to learn, 18 about logistics, 10 about doing it with several professions, 10 about technical things and 6 about improving care.',
+  chair: 'A doctor hands a chair over to a nurse. Under it are the 68 points as dots: 24 about keeping it a safe place to learn, 18 about logistics, 10 about having all professions there, 10 about technical things and 6 about improving care.',
   behind: 'A nurse looks out from behind a doctor who stands in front. Under them, how many sessions the 22 had been to: eleven to one, three to two, three to three, one to four, and four to five or more. Four of the eleven doctors had gone through their own recording with a senior, and none of the eleven nurses.',
   again: 'A nurse marks the same day of every week on a calendar.',
   knowing: 'In the view of a camera, a nurse and a doctor stand neatly with their hands folded. Right outside it, a colleague stands with a cup of coffee.',
