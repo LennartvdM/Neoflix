@@ -246,7 +246,7 @@ const LEFT = new Set();
 const side = (name, part) => `${name}${LEFT.has(part) ? ' left' : ''}`;
 
 /** What a place has more than its answer. Every kind is material, not more prose: something to compare, to do, to check. */
-function More({ part, id, does, slug, count = 0 }) {
+export function More({ part, id, does, slug, count = 0 }) {
   // A figure of the illustration session's (wider/figures/where.js): before, after or beside the part, or in its place, with the part's own words folded under it.
   const figure = figureAt(slug, part);
   if (figure?.how === 'instead') {
@@ -357,7 +357,7 @@ function printOnly(el) {
 
 const LITTLE = 330; // px: with less than this in it a sheet is not closed at all (closed one sees 200 of it: page.css)
 /** What somebody takes along, on the page it belongs to, and printed by itself. One sees its beginning; all of it for who asks, for who comes for it (`brought`), and on paper. */
-function Sheet({ id, does }) {
+export function Sheet({ id, does }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useLayoutEffect(() => {
@@ -680,7 +680,7 @@ function Contents({ does, side, thread }) {
         ))}
       </ol>
       <Section kind="tools"><Tools does={does} /></Section>
-      <footer><p>{WELCOME.who}</p><p><Go to={`/questions/${FAQ}`} does={does}>FAQ about Neoflix</Go>: whether there’s a fee, who pays for it, what you can use.</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p></footer>
+      <footer><p>{WELCOME.who}</p><p><Go to={`/questions/${FAQ}`} does={does}>FAQ about Neoflix</Go>: whether there’s a fee, who pays for it, what you can use.</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p><p><a href="/travelling/?look" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); window.dispatchEvent(new Event('trv-look')); }}>What this site is made of</a>: its people, colours and letters, and a control for each.</p></footer>
       {thread ? null : <nav className="trv-pg__on" aria-label="On from here"><Go to={`/questions/${ORDER[0]}`} does={does} className="next seen"><Seen slug={ORDER[0]} /><span>From the beginning</span>{PLACES[ORDER[0]].title}</Go></nav>}
     </article>
   );

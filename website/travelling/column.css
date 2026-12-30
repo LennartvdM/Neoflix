@@ -12,7 +12,7 @@
 .trv-pg.column .trv-pg__said { top: 24px; left: 22px; right: 18px; z-index: 1; }
 .trv-pg.column .trv-pg__said b { font-size: calc(clamp(18px, 7.4cqi, 23px) * var(--letters)); }
 .trv-pg.column .trv-pg__band > .trv-pg__film { position: absolute; z-index: 1; left: 20px; top: calc(var(--foot) + 4px); padding: 8px 14px 9px; }
-.trv-pg.column .trv-pg__band em { z-index: 1; left: 162px; top: calc(var(--foot) + 9px); bottom: auto; padding-inline: 0; background: none; font-weight: 500; color: var(--ink-mute); }
+.trv-pg.column .trv-pg__band em { z-index: 1; left: calc(48px + 114px * var(--letters)); top: calc(var(--foot) + 9px); bottom: auto; padding-inline: 0; background: none; font-weight: 500; color: var(--ink-mute); }
 @container column (max-width: 290px) { .trv-pg.column .trv-pg__band em { display: none; } }
 .trv-pg.column .trv-pg__marks { z-index: 1; left: 17px; right: 8px; bottom: 14px; }
 .trv-pg.column .trv-pg__marks button { height: 20px; }

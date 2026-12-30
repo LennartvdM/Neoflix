@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import CrossSection from './CrossSection.jsx';
 import { Link } from 'react-router-dom';
 import { prefersReducedMedia } from '../lib/utils/reducedMedia';
@@ -78,6 +78,7 @@ import { toldOf } from './told.js';
 import { WHEEL, stepper } from './gesture.js';
 import { OPENS_AT } from './phone.js';
 import './look.css';
+import { lookOf } from './look.js';
 import './travelling.css';
 import './into.css'; // (here, and not with the page: the stage needs it before there is one)
 import './page.css';
@@ -1291,7 +1292,26 @@ function Moves({ tab }) {
  * is no screen before the map. A link to a place (?q=…&unit=…) starts
  * at that place; so does a narrow screen, which shows a stack.
  */
-export default function Travelling() {
+/** `?look`: the pattern sheet, everything it is made of and a control for each (Board.jsx). */
+const Board = lazy(() => import('./Board.jsx'));
+export default function Travelling(props) {
+  const [board, setBoard] = useState(() => new URLSearchParams(window.location.search).has('look'));
+  useEffect(() => {
+    const opens = () => setBoard(true); // (from the foot of the contents, Page.jsx: one comes back there)
+    window.addEventListener('trv-look', opens);
+    return () => window.removeEventListener('trv-look', opens);
+  }, []);
+  const shuts = () => {
+    try { if (window.location.search.includes('look')) window.history.replaceState(null, '', window.location.pathname); } catch { /* (a preview may not have an address of its own) */ }
+    setBoard(false);
+  };
+  return board ? <Suspense fallback={null}><Board onShut={shuts} /></Suspense> : <Story {...props} />;
+}
+/** `look`: another look than ours, { name: value } (look.js): the board, or Framer. */
+function Story({ look }) {
+  const rootRef = useRef(null);
+  const looks = useMemo(() => lookOf(look), [JSON.stringify(look ?? null)]);
+  const another = Object.keys(looks).length > 0;
   // Who comes in by a page's address (site.js) is at that page's place in the story.
   const [linked] = useState(() => {
     const read = readAt(window.location);
@@ -1379,6 +1399,7 @@ export default function Travelling() {
   const aside = hand ? hand.x - base.x : 0;
   // The clock the camera and the film share while you are on the way.
   const flightRef = useRef({ lasts: () => 0, pace: 1, hurry: null });
+  useEffect(() => { if (another) flightRef.current.looks?.(rootRef.current); }, [looks]);
   flightRef.current.filmed = filmed;
   // Where the picture is, and the words in it.
   const { film: picture } = arrange(sceneOf(s, q), onStory ? 0 : u);
@@ -1879,7 +1900,7 @@ export default function Travelling() {
   if (flow) stations.sort((a, b) => stepsBetween(...a, q, u) - stepsBetween(...b, q, u));
 
   return (
-    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}${reading ? ' reads' : sheet ? ' returns' : ''}`} style={{ '--s': shownAt, '--up': up, '--up-row': (1 + (up - 1) * Math.max(0, Math.min(1, (stageW - 1120) / 170))).toFixed(2), '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
+    <div className={`trv${flow ? ' flow' : form}${arriving ? ' arriving' : ''}${onStory ? ' on-story' : ''}${reading ? ' reads' : sheet ? ' returns' : ''}`} ref={rootRef} style={{ ...looks, '--s': shownAt, '--up': up, '--up-row': (1 + (up - 1) * Math.max(0, Math.min(1, (stageW - 1120) / 170))).toFixed(2), '--stage-w': `${stageW}px`, '--stage-h': `${stageH}px` }}>
       <div className="trv-fit" inert={reading ? '' : undefined}>
         <div className="trv-stage" ref={stageRef}>
           {/* The ground: what you travel over. Under the film; the cards are above it. */}
@@ -1902,7 +1923,7 @@ export default function Travelling() {
               key={reel.nr}
               scene={sceneOf(s, q)}
               unit={onStory ? 0 : u}
-              begins={s === 0}
+              begins={s === 0 && !another} // (that is a video, in our own colours)
               back={comesBack}
               flightRef={flightRef}
               next={onStory && s < FORK ? sceneOf(s + 1) : ahead != null ? sceneOf(null, ahead) : sceneOf(onStory ? CLOSING : FORK)}

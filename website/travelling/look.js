@@ -80,7 +80,7 @@ export function oklch(hex) {
 }
 const round = (v) => Math.round(v * 1000) / 1000;
 /** `of`, seen from `from` as `is` is now: as much lighter towards white (or darker towards black), as much paler, and as far round. */
-function step(from, is, of) {
+export function step(from, is, of) {
   const [[l0, c0, h0], [l1, c1, h1]] = [oklch(is), oklch(of)];
   const light = l1 >= l0 ? `calc(1 - (1 - l) * ${round((1 - l1) / Math.max(0.001, 1 - l0))})` : `calc(l * ${round(l1 / l0)})`;
   const turn = c1 < 0.01 ? 0 : ((h1 - h0 + 540) % 360) - 180;

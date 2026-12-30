@@ -1,0 +1,79 @@
+/* The pattern sheet and its board (Board.jsx). Every class begins with lk. The board has our own look, whatever is chosen on it; the sheet has what is chosen. */
+.lk { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-columns: 340px minmax(0, 1fr); background: #dfe7f3; }
+.lk-board :where(h1, h2, p) { margin: 0; padding: 0; }
+.lk, .lk-board, .lk-board * { box-sizing: border-box; }
+
+/* The board. */
+.lk-board { overflow-y: auto; padding: 28px 20px 60px 26px; background: #f4f7fd; box-shadow: 1px 0 0 rgba(28, 28, 110, 0.08); font: 14px/1.45 var(--text); color: var(--c-ink); scrollbar-width: thin; scrollbar-color: #c3cfe8 transparent; }
+.lk-board h1 { font: 500 25px/1.15 var(--display); letter-spacing: -0.01em; color: var(--c-brand); }
+.lk-board header p { margin-top: 6px; color: var(--c-ink-soft); }
+.lk-board button { border: 0; border-radius: 99px; padding: 5px 13px 6px; background: #fff; font: 600 13px/1.4 var(--text); color: var(--c-brand); cursor: pointer; }
+.lk-board header div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.lk-board header button:first-child:not(:last-child) { background: var(--c-night); color: #fff; }
+.lk-board header button:disabled { background: #e4ebfb; color: var(--c-ink-mute); cursor: default; }
+.lk-board section { margin-top: 32px; }
+.lk-board h2 { font: 500 18px/1.2 var(--display); color: var(--c-brand); }
+.lk-board section > p { margin: 5px 0 10px; font-size: 13px; color: var(--c-ink-mute); }
+.lk-control { position: relative; margin: 0 -10px; padding: 8px 10px 9px; border-radius: 12px; }
+.lk-control:is(:hover, :focus-within) { background: #fff; }
+.lk-control label { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; align-items: center; cursor: pointer; }
+.lk-control.color label { grid-template-columns: 34px 1fr; }
+.lk-control b { font-weight: 600; }
+.lk-control small { grid-column: 1 / -1; font-size: 13px; line-height: 1.4; color: var(--c-ink-soft); }
+.lk-control.color small { grid-column: 2; }
+.lk-control input[type='color'] { grid-row: 1 / 3; align-self: start; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.lk-control input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+.lk-control input[type='color']::-webkit-color-swatch { border: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(28, 28, 110, 0.14); }
+.lk-control input[type='color']::-moz-color-swatch { border: 0; border-radius: 50%; }
+.lk-control input[type='range'] { grid-column: 1; grid-row: 2; width: 100%; margin: 6px 0; accent-color: var(--c-accent); }
+.lk-control.number i { grid-row: 2; min-width: 52px; text-align: right; font-style: normal; font-variant-numeric: tabular-nums; color: var(--c-brand); }
+.lk-control select { max-width: 170px; padding: 5px 8px 6px; border: 0; border-radius: 9px; background: #e4ebfb; font: 500 13px/1.3 var(--text); color: var(--c-brand); }
+.lk-control > button { position: absolute; right: 8px; top: 7px; padding: 2px 10px 3px; background: #e4ebfb; font-size: 12px; }
+.lk-control.enum > button { position: static; margin-top: 6px; }
+.lk :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+
+/* The sheet: what the pages are, without the window they stand in. */
+.lk .lk-root, .lk-root.trv { position: static; display: block; justify-items: normal; align-items: normal; height: auto; min-height: 0; inset: auto; padding: 0; overflow: visible; z-index: auto; background: none; font: calc(17px * var(--letters)) / 1.6 var(--text); }
+.lk .lk-sheet { overflow-y: auto; height: 100%; padding: 28px clamp(20px, 3.4vw, 54px) 80px; background: linear-gradient(var(--c-ground-light), var(--c-ground)); scrollbar-width: thin; }
+.lk-sheet > section { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 clamp(24px, 3.4vw, 52px); max-width: 1180px; margin: 0 auto; padding: calc(40px * var(--air)) 0 calc(46px * var(--air)); border-top: 1px solid var(--c-pen-pale); transition: opacity 0.18s; }
+.lk-sheet > section:first-child { border-top: 0; padding-top: 14px; }
+.lk-sheet > section.not { opacity: 0.22; }
+.lk-sheet > section > header h2 { margin-bottom: 8px; }
+.lk-sheet > section > header p { font-size: calc(14px * var(--letters)); line-height: 1.5; color: var(--ink-soft); }
+.lk-sheet > section > header em { display: block; width: fit-content; margin-top: 12px; padding: 3px 11px 4px; border-radius: 99px; background: var(--c-brand); font: 600 12.5px/1.4 var(--text); color: #fff; }
+.lk-what { min-width: 0; }
+.lk-what small { font-size: calc(13px * var(--letters)); line-height: 1.4; color: var(--ink-soft); }
+
+.lk-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 18px; text-align: center; }
+.lk-people svg { width: 100%; max-height: 150px; }
+.lk-people b, .lk-things b { display: block; margin-top: 8px; font: 500 calc(14px * var(--letters)) / 1.3 var(--text); color: var(--ink-soft); }
+.lk-colours { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px 24px; }
+.lk-colours span { display: flex; height: 46px; border-radius: calc(12px * var(--corners)); overflow: hidden; box-shadow: 0 0 0 1px rgba(28, 28, 110, 0.07); }
+.lk-colours i { flex: 1; } .lk-colours i:first-child { flex: 2.6; }
+.lk-colours b { display: block; margin: 8px 0 1px; font: 600 calc(15px * var(--letters)) / 1.3 var(--text); color: var(--brand); }
+.lk-colours small { display: block; }
+.lk-letters { display: grid; gap: 20px; }
+.lk-letters > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 16px; align-items: baseline; }
+.trv-pg .lk-letters :is(h1, h2) { margin: 0; }
+.lk-letters h1 { font-size: calc(clamp(30px, 3.6vw, 50px) * var(--letters)); }
+.lk-letters .label { font: 600 calc(12px * var(--letters)) / 1.3 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+.lk-things { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 26px 20px; align-items: end; text-align: center; }
+.lk-letters mark { padding: 0 4px; margin: 0 -2px; border-radius: 5px 7px 6px 8px; background: var(--c-marker); color: inherit; mix-blend-mode: multiply; }
+.lk-things svg { width: 100%; height: 104px; }
+.lk-leads { display: grid; grid-template-columns: repeat(3, max-content); gap: 26px 44px; align-items: end; }
+.lk-leads > div { display: grid; justify-items: start; gap: 9px; }
+.trv-pg .lk-leads .trv-pg__film { position: static; }
+.lk-peek { grid-column: 1 / -1; }
+.lk-leads .pk { position: static; transform: none; } .lk-leads .pk > .pk-card { animation: none; }
+.lk-film { position: relative; height: clamp(320px, 46vw, 560px); border-radius: calc(18px * var(--corners)); overflow: hidden; background: radial-gradient(120% 90% at 70% 8%, var(--c-ground-light) 0%, var(--c-ground) 58%, var(--c-ground-deep) 100%); }
+.lk .trv-pg__sheet { position: relative; }
+
+@media (max-width: 1000px) {
+  .lk { grid-template-columns: 290px minmax(0, 1fr); }
+  .lk-sheet > section { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 640px) {
+  .lk { position: static; display: block; }
+  .lk-board { max-height: 46vh; } .lk .lk-sheet { height: auto; }
+  .lk-leads { grid-template-columns: minmax(0, 1fr); }
+}

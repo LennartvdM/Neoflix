@@ -60,6 +60,7 @@ this change.
 | | |
 |---|---|
 | `places.js` | The words: the way in (the story), units, questions, each unit's answer, what a question rests on, which are one chapter (`CHAPTER`). Node-safe. Read its header on whose words these are. |
+| `look.js`, `look.css`, `Board.jsx` | **What it is made of**: every colour, letter and measure one can choose, with a name and what it is for (`look.css` is written from it by `scripts/travelling-look.mjs`), and the sheet that shows it all with a control for each, at `/travelling/?look`. Say a colour by its name (`var(--c-doctor)`), never as a number. The film's people listen through `film/tints.js`. |
 | `captions.js`, `Words.jsx` | Where the words are in the picture, place by place, and when; and the words. |
 | `told.js` | What is to be seen at each place, in a sentence or two, for a screen reader. |
 | `world.js` | The rules, no drawing: where stations stand, the way in, the camera and its hop, the tracks, what comes up when you stay, depths and their timings, the wheel thresholds, addresses. Node-safe. **Tune the feel here.** |
