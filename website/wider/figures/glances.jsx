@@ -48,7 +48,8 @@ export const GLANCES = {
   ],
   'the-first-look': [
     <><Screen x={100} who /><Row of={[['doctor', 62], ['guide', 100], ['nurse', 138]]} /></>,
-    null,
+    // (Vienna doesn't say: the review is there, and what comes before it is an open place.)
+    <><Screen x={40} y={40} k={0.62} off /><g transform="translate(40 40)"><Stroke d="M-5.5 -4 q0.6 -6 6 -6 q5.8 0 5.8 5 q0 3 -5.8 6" w={2.8} c={LINE} /><circle cx="0.5" cy="8.5" r="1.9" fill={LINE} /></g><Stroke d="M80 40 h13 m-5 -5 l5 5 l-5 5" w={2.2} /><Screen x={146} y={30} k={0.86} who /><Row of={[['doctor', 114], ['nurse', 146], ['other', 178]]} k={0.5} /></>,
     <><P x={64} as="nurse" look={0.7} k={0.94} hands={[]} /><Desk x={112} w={92} /><Laptop x={122} /></>,
     <><Screen x={100} who /><Row of={[['doctor', 78], ['guide', 122]]} k={0.62} y={75} /></>,
   ],

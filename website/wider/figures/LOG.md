@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 150 · What Vienna doesn’t say (2026-12-30)
+
+- *Who sees it first?* had no answer for Vienna, and so no drawing in its card. Now the card says what is known: they see it at a review, and whether the people in it see it before that isn't described. Drawn like that: the review, and before it
+  a dotted place with a question mark. All 32 cards have their drawing.
+- What isn't known has one look by now, everywhere: dotted, and nothing in it (Vienna's bar, a mother who didn't answer, a deleted recording). Keep it for that.
+
 ### 149 · What is read aloud (2026-12-30)
 
 - Some fifty drawings changed in a day, and the sentences for whoever can't see them were written before that. All 49 laid beside their picture. Three weren't true any more: hands that were "folded", a "very thick manual" that is a box for
