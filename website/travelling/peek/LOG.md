@@ -19,3 +19,10 @@ Open, for the owner: whether 1 in a text is enough or already too much; how long
 - The FAQ came in with the base, eight sections of text on a page of its own, and had its peeks at once: the first test of "a new section gets one by itself".
 - What it showed: three grey stamps for a page of text say nothing. Such a page has the names of its parts now.
 - A scrollytell that begins halfway knows so itself too (`now` in Walk.jsx; the illustration session saw it).
+
+## 3 (2026-12-30)
+
+- Merged, and in the shared preview. The illustration session went through all of the glimpses and proposed three things, all taken: a read-along picture is shown at the stop that says most (`shows` in where.js, theirs; else halfway),
+  a figure without a card has air round it, and of the long strip of half an hour one sees one piece.
+- Looked at as tags too (`gallery.html?all=figure&level=1`).
+- A figure that is named and isn't drawn yet left an empty preview. Now the section is shown by its kind then.

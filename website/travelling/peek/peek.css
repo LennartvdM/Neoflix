@@ -96,6 +96,11 @@ div.pk :where(i, em):not(:where(.nfg *)) { font-style: normal; }
 .pk-mini:has(.nfg-walk, .nfg-along) { background: #fff; box-shadow: inset 0 0 0 1px rgba(40, 50, 130, 0.09); }
 .pk-drawing.wide { display: block; place-items: normal; }
 .pk-drawing.wide > .nfg { width: 620px; transform: scale(0.4); transform-origin: 0 0; container: part / inline-size; }
+/* (Without a card of its own round it: air, or its first letters go under the round corner.) */
+.pk-drawing.wide > .nfg:not(:has(> .nfg-card:first-child, > .nfg-walk, > .nfg-along)) { box-sizing: border-box; padding: 28px 30px 0; }
+/* (Of the long strip one piece: the recording, with everybody in front of it.) */
+.pk-drawing :is(.nfg-along__piece:not(:nth-child(3)), .nfg-along__piece > :not(svg, h3), .nfg-along__time) { display: none; }
+.pk-drawing .nfg-along__piece { width: 620px; }
 .pk-drawing .nfg-film { --film: 1 !important; }
 .pk-mini.stamp .pk-drawing .nfg-film { --film: 0 !important; }
 .pk-card.glimpse .trv-pic { --warm: 1; }
