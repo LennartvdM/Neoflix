@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { STORY, QUESTIONS, UNITS, answerOf } from './places.js';
-import { STAGE, SEAMS_OPEN_AT, cellOf, roomOf, sceneOf } from './world.js';
+import { STAGE, VIEW, SEAMS_OPEN_AT, cellOf, roomOf, sceneOf } from './world.js';
 import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
 import { real } from './film/palette.js';
@@ -54,7 +54,12 @@ const PATHS = [...QUESTIONS.map(({ short, question }) => ({ name: short, ask: qu
 const COUNT = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 
 const sizeOf = (said) => (said.story ? (said.h.length > 50 ? 40 : 50) : said.h.length <= 12 ? 84 : said.h.length <= 20 ? 60 : 48);
-const place = ({ x, y, w, hold }) => ({ left: x, top: y, width: w, translate: hold === 'middle' ? '0 -50%' : hold === 'bottom' ? '0 -100%' : undefined });
+const place = ({ x, y, w, hold }, card = null) => {
+  const up = hold === 'middle' ? '-50%' : hold === 'bottom' ? '-100%' : '0%';
+  // Under them stands the card into their text (`doorTo` in world.js): what would reach it goes up by that much. (`min`: its own height is only known there.)
+  if (card && x < card.x + card.w && x + w > card.x) return { left: x, top: y, width: w, translate: `0 min(${up}, calc(${Math.round(VIEW.top + card.y - 8 - y)}px - 100%))` };
+  return { left: x, top: y, width: w, translate: up === '0%' ? undefined : `0 ${up}` };
+};
 /** A headline never breaks inside a word: "opt-out" stays whole. */
 const whole = (text) => text.split(/(\S+-\S+)/).map((bit, n) => (n % 2 ? <span key={bit} className="trv-whole">{bit}</span> : bit));
 
@@ -229,7 +234,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
   );
   return (
     <div className={`trv-words${said.story ? ' story' : ''}${said.open ? ' open' : ''}${gone ? ' gone' : cue >= 1 ? ' said' : ''}${stays ? ' stays' : ''}${swift ? ' swift' : ''}${at.middle ? ' middle' : ''}${at.within ? ' within' : ''}`} style={at.within ? { '--under': real('under') } : undefined} ref={ref} data-words={gone ? undefined : name} inert={gone ? '' : undefined}>
-      <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words), '--size': `${sizeOf(said)}px` }}>
+      <div className={`trv-words__at${on(1)}`} style={{ ...place(at.words, doored), '--size': `${sizeOf(said)}px` }}>
         {said.tag ? <span className={`trv-words__tag${on(1)}`}>{said.tag}</span> : null}
         {said.ask ? <p className={`trv-words__ask${on(1)}`}>{said.ask}</p> : null}
         {said.beats
@@ -246,7 +251,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         {at.foot ? null : foot}
       </div>
       {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
-      {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot)}>{foot}</div> : null}
+      {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot, doored)}>{foot}</div> : null}
       {labels ? said.parts.map((part, n) => (
         <p key={part} ref={(el) => (labelRef.current[n] = partRef.current[n] = el)} className={`trv-words__label${at.names ? ' name' : ''}${on(2)}`} style={{ '--d': `${0.25 + n * 0.35}s`, '--stalk': `${at.stalk?.[n] || 0}px`, '--room': Number.isFinite(at.room) ? `${Math.round(at.room)}px` : undefined, ...(gone ? stood[n] : null) }}>{part}</p>
       )) : null}
