@@ -55,6 +55,32 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 163 · Beside its words, or as large as they are (2026-12-30)
+
+First the chapters behind the sixteen slides, as one lands on them in the owner's window: on nearly all the first screen is text and a card with sources. The film plays beside that, so it stays as it is (31 and 122).
+
+- *Cutting and blurring* (the-first-look): a picture of 120 px on top of every row, with nothing beside it. **In a section beside the film its words stand beside it now**, so that the six can be gone through by their pictures.
+  **On a phone each has a ground of its own and the full width**, as in *Who you need* and *Your first one*. In a wide window it is a table, as before.
+- The squares over the face stay inside it: nobody had seen that they didn't, at 60 px.
+
+### 162 · What each question brings up (2026-12-30)
+
+The owner sent the story's lines (`travelling/SIXTEEN-SLIDES.md`), and each slide has a door to its own chapter. Some chapters are one part of a page, so such a part is now the first thing somebody sees of it. The three of those were looked at.
+
+- *Three more questions, and why* (the-first-look, behind slide 7, "Start with what went well."): somebody who asks, and beside that only words. **Every answer has its own small picture now**: a piece of the recording with a tick; one with a ring round
+  what one hadn't seen, and a stopwatch; and the bend in the catheter with a question mark. That last one is Ruben's own question in the film, and the bend runs through the owner's whole story (slides 1 and 10).
+- In a section beside the film, and on a phone, the answer stands under its question.
+- *Ruben looks back* (slide 8) and *What people remember afterwards* (slide 2) stand well as they are.
+
+### 161 · A sum that reads as one (2026-12-30)
+
+*And for your own ward?* (what-it-costs), where one fills in how many people come: a row of heads, a row of three circles, and a head with two and a half. Not a word beside them, and on a phone 18 px each.
+Only the paragraph under it said what a circle was. It is our own rule that a chart says that by itself (after 141); this one was from before.
+
+- **Now it is a sum**: everybody who comes, each with their own half hour under them, and how much that is; whoever chairs, to prepare it; and the total under the line. The paragraph lost the half of it that explained the picture.
+- The heads are as large on a phone as in a window, and go on on the next line. For a screen reader the two lines are words now, where there was only the total.
+- Checked with 17 people: 10½ to 11½ hours, and the page says about eleven for Leiden.
+
 ### 160 · Forgotten, and not (2026-12-30)
 
 The wider site's session wrote a new part: *Does it get in the way?* (being-recorded). Most people forget the camera, and one stays aware of it.

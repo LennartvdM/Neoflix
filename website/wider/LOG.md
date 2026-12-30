@@ -6,14 +6,12 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## For the owner
 
-- **Thirteen questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
+- **Fifteen questions for Veerle**, ready to send: `QUESTIONS.md` (Leiden's recordings, the film, Vienna, the network, Melbourne's pictures, who made it, the papers' introductions).
 - **One product** (`TOGETHER.md`): when the platform goes live (the story and these pages can only join after it), which page is the homepage then, and whether `/session`, `/proposal` and `/parents` go on.
-- **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
 - **The PowerPoint** compares care to Formula 1. Keep that?
 - **The FAQ** has no answer yet to six questions, among them whether there are speakers and who writes this: `FAQ.md`.
 - **The people in the real clips**: do they agree to be seen on this site? New is a colleague with a mask, close by, in what the glasses recorded. And the shots that are still wanted: `travelling/film/REAL-FOOTAGE.md`.
-- **Talking during a recording**: the story says “You say that part out loud”, the old toolbox advises to leave out what the care doesn't need. Which of the two is it (round 148)?
 - **What is left in the old toolbox** and what each piece needs: `OLD-TOOLBOX.md`. Two are the owner's: what joining the network means, and who reads the legal lines of the sample protocol.
 
 ## Asked
@@ -33,6 +31,20 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### Where this stands (2026-12-30, the heartbeats are off)
+
+The owner: the sessions' role "has been mostly saturated so they're currently looking for busywork, they should probably end their heartbeats". True of the last rounds here. The 22 pages, the contents, the sheets and the lookup are finished as far as the papers, the toolbox and the film go, and all of it is in the overview.
+
+- **Waits for the owner:** the list at the top. (The questions the story didn't ask are off it: in the sixteen slides, "Does it work?", "What if a mistake is on it?" and "What does it take?" are doors now.)
+- **Waits for Veerle:** `QUESTIONS.md`, fifteen, not sent. The ones that change what a page says: 1 and 7 (are parents and staff asked beforehand), 2 (when is it deleted), 3 (was the filmed session acted), 5 (a serious incident).
+- **Still open, small:** Melbourne's fourteen coaching sessions beside ten come from two papers; nothing here is about AI, so the lookup finds nothing for it.
+- **Whoever goes on:** merge the story's branch, `bash build.sh`, then `scripts/travelling-pages.mjs` with `dist/` served, then the overview (`scripts/wider-overview.mjs`), and open it: it broke once without the build noticing.
+
+### 149 · The owner's sixteen slides
+
+The story has the owner's own lines now (`travelling/SIXTEEN-SLIDES.md`). Held against the pages: the sixteen chapters it names all exist by those names, and nothing here leaned on an old line. From its list "To check before it goes live": the filmed session was question 3 for Veerle already; the sentence about
+the four units and the lawyer's last line are 14 and 15 now.
+
 ### 148 · Does it get in the way?
 
 The story's session typed fifty worries of a wary doctor into the field to look something up. One led nowhere because no page answered it: a camera on somebody, and talking while you work. **Made:** a part under "Being recorded yourself". The review only says that staff "did not think it negatively interfered";
@@ -40,7 +52,7 @@ the study behind it (Dewar 2019, open access, read whole) says more, also agains
 Nothing found on whether talking distracts; it says so.
 
 - Looking up: complaint, "can it be used against me", subpoena, hacked, cries, ICU, narrating and "how long does it take" (only small words, so it was thrown away) lead somewhere now, and are in the check. "AI" still finds nothing, since nothing here is about it.
-- **For the owner** (the story's session has it too): the story says "You say that part out loud", the old toolbox says to leave out what the care doesn't need. The page says: what the care needs, and the explaining afterwards.
+- **For the owner** (the story's session has it too): the story says "You say that part out loud", the old toolbox says to leave out what the care doesn't need. The page says: what the care needs, and the explaining afterwards. (Settled the same evening: the owner's new lines for the story no longer have that sentence.)
 - **Lesson:** follow a sentence of a review to the study it leans on; the doubt is in there.
 
 ### 147 · The box and the laryngoscope
