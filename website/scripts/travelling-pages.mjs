@@ -109,7 +109,7 @@ const inWindow = async (name, viewport, phone) => {
   }
   // A place of the story has an address: one lands there, and walking on it goes along.
   await page.goto(`${base}/travelling/?at=desk`);
-  const lands = await page.waitForFunction(() => /You see it first|Nobody else has seen it yet/.test(document.querySelector('.trv-sr')?.textContent)).catch(() => null);
+  const lands = await page.waitForFunction(() => /Have a look at it yourself first/.test(document.querySelector('.trv-sr')?.textContent)).catch(() => null);
   if (!lands) fault('?at=desk', `it lands somewhere else: ${await page.evaluate(() => document.querySelector('.trv-sr')?.textContent.slice(0, 60))}`);
   await page.evaluate(() => document.addEventListener('keydown', (e) => { window.heard = e.defaultPrevented; }));
   await told();
