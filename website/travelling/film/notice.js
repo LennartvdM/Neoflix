@@ -5,6 +5,9 @@
  * under the pointer looks up, at you, and whoever stands beside them looks what there is to see. It is only the head (nobody lets go of what they are
  * holding), laid over whatever their scene has them do, and taken off again before the scene has its say: so a scene need not know about it.
  * What a scene does of its own with a pointer is `picks` (stage.js).
+ * They are at work: whoever only passes over them is not noticed, whoever stays is looked at after a moment, slowly, and after a few seconds they
+ * have seen it and go back to what they were doing (the owner, 2026-12-31: "much slower and on delay and eventually the user loses their attention again").
+ * They look again when the pointer has been somewhere else. Everybody has a pace of their own, so no two turn as one.
  *
  * And things that give when they are touched: `gives(o, how)`, said where they are made, and then in every scene they stand in. One push as the pointer
  * comes on, short and stiff, and it settles; and whoever stands near looks what that was (the owner, the same day, of the camera: "a faint respond, with a bit of inertia and overshoot").
@@ -23,8 +26,15 @@ import { HEAD, clamp, ease } from './kit.js';
 const FAR = 1.35; // how far a head turns: over a shoulder, and not round
 const NEAR = 2.6; // so close by is beside them
 const REACH = 1.25; // how much larger than their head what one has to hit is
-const SOON = { up: 5.5, down: 2.6, wait: 0.35 }; // a second: how quickly they look, and look away again; and how much later the ones beside them do
-const POP = { secs: 0.42, up: 0.085 }; // their head comes up a little first
+/** Seconds. `after`: so long the pointer has to stay; `holds`: so long they look, from then on; `turn`, `back`: so long it takes to look, and to look away again. */
+const LOOKS = { after: 0.9, holds: 5, turn: 1.8, back: 2.4 };
+/** The same for the ones beside them: later, less far (`k`), and they have seen it sooner. */
+const BESIDE = { after: 1.8, holds: 3, k: 0.6 };
+const RESTS = 4; // whoever has just looked doesn't do it again so soon: somebody who moves about under a still pointer would go on and on
+const FOLLOWS = 3.5; // a second: how closely they keep up with what moves (a pen), or with somebody else to look at
+const POP = { secs: 1.6, up: 0.045 }; // their head comes up a little as they look
+/** Everybody's own pace: 0.85..1.2 times as long. */
+const pace = (n) => 0.85 + 0.35 * ((n * 0.618 + 0.3) % 1);
 
 /** What a push does to it: `roll` and `nod` (radians, about its foot: `foot` under its own middle), `puff` (so much larger), `yaw` (round its own axis). */
 const GIVES = {
@@ -57,10 +67,12 @@ export function makeNotice(camera) {
   const moved = []; // the same of things
   const pushes = new Map(); // what was touched: { since, side }
   let [things, touched, thing, thingSince] = [[], null, null, 0];
+  const pen = { was: new THREE.Vector3(), since: 0 }; // where one wrote last, and until when
   let [boards, crowds] = [[], []];
   const [ray, face, flat] = [new THREE.Raycaster(), new THREE.Plane(), new THREE.Vector2()];
   const [box, part, corner, back] = [new THREE.Box3(), new THREE.Box3(), new THREE.Vector3(), new THREE.Matrix4()];
   let [who, whoSince, was] = [null, 0, null];
+  const seenIt = new Map(); // who has looked, and until when that is enough
   const [at, to, mid] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
   const seen = (o) => {
     for (let p = o; p; p = p.parent) if (!p.visible) return false;
@@ -165,6 +177,7 @@ export function makeNotice(camera) {
     },
     on(group, point, t, view, more = [], led = null) {
       const step = was == null ? 0 : clamp(t - was, 0, 0.1);
+      const before = was ?? t;
       was = t;
       if (!point && !led && !known.size && !pushes.size && !boards.some((o) => o.userData.writes.busy()) && !crowds.some((o) => o.userData.audience.busy())) {
         who = touched = null;
@@ -184,6 +197,7 @@ export function makeNotice(camera) {
         for (const o of pushes.keys()) if (!things.includes(o)) pushes.delete(o);
         [foundIn, foundAt] = [group, t];
         for (const one of known.keys()) if (!found.includes(one)) known.delete(one);
+        for (const one of seenIt.keys()) if (!found.includes(one)) seenIt.delete(one);
       }
       // Under the pointer: whoever's head or body it is on, the nearest one first.
       let [hit, close, inCrowd] = [null, Infinity, null];
@@ -215,38 +229,56 @@ export function makeNotice(camera) {
       }
       if (led) [hit, inCrowd] = [null, null];
       for (const o of crowds) o.userData.audience.points(inCrowd?.o === o ? inCrowd.n : null, t);
-      if (hit !== who) [who, whoSince] = [hit, t];
+      if (t < before) seenIt.clear();
+      if (hit !== who) {
+        if (who && t - whoSince > LOOKS.after) seenIt.set(who, t + RESTS);
+        [who, whoSince] = [hit, seenIt.get(hit) > t ? -Infinity : t];
+      }
       touches(point && !hit && !inCrowd ? point : null, t, view, led);
-      const pen = writing(point && !hit && !inCrowd && !touched && !led ? point : null, t, view);
-      if (who && !known.has(who)) known.set(who, { k: 0, beside: false, since: t });
+      const writes = writing(point && !hit && !inCrowd && !touched && !led ? point : null, t, view);
       // (Of a thing that is touched: its middle.)
-      const meant = touched ?? pen?.o ?? null;
-      if (meant !== thing) [thing, thingSince] = [meant, t];
+      const meant = touched ?? writes?.o ?? null;
+      if (meant !== thing) [thing, thingSince, pen.since] = [meant, t, t];
+      if (writes && writes.at.distanceTo(pen.was) > 0.02) {
+        pen.was.copy(writes.at);
+        pen.since = t;
+      }
       const [what, since] = who ? [who, whoSince] : [thing, thingSince];
-      const goal = who ? who.parts.head.getWorldPosition(new THREE.Vector3()) : pen ? pen.at : thing ? new THREE.Vector3(...thing.userData.middle).applyMatrix4(thing.matrixWorld) : null;
-      if (goal && t - since > SOON.wait) {
+      const goal = who ? who.parts.head.getWorldPosition(new THREE.Vector3()) : writes ? writes.at : thing ? new THREE.Vector3(...thing.userData.middle).applyMatrix4(thing.matrixWorld) : null;
+      const stays = t - since;
+      // Whoever writes has their attention for as long as the pen goes on.
+      const until = BESIDE.after + BESIDE.holds + (who ? 0 : Math.max(0, pen.since - since - BESIDE.after));
+      const meets = !!who && stays > LOOKS.after && stays < LOOKS.after + LOOKS.holds * pace(found.indexOf(who));
+      const besides = (one) => !!goal && stays > BESIDE.after * pace(found.indexOf(one)) && stays < until * pace(found.indexOf(one));
+      if (meets && !known.has(who)) known.set(who, { k: 0, beside: false, since: t });
+      if (goal && stays > BESIDE.after && stays < until) {
         const away = (one) => { one.getWorldPosition(mid); return Math.hypot(mid.x - goal.x, mid.z - goal.z); };
-        found.filter((one) => one !== who && seen(one) && away(one) < NEAR).sort((a, b) => away(a) - away(b)).slice(0, who ? 3 : 2).forEach((one) => !known.has(one) && known.set(one, { k: 0, beside: true, since: t }));
+        found.filter((one) => one !== who && seen(one) && away(one) < NEAR).sort((a, b) => away(a) - away(b)).slice(0, who ? 3 : 2).forEach((one) => besides(one) && !known.has(one) && known.set(one, { k: 0, beside: true, since: t }));
       }
       for (const [one, how] of known) {
-        const is = one === who;
+        const is = one === who && meets;
         if (is && how.beside) Object.assign(how, { beside: false, since: t });
-        else if (!is && what && !how.beside && how.k < 0.3) how.beside = true;
-        const wants = is ? 1 : how.beside && what && t - since > SOON.wait ? 0.6 : 0;
-        how.k = clamp(how.k + Math.sign(wants - how.k) * Math.min(Math.abs(wants - how.k), step * (wants > how.k ? SOON.up : SOON.down)));
+        else if (one !== who && what && !how.beside && how.k < 0.3) how.beside = true;
+        const wants = is ? 1 : how.beside && one !== who && besides(one) ? BESIDE.k : 0;
+        const own = pace(found.indexOf(one));
+        how.k = clamp(how.k + Math.sign(wants - how.k) * Math.min(Math.abs(wants - how.k), step / (own * (wants > how.k ? LOOKS.turn : LOOKS.back))));
         if (!wants && how.k === 0) {
           known.delete(one);
           continue;
         }
         if (is || !how.beside) how.goal = null;
-        else if (goal) (how.goal ??= new THREE.Vector3()).copy(goal);
+        else if (goal && wants) (how.goal ??= new THREE.Vector3()).copy(goal);
         const { head } = one.parts;
         laid.push({ head, y: head.position.y, rx: head.rotation.x, ry: head.rotation.y });
-        const [aside, down] = aim(one, how.goal ?? camera.position);
+        const it = aim(one, how.goal ?? camera.position);
+        const [aside, down] = [clamp(it[0], -FAR, FAR), clamp(it[1], -0.4, 0.3)];
+        // (Somebody else to look at, or a pen that goes on: the head follows, and doesn't jump.)
+        const near = 1 - Math.exp(-FOLLOWS * step);
+        how.at = how.at ? [how.at[0] + (aside - how.at[0]) * near, how.at[1] + (down - how.at[1]) * near] : [aside, down];
         const k = ease.io(how.k);
-        head.rotation.y += (clamp(aside, -FAR, FAR) - head.rotation.y) * k;
-        head.rotation.x += (clamp(down, -0.4, 0.3) - head.rotation.x) * k;
-        if (is) head.position.y += POP.up * Math.sin(Math.PI * clamp((t - how.since) / POP.secs));
+        head.rotation.y += (how.at[0] - head.rotation.y) * k;
+        head.rotation.x += (how.at[1] - head.rotation.x) * k;
+        if (!how.beside) head.position.y += POP.up * Math.sin(Math.PI * clamp((t - how.since) / POP.secs));
       }
     },
   };

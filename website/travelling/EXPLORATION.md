@@ -951,6 +951,12 @@ and goes back to work. **What a screen reader hears** (`told.js`) is written aga
 Checks: `tale` 183 and `phone` 96 places, all good (they time out when something else draws at the same time); nothing in anybody's head: the check found his in the back wall of that little room. The storyboard's beats are changed with it.
 **The owner, the same evening: "too many sessions running indefinitely while their role has been mostly saturated".** The heartbeats of illustration, the wider site and this session are off.
 
+### 466. Whoever is pointed at takes their time (2026-12-31)
+
+The owner, of the heads that turn to whoever hovers: "much slower and on delay and eventually the user loses their attention again". They turned at once, in a fifth of a second, and stared for as long as the pointer stayed. Now (`film/notice.js`, `LOOKS`, `BESIDE`) the pointer has to stay for 0.9 s, the head
+takes 1.8 s, they look for about five seconds and go back to what they were doing, pointer or not. Who stands beside them joins in later and has seen it sooner; everybody has a pace of their own. A pointer that only passes over is not noticed, and who has just looked doesn't do it again within 4 s.
+Things that are touched still give at once, so a hover is answered. `film-strip.mjs --quick` plays the steps in between without drawing them: 15 s where it was over 100.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
