@@ -28,10 +28,10 @@
 
 /* 3: rows of cards. `--least` is how narrow one may be, `--gap` what is between them. */
 :is(.trv-pg__units, .trv-pg__clips) > div, .trv-pg__moments, .trv-pg__steps.panels ol { --gap: 14px; display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--least)), 1fr)); }
-.trv-pg__units > div { --least: 205px; }
-.trv-pg__clips > div { --least: 180px; }
-.trv-pg__moments { --least: 200px; }
-.trv-pg__steps.panels ol { --least: 236px; }
+.trv-pg__units > div { --least: calc(205px * var(--letters)); }
+.trv-pg__clips > div { --least: calc(180px * var(--letters)); }
+.trv-pg__moments { --least: calc(200px * var(--letters)); }
+.trv-pg__steps.panels ol { --least: calc(236px * var(--letters)); }
 /* (Four: all in a row if there is room for that, else half the width each, else one by one.) */
 :is(.trv-pg__units, .trv-pg__clips) > div:has(> :nth-child(4):last-child), :is(.trv-pg__moments, .trv-pg__steps.panels ol):has(> :nth-child(4):last-child) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--least), min(50% - var(--gap), (100% - 4 * var(--least) - 3 * var(--gap)) * -999))), 1fr));
