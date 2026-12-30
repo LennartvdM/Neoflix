@@ -30,6 +30,22 @@ const Behind = () => (
   </Scene>
 );
 
+/** And under it who the 22 were (Weimar 2025, table 1 and the paragraph above it): to how many sessions they had been, 11, 3, 3, 1 and 4, and who had gone through a recording of their own, four of the eleven doctors and none of the nurses.
+ *  Which of them were doctors isn't said for the first, so there the dots have nobody's colour. */
+const Dots = ({ many, of = many, as }) => <svg aria-hidden="true" viewBox="0 0 165 15" className={as}>{Array.from({ length: of }, (_, n) => <circle key={n} cx={7.5 + n * 15} cy="7.5" r="5" className={n < many ? 'full' : 'open'} />)}</svg>;
+const TIMES = [['1', 11], ['2', 3], ['3', 3], ['4', 1], ['5+', 4]];
+const Asked = () => (
+  <>
+    <Behind />
+    <div className="nfg-tally" aria-hidden="true">
+      <p><b>22 people</b>, by how many sessions they had been to</p>
+      <ol>{TIMES.map(([times, many]) => <li key={times}><span>{times}</span><Dots many={many} as="any" /></li>)}</ol>
+      <p>Had gone through <b>their own recording</b></p>
+      <ul><li><span><b>4</b> of 11 doctors</span><Dots many={4} of={11} as="doctors" /></li><li><span><b>0</b> of 11 nurses</span><Dots many={0} of={11} as="nurses" /></li></ul>
+    </div>
+  </>
+);
+
 /** What had to be adjusted: the chair's chair goes round. */
 const Chair = () => (
   <Scene>
@@ -158,4 +174,4 @@ export const SCENES = {
   presented: Presented,
   known: Known,
   blur: Blur, glass: Glass, few: Few,
-  cover: Cover, behind: Behind, chair: Adjusted, two: Two };
+  cover: Cover, behind: Asked, chair: Adjusted, two: Two };

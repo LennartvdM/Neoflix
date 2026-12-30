@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 140 · Who the 22 were (2026-12-30)
+
+- Every text went past a small count (scratch script): how many numbers it says, and which figure stands beside it. Longest without: *What staff in Melbourne said* (the-room). The nurse behind the doctor stays; under them the 22 by the number
+  of sessions they had been to (11, 3, 3, 1, 4), and who had gone through their own recording: four of eleven doctors, none of eleven nurses. Weimar 2025, table 1 and the paragraph above it, read in full at PMC.
+- That is what the last paragraph of the text warns about, and now one sees how much it matters. The four doctors aren't in our text.
+- The first dots have nobody's colour: the paper doesn't say which of them were doctors.
+- Left alone: *Coaching in Melbourne* (seven fellows, two nurses, fourteen sessions), where the picture of two at a laptop says what it's about, and the numbers don't.
+
 ### 139 · And the 26 who worked there (2026-12-30)
 
 - *With hardly any means* (like-ours) counts two groups, and the picture had one. In round 127 the staff stayed out, "the picture is high enough already"; beside a text of 800 px that isn't so. Now the 26 stand under the 139, a cap with its ends
