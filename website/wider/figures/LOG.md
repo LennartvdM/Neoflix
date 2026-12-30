@@ -65,10 +65,11 @@ Every text with numbers in it laid beside its figure, as the stopwatch had asked
 
 ### 126 · By how much (2026-12-30)
 
-*Even with a stopwatch* (`we-debrief`) had 44 filled squares and 4 open ones, and its text says more than that: in half of all 48 it was at least a quarter longer, and in five at least twice as long.
+*Even with a stopwatch* (`we-debrief`) had 44 filled squares and 4 open ones, and its text says more than that: by how much.
 
-- Now from dark to light: 5, 19 others, 20, and the 4 that were shorter. The first two are three rows of the six, so the half can be seen without counting. *Kept.* The 19 and the 20 are what is left of the text's own
-  24 and 44; the first words for them ("at least a quarter longer: 19") seemed to contradict the "half" beside it.
+- Now from dark to light: 5 at least twice as long, 22 others at least a quarter longer, 17 longer by less, and the 4 that were shorter. *Kept.*
+- **It was wrong for an hour.** I had taken "in half of all 48" from the text as 24, and drew 5, 19, 20 and 4. The text had rounded: it is 27. The wider site's session counted the paper's table again and corrected
+  both; I have counted it as well since (Olson 2022, table 1), with the same result. A number for a figure comes from the source, never from a word in the text: that is in `BRIEF.md` now.
 
 ### 125 · Nobody kisses (2026-12-30)
 
