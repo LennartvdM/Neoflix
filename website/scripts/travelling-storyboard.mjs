@@ -4,11 +4,13 @@
  *
  *   node scripts/travelling-storyboard.mjs <folder> [place …]      (only those are drawn again; `page` draws none, and writes the page)
  *
- * Into <folder>: story.md, all of it in words, for whoever judges it without having seen it (the owner, 2026-12-30: "a textual compendium, that way I can check it with
+ * Into <folder>: storyboard-1.jpg to -5.jpg, the same on five sheets to pass on (the owner, 2026-12-30: "I need to be able to share it easily so four or five image files worth of
+ * storyboard with the text md"); story.md, all of it in words, for whoever judges it without having seen it (the owner, 2026-12-30: "a textual compendium, that way I can check it with
  * another session"); index.html, and a picture for every beat in frames/<place>-<n>.webp. The eight questions after the fork have
  * the pictures there are of them already (public/travelling/places, scripts/travelling-stills.mjs).
  */
 import { execFile } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +33,7 @@ const lost = STORY.filter(({ id }) => !BOARD[sceneOf(id)]).map(({ id }) => id);
 if (lost.length) { console.error(`not in film/storyboard.js: ${lost.join(', ')}`); process.exit(1); }
 
 const beatsOf = ({ way = [], at, then = [] }) => [...way.map(([s, says]) => ({ s, says, when: 'way' })), { s: at[0], says: at[1], when: 'at' }, ...then.map(([s, says]) => ({ s, says, when: 'then' }))];
-const places = STORY.map((p, i) => ({ ...p, scene: sceneOf(p.id), before: i ? sceneOf(STORY[i - 1].id) : null, board: BOARD[sceneOf(p.id)], beats: beatsOf(BOARD[sceneOf(p.id)]) }));
+const places = STORY.map((p, i) => ({ ...p, scene: sceneOf(p.id), before: i ? sceneOf(STORY[i - 1].id) : null, board: BOARD[sceneOf(p.id)], beats: beatsOf(BOARD[sceneOf(p.id)]).map((b, n) => ({ ...b, no: `${i + 1}.${n + 1}` })) })); // (a beat has a number, the same everywhere: so one can say which)
 
 /** All beats of a place in one go, one under the other, and then cut. */
 async function draw({ scene, before, beats }) {
@@ -50,7 +52,7 @@ await Promise.all([0, 1, 2].map(async () => { for (let p = todo.shift(); p; p = 
 const safe = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const picture = (src, says, cls = '') => `<figure${cls && ` class="${cls}"`}><img src="${src}" alt="${safe(says)}" width="900" height="580" loading="lazy"><figcaption>${safe(says)}</figcaption></figure>`;
 const row = (p, i) => {
-  const beat = (b, n) => picture(`frames/${p.scene}-${n}.webp`, b.says, b.when);
+  const beat = (b, n) => picture(`frames/${p.scene}-${n}.webp`, `${b.no} ${b.says}`, b.when);
   const all = p.beats.map(beat);
   const k = p.beats.findIndex((b) => b.when === 'at');
   const strip = (name, some) => (some.length ? `<div class="strip"><h3>${name}</h3><div class="row">${some.join('')}</div></div>` : '');
@@ -67,7 +69,7 @@ const asked = QUESTIONS.map((q) => {
 });
 const count = places.reduce((n, p) => n + p.beats.length, 0);
 // ── in words ──
-const line = (b) => `- ${b.says}`;
+const line = (b) => `- ${b.no} ${b.says}`;
 const chapter = (p, i) => {
   const [way, then] = ['way', 'then'].map((when) => p.beats.filter((b) => b.when === when).map(line).join('\n'));
   const at = p.beats.find((b) => b.when === 'at');
@@ -75,7 +77,7 @@ const chapter = (p, i) => {
   return [
     `### ${i + 1}. ${p.tag}`,
     way && `**On the way there**\n${way}`,
-    `**The picture where the words appear:** ${at.says}`,
+    `**The picture where the words appear:** ${at.no} ${at.says}`,
     `> DARK: ${p.h}${p.parts ? `\n>\n> (small, listed with it: ${p.parts.map((x) => x.h ?? x).join(' / ')})` : ''}\n>\n> BLUE: ${p.turn}`,
     then && `**What then happens**\n${then}`,
     p.board.stay && `**If you stay:** ${p.board.stay}`,
@@ -88,7 +90,7 @@ const chapter = (p, i) => {
 const answers = QUESTIONS.map((q, i) => `### ${i + 1}. ${q.question}\n\n${q.cells.map((c, u) => `- **${UNITS[u].name}:** ${c ? `“${c.h}” ${c.b}` : 'Their page doesn’t say.'}${c?.aside ? ` (An afterthought there, not from the unit: “${c.aside.ask}” “${c.aside.says}”)` : ''}`).join('\n')}`).join('\n\n');
 const inWords = `# Neoflix: the story in words
 
-Everything a visitor sees and reads in the opening story of the new Neoflix site, written out in order. It is meant for someone who has not seen the site and is asked for a cold, critical read.
+Everything a visitor sees and reads in the opening story of the new Neoflix site, written out in order. Each beat has a number (7.4), the same as in the pictures of the storyboard. It is meant for someone who has not seen the site and is asked for a cold, critical read.
 
 ## What this is
 
@@ -184,4 +186,32 @@ ${places.map(row).join('\n')}
 <script>{const b=document.getElementById('copy'),t=document.getElementById('text');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t.value);b.textContent='Copied'}catch{t.focus();t.select();b.textContent='Selected: copy it with your keyboard'}setTimeout(()=>{b.textContent='Copy the text'},2500)})}</script>
 </body></html>
 `);
+// ── on five sheets ──
+const SHEETS = [['moment', 'beside', 'offer'], ['rounds', 'film', 'desk'], ['notes', 'peer', 'plan'], ['together', 'packet', 'wider'], ['teach', 'units', 'fork', 'yours']];
+if (SHEETS.flat().join() !== STORY.map(({ id }) => id).join()) { console.error('the five sheets do not hold the story in its order'); process.exit(1); }
+const sheet = (ids, n) => `<!DOCTYPE html><meta charset="utf-8"><style>
+${[['Inter', 'inter'], ['Space Grotesk', 'space-grotesk']].map(([name, file]) => `@font-face{font-family:"${name}";font-weight:100 900;src:url(file://${resolve(site, 'public/fonts', file)}-latin.woff2)}`).join('')}
+*{box-sizing:border-box;margin:0}body{width:1400px;padding:34px 36px 30px;background:#fff;color:#1b1464;font:15.5px/1.35 Inter,"Liberation Sans",Arial,sans-serif}
+header{display:flex;justify-content:space-between;color:#4c4a7a;margin-bottom:18px}header b{color:#1b1464}
+section{display:grid;grid-template-columns:270px 1fr;gap:26px;padding:22px 0;border-top:2px solid #c9d2ec}
+h2,.turn{font:500 27px/1.14 "Space Grotesk",Inter,"Liberation Sans",sans-serif;letter-spacing:-.01em}.turn{color:#3b5bdb;margin-top:12px}
+.no{color:#0f766e;font-weight:600;margin-bottom:8px}ul{list-style:none;padding:0;margin:12px 0 0;color:#4c4a7a}li{border-top:1px solid #d5dcf0;padding:3px 0}.stay{margin-top:16px;color:#4c4a7a}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 14px;align-content:start}
+figure{position:relative}img{display:block;width:100%;border-radius:9px}.at img{outline:4px solid #3b5bdb;outline-offset:-1px}
+figcaption{margin-top:7px}figcaption b{color:#3b5bdb}i{font-style:normal;color:#0f766e;font-weight:600}
+</style><header><span><b>Neoflix: the story, beat by beat</b> · dark claims, blue thinks along · blue frame: where the words appear</span><span>Sheet ${n + 1} of ${SHEETS.length}</span></header>${ids.map((id) => {
+  const p = places.find((x) => x.id === id);
+  return `<section><div><p class="no">${places.indexOf(p) + 1}. ${safe(p.tag)}</p><h2>${safe(p.h)}</h2>${p.parts ? `<ul>${p.parts.map((x) => `<li>${safe(x.h ?? x)}</li>`).join('')}</ul>` : ''}<p class="turn">${safe(p.turn)}</p>${p.board.stay ? `<p class="stay"><b>If you stay:</b> ${safe(p.board.stay)}</p>` : ''}</div><div class="row">${p.beats.map((b, k) => `<figure class="${b.when}"><img src="file://${dir}/frames/${p.scene}-${k}.webp"><figcaption><b>${b.no}</b> ${b.when === 'way' ? '<i>on the way</i> ' : ''}${safe(b.says)}</figcaption></figure>`).join('')}</div></section>`;
+}).join('')}`;
+const { chromium } = createRequire(import.meta.url)('playwright');
+const browser = await chromium.launch();
+const tab = await browser.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 2 });
+for (const [n, ids] of SHEETS.entries()) {
+  const html = resolve(dir, 'sheet.html');
+  writeFileSync(html, sheet(ids, n));
+  await tab.goto(`file://${html}`, { waitUntil: 'load' });
+  await tab.evaluate(() => document.fonts.ready);
+  await tab.screenshot({ path: resolve(dir, `storyboard-${n + 1}.jpg`), type: 'jpeg', quality: 88, fullPage: true });
+}
+await browser.close();
 console.log(`${resolve(dir, 'index.html')}: ${places.length} places, ${count} beats`);

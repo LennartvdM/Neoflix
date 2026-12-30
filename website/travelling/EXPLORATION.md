@@ -776,7 +776,7 @@ What it shows when it all lies side by side:
 - **Two places are thin:** the desk ("and again", "and now what?", which is the joke, but it is one joke), and the four units, where nothing follows once everyone is watching.
 - The words now come before what they are about, nearly everywhere: "it gets blurry" and then it blurs; "if they can't follow it" and then the colleague can't. The second voice sees it coming.
 It is there in words as well (`story.md`; the owner: "also add a textual compendium, that way I can check it with another session"): what the site is, who is in it, both voices, every beat, the phone's words and the eight questions,
-for whoever has not seen it. Writing that made the captions better too: "they" was now the doctor, now the crew, and only the picture knew.
+for whoever has not seen it; and on five sheets (`storyboard-1.jpg` to `-5.jpg`) to pass on with it. Every beat has a number, the same in all three. Writing that made the captions better too: "they" was now the doctor, now the crew, and only the picture knew.
 Also: in the contents "Film anything you want to pass on" stood by itself and raised the question it answers in the film (anything? without asking?), as the wider site's session saw; there it is now "It works outside surgery too."
 
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
