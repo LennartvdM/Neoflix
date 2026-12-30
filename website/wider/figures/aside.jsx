@@ -44,7 +44,7 @@ const Chair = () => (
 );
 
 /** And under it what the 68 points were about, a dot for each (the guideline, 2024: 24, 18, 10, 10 and 6). The two the text names are dark, the others light. */
-const ABOUT = [[24, 'safety'], [18, 'logistics'], [10, 'across professions'], [10, 'technical things'], [6, 'improving care']];
+const ABOUT = [[24, 'a safe place to learn'], [18, 'logistics'], [10, 'across professions'], [10, 'technical things'], [6, 'improving care']];
 const Adjusted = () => (
   <>
     <Chair />
