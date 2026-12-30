@@ -53,7 +53,7 @@ function Forms({ at, lit }) {
           return <g key={head.seat} data-is={is} className={`nfg-one ${as}${has && lit !== is ? ' dim' : ''}`} style={{ transform: `translate(${x}px, ${y}px)`, '--n': Math.floor(head.seat / 17) }}><circle r="8.2" /><path d={onHead('cap', ((head.seat * 7) % 5) / 3 - 0.7)} transform="scale(0.34)" /></g>;
         })}
       </g>
-      <g className={`nfg-room__set${at ? '' : ' on'}`}><text x="422" y="112" className="nfg-forms__many">297</text><text x="423" y="138" className="many">times that</text><text x="423" y="158" className="many">somebody came</text></g>
+      <g className={`nfg-room__set${at ? '' : ' on'}`}><text x="386" y="112" className="nfg-forms__many">297</text><text x="387" y="138" className="many">times that</text><text x="387" y="162" className="many">somebody came</text></g>
       <g className={`nfg-room__set${at && !stop.yours ? ' on' : ''}`}><text x="412" y={390} className="many">{many && lit === 'none' ? `${many} without a form` : 'without a form'}</text></g>
       <g className={`nfg-room__set${not ? ' on' : ''}`}><text x="25" y="390" className="many">{NOT[not]} of 179 didn’t agree, or weren’t sure</text></g>
       <g className={`nfg-room__set${stop.yours ? ' on' : ''}`}>

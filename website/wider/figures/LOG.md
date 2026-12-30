@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 141 · Letters one can read on a phone (2026-12-30)
+
+- Photographed whole pages on the owner's phone. The pace is good; the letters in the drawings weren't: in all nine walks 10.7 pixels, in *What people said afterwards* 9.8, and *preparation* and *time-out* on the recording's bar 8. Nobody had
+  measured them, because a drawing's letters shrink with the drawing and the stylesheet says 18.
+- Now none is under 12. That took room: the bar in *On the day* begins further on, "somebody came" stands closer to the seats, *time-out* begins at its mark.
+- New: `scripts/figures-letters.mjs`, over all pages, for size, for running out, and for letters over letters. Clean at 384 and at 836. It is a rule in `BRIEF.md` now.
+
 ### 140 · Who the 22 were (2026-12-30)
 
 - Every text went past a small count (scratch script): how many numbers it says, and which figure stands beside it. Longest without: *What staff in Melbourne said* (the-room). The nurse behind the doctor stays; under them the 22 by the number

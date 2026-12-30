@@ -155,6 +155,8 @@ gets one or two walks, for what matters most on it.
   inside one isn't, since it has to fit there. `scripts/travelling-look.mjs --check` is in the build.
 - **A frame's width is said in letters**: `@container (max-width: 37.65em)` is 640 px (divide by 17), so with larger letters a figure folds sooner. The build refuses a px there. To try a figure at the ends of the
   owner's board: `node scripts/travelling-layout.mjs --only <page> --look letters=1.25,measure=480,air=0.3,corners=2`.
+- **No letter in a drawing is smaller than 12 pixels**, on a phone neither (there a unit of a walk is 0.6 pixel). `BASE=<address> node scripts/figures-letters.mjs [page]` measures them at every stop, and finds the ones
+  that run out of the drawing or into each other; `WIDTH=836` for the owner's window.
 - **Two without a face who stand close and turn to each other are kissing** (the owner, of the film). So room between their heads for more than half a head, or both look ahead, or down at what lies between them.
   `node scripts/figures-sheet.mjs <file>`, and then `node scripts/figures-pairs.mjs <file>` finds them, also in every stop of a walk; it takes a page's address as well.
 - **Colour never says it alone.** What counts is filled against open, or dark against light, and has its number beside it. A doctor is darker than a nurse, so that holds for whoever can't tell indigo from teal;

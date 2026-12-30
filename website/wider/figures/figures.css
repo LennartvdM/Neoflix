@@ -580,8 +580,10 @@
 .nfg-rings circle { fill: var(--c-senior-skin); stroke: var(--c-ground-edge); stroke-width: 1.6; } .nfg-rings circle:nth-of-type(2) { fill: var(--c-wash-light); } .nfg-rings circle:nth-of-type(3) { fill: var(--c-wash-deep); }
 .nfg-rings text { font: 500 14px var(--text); fill: var(--soft); }
 /* (On a phone a drawing of 560 is some 330 wide: what is written in it has to be larger to be read.) */
-@container (max-width: 28.236em) { .nfg-walk .nfg-room .many, .nfg-walk .nfg-stage .nfg-you { font-size: calc(18px * var(--letters)); } .nfg-walk .nfg-forms .many { font-size: calc(16.5px * var(--letters)); } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-walk .nfg-room .many { font-size: calc(21px * var(--letters)); } }
+/* (On a phone a unit of the drawing is 0.6 pixel: 20.5 of them are 12 pixels, and no letter in a picture is smaller. `scripts/figures-letters.mjs` measures it, and whether one runs into the next.) */
+@container (max-width: 28.236em) { .nfg-walk .nfg-room .many, .nfg-walk .nfg-stage .nfg-you, .nfg-walk .nfg-room .small, .nfg-walk .nfg-has .mark text { font-size: 20.5px; } :is(.nfg-how-long, .nfg-asked-thrice) .nfg-walk .nfg-room .many { font-size: 21px; } }
 @container (max-width: 37.648em) { .nfg-rings text, .nfg-family-asked .nfg-room .small { font-size: 18px; } .nfg-family-asked .nfg-room .title { font-size: calc(25px * var(--letters)); } }
+@container (max-width: 28.236em) { .nfg-rings text, .nfg-family-asked .nfg-walk .nfg-room .small { font-size: 20.5px; } }
 /* (Where the window is higher there is more white in it.) */
 @media (min-height: 800px) { .nfg-along__piece { padding-top: 34px; } .nfg-along__piece h3 { margin-bottom: 12px; } .nfg-along__piece dl { gap: 12px; margin-block: 16px 24px; } .nfg-along__piece dl > div { padding: 11px 18px 12px; } }
 /* Behind words in a picture it is out of focus (Soft.jsx). */
