@@ -73,7 +73,7 @@ export const PLACES = {
 
 What it brings is mostly practical, such as differences between colleagues that can be passed on as tips. The [evidence for guideline adherence](/questions/does-it-work#What the studies found) is reasonable, while the effect on patients is still an open question.
 
-At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. In trauma centres in the United States, [staff and support were more of a problem](/questions/to-keep-going#Where it stopped) than legal worries.
+At the pace of Leiden, preparing the sessions takes about four to six hours a month, and somebody has to follow up on what comes out of them. In trauma centres in the United States that had stopped, [staff and support had been more of a problem](/questions/to-keep-going#Where it stopped) than legal worries. For units that still have to begin, [the legal department](/questions/how-to-begin#What holds other units back) seems to matter more.
 
 The most important thing you can do beforehand is to agree that recordings will never be used to assess staff.`,
     open: 'What makes a neonatal unit stop, since the four on these pages all kept going.',
@@ -148,7 +148,7 @@ If you’ve never been to a session, and there aren’t any where you work yet, 
     text: `During the study, Leiden recorded stabilisation at birth, intubation and surfactant administration, and sterile line insertions, all of them things that doctors and nurses do together. By now they have recorded nine different procedures. For a first recording, something routine is probably easiest, with a phone that belongs to the ward, on a stand and with its notifications off.
 
 What you get to see depends a lot on where the camera is. More angles show more, but they also take more time to set up, which is why Leiden kept it to one or two. Sound is worth the trouble, because a lot of what you’d want to discuss is in how people talk to each other.`,
-    open: 'An easy way to combine the picture with the monitor’s data without special software.',
+    open: 'An easy way to save the monitor’s data together with the picture, other than filming the monitor, without special software.',
     from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
   },
   'the-first-look': {
@@ -187,7 +187,7 @@ How staff are asked differs, from three times in Leiden to being informed in one
     text: `This depends very much on the hospital and the country. As a rule none of the four asks parents separately for each recording that is made to improve care. How it’s arranged instead differs: a form for opting out, consent on admission, a waiver, or asking only when family can be seen in it.
 
 The rules usually become stricter once people can be recognised, or when a recording is going to be used for research or for teaching elsewhere. Your privacy officer will know what applies. It helps to have this arranged beforehand, because in an acute situation there’s hardly ever time to ask. There are [a few sentences](/sheets/parents) you could use at the bedside.`,
-    open: 'How this goes in practice when the patient is an adult who can speak for themselves. What some of them said about it is under “Outside neonatology”.',
+    open: 'Whether parents in Leiden and Vienna are asked before a recording in which people can be recognised. The sources differ, and what they say is under “What the units ask”. And how this goes in practice when the patient is an adult who can speak for themselves. What some of them said about it is under “Outside neonatology”.',
     from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 1'],
     sheets: ['parents'],
   },
