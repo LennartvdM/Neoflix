@@ -55,6 +55,24 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 133 · In another colour (2026-12-30)
+
+The owner's board (`travelling/look.js`) changes a colour everywhere at once. Tried on the sheet with all figures: a purple doctor, a green nurse.
+
+- Nearly all went along. What stayed behind was the baby's hat, the light of the camera, the speech bubbles, a row of dots and the like: 71 places in a shade that was nearly the same as one with a name. They have that name now, by what
+  they stand for and not only by likeness. With the colours as they are one can't see a difference (compared before and after); with others everything belongs together. *Kept.*
+- "Mixed groups" in Melbourne is now really half doctor and half nurse, whatever those two are.
+- Without a name still: the line under a word that can be pointed at, and a few in `filmed.js`, which are of the footage.
+
+### 132 · Without the drawings (2026-12-30)
+
+Found by printing too early: three pages came out with three blank sheets each. The drawings are a file of their own, and when that isn't there yet, or never comes because the connection in the hospital is poor, a page kept
+an empty place for each. And what a figure says in place of the page's words was then nowhere at all, or folded away: 57 parts.
+
+- `Plain.jsx`: the words of a part without its figure. It knows no figure, only what a part can hold, so a new one has it by itself. On the screen they appear when the drawings have failed twice; on paper whenever they
+  aren't here yet. *Kept.*
+- `scripts/figures-without.mjs` opens all pages with the drawings kept back, and fails on an empty place or on words that aren't there.
+
 ### 131 · Eight studies that were eight blocks of text (2026-12-30)
 
 *What the studies found* (`does-it-work`) begins with bars, and ended in eight small paragraphs, each with a result and what speaks against it.

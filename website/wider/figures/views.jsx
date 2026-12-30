@@ -61,7 +61,7 @@ const VIEWS = {
   'The respiratory function monitor': (
     <>
       <rect width="260" height="140" fill="var(--c-screen)" />
-      <path d="M14 46 H246 M14 92 H246 M14 126 H246" stroke="#44538a" strokeWidth="1" />
+      <path d="M14 46 H246 M14 92 H246 M14 126 H246" stroke="var(--c-ink-mute)" strokeWidth="1" />
       <path className="nfg-a-draw" pathLength="1" d="M14 46 h12 q4 -28 10 -28 h14 q6 0 9 28 h18 q4 -28 10 -28 h14 q6 0 9 28 h18 q4 -28 10 -28 h14 q6 0 9 28 h18 q4 -28 10 -28 h14 q6 0 9 28 h16" fill="none" stroke="var(--c-nurse-light)" strokeWidth="2.6" strokeLinejoin="round" />
       <path className="nfg-a-draw" pathLength="1" d="M14 92 h12 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 16 -5 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 16 -5 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 16 -5 q5 -26 11 -8 q4 8 14 8 q5 24 10 5 q3 -5 13 -5" fill="none" stroke="var(--c-doctor-light)" strokeWidth="2.6" strokeLinejoin="round" />
     </>

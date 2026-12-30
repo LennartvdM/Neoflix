@@ -12,9 +12,9 @@ export const TONES = {
   other: { cap: 'var(--c-colleague-cap)', body: 'var(--c-colleague-body)', line: 'var(--c-colleague)', skin: 'var(--c-colleague-skin)' },
   guide: { cap: 'var(--c-senior-cap)', body: 'var(--c-senior-body)', line: 'var(--c-senior)', skin: 'var(--c-senior-skin)' },
   // (no caps: who doesn't work on the ward has hair, and is in white, as in the film)
-  parent: { cap: 'var(--c-senior-cap)', body: 'var(--c-wash-light)', line: '#8292bd', skin: 'var(--c-wash-white)', hair: true },
-  partner: { cap: '#6f7fae', body: 'var(--c-wash)', line: '#66749f', skin: 'var(--c-wash-white)', hair: true, bun: true },
-  nobody: { cap: '#e9eef8', body: '#e9eef8', line: 'var(--c-pen-soft)', skin: 'var(--c-wash-white)' },
+  parent: { cap: 'var(--c-senior-cap)', body: 'var(--c-wash-light)', line: 'var(--c-pen)', skin: 'var(--c-wash-white)', hair: true },
+  partner: { cap: 'var(--c-senior)', body: 'var(--c-wash)', line: 'var(--c-senior)', skin: 'var(--c-wash-white)', hair: true, bun: true },
+  nobody: { cap: 'var(--c-wash-light)', body: 'var(--c-wash-light)', line: 'var(--c-pen-soft)', skin: 'var(--c-wash-white)' },
 };
 /** The same people on film: their real colours (travelling/film/palette.js). */
 export const FILMED = Object.fromEntries(['doctor', 'nurse', 'other', 'guide'].map((as) => [as, { cap: real(as), body: real(as), line: edge(as), skin: real(`${as}Skin`) }]));

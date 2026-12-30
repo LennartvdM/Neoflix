@@ -18,8 +18,8 @@ export const Chair = ({ x, y = 124 }) => <><Stroke d={`M${x - 15} ${y} V${y - 28
 const Forgot = () => (
   <>
     <Stroke d="M54 52 L34 124 M54 52 L74 124 M54 52 V116" /><rect x="22" y="16" width="62" height="42" rx="9" fill="var(--c-wash-cool)" stroke={LINE} strokeWidth="1.8" /><circle cx="38" cy="37" r="12.5" fill="var(--c-pen-dark)" />
-    <Stroke d="M84 28 L104 14 M84 56 L108 58 M84 40 L112 34 M104 14 Q104 26 112 34 Q106 46 108 58 M95 20.6 Q95 30 100 36.4 Q95 46 97 57 M88 25 Q88 33 91 38.4 Q88 47 89 56.4" w={1.3} c="#9aa8cc" />
-    <Stroke d="M107 58 V78" w={1.1} c="#9aa8cc" /><circle cx="107" cy="81" r="3.6" fill="var(--c-senior)" /><Stroke d="M103.6 79 l-4 -3 M103.4 82 l-4.4 1 M110.4 79 l4 -3 M110.6 82 l4.4 1" w={1.1} c="var(--c-senior)" />
+    <Stroke d="M84 28 L104 14 M84 56 L108 58 M84 40 L112 34 M104 14 Q104 26 112 34 Q106 46 108 58 M95 20.6 Q95 30 100 36.4 Q95 46 97 57 M88 25 Q88 33 91 38.4 Q88 47 89 56.4" w={1.3} c="var(--c-senior-body)" />
+    <Stroke d="M107 58 V78" w={1.1} c="var(--c-senior-body)" /><circle cx="107" cy="81" r="3.6" fill="var(--c-senior)" /><Stroke d="M103.6 79 l-4 -3 M103.4 82 l-4.4 1 M110.4 79 l4 -3 M110.6 82 l4.4 1" w={1.1} c="var(--c-senior)" />
     <Person x={158} y={124} k={1.12} as="doctor" look={0.8} />
   </>
 );
