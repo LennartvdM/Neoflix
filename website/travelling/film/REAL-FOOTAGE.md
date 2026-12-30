@@ -44,7 +44,7 @@ of the picture, and the lines of the building behind ran through it. The way it 
 | `yours` | "A phone will do." | the GoPro is set up; moves | blur, fade, on a screen that falls over meanwhile; dark | recut |
 | Page *What do you record?* | In use | three whole films: 14, 5 and 48 MB, with sound in the files | a blurred copy of itself behind the tall one | recut |
 | Page *What does a session look like?* | five moments | p023, p047, p078, p109, p135 | none | stays |
-| Beside the words | what somebody said there | p003, p023, p047, p109, p131, small | none | stays |
+| Beside the words | what somebody said there | p003, p023, p047, p109, p131, small | none | stays (new pictures 2026-12-30) |
 
 `wider/pages/WhatChanged.jsx` has p131 in it, but the page at `/questions/what-changed` doesn't show it.
 
@@ -71,6 +71,10 @@ explained. Out, so its colleague is now only on the page, in the glasses' own fi
 
 **The five photographs on "What does a session look like?"** are taken again out of the same shots, at 1200 px (`STILLS` in the script). The last one now shows what its
 words say: everybody with their phone up, filling in the questions. In 23 the wall behind the one who speaks was looked at: a player's buttons, nothing of the procedure.
+
+**The five cards with a line somebody says** (`film` in `travelling/places.js`, drawn by `Moment` in `Words.jsx`; 2026-12-30) have the same five people, now out of the owner's
+shots, at 1200 px, closer by, and while they say it: 4:32 out of 23, 0:05 out of 02, 0:57 out of 08, 1:54 out of 16, 5:25 out of 27. All five moments were there. Line, speaker and time are untouched.
+They keep their edge: they are a quotation with its source, to be read, and not a glimpse in the film.
 
 **Looked at and left out:** 02 (blue, a viewfinder drawn over it, people dissolving into each other; the GoPro shows it better), 03 (the same as `glasses`, with blur baked in),
 06 and 07 (the ward: beautiful, but they say "Leiden" and nothing about recording), 14 (the board from further off), 15 (somebody on the phone), 20 to 22 and 25 to 28 (talk round the table: good for a page, too slow for three seconds).
