@@ -11,17 +11,28 @@ const Marks = ({ kinds, columns = 13, name, head }) => {
     </div>
   );
 };
-/** 139 mothers, a small head each. One wasn't comfortable with it; the last twelve didn't answer, and of them there is only an outline. */
+/** 139 mothers and 26 of the staff, a small head each: the mothers have their hair in a bun, the staff a cap with its ends. One of each wasn't comfortable with it; the last ones didn't answer, and of them there is only an outline.
+ *  Holm-Hansen 2022, table 2: 26 + 100, 1 and 12 of 139; 10 + 14, 1 and 1 of 26. */
+const Heads = ({ many, yes, cap }) => (
+  <svg viewBox={`0 0 220 ${Math.ceil(many / 12) * 17.6 + 4}`} aria-hidden="true">
+    {Array.from({ length: many }, (_, n) => {
+      const [x, y, as] = [11 + (n % 12) * 18, 14 + Math.floor(n / 12) * 17.6, n === yes ? 'one' : 'hair'];
+      return n > yes ? <circle key={n} cx={x} cy={y} r="6.4" fill="none" stroke="var(--c-pen-light)" strokeWidth="1.3" strokeDasharray="2 2.6" />
+        : <g key={n} transform={`translate(${x} ${y})`}>{cap ? <path d="M-5 1 L-9 1.6 M-5 1 L-8.2 4.6" strokeWidth="2" strokeLinecap="round" className={`${as} end`} /> : <circle cx="2.4" cy="-6.6" r="2.7" className={as} />}<circle r="6.4" className={as} /><path d="M-5.6 -1.6 Q0 -3.4 5.2 -3 A6 6 0 0 1 -2.6 5.4 A6 6 0 0 1 -5.6 -1.6 Z" fill="#fff" /><circle r="6.4" className="round" /></g>;
+    })}
+  </svg>
+);
+const Asked = ({ who, many, yes, cap }) => (
+  <>
+    <p><b>{many}</b> {who}</p>
+    <Heads many={many} yes={yes} cap={cap} />
+    <ul><li><i className="hair" />{yes} comfortable</li><li><i className="one" />1 wasn’t</li><li><i className="none" />{many - yes - 1} didn’t answer</li></ul>
+  </>
+);
 export const Pemba = () => (
-  <div className="nfg-count nfg-mothers">
-    <svg viewBox="0 0 220 214" role="img" aria-label="139 mothers who had agreed to it: 126 were comfortable with it, one wasn’t, twelve didn’t answer">
-      {Array.from({ length: 139 }, (_, n) => {
-        const [x, y] = [11 + (n % 12) * 18, 14 + Math.floor(n / 12) * 17.6];
-        return n > 126 ? <circle key={n} cx={x} cy={y} r="6.4" fill="none" stroke="var(--c-pen-light)" strokeWidth="1.3" strokeDasharray="2 2.6" />
-          : <g key={n} transform={`translate(${x} ${y})`}><circle cx="2.4" cy="-6.6" r="2.7" className={n === 126 ? 'one' : 'hair'} /><circle r="6.4" className={n === 126 ? 'one' : 'hair'} /><path d="M-5.6 -1.6 Q0 -3.4 5.2 -3 A6 6 0 0 1 -2.6 5.4 A6 6 0 0 1 -5.6 -1.6 Z" fill="#fff" /><circle r="6.4" className="round" /></g>;
-      })}
-    </svg>
-    <ul aria-hidden="true"><li><i className="hair" />126 comfortable</li><li><i className="one" />1 wasn’t</li><li><i className="none" />12 didn’t answer</li></ul>
+  <div className="nfg-count nfg-mothers" role="img" aria-label="Of the 139 mothers who had agreed to it, 126 were comfortable with it, one wasn’t and twelve didn’t answer. Of the 26 staff, 24 were comfortable with it, one wasn’t and one didn’t answer.">
+    <Asked who="mothers" many={139} yes={126} />
+    <Asked who="staff" many={26} yes={24} cap />
   </div>
 );
 /** How much longer, from dark to light: counted in the table of the paper (Olson 2022, case report form vs. video review). At least a quarter longer in 27, the five of at least twice as long among them; longer in 44. */
