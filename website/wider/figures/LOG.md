@@ -63,7 +63,7 @@ Three ways of looking I hadn't tried, or not since the FAQ.
   red-green the green of a nurse comes close to the grey of "we don't know which"; the text beside it says who they are. Now a rule in `BRIEF.md`.
 - **More room between letters, words and lines**, as somebody with dyslexia may set it: at 836 nothing of a figure is cut off, on all pages.
 - **Paper.** The FAQ took five sheets for eight short answers. On paper there should be 56 px between sections, and there were some 200: `layout.css` is read after `page.css`, and its rule for the window wins. With
-  it mended all pages together go from 173 sheets to 158. It isn't my file, so it is proposed to the story's session. Mine: in *What can we use and share?* a kind is no longer cut in two by the edge of a sheet.
+  it mended all pages together go from 173 sheets to 158. It isn't my file, so it is proposed to the story's session. Mine: in *What can we use and share?* a kind is no longer cut in two by the edge of a sheet. With both the FAQ is three.
 
 ### 122 · A second scene for the longest text (2026-12-30)
 
