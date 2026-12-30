@@ -15,6 +15,7 @@ export const ALT = {
   knowing: 'In the view of a camera, a nurse and a doctor stand up straight, with their hands down. Right outside it, a colleague stands with a cup of coffee.',
   alone: 'Somebody at a small table with two cups of coffee. The other chair is still empty.',
   deleted: 'Somebody looks with a magnifying glass at a screen on which there is no recording any more.',
+  forgotten: 'A doctor is busy with a baby and doesn’t look up. A nurse beside them looks at the camera, on which somebody has hung a stethoscope.',
   beforehand: 'Two people watch a recording together, seen from behind. One has a hand on the other’s shoulder.',
   known: 'On a screen a nurse’s face is hidden behind squares, but not the green cap. A mother and a father are watching.',
   tally: 'Somebody keeps count on a board, in strokes of five.',
