@@ -196,14 +196,14 @@ All of it with the beats in between, as a storyboard: `node scripts/travelling-s
 6. You see it first. *What is there to look for?*
 7. Write down what went well, and what didn’t. *Not all of that is for everyone.*
 8. That’s up to you. Start with one colleague. *If they can’t follow it, others can’t either.*
-9. Then it’s worth showing the whole team. *They’re never all free at once.*
+9. Once they follow it, show the whole team. *They’re never all free at once.*
 10. It may take a while. Then you watch it together. *They see things you’ve stopped noticing.*
-11. Pack that up, so others can use it too. *Does it work outside surgery?*
+11. Pack up what you learned, so others can use it too. *Does it work outside surgery?*
 12. Yes. Film anything you want to pass on. *That’s a lot for one person.*
 13. At first. Then you show others how. *Easier said than done.*
 14. Four units do it already, each in its own way. *Then they’ll know what to watch out for.*
 15. Ask them. Here are eight questions. *Which one first?*
-16. Start small. Then it’s in more heads than yours. *And there’s more where that came from.*
+16. Start small. Then it’s in more heads than yours. *And the very first step?*
 
 Meeting protocol is left out (the owner: the researcher's film "focussed a
 bit too much on the meeting protocols than is appropriate for an intro").
