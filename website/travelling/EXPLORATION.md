@@ -46,7 +46,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 - **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
 - **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
 - **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
-- **The researcher's film as a file** (an .mp4): then its own shots can be used, moving. The shot list, with times: `film/REAL-FOOTAGE.md`.
+- **Real footage:** the owner's shots from the session film are in (2026-12-29). What is still wanted, two things: `film/REAL-FOOTAGE.md`.
 - **"A yes can still be taken back later"** (Leiden, "Your team"): from the toolbox (3.1, consent may be withdrawn at any time), not from Leiden's own page. Do they stand behind it?
 - **"Wait, do I have to become a film director?"** (Leiden, "What do you record?") is our own note, on your remark about AI on a computer of one's own. It says so.
 - Real people are recognisable in the footage (50, in colour since 60): is that agreed

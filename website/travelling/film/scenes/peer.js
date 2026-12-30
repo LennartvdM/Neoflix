@@ -243,7 +243,7 @@ const [ITS, THEIRS] = [[[0, 0], [0.22, 0], [-0.1, 0.12], [0.5, -0.02]], [[0, 0],
 
 export default function peer({ scene }) {
   const group = new THREE.Group();
-  const photo = broll('shows', { h: 2.35 }); // on the window: a real one, who shows a colleague on a phone what was just filmed; seen through the glasses of that colleague
+  const photo = broll('points', { h: 1.95 }); // on the window: two real ones, one of whom points at the clips
   const inner = headcam(scene);
   const film = playback(inner, SPEEDS);
   const who = thinker(scene);

@@ -35,6 +35,7 @@ import { grasp, hold, poses } from '../acting.js';
 import { path } from '../hero.js';
 import { headcam } from '../headcam.js';
 import { blend, grips, overhead, placed, strides } from '../carry.js';
+import { AGAIN, broll } from '../broll.js';
 import { playback } from '../playback.js';
 import { STOOL, TABLE, meeting, over } from '../meeting.js';
 import { notion, thinker } from '../thinker.js';
@@ -164,7 +165,8 @@ export default function together({ scene }) {
   // What they draw in the air.
   const air = thread({ r: 0.034, closed: true, steps: 110 });
   air.run(Array.from({ length: 40 }, (_, i) => drawn(i / 40, v3())));
-  group.add(pole, ask, air);
+  const photo = broll('watch', { h: 1.75 }); // on the wall, clear of the recording: a real table, and all of them look at the same screen
+  group.add(pole, ask, air, photo);
   const mine = people[0];
   const [from, tip, spot] = [v3(), v3(), v3()];
 
@@ -238,6 +240,8 @@ export default function together({ scene }) {
       const again = t - e > 0.5;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
+      photo.plays(again ? e - AGAIN : now + 1.5, 1 - clamp(out * 4), !!left);
+      photo.position.set(3.65 + (left ? 0 : away), 4.15, -3.2);
       const here = 1 - out;
       const act = LIVES(Math.max(now - DONE, 0));
       const T = act.lasts;
