@@ -7,7 +7,8 @@
  * sees (the owner, 2026-12-30: "the initial story boards didn't match the site at all. Give the story in 3 plates"). Here the
  * built page is walked through from the first place to the last with the arrow key, on a clock of its own, and every place is
  * photographed when both voices stand in the picture; under it three moments of the same visit (film/storyboard.js says what
- * one sees there). Into <folder>: plate-1.jpg to -3.jpg.
+ * one sees there). Ask for `plan` together with `peer`: whoever waits at the desk goes for coffee, and then everything after it is
+ * later. Into <folder>: plate-1.jpg to -3.jpg.
  */
 import { createRequire } from 'node:module';
 import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync, copyFileSync } from 'node:fs';
