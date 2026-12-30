@@ -41,7 +41,7 @@ export const DRAWN = [
   { id: 'gloves2', say: 'The protocol was changed: no gloves by the sink. Everybody was told.', alt: 'A colleague points at a notice: no gloves by the water. The other nods.' },
   { id: 'gloves3', say: 'On the next recordings, they were still there.', alt: 'The box is by the sink again, and gets wet again. The one who washes looks round at the notice.' },
   { id: 'gloves4', say: 'It was repeated in the newsletter. After that, it held.', alt: 'The box now stands on another table. The hand still reaches for where it used to be.' },
-  { id: 'words', say: '', alt: 'One says a word, the two others each hold up something different. It is said again, and they hold up the same.' },
+  { id: 'words', say: '', alt: 'One gives a command to two others, who each have the same laryngoscope. One lifts it straight up, the other tips it back. It is said again, and both lift it.' },
   { id: 'stop', say: 'A time-out, before you begin', alt: 'Three people are about to begin with a child. One says wait. Each says what is theirs to do, and then they begin.' },
 ];
 

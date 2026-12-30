@@ -11,7 +11,7 @@
  * gloves2  it is written up: not there. Yes, yes.
  * gloves3  the next recording. Then a look at the notice.
  * gloves4  the box goes somewhere dry; a hand still comes for where it always was
- * words    one word, two things held up; said again, and it is the same thing
+ * words    "lift": two with the same laryngoscope; one lifts it, the other tips it. Said again, and both lift
  * stop     about to begin; one says wait; each says what is theirs to do; and only then they do
  *
  * What they hold up, and how one carries a box, is ours, to show what is meant: the paper names other things.
@@ -107,7 +107,7 @@ function notice() {
 }
 
 // ── the gloves ───────────────────────────────────────────────────────
-const SIDE = -0.4; // where the box always was
+const SIDE = 0.05; // where the box always was: beside the sink, and not in front of anybody's face
 const DRY = 1.55;
 /** Off the hands, over the edge, onto where the box is or was: `since` they were shaken. A few stay. */
 function splash() {
@@ -137,7 +137,7 @@ function byTheSink(what) {
   /** At the water; `shook`: since when the hands were shaken. */
   const washes = (t, shook, more = {}, low = 0) => {
     const up = span(shook, -0.35, -0.08, 0.12, 0.45);
-    stands(nurse, { x: -0.72, z: -0.5, down: 0.42 * (1 - (more.away ?? 0)), lean: 0.33 * (1 - (more.away ?? 0)) - 0.15 * up, tall: 1 + 0.05 * up, ...more }, t, 11, 0.25);
+    stands(nurse, { x: -0.8, z: -0.5, down: 0.42 * (1 - (more.away ?? 0)), lean: 0.33 * (1 - (more.away ?? 0)) - 0.15 * up, tall: 1 + 0.05 * up, ...more }, t, 11, 0.25);
     const rub = [0.045 * Math.sin(t * 7), 0.03 * Math.cos(t * 7)];
     const jerk = 0.09 * up * Math.sin(shook * 26);
     nurse.hands(near(nurse, -1.21 + rub[0], 0.79 + rub[1] + 0.2 * up + jerk, 0.32), near(nurse, -1.0 - rub[0], 0.79 - rub[1] + 0.2 * up - jerk, 0.36));
@@ -169,7 +169,7 @@ export function gloves2() {
     const comes = seg(t, 0, 1.3, ease.sine);
     const taps = bump(t, 1.9) + bump(t, 2.35);
     const nods = bump(t, 3.0) + bump(t, 3.4);
-    s.washes(t, 99, { turn: 0.5, look: 0.35, down: -0.05 + 0.45 * nods, away: 1, lean: 0, x: -0.75 });
+    s.washes(t, 99, { turn: 0.5, look: 0.35, down: -0.05 + 0.45 * nods, away: 1, lean: 0, x: -0.8 });
     s.nurse.hands(...s.nurse.rest);
     stands(doctor, { x: mix(3.4, 1.78, comes), z: -0.35, turn: mix(-1.5, -0.55, seg(t, 0.8, 1.4)), look: mix(0, -0.35, seg(t, 1.1, 1.5)) + 0.35 * span(t, 2.7, 3, 3.6, 4), walks: 1 - seg(t, 1, 1.4) }, t, 12, 0.5 * seg(t, 4, 5));
     const points = span(t, 1.3, 1.75, 4.0, 4.6);
@@ -205,7 +205,7 @@ export function gloves4() {
     s.washes(t, shaken(t, 2.9, 6.2), { look: 0.55 * comes + 0.45 * span(t, 4.9, 5.2, 5.7, 6.1), away: 0.5 * comes }, 1);
     if (comes > 0) s.nurse.hands(near(s.nurse, -1.21, 0.79, 0.32), hold(near(s.nurse, -1.0, 0.79, 0.36), [[comes, near(s.nurse, SIDE, 0.66 - 0.11 * pats, 0.3)]]));
     const both = span(t, 0.1, 0.45, 2.35, 2.7);
-    const x = mix(0.35, 0.72, k);
+    const x = mix(0.72, 0.78, k);
     stands(doctor, { x, z: -0.62, turn: mix(-0.45, 0.75, k) * (0.4 + 0.6 * both), look: mix(0, -0.8, seg(t, 4.3, 4.7) * (1 - seg(t, 6, 6.5))), down: 0.35 * both, lean: 0.2 * both, walks: span(t, 0.8, 1, 1.9, 2.1) }, t, 13, 1 - both);
     const { x: bx, y, z } = s.pack.position;
     doctor.hands(hold(doctor.rest[0], [[both, near(doctor, bx - 0.23, y + 0.14, z)]]), hold(doctor.rest[1], [[both, near(doctor, bx + 0.23, y + 0.14, z)]]));
@@ -328,15 +328,29 @@ const halt = () => new THREE.Group().add(...[-0.09, 0.09].map((x) => {
   d.position.x = x;
   return d;
 }));
+/** A laryngoscope: a handle, and a curved blade that points to `side`. */
+function scope(side, size = 0.98) {
+  const g = new THREE.Group();
+  const grip = pill(0.062, 0.4, clay(INK.indigo));
+  grip.position.y = 0.16;
+  const way = new THREE.CatmullRomCurve3([v3(0, -0.09, 0), v3(0.12, -0.12, 0), v3(0.26, -0.1, 0), v3(0.38, -0.02, 0)]);
+  const blade = mesh(new THREE.TubeGeometry(way, 24, 0.036, 10), clay(INK.sky));
+  const tip = ball(0.036, clay(INK.sky));
+  tip.position.set(0.38, -0.02, 0);
+  g.add(grip, blade, tip);
+  g.scale.set(side * size, size, size);
+  g.position.y = -0.17 * size; // (held by the handle)
+  return new THREE.Group().add(g);
+}
 /** What the monitor draws. */
 const line = () => new THREE.Group().add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.28, 0], [-0.17, 0.1], [-0.06, -0.09], [0.06, 0.1], [0.17, -0.09], [0.28, 0]].map(([x, y]) => v3(x, y, 0))), 50, 0.03, 8), clay(INK.teal)));
 
 export function words() {
   const group = new THREE.Group();
   const [caller, a, b] = [person({ tone: ROLE.doctor }), person({ tone: ROLE.nurse }), person({ tone: ROLE.guide })];
-  const [one, wrong, right] = [tube(), cup(), tube()];
+  const [one, two] = [scope(1), scope(-1)];
   const says = balloon({ dots });
-  group.add(caller, a, b, one, wrong, right, says);
+  group.add(caller, a, b, one, two, says);
   const AGAIN2 = improv({ says: [3.6, 3.6] }, { seed: 51, pause: [5, 12] });
   return {
     group,
@@ -355,21 +369,20 @@ export function words() {
       stands(caller, { x: 0, z: -0.5, look: 0.75 * (span(t, 2.0, 2.3, 2.5, 2.8) * -1 + span(t, 2.6, 2.9, 3.2, 3.5)), down: 0.1 + 0.4 * good }, t, 52, 0.6 * (1 - Math.max(word, oh)));
       caller.hands(hold(caller.rest[0], [[word, [-0.44, 0.76, 0.3]]]), hold(caller.rest[1], [[word, [0.44, 0.76, 0.3]]]));
       says.draw({ x: 0, z: -0.5 }, { dots: word }, 0.62);
-      stands(a, { x: -1.4, z: 0.2, turn: 0.75, look: 0.05 + 0.15 * oh, down: 0.05 }, t, 53, 1 - left);
-      stands(b, { x: 1.4, z: 0.2, turn: -0.75, look: -0.05 - 0.15 * oh, down: 0.25 * span(t, 2.6, 2.9, 3.4, 3.7) }, t, 54, 1 - Math.max(first, then));
-      a.hands(a.rest[0], hold(a.rest[1], [[left, near(a, -0.74, 0.72, 0.85)]]));
-      const shows = Math.max(first, then);
-      b.hands(hold(b.rest[0], [[shows, near(b, 0.74, 0.72, 0.85)]]), b.rest[1]);
-      const put = (o, p, which, k, dy) => {
+      stands(a, { x: -1.52, z: 0.2, turn: 0.75, look: 0.05 + 0.15 * oh, down: 0.05 }, t, 53, 0.3 * (1 - left));
+      stands(b, { x: 1.52, z: 0.2, turn: -0.75, look: -0.05 - 0.15 * oh, down: 0.25 * span(t, 2.6, 2.9, 3.4, 3.7) }, t, 54, 0.3 * (1 - Math.max(first, then)));
+      // Both have the same thing in their hand. "Lift": one lifts it straight up, the other tips it back. Said again, and both lift.
+      a.hands(a.rest[0], near(a, -0.84, 0.56 + 0.4 * left, 0.8));
+      b.hands(near(b, 0.84, 0.56 + 0.4 * then + 0.06 * first, 0.8), b.rest[1]);
+      const put = (o, p, which, tips) => {
         group.worldToLocal(p.parts[which].getWorldPosition(at));
-        o.position.copy(at).add(v3(0, dy, 0.07));
-        grow(o, seg(k, 0.2, 0.75));
+        o.position.copy(at).add(v3(0, 0, 0.09));
+        o.rotation.z = tips;
       };
       a.updateWorldMatrix(true, true);
       b.updateWorldMatrix(true, true);
-      put(one, a, 'right', left, 0.2);
-      put(wrong, b, 'left', first, 0.08);
-      put(right, b, 'left', then, 0.2);
+      put(one, a, 'right', 0);
+      put(two, b, 'left', -1.05 * first);
     },
   };
 }

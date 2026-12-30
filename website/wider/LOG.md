@@ -32,6 +32,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 
 ## Rounds
 
+### 147 · The box and the laryngoscope
+
+A reader who saw the small acts of "What changed because of it?" without their words misread two (the story's session passed it on). The box of gloves stood in front of the nurse's face, like tissues; it's beside the sink now, and the face is free in all four. "One command, two meanings" is about lifting the
+laryngoscope, and what was held up were a tube and a mask: both have the same laryngoscope now, one lifts it and the other tips it back, and the second time both lift. **Kept.** Stills and descriptions along with it. **Lesson:** a drawing that shows the idea (two things) can still show the wrong thing.
+
 ### 146 · Each page right by itself
 
 Round 145 was one slip of a kind, so somebody who hadn't written it read all 22 pages, the sheets, the film's words and the drawings' descriptions with a table of facts beside them. **Expected:** small numbers. **Found:** thirteen places, and the numbers
