@@ -81,7 +81,7 @@ export default function Walk({ stops, line, Picture }) {
   const paper = usePaper() || low; // then every stop has the picture beside it, as it is there
   const [first, setFirst] = useState(false); // on which side the picture begins: left? (Page.jsx, `LEFT`)
   const [turns, setTurns] = useState(false); // it is on its way to the other
-  const now = useRef(0);
+  const now = useRef(at);
   const arrives = (n) => {
     if (n === now.current) return;
     now.current = n;
