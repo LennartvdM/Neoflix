@@ -11,6 +11,7 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
 - **The questions the story doesn't ask** (does it work, what does it cost, what if a mistake is on it): do they get a place on the wall, or a door beside it?
 - **The old toolbox**: how long does it stay beside the new pages, and do its addresses then lead on by themselves? (On `main` GitBook no longer writes to it: it is edited in the Studio since 2026-12-05.)
 - **The PowerPoint** compares care to Formula 1. Keep that?
+- **The FAQ** has no answer yet to six questions, among them whether there are speakers and who writes this: `FAQ.md`.
 - **The people in the real clips**: do they agree to be seen on this site? New is a colleague with a mask, close by, in what the glasses recorded. And the shots that are still wanted: `travelling/film/REAL-FOOTAGE.md`.
 - **What is left in the old toolbox** and what each piece needs: `OLD-TOOLBOX.md`. Two are the owner's: what joining the network means, and who reads the legal lines of the sample protocol.
 
@@ -30,6 +31,11 @@ The one preview: https://claude.ai/artifact/Jp6BNYQH5VXy8QJW4zeBo1 (slug 903e818
   "What changed?" (its own page: a training film, 16 days, about 380 people); paper 4 does say what it costs in hours.
 
 ## Rounds
+
+### 138 · The FAQ about Neoflix itself
+
+From its own session (`FAQ.md`), at the owner's request: eight questions, on a page at the end of the row. Read through; the grants and "no specific grant" looked up again in the papers: they hold. Six questions wait for the owner there (speakers, the network, who reads the
+mail, reuse, who keeps the site up, who "we" is). Question 8 for Veerle, about the network, is one of them. **Kept** as it is.
 
 ### 137 · Halfway
 
