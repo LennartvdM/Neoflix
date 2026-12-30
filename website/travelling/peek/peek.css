@@ -1,0 +1,119 @@
+/* Peeks (README.md): what one sees of a thing before going there. Everything here begins with pk. */
+.pk { position: absolute; z-index: 8; left: 0; top: 0; transform: translate(var(--x, 0), var(--y, 0)); pointer-events: none; user-select: none; font: 400 13px/1.35 var(--text); color: var(--ink); --bar: #cdd8ee; }
+.pk-card { border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(40, 50, 130, 0.07), 0 2px 5px rgba(40, 50, 130, 0.07), 0 14px 34px rgba(40, 50, 130, 0.17); }
+div.pk :where(p, ol, ul, li, h6):not(:where(.nfg *)) { margin: 0; padding: 0; list-style: none; max-width: none; font-size: inherit; line-height: inherit; color: inherit; }
+div.pk :where(i, em):not(:where(.nfg *)) { font-style: normal; }
+
+/* It comes a few px, from what it belongs to, and is there; going down a list it goes along. (`--dx`, `--dy`: from where. Peek.jsx sets them.) */
+.pk.moves { transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.pk > .pk-card { animation: pk-in 0.17s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+@keyframes pk-in { from { opacity: 0; translate: var(--dx, 0) var(--dy, 0); scale: 0.97; } 35% { opacity: 1; } }
+.pk.moves > .pk-card { animation: none; }
+.pk.goes > .pk-card { opacity: 0; translate: calc(0.5 * var(--dx, 0px)) calc(0.5 * var(--dy, 0px)); transition: opacity 0.09s, translate 0.09s; }
+@media (prefers-reduced-motion: reduce) { .pk, .pk > .pk-card { animation: none !important; transition: none !important; } }
+
+/* 1: a tag. */
+.pk-card.tag { display: flex; align-items: center; gap: 12px; width: max-content; max-width: 290px; padding: 8px 16px 8px 8px; border-radius: 12px; }
+.pk-card > p > b { display: block; font: 500 14px/1.3 var(--text); color: var(--brand); text-wrap: balance; }
+.pk-card > p > span { display: block; color: var(--ink-mute); }
+.pk-card.tag > p > b + span { margin-top: 2px; }
+
+/* 2: a glimpse. */
+.pk-card.glimpse { width: 264px; padding: 8px; }
+.pk-card.glimpse > p { padding: 8px 6px 4px; }
+.pk-card.glimpse .trv-pic { display: block; width: 100%; aspect-ratio: 248 / 140; border-radius: 9px; }
+
+/* 3: what is on a page. */
+.pk-card.page { width: 336px; padding: 12px 12px 13px; }
+.pk-card.page > h6 { font: 500 16px/1.25 var(--display); color: var(--brand); padding: 1px 4px 10px; }
+.pk-card.page > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pk-card.page > ul > li > span { display: block; margin-top: 7px; padding: 0 2px; font-size: 12.5px; line-height: 1.3; color: var(--ink); }
+.pk .pk-card.page > ol { padding: 0 4px; }
+.pk .pk-card.page > ol li { padding: 6px 0 7px; font-size: 14px; }
+.pk .pk-card.page > ol li + li { border-top: 1px solid rgba(28, 28, 110, 0.09); }
+.pk-card.page > p { padding: 9px 2px 0; font-size: 12.5px; color: var(--ink-mute); }
+
+/* A thing, small: 248 wide, 146 high, and it fades where there is more of it. A stamp is the same, shrunk, with bars for its words. */
+.pk-mini { --k: 1; position: relative; flex: none; width: calc(248px * var(--k)); height: calc(146px * var(--k)); overflow: hidden; border-radius: 9px; background: #f1f5fc; }
+.pk-mini > div { width: 248px; height: 146px; overflow: hidden; transform: scale(var(--k)); transform-origin: 0 0; }
+.pk-mini.stamp { --k: 0.31; border-radius: 7px; }
+.pk-card.page .pk-mini { --k: 0.392; }
+.pk-mini.stamp .trv-pic { width: 100%; height: 100%; }
+.pk-mini:not(.stamp) > div:has(> :is(.pk-table, .pk-lines, .pk-words, .pk-talk, .pk-units, .pk-sheet, .pk-drawing.wide)) { -webkit-mask: linear-gradient(#000 76%, transparent); mask: linear-gradient(#000 76%, transparent); }
+.pk-picture, .pk-clips img { display: block; width: 100%; height: 146px; object-fit: cover; }
+.pk-clips { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+
+:is(.pk-table, .pk-talk, .pk-units, .pk-number, .pk-sheet section) b { display: block; }
+.pk-table { padding: 11px 12px; font-size: 12px; }
+.pk-table p { display: grid; grid-template-columns: 88px repeat(var(--n), minmax(0, 1fr)); gap: 9px; align-items: center; min-height: 26px; }
+.pk-table p + p { border-top: 1px solid rgba(28, 28, 110, 0.09); }
+.pk-table b { overflow: hidden; font: 500 12px/1.3 var(--text); white-space: nowrap; text-overflow: ellipsis; }
+.pk-table p:first-child b { color: var(--teal); font-size: 11.5px; }
+.pk-table i { height: 7px; width: calc(100% * var(--long)); border-radius: 4px; background: var(--bar); }
+
+.pk-lines { padding: 9px 12px; }
+.pk-lines li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; align-items: center; min-height: 28px; }
+.pk-lines li span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
+.pk-lines li i { justify-self: center; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
+.pk-lines.numbered li i { display: grid; place-items: center; width: 20px; height: 20px; background: #dbe4fa; font: 600 11.5px/1 var(--text); color: var(--brand); opacity: 1; }
+
+.pk-number { display: grid; align-content: center; height: 146px; padding: 0 16px; }
+.pk-number b { font: 500 42px/1.05 var(--display); letter-spacing: -0.02em; }
+.pk-number p { display: -webkit-box; margin-top: 6px; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.pk-words { padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+.pk-words.quote { padding-left: 34px; font-family: var(--display); color: var(--brand); }
+.pk-words.quote::before { content: '“'; position: absolute; left: 12px; top: 6px; font: 500 40px/1 var(--display); color: var(--accent); opacity: 0.55; }
+.pk-words b { display: none; }
+.pk-talk { padding: 11px 12px; }
+.pk-talk p { width: 84%; height: 38px; margin-bottom: 6px; padding: 4px 10px; border-radius: 10px; background: #fff; overflow: hidden; font-size: 12px; line-height: 15px; }
+.pk-talk p:nth-child(even) { margin-left: 16%; background: #dfe8fb; }
+.pk-talk b { font: 600 11.5px/15px var(--text); color: var(--teal); }
+
+.pk-units { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
+.pk-units p { height: 62px; padding: 6px 9px; border-radius: 8px; background: #fff; overflow: hidden; font-size: 12px; line-height: 1.3; }
+.pk-units b { font: 600 11.5px/1.4 var(--text); color: var(--teal); }
+
+/* The paper stands on the ground, and goes on under its edge. */
+.pk-sheet { padding: 13px 0 0; }
+.pk-sheet > div { width: 178px; height: 200px; margin: 0 auto; padding: 13px 14px; border-radius: 3px; background: #fff; box-shadow: 0 1px 8px rgba(40, 50, 130, 0.16); }
+.pk-sheet h6 { font: 500 14px/1.2 var(--display); color: var(--brand); margin-bottom: 9px; }
+.pk-sheet > div > div { columns: 2; column-gap: 12px; }
+.pk-sheet section { break-inside: avoid; padding-bottom: 9px; }
+.pk-sheet section b { font: 500 9.5px/1.2 var(--text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pk-sheet section i { display: block; position: relative; width: calc(100% * var(--long)); height: 4px; margin-top: 4px; border-radius: 2px; background: var(--bar); }
+.pk-sheet section i.tick { margin-left: 9px; width: calc((100% - 9px) * var(--long)); }
+.pk-sheet section i.tick::before { content: ''; position: absolute; left: -9px; top: -1px; width: 5px; height: 5px; border: 1px solid var(--accent); border-radius: 1px; }
+.pk-paper { width: 118px; height: 160px; margin: 12px auto 0; padding: 16px 14px; border-radius: 3px; background: #fff; box-shadow: 0 1px 8px rgba(40, 50, 130, 0.2); }
+.pk-paper i { display: block; height: 8px; margin-bottom: 9px; border-radius: 4px; background: var(--bar); }
+.pk-paper i:first-child { height: 15px; background: var(--accent); opacity: 0.55; }
+.pk-paper i:nth-child(3n) { width: 72%; }
+
+/* A drawing is the one of its page, at rest (Mini.jsx, `Drawing`). In a glimpse, what was filmed has its own colours: it is what one points at. In a stamp it is in those of the site. */
+.pk-drawing { display: grid; place-items: center; width: 248px; height: 146px; }
+.pk-drawing > .nfg { width: 248px; min-height: 0; margin: 0; }
+.pk-drawing > .nfg > svg { width: 100%; max-width: 218px; margin: 0 auto; }
+.pk-mini:has(.nfg-walk, .nfg-along) { background: #fff; box-shadow: inset 0 0 0 1px rgba(40, 50, 130, 0.09); }
+.pk-drawing.wide { display: block; place-items: normal; }
+.pk-drawing.wide > .nfg { width: 620px; transform: scale(0.4); transform-origin: 0 0; container: part / inline-size; }
+.pk-drawing .nfg-film { --film: 1 !important; }
+.pk-mini.stamp .pk-drawing .nfg-film { --film: 0 !important; }
+.pk-card.glimpse .trv-pic { --warm: 1; }
+.pk-drawing :is(.nfg-walk__text, .nfg-walk__soft) { display: none; }
+.pk-drawing :is(.nfg-walk, .nfg-walk__picture, .nfg-walk__picture > div) { display: block; position: static; width: 100%; height: auto; min-height: 0; margin: 0; padding: 0; background: none; transform: none; }
+.pk-drawing *, .pk-drawing *::before { animation: none !important; transition: none !important; }
+
+.pk-thread { padding: 6px 6px 4px; }
+.pk-thread > div { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.pk-thread > div i { width: 7px; height: 7px; border-radius: 50%; background: #dfe6f4; }
+.pk-thread > div i.on { background: var(--accent); }
+.pk-thread li { padding: 5px 0; border-top: 1px solid rgba(28, 28, 110, 0.09); }
+.pk-thread > p { padding-top: 6px; border-top: 1px solid rgba(28, 28, 110, 0.09); color: var(--ink-mute); }
+
+/* (As a stamp no word is one: they are what they look like from a distance.) */
+.pk-mini.stamp :is(.pk-table b, .pk-lines li span, .pk-words p, .pk-talk p, .pk-talk b, .pk-units p, .pk-units b, .pk-sheet section b) { color: transparent; }
+.pk-mini.stamp :is(.pk-table b, .pk-lines li span) { width: fit-content; max-width: 100%; height: 11px; border-radius: 5px; background: #aebde0; }
+.pk-mini.stamp .pk-words p { background: repeating-linear-gradient(transparent 0 6px, #b9c6e4 6px 15px, transparent 15px 21px); }
+.pk-mini.stamp .pk-number b { font-size: 62px; } .pk-mini.stamp .pk-number p { display: none; }
+
+@media print { .pk { display: none !important; } }

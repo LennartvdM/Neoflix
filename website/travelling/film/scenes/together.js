@@ -165,7 +165,7 @@ export default function together({ scene }) {
   // What they draw in the air.
   const air = thread({ r: 0.034, closed: true, steps: 110 });
   air.run(Array.from({ length: 40 }, (_, i) => drawn(i / 40, v3())));
-  const photo = broll('watch', { h: 1.75 }); // on the wall, clear of the recording: a real table, and all of them look at the same screen
+  const photo = broll('watch', { h: 3.4 }); // on the wall, clear of the recording: a real table, and all of them look at the same screen
   group.add(pole, ask, air, photo);
   const mine = people[0];
   const [from, tip, spot] = [v3(), v3(), v3()];
@@ -241,7 +241,7 @@ export default function together({ scene }) {
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
       photo.plays(again ? e - AGAIN : now + 1.5, 1 - clamp(out * 4), !!left);
-      photo.position.set(3.65 + (left ? 0 : away), 4.15, -3.2);
+      photo.position.set(3.15 + (left ? 0 : away), 4.0, -3.2);
       const here = 1 - out;
       const act = LIVES(Math.max(now - DONE, 0));
       const T = act.lasts;
