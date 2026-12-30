@@ -779,6 +779,15 @@ It is there in words as well (`story.md`; the owner: "also add a textual compend
 for whoever has not seen it; and on five sheets (`storyboard-1.jpg` to `-5.jpg`) to pass on with it. Every beat has a number, the same in all three. Writing that made the captions better too: "they" was now the doctor, now the crew, and only the picture knew.
 Also: in the contents "Film anything you want to pass on" stood by itself and raised the question it answers in the film (anything? without asking?), as the wider site's session saw; there it is now "It works outside surgery too."
 
+### 444. The four units see you (2026-12-30)
+
+The storyboard (443) said it: at the four units nothing followed once everyone was watching. Expected: if they look up when the blue voice says "Then they'll know what to watch out for", the next line, "Ask them", has somebody to ask.
+So who brought the recording turns round, a hand up: there is somebody here. The pair with the tablet looks up, the one at the desk, the hall row by row, the two with the phone; each unit's name goes dark as it does. Then they go on
+watching, and one in the hall only then turns round (`NOTICES` in `scenes/units.js`). Kept: twelve backs that become faces is the most there has ever been to see in that hall, and it costs nothing, nobody walks anywhere.
+What it taught: whoever holds something turns only their head. The first time the tablet's hands went round with the body and hung beside it in the air; the turns of `sees` had that all along. And who sits with their back to us turns
+round by their own side of the row, or two next to each other look each other in the face.
+And the movement check earned its keep: a pointing hand that used to begin while it was already up now began from nothing, and jumped. No picture showed it.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

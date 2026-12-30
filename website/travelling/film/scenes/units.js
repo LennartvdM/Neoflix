@@ -12,6 +12,8 @@
  * foot. They hang it on that, step aside, and tell.
  * PLACE. The same thing, in four ways: two bend over a tablet; somebody watches it by themselves behind
  * a desk; a hall watches it together; and somebody has it on their phone.
+ * Then who brought it turns round: there is somebody here. And they look up, unit after unit, the hall row by row;
+ * one in the hall is last, when the others have gone on watching (`NOTICES`; 2026-12-30: "Then they'll know what to watch out for", and what comes next is "Ask them").
  * AFTER THAT it goes on, now this, now that (`LIVES`, improv.js). The tablet turns round, and the
  * picture with it, and so do two heads. The phone is too small: further away; no, nearer. Somebody in the hall
  * has a question. The one behind the desk creeps into the screen. And now and then one of them sees us: ask.
@@ -68,6 +70,14 @@ const WHOSE = { asks: 0, turns: 1, creeps: 2, squints: 3 };
 const SEES = [1, 2, 0, 3];
 const SMALL = 0.94; // (as everybody is, a little further off)
 
+/** They see that you are there, once, in seconds from the place: who tells; the pair, the one behind the desk, who has the phone and who teaches them; and in the hall each by row and seat. Till when, too. */
+const NOTICES = (() => {
+  const LAST = 9; // in the hall, in the back row
+  const [tells, others] = [[2.2, 5.5], [[2.8, 5.0], [2.65, 5.2], [3.05, 5.05], [4.0, 5.6], [3.85, 5.3]]];
+  const hall = SEATS.map((_, n) => (n === LAST ? [4.75, 6.25] : [3.3 + 0.17 * (2 - (n >> 2)) + 0.13 * (n % 4), 5.0 + 0.4 * ((n * 7) % 5) / 5]));
+  return { tells, folk: [...others, ...hall] };
+})();
+const GOES_ON = 6.3;
 const LIVES = improv({
   turns: [5.4, 6.4], // the tablet
   squints: [6.2, 7.4], // the phone
@@ -214,11 +224,14 @@ export default function units({ scene }) {
     update({ tells, t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5; // from the other side
       const now = again ? 6 + e : t - JOURNEY;
-      const life = Math.max(now - 1.6, 0);
+      const life = Math.max(now - GOES_ON, 0);
+      const notices = ([from, till], quick = 0.38) => span(now, from, from + quick, till, till + 0.6);
       const act = LIVES(life);
       const T = act.lasts;
       const does = (is, ...when) => (life > 0 && act.is === is ? span(act.k, ...when) : 0);
       const there = left ? 0 : away;
+      // (And its name with it.)
+      if (!life && now > 2.6 && now < 5) tells.now = now < 3.05 ? 1 : now < 3.35 ? 2 : now < 3.95 ? 0 : 3;
       if (life > 0 && act.is && act.k > 0.3 && act.k < T - 0.4) tells.now = act.is === 'sees' ? SEES[Math.floor(act.r(1) * 3.99)] : WHOSE[act.is];
       place.position.x = there;
 
@@ -275,15 +288,20 @@ export default function units({ scene }) {
       const us = does('sees', 0.2, 0.9, T - 1.2, T - 0.3);
       const nods = Math.max(0, Math.sin(act.k * 5)) * does('sees', 1.0, 1.3, 2.4, 2.8);
       /** Looks at [x, y, z], from where they stand; and at us, when it is their turn. */
-      const puts = (i, s, [x, y, z], { l, r, mine = -1, sways = 0.1 } = {}) => {
+      const puts = (i, s, [x, y, z], { l, r, mine = -1, sways = 0.1, bears: has = false } = {}) => {
         const turn = s.turn ?? facing([s.x, s.z], [x, z]);
         const [gx, gy] = glances(clock + i * 3.1, [[0, 0], [sways, 0.03], [-sways, 0.05], [0, 0.08]], { seed: 80 + i, every: [2.5, 8], takes: 0.6 });
         const dips = Math.atan2((s.y ?? 0) + HEAD.y - y, Math.hypot(x - s.x, z - s.z));
-        const k = mine === sees ? us : 0;
-        const by = clamp(near(facing([s.x, s.z], [0, 15]) - turn), -2.6, 2.6);
+        const k = Math.max(mine === sees ? us : 0, notices(NOTICES.folk[i]));
+        // (Whoever sits with their back to us turns round by the side they sit on: next to each other no two look into each other's face.)
+        const round = near(facing([s.x, s.z], [0, 15]) - turn);
+        const by = clamp(i < HALL_FROM || Math.sign(round) === (s.by ?? Math.sign(round)) ? round : round + 2 * Math.PI * s.by, -2.6, 2.6);
+        // Who has something in their hands turns only their head; anyone else lets go of what they were at.
+        const [body, head] = has ? [0, clamp(by, -1.3, 1.3)] : [by * 0.62, by * 0.38];
+        const free = (hand, side) => (hand && !has && k > 0 ? hand.map((v, j) => mix(v, [side * 0.4, 0.55, 0.12][j], k)) : hand || undefined);
         folk.put(i, {
-          size: SMALL, ...s, turn: turn + by * 0.62 * k, l: l || undefined, r: r || undefined,
-          look: mix(near(facing([s.x, s.z], [x, z]) - turn) + gx + (s.look ?? 0), by * 0.38, k), down: mix(clamp(dips * 1.5, -0.6, 0.9) + gy, 0.1 + 0.5 * nods, k),
+          size: SMALL, ...s, turn: turn + body * k, l: free(l, -1), r: free(r, 1),
+          look: mix(near(facing([s.x, s.z], [x, z]) - turn) + gx + (s.look ?? 0), head, k), down: mix(clamp(dips * 1.5, -0.6, 0.9) + gy, 0.1 + 0.5 * nods, k),
         }, clock);
       };
       const small = (s) => ({ ...s, tall: 1 });
@@ -296,7 +314,7 @@ export default function units({ scene }) {
         const near_ = grasp(small(s), at(tablet, side));
         const far_ = grasp(small(s), a.set(side * 0.7, -1.12, 0.05).applyMatrix4(tablet.matrix).toArray());
         puts(i, s, [TABLET.x, TABLET.y, TABLET.z], {
-          mine: i ? 0 : -1, sways: 0.06,
+          mine: i ? 0 : -1, sways: 0.06, bears: !i,
           l: i ? hold([-0.4, 0.55, 0.12], []) : near_, r: i ? hold([0.4, 0.55, 0.12], [[points, on]]) : far_,
         });
       });
@@ -309,7 +327,7 @@ export default function units({ scene }) {
       puts(2, sits, [PC.x, PC.y - 0.1, PC.z], { mine: 1, l: keys(-0.18), r: keys(0.18) });
       // And one with a phone.
       const walker = { x: WALKER.x, z: WALKER.z, turn: Math.atan2(...HOLDS), lean: 0.2 - 0.5 * far + 0.15 * close };
-      puts(3, walker, [phone.position.x, phone.position.y, phone.position.z], { mine: 3, l: grasp(walker, at(phone, 1, -0.3)), r: grasp(walker, a.set(0.5, -1.15, 0.05).applyMatrix4(phone.matrix).toArray()) });
+      puts(3, walker, [phone.position.x, phone.position.y, phone.position.z], { mine: 3, bears: true, l: grasp(walker, at(phone, 1, -0.3)), r: grasp(walker, a.set(0.5, -1.15, 0.05).applyMatrix4(phone.matrix).toArray()) });
       // Whoever teaches them looks along, and points at it.
       const coach = { x: COACH.x, z: COACH.z, lean: 0.2 + 0.25 * far };
       coach.turn = facing([coach.x, coach.z], [PHONE.x, PHONE.z]) - 0.1;
@@ -323,7 +341,7 @@ export default function units({ scene }) {
       SEATS.forEach((seat, n) => {
         const beside = Math.abs(n - asker) === 1 && n >> 2 === asker >> 2;
         const up = n === asker ? asks : 0;
-        puts(HALL_FROM + n, { x: seat.x, y: seat.y + 0.06 * up, z: seat.z, size: 0.74, look: beside ? Math.sign(asker - n) * -0.8 * asks : 0, lean: 0.05 }, [HALL.x, HALL.y - 0.4, HALL.z], { sways: 0.14, r: up ? hold([0.4, 0.55, 0.12], [[up, [0.44, 1.5 + 0.03 * Math.sin(act.k * 6), 0.1]]]) : null });
+        puts(HALL_FROM + n, { x: seat.x, y: seat.y + 0.06 * up, z: seat.z, by: n % 4 < 2 ? -1 : 1, size: 0.74, look: beside ? Math.sign(asker - n) * -0.8 * asks : 0, lean: 0.05 }, [HALL.x, HALL.y - 0.4, HALL.z], { sways: 0.14, r: up ? hold([0.4, 0.55, 0.12], [[up, [0.44, 1.5 + 0.03 * Math.sin(act.k * 6), 0.1]]]) : null });
       });
       folk.done();
       folk.visible = out < 0.99;
@@ -333,13 +351,14 @@ export default function units({ scene }) {
       else if (!left && e > MEETS) who.take(group, clock, 0.01);
       if (who.holds(group)) {
         const s = { ...TELLS, y: 0, turn: 0.95, roll: 0, lean: 0.06, tall: 1, look: 0, down: 0 };
+        const greets = Math.max(sees === 2 ? us : 0, notices(NOTICES.tells, 0.55));
         const spot = [HALL.x - 0.95, HALL.y - 0.45, HALL.z + 0.2];
-        const shows = Math.max(span(now, -0.3, 0.3, 1.6, 2.3), life ? 0.5 + 0.5 * Math.tanh(4 * Math.sin(life * 0.55)) : 0) * (1 - Math.max(asks, sees === 2 ? us : 0));
+        const shows = Math.max(span(now, -0.3, 0.3, 1.6, 2.3), seg(life, 0, 0.9, ease.sine) * (0.5 + 0.5 * Math.tanh(4 * Math.sin(life * 0.55)))) * (1 - Math.max(asks, greets));
         const answers = does('asks', T - 2.3, T - 1.7, T - 0.8, T - 0.2);
         s.turn += 0.75 * shows;
         const to = asker < 0 ? [HALL.x, 0.9, 0.6] : [SEATS[asker].x, 1.2 + SEATS[asker].y, SEATS[asker].z];
         const looks = (p) => clamp(near(facing([s.x, s.z], [p[0], p[2]]) - s.turn), -1.2, 1.2);
-        s.look = mix(mix(looks(to), looks(spot), 0.7 * shows), looks([0, 0, 15]), sees === 2 ? us : 0);
+        s.look = mix(mix(looks(to), looks(spot), 0.7 * shows), looks([0, 0, 15]), greets);
         s.down = mix(0.12, -0.25, shows) + 0.5 * (sees === 2 ? nods : 0) + 0.35 * Math.max(0, Math.sin(act.k * 5)) * answers;
         const hands = { lx: -0.4, ly: 0.55, lz: 0.12, rx: 0.4, ry: 0.55, rz: 0.12 };
         const [px, py, pz] = grasp(s, spot);
@@ -347,7 +366,7 @@ export default function units({ scene }) {
         const free = hold([-0.4, 0.55, 0.12], [[shows, [px * reach_, 0.9 + (py - 0.9) * reach_, pz * reach_]]]);
         [hands.lx, hands.ly, hands.lz] = free;
         const talks = 1 - Math.max(asks, 0);
-        [hands.rx, hands.ry, hands.rz] = hold([0.4, 0.55, 0.12], [[aside * talks * (0.4 + 0.4 * Math.sin(clock * 0.9)), [0.44, 0.95 + 0.06 * Math.sin(clock * 2.2), 0.4]], [sees === 2 ? us : 0, [0.46, 1.2, 0.3]]]);
+        [hands.rx, hands.ry, hands.rz] = hold([0.4, 0.55, 0.12], [[aside * talks * (0.4 + 0.4 * Math.sin(clock * 0.9)), [0.44, 0.95 + 0.06 * Math.sin(clock * 2.2), 0.4]], [greets, [0.46, 1.2, 0.3]]]);
         s.x += there;
         if (bears) {
           const has = seg(t, WAITS - 0.45, WAITS - 0.15) * (1 - seg(t, HANGS[1], HANGS[1] + 0.3));
