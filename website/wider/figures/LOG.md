@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 155 · Half is a row (2026-12-30)
+
+Every sentence on the pages that names a part ("a third", "half of them", "4 of 11") held against its drawing: does the whole stand there? Nearly everywhere it did. Once it didn't.
+
+- *What staff in Melbourne said* (the-room): "Half of them had been to a single session", over five rows of dots (11, 3, 3, 1 and 4), in which no half can be seen. Eleven is half of 22, and the rows under it are eleven long as well.
+  **Now there are four rows of eleven**: to one session, to more, and who had gone through their own recording. How many had been to two, three or four is in the sentence that is read aloud, no longer in the drawing.
+- In `BRIEF.md`: when the text names a part, the whole stands there.
+
 ### 154 · A third that looks like a third (2026-12-30)
 
 All drawings beside a text measured against that text, in four windows: which make their section higher than it needs to be? Most by a little; one by much.

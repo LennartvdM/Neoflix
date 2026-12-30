@@ -165,6 +165,7 @@ gets one or two walks, for what matters most on it.
 - **Some fifty things may move at once on a phone, not three hundred.** What stands in a crowd is one shape there (`Crowd` in `forms.jsx`).
 - **Two without a face who stand close and turn to each other are kissing** (the owner, of the film). So room between their heads for more than half a head, or both look ahead, or down at what lies between them.
   `node scripts/figures-sheet.mjs <file>`, and then `node scripts/figures-pairs.mjs <file>` finds them, also in every stop of a walk; it takes a page's address as well.
+- **When the text names a part ("a third", "half of them"), the whole stands there**: one block, its rows as long as it takes for the part to be seen. Rows of their own compare with each other, not with all of it.
 - **Colour never says it alone.** What counts is filled against open, or dark against light, and has its number beside it. A doctor is darker than a nurse, so that holds for whoever can't tell indigo from teal;
   keep it that way when a tone changes (`TONES` in `people.jsx`).
 - **Photograph it that way too**: read the page with `ariaSnapshot()`, and with `forcedColors: 'active'`.
