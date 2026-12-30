@@ -419,8 +419,9 @@ function recorder(outer) {
           for(int n=0;n<3;n++){ float m=n==0?marks.x:n==1?marks.y:marks.z; if(m<0.) continue; float o=1.-smoothstep(0.,w,edge(q-vec2(mix(-L,L,m),.1),vec2(.036),.012)); c=mix(c,red,o*rails); }
           // What the monitor said meanwhile, along the foot of it.
           if(monitor>.001){ float over=p.y+b.y-foot; vec3 s_=trace(vec2(p.x,over+.28),vec2(2.*b.x,.56),voice,w,1.5,paper,rim,teal,line); c=mix(c,mix(s_,vec3(1.),smoothstep(-.03-w,-.03,over)),1.-smoothstep(-w,0.,over)); }
-          float two=edge(vec2(abs(p.x)-.07,p.y),vec2(.027,.1),.02);
-          c=mix(c,dark,(1.-smoothstep(.23,.23+w,length(p)))*.9*stops); c=mix(c,vec3(1.),(1.-smoothstep(0.,w,two))*stops);
+          // (In the corner: what they stopped it for is in the middle, and the sign hung right over it.)
+          vec2 z=p-vec2(.36-b.x,b.y-.36); float two=edge(vec2(abs(z.x)-.06,z.y),vec2(.024,.086),.018);
+          c=mix(c,dark,(1.-smoothstep(.2,.2+w,length(z)))*.9*stops); c=mix(c,vec3(1.),(1.-smoothstep(0.,w,two))*stops);
           #endif
           c=mix(c,dark,ink);
           float there=mix(all,1.,in_)*(1.-melt); if(there<.004) discard; // or it stands in front of things as a pane

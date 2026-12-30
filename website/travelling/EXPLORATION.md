@@ -828,6 +828,15 @@ colleague's line beside place 10 do.
 Printed, two pages ended with a sheet that held one line, "From: ...", and three more sheets began with one. Now where something is from never begins a sheet, and the paragraph before it stays whole (`page.css`, print). The seven bad sheets are
 gone, for one sheet more on the whole site (139 to 140). **Learned:** `break-before: avoid` by itself moved one line of the paragraph along, against `widows: 3`; only when that paragraph isn't broken either does the heading come along too.
 
+### 451. The pause sign hung over what they stopped the film for (2026-12-30)
+
+**Looked at:** whether a visitor sees one and the same trick being passed on. The story's concrete case is a bend in a line, so I put every moment with that line side by side: on film, on the board, in the colleague's
+head, in everybody's. From the board on it does: the same loop each time, wrong at first, then right. But where it starts, on film, the pause sign hung in the middle of the picture, right over the hands and the line. Three
+places in a row somebody stops the film because of exactly that.
+**Made:** the sign stands in the picture's upper left corner, a little smaller (`headcam.js`). Seen at the desk, at the colleague's, with all of them, and on a phone. The still of `together` for the contents was made again.
+**Kept.** The storyboard that was sent still has the sign in the middle.
+**Checked besides:** `travelling-layout.mjs`, the last one still to run since the story became a conversation (448): 621 looks, nothing over, out of, cut off or squeezed.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
