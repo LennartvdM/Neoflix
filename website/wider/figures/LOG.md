@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 154 · A third that looks like a third (2026-12-30)
+
+All drawings beside a text measured against that text, in four windows: which make their section higher than it needs to be? Most by a little; one by much.
+
+- *What had to be adjusted* (the-room): 564 px of drawing beside 349 px of text. The 68 points stood in five rows of dots under each other. The text says "about a third" and "a quarter", and in five rows neither can be seen.
+  **Now they are one block of 68**: the 24 about a safe place to learn dark, the 18 about logistics light, the other 26 open, with what those were about in words. Some 65 px lower, and nothing is left out.
+- **Learned:** a part of something is only a part when the whole stands round it. Rows compare with each other; a block compares with all of it. See which of the two the text says.
+
 ### 153 · Nothing that says nothing, and once is enough (2026-12-30)
 
 The story's session wrote about the film: "what stands there before it is needed is a question". So all fourteen walks were looked at as strips, for things that no text speaks about.
