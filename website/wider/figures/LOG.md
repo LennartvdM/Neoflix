@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 123 · Colour-blind, more room between letters, and paper (2026-12-30)
+
+Three ways of looking I hadn't tried, or not since the FAQ.
+
+- **Colour-blind** (Chromium's red-green, blue-yellow and all grey): eleven charts and tables, and three stops of *Who comes, and how often*. Every chart holds, also in grey. Doctors stay darker than nurses. With
+  red-green the green of a nurse comes close to the grey of "we don't know which"; the text beside it says who they are. Now a rule in `BRIEF.md`.
+- **More room between letters, words and lines**, as somebody with dyslexia may set it: at 836 nothing of a figure is cut off, on all pages.
+- **Paper.** The FAQ took five sheets for eight short answers. On paper there should be 56 px between sections, and there were some 200: `layout.css` is read after `page.css`, and its rule for the window wins. With
+  it mended all pages together go from 173 sheets to 158. It isn't my file, so it is proposed to the story's session. Mine: in *What can we use and share?* a kind is no longer cut in two by the edge of a sheet.
+
 ### 122 · A second scene for the longest text (2026-12-30)
 
 Measured again at 836 by 975. The longest stretch without a picture is on every page the opening: the answer, what we don't know, the sources. The film stands beside that, so it stays as calm as it is.
