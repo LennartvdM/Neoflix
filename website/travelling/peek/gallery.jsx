@@ -29,7 +29,7 @@ createRoot(document.getElementById('root')).render(
           <Row name="1  In a text, or a source">{SOME.map((to) => <One key={to} to={to} level={1} />)}</Row>
           <Row name="2  Beside a list">{[...SOME.slice(0, 5), '/questions/like-ours#Side by side', '/questions/the-staffs-say#80 of 125'].map((to) => <One key={to} to={to} level={2} />)}</Row>
           <Row name="2  Sheets, hospitals and subjects">{[...Object.keys(SHEETS).slice(0, 3).map((id) => `/sheets/${id}`), '/threads/vienna', '/threads/feeling-safe'].map((to) => <One key={to} to={to} level={2} />)}</Row>
-          <Row name="3  A page, from the contents">{['the-room', 'kept-for', 'what-is-recorded', 'to-decide'].map((x) => <One key={x} to={`/questions/${x}`} level={3} />)}</Row>
+          <Row name="3  A page, from the contents">{['the-room', 'kept-for', 'what-is-recorded', 'about-neoflix'].map((x) => <One key={x} to={`/questions/${x}`} level={3} />)}</Row>
         </>
       )}
     </div></div>

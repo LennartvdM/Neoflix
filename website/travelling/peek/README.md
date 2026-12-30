@@ -47,7 +47,7 @@ So a table is a stamp in the middle of a sentence and a small table beside a lis
 
 **What a place says already is left out**: the title in the link, the name of the page one is on. A source that is called what it is called, on another site, has none. Beside a list there has to be room; in a narrow window it comes over the link instead.
 
-A section out of a CMS has a `kind`, and gets the small picture of that kind; a kind nobody has thought of yet gets its first line. Nobody draws one.
+A section out of a CMS has a `kind`, and gets the small picture of that kind; a kind nobody has thought of yet gets its first line. Nobody draws one. A page of text only has the names of its parts at 3, in place of small pictures.
 
 ## Adding a link
 

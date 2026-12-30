@@ -73,11 +73,14 @@ export const onPage = (page) => [
   ...(MORE[page] || []).filter(nameOf).map((part) => ({ is: 'section', page, part, name: nameOf(part) })),
   ...(PLACES[page].sheets || []).map((id) => ({ is: 'sheet', id, name: SHEETS[id].title })),
 ];
+const NAMED = 5;
 /** The few of them that show best what sort of page it is: things that look different from each other first, in the order of the page. */
 export function chosen(page, most = 3) {
   const all = onPage(page);
   const look = (x) => (x.is === 'section' ? looksLike(x.page, x.part) : x.is);
   const WORTH = ['drawing', 'sheet', 'figure', 'act', 'clip', 'number', 'steps', 'table', 'list', 'dialogue', 'units', 'passage', 'words'];
+  // (A page of text only: grey stamps say nothing, the names of its parts do.)
+  if (all.length && all.every((x) => look(x) === 'words')) return { shown: all.slice(0, NAMED), more: Math.max(0, all.length - NAMED), named: true };
   const picked = [];
   WORTH.forEach((kind) => { const one = all.find((x) => look(x) === kind); if (one && picked.length < most) picked.push(one); });
   all.forEach((x) => { if (picked.length < most && !picked.includes(x)) picked.push(x); });

@@ -13,3 +13,9 @@
 - The shared preview took the first style sheet it found for the page's, and with one more part that was another one: the page stood there without any. It takes the page's own now (`scripts/travelling-preview.mjs`).
 
 Open, for the owner: whether 1 in a text is enough or already too much; how long it waits there (260 ms).
+
+## 2 (2026-12-30)
+
+- The FAQ came in with the base, eight sections of text on a page of its own, and had its peeks at once: the first test of "a new section gets one by itself".
+- What it showed: three grey stamps for a page of text say nothing. Such a page has the names of its parts now.
+- A scrollytell that begins halfway knows so itself too (`now` in Walk.jsx; the illustration session saw it).

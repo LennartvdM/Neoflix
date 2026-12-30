@@ -28,6 +28,9 @@ div.pk :where(i, em):not(:where(.nfg *)) { font-style: normal; }
 .pk-card.page > h6 { font: 500 16px/1.25 var(--display); color: var(--brand); padding: 1px 4px 10px; }
 .pk-card.page > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .pk-card.page > ul > li > span { display: block; margin-top: 7px; padding: 0 2px; font-size: 12.5px; line-height: 1.3; color: var(--ink); }
+.pk .pk-card.page > ol { padding: 0 4px; }
+.pk .pk-card.page > ol li { padding: 6px 0 7px; font-size: 14px; }
+.pk .pk-card.page > ol li + li { border-top: 1px solid rgba(28, 28, 110, 0.09); }
 .pk-card.page > p { padding: 9px 2px 0; font-size: 12.5px; color: var(--ink-mute); }
 
 /* A thing, small: 248 wide, 146 high, and it fades where there is more of it. A stamp is the same, shrunk, with bars for its words. */

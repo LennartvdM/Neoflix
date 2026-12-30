@@ -80,11 +80,11 @@ export default function Card({ target, level, said = '', here }) {
       </div>
     );
   }
-  const { shown, more } = chosen(target.page);
+  const { shown, more, named } = chosen(target.page);
   return (
     <div className="pk-card page">
       {name ? <h6>{name}</h6> : null}
-      <ul>{shown.map((x) => <li key={x.name}><Mini target={x} stamp /><span>{x.name}</span></li>)}</ul>
+      {named ? <ol>{shown.map((x) => <li key={x.name}>{x.name}</li>)}</ol> : <ul>{shown.map((x) => <li key={x.name}><Mini target={x} stamp /><span>{x.name}</span></li>)}</ul>}
       {more > 0 ? <p>and {more} more</p> : null}
     </div>
   );
