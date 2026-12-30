@@ -631,6 +631,16 @@ the target that it is showing"): a tag in running text, the drawing or table its
 dissolving into the room. Seen at 1185 in all five places. In `together` it passes partly behind the screen; there it still reads.
 Not tried: a real phone, a real graphics card.
 
+### 428. The words make room for their card (2026-12-30)
+
+The card of round 426 stood in the way: under four answers with a quote (Leiden at what is recorded, the first look and the room; Vienna at what changed) the
+links lay on it, also in large windows. I had only run the narrow half of the sweep; the footage session ran the other half and saw it.
+**Now** the words end above the card: a block that would reach it goes up by just that much (`place` in Words.jsx: `translate: 0 min(-50%, …)`,
+because only there its own height is known). In a narrow window an answer with a quote leaves out its links; the page has them.
+**Learnt:** what is added to the film's foot asks for the whole sweep, `desk` as well as `beside`.
+
+Merged: the five small portraits beside a quote, new from the owner's own shots, each of who says it while they say it.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
