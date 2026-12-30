@@ -134,7 +134,7 @@ function Units({ q, does }) {
           );
         })}
       </div>
-      <p className="trv-pg__small">In each unit’s own voice, but paraphrased by us from its page and the papers.</p>
+      <p className="trv-pg__small">In each unit’s own voice, but paraphrased by us from its page and the papers.{UNITS.map(({ name }, u) => (answerOf(q, u).open ? ` The words for ${name} are ours.` : ''))}</p>
     </section>
   );
 }

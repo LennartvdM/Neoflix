@@ -520,7 +520,7 @@ function Station({ i, j, s, q, u, lit, dark = lit, depth, onGo, onIn, carried, g
   // The station you are going to is dark from the middle of the hop
   // (`coming`: turning dark while the camera comes down on it).
   const reach = here && dark ? 'here' : here ? 'landing' : d === 1 ? 'next' : d === 2 ? (depth >= 2 ? 'soon' : 'off') : 'far';
-  const classes = ['trv-st', reach, here && dark && !lit && 'coming', !cell && 'none', carried && 'carried', gone, s == null && i === q && !carried && 'mate'].filter(Boolean).join(' ');
+  const classes = ['trv-st', reach, here && dark && !lit && 'coming', (!cell || cell.open) && 'none', carried && 'carried', gone, s == null && i === q && !carried && 'mate'].filter(Boolean).join(' ');
   const ref = useFitText(reach === 'here');
   return (
     <Tag
@@ -1015,7 +1015,7 @@ function Provenance({ q, u, tab, onLeave, onSheet }) {
   );
   return (
     <p className="trv-console__note">
-      {cell ? 'Paraphrased from ' : 'Not yet on '}
+      {cell && !cell.open ? 'Paraphrased from ' : 'Not yet on '}
       {from.map(({ to, says, title }, i) => (
         <React.Fragment key={to}>
           {i ? ' and ' : null}
