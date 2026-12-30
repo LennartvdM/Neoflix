@@ -18,14 +18,14 @@ export const PHONE = {
   desk: ['You see it first.', 'So take your time.', 'What is there to look for?'],
   notes: ['Write down what went well.', 'And what didn’t.', 'Not all of that is for everyone.'],
   peer: ['That’s up to you.', 'You could start with one colleague.', 'If they can’t follow it, others can’t either.'],
-  plan: ['Then it’s worth showing the whole team.', 'They’re never all free at once.'],
+  plan: ['Once they follow it, show the whole team.', 'They’re never all free at once.'],
   together: ['It may take a while.', 'But then you’re watching it together.', 'They can ask about what they see, and you can show them.', 'They see things you’ve stopped noticing.'],
   packet: ['Keep what you learned from it.', 'Then others can use it too.', 'Does it work outside surgery?'],
   wider: ['Yes. Film anything you want to pass on.', 'It could be a talk at the bedside.', 'Or learning to walk again.', 'Or everyday care.', 'That’s a lot for one person.'],
   teach: ['At first.', 'Then you show others how, and it starts again.', 'Easier said than done.'],
   units: ['Four units do it already.', 'Leiden, Vienna, Philadelphia and Melbourne.', 'Each in its own way.', 'Then they’ll know what to watch out for.'],
   fork: ['Ask them. Here are eight questions, start with any you like.'],
-  yours: ['Start small.', 'Pick something routine, agree on it with the others, and use a phone.', 'Then it’s in more heads than yours.', 'And there’s more where that came from.'],
+  yours: ['Start small.', 'Pick something routine, agree on it with the others, and use a phone.', 'Then it’s in more heads than yours.', 'And the very first step?'],
 };
 /** It is a conversation here too (places.js, `IT IS A CONVERSATION`). The second voice, in blue, has the last beat of a place, with the same words as in a window; the next place goes into that. (At the fork the eight questions are what it says.) */
 export const replies = (id, n) => id !== 'fork' && n === PHONE[id].length - 1;

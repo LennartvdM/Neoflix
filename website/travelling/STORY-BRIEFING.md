@@ -187,9 +187,9 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** So, a calendar. It’s full.
 - **Then:** Not this day, and not that one either: there’s always someone who can’t. On this day only one appointment is in the way. The doctor pulls it out. And the session goes in. That’s settled.
 - **If you stay:** The doctor tries to move other people’s appointments, and they object.
-- **Words now (dark / blue):** “Then it’s worth showing the whole team.” / “They’re never all free at once.”
+- **Words now (dark / blue):** “Once they follow it, show the whole team.” / “They’re never all free at once.”
 - **Words last night:** “Nobody is waiting for it.” / “So find a time that suits everyone.”
-- **On a phone, one swipe at a time:** Then it’s worth showing the whole team. → They’re never all free at once.
+- **On a phone, one swipe at a time:** Once they follow it, show the whole team. → They’re never all free at once.
 - **Page under it:** What does it take?
 
 ### 10. Round the table
@@ -211,7 +211,7 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** The recording as a present. It stays, and copies can go anywhere.
 - **Then:** One to another group. One to the community, all over the world. One into the cabinet, with the documentation.
 - **If you stay:** Somebody packs one to take along, and has to sit on the case to shut it.
-- **Words now (dark / blue):** “Pack that up, so others can use it too.” / “Does it work outside surgery?” (with the list: Other groups. The community. Documentation.)
+- **Words now (dark / blue):** “Pack up what you learned, so others can use it too.” / “Does it work outside surgery?” (with the list: Other groups. The community. Documentation.)
 - **Words last night:** “Pack up what you learned.” / “So others can use it too.”
 - **On a phone, one swipe at a time:** Keep what you learned from it. → Then others can use it too. → Does it work outside surgery?
 - **Page under it:** Can two units watch together?
@@ -266,9 +266,9 @@ How it got there: until last night there was one voice in two steps. Then blue a
 - **What you see when the words come:** The phone tips over, slowly. Somebody puts it right.
 - **Then:** It records. On it, a real doctor sets one up. What was in the doctor’s head is now in four. The pale one comes up to us, and holds out a camera.
 - **If you stay:** Nobody takes it, so the pale one tries again later.
-- **Words now (dark / blue):** “Start small. Then it’s in more heads than yours.” / “And there’s more where that came from.” (with the list: Agree on it first. A routine procedure. A phone will do.)
+- **Words now (dark / blue):** “Start small. Then it’s in more heads than yours.” / “And the very first step?” (with the list: Agree on it first. A routine procedure. A phone will do.)
 - **Words last night:** “Now it’s in more heads than yours.” / “What else is still only in there?”
-- **On a phone, one swipe at a time:** Start small. → Pick something routine, agree on it with the others, and use a phone. → Then it’s in more heads than yours. → And there’s more where that came from.
+- **On a phone, one swipe at a time:** Start small. → Pick something routine, agree on it with the others, and use a phone. → Then it’s in more heads than yours. → And the very first step?
 - **Page under it:** How do we start?
 
 ## 8. What comes after the story

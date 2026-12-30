@@ -899,6 +899,17 @@ The owner: "the initial story boards didn't match the site at all. Give the stor
 
 In a wide window the camera of a scrollytell brings whoever it is about near (`figures/frame.js`). On a phone it stood still: three small people low in an empty card. The illustration session worked out what it takes; tried here on four pages, twelve stops, beside what was. **Kept**: people are up to 1.4 times as large, never smaller than drawn (the letters in it are as small as they may be), and the card's foot fades into the page.
 
+### 460. Read as somebody from another hospital (2026-12-30)
+
+A reader who knew nothing got the three plates (458) and was asked to read them as a busy, slightly wary senior physician. They understood it, and named the places where the sentences don't hold. **Mended, a sentence each:**
+9. "If they can't follow it, others can't either." → "Then it's worth showing the whole team" says: show it because it failed. That the colleague gets it in the end is only in the picture. Now "Once they follow it, show the whole team."
+11. "Pack that up": the film, the notes or the lesson? With a globe above it that looks like patients' footage going round the world. Now "Pack up what you learned, so others can use it too."
+16. "And there's more where that came from" is a sales line, to people who have no time for one. Now "And the very first step?", and the button under it answers.
+**Left:** "So nobody else ever sees it" with three people at the table (that is what the pale one is for); eight questions and nine rooms (the ninth is a way to begin).
+**Next, from the same reading:** they would have left at the fourth screen: "still no word on what this is, who is behind it or which specialty". One quiet line on the first screen could say that.
+**For the owner:** "Film anything you want to pass on", over a patient in a bed, sounded careless to them without a word on permission. What we may say there depends on what the units do, and that is a question to Veerle already (`wider/QUESTIONS.md` 7).
+**Learned:** a line that answers the one before it has to answer the words, not what happened in the picture in between.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
