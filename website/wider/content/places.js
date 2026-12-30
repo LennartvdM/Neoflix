@@ -137,7 +137,7 @@ In practice, error is a smaller part of it than you might expect. Mostly it’s 
 People there saw things they did without being aware of it, and some took away a tip that they could use straight away.
 
 If you’ve never been to a session, and there aren’t any where you work yet, [the film](/questions/a-session) shows what one is like.`,
-    open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves.',
+    open: 'Whether everybody who agreed also felt free to refuse, which the researchers in Leiden wonder about themselves. And whether you can have the camera stopped halfway.',
     from: ['Paper 2', 'Paper 4', 'Leiden'],
   },
   'what-is-recorded': {

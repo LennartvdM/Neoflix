@@ -930,7 +930,9 @@ So the sessions changed along the way. They added a closing round, in which the 
         'What if [something goes wrong](/questions/a-mistake#If something goes wrong)?',
         '[Can parents see it?](/questions/the-family-sees-it)',
         'Can I sit in on a session before I decide?',
+        'Can I have the camera stopped halfway, if I’d rather not after all?',
       ],
+      note: 'The last one is ours. We didn’t find anything about it in what the units have written, so it’s worth agreeing on.',
       from: ['Paper 2', 'Paper 4'],
     },
     {
