@@ -810,6 +810,12 @@ The child who leaps in the corridor (445) does so outside the picture: nothing t
 The illustration's rounds 139 to 142 are in (the last repairs a blue face on "What you could keep count of"; on a phone no letter in a drawing is under 12 pixels any more). Not run since the story became a conversation (442), and all good now:
 `travelling-pages` (window, phone, paper), and the sweeps `desk` (96 places) and `beside` (80).
 
+### 448. What fifteen and nine count (2026-12-30)
+
+The illustration's round 144 put the first attempt with and without a video laryngoscope under "Something they hadn't known". Beside it the text says twenty newborns, and 15 and 9 are 24. The paper itself (Hill 2025, open access, PMC12069077): it is the first
+attempt with *that kind* of laryngoscope, so at least four babies are in both rows. The figure says so now. **Learned:** a number can be right and its label not; add up what stands beside each other on a page. The sweeps `phone` (96 places) and `tale`
+are all good too, with which everything has run again since the story became a conversation, but the layout check with long and short texts.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
