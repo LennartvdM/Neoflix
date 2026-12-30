@@ -797,6 +797,18 @@ So the sessions changed along the way. They added a closing round, in which the 
   ],
   'two-units': [
     {
+      // The researcher's own strip (figure 1 of the paper, CC BY), acted out: wider/film/comic.js.
+      kind: 'steps', name: 'In four pictures',
+      steps: [
+        { draw: 'comic/same', title: 'Record the same procedure', text: 'Each in its own hospital, where the recording stays as well.' },
+        { draw: 'comic/list', title: 'Make one list of your two guidelines', text: 'With the details of the case on it, and room for what people want to add.' },
+        { draw: 'comic/day', title: 'Find a day that suits both', text: 'And invite people from both units, to watch together online.' },
+        { draw: 'comic/chairs', title: 'Lead it with two', text: 'One from each unit, who guide the discussion between them.' },
+      ],
+      note: 'After the drawing of these steps in the paper by Leiden and Vienna (figure 1), acted out by the people of this site. As in that drawing, Leiden is blue and Vienna is green.',
+      from: ['Paper 6'],
+    },
+    {
       kind: 'steps', name: 'How they went about it',
       steps: [
         { title: 'Choose a procedure', text: 'One that both units do often, such as an intubation. Each session was about one procedure.' },
