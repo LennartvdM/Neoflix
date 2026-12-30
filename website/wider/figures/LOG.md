@@ -55,6 +55,12 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 149 · What is read aloud (2026-12-30)
+
+- Some fifty drawings changed in a day, and the sentences for whoever can't see them were written before that. All 49 laid beside their picture. Three weren't true any more: hands that were "folded", a "very thick manual" that is a box for
+  questions now, and *Who does it belong to?*, which was more certain than the picture.
+- They stand under the small drawings on the sheet from now on, so that they can't part again without somebody seeing it.
+
 ### 148 · The small ones, by somebody else (2026-12-30)
 
 The third and last batch: every drawing that stands still, on its page with its text. Eleven of the 21 pages were fine. Mended:
