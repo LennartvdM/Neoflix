@@ -6,6 +6,9 @@ hops between them. Ported 2026-11 from the owner's single-file prototype
 (`neoflix-travelling.html`, the demonstrator hand-off); the interface
 logic is the owner's and is the part to keep.
 
+**Somebody new who is to think along about the story** reads `STORY-BRIEFING.md` first (2026-12-30): who it has to reach, what each place is there to
+do, what was tried and why it went, what is fixed and what is open.
+
 **Stations and a camera that hops** (the owner, 2026-12: "the camera,
 the viewport, hops between the stations: zoom out, and zoom in"). This
 replaced the first version's rule that there is no camera and the

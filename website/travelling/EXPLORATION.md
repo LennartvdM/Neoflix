@@ -816,6 +816,13 @@ The illustration's round 144 put the first attempt with and without a video lary
 attempt with *that kind* of laryngoscope, so at least four babies are in both rows. The figure says so now. **Learned:** a number can be right and its label not; add up what stands beside each other on a page. The sweeps `phone` (96 places) and `tale`
 are all good too, with which everything has run again since the story became a conversation, but the layout check with long and short texts.
 
+### 449. What somebody has to know to think along about the story (2026-12-30)
+
+The owner showed the script to another session. Its advice had the right intuition (build it round one concrete case) and lacked nearly all the context; the owner's answer: the site does that already, with the bend. So `STORY-BRIEFING.md`: who has to be
+persuaded and in which order, what each place is there to do, the bend in the catheter as the looping line, what the research says and doesn't, what a place can hold, what was tried and why it went, what is fixed and what is open.
+**Learned:** the storyboard and the words show what there is, not why, and without the why the first thing anybody proposes is a fault that a camera finds. And one real point came out of writing it: the words nowhere name the bend; only the pictures and the
+colleague's line beside place 10 do.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
