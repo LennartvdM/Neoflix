@@ -55,6 +55,13 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 144 · The first time (2026-12-30)
+
+- *Something they hadn’t known* (other-uses) tells of two surprises, and the picture had one, the 65 seconds. Under the watches is now the other: the first attempt worked in 10 of 15 with a plain laryngoscope and in 2 of 9 with a video one
+  (Hill 2025, table 1: 67 and 22 percent). In dots, because the text says that the numbers are small, and so they are.
+- "Without video" was the first label. On a site about recording that says something else.
+- *Settings* (what-is-recorded): the 30 and the 60 no longer touch their first dot.
+
 ### 143 · The second drawing, on a phone (2026-12-30)
 
 - *If your patient can speak for themselves* (elsewhere) has two drawings beside its two halves, and a phone got only the first: five screens of text with nothing after it. The frame round them steps aside there (`display: contents`), so the

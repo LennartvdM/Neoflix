@@ -3,6 +3,7 @@
  * in the text, and have no caption. One scene is 220 wide and stands on its floor at y = 200.
  */
 import React from 'react';
+import { Dots } from './counts';
 import { edge, real } from './filmed.js';
 import { Child, Recorded } from './child';
 import { Head, Person, TONES } from './people';
@@ -32,7 +33,6 @@ const Behind = () => (
 
 /** And under it who the 22 were (Weimar 2025, table 1 and the paragraph above it): to how many sessions they had been, 11, 3, 3, 1 and 4, and who had gone through a recording of their own, four of the eleven doctors and none of the nurses.
  *  Which of them were doctors isn't said for the first, so there the dots have nobody's colour. */
-const Dots = ({ many, of = many, as }) => <svg aria-hidden="true" viewBox="0 0 165 15" className={as}>{Array.from({ length: of }, (_, n) => <circle key={n} cx={7.5 + n * 15} cy="7.5" r="5" className={n < many ? 'full' : 'open'} />)}</svg>;
 const TIMES = [['1', 11], ['2', 3], ['3', 3], ['4', 1], ['5+', 4]];
 const Asked = () => (
   <>
