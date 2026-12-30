@@ -65,7 +65,7 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
   ['who do I contact', 'like-ours'], ['small hospital', 'like-ours'], ['how do I convince my manager', 'proposal', 'to-decide'], ['Monash', 'other-uses', 'the-room', 'a-session', 'like-ours'],
   // What led nowhere, or to the wrong page, on 2026-12-29.
   ['is it GDPR proof', 'the-familys-say'], ['who owns the recording', 'kept-for'], ['do parents have to sign', 'the-familys-say'], ['does it save lives', 'does-it-work'], ['what if the baby dies', 'a-mistake'], ['how long is a session', 'a-session'], ['my boss says no', 'proposal', 'to-decide'],
-  ['shame', 'being-recorded'], ['can I be punished', 'a-mistake', 'being-recorded'], ['hierarchy', 'the-room']]) {
+  ['shame', 'being-recorded'], ['can I be punished', 'a-mistake', 'being-recorded'], ['hierarchy', 'the-room'], ['Hawthorne', 'does-it-work'], ['can I withdraw consent', 'being-recorded', 'the-staffs-say'], ['lawsuit', 'a-mistake'], ['insurance', 'a-mistake'], ['what if I disagree', 'the-room'], ['anaesthesia', 'elsewhere'], ['failure', 'to-keep-going'], ['battery', 'what-is-recorded'], ['CPR', 'we-debrief', 'what-is-recorded', 'like-ours', 'elsewhere', 'does-it-work']]) {
   const got = find(asked).slice(0, 2).map((x) => x.sheet || x.page);
   if (!where.some((w) => got.includes(w))) wrong.push(`looking up “${asked}” leads to ${got.join(' and ') || 'nothing'}`);
 }
