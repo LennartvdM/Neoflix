@@ -16,7 +16,7 @@ export const ALT = {
   alone: 'Somebody at a small table with two cups of coffee. The other chair is still empty.',
   deleted: 'Somebody looks with a magnifying glass at a screen on which there is no recording any more.',
   beforehand: 'Two people watch a recording together, seen from behind. One has a hand on the other’s shoulder.',
-  known: 'On a screen somebody’s face is hidden behind squares, but not the hair, dark and in a bun. Of the two who are watching, one has the same hair.',
+  known: 'On a screen a nurse’s face is hidden behind squares, but not the green cap. A mother and a father are watching.',
   tally: 'Somebody keeps count on a board, in strokes of five.',
   few: 'Four chairs in a row. Only the two in the middle are taken, by a nurse and a doctor.',
   blur: 'A nurse holds a sheet of squares in front of a doctor’s face.',
@@ -44,5 +44,5 @@ export const ALT = {
   unseen: 'Somebody points at a recording with the monitor in it. On the other recording there is only the baby, with a question mark above it.',
   which: 'Somebody points at one recording out of five.',
   newcomer: 'A nurse in front of a new device that still has a ribbon round it. Beside it lies a very thick manual.',
-  small: 'Somebody holds up a stopwatch at half an hour while a colleague is still talking.',
+  small: 'A clock on the wall shows half an hour. Under it somebody listens to a colleague who is talking.',
 };

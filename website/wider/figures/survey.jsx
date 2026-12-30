@@ -38,7 +38,7 @@ export function HoldsBack({ part }) {
       <dl>
         {part.rows.map(([what, cell]) => {
           const [n, all] = cell.match(/\d+/g).map(Number);
-          return <div key={what}><dt>{what.replace(/^Support from/, 'Too little support from')}</dt><dd><span aria-hidden="true">{Array.from({ length: all }, (_, k) => <i key={k} className={k < n ? 'yes' : undefined} style={{ '--n': k }} />)}</span><b>{cell}</b></dd></div>;
+          return <div key={what}><dt>{what}</dt><dd><span aria-hidden="true">{Array.from({ length: all }, (_, k) => <i key={k} className={k < n ? 'yes' : undefined} style={{ '--n': k }} />)}</span><b>{cell}</b></dd></div>;
         })}
       </dl>
     </div>

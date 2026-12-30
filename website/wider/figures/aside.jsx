@@ -25,9 +25,8 @@ export const Sheet = ({ x, y, w = 34, h = 44, turn = 0, lines = 4 }) => (
 const Behind = () => (
   <Scene>
     <Shade x={128} w={42} />
-    <g className="nfg-a-peek"><Person x={88} y={FLOOR} k={1.3} as="nurse" look={-0.7} hands={[]} /></g>
-    <Person x={132} y={FLOOR} k={1.62} as="doctor" look={0.6} />
-    <Hand x={104} y={166} as="nurse" />
+    <Shade x={62} w={26} /><g className="nfg-a-peek"><Person x={70} y={FLOOR} k={1.12} as="nurse" look={0.5} hands={[[-22.4, -18.7]]} /></g>
+    <Person x={140} y={FLOOR} k={1.62} as="doctor" look={0.6} />
   </Scene>
 );
 
@@ -51,11 +50,11 @@ const Chair = () => (
   <Scene>
     <Shade x={44} /><Shade x={178} /><Shade x={112} w={26} />
     <Person x={42} y={FLOOR} k={1.25} as="doctor" look={0.9} hands={[[-22.4, -18.7]]} />
-    <Person x={180} y={FLOOR} k={1.25} as="nurse" look={-0.9} hands={[[22.4, -18.7]]} />
+    <Person x={180} y={FLOOR} k={1.25} as="nurse" look={-0.9} />
     <g className="nfg-a-pass">
       <path d="M96 198 V162 H128 V198 M96 162 V120 Q96 114 102 114 H104 Q108 114 108 120 V162" fill="none" stroke={LINE} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><rect x="92" y="156" width="40" height="9" rx="4.5" fill="var(--c-pen-soft)" stroke={LINE} strokeWidth="1.6" />
     </g>
-    <Hand x={90} y={140} as="doctor" /><Hand x={136} y={158} as="nurse" />
+    <Hand x={90} y={140} as="doctor" /><path d="M72 84 Q112 58 150 82 M150 82 l-12 -1 M150 82 l-4 -11" fill="none" stroke="var(--c-doctor)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
   </Scene>
 );
 
@@ -127,8 +126,8 @@ const Known = () => (
   <Scene>
     <rect x="34" y="14" width="152" height="104" rx="10" fill="var(--c-wash-light)" /><g className="nfg-film"><rect x="34" y="14" width="152" height="104" rx="10" fill={real('wall')} stroke={LINE} strokeWidth="1.8" />
     <svg x="35" y="15" width="150" height="102" viewBox="35 15 150 102">
-      <path d="M76 122 q2 -34 34 -34 q32 0 34 34 z" fill={real('family')} stroke={edge('dark')} strokeWidth="1.8" />
-      <Head x={110} y={64} k={1.35} as="partner" look={-0.35} film />
+      <path d="M76 122 q2 -34 34 -34 q32 0 34 34 z" fill={real('nurse')} stroke={edge('nurse')} strokeWidth="1.8" />
+      <Head x={110} y={64} k={1.35} as="nurse" look={-0.35} film />
       <g>{Array.from({ length: 16 }, (_, n) => <rect key={n} x={78 + (n % 4) * 12} y={49 + Math.floor(n / 4) * 11} width="12.4" height="11.4" fill={SQUARES[(n * 7 + Math.floor(n / 4)) % 5]} />)}</g>
     </svg></g>
     <Shade x={74} w={30} /><Shade x={150} w={30} />

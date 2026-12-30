@@ -36,8 +36,8 @@ export const Small = () => (
     <Shade x={60} /><Shade x={160} />
     <path d="M124 38 H196 Q206 38 206 48 V70 Q206 80 196 80 H172 L160 93 L162 80 H124 Q114 80 114 70 V48 Q114 38 124 38 Z" fill="#fff" stroke={TONES.doctor.line} strokeWidth="1.8" strokeLinejoin="round" /><Stroke d="M126 51 H194 M126 60 H188 M126 69 H192" w={3} c="var(--c-doctor-pale)" />
     <Person x={160} y={FLOOR} k={1.32} as="doctor" look={-0.5} hands={[[-26, -30], [26, -30]]} />
-    <Person x={56} y={FLOOR} k={1.36} as="guide" look={0.85} hands={[[-22.4, -18.7]]} />
-    <Stroke d="M97 62 V68 M92 60 H102" w={3.4} /><circle cx="97" cy="87" r="19" fill="#fff" stroke={LINE} strokeWidth="2" /><path d="M97 87 V72 A15 15 0 0 1 97 102 Z" fill="var(--c-nurse-cap)" /><Stroke d="M97 87 V102" w={2.6} c="var(--c-nurse)" /><Hand x={96} y={112} as="guide" />
+    <Person x={56} y={FLOOR} k={1.36} as="guide" look={0.85} />
+    <g transform="translate(56 58)"><circle r="21" fill="#fff" stroke={LINE} strokeWidth="2" /><path d="M0 0 V-16.5 A16.5 16.5 0 0 1 0 16.5 Z" fill="var(--c-nurse-cap)" /><Stroke d="M0 -14 V14" w={2.6} c="var(--c-nurse)" /></g>
   </Scene>
 );
 /** What seems to matter: again, and at the same time. */
