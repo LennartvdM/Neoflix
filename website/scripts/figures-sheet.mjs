@@ -20,7 +20,7 @@ await Promise.all([0, 1, 2, 3].map(async () => {
     const slug = todo.shift();
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     await page.goto(`${base}/questions/${slug}/`, { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction((n) => { const all = [...document.querySelectorAll('.nfg:not(.nfg-glance, .nfg-mark)')]; return all.length === n && all.every((x) => x.childElementCount); }, Object.keys(WHERE[slug]).length, { timeout: 20000 });
+    await page.waitForFunction((n) => { const all = [...document.querySelectorAll('.nfg:not(.nfg-glance, .nfg-mark)')]; return all.length === n && all.every((x) => x.childElementCount) && [...document.querySelectorAll('.nfg-glance')].every((x) => x.childElementCount); }, Object.keys(WHERE[slug]).length, { timeout: 20000 });
     // A scrollytell (Walk.jsx) is one picture that changes as one reads: in a low window every stop has its own, over its words.
     if (await page.locator('.nfg-walk').count()) {
       await page.setViewportSize({ width: 1440, height: 300 });
