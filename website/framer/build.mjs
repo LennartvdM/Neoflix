@@ -31,6 +31,7 @@ import { anchorOf } from './engine/anchors.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { PLACES } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { GROUPS, LOOK } from '../travelling/look.js';
 import { WORD } from '../wider/content/own-sheets.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -147,6 +148,23 @@ for (const name of files) {
   });
   put(called[name], NOTE + text);
 }
+// The look (travelling/look.js) as controls for Framer: a group each, on every component of ours, so that they can all hang on the same colour styles.
+const BOARD = readFileSync(resolve(site, 'travelling/Board.jsx'), 'utf8');
+const specimens = [...BOARD.slice(BOARD.indexOf('export const SPECIMENS')).matchAll(/\{ is: '([\w-]+)', title: '((?:[^'\\]|\\.)+)', says: '((?:[^'\\]|\\.)+)'/g)].map((m) => m.slice(1));
+if (specimens.length < 12) throw new Error(`the pattern sheet has only ${specimens.length} things that this can read`);
+put('engine/look.tsx', `${NOTE}const GROUPS = ${JSON.stringify(GROUPS)};
+const LOOK = ${JSON.stringify(LOOK.map(({ along, ...it }) => it), null, 1)};
+export const SPECIMENS = ${JSON.stringify(specimens)};
+const key = (name) => name.replace(/-(\\w)/g, (_, c) => c.toUpperCase());
+const group = (name) => "look" + name;
+/** A control for each, in the groups of the list. */
+export const lookControls = (T) => Object.fromEntries(Object.keys(GROUPS).map((name) => [group(name), { type: T.Object, title: name, description: GROUPS[name], controls: Object.fromEntries(LOOK.filter((it) => it.group === name).map((it) => [key(it.name),
+  it.type === "color" ? { type: T.Color, title: it.title, defaultValue: it.value, description: it.says }
+  : it.type === "number" ? { type: T.Number, title: it.title, defaultValue: it.value, min: it.min, max: it.max, step: it.step, unit: it.unit, description: it.says }
+  : { type: T.Enum, title: it.title, defaultValue: it.value, options: Object.values(it.options), optionTitles: Object.keys(it.options), description: it.says }])) }]));
+/** And back: { name: value }, as look.js wants it. */
+export const lookFrom = (props) => Object.fromEntries(LOOK.map((it) => [it.name, props[group(it.group)]?.[key(it.name)]]).filter(([, value]) => value != null));
+`);
 // What there is to use, by what it is called on the contents: the address of that very part (code/NeoflixUse.tsx).
 const sheetPage = (id) => Object.keys(PLACES).find((slug) => PLACES[slug].sheets?.includes(id));
 put('engine/tools.tsx', `${NOTE}export default ${JSON.stringify(Object.fromEntries(TOOLS.flatMap(({ of }) => of).map(({ page, part, sheet, as }) => {

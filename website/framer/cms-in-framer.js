@@ -1,10 +1,9 @@
 // @step Bringing the CMS up to date with the site
-// Run inside the project (the connector's exec), right after in-framer.js: a drawing is found by the position of its part, so the two go together. __URL__: where content.json was uploaded;
-// __IMAGES__: { <path of a still>: its address on Framer's servers } (on-framer.json). An item is known by its slug: it is changed in
+// Run inside the project (the connector's exec), right after in-framer.js: a drawing is found by the position of its part, so the two go together. __URL__: where content.json was uploaded.
+// An item is known by its slug: it is changed in
 // place, a new one is added, one that nobody has any more is taken away. What hasn't changed is left alone (also what somebody put right by hand in a field that is the same at the source).
 const { tree } = api;
-const { pages, parts } = await (await fetch('__URL__')).json();
-const images = __IMAGES__;
+const { pages, parts, images } = await (await fetch('__URL__')).json();
 for (const path of Object.keys(images)) images[path] = await tree.assetReference(images[path]);
 const dry = false; // true: only say what it would do
 const [P, R] = ['Pages', 'Parts'].map((name) => { const c = tree.getNodesOfTypes('CollectionNode').find((n) => n.name === name); return { c, v: Object.fromEntries(c.variables.map((x) => [x.name, x])) }; });

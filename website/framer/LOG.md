@@ -144,3 +144,15 @@ The owner: "The framer site lacks a ton of things that the current build has." R
 
 The owner, to the story's session (passed on by it): "Framer probably wants to see one of those design pattern sheets that break down all the elements and allow them to be tweaked through it all like a control board … it demonstrates clear ontology, so let's give them that." The story's session makes the list of everything the look is made of, and the specimens; here come the styles by the same names, the controls by the same groups, and the page on the canvas.
 **Tried on the canvas, and taken away:** a colour style given to a control reaches the component as `var(--token-…)` and works on as a CSS variable; controls in groups (`ControlType.Object`) work; two components side by side don't touch each other if the variables stand on their own root; a component does run its effects on the canvas. The controls of a new file are there only in a later program.
+
+## 13 · What it is made of (2026-12-30)
+
+**In the project: Design pages → "What it is made of".** The six groups of `travelling/look.js` in Framer's own frames, texts and swatches, and under them twelve living things out of the site (`NeoflixSpecimen`, one component with "Shows" and a control for everything, in the same groups). Made by `sheet-in-framer.js`, that can be run again:
+a colour style that is there keeps its value, the page is made anew.
+**The colours are the project's own colour styles**, by the names of the list (five were renamed, nine are new), and everything of ours hangs on them: the story on the home page, the scenes and drawings on Framer's pages, the twelve on the sheet. Tried: "Doctor" to magenta, the sheet went along at once; put back. What comes out as it is on the site
+counts as nothing set (`engine/look.js`), so that the film keeps its opening video.
+**Not one place for all:** type, space, corners and movement are controls on each thing by itself; only the colours are shared.
+The assets are in folders: People, Colours, Text styles, Links tables quotes, Components, The engine.
+**A sample needs some seconds** to load on the canvas; a picture of the sheet taken at once has empty places. A top frame on a design page doesn't grow by itself: its height is a number (6480).
+
+**The site as of 6b53362 is in the project, not published**: the owner's yes first. New in it: a 22nd page ("about-neoflix"), four clips, the comic. Programs now go up as a file and are run from there (`send.mjs` with two addresses → `programs.json`): much shorter. The CMS made eleven items by itself.

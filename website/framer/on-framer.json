@@ -160,12 +160,12 @@
   "url": "https://framerusercontent.com/images/15dZGhF86Bv2ZMcKlxgd5CvwS8.webp"
  },
  "travelling/places/wider-pale.webp": {
-  "sha": "81890e4903",
-  "url": "https://framerusercontent.com/images/Xu7Ng3YwuTYhdU2qaEUEHYl4KI.webp"
+  "sha": "e71addd518",
+  "url": "https://framerusercontent.com/images/jDXIKl3dfgCSaBjG5ufqcv2pfGg.webp"
  },
  "travelling/places/wider.webp": {
-  "sha": "40ac2c581e",
-  "url": "https://framerusercontent.com/images/Ba4leMrXDPLpo9bnGGvrT05sFo.webp"
+  "sha": "11628ba4ec",
+  "url": "https://framerusercontent.com/images/hmfI4J6FBHotrR6qac96HoABOHU.webp"
  },
  "travelling/places/yours.webp": {
   "sha": "5d3b7aa528",
@@ -240,8 +240,8 @@
   "url": "https://framerusercontent.com/images/TUMthgx7OBm1hjJObvaVXT20k4.webp"
  },
  "videos/broll/glasses.webp": {
-  "sha": "3652ac51b7",
-  "url": "https://framerusercontent.com/images/zyLkmhlCUnQoku6yXfynENCpE.webp"
+  "sha": "761c02e675",
+  "url": "https://framerusercontent.com/images/m3EXRXeBzatC6GTmIqYiDNBvhE.webp"
  },
  "wider/changed/words-start.webp": {
   "sha": "e9987918a1",
@@ -259,30 +259,6 @@
   "sha": "248f787a6c",
   "url": "https://framerusercontent.com/images/qMnnApoFVThaOvnTLPNh3mXE4s.webp"
  },
- "videos/session/p109.webp": {
-  "sha": "82f6326fda",
-  "url": "https://framerusercontent.com/images/8CdPAgMA2WcZjhsqGGUWNo7g.webp"
- },
- "videos/session/p003.webp": {
-  "sha": "12bb8672d7",
-  "url": "https://framerusercontent.com/images/3uxMsBFFksEPDXL1tvNFGeqpXJA.webp"
- },
- "videos/broll/shows.webp": {
-  "sha": "adeaf34d6d",
-  "url": "https://framerusercontent.com/images/ROCVXr0zC7utUhiJoc43umkMtU.webp"
- },
- "videos/session/p023.webp": {
-  "sha": "29b85cf083",
-  "url": "https://framerusercontent.com/images/Zc4f7YwFeIdYLcegGXJHLyCNEA.webp"
- },
- "videos/session/p131.webp": {
-  "sha": "8eac959bff",
-  "url": "https://framerusercontent.com/images/OLefIbsaVVmDEypTrfhnr4fR3U.webp"
- },
- "videos/session/p047.webp": {
-  "sha": "0903981444",
-  "url": "https://framerusercontent.com/images/LZeaT97JkX1zvN53cW2EsNPfAA.webp"
- },
  "travelling/clips/glasses-on.mp4": {
   "sha": "4fe816f0ec",
   "url": "https://framerusercontent.com/assets/8geESRn2FQSWtDNbtLHj9l72NNo.mp4"
@@ -296,15 +272,95 @@
   "url": "https://framerusercontent.com/assets/1hbaCobJV6gdKEP6cgwbRCOt54.mp4"
  },
  "videos/broll/glasses.mp4": {
-  "sha": "47c2f7ac57",
-  "url": "https://framerusercontent.com/assets/rfbW5iTNfKENlRtSDSoeOuvkegM.mp4"
+  "sha": "39c170e2f5",
+  "url": "https://framerusercontent.com/assets/KfKQDpJh3mW4jXHlYQS2Ju2p16Q.mp4"
  },
  "videos/broll/setup.mp4": {
   "sha": "bb271c2b43",
   "url": "https://framerusercontent.com/assets/eg7oWvlhzuvKfcshGktop3rQA.mp4"
  },
- "videos/broll/shows.mp4": {
-  "sha": "d314a65f26",
-  "url": "https://framerusercontent.com/assets/eW18oxXLvllXVOXiy219H4rsN1Y.mp4"
+ "wider/comic/day-start.webp": {
+  "sha": "2496ed3a21",
+  "url": "https://framerusercontent.com/images/m0dnA4MeMZTwgBXAYEeEaEhdVFM.webp"
+ },
+ "wider/comic/chairs.webp": {
+  "sha": "7e96f4f0b4",
+  "url": "https://framerusercontent.com/images/DbIx84eAdRrH1ClTG4bsREiH3oA.webp"
+ },
+ "wider/comic/chairs-start.webp": {
+  "sha": "003fa09127",
+  "url": "https://framerusercontent.com/images/anFHEUInnINYvAmc8U2Ayr01JJk.webp"
+ },
+ "wider/comic/day.webp": {
+  "sha": "85eaccdba0",
+  "url": "https://framerusercontent.com/images/jDJ69jto2ZBNw3ut6BbOrdNOuI.webp"
+ },
+ "wider/comic/list-start.webp": {
+  "sha": "54e2a57cd3",
+  "url": "https://framerusercontent.com/images/ywGFrDUeEeuDNO4XtJfZJ4wdw.webp"
+ },
+ "wider/comic/list.webp": {
+  "sha": "9f9af56f29",
+  "url": "https://framerusercontent.com/images/misEhxOxa7ruSLy7JkGSEOOHgDk.webp"
+ },
+ "wider/comic/same-start.webp": {
+  "sha": "d2cf08e5e6",
+  "url": "https://framerusercontent.com/images/uUqcTtj2rr5s5fzhksVTzsE9lI.webp"
+ },
+ "videos/broll/plans.webp": {
+  "sha": "f9bfe4c73c",
+  "url": "https://framerusercontent.com/images/b0FSjkV9gvzkXBAVYaJM0BtvfsI.webp"
+ },
+ "wider/comic/same.webp": {
+  "sha": "77916a713c",
+  "url": "https://framerusercontent.com/images/appK9FatyOHVoLYar8vrLLAw.webp"
+ },
+ "videos/broll/notes.webp": {
+  "sha": "4423d2ae9e",
+  "url": "https://framerusercontent.com/images/IudL0021jdxOYcogiHNSiw9zOfc.webp"
+ },
+ "videos/broll/points.webp": {
+  "sha": "5a4b95439c",
+  "url": "https://framerusercontent.com/images/IWZ89JI9vSzzuT4BCg0C1D1Ls8.webp"
+ },
+ "videos/broll/watch.webp": {
+  "sha": "37fe35068a",
+  "url": "https://framerusercontent.com/images/HrrozoZSYO0naOD51gJlalUM.webp"
+ },
+ "videos/session/bend.webp": {
+  "sha": "76ff8abebb",
+  "url": "https://framerusercontent.com/images/Ildgb1U1mUn8u5PcJlvw8apl3XI.webp"
+ },
+ "videos/session/first.webp": {
+  "sha": "862943c143",
+  "url": "https://framerusercontent.com/images/qO72ocwmjwyMsHC6RBPY0vmyaI.webp"
+ },
+ "videos/session/working.webp": {
+  "sha": "1a7816cf64",
+  "url": "https://framerusercontent.com/images/uuwFDKcKWxEbzZlV8iViTnhIXZU.webp"
+ },
+ "videos/session/rules.webp": {
+  "sha": "f9eaf218ec",
+  "url": "https://framerusercontent.com/images/n9lrD0SUIdPex8GJ8jXGuZk8I.webp"
+ },
+ "videos/session/takeaway.webp": {
+  "sha": "b712ff64d7",
+  "url": "https://framerusercontent.com/images/dsBMmhvAX9SSYqAirPPlo7KV7nU.webp"
+ },
+ "videos/broll/notes.mp4": {
+  "sha": "3cfc8e5364",
+  "url": "https://framerusercontent.com/assets/kVTUSWVExd2btHkvKCwv2pbaKYE.mp4"
+ },
+ "videos/broll/plans.mp4": {
+  "sha": "1085fe8c34",
+  "url": "https://framerusercontent.com/assets/mcs3codGxNgscfGzhME9nK7DMs.mp4"
+ },
+ "videos/broll/points.mp4": {
+  "sha": "a3216d2056",
+  "url": "https://framerusercontent.com/assets/Pf6wd5nypcIV9E3NfiKayucuVc.mp4"
+ },
+ "videos/broll/watch.mp4": {
+  "sha": "6620e045c4",
+  "url": "https://framerusercontent.com/assets/cJrGddmf66js491IQ8XHfUgcncE.mp4"
  }
 }

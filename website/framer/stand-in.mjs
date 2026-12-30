@@ -30,10 +30,11 @@ const plugins = [{
     b.onLoad({ filter: /NeoflixMedia\.tsx$/ }, ({ path }) => ({ contents: `export default ${JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(readFileSync(resolve(from, 'media.json'), 'utf8'))).map(([file, { name }]) => [file, `/media/${name}`])))}`, loader: 'tsx' }));
   },
 }];
-const PAGE = `import * as React from 'react'; import Story from './code/NeoflixStory.tsx'; import Scene from './code/NeoflixScene.tsx'; import Figure from './code/NeoflixFigure.tsx'; import Lookup from './code/NeoflixLookup.tsx';
+const PAGE = `import * as React from 'react'; import Story from './code/NeoflixStory.tsx'; import Scene from './code/NeoflixScene.tsx'; import Figure from './code/NeoflixFigure.tsx'; import Lookup from './code/NeoflixLookup.tsx'; import Specimen from './code/NeoflixSpecimen.tsx'; import { SPECIMENS } from './code/engine/look.tsx';
   const Html = ({ as: As = 'div', html, ...rest }) => <As {...rest} dangerouslySetInnerHTML={{ __html: html }} />;
   const Chrome = ({ tag, children }) => <div className="page"><div className="text">{children}</div><aside>{tag}</aside></div>;
-  export function Page({ page, parts, pages }) {
+  export function Page({ page, parts, pages, look }) {
+    if (look) return <main style={{ '--token-test': '#b04a9a' }}>{SPECIMENS.map(([is, title]) => <section key={is} style={{ maxWidth: 'none', margin: 30, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 }}><Specimen shows={is} /><Specimen shows={is} lookPeople={{ doctor: 'var(--token-test)' }} lookCorners={{ corners: 0 }} /></section>)}</main>;
     if (pages) return <main><div className="contents"><nav><a href="/">Neoflix</a></nav><h1>Questions about recording and review</h1><div style={{ maxWidth: 680 }}><Lookup /></div>
       {['The story', 'Eight questions', 'Your unit'].map((chapter) => <section key={chapter}><h2>{chapter}</h2><div className="grid">{pages.filter((p) => p.chapter === chapter).map((p) => <a key={p.slug} href={'/questions/' + p.slug}><img src={p.picture} alt="" loading="lazy" /><i>{p.tag}</i><b>{p.title}</b></a>)}</div></section>)}
     </div></main>;
@@ -68,6 +69,7 @@ const put = (path, props) => {
   writeFileSync(resolve(out, path), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${props.page?.title || 'Neoflix'}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>${CSS}</style></head><body><div id="main">${render(props)}</div><script type="application/json" id="data">${JSON.stringify(props).replace(/</g, '\\u003c')}</script><script type="module" src="/code/page.js"></script></body></html>`);
 };
 put('index.html', { page: null, parts: [] });
+put('look/index.html', { look: true });
 const media = JSON.parse(readFileSync(resolve(from, 'media.json'), 'utf8'));
 put('questions/index.html', { pages: pages.map(({ slug, title: name, tag, chapter, still }) => ({ slug, title: name, tag, chapter, picture: `/media/${media[still].name}` })) });
 for (const page of pages) put(`questions/${page.slug}/index.html`, { page, parts: parts.filter((part) => part.page === page.slug) });

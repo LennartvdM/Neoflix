@@ -25,6 +25,8 @@ const OURS = `
 .trv.nfx-scene { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; overflow: hidden; background: none; display: block; }
 .trv.nfx-figure { position: static; inset: auto; z-index: auto; overflow: visible; animation: none; min-height: 0; height: auto; width: 100%; padding: 0; background: none; display: block; place-items: normal; place-content: normal; font: 17px/1.6 var(--text); container: part leaf / inline-size; }
 .trv-words__film { display: none !important; }
+.nfx-specimen { position: relative; }
+.nfx-specimen .lk-film { background: none; }
 @media print { *:has(.trv-pg__leaf):not(.trv):not(.trv *) { display: block !important; position: static !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; transform: none !important; contain: none !important; } }
 `
 
@@ -35,17 +37,19 @@ class Falls extends React.Component<{ children: React.ReactNode }, { wrong: bool
     render() { return this.state.wrong ? null : this.props.children }
 }
 
-export function NeoflixFrame({ what, still, flows = false, style, given = {}, before = null, label = "" }: any) {
+export function NeoflixFrame({ what, still, flows = false, now = false, style, given = {}, before = null, label = "" }: any) {
     const box = React.useRef<HTMLDivElement>(null)
     const [It, setIt] = React.useState<any>(null)
     React.useEffect(() => {
         if (still || !box.current) return
         let live = true
+        const goes = () => comes(what).then((found) => live && setIt(() => found), (wrong) => console.error("Neoflix:", wrong))
+        if (now) { goes(); return () => { live = false } } // (on the canvas there is no window to come into)
         // Not before it is nearly in the window: a page has several of these.
         const looks = new IntersectionObserver(([entry]) => {
             if (!entry.isIntersecting) return
             looks.disconnect()
-            comes(what).then((found) => live && setIt(() => found), (wrong) => console.error("Neoflix:", wrong))
+            goes()
         }, { rootMargin: "300px" })
         looks.observe(box.current)
         return () => { live = false; looks.disconnect() }

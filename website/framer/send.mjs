@@ -13,9 +13,24 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => (
 walk(resolve(out, 'code'));
 const media = JSON.parse(readFileSync(resolve(out, 'media.json'), 'utf8'));
 const there = JSON.parse(readFileSync(resolve(out, '../on-framer.json'), 'utf8'));
+const content = JSON.parse(readFileSync(resolve(out, 'content.json'), 'utf8'));
 const images = Object.fromEntries(Object.entries(media).filter(([path, { sha }]) => path.endsWith('.webp') && there[path]?.sha !== sha).map(([path, { name }]) => [path, `data:image/webp;base64,${readFileSync(resolve(out, 'media', name)).toString('base64')}`]));
-for (const [name, it] of Object.entries({ code, images, content: JSON.parse(readFileSync(resolve(out, 'content.json'), 'utf8')) })) {
+for (const [name, it] of Object.entries({ code, images, content: { ...content, images: Object.fromEntries(content.pages.map(({ still }) => [still, there[still]?.url])) } })) {
   writeFileSync(resolve(out, `send/${name}.json`), JSON.stringify(it));
   console.log(`${name}.json ${Math.round(statSync(resolve(out, `send/${name}.json`)).size / 1024)} kB`);
 }
 console.log('by themselves:', Object.entries(media).filter(([path, { sha }]) => !/\.(webp|docx)$/.test(path) && there[path]?.sha !== sha).map(([path, { name }]) => `${path} (${name})`).join(', '));
+
+// The programs that take it in, whole, with the addresses of what was uploaded: node framer/send.mjs <address of code.json> <address of content.json> → out/send/programs.json. In Framer:
+//   const p = await (await fetch('<its address>')).json(); const AF = Object.getPrototypeOf(async () => {}).constructor; return await new AF('api', 'fetch', p.code)(api, fetch);      (then p.cms, then p.sheet)
+const [, , codeAt, contentAt] = process.argv;
+if (codeAt) {
+  const look = readFileSync(resolve(out, 'code/engine/look.tsx'), 'utf8');
+  const given = (name) => new RegExp(`const ${name} = ([\\s\\S]*?);\\n(?:const|export|/\\*\\*)`).exec(look)[1];
+  const program = (name) => readFileSync(resolve(out, '..', `${name}-in-framer.js`), 'utf8');
+  writeFileSync(resolve(out, 'send/programs.json'), JSON.stringify({
+    code: readFileSync(resolve(out, '../in-framer.js'), 'utf8').replace("'__URL__'", JSON.stringify(codeAt)),
+    cms: program('cms').replace("fetch('__URL__')", `fetch(${JSON.stringify(contentAt)})`),
+    sheet: program('sheet').replace('= __LOOK__', () => `= { LOOK: ${given('LOOK')}, GROUPS: ${given('GROUPS')}, SPECIMENS: ${given('SPECIMENS')} }`),
+  }));
+}
