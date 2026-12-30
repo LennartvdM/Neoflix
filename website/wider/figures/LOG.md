@@ -55,6 +55,15 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 156 · Side by side on a phone too (2026-12-30)
+
+Four whole pages looked at on a phone, as somebody scrolls through them. *Seven differences* (two-units) was the longest stretch: Leiden's way in a box, a drawing, an arrow down or up, Vienna's way in a box, seven times.
+Whoever came to Vienna had lost sight of Leiden, and an arrow that points up or down says little about who changed something.
+
+- **Now the two stand side by side there as well**, as in a window, under what it is about; the arrow points left or right. Some 600 px shorter, with the same words. *Kept.*
+- **Learned:** on a phone everything is put under each other, also what only means something next to each other. Two short things to compare fit in 384 px; it is the drawing between them that has to go on top.
+- The story's session took in the camera for the scrollytells on a phone (153).
+
 ### 155 · Half is a row (2026-12-30)
 
 Every sentence on the pages that names a part ("a third", "half of them", "4 of 11") held against its drawing: does the whole stand there? Nearly everywhere it did. Once it didn't.
