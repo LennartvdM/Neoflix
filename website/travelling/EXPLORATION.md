@@ -737,6 +737,9 @@ letters: the road a recording takes (kept-for), the sound in Leiden and a table 
 
 **Kept.** With texts twice as long *and* the largest letters some cards are still squeezed; that is two extremes at once, and left.
 
+The column beside the text, which that check doesn't look at, by eye in five windows (round 439): it holds, and leaves "or scroll over it" out by itself when there is no room for it. A title of three lines
+touched the film, so that one grows less than the rest; and the space under "Back to the film" grows with the button now.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
