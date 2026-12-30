@@ -59,7 +59,7 @@ figcaption span{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;op
 ${css}
 .nfg-along { height: auto !important; } .nfg-along__frame { position: static; overflow-x: auto; } .nfg-along__frame::after { display: none; } .nfg-along__strip { transform: none !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)) !important; gap: 22px !important; }
 .sheet-stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:22px}.sheet-stops figure{border-radius:16px;background:#fff;overflow:hidden}.sheet-stops figure>svg{display:block;width:100%;height:auto}.sheet-stops figure>div{padding:16px 22px 22px}.sheet-stops h3{font:500 19px/1.3 var(--display);color:var(--brand)}.sheet-stops p{margin-top:8px;font-size:15.5px;line-height:1.6}
-.scenes .nfg-patient>svg+svg{display:block;margin-top:16px}.sheet-stops :is(.title.said,.nfg-near){display:none}.sheet-stops .nfg-peek{display:inline}
+.scenes .nfg-patient>svg+svg{display:block;margin-top:16px}.sheet-stops :is(.title.said,.nfg-soft.title,.nfg-near){display:none}.sheet-stops .nfg-peek{display:inline}
 </style></head><body>
 <header><h1>Every figure so far</h1><p>${all.length} of them, page by page: ${all.filter((x) => !x.small).length} that carry a table, a list or a number, and ${all.filter((x) => x.small).length} small ones that stand in the free strip beside a list. On the pages each has its source under it. Under a small one is also what a screen reader says of it.</p>
 <nav>${pages.map((slug) => `<a href="#${slug}">${PLACES[slug].title}</a>`).join('')}</nav></header>
