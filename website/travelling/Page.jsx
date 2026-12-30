@@ -47,6 +47,7 @@ import { assembles, clears, lifted, topOf } from './into.js';
 import Picture from './Picture.jsx';
 import { forward } from './forward.js';
 import { dawns, sections } from './sections.js';
+import Peeks from './peek/door.jsx';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
@@ -81,10 +82,10 @@ function Go({ to, does, children, ...rest }) {
       event.preventDefault();
       does.onRead(slug, kind === 'sheets' ? `sheet-${name}` : part ? { part } : null);
     };
-    return <a href={to.split('#')[0]} onClick={onClick} {...rest}>{children}</a>;
+    return <a href={to.split('#')[0]} data-peek={to} onClick={onClick} {...rest}>{children}</a>;
   }
-  if (to.startsWith('/')) return <Link to={to} onClick={does.onLeave} {...rest}>{children}</Link>;
-  return <a href={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
+  if (to.startsWith('/')) return <Link to={to} data-peek={to} onClick={does.onLeave} {...rest}>{children}</Link>;
+  return <a href={to} data-peek={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
 }
 /** Plain words, with the mail addresses in them to write to. */
 const Mailed = ({ text }) => text.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/).map((bit, n) => (n % 2 ? <a key={bit} href={`mailto:${bit}`}>{bit}</a> : bit));
@@ -461,7 +462,7 @@ function Before({ slug, thread, does }) {
     if (stop) does.onAlong(thread, was, -1);
     else does.onRead(to ?? CONTENTS_PAGE, pulled ? { end: true } : null);
   };
-  return <a className="trv-pg__before" href={to ? pageAddress(to) : '#contents'} onClick={onClick}><span>Before this</span><b>{stop ? stop.says : to ? PLACES[to].title : 'Contents'}</b></a>;
+  return <a className="trv-pg__before" href={to ? pageAddress(to) : '#contents'} data-peek={to ? `/questions/${to}` : undefined} onClick={onClick}><span>Before this</span><b>{stop ? stop.says : to ? PLACES[to].title : 'Contents'}</b></a>;
 }
 
 /** On from here, at the end of a page: along the thread one follows, if there is one, and else in the order of the site. */
@@ -567,7 +568,7 @@ function To({ page, part, sheet, does, children, ...rest }) {
     event.preventDefault();
     does.onRead(slug, anchor);
   };
-  return <a href={pageAddress(slug)} onClick={onClick} {...rest}>{children}</a>;
+  return <a href={pageAddress(slug)} data-peek={sheet ? `/sheets/${sheet}` : `/questions/${slug}${part ? `#${part}` : ''}`} onClick={onClick} {...rest}>{children}</a>;
 }
 
 /**
@@ -1152,6 +1153,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
           {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} glides={way !== 0} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone, onTucks: setTucks }} />)}
         </div>
       </div>
+      {shuts || phone ? null : <Peeks page={pageRef} slug={slug} />}
     </div>
   );
 }
