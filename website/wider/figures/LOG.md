@@ -55,6 +55,14 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 138 · What the 68 points were about (2026-12-30)
+
+- *What had to be adjusted* (the-room) says 68 points, more than half, a third and a quarter, and beside it a chair was handed on. The chair stays, and under it are the 68, a dot for each: 24 safety, 18 logistics, 10 across professions,
+  10 technical, 6 improving care. Word for word in the guideline (`practicalguidance.json`, results-8), and they add up. The two the text names are dark. The first three months (38) stay in the text: two ways of dividing the same dots is one too many.
+- On a phone after its words, as in 137.
+- 137 mended after the wider site's session read it: what a screen reader hears no longer says of whom the percentages are.
+- Looked at whole: elsewhere, a-mistake, the-room, other-uses. *If it ended badly* (a-mistake) is long with one quiet picture, and it should be quiet.
+
 ### 137 · What the others ran into (2026-12-30)
 
 - *Where it stopped* (to-keep-going) was seven numbers in prose, beside ten centres of which one had given it up. The ten are now in three rows, two that recorded, one that had stopped, seven that never had, and under each row what they

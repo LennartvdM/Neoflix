@@ -37,7 +37,7 @@ export const WHERE = {
       shows: 1, figure: 'comes', how: 'instead', words: 'All of it in a table', high: 3600,
       holds: ['Fourteen medical staff and one nurse, on average', 'Three times a month', 'Seven medical staff, eight nurses, and a student or researcher, on average. The people in the recording are invited as well.', 'Every other week, for half an hour', 'Staff from more than one discipline', 'Part of the weekly routine', 'The whole unit, led by the fellows. Staff can also watch recordings on their own.', 'Six times a year', 'Mostly junior doctors (37 sessions), nurses separately (9), mixed groups (8), and one-to-one coaching (10)', '64 sessions in about four and a half years, up to January 2024', 'Eleven people from Leiden and five from Vienna on average, online', 'Five sessions in fifteen months, each 30 to 60 minutes'],
     },
-    'What had to be adjusted': beside('chair'),
+    'What had to be adjusted': { ...beside('chair'), high: 440, holds: ['wrote down 68 points about how the sessions themselves were going', 'About a third were about safety, and a quarter about logistics.'] },
     'What staff in Melbourne said': beside('behind'),
     'What people said afterwards': { shows: 1, figure: 'filled', how: 'instead', words: 'All of it in a table', high: 2700, holds: ['There were 297 attendances'] },
   },
