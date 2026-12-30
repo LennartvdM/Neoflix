@@ -870,8 +870,9 @@
 /* Steps with a small scene at each (together.jsx). */
 .nfg-by-step { display: grid; margin: 0; padding: 12px 34px; list-style: none; } .nfg-by-step li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 30px; align-items: start; padding: 26px 0; break-inside: avoid; } .nfg-by-step li:first-child { padding-top: 12px; } .nfg-by-step li:last-child { padding-bottom: 12px; } .nfg-by-step li + li { border-top: 1px solid rgba(28, 28, 110, 0.1); }
 .nfg-by-step svg { display: block; width: 100%; height: auto; } .nfg-by-step b { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; font: 500 18px/1.5 var(--display); color: var(--brand); }
+.nfg-by-step svg.agreed { margin-top: 26px; } .nfg-by-step .agreed circle { fill: #fff; stroke: #a9b8e6; stroke-width: 1.6; } .nfg-by-step .agreed circle.in { fill: #1f9298; stroke: none; } .nfg-by-step p.agreed { margin: 8px 0 0; font: 500 14px/1.4 var(--text); }
 .nfg-by-step b i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #e3eafc; font: 600 14px/1 var(--text); } .nfg-by-step p { margin: 6px 0 0 40px; font-size: 16px; line-height: 1.6; color: var(--ink); }
-@container (max-width: 480px) { .nfg-by-step { padding: 8px 24px; } .nfg-by-step li { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-by-step svg { width: 132px; } .nfg-by-step p { margin-left: 0; } }
+@container (max-width: 480px) { .nfg .nfg-by-step p.agreed { margin-top: 10px; text-align: center; font-size: 15.5px; } .nfg-by-step { padding: 8px 24px; } .nfg-by-step li { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-by-step svg { width: 132px; } .nfg-by-step p { margin-left: 0; } }
 
 /* Windows' high contrast (forced colours): every background goes, and with it bars, squares and marks. So those keep their colours, a drawing stands on a light plate of its own as a photograph would, a button
    has an edge, and what is pointed at has a line round it. (2026-12-29) */

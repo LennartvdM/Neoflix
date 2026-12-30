@@ -40,11 +40,15 @@ const BOTH = {
   'Look at it together': <><g className="nfg-film"><Screen x={60} y={25} k={0.5} /></g>{[['doctor', 34], ['nurse', 60], ['guide', 86]].map(([as, x]) => <Back key={as} x={x} y={60} as={as} />)}</>,
   'Bring it to a session': <><g className="nfg-film"><Screen x={60} y={19} k={0.4} /></g>{[['other', 27], ['doctor', 49], ['nurse', 71], ['other', 93]].map(([as, x]) => <Head key={x} x={x} y={46} k={0.38} as={as} turned />)}{[['nurse', 16], ['doctor', 38], ['guide', 60], ['nurse', 82], ['doctor', 104]].map(([as, x]) => <Back key={x} x={x} y={62} k={0.44} as={as} />)}</>,
 };
-const Steps = ({ part, line, scenes }) => (
+const Steps = ({ part, line, scenes, under = {} }) => (
   <ol className="nfg-card nfg-by-step">
-    {part.steps.map((step, n) => <li key={step.title}><svg viewBox="0 0 120 78" aria-hidden="true">{scenes[step.title]}</svg><div><b><i aria-hidden="true">{n + 1}</i>{step.title}</b><p>{line(step.text)}</p></div></li>)}
+    {part.steps.map((step, n) => <li key={step.title}><div className="pic"><svg viewBox="0 0 120 78" aria-hidden="true">{scenes[step.title]}</svg>{under[step.title] || null}</div><div><b><i aria-hidden="true">{n + 1}</i>{step.title}</b><p>{line(step.text)}</p></div></li>)}
   </ol>
 );
 export const Together = (props) => <Steps {...props} scenes={STEPS} />;
 export const Both = (props) => <Steps {...props} scenes={BOTH} />;
-export const Study = (props) => <Steps {...props} scenes={STUDY} />;
+/** The couples who had agreed, a dot each, and the twenty whose baby took part (the vocal cords, 2024, results: of the other 48, 30 were born after thirty weeks, 10 were in another study, and 8 times it couldn't be done). */
+const Agreed = () => (
+  <><svg className="agreed" viewBox="0 0 120 80" aria-hidden="true">{Array.from({ length: 68 }, (_, n) => <circle key={n} cx={7 + (n % 10) * 11.8} cy={7 + Math.floor(n / 10) * 11} r={n < 20 ? 4.4 : 3.6} className={n < 20 ? 'in' : undefined} />)}</svg><p className="agreed" aria-hidden="true">20 of the 68</p></>
+);
+export const Study = (props) => <Steps {...props} scenes={STUDY} under={{ 'You look at it properly': <Agreed /> }} />;

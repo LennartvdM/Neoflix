@@ -55,6 +55,11 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 129 · Twenty of the 68 (2026-12-30)
+
+*From a recording to a study* (`other-uses`), step 3: ten lines beside a small drawing, and in them that 68 couples had agreed and twenty babies took part. *Kept*: a dot for each couple under the drawing, in what was
+free there. Counted in the paper (the vocal cords, 2024, results): of the other 48, 30 were born after thirty weeks, 10 were in another study, and 8 times there was no time or nobody to do it.
+
 ### 128 · Every number that is drawn, at its source (2026-12-30)
 
 After the wrong stopwatch: all counts and percentages in the figures held against the papers, not against our text. Nothing else was wrong.
