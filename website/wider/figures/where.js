@@ -9,6 +9,7 @@
  *           (A picture that is read along with, Walk.jsx, stands there as `instead` too: its text is the part's `tells`, and the table is folded under it.)
  *   foot    false: the figure says itself where it is from
  *   high    about how high it is in the owner's window: the place that is kept until it is here
+ *   shows   of a picture that is read along with: the stop that says most when only one is seen, small, by pointing at a link to it (travelling/peek/Mini.jsx); without it, the one halfway
  *   holds   the words of the page a figure is drawn after, exactly. If one of them changes on the page, the build says that the figure has to be looked at.
  */
 const talk = (high) => ({ figure: 'talk', how: 'instead', whole: true, foot: false, high });
@@ -33,17 +34,17 @@ export const WHERE = {
   'the-room': {
     'When somebody is worried': talk(560),
     'Who comes, and how often': {
-      figure: 'comes', how: 'instead', words: 'All of it in a table', high: 3600,
+      shows: 1, figure: 'comes', how: 'instead', words: 'All of it in a table', high: 3600,
       holds: ['Fourteen medical staff and one nurse, on average', 'Three times a month', 'Seven medical staff, eight nurses, and a student or researcher, on average. The people in the recording are invited as well.', 'Every other week, for half an hour', 'Staff from more than one discipline', 'Part of the weekly routine', 'The whole unit, led by the fellows. Staff can also watch recordings on their own.', 'Six times a year', 'Mostly junior doctors (37 sessions), nurses separately (9), mixed groups (8), and one-to-one coaching (10)', '64 sessions in about four and a half years, up to January 2024', 'Eleven people from Leiden and five from Vienna on average, online', 'Five sessions in fifteen months, each 30 to 60 minutes'],
     },
     'What had to be adjusted': beside('chair'),
     'What staff in Melbourne said': beside('behind'),
-    'What people said afterwards': { figure: 'filled', how: 'instead', words: 'All of it in a table', high: 2700, holds: ['There were 297 attendances'] },
+    'What people said afterwards': { shows: 1, figure: 'filled', how: 'instead', words: 'All of it in a table', high: 2700, holds: ['There were 297 attendances'] },
   },
   'does-it-work': {
     'What seems to matter': beside('again'),
     'Knowing you’re recorded': beside('knowing'),
-    'What we know so far': { figure: 'works', how: 'instead', words: 'In short', high: 3300, holds: ['42 births from 2012 and 2013, compared with 170 from 2016', 'from 196 to 144 seconds', 'Nineteen recordings from the first half of nine months', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'from 63 to 77 percent'] },
+    'What we know so far': { shows: 0, figure: 'works', how: 'instead', words: 'In short', high: 3300, holds: ['42 births from 2012 and 2013, compared with 170 from 2016', 'from 196 to 144 seconds', 'Nineteen recordings from the first half of nine months', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'from 63 to 77 percent'] },
     'What the studies found': {
       figure: 'studies', how: 'instead', words: 'The twelve studies in full, with what to bear in mind', high: 720,
       holds: ['Following the guideline, from 63 to 77 percent, and correct documentation, from 39 to 65', 'The recording equipment had changed in between', '42 births from 2012 and 2013, compared with 170 from 2016', 'Nineteen recordings from the first half of nine months of weekly review, compared with nineteen from the second', 'from 196 to 144 seconds, and following the guideline, from 77 to 89 percent', 'Skills training was introduced at the same time', 'The score for the guideline is from one of the two hospitals', 'There was no clear difference in how soon the heart rate came up, or in how many babies went to intensive care', 'Circulation returned in 41 percent of the patients, compared with 26 before', 'were introduced together with the review. Survival went from 3 to 7 percent, a difference small enough to be chance', 'Doing the time-out before a procedure, from 70 to 95 percent', 'They also gave somebody the lead and made the checklist shorter', 'the recordings were audited from a distance', 'though only one of them clearly', 'Following the guideline hardly changed, and for intubation the score went down', 'Three months of feedback without a recording had changed nothing', 'The teams with and without a recording weren’t the same ones', 'people rated the communication and the leadership higher', 'It’s what they thought of it themselves', 'Shorter interruptions for checking the pulse', 'It improved in the same period, which doesn’t show that it was because of the review', 'in most of eleven studies', 'Most studies had no group to compare with'],
@@ -52,7 +53,7 @@ export const WHERE = {
   'how-to-begin': {
     'Ask the trauma bay': { ...beside('trauma'), holds: ['Four of the eight programmes that do use it, have it elsewhere in the hospital too, in the trauma bay for instance. Of the 44 that don’t, only three do.'] },
     'If you’re the only one so far': beside('alone'),
-    'Step by step': { figure: 'begins', how: 'instead', words: 'All of it in a list', high: 4200 },
+    'Step by step': { shows: 6, figure: 'begins', how: 'instead', words: 'All of it in a list', high: 4200 },
     'What Leiden ran into': { figure: 'ran-into', how: 'instead', whole: true, high: 400 },
     'Who you need': { figure: 'need', how: 'instead', whole: true, high: 420, holds: ['Five people, whom the old toolbox introduces by name', 'Five trained chairs, doctors and nurses, who take turns', 'Senior and junior doctors, nurses, a physician assistant and somebody from quality and patient safety'] },
     'How it grew in Leiden': { figure: 'grew', how: 'instead', whole: true, high: 230, holds: ['The baby and the hands, at birth', 'Weekly review, mostly with doctors', 'Also the whole room, with sound, and procedures on the unit', 'Neoflix: every other week, with doctors and nurses'] },
@@ -67,7 +68,7 @@ export const WHERE = {
   'the-first-look': {
     'Which recording to show': beside('which'),
     'Cutting and blurring': { figure: 'edits', how: 'instead', whole: true, high: 900, holds: ['Write down the times, and go straight to them while you show it.', 'the blur has to follow whoever moves', 'cover what can be read'] },
-    'From the recording to the session': { figure: 'first-look', how: 'instead', words: 'The five steps in short', high: 2800, holds: ['About fifteen minutes altogether, for a session of half an hour.'] },
+    'From the recording to the session': { shows: 0, figure: 'first-look', how: 'instead', words: 'The five steps in short', high: 2800, holds: ['About fifteen minutes altogether, for a session of half an hour.'] },
     'Ruben looks back': talk(520),
     'Three more questions, and why': { figure: 'asks', how: 'instead', whole: true, high: 260 },
     'The team in Leiden': beside('beforehand'),
@@ -76,7 +77,7 @@ export const WHERE = {
   'the-family-sees-it': {
     'To agree on before you offer it': { ...beside('known'), holds: ['That anonymising isn’t watertight: somebody may still be recognised.'] },
     'What parents can see in Leiden': { figure: 'can-see', how: 'instead', whole: true, high: 330, holds: ['The first minutes after birth, with people recognisable'] },
-    'How it was for parents in Leiden': { figure: 'watched', how: 'instead', words: 'The same in one piece', high: 2300, holds: ['when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.'] } },
+    'How it was for parents in Leiden': { shows: 3, figure: 'watched', how: 'instead', words: 'The same in one piece', high: 2300, holds: ['when recordings of 31 children were watched with their parents, on twenty occasions, and interviewed 25 parents afterwards, thirteen mothers and twelve fathers. Four of the children had died.'] } },
   'like-ours': {
     'If you write to one of them': beside('write'),
     'Which one looks like yours?': { figure: 'yours', how: 'instead', whole: true, high: 760, holds: ['You’re starting on your own, with hardly any time or equipment', 'You’d like doctors and nurses to look back together', 'Your hospital wants to arrange it for everybody at once', 'You’re thinking of procedures on the unit, not only of births'] },
@@ -104,11 +105,11 @@ export const WHERE = {
     'What courts have said': { ...beside('cases'), holds: ['found only two court cases'] },
     'To ask your legal department': beside('legal'),
     'If it ended badly': beside('later'),
-    'If something goes wrong': { figure: 'mistake', how: 'instead', words: 'In short', high: 3300, holds: ['{most: 84 of them} were about colleagues doing the same thing in different ways'] },
+    'If something goes wrong': { shows: 0, figure: 'mistake', how: 'instead', words: 'In short', high: 3300, holds: ['{most: 84 of them} were about colleagues doing the same thing in different ways'] },
     'Two ways of looking': { figure: 'looking', how: 'instead', whole: true, high: 390 },
     'What to watch for': beside('glass'),
   },
-  'to-decide': { 'If they come to you': { figure: 'decides', how: 'instead', words: 'In short', high: 3300, holds: ['{change: Ten} led to a change in a protocol or a piece of equipment'] },
+  'to-decide': { 'If they come to you': { shows: 5, figure: 'decides', how: 'instead', words: 'In short', high: 3300, holds: ['{change: Ten} led to a change in a protocol or a piece of equipment'] },
     'What there is to decide': { figure: 'decide', how: 'instead', whole: true, high: 400 },
   },
   'we-debrief': {
@@ -118,7 +119,7 @@ export const WHERE = {
     'Doing both': { figure: 'doing-both', how: 'instead', whole: true, high: 760, holds: ['Debrief as you always do', 'Ask whether the recording can be used', 'Look at it together', 'Bring it to a session'] },
     'On your own ward': { figure: 'guess', how: 'before', foot: false, high: 230 },
   },
-  'being-recorded': { 'What you could ask first': beside('ask-first'), 'What happens, in Leiden': { figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
+  'being-recorded': { 'What you could ask first': beside('ask-first'), 'What happens, in Leiden': { shows: 1, figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
     'What Leiden got out of it': { figure: 'got', how: 'instead', whole: true, high: 480, holds: ['They saw things they did without realising.', 'They noticed how they acted towards each other.', 'They found out how long something had really taken.', 'They heard why a nurse, or a doctor, does it the way they do.'] } },
   'what-changed': { 'When once wasn’t enough': { figure: 'twice', how: 'instead', whole: true, high: 860, holds: ['Told them again, in the newsletter', 'Ordered larger bags, and made a short film with one', 'Gave it more attention in the training', 'Made a time-out, with a checklist'] },
     'On your own ward': { ...beside('three'), holds: ['write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again'] },
@@ -156,7 +157,7 @@ export const WHERE = {
     'What keeps it small': beside('small'),
     'Where it took a lot of time': { figure: 'sum', how: 'after', foot: false, high: 380 },
     'What to put in a budget': { figure: 'budget', how: 'instead', whole: true, high: 620, holds: ['A phone or tablet that belongs to the ward, and a stand', 'An action camera, separate microphones, or fixed cameras.', 'Software that can put several recordings side by side', 'Connecting the monitor’s data'] },
-    'The hours in Leiden': { figure: 'takes', how: 'instead', words: 'All of it in a table', high: 3300, holds: ['Seventeen times half an hour is {together: eight and a half hours}', '2 to 3 hours for each session, with the first look included', 'Half an hour, with seventeen people on average'] },
+    'The hours in Leiden': { shows: 2, figure: 'takes', how: 'instead', words: 'All of it in a table', high: 3300, holds: ['Seventeen times half an hour is {together: eight and a half hours}', '2 to 3 hours for each session, with the first look included', 'Half an hour, with seventeen people on average'] },
   },
   'what-is-recorded': {
     'What you can’t tell from the picture': beside('unseen'),
@@ -164,7 +165,7 @@ export const WHERE = {
       figure: 'uses', how: 'instead', words: 'With what exactly, unit by unit', high: 430,
       holds: ['A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Fixed cameras, among them a GoPro, and glasses', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'for the whole room and with the monitor in the picture as well', 'the staff by their voices; of them you see hands and arms'],
     },
-    'On the day': { figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },
+    'On the day': { shows: 2, figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },
     'The equipment': { figure: 'views', how: 'instead', whole: true, high: 860 },
     Settings: { figure: 'settings', how: 'instead', whole: true, high: 420, holds: ['1080p if your storage allows it, and at least 720p.', 'Thirty frames a second, or sixty if you want to look closely at quick movements.'] },
     'What gets missed': { figure: 'missed', how: 'instead', whole: true, high: 420 },

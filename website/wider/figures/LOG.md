@@ -55,6 +55,16 @@ the pages get longer; that was the reason for the folding, and it no longer coun
 
 ## Rounds
 
+### 121 · Every figure, 248 wide (2026-12-30)
+
+Pointing at a link now shows a small picture of what it leads to (`travelling/peek/`), and for 98 parts that is one of these. I looked at all of them that way.
+
+- They hold: one still sees what a scene is about, and a chart keeps its shape. Nothing had to be redrawn for it.
+- What is read along with was shown at its middle stop, and in eleven of them another one says more: *The hours in Leiden* stood at "how many hours isn't described", an empty bar, and *If they come to you* at a
+  sheet on a table. Now `shows` in `where.js` says which stop it is. *Kept.*
+- Proposed to the previews' session, with a tested patch: reading `shows`; some white round what has no card of its own, because its first letters were under the corner; and the half hour as one picture, not as
+  a paragraph. Until they take it, `shows` does nothing.
+
 ### 120 · The FAQ gets pictures (2026-12-30)
 
 `/questions/about-neoflix` came in with the last merge: eight answers and nothing to look at.
