@@ -696,6 +696,14 @@ pixel by pixel: 38 the same, only `wider` was one round behind, and is renewed. 
 
 Merged: "Who does it belong to?" now accounts for all eleven publications; the wider site's session looked up our other rounded numbers again.
 
+### 436. Everything that can be clicked in the film, clicked again (2026-12-30)
+
+Not run since the "Read more" cards and the calm phone. All 163 ways (mouse, finger, keys, and in the strip beside a page) lead to their heading, and Back is the scene again; no card lies over a thing.
+What was behind was the check: a phone has had nothing to press in the picture since its own pace (e74b7df), so the finger is now a tablet's (1024 x 768); and a sheet begins some 130 px down since the roomier
+spacing, which counted as "doesn't land". Each wrong one waited 50 seconds, twice: 26 minutes without a word. It now says each fault as it is found. In two halves: two and a half and five minutes.
+
+Also run again: memory on a phone (228 MB at most over 24 slides, no more than before the new footage) and heads (67 minutes: nothing in anybody's head).
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
