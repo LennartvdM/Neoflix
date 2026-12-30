@@ -8,7 +8,7 @@ export const ALT = {
   curtain: 'A doctor and a nurse on either side of a curtain, with a line of tape on the floor.',
   acted: 'Somebody lies on the floor, a nurse bends towards them, and a phone on a stand records it. Above them six ticks, for six times.',
   alike: 'Two doctors: one has seen a recording of themselves, the other has only talked about it. Between them a sign for “about the same”.',
-  patient: 'A doctor and a patient who sits on an examination table. They both have a question.',
+  patient: 'A doctor and a patient who sits on an examination table. They both have a question. Further down, a doctor helps a patient in an emergency. Above them are three publications: one says not to record, and two that it is allowed, one of those if you ask before it is used.',
   chair: 'A doctor hands a chair over to a nurse.',
   behind: 'A nurse looks out from behind a doctor who stands in front.',
   again: 'A nurse marks the same day of every week on a calendar.',
