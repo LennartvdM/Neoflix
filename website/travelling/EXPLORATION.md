@@ -986,6 +986,11 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 479. The story on a low phone (2026-12-31)
+
+All sixteen, both sentences, at 384 × 560 (a phone inside the Claude app). They fit. One thing touched: on the first slide "From the neonatal unit in Leiden" ran into the thought. The picture there is baked, so the two lines stand a little higher and closer in a window that low.
+**Not a fault, and it looked like one:** a black tablet at the four units and a dark first slide. That was the quick clock of `travelling-lawyer.mjs`, which doesn't draw what isn't photographed; drawn in full both are as they should be. It says so there now.
+
 ### 478. The 32 answers against their pages (2026-12-31)
 
 After the slides (473, 474) the units' short answers in the film, each beside what its page says: times, numbers, who, and which of the two hospitals in Philadelphia. **They agree, all 32.** One was in the wrong voice, and it was mine, of yesterday: Vienna at "Who sees it first?" said "They don't say who sees it first", where every answer is in the unit's own "we". It says "Our page doesn't say" now, as the two other gaps do (Vienna on how long, Philadelphia on its Children's Hospital).

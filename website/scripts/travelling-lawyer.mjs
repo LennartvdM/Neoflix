@@ -4,6 +4,7 @@
  *   node scripts/travelling-lawyer.mjs <out.png> [--by hover|tap|keys|still] [--size 1185x860] [--at 0.3,0.8,1.4,…] [--leave 9 [--back 4]] [--cols 5] [--wide 480]
  *
  * `tap` is a phone (384x700, or --size). `still` is for who has asked for no movement. `--leave`: at that second one points elsewhere; `--back`: so many seconds later at it again.
+ * What isn't photographed isn't drawn either, so a thing the film draws only once (a small screen, a shadow) can be black or missing if the page was that quick: before you believe it, `left > 2` below to `false`.
  * Needs `dist/` served at :4179. The seconds are the page's own: this machine draws slowly, so the clock only goes on by what was asked for.
  */
 import { createRequire } from 'node:module';

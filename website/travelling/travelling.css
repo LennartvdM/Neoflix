@@ -124,6 +124,7 @@
 .trv-wayin__what.gone { opacity: 0; transition-duration: 0.2s; }
 .upright .trv-wayin__what { left: 156px; top: 25px; }
 .pocket.upright .trv-wayin__what { left: 30px; top: 78px; font-size: 23px; }
+@media (max-height: 610px) { .pocket.upright .trv-wayin__what { top: 70px; line-height: 1.22; } } /* (there the thought of the first scene begins right under it) */
 .lying .trv-wayin__what { left: 302px; top: 17px; font-size: 15px; }
 .pocket.lying .trv-wayin__what { left: 306px; top: 15px; font-size: 17px; }
 .trv-wayin__brand svg { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
