@@ -1,6 +1,6 @@
 /**
- * made.jsx — the third slide twice, side by side (content/made.js): as it is on this site, and as it was made with Framer's own tools. Two pictures at first, for the slides themselves are a film
- * and a video; “Play both” puts the real ones in their place, at the same moment. Each is a window of 1440 x 900 made smaller, so both have the room they were laid out for.
+ * made.jsx — the third slide three times, side by side (content/made.js): as it is on this site, as it was made with Framer's own tools, and from parts. Pictures at first, for the slides themselves are
+ * films and a video; “Play them” puts the real ones in their place, at the same moment. Each is a window of 1440 x 900 made smaller, so each has the room it was laid out for.
  * Where a page may not show another one (the preview), the pictures stay, and the links under them lead there.
  */
 import React, { useEffect, useRef, useState } from 'react';
@@ -8,9 +8,10 @@ import { assetUrl } from '../../lib/utils/assetUrl.js';
 import { TWINS } from '../content/made.js';
 
 const [WIDE, HIGH] = [1440, 900];
-const TWO = [
+const THREE = [
   { id: 'ours', name: 'On this site', says: 'Drawn while you look', still: '/wider/made/ours.webp' },
   { id: 'copy', name: 'Without code', says: 'Framer’s own tools', still: '/wider/made/copy.webp' },
+  { id: 'parts', name: 'From parts', says: 'With two tools of ours', still: '/wider/made/parts.webp' },
 ];
 
 /** The story walks on when one scrolls over it. In here that would hold up the page, so its scrolling goes to the page (only possible where both are one site). */
@@ -46,7 +47,7 @@ function Slide({ it, plays, large, enlarge }) {
   );
 }
 
-export function MadeTwice() {
+export function MadeThrice() {
   const [plays, setPlays] = useState(false);
   const [large, setLarge] = useState(null);
   const [may, setMay] = useState(true);
@@ -58,8 +59,8 @@ export function MadeTwice() {
   }, [plays]);
   return (
     <div className="nfg-made">
-      <div className="nfg-made__two">{TWO.map((it) => <Slide key={it.id} it={it} plays={plays} large={plays && large === it.id} enlarge={() => setLarge(large === it.id ? null : it.id)} />)}</div>
-      {may ? <button type="button" className="nfg-made__play" onClick={() => setPlays(!plays)}>{plays ? 'Stop' : 'Play both'}</button> : null}
+      <div className="nfg-made__all">{THREE.map((it) => <Slide key={it.id} it={it} plays={plays} large={plays && large === it.id} enlarge={() => setLarge(large === it.id ? null : it.id)} />)}</div>
+      {may ? <button type="button" className="nfg-made__play" onClick={() => setPlays(!plays)}>{plays ? 'Stop' : 'Play them'}</button> : null}
     </div>
   );
 }

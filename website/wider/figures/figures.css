@@ -949,7 +949,7 @@
 @container (max-width: 28.236em) { .nfg .nfg-by-step p.agreed { margin-top: 10px; text-align: center; font-size: calc(15.5px * var(--letters)); } .nfg-by-step { padding: 8px 24px; } .nfg-by-step li { grid-template-columns: minmax(0, 1fr); gap: 16px; } .nfg-by-step svg { width: 132px; } .nfg-by-step p { margin-left: 0; } }
 
 /* The third slide twice (made.jsx): two windows side by side, one of them large when asked, under one another where there is no room. */
-.nfg-made { margin-top: 26px; display: grid; gap: 18px; justify-items: start; } .nfg-made__two { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 22px 18px; }
+.nfg-made { margin-top: 26px; display: grid; gap: 18px; justify-items: start; } .nfg-made__all { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 18px; }
 .nfg-made figure { margin: 0; min-width: 0; } .nfg-made figure.large { grid-column: 1 / -1; }
 .nfg-made__window { position: relative; overflow: hidden; aspect-ratio: 1440 / 900; border-radius: calc(14px * var(--corners)); background: var(--c-ground-edge); }
 .nfg-made__window :is(img, iframe) { position: absolute; top: 0; left: 0; border: 0; } .nfg-made__window img { width: 100%; height: 100%; object-fit: cover; } .nfg-made__window iframe { transform-origin: 0 0; max-width: none; }
