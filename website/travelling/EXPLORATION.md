@@ -986,6 +986,12 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 475. Seventy things somebody might type (2026-12-31)
+
+"AI" had shown that the lookup finds what the pages lack (472), so I asked it seventy things a doctor, a nurse or a manager might. Twenty-four gave nothing. **Fourteen of those we do answer, in other words:** "can I say no" (nothing but small words), "IRB", "DPO", "encryption", "tripod", "iPad", "performance review", "psychologist" … it knows them now. **"Bad news" was a mistake of its own:** the lookup took the s off and looked for "new". And of two pieces as good it shows the text now, and no longer the small print.
+**One was missing in the pages:** a colleague who asks for the clip on WhatsApp. *To arrange with IT* says it now: they look at it in the folder, so it isn't sent round (ours, and it says so).
+**Kept in the build:** fifteen of these questions, with the page that has to be first or second (`wider-more.mjs`, where such a list was already; I had begun a second one in another script, and the first caught that "my boss says no" went wrong by it). **Still nothing, rightly:** "transcript", "interpreter", "accreditation", "twins": the pages don't say anything on those.
+
 ### 474. Finding a time (2026-12-31)
 
 The next slide that didn't hold (473): slide 9 ("Now find a time that suits everyone. That may take a few tries.") opened on the hours a session costs. **New on that page:** *Finding a time*, from what Leiden did and the old toolbox's *Scheduling for success*, that hadn't come along to the new pages: look for it once, a fixed time every other week; the ones in the recording first; stop after half an hour; and that not everybody comes (101 of the 125, once at least, in nine months). The slide leads there. The drawing beside it (`afternoon`) is the film's own board: a full week, and one afternoon that is free for both.

@@ -725,12 +725,12 @@ So the sessions changed along the way. They added a closing round, in which the 
       kind: 'list', name: 'To arrange with IT',
       lines: [
         'How a recording gets from the camera to the server, encrypted and over the hospital’s network, so not on a USB stick.',
-        'Who can open the folder, and whether you can see afterwards who did.',
+        'Who can open the folder, and whether you can see afterwards who did. People watch it there, so it isn’t sent round on WhatsApp.',
         'A backup, and what happens to that when the recording is deleted.',
         'Fixed names for the files, such as the procedure and the date, so that you can find something again.',
         'Who deletes, and when.',
       ],
-      note: 'That a recording comes off the equipment first and goes to a protected server is in Leiden’s guideline. The rest is advice from the same team, except the question about the backup, which is ours.',
+      note: 'That a recording comes off the equipment first and goes to a protected server is in Leiden’s guideline. The rest is advice from the same team, except the question about the backup and the line about WhatsApp, which are ours.',
       from: ['Paper 4', 'Toolbox 9', 'Toolbox 3.2'],
     },
     {

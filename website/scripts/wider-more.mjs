@@ -68,6 +68,9 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
   ['shame', 'being-recorded'], ['can I be punished', 'a-mistake', 'being-recorded'], ['hierarchy', 'the-room'], ['Hawthorne', 'does-it-work'], ['can I stop the recording', 'being-recorded'], ['can I withdraw consent', 'being-recorded', 'the-staffs-say'], ['lawsuit', 'a-mistake'], ['insurance', 'a-mistake'], ['what if I disagree', 'the-room'], ['anaesthesia', 'elsewhere'], ['failure', 'to-keep-going'], ['battery', 'what-is-recorded'], ['CPR', 'we-debrief', 'what-is-recorded', 'like-ours', 'elsewhere', 'does-it-work'],
   // The worries of a wary doctor, 2026-12-30.
   ['does it get in the way', 'being-recorded'], ['do I have to talk', 'being-recorded'], ['is it distracting', 'being-recorded'], ['how long does it take', 'what-it-costs'], ['subpoena', 'a-mistake'], ['can it be hacked', 'kept-for'], ['what if someone cries', 'a-mistake'], ['ICU', 'elsewhere'], ['complaint', 'a-mistake'], ['can it be used against me', 'a-mistake'],
+  // In somebody else's words for it, 2026-12-31.
+  ['AI', 'the-first-look'], ['chatgpt', 'the-first-look'], ['can I say no', 'being-recorded', 'the-staffs-say'], ['performance review', 'being-recorded'], ['IRB', 'the-familys-say'], ['whatsapp', 'kept-for'], ['sd card', 'kept-for'], ['encryption', 'kept-for'],
+  ['tripod', 'what-is-recorded'], ['ipad', 'what-is-recorded', 'what-it-costs'], ['nobody has time', 'what-it-costs'], ['schedule', 'what-it-costs'], ['bad news', 'elsewhere'], ['physiotherapy', 'elsewhere'], ['psychologist', 'a-mistake'],
   // About Neoflix itself (faq.js).
   ['FAQ', 'about-neoflix'], ['is there a fee', 'about-neoflix'], ['is it free', 'about-neoflix'], ['who funds this', 'about-neoflix'], ['copyright', 'about-neoflix', 'kept-for'], ['cookies', 'about-neoflix'], ['feedback on the site', 'about-neoflix'], ['how do we join', 'about-neoflix']]) {
   const got = find(asked).slice(0, 2).map((x) => x.sheet || x.page);
