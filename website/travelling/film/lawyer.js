@@ -31,9 +31,10 @@ const CASE = { w: 0.6, h: 0.36, d: 0.17, before: 0.42, large: 1.15 }; // `before
 /** They come for him; have him; out of the picture; the hand for his case; and are back where they were. */
 const [HAVE, LIFT, OUT, FETCH, TAKEN, BACK] = [0.7, 0.92, 1.75, 2.15, 2.75, 4.9];
 const SINKS = [0.3, 0.85, 1.15]; // somebody pointed elsewhere: he has seen it; he is gone; and his case
+const HURRIES = 2.6; // when he has to begin anew he comes in as he did, but so many times as fast
 const [KEEPS, RISES] = [7, 0.55]; // called back within so many seconds he goes on where he was (the owner, 2026-12-31): up again, his case first
 const DOWN = 1.75; // so far under it he is not in the picture
-const GREY = { suit: '#9ba3b4', hair: '#6f788d', tie: '#5c6580' };
+const GREY = { suit: '#9ba3b4', hair: '#6f788d', tie: '#5c6580', line: '#7f88a0' };
 
 /** A parting, on hair (kit.js, LOCKS): a line of skin from the forehead to over the crown, on the one side. */
 function parting(skin) {
@@ -87,9 +88,10 @@ export function counsel() {
   he.parts.body.add(tie);
   he.specs = spectacles();
   he.parts.head.add(he.specs);
-  // (A line takes the hue of what it is round, and calls a cool grey blue: his is the one grey there is.)
-  const plain = clay('#a0a0a0');
-  he.traverse((o) => { if (o.userData.line) o.userData.line = plain; });
+  // (The line round him is of the slate he is of. A plain grey one looked brown, between all this blue: "outlines should fit his fill colour", the owner.)
+  const slate = clay(GREY.line).clone();
+  slate.userData.calm = 0.4; // (or it is as blue as the rest of them)
+  he.traverse((o) => { if (o.userData.line) o.userData.line = slate; });
   return he;
 }
 
@@ -171,6 +173,7 @@ export function lawyer() {
   let [pales, beat] = [0, 0]; // the play behind him; and how long this picture takes
   let [peeks, steps, hides] = [0, 0, false]; // how far his head is round the edge; how far he has stepped in; and that he goes as he came
   let [deep, was] = [0, 0]; // 1: under the edge of the picture; and how far he was when he last turned round
+  let before = false; // whether he has been here since one came to this slide: then he is in at once
   let [stood, gone] = [false, 0]; // whether he has stood there, so that he has somewhere to go on from; and how long nobody has pointed at it
   let [at, boxed, low] = [null, 0, 0]; // where he is, before the lens; how high his case was when he last turned round; and how high it is
   const to = (what) => { [is, k, boxed] = [what, 0, low]; };
@@ -201,12 +204,12 @@ export function lawyer() {
       if (!on) gone = 0;
       if (!on && (is === 'comes' || is === 'reads' || is === 'returns')) { [hides, was] = [steps === 0, deep]; to('leaves'); }
     },
-    clears() { [is, called, still, at, boxed, deep, pales, stood] = ['off', false, 0, null, 0, 0, 0, false]; group.visible = false; },
+    clears() { [is, called, still, at, boxed, deep, pales, stood, before] = ['off', false, 0, null, 0, 0, 0, false, false]; group.visible = false; },
     goes(dt) {
-      [k, beat] = [k + dt, dt];
+      [k, beat] = [k + dt * (is === 'comes' && before ? HURRIES : 1), dt];
       if (!called) gone += dt;
       if (is === 'comes' && k > SLAM) stood = true;
-      if (is === 'comes' && k > READS) to('reads');
+      if (is === 'comes' && k > READS) { before = true; to('reads'); }
       else if (is === 'returns' && k > RISES) to('reads');
       else if (is === 'reads') {
         read += dt;

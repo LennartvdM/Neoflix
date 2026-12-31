@@ -194,6 +194,7 @@ export function outlines() {
       // After all that is solid (of the same layer, scenes/wider.js) and before all that is not.
       s.renderOrder = o.renderOrder + 2;
       s.material.uniforms.tone.value = line.color;
+      s.material.userData.calm = line.userData.calm ?? 1; // (of a line that is to be no brighter than what it is round: lawyer.js)
       s.material.uniforms.thick.value = THICK * (many ? o.matrixWorld.getMaxScaleOnAxis() : big);
       s.material.uniforms.back.value = o.userData.lineOn;
       if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
@@ -216,10 +217,11 @@ export function outlines() {
       scene.updateMatrixWorld();
       scene.matrixWorldAutoUpdate = false; // (it has just been done)
       look(scene);
-      all.children.forEach(({ material: { uniforms: u } }) => {
+      all.children.forEach(({ material: { uniforms: u, userData: { calm } } }) => {
         u.px.value.set(2 / size.x, 2 / size.y);
         u.usual.value = (LINE.wide * high) / 620;
         [u.deep.value, u.hue.value] = scene.userData.lined ?? [LINE.deep, LINE.saturation]; // (on film what they wear is darker already, and brighter: footage.js)
+        u.hue.value *= calm;
       });
       scene.children.push(all);
     },
