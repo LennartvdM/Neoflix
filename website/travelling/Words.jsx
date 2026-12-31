@@ -77,11 +77,11 @@ const whole = (text) => TIGHT.reduce((t, r) => t.replace(r, (bit) => bit.replace
 /** The same, with what one can point at in it as a button. */
 const hooked = (text, hook) => {
   const [before, after] = text.split(HOOK);
-  if (after === undefined || !hook) return whole(text);
-  // It is a sticker on the name before it, that legal put on afterwards (the owner, 2026-12-31, from a sheet of six: "5 works best"). The sentence reads as if it weren't there; read aloud it has its brackets.
+  if (after === undefined) return whole(text);
+  // It is a sticker on the name before it, that legal put on afterwards (the owner, 2026-12-31, from a sheet of six: "5 works best"). The sentence reads as if it weren't there; read aloud it has its brackets. (Without `hook` it is only there: on the way in and out.)
   const [, first, name] = before.match(/^(.*?)(\S+)\s*$/);
   const [, says] = HOOK.match(/^\((.*)\)$/);
-  return <><span className="trv-hooked">{first}<span className="trv-hooked__on">{name}{' '}<button type="button" className="trv-hook" {...hook}><i>(</i>{says}<i>)</i></button></span></span>{' '}{whole(after.trim())}</>;
+  return <><span className="trv-hooked">{first}<span className="trv-hooked__on">{name}{' '}<button type="button" className={`trv-hook${hook ? ' lands' : ''}`} {...(hook || { tabIndex: -1 })}><i>(</i>{says}<i>)</i></button></span></span>{' '}{whole(after.trim())}</>;
 };
 /** Takes a paragraph apart into the lines it has just now, each a line of its own from then on: { from, to, typed, rest }, in letters. */
 function breaks(p, text) {
@@ -414,6 +414,8 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
   const on = (n) => (cue >= n ? ' on' : '');
   // "(not affiliated)": whoever points at it, taps it or presses it calls the lawyer; and then moves away, taps elsewhere, or presses it again.
   const [by, setBy] = useState(null);
+  const lay = useRef(null); // where the mouse lay before the sticker was on
+  const landing = (event) => event.currentTarget.getAnimations().some((one) => one.animationName === 'trv-stuck');
   const hooks = !!said.story && !gone && said.h.includes(HOOK);
   const called = hooks && beat === 0 ? by : null;
   useEffect(() => { if (hooks) flightRef.current.picks?.(said.scene, called ? 0 : -1); }, [called, hooks]);
@@ -430,8 +432,10 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
   }, [called]);
   const hook = hooks && cue >= 1 ? {
     'aria-expanded': !!called,
-    onPointerEnter: (event) => event.pointerType === 'mouse' && setBy('hover'),
-    onPointerLeave: (event) => event.pointerType === 'mouse' && setBy(null),
+    // Only who points at it: not a mouse that lay there already when the sticker came.
+    onPointerEnter: (event) => { if (event.pointerType !== 'mouse') return; lay.current = landing(event) ? [event.clientX, event.clientY] : null; if (!lay.current) setBy('hover'); },
+    onPointerMove: (event) => { if (event.pointerType !== 'mouse' || by) return; if (!lay.current || landing(event)) lay.current = [event.clientX, event.clientY]; else if (Math.hypot(event.clientX - lay.current[0], event.clientY - lay.current[1]) > 6) { lay.current = null; setBy('hover'); } },
+    onPointerLeave: (event) => { if (event.pointerType !== 'mouse') return; lay.current = null; setBy(null); },
     onBlur: () => setBy((was) => (was === 'keys' ? null : was)),
     onClick: (event) => { const how = event.detail === 0 ? 'keys' : 'tap'; setBy((was) => (was === 'hover' ? was : was ? null : how)); },
   } : null;

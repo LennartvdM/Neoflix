@@ -960,6 +960,12 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 484. A mouse that only lies there (2026-12-31)
+
+With the large area of 483 a mouse that rests at the left calls the lawyer by itself. Walked in with the keys and the mouse at 150, 215: he was called a second before the sentence was there, and three before the sticker. So he comes for who points: a mouse that lay there already when the sticker came has to move first (6 px), one that comes from outside calls him at once. *Learnt:* the browser says "enter" when something appears under a mouse that doesn't move, and says nothing more once it is on it. So what counts is the first movement, wherever it began.
+
+And while the slide left, the sentence was for a moment the old one: "(not affiliated)" in full size, a line longer. The sticker stays on it now, on the way out, and on a phone when the second sentence comes.
+
 ### 483. "Not affiliated" is a sticker (2026-12-31)
 
 The owner about the mark of 482: "we still haven't figured 'not affiliated' out". Making it smaller left a note in the middle of a sentence. So six ways on the real slide, on one sheet: the mark, an asterisk with a footnote, squeezed in above, under the sentence, a sticker, only a trademark sign. I would have taken the asterisk. The owner: "5 works best", the sticker.

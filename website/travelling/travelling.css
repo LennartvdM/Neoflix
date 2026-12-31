@@ -779,7 +779,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-hooked { display: block; white-space: nowrap; }
 .trv-hooked__on { position: relative; }
 /* A sticker, a little askew, on the corner of the name. (What one can hit is much larger than what one sees.) */
-.trv-hook { position: absolute; left: calc(100% - 2em); top: -1.05em; margin: 0; padding: 0.42em 0.7em 0.46em; border: 0; border-radius: 0.42em; background: #fff; box-shadow: 0 0.1em 0.5em rgba(60, 80, 160, 0.24); font: 600 max(0.32em, 12.5px)/1 var(--text); letter-spacing: 0.01em; white-space: nowrap; color: var(--brand); rotate: 5deg; transform-origin: 0 60%; cursor: help; pointer-events: auto; -webkit-tap-highlight-color: transparent; animation: trv-stuck 0.34s cubic-bezier(0.3, 0.9, 0.4, 1) 1.9s backwards; }
+.trv-hook { position: absolute; left: calc(100% - 2em); top: -1.05em; margin: 0; padding: 0.42em 0.7em 0.46em; border: 0; border-radius: 0.42em; background: #fff; box-shadow: 0 0.1em 0.5em rgba(60, 80, 160, 0.24); font: 600 max(0.32em, 12.5px)/1 var(--text); letter-spacing: 0.01em; white-space: nowrap; color: var(--brand); rotate: 5deg; transform-origin: 0 60%; cursor: help; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.trv-hook.lands { animation: trv-stuck 0.34s cubic-bezier(0.3, 0.9, 0.4, 1) 1.9s backwards; }
 @keyframes trv-stuck { from { opacity: 0; transform: translateY(-0.5em) rotate(-9deg) scale(1.5); } 72% { opacity: 1; transform: scale(0.96); } }
 .trv-hook i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .pocket .trv-hook { font-size: 0.46em; top: -1.12em; left: calc(100% - 1.3em); }
@@ -788,7 +789,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* It doesn't belong here, and shows it (the owner, 2026-12-31: "warm (visible) yellow on hover so it looks out of place but distinct"). */
 .trv-hook:is(:hover, [aria-expanded='true']) { background: var(--c-odd); }
 .trv-hook { transition: background 0.15s; }
-@media (prefers-reduced-motion: reduce) { .trv-hook { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .trv-hook.lands { animation: none; } }
 .trv-hook:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 /* What the lawyer says: in the letters of the story. What is new is on top; the pile under it goes down, and out of its room (Words.jsx, Disclaimer). */
 .trv-disclaimer { position: absolute; left: 0; top: 0; z-index: 3; display: grid; align-content: start; font: 500 26px/1.32 var(--display); letter-spacing: -0.008em; color: var(--brand); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
