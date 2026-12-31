@@ -21,7 +21,7 @@ const PLACES = [
 ]
 
 // On Framer's canvas there is a picture: this place with its room for words, and the same with the lawyer there. (The other places have the picture the site has of them.)
-const OFFER = ["https://framerusercontent.com/images/OlrKSm8Deaycz1iTCzTPg0H5GnY.webp", "https://framerusercontent.com/images/SA05JBz7SROggVkiUzw3x3IVbpg.webp"]
+const OFFER = ["https://framerusercontent.com/images/OlrKSm8Deaycz1iTCzTPg0H5GnY.webp", "https://framerusercontent.com/images/3xYTOQuIy21d7xdZSTRgMqoWE.webp"]
 
 /**
  * @framerSupportedLayoutWidth fixed
