@@ -69,10 +69,10 @@ export const lettersAt = (n, t, by = 'hover') => {
  * picture ends for him, if that is not at its bottom.
  */
 export const spotIn = (w, h) => {
-  // The words are under the picture there, and have to stay ("people forgot why there's a lawyer in their face"): his case stands on them, and what he says is under them.
+  // The words are under the picture there, and have to stay ("people forgot why there's a lawyer in their face"): he stands behind them, and what he says is under them.
   if (STAGE.phone) return { x: 0.67, y: 0.35, high: 0.345, foot: 0.61 };
   if (STAGE.upright) return { x: 0.68, y: 0.37, high: 0.31, foot: 0.62 };
-  return w > 1.2 * h ? { x: 1 - (0.14 * h) / w, y: 0.5, high: 0.49, beside: true } : { x: 1 - (0.14 * h) / w, y: 0.68, high: 0.37, beside: false };
+  return w > 1.2 * h ? { x: 1 - (0.16 * h) / w, y: 0.5, high: 0.49, beside: true } : { x: 1 - (0.16 * h) / w, y: 0.68, high: 0.37, beside: false };
 };
 /** From the middle of his head to over its top, in those units. */
 export const HEAD_HIGH = 0.54;

@@ -14,8 +14,9 @@
  * "He's a gag. He should be out in front in the face of the camera"; "up and close to the screen, showing he's clearly not part of the play"; "and while hovering he must already peek around the
  * edge of the screen" (the owner, 2026-12-31). He is as dry as can be, and nothing round him is. The moment somebody points at it a very large head comes round the edge of the picture, right
  * before the lens. Yes? He steps in, slams his case down on the bottom edge (everybody jumps), and the play pales behind him (`veil`): he stands on our side of it. He knocks on the glass, and
- * reads (it is what the brand may be named for: "now it's a parody"): very fast, and as if he were on a stage. "He should be more expressive in his animations like a shakespeare play" (the owner, 2026-12-31, LAWYER.md):
- * the small print of a camera, with a hand on his heart, his forehead, and up to heaven (`PLAYS`). What he reads from folds open and open, and piles up (smallprint.js).
+ * reads (it is what the brand may be named for: "now it's a parody"): very fast, and as pompously as can be. "It's about pompous orating with a script in front of you" (the owner, 2026-12-31, LAWYER.md; the
+ * first go acted out every line, and was "a mess"). So he stands like a statue, chest out and chin up, his script held up before him; his head goes with every word he says (`speaks`), and one hand
+ * makes his points (`POINTS`), slowly, one to a paragraph. The script is one long sheet, and gets longer (smallprint.js).
  * Behind him the others notice that nobody is looking at them. Two of them come up from behind, take a leaf each to check, read it, and look at each other (`moves`). No.
  * He gets as far as the name Neoflix: then they have him by the arms, and his papers run after him. A moment later a hand comes back for his case. Somebody points elsewhere sooner: he pulls his head back; or he stops, looks, and goes down behind his case, like a lift, and they go home.
  */
@@ -27,7 +28,7 @@ import { EASY, from, stands, toward } from './scenes/troupe.js';
 import { leaf, smallprint } from './smallprint.js';
 import { spectacles } from './spectacles.js';
 import { STAGE } from '../world.js';
-import { AT, BREAKS, STARTS, spotIn } from './disclaimer.js';
+import { AT, BREAKS, STARTS, WORDS, spotIn } from './disclaimer.js';
 
 /** He comes: round the edge; he has seen who it is; he steps in, his case up; and down. He knocks on the glass, twice. Then he reads. */
 const [PEEKS, STEPS, UP, SLAM, STANDS, READS] = [0.26, 0.95, 1.2, 1.36, 1.42, 2.15];
@@ -40,8 +41,7 @@ const HURRIES = 2.6; // when he has to begin anew he comes in as he did, but so 
 const [KEEPS, RISES] = [7, 0.55]; // called back within so many seconds he goes on where he was (the owner, 2026-12-31): up again, his case first
 const DOWN = 1.75; // so far under it he is not in the picture
 /** Where those two stand to read it: so many times as far as he is, so far beside the middle of his head and so far from each other, and so much lower (under what he says). */
-const STANDS_AT = { wide: { near: 1.75, beside: 0.95, apart: 0.6, lower: 0.5 }, low: { near: 1.4, beside: 1.0, apart: 0.66, lower: 0.1 }, upright: { near: 1.7, beside: 0.62, apart: 0.44, lower: -0.2 } };
-const PILE = 0.54; // his papers: so far beside the middle of his case
+const STANDS_AT = { wide: { near: 1.75, beside: 1.0, apart: 0.56, lower: 0.5 }, low: { near: 1.4, beside: 1.0, apart: 0.66, lower: 0.1 }, upright: { near: 1.7, beside: 0.62, apart: 0.44, lower: -0.25 } };
 const VEILS = [1.3, 1.5, 1.7, 1.9, 2.1]; // so many times as far away as he is
 const GREY = { suit: '#9ba3b4', hair: '#6f788d', tie: '#5c6580', line: '#7f88a0' };
 
@@ -93,39 +93,37 @@ export function counsel() {
 const { out: quick } = ease;
 /** When he begins with a paragraph, and how long he takes. */
 const LASTS = STARTS.map((at, n) => (STARTS[n + 1] ?? BREAKS) - at);
-/** What he does with what he reads: [paragraph, how far into it, how he stands, how he gets there]. `near`: to the lens, 1 is with his forehead against it. `x`: sideways. `low`: on his knees, or up.
- *  His papers are in his left hand, on our side of him (`p`), and are swung about; the other (`o`) is for the great gestures. Big, held for a moment, and on to the next. */
-const PLAYS = poses([
-  [-1, 0, { near: 0.2, x: 0, low: 0, down: 0.1, look: 0, lean: 0, tilt: 0, roll: 0, tall: 1, px: -0.62, py: 1.0, pz: 0.5, ox: 0.42, oy: 0.7, oz: 0.4 }],
-  // Hear, hear! Up with it; a hand on his heart.
-  [AT.mark, 0.02, { px: -0.6, py: 0.95, tall: 0.95 }], [AT.mark, 0.14, { px: -0.92, py: 1.62, pz: 0.35, down: -0.3, look: -0.18, roll: 0.1, tall: 1.07, ox: 0.1, oy: 0.76, oz: 0.6 }, quick], [AT.mark, 0.5, { px: -0.96, py: 1.58, down: -0.22, look: -0.3 }],
-  [AT.mark, 0.62, { px: -0.75, py: 1.05, look: 0.28, down: 0.1, roll: -0.08, tall: 1, ox: 0.34, oy: 1.35, oz: 0.6 }, quick], [AT.mark, 0.96, { look: 0.34, down: 0.05, roll: -0.08 }],
-  // Woe. The back of his hand to his forehead.
-  [AT.forehead, 0.14, { ox: 0.08, oy: 1.62, oz: 0.42, down: -0.55, tilt: -0.3, look: -0.1, roll: -0.12, near: 0.12, px: -0.8, py: 0.72, pz: 0.4 }, quick], [AT.forehead, 0.7, { ox: 0.08, oy: 1.62, tilt: -0.34, down: -0.6 }], [AT.forehead, 0.95, { oy: 1.8, ox: 0.24, tilt: -0.2, down: -0.3 }],
-  // The floor. He bows to it.
-  [AT.floor, 0.4, { down: 0.75, lean: 0.7, tilt: 0, roll: 0.1, look: -0.2, ox: 0.3, oy: 0.55, oz: 0.75, px: -0.95, py: 0.95, near: 0.3 }, quick], [AT.floor, 0.8, { down: 0.75, lean: 0.7 }],
-  // You! No: nobody in particular. He turns away from you, and it hurts him.
-  [AT.your, 0.08, { down: -0.12, lean: 0.2, near: 0.55, look: 0, roll: 0, ox: 0.1, oy: 0.98, oz: 1.05, px: -0.8, py: 1.2, pz: 0.45 }, quick], [AT.your, 0.2, { near: 0.6, tilt: 0.12 }],
-  [AT.your, 0.27, { look: 0.42, tilt: 0 }], [AT.your, 0.34, { look: -0.42 }], [AT.your, 0.41, { look: 0.34, near: 0.5 }], [AT.your, 0.48, { look: 0 }],
-  [AT.your, 0.6, { near: 0.1, look: -0.95, down: -0.35, tilt: 0.16, roll: 0.14, ox: 0.06, oy: 0.8, oz: 0.62, px: -1.0, py: 1.5, pz: 0.25, lean: -0.2 }, quick], [AT.your, 0.86, { look: -1.0, down: -0.42 }], [AT.your, 0.97, { look: -0.6, py: 1.4 }],
-  // So! A finger up; and with it he sweeps away all that might follow.
-  [AT.so, 0.1, { look: 0, down: -0.15, roll: -0.05, tilt: 0, lean: 0.1, near: 0.42, tall: 1.08, ox: 0.38, oy: 1.62, oz: 0.5, px: -0.7, py: 0.85, pz: 0.5 }, quick], [AT.so, 0.55, { near: 0.36, tall: 1.06, oy: 1.66 }],
-  [AT.so, 0.66, { ox: -0.1, oy: 1.0, oz: 0.85, look: -0.35, roll: 0.12, tall: 0.98, px: -0.95, py: 1.1 }, quick], [AT.so, 0.92, { look: 0.2, ox: 0.42, oz: 0.7, roll: -0.08 }],
-  // This large. And their heads: this.
-  [AT.persons, 0.22, { look: 0, down: -0.1, roll: 0, px: -1.05, py: 1.3, pz: 0.3, ox: 0.5, oy: 1.3, oz: 0.35, near: 0.2, tall: 1.05 }, quick], [AT.persons, 0.6, { px: -1.08, py: 1.34 }], [AT.persons, 0.75, { px: -0.62, py: 1.7, pz: 0.3, ox: 0.4, oy: 1.62, tall: 0.96, tilt: 0.12 }, quick],
-  // Alone with his thoughts, and with heaven.
-  [AT.bubbles, 0.2, { px: -0.85, py: 1.72, pz: 0.4, look: -0.45, down: -0.72, tilt: 0.1, ox: 0.12, oy: 0.78, oz: 0.6, tall: 1.04, near: 0.06 }, quick], [AT.bubbles, 0.85, { px: -0.92, py: 1.78, look: -0.52 }],
-  // On his knees: he was made to.
-  [AT.why, 0.12, { low: 0.24, near: 0.5, look: 0, down: -0.18, tilt: -0.14, lean: 0.25, px: -0.72, py: 0.9, pz: 0.55, tall: 0.95, ox: 0.1, oy: 0.8, oz: 0.62 }, quick], [AT.why, 0.6, { tilt: 0.14, low: 0.26, near: 0.56 }], [AT.why, 0.92, { tilt: 0.16 }],
-  // And up again, with a finger at you.
-  [AT.force, 0.2, { low: 0, near: 0.4, tilt: 0, lean: 0, tall: 1.08, ox: 0.24, oy: 1.1, oz: 1.0, px: -0.9, py: 1.2, down: -0.1 }, quick], [AT.force, 0.8, { roll: -0.06 }],
-  // The finale: everything up.
-  [AT.name, 0.3, { near: 0.16, tall: 1.12, px: -0.95, py: 1.8, pz: 0.3, ox: 0.42, oy: 1.72, oz: 0.3, down: -0.5, roll: 0.06, look: -0.1 }, quick], [AT.name, 1, { py: 1.84, down: -0.55 }],
-].map(([n, k, how, by]) => [n < 0 ? -0.4 : STARTS[n] + k * LASTS[n], how, ...(by ? [by] : [])]));
-/** His papers don't go through what he says: where that stands beside him they are swept about under it, wide and low; on a phone they are at the edge soon, and under the bar. */
-const waved = (x, y, beside) => (beside ? [x * 1.12, mix(0.52, 0.99, clamp((y - 0.72) / 1.1))] : [x * 0.74, y > 1.2 ? mix(1.2, y, 0.65) : y]);
-/** How many leaves of it have been folded open by then. */
-const leavesAt = (t) => 1 + 2 * seg(t, 0.15, 0.9, quick) + 5 * seg(t, 2, BREAKS - 2, (v) => v);
+/**
+ * How his head goes with what he says: down on every word, deeper on a long one (`nod`), and a little to the one side and the other, from one weighty word to the next (`sway`). Over a sentence his chin
+ * comes down from high up (`chin`, 1 at its beginning), and at its end he looks up from his script: have you all got that? (`up`)
+ */
+const SPOKEN = WORDS.map((w, i) => ({ ...w, ends: WORDS[i + 1]?.at ?? BREAKS, heavy: clamp((w.letters - 2) / 7) }));
+let heavies = 0;
+SPOKEN.forEach((w) => { if (w.heavy > 0.4) heavies += 1; w.side = heavies % 2 ? 1 : -1; });
+const SAID = STARTS.map((from, n) => { const all = SPOKEN.filter((w) => w.n === n); return { from, to: all.at(-1).at + all.at(-1).takes }; });
+const speaks = (t) => {
+  const i = SPOKEN.findLastIndex((w) => t >= w.at);
+  if (i < 0) return { nod: 0, sway: 0, chin: 1, up: 0 };
+  const w = SPOKEN[i];
+  const k = clamp((t - w.at) / Math.max(w.ends - w.at, 0.1));
+  const one = SAID[w.n];
+  return {
+    nod: Math.sin(Math.PI * Math.min(k * 1.15, 1)) * (0.3 + 0.7 * w.heavy),
+    sway: mix(SPOKEN[i - 1]?.side ?? 0, w.side, ease.sine(clamp(k * 1.4))),
+    chin: 1 - seg(t, one.from, one.to, (v) => v),
+    up: span(t, one.to - 0.3, one.to - 0.12, one.to + 0.1, one.to + 0.3),
+  };
+};
+/** The hand that makes the points, one to a paragraph: a finger up, an open hand, on his lapel. It gets there in its own time, and beats along with the words from there. */
+const [FINGER, OPEN, LAPEL] = [[0.3, 1.12, 0.8], [0.32, 0.86, 0.85], [0.1, 0.8, 0.7]];
+const POINTS = poses([OPEN, FINGER, OPEN, FINGER, LAPEL, OPEN, FINGER, LAPEL, FINGER, FINGER].flatMap(([x, y, z], n) => [
+  [STARTS[n] - 0.1, n ? {} : { x: LAPEL[0], y: LAPEL[1], z: LAPEL[2] }], [STARTS[n] + 0.5, { x, y, z }], [SAID[n].to, { x, y, z }],
+]));
+/** Where he has his script: before him, a little to our side, so that one sees who reads it. (On a phone there is less of him to be seen: higher.) */
+const SCRIPT = { wide: [-0.32, 0.92, 0.78], upright: [-0.42, 1.06, 0.72] };
+
+/** How long it is by then, in sheets: at one paragraph after the other it turns out to be longer. */
+const leavesAt = (t) => 1 + [AT.forehead, AT.your, AT.so, AT.persons, AT.why].reduce((l, n) => l + 0.45 * seg(t, STARTS[n], STARTS[n] + 0.45, ease.land), 0);
 
 /**
  * What goes on behind his back, in seconds of his reading. Is nobody looking at us? They look at each other, and come: on tiptoe, a few steps at a time. A leaf each, to check. They read it, line by line; they look at each other.
@@ -134,6 +132,8 @@ const leavesAt = (t) => 1 + 2 * seg(t, 0.15, 0.9, quick) + 5 * seg(t, 2, BREAKS 
 const [WAVES, COMES, NEAR, LEAF, READS_IT, AGREE, ROUND] = [0.5, 0.17, 0.52, 0.55, 0.6, 0.8, 0.88].map((k) => k * BREAKS).map((v, n) => (n ? v : 0.5));
 const GOES = 4;
 const crept = (t) => 0.9 * Array.from({ length: GOES }, (_, n) => seg(t, mix(COMES, NEAR, n / GOES), mix(COMES, NEAR, (n + 0.72) / GOES), ease.sine) / GOES).reduce((a, b) => a + b, 0);
+
+const begun_ = (is) => (is === 'comes' ? 0 : 1);
 
 export function lawyer() {
   const he = counsel();
@@ -148,7 +148,8 @@ export function lawyer() {
   group.add(he, box, print.group, ...taken, other, ...veils);
   group.visible = false;
   const [spot, foot, eye] = [v3(), v3(), v3()];
-  let [held, sways] = [null, 0]; // where his papers were in the last picture, and which way they go
+  const ends = new THREE.Plane(v3(0, 1, 0), 99); // on a phone: where the picture ends for him
+  he.traverse((o) => { if (o.material) o.material.clippingPlanes = [ends]; });
   let [is, k, called, still] = ['off', 0, false, 0]; // off, comes, reads, leaves, returns, taken; and for how long
   let read = 0;
   let [pales, beat] = [0, 0]; // the play behind him; and how long this picture takes
@@ -157,9 +158,10 @@ export function lawyer() {
   let before = false; // whether he has been here since one came to this slide: then he is in at once
   let [stood, gone] = [false, 0]; // whether he has stood there, so that he has somewhere to go on from; and how long nobody has pointed at it
   let [at, boxed, low] = [null, 0, 0]; // where he is, before the lens; how high his case was when he last turned round; and how high it is
+  let script = 0; // how far he has it out
   let [came, pace] = [0, 0]; // how far those two have come; and how fast they go, 1 is on tiptoe, below 0 is home
   const to = (what) => { [is, k, boxed] = [what, 0, low]; };
-  const begins = () => { [read, held, at, peeks, steps, deep, was, boxed, hides, stood] = [0, null, null, 0, 0, 0, 0, 0, false, false]; to('comes'); };
+  const begins = () => { [read, at, peeks, steps, deep, was, boxed, hides, stood] = [0, null, 0, 0, 0, 0, 0, false, false]; to('comes'); };
   const comes = () => {
     if (!stood || gone > KEEPS) { begins(); return; }
     if (is === 'off') at = null; // (the window may be another by now)
@@ -192,7 +194,7 @@ export function lawyer() {
       [k, beat] = [k + dt * (is === 'comes' && before ? HURRIES : 1), dt];
       if (!called) gone += dt;
       const wanted = is === 'reads' || is === 'returns' ? crept(read) : is === 'taken' && k < OUT ? 1 : 0;
-      const by = is === 'taken' && k >= OUT ? -1 : clamp(wanted - came, -dt * 0.62, dt * (is === 'taken' ? 0.9 : 1.1));
+      const by = is === 'taken' && k >= OUT ? -1 : clamp(wanted - came, -dt * (came < 0.32 ? 0.26 : 0.62), dt * (is === 'taken' ? 0.9 : 1.1));
       came = clamp(came + by);
       pace += ((dt ? by / dt / 0.22 : 0) - pace) * Math.min(1, dt * 14);
       if (is === 'comes' && k > SLAM) stood = true;
@@ -243,16 +245,20 @@ export function lawyer() {
       const knock = is === 'comes' ? Math.max(...[0.28, 0.46].map((s_) => span(k, STANDS + s_ - 0.09, STANDS + s_, STANDS + s_ + 0.03, STANDS + s_ + 0.12))) : 0;
       // The play is behind him, and pales. (Who comes to get him comes out of it.)
       pales = clamp(pales + clamp((is === 'comes' && k > SLAM) || is === 'reads' || is === 'returns' || (is === 'leaves' && !hides && k < SINKS[0]) ? 1 : -1, -1, 1) * beat * 2.2);
-      veil.material.opacity = 1 - (1 - 0.62 * pales * size) ** (1 / VEILS.length);
+      veil.material.opacity = 1 - (1 - 0.8 * pales * size) ** (1 / VEILS.length);
       veils.forEach((one, n) => {
         one.visible = pales > 0;
         one.position.set(mix(at.eye.x, at.x, VEILS[n]) + there, mix(at.eye.y, at.y, VEILS[n]), mix(at.eye.z, at.z, VEILS[n]));
         carpets[n].position.set(0, 0.013 - one.position.y, 15);
       });
-      const does = PLAYS(is === 'comes' ? k - READS : read);
+      const says = speaks(is === 'reads' || is === 'taken' ? read : -1);
+      const point = POINTS(is === 'comes' ? k - READS : read);
+      const reads = begun_(is) * (1 - seg(deep, 0, 0.3));
+      // At his script; up from it at the end of every paragraph.
+      const does = { near: 0.2 + 0.1 * says.up, x: 0, low: 0, tall: 1.03, lean: -0.12, tilt: 0.05 * says.sway * reads, roll: 0, look: reads * (mix(-0.3, 0.02, says.up) + 0.13 * says.sway), down: reads * (mix(0.1, -0.24, Math.max(says.chin * 0.8, says.up)) + 0.34 * says.nod) };
       const shoves = is === 'comes' ? span(k, READS - 0.3, READS - 0.16, READS - 0.04, READS + 0.1) : 0; // his glasses, for what comes now
       he.specs.slides(is === 'comes' && k < READS - 0.12 ? 1 : 0, is === 'comes' ? clamp((k - READS + 0.12) / 0.3) : 0);
-      const word = 0;
+      const word = says.nod;
       const begun = is === 'comes' ? 0 : 1;
       const near = mix(0.2, does.near, begun * (1 - off)) + 0.42 * peers;
       const p = nearer(near);
@@ -265,7 +271,7 @@ export function lawyer() {
         turn: toUs + 0.25 * drags, size, tall: mix(1, does.tall, begun * (1 - off)) - 0.05 * stops + 0.1 * span(e, HAVE - 0.1, HAVE + 0.05, HAVE + 0.2, LIFT + 0.2),
         lean: mix(does.lean, 0, 1 - begun) - 0.15 * off, roll: does.roll * begun * (1 - off) + 0.07 * kicks - 0.16 * drags + 0.4 * round * peeks,
         look: mix(does.look * begun, 0, Math.max(off, seen)) - 0.5 * drags - 0.7 * eyes,
-        down: mix(mix(-0.1, does.down, begun), -0.1, Math.max(off, seen)) - 0.85 * upTo * (1 - round) + 0.17 * word, tilt: does.tilt * begun,
+        down: mix(mix(-0.1, does.down, begun), -0.1, Math.max(off, seen)) - 0.85 * upTo * (1 - round) + 0, tilt: does.tilt * begun,
       };
       // ── his case, on the edge of the picture: slammed down; what he stands behind ──
       const front = 1 - CASE.before;
@@ -275,11 +281,15 @@ export function lawyer() {
       const comes = k < UP ? mix(down, 0.4 * big, seg(k, STEPS - 0.05, UP, quick)) : mix(0.4 * big, 0, seg(k, UP, SLAM, ease.in));
       const lands = is === 'comes' ? span(k, SLAM - 0.01, SLAM + 0.03, SLAM + 0.05, SLAM + 0.24) : 0;
       const fetched = seg(e, TAKEN - 0.22, TAKEN, ease.in);
-      const y = is === 'comes' ? comes : is === 'leaves' ? hides ? down : mix(boxed, down, seg(k, SINKS[1] - 0.05, SINKS[2], ease.in)) : is === 'returns' ? mix(boxed, 0, seg(k, 0, RISES * 0.6, ease.land)) : 0;
+      let y = is === 'comes' ? comes : is === 'leaves' ? hides ? down : mix(boxed, down, seg(k, SINKS[1] - 0.05, SINKS[2], ease.in)) : is === 'returns' ? mix(boxed, 0, seg(k, 0, RISES * 0.6, ease.land)) : 0;
+      // (He puts it away, down there: "his suitcase is in the way, he's reading a paper", the owner. At the end the hand has to feel for it.)
+      const away = is === 'comes' ? seg(k, SLAM + 0.3, SLAM + 0.62, ease.in) : is === 'taken' ? 1 - seg(e, FETCH + 0.1, TAKEN - 0.12, quick) : is === 'leaves' ? 0 : 1;
+      y = is === 'returns' ? mix(boxed, down, seg(k, 0, 0.3, ease.in)) : mix(y, down, away);
       low = y;
       box.position.set(edge.x + there + 1.1 * (is === 'comes' ? 1 - seg(k, STEPS - 0.05, SLAM) : 0) + fetched * 3.6, edge.y + y + 0.14 * span(e, TAKEN - 0.3, TAKEN - 0.18, TAKEN, TAKEN + 1), edge.z);
       box.rotation.set(0, 0.1 + toUs, 0.14 * (is === 'comes' ? 1 - seg(k, UP, SLAM) : 0) - 0.2 * fetched);
       grow(box, size, big);
+      box.visible &&= y > down + 0.005;
       box.scale.y *= 1 - 0.16 * lands;
       box.scale.x *= 1 + 0.08 * lands;
       const reaches = is === 'taken' ? seg(e, FETCH, TAKEN - 0.26, quick) : 0;
@@ -293,24 +303,23 @@ export function lawyer() {
       spot.x -= 0.36 * big * rests;
       const has = grasp(s, spot.toArray());
       // (Round the edge it holds on to that.)
+      const [sx, sy, sz] = STAGE.upright ? SCRIPT.upright : SCRIPT.wide;
+      script = is === 'comes' ? seg(k, READS - 0.38, READS, quick) : is === 'returns' ? Math.max(script, seg(k, 0.15, RISES)) : script;
+      const before_ = [sx, sy - 0.02 * word, sz];
       const l = hold(steps === 0 ? grasp(s, [mix(at.edge, at.eye.x, 0.36 / at.far) + there - 0.03 + 0.6 * (1 - peeks), p.y + HEAD.y - 0.62, p.z + 0.3]) : has, [
         [knocks, [-0.44, 1.12, 0.92 + 0.34 * knock]],
-        [is === 'comes' ? seg(k, READS - 0.4, READS) : 1 - 0.7 * deep, [...waved(does.px, does.py, at.beside), does.pz]],
+        [script * (1 - 0.7 * deep), before_],
       ]);
       const up = is === 'comes' ? seg(k, SLAM, SLAM + 0.16, quick) : 1;
-      const o = hold([0.42, 0.7 - 0.5 * (1 - up), 0.4], [[begun * (1 - off), [does.ox, STAGE.upright ? Math.max(does.oy, 0.86 + 0.3 * does.oz + does.low) : does.oy, does.oz]], [shoves, [0.05, 1.24, 0.7]], [off, [0.5 + 0.1 * kicks, 0.95 + 0.1 * kicks, 0.35]]]);
+      const o = hold([0.42, 0.7 - 0.5 * (1 - up), 0.4], [[begun * (1 - off), [point.x, (STAGE.upright ? Math.max(point.y, 1.06) : point.y) - 0.07 * says.nod * reads, point.z]], [shoves, [0.05, 1.24, 0.7]], [off, [0.5 + 0.1 * kicks, 0.95 + 0.1 * kicks, 0.35]]]);
       stands(he, { ...s, l, r: o }, clock, 5);
-      // (Where his case stands on the words, he went on under it, through them. From the slam until he is lifted there is nothing of him below it.)
-      he.visible = !STAGE.upright || deep < 0.6; // (behind his case by then)
-      he.parts.body.visible = !STAGE.upright || !((is === 'comes' && k > SLAM) || is === 'reads' || is === 'returns' || is === 'leaves' || (is === 'taken' && k < LIFT));
-      // ── the small print: from his hand to the pile beside his case; and when he goes it runs after him ──
-      const leaves = is === 'comes' ? seg(k, READS - 0.35, READS - 0.1) : leavesAt(read);
-      const sinks = is === 'leaves' ? low : is === 'returns' ? low : 0;
+      // (The words are under him there: he ends where they begin, and goes down behind that. Until he is lifted.)
+      ends.constant = STAGE.upright && (is !== 'comes' || k > SLAM) && e < LIFT ? -mix(at.eye.y, edge.y, (at.eye.z - s.z) / (at.eye.z - edge.z)) : 99;
+      // ── his script: from his hand down, to where the picture ends ──
+      const leaves = leavesAt(is === 'comes' ? 0 : read) * script;
       from(s, [l[0], l[1] - 0.03, l[2] + 0.06], spot);
-      sways += ((held === null || !beat ? 0 : clamp((held - spot.x) / beat / 3, -1, 1)) - sways) * Math.min(1, beat * 9);
-      held = spot.x;
-      foot.set(edge.x + there - PILE * big, edge.y + sinks, edge.z);
-      print.shows({ top: spot, foot, eye: eye.copy(at.eye).setX(at.eye.x + there), leaves, big: 1, far: big * 1.05, sways, clock, flees: seg(e, LIFT + 0.05, OUT + 0.55, (v) => v), size: size * (leaves < 1 ? leaves : 1) * (1 - seg(deep, 0.5, 0.95)) });
+      foot.set(0, mix(at.eye.y, edge.y, (at.eye.z - spot.z) / (at.eye.z - edge.z)), 0);
+      print.shows({ top: spot, foot, eye: eye.copy(at.eye).setX(at.eye.x + there), leaves, big: 1, clock, size: size * (1 - seg(deep, 0.5, 0.95)) });
       taken.forEach((one, i) => (one.visible = false));
     },
     /** `i`: 0 the one on our right, 1 the other, who goes round behind him. */
@@ -342,7 +351,8 @@ export function lawyer() {
       const under = lower * (1 - has);
       const on = seg(c, 0, 0.25, ease.sine);
       const there = { x: mix(at.eye.x, p.x + aside, far), z: mix(at.eye.z, p.z, far), y: mix(at.eye.y, p.y + HEAD.y - under, far) - HEAD.y };
-      const [px, pz] = [mix(how.x, there.x, on) + drags * 4.6, mix(how.z, there.z, on)];
+      // (Forward first and then aside, and home the other way round: by the front of the other two, and not through them.)
+      const [px, pz] = [mix(how.x, there.x, seg(c, 0.09, 0.3, ease.sine)) + drags * 4.6, mix(how.z, there.z, seg(c, 0, 0.12, ease.sine))];
       const toUs = Math.atan2(at.eye.x - px, at.eye.z - pz);
       const goes = clamp(Math.abs(pace)); // under way
       const home = seg(-pace, 0.2, 1);
@@ -360,7 +370,7 @@ export function lawyer() {
       const no = agree * Math.sin((t - AGREE) * 15);
       const leaf_ = seg(t, LEAF + d + 0.28, LEAF + d + 0.32) * (1 - seg(t, ROUND + 0.1, ROUND + 0.4));
       const s = {
-        ...how, x: px, z: pz, y: mix(how.y ?? 0, there.y, on) + 0.07 * Math.abs(step) * goes,
+        ...how, x: px, z: pz, y: mix(how.y ?? 0, there.y * (1 - (e ? 0 : home)), on) + 0.07 * Math.abs(step) * goes,
         turn: mix(mix(how.turn, toUs, on) + home * Math.PI * 0.85 * on, i ? 0.75 : -0.75, has * (1 - drags)) + drags * 0.9,
         look: mix(mix(mix(how.look, how.turn > 0 ? -how.turn : -how.turn, waves), toward({ x: how.x, z: how.z, turn: how.turn }, BESIDE[2 - i].x, BESIDE[2 - i].z), puzzled), mix(0.35 * (1 - reads), other * 1.05 + 0.2 * no, agree) + reads * mix(-0.16, 0.16, line), on) * (1 - has),
         down: mix(how.down ?? 0, 0.55 * reads + 0.4 * takes, on),

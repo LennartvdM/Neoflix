@@ -59,6 +59,15 @@ None of these has to be right, and nothing here has to stay because it was built
 
 (newest first)
 
+### 2. The orator (2026-12-31)
+
+The owner, of 1: "It's a mess. Garbage really. The 'shakespeare play' isn't about acting a shakespear play, it's about pompous orating with a script in front of you. Also he loses his head movements synced to the text." And on the way: "his suitcase is in the way, he's reading a paper".
+
+So the poses are gone (`PLAYS`), and so are the pile and everything that flew. He stands like a statue, chin up, his script held up before him: one long sheet that turns out to be longer at one paragraph after the other. His head goes with every word: down on it, deeper on a long one, a little to the
+one side and the other between the weighty ones, his chin down over the sentence, and at its end up from his script, at you (`speaks`; it goes by the same seconds as the letters). One hand makes a point per paragraph and beats along (`POINTS`). What is behind him pales more.
+The case still comes down with a slam, and is put away before he begins; at the end the hand has to feel for it below the edge. On a phone he is cut off where the sentence begins (`ends`), for there was nothing left to hide that.
+What the owner asked for in 1 stands: at the right edge, the text in the middle and fast, the two who come and check a page each and drag him off.
+
 ### 1. The recital (2026-12-31)
 
 Shown first: three directions as strips (behind his back; what he says, happens; the small print grows). Then the owner wrote, and that leads:
