@@ -986,6 +986,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 472. "AI" in the lookup (2026-12-31)
+
+Known since 462: it found nothing. The film does say something about it, in the owner's own aside at "What do you record?" ("AI can help put it together, as long as it runs on a computer of your own"), and leads to *Cutting and blurring*, where there was not a word on it. So it wasn't the lookup: whoever followed that link came to a page that didn't answer. One sentence there, in the row on where one does it, because it is the same rule: the recording doesn't leave the hospital. "ai", "artificial intelligence", "chatgpt" and "copilot" lead there now. **Nothing, still:** "transcript" and "whatsapp"; the pages say nothing on those, and we haven't read anything about them.
+
 ### 471. How the lawyer's act ends, seen again (2026-12-31)
 
 After all that changed in 469, his exit from "This disclaimer remains in force" to the crew being back in the circle, on a desktop and a phone. Nothing to mend: the pile breaks off at "Neofl" and goes with him, the hand comes for his case, the real footage waits for the crew. "(not affiliated)" stays yellow after he is gone, until one moves away: as he said it would.
