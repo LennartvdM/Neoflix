@@ -59,6 +59,10 @@ None of these has to be right, and nothing here has to stay because it was built
 
 (newest first)
 
+### 6. The words stay where they are (2026-12-31)
+
+The owner: "his text can definitely not re-adjust, that's a great way to give anyone trying to read it a headache"; and of how the paragraphs pile up and sink: "the paragraphs are fine". A line could break at the cursor, in the middle of a word. Now where the lines end is measured once, before he begins (`breaks` in `Words.jsx`), and letters are only uncovered. `node scripts/travelling-lawyer-words.mjs` counts letters that ever stand somewhere else in their paragraph than they end: it has to be 0.
+
 ### 5. Slower, and plainer (2026-12-31)
 
 The owner, to the story session: "The background characters shouldn't shake their heads (they already know what's up) and they should read at their own pace, each their own pace, slowly. They're the ones reading carefully rather than droning up absurd boiler plate. The lawyers head moves too fast so make him bob with every two words rather than one." And: "His paper still looks overwrought."

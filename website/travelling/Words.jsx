@@ -79,17 +79,41 @@ const hooked = (text, hook) => {
   const [before, after] = text.split(HOOK);
   return after === undefined || !hook ? whole(text) : <>{whole(before)}<button type="button" className="trv-hook" {...hook}>{HOOK.replace(/ /g, '\u00a0')}</button>{whole(after)}</>;
 };
+/** Takes a paragraph apart into the lines it has just now, each a line of its own from then on: { from, to, typed, rest }, in letters. */
+function breaks(p, text) {
+  const words = p.firstChild;
+  const range = document.createRange();
+  const starts = [];
+  let last = -Infinity;
+  for (const { index, 0: word } of text.matchAll(/\S+/g)) {
+    range.setStart(words, index);
+    range.setEnd(words, index + word.length);
+    const { top, height } = range.getClientRects()[0];
+    if (top > last + height / 2) { starts.push(index); last = top; }
+  }
+  p.textContent = '';
+  return starts.map((from, n) => {
+    const el = document.createElement('span');
+    const [typed, rest] = [document.createElement('span'), document.createElement('span')];
+    const to = starts[n + 1] ?? text.length;
+    el.append(typed, document.createElement('i'), rest);
+    rest.textContent = text.slice(from, to);
+    p.append(el);
+    return { from, to, el, typed, rest };
+  });
+}
 /**
  * What the lawyer reads out (film/disclaimer.js, film/lawyer.js): large, typed as he says it, and it piles up: what is new is typed on top, and pushes what was said down, line by line, until it is
  * out of its room (the owner: "each paragraph sinks down as a new one gets stacked on top"). (The owner, 2026-12-31, of the grey block it was: "ugly and small. Its a
  * disclaimer, not a fine print".) Where the words are under the picture it stands under them, so that one goes on seeing what it is about; elsewhere beside him, or above him where there is no
- * room for that. `by`: how he was called, or null. What is still to come of a clause is there already and not to be seen, so that no word jumps to the next line halfway. Where nothing moves he
+ * room for that. `by`: how he was called, or null. Where its lines end is measured once, before he begins (`breaks`), and after that letters are only uncovered: what one is reading stays where it is ("his text can definitely not re-adjust, that's a great way to give anyone trying to read it a headache", the owner). Where nothing moves he
  * doesn't come, and it is not typed. A screen reader has it in one piece.
  */
 const SAYS = { w: 620, over: 640, least: 290, gap: 22, apart: 28, edge: 16, foot: 0.905, top: 88, heads: 0.6, letters: { phone: 30, upright: 26, wide: 26 }, smallest: 0.7, between: 0.55, first: 0.32, sinks: 11 };
 function Disclaimer({ by, flightRef, still, frame }) {
   const ref = useRef(null);
   const lines = useRef([]);
+  const rows = useRef([]); // of each paragraph, its lines (`breaks`)
   const [last, setLast] = useState(by);
   const kept = useRef({ t: 0, at: -Infinity }); // (where nothing moves the page itself knows how far he was; else lawyer.js does)
   if (by && by !== last) setLast(by);
@@ -118,12 +142,15 @@ function Disclaimer({ by, flightRef, still, frame }) {
       room = (next ? STAGE.h * SAYS.heads : cy - half - SAYS.gap) - top;
     }
     Object.assign(el.style, { width: `${w.toFixed(1)}px`, transform: `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)` });
+    const says = printFor(last || 'hover');
+    lines.current.forEach((p, i) => { if (p) p.textContent = says[i]; });
     const size = SAYS.letters[STAGE.phone ? 'phone' : STAGE.upright ? 'upright' : 'wide'];
     for (let much = 1; much >= SAYS.smallest; much -= 0.05) {
       Object.assign(el.style, { fontSize: `${(size * much).toFixed(1)}px`, height: 'auto' });
       if (el.offsetHeight <= room) break;
     }
     el.style.height = `${Math.max(el.offsetHeight, room).toFixed(1)}px`;
+    rows.current = lines.current.map((p, i) => (p ? breaks(p, says[i]) : []));
   }, [last, by, frame.x, frame.y, frame.tall, STAGE.w, STAGE.h]);
   useLayoutEffect(() => {
     let raf = 0;
@@ -149,10 +176,13 @@ function Disclaimer({ by, flightRef, still, frame }) {
         p.style.visibility = i > n ? 'hidden' : 'visible';
         if (i > n) return;
         const letters = moves && i === n ? lettersAt(i, t, last || 'hover') : says[i].length;
-        const [typed, , rest] = p.children;
-        if (typed.textContent.length === letters) return;
-        typed.textContent = says[i].slice(0, letters);
-        rest.textContent = says[i].slice(letters);
+        rows.current[i].forEach(({ from, to, el, typed, rest }) => {
+          const at = Math.max(from, Math.min(to, letters));
+          el.classList.toggle('at', letters >= from && (letters < to || to === says[i].length));
+          if (typed.textContent.length === at - from) return;
+          typed.textContent = says[i].slice(from, at);
+          rest.textContent = says[i].slice(at, to);
+        });
       });
       const top = lines.current[n];
       const em = parseFloat(getComputedStyle(top).fontSize);
@@ -165,7 +195,7 @@ function Disclaimer({ by, flightRef, still, frame }) {
         const mask = i === n ? 'none' : `linear-gradient(#000 ${(left - 2.6 * em).toFixed(1)}px, transparent ${Math.max(0, left).toFixed(1)}px)`;
         Object.assign(p.style, { transform: `translateY(${is[i].toFixed(1)}px)`, maskImage: mask, WebkitMaskImage: mask });
         // As high as it is by now: a line more, and all that is under it goes down a line.
-        down += (i === n ? p.children[1].offsetTop + 1.15 * em : p.offsetHeight) + SAYS.between * em;
+        down += (i === n ? (p.querySelector('.at')?.offsetTop ?? 0) + 1.15 * em : p.offsetHeight) + SAYS.between * em;
       }
     };
     tick();
@@ -178,7 +208,7 @@ function Disclaimer({ by, flightRef, still, frame }) {
     <>
       <div ref={ref} className={`trv-disclaimer${still ? ' still' : ''}`} aria-hidden="true">
         <b>Disclaimer</b>
-        {printFor(last || 'hover').map((text, n) => <p key={`${last} ${n}`} ref={(el) => (lines.current[n] = el)}><span /><i /><span>{text}</span></p>)}
+        {printFor(last || 'hover').map((_, n) => <p key={`${last} ${n}`} ref={(el) => (lines.current[n] = el)} />)}
       </div>
       <div className="trv-disclaimer__said" role="status">{by ? printFor(by).map((text) => <p key={text}>{text}</p>) : null}</div>
     </>
