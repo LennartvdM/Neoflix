@@ -130,7 +130,7 @@ export const STORY = [
     id: "offer",
     tag: "An idea",
     mark: "Here",
-    h: "So GoPro (not affiliated) to your forehead.",
+    h: "So, a gopro (not affiliated) to your forehead.",
     turn: "And off you go!",
     on: "Put it on",
   },

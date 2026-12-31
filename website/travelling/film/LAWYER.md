@@ -4,7 +4,7 @@
 
 ## What it is
 
-Slide 3 says "So GoPro (not affiliated) to your forehead. And off you go!" Point at "(not affiliated)", tap it, or open it with the keyboard, and a lawyer interrupts the story with a disclaimer. It is the only text on the site that may be absurd. It may be missed: nobody needs it, and nothing in the story depends on it.
+Slide 3 says "So, a gopro (not affiliated) to your forehead. And off you go!" Point at "(not affiliated)", tap it, or open it with the keyboard, and a lawyer interrupts the story with a disclaimer. It is the only text on the site that may be absurd. It may be missed: nobody needs it, and nothing in the story depends on it.
 
 - `film/lawyer.js`: him, his timing, what he does. `film/spectacles.js`: his glasses. `film/disclaimer.js`: the text, its pace, where he stands per window (`spotIn`). `film/headcam.js`: the camera on the lead's forehead.
 - `film/scenes/offer.js`: the scene he walks into. `Words.jsx`, `Disclaimer`: the letters. `travelling.css`, `.trv-disclaimer`.

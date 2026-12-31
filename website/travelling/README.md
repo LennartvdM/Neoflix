@@ -187,7 +187,7 @@ All of it with the beats in between, as a storyboard: `node scripts/travelling-s
 
 1. Procedures rarely leave space for lectures. *Everyone is locked in.*
 2. Everything leans on the lead’s perspective. *But that’s quite hard to share in hindsight.*
-3. So GoPro (not affiliated) to your forehead. *And off you go!*
+3. So, a gopro (not affiliated) to your forehead. *And off you go!*
 4. It goes wherever you go. *And it sees what you see.*
 5. Now everyone can see what you saw. *Your hands, your words, your way with a patient.*
 6. Have a look at it yourself first. *Take your time, nobody else has seen it yet.*

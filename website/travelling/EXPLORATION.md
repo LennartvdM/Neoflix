@@ -960,6 +960,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 486. So, a gopro (2026-12-31)
+
+**The owner:** "So, a gopro (no capitals) to your forehead". Slide 3 reads that now, sticker and all. The lawyer still says GoPro with its capitals: that is how the trademark is written, and he would. And his "So" clause has become true: with a comma behind it, it is an interjection.
+
 ### 485. They mime; only the lawyer talks (2026-12-31)
 
 **The owner:** "The characters (except for the laywer) shouldn't speak. It doesn't work. They're miming and gesticulation and then suddenly the start talking makes it look dysfunctional. It was a bad idea."

@@ -113,7 +113,7 @@ Since 30 December 2026 the lines are the owner's own (`SIXTEEN-SLIDES.md`, which
 - **What you see when the words come:** The camera is held out to the doctor. “Me?” The other two nod.
 - **Then:** The doctor takes it, and turns it the right way round. On it goes. Behind them, a real doctor does the same. The thought over the doctor’s head goes into the camera. The doctor looks round with it. Everyone it points at tidies their cap.
 - **If you stay:** Nobody quite knows what to say about how it looks.
-- **Words now (dark / blue; a phone has the same two):** “So GoPro (not affiliated) to your forehead.” / “And off you go!”
+- **Words now (dark / blue; a phone has the same two):** “So, a gopro (not affiliated) to your forehead.” / “And off you go!”
 - **Words last night:** “The next best thing is simple.” / “Would you wear this?”
 - **Page under it:** Being recorded yourself
 
