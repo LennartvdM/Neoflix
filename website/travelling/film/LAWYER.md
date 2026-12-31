@@ -59,6 +59,10 @@ None of these has to be right, and nothing here has to stay because it was built
 
 (newest first)
 
+### 8. A lighter paper (2026-12-31)
+
+The owner, with a picture of a page going up behind the words: "The dark border of the paper and the white paper itself feel weird and interfere with the text. Probably better to reduce the border of the paper to very light." The border, the white and the lines are all close to the wall behind them now.
+
 ### 7. A stack of A4's (2026-12-31)
 
 The owner: "The paper shouldn't move along with his head. It can move but at different pace, independently. And he should occasionally flip to a new page on his stack of printed A4's."
