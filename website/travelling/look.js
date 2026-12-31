@@ -15,7 +15,7 @@
  */
 export const GROUPS = {
   People: 'Who one meets in the story and on the pages. Each has one colour: that of their cap, their clothes and the line round them, and of whatever is about them.',
-  Colours: 'Cold and quiet. Nothing here is warm: that is kept for what is on a recording.',
+  Colours: 'Cold and quiet. Nothing here is warm, but for one word: that is kept for what is on a recording.',
   Type: 'Two letters: one to say what something is, and one to read.',
   Space: 'Plenty of white, so that there is one thing to look at.',
   Corners: 'Round, as the people are.',
@@ -37,6 +37,7 @@ export const LOOK = [
   { name: 'ink-soft', title: 'Small text', group: 'Colours', type: 'color', value: '#454a6c', says: 'Under it: a source, something to bear in mind', along: { 'ink-mute': '#5c6084' } },
   { name: 'teal', title: 'Labels', group: 'Colours', type: 'color', value: '#0c6a70', says: 'The small capitals over a name' },
   { name: 'accent', title: 'Links', group: 'Colours', type: 'color', value: '#3b5bdb', says: 'Whatever leads somewhere' },
+  { name: 'odd', title: 'Out of place', group: 'Colours', type: 'color', value: '#f0a000', says: '“(not affiliated)”, when it is pointed at. The one warm thing, and it is meant to look like it' },
   { name: 'marker', title: 'Highlighter', group: 'Colours', type: 'color', value: '#b5ebf5', says: 'What is marked in a text, by us or by whoever reads' },
   { name: 'night', title: 'Dark button', group: 'Colours', type: 'color', value: '#0f1628', says: 'The one thing to press' },
   { name: 'ground', title: 'Ground', group: 'Colours', type: 'color', value: '#dfe7f3', says: 'Behind everything', along: { 'ground-light': '#eef3fb', 'ground-deep': '#d3deed', 'ground-edge': '#cfd9e8' } },

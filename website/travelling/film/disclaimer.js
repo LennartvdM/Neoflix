@@ -1,5 +1,5 @@
 /**
- * disclaimer.js: what the lawyer reads out (the owner, SIXTEEN-SLIDES.md, slide 3; word for word, but for "your", put right by the owner on 2026-12-31: "you refers to the proverbial you and no specific person fictional or otherwise", and then what they put in films; and for "so", the same evening, after the owner's draft). The only text on the site that may be absurd.
+ * disclaimer.js: what the lawyer reads out (the owner, SIXTEEN-SLIDES.md, slide 3; word for word, but for "your", put right by the owner on 2026-12-31: "you refers to the proverbial you and no specific person fictional or otherwise", and then what they put in films; and for "so", the same evening, after the owner's draft; and nothing about dying or about hair, "things that make people self-conscious"; a joke here is never on who reads it). The only text on the site that may be absurd.
  *
  * "Hover over '(not affiliated)', or tap it on a phone. A lawyer walks into the picture […] Everyone else freezes. His small print appears next to him as one grey block […]
  * The last line breaks off there, and two of the crew walk him out. […] Move away sooner, and he packs up and leaves. It should also open with the keyboard."
@@ -11,8 +11,8 @@ export const HOOK = '(not affiliated)';
 /** `by`: how it was opened, 'hover', 'tap' or 'keys'. (With the keyboard nobody hovered; what the owner wrote for a finger is as true of a key.) */
 export const printFor = (by) => [
   'Neoflix is not affiliated with, sponsored by or endorsed by GoPro, Inc. GoPro is a trademark of GoPro, Inc.',
-  'For the purposes of this sentence, “forehead” means the area between the eyebrows and the hairline or, where no hairline is present, the area between the eyebrows and a reasonable point.',
-  '“Your” refers to the proverbial you and to no specific person, living, dead or fictional. Any resemblance between the proverbial you and the actual you is unintended and purely coincidental.',
+  'For the purposes of this sentence, “forehead” means the area directly above the eyebrows, up to a reasonable point.',
+  '“Your” refers to the proverbial you and to no specific person, real or fictional. Any resemblance between the proverbial you and the actual you is unintended and purely coincidental.',
   '“So” is intended as an interjection and not as a conjunction or adverb. No causality may be inferred from it.',
   'The persons shown are not to scale. Their heads are.',
   'Thought bubbles remain the property of whoever is thinking them.',
@@ -65,7 +65,7 @@ export const spotIn = (w, h) => {
   // The words are under the picture there, and have to stay ("people forgot why there's a lawyer in their face"): his case stands on them, and what he says is under them.
   if (STAGE.phone) return { x: 0.48, y: 0.355, high: 0.345, foot: 0.61 };
   if (STAGE.upright) return { x: 0.5, y: 0.37, high: 0.31, foot: 0.62 };
-  return w > 1.55 * h ? { x: Math.max(0.77, 1 - (0.42 * h) / w), y: 0.52, high: 0.49, beside: true } : { x: 0.72, y: 0.65, high: 0.4, beside: false };
+  return w > 1.55 * h ? { x: Math.max(0.77, 1 - (0.42 * h) / w), y: 0.52, high: 0.49, beside: true } : { x: 0.72, y: 0.68, high: 0.37, beside: false };
 };
 /** From the middle of his head to over its top, in those units. */
 export const HEAD_HIGH = 0.54;

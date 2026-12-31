@@ -27,10 +27,10 @@ for (const dir of ['travelling', 'travelling/peek', 'wider/figures']) {
     if (dir === 'wider/figures') plain += (text.match(/#[0-9a-f]{6}\b/gi) ?? []).length;
   }
 }
-// (Cold, and nothing as good as black: the owner's rule, for what one begins with.)
+// (Cold, and nothing as good as black: the owner's rule, for what one begins with. But for `odd`, which is to look out of place: the owner's too, 2026-12-31.)
 for (const [name, hex] of Object.entries(colours())) {
   const [r, , b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  if (r > b + 6 || oklch(hex)[0] < 0.15) wrong.push(`${name}: ${hex} is warm, or black`);
+  if ((r > b + 6 && name !== 'odd') || oklch(hex)[0] < 0.15) wrong.push(`${name}: ${hex} is warm, or black`);
 }
 if (wrong.length) { console.error(`[look]\n  ${[...new Set(wrong)].join('\n  ')}`); process.exit(1); }
 const all = Object.values(uses).reduce((a, b) => a + b, 0);

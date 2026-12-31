@@ -31,6 +31,7 @@ const CASE = { w: 0.6, h: 0.36, d: 0.17, before: 0.42, large: 1.15 }; // `before
 /** They come for him; have him; out of the picture; the hand for his case; and are back where they were. */
 const [HAVE, LIFT, OUT, FETCH, TAKEN, BACK] = [0.7, 0.92, 1.75, 2.15, 2.75, 4.9];
 const SINKS = [0.3, 0.85, 1.15]; // somebody pointed elsewhere: he has seen it; he is gone; and his case
+const [KEEPS, RISES] = [7, 0.55]; // called back within so many seconds he goes on where he was (the owner, 2026-12-31): up again, his case first
 const DOWN = 1.75; // so far under it he is not in the picture
 const GREY = { suit: '#9ba3b4', hair: '#6f788d', tie: '#5c6580' };
 
@@ -99,7 +100,7 @@ const nods = (t) => {
 };
 const { out: quick } = ease;
 /** When he pushes his glasses up: after the knocking; when he has found his reasonable point; when it is about their heads; before he says why he is here. In seconds of his reading. */
-const PUSHES = [-0.12, STARTS[1] + 5.35, STARTS[4] + 2.05, STARTS[7] + 0.12, STARTS[8] + 1.5];
+const PUSHES = [-0.12, STARTS[1] + 4.7, STARTS[4] + 2.05, STARTS[7] + 0.12, STARTS[8] + 1.5];
 const pushed = (t) => {
   const at = PUSHES.findLast((one) => t >= one) ?? -9;
   const next = Math.max(...PUSHES.map((one) => span(t, one - 0.2, one - 0.06, one + 0.12, one + 0.28)));
@@ -109,14 +110,14 @@ const pushed = (t) => {
 function reading(t) {
   /** From second `a` of paragraph `n` to second `c` of it, and it takes him `s` seconds. */
   const during = (n, a, c, s = 0.16) => span(t, STARTS[n] + a, STARTS[n] + a + s, STARTS[n] + c, STARTS[n] + c + s);
-  const brow = during(1, 0.9, 5.4);
-  const hair = seg(t, STARTS[1] + 2.0, STARTS[1] + 2.2);
-  const point = seg(t, STARTS[1] + 4.3, STARTS[1] + 4.6); // (a reasonable one)
+  const brow = during(1, 0.95, 4.3);
+  const hair = seg(t, STARTS[1] + 2.5, STARTS[1] + 2.75);
+  const point = seg(t, STARTS[1] + 2.9, STARTS[1] + 3.2); // (a reasonable one)
   // “Your”: anybody out there; no, nobody; a resemblance? He comes closer to see, looks from the one to the other, and waves it away.
   const anybody = during(2, 0.1, 1.1, 0.24);
-  const nobody = during(2, 1.2, 2.8, 0.2);
-  const alike = during(2, 3.03, 4.6, 0.24);
-  const never = during(2, 4.8, 6.0);
+  const nobody = during(2, 1.15, 2.45, 0.2);
+  const alike = during(2, 2.75, 4.15, 0.24);
+  const never = during(2, 4.35, 5.7);
   const since = t - STARTS[2];
   const shakes = Math.sin(since * 17) * Math.max(nobody, never);
   const so = during(3, 0.62, 1.02); // one finger up; and then: neither this, nor that, nor what might follow
@@ -128,7 +129,7 @@ function reading(t) {
   const force = during(8, 0.1, 1.9);
   const name = during(9, 0.0, 9);
   const tap = Math.max(...[0.35, 0.6].map((at) => span(t, STARTS[8] + at, STARTS[8] + at + 0.07, STARTS[8] + at + 0.08, STARTS[8] + at + 0.18)));
-  const eyes = Math.max(alike, never, nobody, 0.8 * anybody, why, name, 0.8 * force, during(1, 4.5, 5.6)); // up from his paper, at you
+  const eyes = Math.max(alike, never, nobody, 0.8 * anybody, why, name, 0.8 * force, during(1, 3.3, 4.5)); // up from his paper, at you
   return {
     near: 0.2 + 0.2 * nobody + 0.46 * alike + 0.36 * why + 0.12 * name - 0.12 * scale,
     down: mix(0.2, -0.16, eyes) - 0.75 * bubbles * (1 - eyes) + 0.4 * floor,
@@ -136,7 +137,7 @@ function reading(t) {
     lean: 0.5 * floor + 0.14 * alike,
     tilt: 0.14 * why + alike * mix(-0.2, 0.2, seg(since, 3.75, 4.15)),
     l: [
-      [brow, [mix(-0.1, -0.02, hair), mix(mix(1.36, 1.62, hair), 1.98, point), mix(mix(0.5, 0.34, hair), 0.1, point)]],
+      [brow, [mix(-0.1, -0.02, hair), mix(mix(1.36, 1.62, hair), 1.78, point), mix(mix(0.5, 0.34, hair), 0.1, point)]],
       [anybody, [mix(-0.2, -0.72, seg(since, 0.2, 1.1)), 1.12, 0.7]],
       [nobody, [-0.44 + 0.09 * shakes, 1.12, 0.9]],
       [alike, [mix(-0.62, -0.42, seg(since, 3.75, 4.15)), 1.1, mix(0.6, 1.05, seg(since, 3.75, 4.15))]],
@@ -165,14 +166,21 @@ export function lawyer() {
   group.add(he, box, sheet, other, veil);
   group.visible = false;
   const spot = v3();
-  let [is, k, called, still] = ['off', 0, false, 0]; // off, comes, reads, leaves, taken; and for how long
+  let [is, k, called, still] = ['off', 0, false, 0]; // off, comes, reads, leaves, returns, taken; and for how long
   let read = 0;
   let [pales, beat] = [0, 0]; // the play behind him; and how long this picture takes
   let [peeks, steps, hides] = [0, 0, false]; // how far his head is round the edge; how far he has stepped in; and that he goes as he came
-  let deep = 0; // 1: under the edge of the picture
-  let [at, boxed] = [null, 0]; // where he is, before the lens; and how high his case was last
-  const to = (what) => { [is, k] = [what, 0]; };
-  const begins = () => { [read, at, peeks, steps, deep, boxed, hides] = [0, null, 0, 0, 0, 0, false]; to('comes'); };
+  let [deep, was] = [0, 0]; // 1: under the edge of the picture; and how far he was when he last turned round
+  let [stood, gone] = [false, 0]; // whether he has stood there, so that he has somewhere to go on from; and how long nobody has pointed at it
+  let [at, boxed, low] = [null, 0, 0]; // where he is, before the lens; how high his case was when he last turned round; and how high it is
+  const to = (what) => { [is, k, boxed] = [what, 0, low]; };
+  const begins = () => { [read, at, peeks, steps, deep, was, boxed, hides, stood] = [0, null, 0, 0, 0, 0, 0, false, false]; to('comes'); };
+  const comes = () => {
+    if (!stood || gone > KEEPS) { begins(); return; }
+    if (is === 'off') at = null; // (the window may be another by now)
+    was = deep;
+    to('returns');
+  };
   /** On the line from the lens through him, that much nearer to it: he is larger, and in the same place of the picture. */
   const nearer = (n) => {
     const by = clamp(n, -1, 1) * 0.42 * clamp(at.far / 4.6, 0.6, 1);
@@ -183,31 +191,36 @@ export function lawyer() {
     group,
     off: () => is === 'off',
     here: () => is,
-    reads: () => (is === 'reads' || (is === 'taken' && k < OUT) ? read : null),
+    reads: () => (is === 'reads' || (is === 'returns' && k > RISES * 0.6) || (is === 'taken' && k < OUT) ? read : null),
     jolts: () => (is === 'comes' ? 0.2 * Math.sin(Math.PI * seg(k, SLAM, SLAM + 0.3, (v) => v)) : 0),
     pales: () => pales, // how far the rest has gone pale for him
     wants(on) {
       if (on === called) return;
       called = on;
-      if (on && is === 'off') begins();
-      if (!on && (is === 'comes' || is === 'reads')) { hides = steps === 0; to('leaves'); }
+      if (on && (is === 'off' || (is === 'leaves' && stood))) comes();
+      if (!on) gone = 0;
+      if (!on && (is === 'comes' || is === 'reads' || is === 'returns')) { [hides, was] = [steps === 0, deep]; to('leaves'); }
     },
-    clears() { [is, called, still, at, boxed, deep, pales] = ['off', false, 0, null, 0, 0, 0]; group.visible = false; },
+    clears() { [is, called, still, at, boxed, deep, pales, stood] = ['off', false, 0, null, 0, 0, 0, false]; group.visible = false; },
     goes(dt) {
       [k, beat] = [k + dt, dt];
+      if (!called) gone += dt;
+      if (is === 'comes' && k > SLAM) stood = true;
       if (is === 'comes' && k > READS) to('reads');
+      else if (is === 'returns' && k > RISES) to('reads');
       else if (is === 'reads') {
         read += dt;
         if (read > BREAKS - HAVE) to('taken');
       } else if (is === 'taken') {
         read = Math.min(read + dt, BREAKS);
+        stood = false; // (he has said it)
         if (k > BACK) to('off');
       } else if (is === 'leaves' && k > (hides ? HIDES : SINKS[2])) {
         to('off');
         if (called) begins(); // (called back while he was going)
       }
       // (They have jumped before they are still.)
-      const holds = (is === 'comes' && k > SLAM) || is === 'reads' || is === 'taken' || (is === 'leaves' && !hides && k < SINKS[1]);
+      const holds = (is === 'comes' && k > SLAM) || is === 'reads' || is === 'returns' || is === 'taken' || (is === 'leaves' && !hides && k < SINKS[1]);
       still += clamp((holds ? 1 : 0) - still, -dt * 3, dt * 9);
       return still;
     },
@@ -226,7 +239,9 @@ export function lawyer() {
       const kicks = off * Math.sin(e * 17);
       if (is === 'comes') [peeks, steps] = [Math.max(peeks, seg(k, 0, PEEKS, ease.land)), seg(k, STEPS, SLAM)];
       if (is === 'leaves' && hides) peeks = Math.min(peeks, 1 - seg(k, 0, HIDES, ease.in));
-      if (is === 'leaves' && !hides) deep = seg(k, SINKS[0], SINKS[1], (v) => v); // slowly, evenly: a lift
+      if (is === 'leaves' && !hides) deep = Math.max(was, seg(k, SINKS[0], SINKS[1], (v) => v)); // slowly, evenly: a lift
+      if (is === 'returns') deep = was * (1 - seg(k, 0.08, RISES, quick));
+      if (is === 'reads') deep = 0;
       const round = 1 - steps; // still round the edge
       const eyes = is === 'comes' ? span(k, 0.34, 0.44, 0.62, 0.72) * round : 0; // at who points there; and at us
       const stops = is === 'comes' ? span(k, SLAM - 0.02, SLAM + 0.05, SLAM + 0.06, SLAM + 0.22) : 0;
@@ -236,12 +251,12 @@ export function lawyer() {
       const knocks = is === 'comes' ? span(k, STANDS + 0.2, STANDS + 0.36, READS - 0.32, READS - 0.14) : 0;
       const knock = is === 'comes' ? Math.max(...[0.46, 0.68].map((s_) => span(k, STANDS + s_ - 0.09, STANDS + s_, STANDS + s_ + 0.03, STANDS + s_ + 0.12))) : 0;
       // The play is behind him, and pales. (Who comes to get him comes out of it.)
-      pales = clamp(pales + clamp((is === 'comes' && k > SLAM) || is === 'reads' || (is === 'leaves' && !hides && k < SINKS[0]) ? 1 : -1, -1, 1) * beat * 2.2);
+      pales = clamp(pales + clamp((is === 'comes' && k > SLAM) || is === 'reads' || is === 'returns' || (is === 'leaves' && !hides && k < SINKS[0]) ? 1 : -1, -1, 1) * beat * 2.2);
       veil.material.opacity = 0.62 * pales * size;
       veil.visible = pales > 0;
       veil.position.set(mix(at.eye.x, at.x, 1 + 0.75 / at.far) + there, mix(at.eye.y, at.y, 1 + 0.75 / at.far), mix(at.eye.z, at.z, 1 + 0.75 / at.far));
       carpet.position.set(0, 0.013 - veil.position.y, 15);
-      const does = reading(is === 'reads' || is === 'taken' ? read : 0);
+      const does = reading(is === 'comes' ? 0 : read);
       const specs = pushed(is === 'comes' ? k - READS : read);
       he.specs.slides(is === 'comes' && k < READS - 0.12 ? 1 : specs.k, is === 'leaves' ? 0 : specs.up);
       const word = is === 'reads' || (is === 'taken' && read < BREAKS) ? nods(read) : 0;
@@ -267,8 +282,8 @@ export function lawyer() {
       const comes = k < UP ? mix(down, 0.4 * big, seg(k, STEPS - 0.05, UP, quick)) : mix(0.4 * big, 0, seg(k, UP, SLAM, ease.in));
       const lands = is === 'comes' ? span(k, SLAM - 0.01, SLAM + 0.03, SLAM + 0.05, SLAM + 0.24) : 0;
       const fetched = seg(e, TAKEN - 0.22, TAKEN, ease.in);
-      const y = is === 'comes' ? comes : is === 'leaves' ? hides ? down : mix(boxed, down, seg(k, SINKS[1] - 0.05, SINKS[2], ease.in)) : 0;
-      if (is !== 'leaves') boxed = y;
+      const y = is === 'comes' ? comes : is === 'leaves' ? hides ? down : mix(boxed, down, seg(k, SINKS[1] - 0.05, SINKS[2], ease.in)) : is === 'returns' ? mix(boxed, 0, seg(k, 0, RISES * 0.6, ease.land)) : 0;
+      low = y;
       box.position.set(edge.x + there + 1.1 * (is === 'comes' ? 1 - seg(k, STEPS - 0.05, SLAM) : 0) + fetched * 3.6, edge.y + y + 0.14 * span(e, TAKEN - 0.3, TAKEN - 0.18, TAKEN, TAKEN + 1), edge.z);
       box.rotation.set(0, 0.1 + toUs, 0.14 * (is === 'comes' ? 1 - seg(k, UP, SLAM) : 0) - 0.2 * fetched);
       grow(box, size, big);
@@ -290,7 +305,8 @@ export function lawyer() {
       const at_ = [0.5 + 0.08 * kicks, 0.84 + does.sheet.y * begun * (1 - off) + 0.05 * kicks - 0.5 * (1 - up) - 0.02 * word, 0.6];
       stands(he, { ...s, l, r: at_ }, clock, 5);
       // (Where his case stands on the words, he went on under it, through them. From the slam until he is lifted there is nothing of him below it.)
-      he.parts.body.visible = !STAGE.upright || !((is === 'comes' && k > SLAM) || is === 'reads' || (is === 'taken' && k < LIFT));
+      he.visible = !STAGE.upright || deep < 0.6; // (behind his case by then)
+      he.parts.body.visible = !STAGE.upright || !((is === 'comes' && k > SLAM) || is === 'reads' || is === 'returns' || is === 'leaves' || (is === 'taken' && k < LIFT));
       from(s, [at_[0] + 0.02, at_[1] + 0.2, at_[2] + 0.02], sheet.position);
       sheet.rotation.set(-0.35 - does.sheet.down * begun, s.turn - 0.25, -0.06 + 0.25 * kicks, 'YXZ');
       grow(sheet, size);

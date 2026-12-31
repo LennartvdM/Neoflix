@@ -1,7 +1,8 @@
 /**
  * spectacles.js: what the lawyer has on his nose (lawyer.js). "Give him annoying glasses" (the owner, 2026-12-31), and after a sheet of twelve pairs: "browline, but simplify it, no temples
  * and no under rim of the glass". The first of those had dark heavy arcs that went down to his nose: "his current ones make him look evil". Nobody here has eyes, so a brow is all there is to
- * read, and one that is heavy and comes down in the middle is a scowl. So: large and round, light, and hanging at the outer ends. A man who has read all of it.
+ * read, and one that is heavy and comes down in the middle is a scowl. So they hang at the outer ends. Then they were large and
+ * round, and thick: "these look like lab glasses", "the blue rims help", "should be thin". So: small, a line of blue, and hardly a pane. A man who has read all of it.
  *
  *   const specs = spectacles()       a group for on a head
  *   specs.slides(k, up)              0 where they belong, 1 down on his nose, if he had one; `up` (0..1): just pushed back, and then they gleam
@@ -10,8 +11,8 @@ import * as THREE from 'three';
 import { HEAD, ball, clamp, clay, mesh, mix, v3 } from './kit.js';
 
 /** A glass: `SQUARE` 1 is an oval, less is squarer. A brow goes over its top from the one degree of ARC to the other, and hangs at its outer end by TILT. */
-const [WIDE, HIGH, SQUARE, APART, Y] = [0.142, 0.136, 0.95, 0.166, 0.075];
-const [ARC, BROW, TILT, TONE] = [[18, 162], 0.017, 0.1, '#646f94'];
+const [WIDE, HIGH, SQUARE, APART, Y] = [0.105, 0.078, 0.62, 0.13, 0.065];
+const [ARC, BROW, TILT, TONE, PANE] = [[16, 164], 0.009, 0.14, '#4a6fe3', 0.45];
 const on = (deg) => {
   const [c, s] = [Math.cos((deg / 180) * Math.PI), Math.sin((deg / 180) * Math.PI)];
   return v3(WIDE * Math.sign(c) * Math.abs(c) ** SQUARE, HIGH * Math.sign(s) * Math.abs(s) ** SQUARE, 0);
@@ -22,7 +23,7 @@ const tube = (points, r, stuff) => mesh(new THREE.TubeGeometry(new THREE.Catmull
 export function spectacles() {
   const g = new THREE.Group();
   const brows = clay(TONE);
-  const pane = new THREE.MeshBasicMaterial({ color: '#bcd4f5', transparent: true, opacity: 0.6, depthWrite: false });
+  const pane = new THREE.MeshBasicMaterial({ color: '#bcd4f5', transparent: true, opacity: PANE, depthWrite: false });
   const light = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.95, depthWrite: false });
   const front = Math.sqrt(HEAD.r ** 2 - APART ** 2 - Y ** 2) + 0.045;
   const gleams = [];

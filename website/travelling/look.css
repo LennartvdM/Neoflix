@@ -29,6 +29,7 @@
   --c-ink-mute: var(--look-ink-mute, #5c6084);
   --c-teal: var(--look-teal, #0c6a70);
   --c-accent: var(--look-accent, #3b5bdb);
+  --c-odd: var(--look-odd, #f0a000);
   --c-marker: var(--look-marker, #b5ebf5);
   --c-night: var(--look-night, #0f1628);
   --c-ground: var(--look-ground, #dfe7f3);

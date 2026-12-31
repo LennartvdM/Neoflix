@@ -776,22 +776,24 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__film.waits { visibility: hidden; animation: none; }
 /* "(not affiliated)", and what the lawyer reads out (Words.jsx, film/disclaimer.js). */
 .trv-hook { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: help; pointer-events: auto; text-decoration: underline dotted; text-decoration-thickness: 0.05em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.16em; -webkit-tap-highlight-color: transparent; }
-.trv-hook:is(:hover, [aria-expanded='true']) { text-decoration-color: currentColor; }
+/* It doesn't belong here, and shows it (the owner, 2026-12-31: "warm (visible) yellow on hover so it looks out of place but distinct"). */
+.trv-hook:is(:hover, [aria-expanded='true']) { color: var(--c-odd); text-decoration-color: currentColor; }
+.trv-hook { transition: color 0.15s; }
 .trv-hook:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-/* What the lawyer says: in the letters of the story, one clause at a time in the same place. */
-.trv-disclaimer { position: absolute; left: 0; top: 0; z-index: 3; display: grid; font: 500 26px/1.32 var(--display); letter-spacing: -0.008em; color: var(--brand); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+/* What the lawyer says: in the letters of the story. What is new is on top; the pile under it goes down, and out of its room (Words.jsx, Disclaimer). */
+.trv-disclaimer { position: absolute; left: 0; top: 0; z-index: 3; display: grid; align-content: start; font: 500 26px/1.32 var(--display); letter-spacing: -0.008em; color: var(--brand); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
 .trv-disclaimer.on { opacity: 1; }
 .trv-disclaimer.still { background: rgba(229, 237, 248, 0.92); box-shadow: 0 0 26px 22px rgba(229, 237, 248, 0.92); } /* (nobody has gone pale for it) */
 .trv-disclaimer b { font: 600 max(0.55em, 13px)/1.3 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.7em; }
-.trv-words .trv-disclaimer p { grid-area: 2 / 1; margin: 0; text-wrap: pretty; opacity: 0; filter: blur(5px); transition: opacity 0.2s, filter 0.2s; }
-.trv-words .trv-disclaimer p.now { opacity: 1; filter: none; transition: none; }
+.trv-words .trv-disclaimer p { grid-area: 2 / 1; position: relative; align-self: start; margin: 0; text-wrap: pretty; opacity: 0.5; transition: opacity 0.35s; }
+.trv-words .trv-disclaimer p.now { opacity: 1; transition: none; }
 .trv-disclaimer p > span:last-child { visibility: hidden; }
 /* Where he is: as wide as nothing, or the words after it would move. */
 .trv-disclaimer i { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: -0.12em; }
 .trv-disclaimer .now i::after { content: ''; position: absolute; inset: 0 auto 0 0.08em; width: 0.1em; background: var(--accent); }
 .trv-disclaimer__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* What he is about. */
-.trv-hook[aria-expanded='true'] { color: var(--accent); text-decoration-style: solid; }
+.trv-hook[aria-expanded='true'] { text-decoration-style: solid; }
 .trv-words__parts + .trv-words__turn { margin-top: 0.5em !important; }
 .trv-words__b { font: 400 19px/1.5 var(--text); color: var(--ink-soft); margin-top: 20px !important; text-wrap: pretty; }
 .trv-words__parts { list-style: none; padding: 0; margin-top: 20px !important; font: 400 18px/1.42 var(--text); color: var(--ink-soft); }

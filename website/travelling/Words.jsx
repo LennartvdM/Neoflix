@@ -7,7 +7,7 @@ import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
 import { real } from './film/palette.js';
 import { AWAY, FINISHED, OVER, THEN, UNFINISHED, finishedAt, letters, unfinishedIn } from './film/unfinished.js';
-import { HEAD_HIGH, HOOK, STARTS, lettersAt, printFor, spotIn } from './film/disclaimer.js';
+import { BREAKS, HEAD_HIGH, HOOK, STARTS, lettersAt, printFor, spotIn } from './film/disclaimer.js';
 import { firstGoes } from './first.js';
 import { PHONE, paced, replies } from './phone.js';
 import { ROUTE_META } from '../shared/routeMeta.js';
@@ -77,16 +77,18 @@ const hooked = (text, hook) => {
   return after === undefined || !hook ? whole(text) : <>{whole(before)}<button type="button" className="trv-hook" {...hook}>{HOOK.replace(/ /g, '\u00a0')}</button>{whole(after)}</>;
 };
 /**
- * What the lawyer reads out (film/disclaimer.js, film/lawyer.js): one clause at a time, large, typed as he says it. (The owner, 2026-12-31, of the grey block it was: "ugly and small. Its a
+ * What the lawyer reads out (film/disclaimer.js, film/lawyer.js): large, typed as he says it, and it piles up: what is new is typed on top, and pushes what was said down, line by line, until it is
+ * out of its room (the owner: "each paragraph sinks down as a new one gets stacked on top"). (The owner, 2026-12-31, of the grey block it was: "ugly and small. Its a
  * disclaimer, not a fine print".) Where the words are under the picture it stands under them, so that one goes on seeing what it is about; elsewhere beside him, or above him where there is no
  * room for that. `by`: how he was called, or null. What is still to come of a clause is there already and not to be seen, so that no word jumps to the next line halfway. Where nothing moves he
  * doesn't come, and it is not typed. A screen reader has it in one piece.
  */
-const SAYS = { w: 470, over: 640, least: 290, gap: 22, apart: 64, edge: 16, foot: 0.905, letters: { phone: 30, upright: 26, wide: 26 }, smallest: 0.7 };
+const SAYS = { w: 470, over: 640, least: 290, gap: 22, apart: 64, edge: 16, foot: 0.905, top: 88, above: 70, heads: 0.575, letters: { phone: 30, upright: 26, wide: 26 }, smallest: 0.7, between: 0.55, first: 0.32, sinks: 11 };
 function Disclaimer({ by, flightRef, still, frame }) {
   const ref = useRef(null);
   const lines = useRef([]);
   const [last, setLast] = useState(by);
+  const kept = useRef({ t: 0, at: -Infinity }); // (where nothing moves the page itself knows how far he was; else lawyer.js does)
   if (by && by !== last) setLast(by);
   // Where he stands is known, and so is where this goes: it stays there. As large as the longest of them can be.
   useLayoutEffect(() => {
@@ -108,41 +110,66 @@ function Disclaimer({ by, flightRef, still, frame }) {
       const next = beside && free >= SAYS.least;
       w = Math.min(next ? SAYS.w : SAYS.over, next ? free : STAGE.w - 2 * SAYS.edge);
       left = next ? cx - half - SAYS.gap - w : Math.max(SAYS.edge, Math.min(STAGE.w - 2 * SAYS.edge - w, cx - w / 2));
-      top = next ? Math.max(VIEW.top + SAYS.edge, cy - half) : VIEW.top + SAYS.edge;
-      room = (next ? cy + half : cy - half - SAYS.gap) - top;
+      // (Beside him the play goes on under it: it ends over their heads.)
+      top = next ? Math.max(SAYS.top, cy - half - SAYS.above) : SAYS.top;
+      room = (next ? STAGE.h * SAYS.heads : cy - half - SAYS.gap) - top;
     }
     Object.assign(el.style, { width: `${w.toFixed(1)}px`, transform: `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)` });
     const size = SAYS.letters[STAGE.phone ? 'phone' : STAGE.upright ? 'upright' : 'wide'];
     for (let much = 1; much >= SAYS.smallest; much -= 0.05) {
-      el.style.fontSize = `${(size * much).toFixed(1)}px`;
+      Object.assign(el.style, { fontSize: `${(size * much).toFixed(1)}px`, height: 'auto' });
       if (el.offsetHeight <= room) break;
     }
+    el.style.height = `${Math.max(el.offsetHeight, room).toFixed(1)}px`;
   }, [last, by, frame.x, frame.y, frame.tall, STAGE.w, STAGE.h]);
   useLayoutEffect(() => {
     let raf = 0;
     const says = printFor(last || 'hover');
-    const begun = performance.now();
+    const goesOn = performance.now() - kept.current.at < 7000 && kept.current.t < BREAKS;
+    const begun = performance.now() - (goesOn ? kept.current.t * 1000 : 0);
+    let [is, before] = [[], begun]; // how far down each one is
     const tick = () => {
       raf = requestAnimationFrame(tick);
       const moves = !still && flightRef.current.prints;
       const t = moves ? flightRef.current.prints('offer') : by ? (performance.now() - begun) / 1000 + 0.01 : null;
       const on = t !== null && t > 0;
       ref.current.classList.toggle('on', on);
-      if (!on) return;
-      const n = STARTS.findLastIndex((at) => t >= at);
+      const now = performance.now();
+      const dt = (now - before) / 1000;
+      before = now;
+      if (!on) { is = []; return; }
+      // (Just before he goes on the pile makes room.)
+      const n = Math.max(0, STARTS.findLastIndex((at) => t >= at - (still ? 0 : SAYS.first)));
       lines.current.forEach((p, i) => {
         if (!p) return;
         p.classList.toggle('now', i === n);
-        if (i !== n) return;
-        const letters = moves ? lettersAt(i, t, last || 'hover') : says[i].length;
-        const [is, , rest] = p.children;
-        if (is.textContent.length === letters) return;
-        is.textContent = says[i].slice(0, letters);
+        p.style.visibility = i > n ? 'hidden' : 'visible';
+        if (i > n) return;
+        const letters = moves && i === n ? lettersAt(i, t, last || 'hover') : says[i].length;
+        const [typed, , rest] = p.children;
+        if (typed.textContent.length === letters) return;
+        typed.textContent = says[i].slice(0, letters);
         rest.textContent = says[i].slice(letters);
       });
+      const top = lines.current[n];
+      const em = parseFloat(getComputedStyle(top).fontSize);
+      const room = ref.current.offsetHeight - top.offsetTop;
+      let down = 0;
+      for (let i = n; i >= 0; i -= 1) {
+        const p = lines.current[i];
+        is[i] = still || is[i] === undefined ? down : is[i] + (down - is[i]) * (1 - Math.exp(-dt * SAYS.sinks));
+        const left = room - is[i];
+        const mask = i === n ? 'none' : `linear-gradient(#000 ${(left - 2.6 * em).toFixed(1)}px, transparent ${Math.max(0, left).toFixed(1)}px)`;
+        Object.assign(p.style, { transform: `translateY(${is[i].toFixed(1)}px)`, maskImage: mask, WebkitMaskImage: mask });
+        // As high as it is by now: a line more, and all that is under it goes down a line.
+        down += (i === n ? p.children[1].offsetTop + 1.15 * em : p.offsetHeight) + SAYS.between * em;
+      }
     };
     tick();
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (by) kept.current = { t: (performance.now() - begun) / 1000, at: performance.now() };
+    };
   }, [by, last, still]);
   return (
     <>
