@@ -776,7 +776,11 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__film + .trv-words__film { margin-top: 14px !important; }
 .trv-words__film.waits { visibility: hidden; animation: none; }
 /* "(not affiliated)", and what the lawyer reads out (Words.jsx, film/disclaimer.js). */
-.trv-hook { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: help; pointer-events: auto; text-decoration: underline dotted; text-decoration-thickness: 0.05em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.16em; -webkit-tap-highlight-color: transparent; }
+.trv-hooked { white-space: nowrap; }
+/* Small enough to read past, clumsy enough to look twice: then it is a trap. (What one can hit is larger than what one sees.) */
+.trv-hook { position: relative; margin: 0 0 0 -0.3em; padding: 0; border: 0; background: none; font: 500 max(0.36em, 12.5px)/1.1 var(--display); letter-spacing: 0; word-spacing: 0; vertical-align: 0.95em; color: inherit; cursor: help; pointer-events: auto; text-decoration: underline dotted; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 0.2em; -webkit-tap-highlight-color: transparent; }
+.pocket .trv-hook { font-size: 0.52em; vertical-align: 0.6em; } /* (as small as it can be and still be read there) */
+.trv-hook::before { content: ''; position: absolute; inset: -12px -14px -14px -6px; }
 /* It doesn't belong here, and shows it (the owner, 2026-12-31: "warm (visible) yellow on hover so it looks out of place but distinct"). */
 .trv-hook:is(:hover, [aria-expanded='true']) { color: var(--c-odd); text-decoration-color: currentColor; }
 .trv-hook { transition: color 0.15s; }

@@ -71,13 +71,15 @@ const place = ({ x, y, w, hold }, card = null) => {
   return { left: x, top: y, width: w, translate: goes === '0%' ? undefined : `0 ${goes}` };
 };
 /** A headline never breaks inside a word: "opt-out" stays whole. And a few words of the story stay together. */
-const TIGHT = [/leave space/, /your time,/, /\(not affiliated\)/];
+const TIGHT = [/leave space/, /your time,/, /\(not affiliated\)/, /to your(?= forehead)/];
 const whole = (text) => TIGHT.reduce((t, r) => t.replace(r, (bit) => bit.replace(/ /g, '\u00a0')), text).split(/(\S+-\S+)/).map((bit, n) => (n % 2 ? <span key={bit} className="trv-whole">{bit}</span> : bit));
 
 /** The same, with what one can point at in it as a button. */
 const hooked = (text, hook) => {
   const [before, after] = text.split(HOOK);
-  return after === undefined || !hook ? whole(text) : <>{whole(before)}<button type="button" className="trv-hook" {...hook}>{HOOK.replace(/ /g, '\u00a0')}</button>{whole(after)}</>;
+  if (after === undefined || !hook) return whole(text);
+  // It is a mark on the name before it, as small as a ™ (the owner, 2026-12-31: "takes a huge part of the text and breaks up the message"), and all of that stays on one line.
+  return <><span className="trv-hooked">{before}<button type="button" className="trv-hook" {...hook}>{HOOK.replace(/ /g, '\u00a0')}</button></span>{whole(after)}</>;
 };
 /** Takes a paragraph apart into the lines it has just now, each a line of its own from then on: { from, to, typed, rest }, in letters. */
 function breaks(p, text) {

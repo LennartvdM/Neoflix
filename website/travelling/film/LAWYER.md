@@ -115,3 +115,5 @@ Tried and dropped: silences in which he looks round and they freeze (it broke th
 
 Outside his own files: `Words.jsx` (`SAYS` and the room in `Disclaimer`), `travelling.css` (the walk-on button is out of sight while a mouse points at the words), `offer.js` (the footage goes when his head comes round the edge), `told.js` (what a screen reader is told).
 `scripts/travelling-lawyer.mjs` stopped halfway on `--leave` with a mouse: what the page called off went on. Mended.
+
+**Merged into the story on 2026-12-31** (EXPLORATION.md, 482). "(not affiliated)" is a small mark behind the name since then, no longer in the size of the sentence.

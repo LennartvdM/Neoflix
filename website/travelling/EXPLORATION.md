@@ -40,7 +40,6 @@ first, or it is done twice. No check should depend on what the words are or how 
 **Only you can say**
 
 - **The old toolbox:** how long it stays beside the new pages; the PowerPoint that compares care to Formula 1, keep it or not; who reads the legal lines of the sample protocol (`wider/OLD-TOOLBOX.md`).
-- **The lawyer:** good enough for the story? His own session, `film/LAWYER.md`.
 - **Framer:** the newer version waits for your yes, and the entry for the Awards closes on 31 January 2027.
 - **Is it smooth on your phone,** and on a computer with a graphics card? Here it can only be counted, not timed.
 
@@ -960,6 +959,15 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - **Glasses.** Nobody here has eyes, so a brow is all there is to read; heavy, dark and coming down in the middle is a scowl. So they hang a little at the outer ends. First large, round and thick: "you picked a wrong set, these look like lab glasses"; it is the big pane that does that. Now thin, blue ("the blue rims help"), small and a little square, with hardly any pane; chosen out of six on his head. (`film-strip.mjs --swap` tries one thing otherwise in one file.)
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
+
+### 482. The lawyer is in, and "(not affiliated)" is a mark (2026-12-31)
+
+The owner, in his session: "yeah that's good enough". Merged (4410d40): 0 of 809 letters move while they're typed. And then: "the only thing that bothers me is that [not affiliated] takes a huge part of the text and breaks up the message … a balance between someone noticing that a brand is being promoted clumsily, investigating and then noticing it was a trap to a gag".
+
+It stood in the size of the sentence, on a line of its own, so the sentence couldn't be read without it. Now it is a mark on the name, like a trademark sign that says too much: "So GoPro(not affiliated) / to your forehead." The first line is the clumsy plug, the dotted line under the mark is the reason to look, yellow and the lawyer are the trap. The words are the same ones, and are read aloud the same.
+
+- **"So" stays with it.** In the owner's window (900 wide) it stood alone on a line first. And "to your" stays together.
+- **On a phone it is half the sentence's size** instead of a third: at a third it was 9 px. What one can hit is larger than what one sees, everywhere.
 
 ### 481. Does anything move while one reads? (2026-12-31, nothing changed)
 
