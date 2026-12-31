@@ -29,7 +29,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 **Before it can go live**
 
-1. **neoflix.care goes to the Framer version** (your yes, 2026-12-31). It is published; what is left is the domain: `framer/LOG.md`, 14. The old site stays whole at neoflixduplicate.netlify.app, so nothing has to go into `main` for it (`wider/TOGETHER.md` is for if you ever want that).
+1. **neoflix.care goes to the Framer version** (your yes, 2026-12-31). It is published, on story.neoflix.care. The domain itself is no hurry and has an order to it: `framer/LOG.md`, 14. The old site stays whole at neoflixduplicate.netlify.app, so nothing has to go into `main` for it (`wider/TOGETHER.md` is for if you ever want that).
 2. **Leiden has to have seen it.** The pages say "we" and that the wording isn't the researchers'. Who is "we", and has the team read them?
 3. **The fifteen questions for Veerle** are ready to send: `wider/QUESTIONS.md`. Four of them are your own points to check: all four units happy with "They've figured out the awkward parts"; the filmed session, real or partly acted; the lawyer's last line about the name; and whether the units stand behind being paraphrased as "we".
 4. **The people in the real footage** are recognisable. Have they agreed to be seen on this site?
