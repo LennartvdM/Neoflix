@@ -186,3 +186,9 @@ The owner: "Build the sample." The third slide and "Does it work?" stand in a pr
 ## 16 · "How this site is made" (2026-12-31)
 
 The owner: "Make that page." A 23rd page, live since `971388616`. It came in by the ordinary way (code, cms, sheet, publish). What it brought up: a page without a source showed "Where this is from" with nothing under it (the FAQ had that too): the notes are now only visible when Sources is set (`visible: {from, transforms: [{name: 'isSet'}]}`), and `content.mjs` sends nothing where there is nothing. A figure in half a page here is about 27em wide, so a rule for phones has to stay under that. Neither neoflix.care nor a framer.app address refuses to be shown in a frame.
+
+## 17 · The lawyer slide from parts (2026-12-31)
+
+The owner: "Rebuild the lawyer slide". What it is: `native/README.md`, the second half. On neoflix.care it is the third picture on "How this site is made" (live version `84941b7ec`, 144 parts).
+**The film engine got a door for this** (`engine/scene.jsx`): `story`, `points`, `calls`, `plays`, `tells`. Left alone they change nothing for the live site.
+**Learnt about Framer:** a state inherits from the primary one only, so what is changed in "Tablet" has to be changed in "Tablet, lawyer" and "Tablet, paused" as well. A new frame is white until `fill: null`. A list of texts goes in as `[{ value: 'text' }]`. `createComponentFromFrame` makes a component of layers, and what set a state in there comes out as an event by itself. A width of `1fr` only works in a stack. An upload address is good for a few minutes: ask for it after the build, not before.

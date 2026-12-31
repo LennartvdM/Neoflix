@@ -20,6 +20,9 @@ const PLACES = [
     ["fork", "The eight questions", "fork"],
 ]
 
+// On Framer's canvas there is a picture: this place with its room for words, and the same with the lawyer there. (The other places have the picture the site has of them.)
+const OFFER = ["https://framerusercontent.com/images/OlrKSm8Deaycz1iTCzTPg0H5GnY.webp", "https://framerusercontent.com/images/SA05JBz7SROggVkiUzw3x3IVbpg.webp"]
+
 /**
  * @framerSupportedLayoutWidth fixed
  * @framerSupportedLayoutHeight fixed
@@ -30,6 +33,7 @@ export default function LivingScene(props: any) {
     const { place = "offer", framing = "story", plays = true, points = true, lawyer = false, cue = "", label = "", style } = props
     const still = useIsStaticRenderer()
     const picture = (PLACES.find(([name]) => name === place) || PLACES[2])[2]
+    const drawn = place === "offer" && framing === "story" ? OFFER[lawyer ? 1 : 0] : media[`travelling/places/${picture}.webp`]
     const tells = React.useCallback((second) => {
         if (cue) ((globalThis as any).__CUES ||= {})[cue] = second
     }, [cue])
@@ -40,7 +44,7 @@ export default function LivingScene(props: any) {
             style={style}
             label={label}
             given={{ place, story: framing === "story", plays, points, calls: lawyer, tells, look: lookFrom(props) }}
-            before={still ? <img src={media[`travelling/places/${picture}.webp`]} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : null}
+            before={still ? <img src={drawn} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : null}
         />
     )
 }

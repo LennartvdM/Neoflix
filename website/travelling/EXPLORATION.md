@@ -39,7 +39,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 **Only you can say**
 
-- **The sample with Framer's own tools** (488) is on neoflix.care/questions/how-this-is-made (489). Its lawyer as nested parts with small code modules of our own (see 489), or leave it as it is?
+- **The slide made three times** (488 to 490) is on neoflix.care/questions/how-this-is-made: as it is, without code, and from parts with two small tools of our own. Is one of them what you want to show the jury first?
 - **The old toolbox:** how long it stays beside the new pages; the PowerPoint that compares care to Formula 1, keep it or not; who reads the legal lines of the sample protocol (`wider/OLD-TOOLBOX.md`).
 - **Framer:** the entry for the Awards closes on 31 January 2027.
 - **Is it smooth on your phone,** and on a computer with a graphics card? Here it can only be counted, not timed.
@@ -960,6 +960,13 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - **Glasses.** Nobody here has eyes, so a brow is all there is to read; heavy, dark and coming down in the middle is a scowl. So they hang a little at the outer ends. First large, round and thick: "you picked a wrong set, these look like lab glasses"; it is the big pane that does that. Now thin, blue ("the blue rims help"), small and a little square, with hardly any pane; chosen out of six on his head. (`film-strip.mjs --swap` tries one thing otherwise in one file.)
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
+
+### 490. The lawyer slide from parts (2026-12-31)
+
+The owner: "Rebuild the lawyer slide", after "I was wondering if there aren't smarter, more impressive ways to do things, nesting stuff, or maybe creating framer code modules in which you add the tools".
+**Expected:** far fewer states, and a lawyer who remembers where he was. **Built:** two tools for Framer, a living scene (the film as one layer with controls) and a typist, which share a cue; everything else nested components of Framer's own. Nine states instead of 39.
+**Seen:** as a still picture hardly to be told from the real one. In an upright window the words stood over the people, because the film took its upright framing while the words stayed at the left; only a phone has that framing now. With less movement the paragraphs stood over a thought cloud; they have a quiet ground there.
+On "How this site is made" the three stand in a row, with a part about the third. Details: `framer/native/README.md`, `framer/LOG.md` 17. **Kept.**
 
 ### 489. How this site is made (2026-12-31)
 

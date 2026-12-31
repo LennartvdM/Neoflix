@@ -95,10 +95,10 @@ export default function Typist(props: any) {
     }, [canvas, words, cue, remembers, gap, older, behind])
 
     const base: React.CSSProperties = { ...font, color, margin: 0, textWrap: "pretty" as any }
-    // On the canvas: as if the first three have been said, the newest on top.
+    // On the canvas: as if the first three have been said, the newest on top. (In a state where it doesn't type, it isn't there.)
     if (canvas) {
         return (
-            <div style={{ ...style, position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap }}>
+            <div style={{ ...style, position: "relative", overflow: "hidden", display: "flex", flexDirection: "column", gap, opacity: types ? 1 : 0 }}>
                 {paragraphs.slice(0, 3).reverse().map((text, i) => <p key={i} style={{ ...base, opacity: i ? older : 1 }}>{text}</p>)}
             </div>
         )
