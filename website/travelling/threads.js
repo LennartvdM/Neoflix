@@ -173,6 +173,7 @@ export const THREADS = [
     id: 'other-departments', name: 'Other departments',
     stops: stops(
       ['a-mistake', 'What courts have said', 'Two court cases about trauma teams'],
+      ['elsewhere', 'When it’s a conversation', 'Appointments and difficult news, recorded'],
       ['elsewhere', 'An open ward in Sydney'],
       ['elsewhere', 'A protocol that was acted out first'],
       ['elsewhere', 'Where else it has been done'],

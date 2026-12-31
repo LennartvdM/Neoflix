@@ -986,6 +986,12 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 473. A chat at the bedside counts too, and now there is something about it (2026-12-31)
+
+After 472 I read the page under each slide against what the slide says. One didn't hold: slide 12 ("It doesn't have to be a procedure. A chat at the bedside counts too.") led to *Outside neonatology*, trauma and operations, with not a word on recording a conversation. **New there, first:** *When it's a conversation*, and the slide leads straight to it (`PARTS`). Read for it: Ho 2019 in full (open licence; five rheumatologists in Vancouver, twenty appointments, looked at by each other and then by themselves), Boss 2016 the summary only (nineteen conversations with parents on a neonatal ward, sound only), and what the old toolbox says on camera and sound. A drawing beside it (`conversation`), a stop on the thread *Other departments*, and the lookup knows "conversation", "consultation", "bad news".
+One of the five said of it: "The main and most powerful element in this whole thing is getting to see yourself." That is slides 6 and 7, from people who had nothing to do with Neoflix.
+**Learned:** in a check on a phone the right arrow is the next *place* and the down arrow the next *sentence*; "Read more" is there only after the last one. Twice I took my own wrong key for a fault.
+
 ### 472. "AI" in the lookup (2026-12-31)
 
 Known since 462: it found nothing. The film does say something about it, in the owner's own aside at "What do you record?" ("AI can help put it together, as long as it runs on a computer of your own"), and leads to *Cutting and blurring*, where there was not a word on it. So it wasn't the lookup: whoever followed that link came to a page that didn't answer. One sentence there, in the row on where one does it, because it is the same rule: the recording doesn't leave the hospital. "ai", "artificial intelligence", "chatgpt" and "copilot" lead there now. **Nothing, still:** "transcript" and "whatsapp"; the pages say nothing on those, and we haven't read anything about them.

@@ -26,6 +26,7 @@ export const WHERE = {
     'Does this site keep track of visitors?': { ...beside('crumbs'), holds: ['It sets no cookies'] },
   },
   elsewhere: {
+    'When it’s a conversation': { ...beside('conversation'), holds: ['point the camera at yourself and not at them'] },
     'An open ward in Sydney': { ...beside('curtain'), holds: ['with a curtain, some tape or a sign'] },
     'A protocol that was acted out first': { ...beside('acted'), holds: ['six times in all'] },
     'Where it made little difference': { ...beside('alike'), holds: ['there was no clear difference between them'] },

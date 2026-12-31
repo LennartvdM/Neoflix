@@ -1092,6 +1092,12 @@ So the sessions changed along the way. They added a closing round, in which the 
   ],
   elsewhere: [
     {
+      kind: 'history', name: 'When it’s a conversation',
+      text: 'Five rheumatologists in Vancouver each had four ordinary appointments recorded, with patients they already knew and who had agreed to it in writing. There was a small camera in the room and nobody else. They looked at each other’s first and wrote their comments into the recording, and a couple of weeks later they looked at their own.\n\nFor one of them the most powerful part was “getting to see yourself”. Another found that your own style is different from what you think it is. They also got a lot out of seeing how a colleague talks to patients. But they knew each other well, and some wondered whether everybody hadn’t been a little too kind. Patients may have kept something difficult to themselves as well, because of the camera.\n\nWith parents on a neonatal ward it has been done with only the sound. In nineteen conversations about difficult news at a hospital in Baltimore, the doctors did about two thirds of the talking. The parents asked few questions, and were asked few.\n\nIf you’d like to try it, ask the family beforehand, and point the camera at yourself and not at them. Here you do need [the sound](/questions/what-is-recorded#The sound in Leiden), so people can be recognised by their voices. And an ordinary conversation is a better one to begin with than the hardest one of the week.',
+      note: 'Of the conversations in Baltimore we have only read the summary. The last paragraph is mostly our own suggestion; the old toolbox has the camera and the sound.',
+      from: ['Ho 2019', 'Boss 2016', 'Toolbox 8.3', 'Toolbox 3.3'],
+    },
+    {
       kind: 'history', name: 'An open ward in Sydney',
       text: 'An intensive care unit in Sydney had been built as one open space. That was safe in one way, because you could always find each other, and less so in another, because anybody could be interrupted at any moment.\n\nResearchers interviewed the staff, watched them at work for five weeks, and looked at recordings with them in four group discussions. It turned out that they were already solving part of it themselves, with a curtain, some tape or a sign, and sometimes simply by where they stood. Afterwards they used the same approach for other places on the ward that gave trouble.\n\nIt was a study of how people work. It didn’t count whether there were fewer interruptions afterwards.',
       note: 'We have only read the summary.',

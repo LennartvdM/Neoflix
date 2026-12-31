@@ -94,6 +94,18 @@ export const Unseen = () => (
   </Scene>
 );
 
+/** When it's a conversation: the two of them at the bed, and the camera behind the parent, so that it sees whose work it is. */
+export const Conversation = () => (
+  <Scene>
+    <Shade x={32} w={24} /><Shade x={90} w={26} /><Shade x={148} w={24} /><Shade x={200} w={16} />
+    <Stroke d="M74 174 V198 M106 174 V198" w={4} /><rect x="60" y="165" width="60" height="10" rx="5" fill="var(--c-wash)" stroke={LINE} strokeWidth="1.7" /><Child x={90} y={154} k={0.8} />
+    <path d="M200 112 L190 198 M200 112 L212 198 M200 112 V192" stroke={LINE} strokeWidth="3.6" strokeLinecap="round" /><rect x="186" y="92" width="30" height="21" rx="5" fill="var(--c-pen-dark)" /><rect x="180" y="97" width="8" height="11" rx="2.4" fill="var(--c-pen-dark)" /><path d="M179 99 L4 92 V178 L179 107 Z" fill="var(--c-doctor-light)" opacity="0.2" />
+    <Person x={30} y={FLOOR} k={1.02} as="doctor" look={0.85} hands={[]} /><Person x={150} y={FLOOR} k={1.02} as="partner" look={-0.85} hands={[]} />
+    <g className="nfg-a-up"><Hand x={58} y={160} as="doctor" r={7.4} /></g><Hand x={125} y={161} as="partner" r={7.4} />
+    <Bubble x={56} y={98}  line={BLUE}><Stroke d="M-8 -3 h16 M-8 3 h10" w={2.6} c={BLUE} /></Bubble><Bubble x={124} y={82} to={-1} line={LINE}><Stroke d="M-3 -4 q3 -4 5.4 -0.6 q1 2.6 -2.4 4.4 v1.6 M0 5.4 v0.2" w={2.6} c="var(--c-senior)" /></Bubble>
+  </Scene>
+);
+
 /** Acting it out where it would happen: whoever plays the patient is a colleague, and says so. */
 export const Rehearsed = () => (
   <Scene>
