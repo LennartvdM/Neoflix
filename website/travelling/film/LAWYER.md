@@ -59,6 +59,12 @@ None of these has to be right, and nothing here has to stay because it was built
 
 (newest first)
 
+### 4. Glasses over a paper (2026-12-31)
+
+The owner, of 3: "just let him hold the paper in front of his face with his glasses poking out above". So: facing us, his paper before his face in both hands (`PAPER`), his glasses above it, bobbing with the words and going along the lines; after a full stop they come up, at you. No gestures, no turning.
+Then: "slightly higher up and the paper currently looks like a newspaper". So one upright sheet with a heading, higher; it doesn't get longer any more, for a document doesn't.
+What was found on the way and stays: nothing goes by paragraphs; the case is put away; the two come up in one go.
+
 ### 3. He reads (2026-12-31)
 
 The owner, of 2: "better but still sloppy. He's not reading the paper and the character approach in increments per paragraph but the paragraphs themselves aren't any interactive increments and therefore a category error".

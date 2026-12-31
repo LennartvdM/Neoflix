@@ -1,24 +1,23 @@
 /**
- * smallprint.js: the script the lawyer reads from (lawyer.js). It is one long sheet: he holds its top up before him, and it hangs down from there, and gets longer until it goes out of the picture. "The small print grows"
- * (the owner, 2026-12-31). There is no pile and nothing flies about ("too much paper and too detailed, it's still just classic southpark fidelity"; "a mess"); three thick lines to a sheet, and it is
- * paper: "it shouldn't be tablets. They can bend and such, like actual paper".
+ * smallprint.js: the document the lawyer reads from (lawyer.js), and the leaves the others take to check. One sheet, upright, with a heading and four thick lines: wider than it is high it was a newspaper (the owner,
+ * 2026-12-31), and with more on it "too detailed, it's still just classic southpark fidelity". And it is paper: "it shouldn't be tablets. They can bend and such, like actual paper".
  *
  *   const print = smallprint()
  *   print.group
- *   print.shows({ top, foot, faces, leaves, big, clock, size })
- *        `top`: his hand; `foot`: how high the bottom edge of the picture is there; `leaves`: how long it is, in sheets; `big`: how large one is; `faces`: which way, 0 is at us
- *   leaf()                           one sheet by itself, to hold between two hands
+ *   print.shows({ top, foot, faces, big, clock, size })
+ *        `top`: the middle of its top; `foot`: how high the bottom edge of the picture is there; `big`: how large it is; `faces`: which way, 0 is at us
+ *   leaf()                           one by itself, to hold between two hands
  */
 import * as THREE from 'three';
 import { clamp, clay, ease, mesh, mix, seg, v3 } from './kit.js';
 
-const [WIDE, HIGH] = [0.54, 0.42];
+const [WIDE, HIGH] = [0.44, 0.62];
 
-/** Three thick lines, and an edge as everybody here has. (Drawn by number: no picture, and a script without a window can make it too.) */
+/** A heading and four thick lines, and an edge as everybody here has. (Drawn by number: no picture, and a script without a window can make it too.) */
 let drawn = null;
 function print() {
   if (drawn) return drawn;
-  const [w, h] = [270, 210];
+  const [w, h] = [220, 310];
   const px = WIDE / w;
   const inside = (x, y, a, b, r) => r - Math.hypot(Math.max(Math.abs(x) - a + r, 0), Math.max(Math.abs(y) - b + r, 0)); // how far within a rounded one of half `a` by half `b`
   const [paper, edge, ink] = ['#ffffff', '#7484b4', '#b4c0da'].map((c) => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; });
@@ -26,7 +25,7 @@ function print() {
   for (let j = 0; j < h; j += 1) for (let i = 0; i < w; i += 1) {
     const [x, y] = [(i + 0.5) * px - WIDE / 2, (j + 0.5) * px - HIGH / 2];
     const rim = clamp((inside(x, y, WIDE / 2, HIGH / 2, 0.035) - 0.012) / px + 0.5);
-    const line = Math.max(...[0.18, 0.18, 0.1].map((half, n) => clamp(inside(x - half + 0.18, y - 0.1 + n * 0.1, half, 0.017, 0.017) / px + 0.5)));
+    const line = Math.max(...[[0.075, 0.2], [0.15, 0.09], [0.15, 0.01], [0.15, -0.07], [0.085, -0.15]].map(([half, at]) => clamp(inside(x - half + 0.15, y - at, half, 0.017, 0.017) / px + 0.5)));
     const c = paper.map((v, n) => mix(mix(edge[n], v, rim), ink[n], line * rim));
     data.set([...c, 255], (j * w + i) * 4);
   }
@@ -57,7 +56,7 @@ function sheet(rows, cols = 8) {
 export function leaf() {
   return mesh(sheet(8).bends((u, k, p) => {
     const over = (1 - seg(k, 0, 0.45, ease.sine)) ** 2;
-    p.set((u * WIDE) / 2, HIGH * (0.5 - k) - 0.05 * over, -0.07 * (1 - u * u) - 0.08 * over + 0.05 * k * k);
+    p.set((u * WIDE) / 2, HIGH * (0.5 - k) - 0.03 * over, -0.05 * (1 - u * u) - 0.06 * over + 0.05 * k * k);
   }), stuff());
 }
 export function smallprint() {
@@ -66,23 +65,23 @@ export function smallprint() {
   const [side, out] = [v3(), v3()];
   return {
     group: all,
-    shows({ top, foot, faces, leaves, big, clock = 0, size = 1 }) {
+    shows({ top, foot, faces, big, clock = 0, size = 1 }) {
       const s = big * size;
-      all.visible = s > 0.01 && leaves > 0.01 && top.y > foot.y;
+      all.visible = s > 0.01 && top.y > foot.y;
       if (!all.visible) return;
       out.set(Math.sin(faces), 0, Math.cos(faces));
       side.set(out.z, 0, -out.x);
-      const long = Math.min(leaves * HIGH * s, Math.max(top.y - foot.y, 0.05)); // (on a phone it ends where the picture does)
-      const free = clamp((leaves * HIGH * s - long) / (0.1 * s)); // 0 while its end hangs there to be seen: that curls up
+      const long = Math.min(HIGH * s, Math.max(top.y - foot.y, 0.05)); // (on a phone it ends where the picture does)
+      const free = clamp((HIGH * s - long) / (0.1 * s)); // 0 while its end hangs there to be seen: that curls up
       all.geometry.bends((u, k, p) => {
         const d = k * long;
         const across = (u * WIDE * s) / 2;
-        // He has it by the middle of its top: there its corners hang down a little; and it is never quite flat.
-        const sags = (1 - seg(d, 0, 0.36 * s)) * u * u;
+        // He has it by its sides, and what is above his hands falls over a little; it is never quite flat.
+        const over = (1 - seg(d, 0, 0.2 * s)) ** 2;
         const curls = (1 - free) * seg(k, 0.6, 1) ** 2;
         const ripple = 0.035 * s * Math.sin(d * 6 - clock * 1.5) * clamp(d * 3) + 0.03 * s * u * Math.sin(d * 3.5 + clock * 1.1) * clamp(d * 3);
-        p.copy(top).addScaledVector(side, across).addScaledVector(out, 0.05 * s * (1 - u * u) - 0.07 * s * sags + ripple + 0.17 * s * curls);
-        p.y -= d + 0.06 * s * sags - 0.1 * s * curls;
+        p.copy(top).addScaledVector(side, across).addScaledVector(out, 0.05 * s * (1 - u * u) + 0.05 * s * over * (1 - 0.6 * u * u) + ripple + 0.09 * s * curls);
+        p.y -= d - 0.03 * s * curls;
       }, long / (HIGH * s));
     },
   };
