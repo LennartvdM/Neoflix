@@ -14,7 +14,7 @@ export const printFor = (by) => [
   'For the purposes of this sentence, “forehead” means the area directly above the eyebrows, up to a reasonable point.',
   '“Your” refers to the proverbial you and to no specific person, real or fictional. Any resemblance between the proverbial you and the actual you is unintended and purely coincidental.',
   '“So” is intended as an interjection and not as a conjunction or adverb. No causality may be inferred from it.',
-  'Neoflix accepts no liability for any damage or personal injury arising from the correct or incorrect application of a GoPro camera to the forehead.',
+  'Neoflix accepts no liability for any damage or personal injury arising from the correct or incorrect application of a GoPro camera, or any camera, digital or analog, to the forehead.',
   'The persons shown are not to scale. Their heads are.',
   'Thought bubbles remain the property of whoever is thinking them.',
   'The floor is decorative.',
