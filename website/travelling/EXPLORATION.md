@@ -961,6 +961,11 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 491. The two copies by keyboard alone (2026-12-31)
+
+**Expected:** that the lawyer couldn't be called without a mouse. **Seen:** he could (Enter, and Enter again sends him away), but the pause button and the place to point at had no name, so a screen reader had nothing to say there. Both slides have the names now ("Not affiliated: read the disclaimer", "Pause the film", "Play the film"), and both are buttons to it.
+**Learnt:** in Framer a layer takes `ariaLabel` and `ariaRole`; what one can press is reached with Tab by itself. Not heard with a real screen reader. **Kept.**
+
 ### 490. The lawyer slide from parts (2026-12-31)
 
 The owner: "Rebuild the lawyer slide", after "I was wondering if there aren't smarter, more impressive ways to do things, nesting stuff, or maybe creating framer code modules in which you add the tools".
