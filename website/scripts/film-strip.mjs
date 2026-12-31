@@ -49,6 +49,7 @@ const quick = args.includes('--quick') && args.splice(args.indexOf('--quick'), 1
 const points = opt('point', '').split(',').filter(Boolean).map((one) => { const [, name, n, sec] = one.match(/^(\w+):(-?\d+)@([\d.]+)$/); return { name, n: Number(n), at: Number(sec) }; });
 const overs = opt('over', '').split(',').filter(Boolean).map((one) => { const [, x, y, sec] = one.match(/^(-?\d+)x(-?\d+)@([\d.]+)$/); return { point: [Number(x), Number(y)], at: Number(sec) }; });
 const degree = opt('degree', '');
+const swap = opt('swap', '').split('|'); // --swap "spectacles.js|WORN = 1|WORN = 3": one thing otherwise in one file, to compare
 const thrift = args.includes('--thrift') && args.splice(args.indexOf('--thrift'), 1);
 const bare = args.includes('--bare') && args.splice(args.indexOf('--bare'), 1);
 const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
@@ -121,7 +122,7 @@ stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) s
   bundle: true,
   define: { 'import.meta.env.BASE_URL': '"/"' },
   write: false,
-  plugins: degree ? [{ name: 'degree', setup: (b) => b.onLoad({ filter: /film\/palette\.js$/ }, ({ path }) => ({ loader: 'js', contents: readFileSync(path, 'utf8').replace(/DEGREE = \d/, `DEGREE = ${degree}`) })) }] : [],
+  plugins: swap[0] ? [{ name: 'swap', setup: (b) => b.onLoad({ filter: new RegExp(`${swap[0].replace('.', '\\.')}$`) }, ({ path }) => ({ loader: 'js', contents: readFileSync(path, 'utf8').replace(swap[1], swap[2]) })) }] : degree ? [{ name: 'degree', setup: (b) => b.onLoad({ filter: /film\/palette\.js$/ }, ({ path }) => ({ loader: 'js', contents: readFileSync(path, 'utf8').replace(/DEGREE = \d/, `DEGREE = ${degree}`) })) }] : [],
   format: 'iife',
   target: 'es2022',
 });

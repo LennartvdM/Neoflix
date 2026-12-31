@@ -1,5 +1,5 @@
 /**
- * smallprint.js: what the lawyer reads out (the owner, SIXTEEN-SLIDES.md, slide 3; word for word, but for "your", put right by the owner on 2026-12-31: "you refers to the proverbial you and no specific person fictional or otherwise", and then what they put in films; and for "so", the same evening, after the owner's draft). The only text on the site that may be absurd.
+ * disclaimer.js: what the lawyer reads out (the owner, SIXTEEN-SLIDES.md, slide 3; word for word, but for "your", put right by the owner on 2026-12-31: "you refers to the proverbial you and no specific person fictional or otherwise", and then what they put in films; and for "so", the same evening, after the owner's draft). The only text on the site that may be absurd.
  *
  * "Hover over '(not affiliated)', or tap it on a phone. A lawyer walks into the picture […] Everyone else freezes. His small print appears next to him as one grey block […]
  * The last line breaks off there, and two of the crew walk him out. […] Move away sooner, and he packs up and leaves. It should also open with the keyboard."
@@ -23,9 +23,10 @@ export const printFor = (by) => [
 ];
 /**
  * It is typed, and goes on without a stop; but a word at a time, as somebody reads out loud who has read it out before: a word comes in one burst, then a breath, and a longer one at a comma or
- * a full stop (the owner, 2026-12-31: "continuously typed animation but also paced per word burst"). In seconds.
+ * a full stop (the owner, 2026-12-31: "continuously typed animation but also paced per word burst"). In seconds. One clause at a time is there, large; so when it is said it stays for whoever
+ * reads slower than he does: `rests`, and `reads` for every letter of it.
  */
-const PACE = { letter: 0.017, word: 0.075, comma: 0.13, stop: 0.24, rests: 0.34 };
+const PACE = { letter: 0.017, word: 0.075, comma: 0.13, stop: 0.24, rests: 0.5, reads: 0.012 };
 const [READ, ENDS] = (() => {
   let t = 0;
   const all = printFor('hover').map((text, n) => {
@@ -37,7 +38,7 @@ const [READ, ENDS] = (() => {
       t += one.takes + PACE.word + (/[.!?]\W*$/.test(word) ? PACE.stop : /,\W*$/.test(word) ? PACE.comma : 0);
       return one;
     });
-    t += PACE.rests;
+    t += PACE.rests + PACE.reads * text.length;
     return { from, words };
   });
   const last = all.at(-1).words.at(-1);
@@ -57,13 +58,13 @@ export const lettersAt = (n, t, by = 'hover') => {
 };
 /**
  * Where he is in the picture: right before the lens. The middle of his head, in parts of the picture (x, y), and how much of its height goes into one of the room's units there (his head is
- * about as high as one). `beside`: his small print stands beside him; otherwise there is no room for that, and it is above him. `foot`: where the
+ * about as high as one). `beside`: his disclaimer stands beside him; otherwise there is no room for that, and it is above him. `foot`: where the
  * picture ends for him, if that is not at its bottom.
  */
 export const spotIn = (w, h) => {
-  if (STAGE.phone) return { x: 0.48, y: 0.67, high: 0.35, beside: false };
-  // (The words are under the picture there, and have to stay: somebody points at them. So his case stands on them.)
-  if (STAGE.upright) return { x: Math.min(0.76, 1 - (0.13 * h) / w), y: 0.37, high: 0.29, foot: 0.6, beside: true };
+  // The words are under the picture there, and have to stay ("people forgot why there's a lawyer in their face"): his case stands on them, and what he says is under them.
+  if (STAGE.phone) return { x: 0.48, y: 0.355, high: 0.345, foot: 0.61 };
+  if (STAGE.upright) return { x: 0.5, y: 0.37, high: 0.31, foot: 0.62 };
   return w > 1.55 * h ? { x: Math.max(0.77, 1 - (0.42 * h) / w), y: 0.52, high: 0.49, beside: true } : { x: 0.72, y: 0.65, high: 0.4, beside: false };
 };
 /** From the middle of his head to over its top, in those units. */

@@ -96,7 +96,7 @@ function measure(view) {
       if (there < 0.95) wrong.push(`only ${there} there: "${el.textContent}"`);
     });
     each(words, (node) => {
-      if (node.parentElement.closest('.trv-print')) return undefined; // the lawyer's: only when asked for
+      if (node.parentElement.closest('.trv-disclaimer')) return undefined; // the lawyer's: only when asked for
       if (node.parentElement.matches('.beat:not(.on)')) return undefined; // (on a phone one beat at a time)
       if (seen(node.parentElement) < 0.15) return wrong.push(`never said: "${node.data.trim().slice(0, 40)}"`);
       for (const r of boxes(node)) {

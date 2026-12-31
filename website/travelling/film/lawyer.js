@@ -1,5 +1,5 @@
 /**
- * lawyer.js: he comes when somebody points at "(not affiliated)" (scenes/offer.js, smallprint.js; the owner, SIXTEEN-SLIDES.md, slide 3).
+ * lawyer.js: he comes when somebody points at "(not affiliated)" (scenes/offer.js, disclaimer.js; the owner, SIXTEEN-SLIDES.md, slide 3).
  *
  *   const he = lawyer()
  *   he.wants(true | false)             somebody points at it; not any more
@@ -21,7 +21,7 @@ import { HEAD, INK, LARGE, ROLE, clamp, clay, ease, grow, mesh, mix, person, pil
 import { grasp, hold } from './acting.js';
 import { EASY, from, stands } from './scenes/troupe.js';
 import { spectacles } from './spectacles.js';
-import { BREAKS, STARTS, WORDS, spotIn } from './smallprint.js';
+import { BREAKS, STARTS, WORDS, spotIn } from './disclaimer.js';
 
 /** He comes: round the edge; he has seen who it is; he steps in, his case up; and down. He knocks on the glass, twice. Then he reads. */
 const [PEEKS, STEPS, UP, SLAM, STANDS, READS] = [0.26, 0.95, 1.2, 1.36, 1.42, 2.5];

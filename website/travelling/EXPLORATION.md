@@ -970,6 +970,15 @@ The text (`film/smallprint.js`, `WORDS`) is typed letter by letter, each word in
 The owner: "The real life footage has the feather border again which is a funeral vibe. Normal borders is good just make it fade blur in and out". All six shots (`film/broll.js`) are whole and sharp to their edge, with corners a little round; only while a shot comes and goes it is out of focus, and its edge with it. No frame and no shadow: that was the round with
 the screens. With an edge one sees where it is cut off, so two are smaller: at `offer` it had run under the buttons, at `together` out of the window. While the lawyer talks (467) the shot goes out of sight, and it goes on where it was when he has left. Rule 1 in `REAL-FOOTAGE.md` is rewritten.
 
+### 469. A disclaimer, not a fine print (2026-12-31)
+
+The owner, of 467 on a phone: "The phone joke doesn't land because the header text disappears and people forgot why there's a lawyer in their face. Also the glasses still need work, his current ones make him look evil. Also the disclaimer text itself is ugly and small. It's a disclaimer, not a fine print".
+
+- **The sentence stays.** On a phone, and wherever the words are under the picture, he stands above them with his case on them, and what he says is typed under them: what set him off, himself, and what comes of it, all three at once. "(not affiliated)" is lit as long as he is there.
+- **Large.** The grey block is gone. One clause at a time, in the letters of the story, always in the same place; the one before blurs out. It stays a moment when it is said (`PACE.reads`), for who reads slower than he does. The letters are as large as the longest clause can be there. (`film/disclaimer.js`; it was smallprint.js.)
+- **Glasses.** Nobody here has eyes, so a brow is all there is to read; heavy, dark and coming down in the middle is a scowl. Six gentler ones side by side: large and round, lighter, hanging a little at the outer ends. (`film-strip.mjs --swap` tries one thing otherwise in one file.)
+- Where nothing moves the clauses come one by one as well, not typed.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the

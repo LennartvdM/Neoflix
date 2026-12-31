@@ -1,6 +1,7 @@
 /**
  * spectacles.js: what the lawyer has on his nose (lawyer.js). "Give him annoying glasses" (the owner, 2026-12-31), and after a sheet of twelve pairs: "browline, but simplify it, no temples
- * and no under rim of the glass". So: two heavy brows, what holds them together, and the glass under them. They stay on by themselves, as everything does on him.
+ * and no under rim of the glass". The first of those had dark heavy arcs that went down to his nose: "his current ones make him look evil". Nobody here has eyes, so a brow is all there is to
+ * read, and one that is heavy and comes down in the middle is a scowl. So: large and round, light, and hanging at the outer ends. A man who has read all of it.
  *
  *   const specs = spectacles()       a group for on a head
  *   specs.slides(k, up)              0 where they belong, 1 down on his nose, if he had one; `up` (0..1): just pushed back, and then they gleam
@@ -8,25 +9,27 @@
 import * as THREE from 'three';
 import { HEAD, ball, clamp, clay, mesh, mix, v3 } from './kit.js';
 
-const [WIDE, HIGH, APART, Y, BROW] = [0.112, 0.09, 0.14, 0.09, 0.024];
-/** A glass: rounder than a square, squarer than a circle. */
-const SHAPE = Array.from({ length: 48 }, (_, i) => {
-  const [c, s] = [Math.cos((i / 48) * Math.PI * 2), Math.sin((i / 48) * Math.PI * 2)];
-  return v3(WIDE * Math.sign(c) * Math.abs(c) ** 0.7, HIGH * Math.sign(s) * Math.abs(s) ** 0.7, 0);
-});
+/** A glass: `SQUARE` 1 is an oval, less is squarer. A brow goes over its top from the one degree of ARC to the other, and hangs at its outer end by TILT. */
+const [WIDE, HIGH, SQUARE, APART, Y] = [0.142, 0.136, 0.95, 0.166, 0.075];
+const [ARC, BROW, TILT, TONE] = [[18, 162], 0.017, 0.1, '#646f94'];
+const on = (deg) => {
+  const [c, s] = [Math.cos((deg / 180) * Math.PI), Math.sin((deg / 180) * Math.PI)];
+  return v3(WIDE * Math.sign(c) * Math.abs(c) ** SQUARE, HIGH * Math.sign(s) * Math.abs(s) ** SQUARE, 0);
+};
+const SHAPE = Array.from({ length: 48 }, (_, i) => on(i * 7.5));
 const tube = (points, r, stuff) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), points.length * 3, r, 12), stuff);
 
 export function spectacles() {
   const g = new THREE.Group();
-  const brows = clay('#4a5270');
-  const pane = new THREE.MeshBasicMaterial({ color: '#b9d0f2', transparent: true, opacity: 0.62, depthWrite: false });
+  const brows = clay(TONE);
+  const pane = new THREE.MeshBasicMaterial({ color: '#bcd4f5', transparent: true, opacity: 0.6, depthWrite: false });
   const light = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.95, depthWrite: false });
   const front = Math.sqrt(HEAD.r ** 2 - APART ** 2 - Y ** 2) + 0.045;
   const gleams = [];
   for (const side of [-1, 1]) {
     const eye = new THREE.Group();
     const glass = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(SHAPE.map((p) => new THREE.Vector2(p.x, p.y)))), pane);
-    const upper = SHAPE.slice(1, 24);
+    const upper = Array.from({ length: 19 }, (_, i) => on(mix(ARC[0], ARC[1], i / 18)));
     const ends = [upper[0], upper.at(-1)].map((at) => { const o = ball(BROW, brows); o.position.copy(at); return o; });
     const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.022, HIGH * 1.1), light);
     strip.rotation.z = -0.42;
@@ -35,11 +38,14 @@ export function spectacles() {
     gleams.push(strip);
     eye.add(glass, strip, tube(upper, BROW, brows), ...ends);
     eye.position.set(side * APART, Y, front);
-    eye.rotation.set(-0.05, side * 0.16, 0);
+    // (The outer ends hang: turned the other way it is a scowl.)
+    eye.rotation.set(-0.05, side * 0.16, -side * TILT);
     g.add(eye);
   }
-  const gap = APART - WIDE + 0.012;
-  g.add(tube([v3(-gap, Y + 0.047, front), v3(0, Y + 0.065, front + 0.012), v3(gap, Y + 0.047, front)], 0.015, brows));
+  const inner = on(ARC[1]);
+  const gap = APART + inner.x * Math.cos(TILT) + 0.004;
+  const high = Y + inner.y * Math.cos(TILT) - inner.x * Math.sin(TILT);
+  g.add(tube([v3(-gap, high, front), v3(0, high + 0.012, front + 0.012), v3(gap, high, front)], BROW * 0.85, brows));
   g.rotation.z = 0.05;
   g.slides = (k, up = 0) => {
     g.rotation.x = 0.2 * clamp(k);

@@ -7,7 +7,7 @@ import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
 import { real } from './film/palette.js';
 import { AWAY, FINISHED, OVER, THEN, UNFINISHED, finishedAt, letters, unfinishedIn } from './film/unfinished.js';
-import { HEAD_HIGH, HOOK, STARTS, lettersAt, printFor, spotIn } from './film/smallprint.js';
+import { HEAD_HIGH, HOOK, STARTS, lettersAt, printFor, spotIn } from './film/disclaimer.js';
 import { firstGoes } from './first.js';
 import { PHONE, paced, replies } from './phone.js';
 import { ROUTE_META } from '../shared/routeMeta.js';
@@ -77,74 +77,80 @@ const hooked = (text, hook) => {
   return after === undefined || !hook ? whole(text) : <>{whole(before)}<button type="button" className="trv-hook" {...hook}>{HOOK.replace(/ /g, '\u00a0')}</button>{whole(after)}</>;
 };
 /**
- * What the lawyer reads out, beside him, or above him where there is no room for that: one grey block, typed as he says it, a word at a time (film/smallprint.js, film/lawyer.js). `by`: how he
- * was called, or null. What is still to come is there already and not to be seen, so that no word jumps to the next line halfway. Where nothing moves he doesn't come, and all of it is there at
- * once. A screen reader has it in one piece.
+ * What the lawyer reads out (film/disclaimer.js, film/lawyer.js): one clause at a time, large, typed as he says it. (The owner, 2026-12-31, of the grey block it was: "ugly and small. Its a
+ * disclaimer, not a fine print".) Where the words are under the picture it stands under them, so that one goes on seeing what it is about; elsewhere beside him, or above him where there is no
+ * room for that. `by`: how he was called, or null. What is still to come of a clause is there already and not to be seen, so that no word jumps to the next line halfway. Where nothing moves he
+ * doesn't come, and it is not typed. A screen reader has it in one piece.
  */
-const BLOCK = { w: 460, over: 580, least: 290, gap: 18, edge: 14, foot: 0.9 };
-function SmallPrint({ by, flightRef, still, frame }) {
+const SAYS = { w: 470, over: 640, least: 290, gap: 22, apart: 64, edge: 16, foot: 0.905, letters: { phone: 30, upright: 26, wide: 26 }, smallest: 0.7 };
+function Disclaimer({ by, flightRef, still, frame }) {
   const ref = useRef(null);
   const lines = useRef([]);
-  const fits = useRef(Infinity);
   const [last, setLast] = useState(by);
   if (by && by !== last) setLast(by);
-  // Where he stands is known, and so is where the block goes: it stays there.
+  // Where he stands is known, and so is where this goes: it stays there. As large as the longest of them can be.
   useLayoutEffect(() => {
     const el = ref.current;
     const { x, y, high, beside } = spotIn(STAGE.w, STAGE.h);
     const half = HEAD_HIGH * high * STAGE.h * 1.1;
     const [cx, cy] = [x * STAGE.w, y * STAGE.h];
-    const said = el.parentElement.querySelector('.trv-words__h');
-    const [of, its] = [el.offsetParent?.getBoundingClientRect(), said?.getBoundingClientRect()];
-    const from = STAGE.upright ? 0 : of && its ? ((its.right - of.left) * STAGE.w) / of.width : 0;
-    const room = cx - half - 2 * BLOCK.gap - from;
-    const next = beside && room >= (STAGE.upright ? 240 : BLOCK.least);
-    const w = Math.min(next ? BLOCK.w : BLOCK.over, next ? room : STAGE.w - 2 * BLOCK.edge);
-    el.style.width = `${w}px`;
-    // As tall as all of it, or as there is room for over his head: then what he said first goes out at its top.
-    const most = next || still ? Infinity : cy - half - BLOCK.gap - VIEW.top - BLOCK.edge;
-    const tall = Math.min(most, el.firstChild.offsetHeight + 2 * el.firstChild.offsetTop);
-    el.style.height = `${tall}px`;
-    fits.current = tall;
-    const left = next ? cx - half - BLOCK.gap - w : Math.max(BLOCK.edge, Math.min(STAGE.w - BLOCK.edge - w, cx - w / 2));
-    const top = Math.max(VIEW.top + BLOCK.edge, Math.min(next ? cy - tall / 2 : cy - half - BLOCK.gap - tall, STAGE.h * BLOCK.foot - tall));
-    el.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
-  }, [last, frame.x, frame.y, frame.tall, STAGE.w, STAGE.h, still]);
+    const of = el.offsetParent?.getBoundingClientRect();
+    if (!of?.width) return;
+    const k = STAGE.w / of.width;
+    const words = el.parentElement.querySelector('.trv-words__at');
+    const said = [...words.querySelectorAll('.trv-words__h, .trv-words__turn')].filter((one) => one.getAttribute('aria-hidden') !== 'true').map((one) => one.getBoundingClientRect());
+    const [left_, right_, ends] = [Math.min(...said.map((r) => r.left)), Math.max(...said.map((r) => r.right)), Math.max(...said.map((r) => r.bottom))].map((v, n) => (v - (n < 2 ? of.left : of.top)) * k);
+    const most = STAGE.h * SAYS.foot;
+    let [left, top, w, room] = [left_, ends + SAYS.gap, right_ - left_, 0];
+    if (STAGE.upright) room = most - top;
+    else {
+      const free = cx - half - SAYS.gap - SAYS.apart - right_;
+      const next = beside && free >= SAYS.least;
+      w = Math.min(next ? SAYS.w : SAYS.over, next ? free : STAGE.w - 2 * SAYS.edge);
+      left = next ? cx - half - SAYS.gap - w : Math.max(SAYS.edge, Math.min(STAGE.w - 2 * SAYS.edge - w, cx - w / 2));
+      top = next ? Math.max(VIEW.top + SAYS.edge, cy - half) : VIEW.top + SAYS.edge;
+      room = (next ? cy + half : cy - half - SAYS.gap) - top;
+    }
+    Object.assign(el.style, { width: `${w.toFixed(1)}px`, transform: `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)` });
+    const size = SAYS.letters[STAGE.phone ? 'phone' : STAGE.upright ? 'upright' : 'wide'];
+    for (let much = 1; much >= SAYS.smallest; much -= 0.05) {
+      el.style.fontSize = `${(size * much).toFixed(1)}px`;
+      if (el.offsetHeight <= room) break;
+    }
+  }, [last, by, frame.x, frame.y, frame.tall, STAGE.w, STAGE.h]);
   useLayoutEffect(() => {
     let raf = 0;
     const says = printFor(last || 'hover');
+    const begun = performance.now();
     const tick = () => {
       raf = requestAnimationFrame(tick);
-      const el = ref.current;
-      const t = still || !flightRef.current.prints ? (by ? 99 : null) : flightRef.current.prints('offer');
+      const moves = !still && flightRef.current.prints;
+      const t = moves ? flightRef.current.prints('offer') : by ? (performance.now() - begun) / 1000 + 0.01 : null;
       const on = t !== null && t > 0;
-      el.classList.toggle('on', on);
+      ref.current.classList.toggle('on', on);
       if (!on) return;
       const n = STARTS.findLastIndex((at) => t >= at);
       lines.current.forEach((p, i) => {
         if (!p) return;
-        const letters = i > n ? 0 : i < n ? says[i].length : lettersAt(i, t, last || 'hover');
+        p.classList.toggle('now', i === n);
+        if (i !== n) return;
+        const letters = moves ? lettersAt(i, t, last || 'hover') : says[i].length;
         const [is, , rest] = p.children;
         if (is.textContent.length === letters) return;
         is.textContent = says[i].slice(0, letters);
         rest.textContent = says[i].slice(letters);
       });
-      lines.current.forEach((p, i) => p?.classList.toggle('now', i === n));
-      const caret = lines.current[n].children[1];
-      const pad = el.firstChild.offsetTop;
-      const till = caret.offsetTop + caret.offsetHeight + 2 * pad;
-      el.style.setProperty('--till', `${Math.min(till, fits.current)}px`);
-      el.style.setProperty('--up', `${Math.min(0, fits.current - till)}px`);
     };
     tick();
     return () => cancelAnimationFrame(raf);
   }, [by, last, still]);
   return (
     <>
-      <div ref={ref} className="trv-print" aria-hidden="true">
-        <div>{printFor(last || 'hover').map((text, n) => <p key={`${last} ${n}`} ref={(el) => (lines.current[n] = el)}><span /><i /><span>{text}</span></p>)}</div>
+      <div ref={ref} className={`trv-disclaimer${still ? ' still' : ''}`} aria-hidden="true">
+        <b>Disclaimer</b>
+        {printFor(last || 'hover').map((text, n) => <p key={`${last} ${n}`} ref={(el) => (lines.current[n] = el)}><span /><i /><span>{text}</span></p>)}
       </div>
-      <div className="trv-print__said" role="status">{by ? printFor(by).map((text) => <p key={text}>{text}</p>) : null}</div>
+      <div className="trv-disclaimer__said" role="status">{by ? printFor(by).map((text) => <p key={text}>{text}</p>) : null}</div>
     </>
   );
 }
@@ -402,7 +408,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         {at.foot ? null : foot}
       </div>
       {said.id === 'together' && !gone ? <Finished flightRef={flightRef} frame={at.film} still={still} name={said.scene} /> : null}
-      {hooks ? <SmallPrint by={called} flightRef={flightRef} still={still} frame={at.film} /> : null}
+      {hooks ? <Disclaimer by={called} flightRef={flightRef} still={still} frame={at.film} /> : null}
       {at.turn ? <div className={`trv-words__at${on(2)}`} style={{ ...place(at.turn), '--size': `${sizeOf(said)}px` }}>{turn}</div> : null}
       {at.foot && deep ? <div className="trv-words__at foot on" style={place(at.foot, doored)}>{foot}</div> : null}
       {labels ? said.parts.map((part, n) => (
