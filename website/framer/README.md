@@ -1,6 +1,6 @@
 # website/framer/ — the site in Framer
 
-For the Framer Awards 2026 (the owner, 2026-12-29). Since 2026-12-31 this is to be neoflix.care itself (the owner: "push all this to the framer site, neoflix.care not story.neoflix.care"); this is the bridge to the project in Framer. The site from before (papers, PDFs, the old toolbox) stays whole on Netlify's own address, neoflixduplicate.netlify.app: the sources link to it (`OLD` in `content.mjs`), and `moved.html` sends its old addresses on. So `main` must go on being built there. The log: `LOG.md`.
+For the Framer Awards 2026 (the owner, 2026-12-29). Since 2026-12-31 this is neoflix.care itself (the owner: "push all this to the framer site, neoflix.care not story.neoflix.care"); this is the bridge to the project in Framer. The site from before (papers, PDFs, the old toolbox) stays whole on Netlify's own address, neoflixduplicate.netlify.app: the sources link to it (`OLD` in `content.mjs`), and `moved.html` sends its old addresses on. So `main` must go on being built there. The log: `LOG.md`.
 
 ```bash
 cd website

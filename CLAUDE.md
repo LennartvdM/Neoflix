@@ -143,7 +143,7 @@ working in; they're short, and GitHub renders them when browsing too.
   (`levels.js`: where the link stands, what it points at; the lower counts), never per link; a new section has one by itself.
 - **Our own parts** → `website/wider/OWN-PARTS.md`: what the old toolbox was used for, and where the new site does that itself; `scripts/own-parts.mjs` (in `build.sh`)
   counts what still leans on it. A sheet's size on paper is measured (`scripts/travelling-paper.mjs`, needs `dist/` served, then build again), and its Word file is made by the build.
-- **The site in Framer** → `website/framer/` (2026-12-29, for the Framer Awards; since 2026-12-31 meant to be neoflix.care itself): a bridge that takes this site as it is; never a fork. The site from before stays on Netlify, from `main`, at neoflixduplicate.netlify.app: our sources link to it. A new stylesheet needs its place in `STYLES` (`build.mjs`).
+- **The site in Framer** → `website/framer/` (2026-12-29, for the Framer Awards; since 2026-12-31 it is neoflix.care itself): a bridge that takes this site as it is; never a fork. The site from before stays on Netlify, from `main`, at neoflixduplicate.netlify.app: our sources link to it. A new stylesheet needs its place in `STYLES` (`build.mjs`).
 - **Illustration for those pages** → `website/wider/figures/` (read `BRIEF.md`, then `LOG.md`): charts, flows, diagrams and small
   drawings that take the place of reading, with a session of its own since 2026-12-28.
 - **Two surfaces** → each of Home/Neoflix/Publications renders a
