@@ -194,7 +194,7 @@ export function outlines() {
       // After all that is solid (of the same layer, scenes/wider.js) and before all that is not.
       s.renderOrder = o.renderOrder + 2;
       s.material.uniforms.tone.value = line.color;
-      s.material.userData.calm = line.userData.calm ?? 1; // (of a line that is to be no brighter than what it is round: lawyer.js)
+      s.material.userData.calm = line.userData?.calm ?? 1; // (of a line that is to be no brighter than what it is round: lawyer.js)
       s.material.uniforms.thick.value = THICK * (many ? o.matrixWorld.getMaxScaleOnAxis() : big);
       s.material.uniforms.back.value = o.userData.lineOn;
       if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
