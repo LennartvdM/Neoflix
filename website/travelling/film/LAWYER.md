@@ -1,0 +1,60 @@
+# The lawyer (slide 3)
+
+"The lawyer gag still needs work, make it its own session" (the owner, 2026-12-31). This is what that session starts from, and where it keeps its log.
+
+## What it is
+
+Slide 3 says "So GoPro (not affiliated) to your forehead. And off you go!" Point at "(not affiliated)", tap it, or open it with the keyboard, and a lawyer interrupts the story with a disclaimer. It is the only text on the site that may be absurd. It may be missed: nobody needs it, and nothing in the story depends on it.
+
+- `film/lawyer.js`: him, his timing, what he does. `film/spectacles.js`: his glasses. `film/disclaimer.js`: the text, its pace, where he stands per window (`spotIn`). `film/headcam.js`: the camera on the lead's forehead.
+- `film/scenes/offer.js`: the scene he walks into. `Words.jsx`, `Disclaimer`: the letters. `travelling.css`, `.trv-disclaimer`.
+- `node scripts/travelling-lawyer.mjs <out.png>`: the act as pictures on one sheet, with their seconds (needs `dist/` served at :4179; `--by hover|tap|keys|still`, `--leave`, `--back`). **Look at it in movement too**: a sheet doesn't show timing, and this is a joke.
+
+## What the owner said, in order
+
+About the first version (he walked in among the crew, as small as they are):
+- "The lawyer's animation is quite stale": he himself is meant to be stale, his entry isn't. "He's a gag. He should be out in front in the face of the camera, his disclaimer should be continuously typed animation but also paced per word burst."
+- "The lawyer must be up and close to the screen, showing he's clearly not part of the play." "And while hovering he must already peek around the edge of the screen."
+- "It actually justifies the gopro namedrop because now it's a parody." "Give him annoying glasses."
+
+About the glasses: "wrong rendering style"; "those look like swimming goggles"; "browline, but simplify it, no temples and no under rim of the glass"; "his current ones make him look evil"; "the blue rims help"; "should be thin, you picked a wrong set, these look like lab glasses".
+
+About the text:
+- "'Your refers to you' isn't correct, it refers to the proverbial you", with what they put in films. "'So' is intended as a preamble or interjection and not a conjunction or adverb from which causality can be inferred." "If you have better wording that follows the spirit more then use that."
+- "Let's remove the references to 'dead' and 'hairline' as these are things that make people self conscious."
+- "The neofl... interruption is fun though, it's layered due to the obvious spin on Netflix." It stays as it is.
+- "Also the disclaimer text itself is ugly and small. It's a disclaimer, not a fine print." "I do like it if the text piles up (so each paragraph sinks down as a new one gets stacked on top)."
+
+About how it behaves:
+- On a phone: "The joke doesn't land because the header text disappears and people forgot why there's a lawyer in their face."
+- "'Not affiliated' should colour warm (visible) yellow on hover so it looks out of place but distinct."
+- "Un-hovering shouldn't reset the lawyer, the lawyer should continue where he's left off. Resetting the slide does reset the lawyer, and staying away more than 7 seconds also resets the lawyer." And on a reset "he just should do it faster".
+- "I don't like his brown outline, outlines should fit his fill colour."
+
+Then, after all of that was in: **"The lawyer gag still needs work."** Not what about it. The slide as the owner first wrote it: `travelling/SIXTEEN-SLIDES.md`, "Slide 3" (don't edit that file).
+
+## What the story session sees (its own opinion, not the owner's)
+
+From the act on a sheet, desktop and phone:
+1. **It has a beginning and an end, and hardly a middle.** The entrance is 1.5 s and good. Then he stands in nearly one pose, head over case, for about 40 s, with small nods and gestures. The joke doesn't escalate.
+2. **It is long, and the best lines are late.** "The floor is decorative" is at 34 s, "Neofl" at 43 s. Somebody who hovers for ten seconds gets the trademark line and the forehead.
+3. **He and his text are two things.** He is at the bottom, it is typed at the top, and one can't watch both.
+4. **He stands before the lead and the camera on his forehead**, which is what the disclaimer is about; the crew behind him are pale and still, where they could react.
+5. His paper is a prop he does nothing with. The "Scroll to walk on" button lies over his case and his hand.
+6. The real footage comes into the picture at the very moment he does.
+
+None of these has to be right, and nothing here has to stay because it was built. What the owner said above does.
+
+## Rules that hold
+
+`CLAUDE.md`, `travelling/README.md` and `film/DIRECTION.md`. Those that matter most here:
+- Soft clay, rounded, the film's own style. No faces. No black; no warm colour but the yellow of "(not affiliated)" and footage. Outlines go with the fill.
+- The joke is on him, never on who reads it, and never about death, bodies, looks or age. The medical people stay competent.
+- The facts in the first clause are right and stay: not affiliated with, sponsored by or endorsed by GoPro, Inc.; GoPro is a trademark of GoPro, Inc.
+- Nothing loops, nobody walks backwards, nothing clips, hands get a sceptical look.
+- It works with a mouse, a finger (the owner has a Galaxy A25: 384 wide, 560 to 700 high), the keyboard, and with movement turned off; and a screen reader is told what happens.
+- The sentence that set it off stays in sight, always.
+
+## Log
+
+(newest first)
