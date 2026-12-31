@@ -1,5 +1,5 @@
 /**
- * smallprint.js: what the lawyer reads out (the owner, SIXTEEN-SLIDES.md, slide 3; word for word). The only text on the site that may be absurd.
+ * smallprint.js: what the lawyer reads out (the owner, SIXTEEN-SLIDES.md, slide 3; word for word, but for "your", put right by the owner on 2026-12-31: "you refers to the proverbial you and no specific person fictional or otherwise", and then what they put in films; and for "so", the same evening, after the owner's draft). The only text on the site that may be absurd.
  *
  * "Hover over '(not affiliated)', or tap it on a phone. A lawyer walks into the picture […] Everyone else freezes. His small print appears next to him as one grey block […]
  * The last line breaks off there, and two of the crew walk him out. […] Move away sooner, and he packs up and leaves. It should also open with the keyboard."
@@ -12,8 +12,8 @@ export const HOOK = '(not affiliated)';
 export const printFor = (by) => [
   'Neoflix is not affiliated with, sponsored by or endorsed by GoPro, Inc. GoPro is a trademark of GoPro, Inc.',
   'For the purposes of this sentence, “forehead” means the area between the eyebrows and the hairline or, where no hairline is present, the area between the eyebrows and a reasonable point.',
-  '“Your” refers to you.',
-  '“So” has no legal meaning and may be disregarded.',
+  '“Your” refers to the proverbial you and to no specific person, living, dead or fictional. Any resemblance between the proverbial you and the actual you is unintended and purely coincidental.',
+  '“So” is intended as an interjection and not as a conjunction or adverb. No causality may be inferred from it.',
   'The persons shown are not to scale. Their heads are.',
   'Thought bubbles remain the property of whoever is thinking them.',
   'The floor is decorative.',
@@ -61,10 +61,10 @@ export const lettersAt = (n, t, by = 'hover') => {
  * picture ends for him, if that is not at its bottom.
  */
 export const spotIn = (w, h) => {
-  if (STAGE.phone) return { x: 0.48, y: 0.69, high: 0.35, beside: false };
+  if (STAGE.phone) return { x: 0.48, y: 0.67, high: 0.35, beside: false };
   // (The words are under the picture there, and have to stay: somebody points at them. So his case stands on them.)
   if (STAGE.upright) return { x: Math.min(0.76, 1 - (0.13 * h) / w), y: 0.37, high: 0.29, foot: 0.6, beside: true };
-  return w > 1.55 * h ? { x: Math.max(0.77, 1 - (0.42 * h) / w), y: 0.52, high: 0.49, beside: true } : { x: 0.72, y: 0.68, high: 0.4, beside: false };
+  return w > 1.55 * h ? { x: Math.max(0.77, 1 - (0.42 * h) / w), y: 0.52, high: 0.49, beside: true } : { x: 0.72, y: 0.65, high: 0.4, beside: false };
 };
 /** From the middle of his head to over its top, in those units. */
 export const HEAD_HIGH = 0.54;

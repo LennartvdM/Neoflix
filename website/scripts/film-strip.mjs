@@ -15,7 +15,6 @@
  * `--bare`: as on one that cannot do that either (pace.js, 3): no shadows, no line round things.
  * `--plain`: no seconds written in the pictures. And an `<out>` that ends in .webp is written as one (scripts/travelling-stills.mjs).
  * `--degree 0`: what is on film in another degree of colour (film/palette.js, `DEGREE`), to compare.
- * `--worn 3`: another pair on the lawyer's nose (film/spectacles.js), to compare.
  * `--pale`: what is on film in the colours of all the rest, as beside a text (film/footage.js, `colours`).
  * `--upright`: as in an upright window, the film at the top (try --size 192x370).
  * `--point fork:3@16,fork:-1@19`: the visitor points at the fourth thing there from second 16 on, and at none from 19.
@@ -50,7 +49,6 @@ const quick = args.includes('--quick') && args.splice(args.indexOf('--quick'), 1
 const points = opt('point', '').split(',').filter(Boolean).map((one) => { const [, name, n, sec] = one.match(/^(\w+):(-?\d+)@([\d.]+)$/); return { name, n: Number(n), at: Number(sec) }; });
 const overs = opt('over', '').split(',').filter(Boolean).map((one) => { const [, x, y, sec] = one.match(/^(-?\d+)x(-?\d+)@([\d.]+)$/); return { point: [Number(x), Number(y)], at: Number(sec) }; });
 const degree = opt('degree', '');
-const worn = opt('worn', '');
 const thrift = args.includes('--thrift') && args.splice(args.indexOf('--thrift'), 1);
 const bare = args.includes('--bare') && args.splice(args.indexOf('--bare'), 1);
 const upright = args.includes('--upright') && args.splice(args.indexOf('--upright'), 1);
@@ -123,7 +121,7 @@ stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) s
   bundle: true,
   define: { 'import.meta.env.BASE_URL': '"/"' },
   write: false,
-  plugins: worn ? [{ name: 'worn', setup: (b) => b.onLoad({ filter: /film\/spectacles\.js$/ }, ({ path }) => ({ loader: 'js', contents: readFileSync(path, 'utf8').replace(/WORN = \w+/, `WORN = ${worn}`) })) }] : degree ? [{ name: 'degree', setup: (b) => b.onLoad({ filter: /film\/palette\.js$/ }, ({ path }) => ({ loader: 'js', contents: readFileSync(path, 'utf8').replace(/DEGREE = \d/, `DEGREE = ${degree}`) })) }] : [],
+  plugins: degree ? [{ name: 'degree', setup: (b) => b.onLoad({ filter: /film\/palette\.js$/ }, ({ path }) => ({ loader: 'js', contents: readFileSync(path, 'utf8').replace(/DEGREE = \d/, `DEGREE = ${degree}`) })) }] : [],
   format: 'iife',
   target: 'es2022',
 });

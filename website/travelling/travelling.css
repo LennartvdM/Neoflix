@@ -780,6 +780,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-hook:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .trv-print { position: absolute; left: 0; top: 0; z-index: 3; box-sizing: border-box; padding: 12px 16px; border-radius: 6px; background: #e4e6eb; color: #555b69; font: 400 13.5px/1.42 var(--text); --till: 0px; clip-path: inset(0 0 calc(100% - var(--till)) 0 round 6px); opacity: 0; transition: clip-path 0.16s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.2s; }
 .trv-print.on { opacity: 1; }
+.trv-print { overflow: hidden; }
+.trv-print > div { position: relative; transform: translateY(var(--up, 0)); transition: transform 0.18s cubic-bezier(0.3, 0.9, 0.3, 1); }
 .trv-words .trv-print p + p { margin-top: 5px; }
 .trv-print span + i + span { visibility: hidden; }
 /* Where he is: as wide as nothing, or the words after it would move. */

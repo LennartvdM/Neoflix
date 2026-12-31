@@ -85,6 +85,7 @@ const BLOCK = { w: 460, over: 580, least: 290, gap: 18, edge: 14, foot: 0.9 };
 function SmallPrint({ by, flightRef, still, frame }) {
   const ref = useRef(null);
   const lines = useRef([]);
+  const fits = useRef(Infinity);
   const [last, setLast] = useState(by);
   if (by && by !== last) setLast(by);
   // Where he stands is known, and so is where the block goes: it stays there.
@@ -100,11 +101,15 @@ function SmallPrint({ by, flightRef, still, frame }) {
     const next = beside && room >= (STAGE.upright ? 240 : BLOCK.least);
     const w = Math.min(next ? BLOCK.w : BLOCK.over, next ? room : STAGE.w - 2 * BLOCK.edge);
     el.style.width = `${w}px`;
-    const tall = el.offsetHeight;
+    // As tall as all of it, or as there is room for over his head: then what he said first goes out at its top.
+    const most = next || still ? Infinity : cy - half - BLOCK.gap - VIEW.top - BLOCK.edge;
+    const tall = Math.min(most, el.firstChild.offsetHeight + 2 * el.firstChild.offsetTop);
+    el.style.height = `${tall}px`;
+    fits.current = tall;
     const left = next ? cx - half - BLOCK.gap - w : Math.max(BLOCK.edge, Math.min(STAGE.w - BLOCK.edge - w, cx - w / 2));
     const top = Math.max(VIEW.top + BLOCK.edge, Math.min(next ? cy - tall / 2 : cy - half - BLOCK.gap - tall, STAGE.h * BLOCK.foot - tall));
     el.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
-  }, [last, frame.x, frame.y, frame.tall, STAGE.w, STAGE.h]);
+  }, [last, frame.x, frame.y, frame.tall, STAGE.w, STAGE.h, still]);
   useLayoutEffect(() => {
     let raf = 0;
     const says = printFor(last || 'hover');
@@ -126,7 +131,10 @@ function SmallPrint({ by, flightRef, still, frame }) {
       });
       lines.current.forEach((p, i) => p?.classList.toggle('now', i === n));
       const caret = lines.current[n].children[1];
-      el.style.setProperty('--till', `${caret.offsetTop + caret.offsetHeight + 12}px`);
+      const pad = el.firstChild.offsetTop;
+      const till = caret.offsetTop + caret.offsetHeight + 2 * pad;
+      el.style.setProperty('--till', `${Math.min(till, fits.current)}px`);
+      el.style.setProperty('--up', `${Math.min(0, fits.current - till)}px`);
     };
     tick();
     return () => cancelAnimationFrame(raf);
@@ -134,7 +142,7 @@ function SmallPrint({ by, flightRef, still, frame }) {
   return (
     <>
       <div ref={ref} className="trv-print" aria-hidden="true">
-        {printFor(last || 'hover').map((text, n) => <p key={`${last} ${n}`} ref={(el) => (lines.current[n] = el)}><span /><i /><span>{text}</span></p>)}
+        <div>{printFor(last || 'hover').map((text, n) => <p key={`${last} ${n}`} ref={(el) => (lines.current[n] = el)}><span /><i /><span>{text}</span></p>)}</div>
       </div>
       <div className="trv-print__said" role="status">{by ? printFor(by).map((text) => <p key={text}>{text}</p>) : null}</div>
     </>

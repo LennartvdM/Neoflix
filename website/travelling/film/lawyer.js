@@ -26,7 +26,7 @@ import { BREAKS, STARTS, WORDS, spotIn } from './smallprint.js';
 /** He comes: round the edge; he has seen who it is; he steps in, his case up; and down. He knocks on the glass, twice. Then he reads. */
 const [PEEKS, STEPS, UP, SLAM, STANDS, READS] = [0.26, 0.95, 1.2, 1.36, 1.42, 2.5];
 const HIDES = 0.24; // pointed elsewhere before he had stepped in
-const CASE = { w: 0.6, h: 0.42, d: 0.17, before: 0.42, large: 1.15 }; // `before`: him, on the edge of the picture (that much of the way to the lens, so that he can lean to the glass over it); as `large` as it looks beside him
+const CASE = { w: 0.6, h: 0.36, d: 0.17, before: 0.42, large: 1.15 }; // `before`: him, on the edge of the picture (that much of the way to the lens, so that he can lean to the glass over it); as `large` as it looks beside him
 /** They come for him; have him; out of the picture; the hand for his case; and are back where they were. */
 const [HAVE, LIFT, OUT, FETCH, TAKEN, BACK] = [0.7, 0.92, 1.75, 2.15, 2.75, 4.9];
 const SINKS = [0.3, 0.85, 1.15]; // somebody pointed elsewhere: he has seen it; he is gone; and his case
@@ -84,7 +84,7 @@ export function counsel() {
   tie.rotation.x = -0.28;
   he.parts.body.add(tie);
   he.specs = spectacles();
-  if (he.specs) he.parts.head.add(he.specs);
+  he.parts.head.add(he.specs);
   // (A line takes the hue of what it is round, and calls a cool grey blue: his is the one grey there is.)
   const plain = clay('#a0a0a0');
   he.traverse((o) => { if (o.userData.line) o.userData.line = plain; });
@@ -111,8 +111,15 @@ function reading(t) {
   const brow = during(1, 0.9, 5.4);
   const hair = seg(t, STARTS[1] + 2.0, STARTS[1] + 2.2);
   const point = seg(t, STARTS[1] + 4.3, STARTS[1] + 4.6); // (a reasonable one)
-  const you = during(2, 0.0, 0.95, 0.13);
-  const so = during(3, 0.55, 1.5);
+  // “Your”: anybody out there; no, nobody; a resemblance? He comes closer to see, looks from the one to the other, and waves it away.
+  const anybody = during(2, 0.1, 1.1, 0.24);
+  const nobody = during(2, 1.2, 2.8, 0.2);
+  const alike = during(2, 3.03, 4.6, 0.24);
+  const never = during(2, 4.8, 6.0);
+  const since = t - STARTS[2];
+  const shakes = Math.sin(since * 17) * Math.max(nobody, never);
+  const so = during(3, 0.62, 1.02); // one finger up; and then: neither this, nor that, nor what might follow
+  const nor = during(3, 1.18, 3.2);
   const scale = during(4, 0.2, 2.0);
   const bubbles = during(5, 0.1, 1.9);
   const floor = during(6, 0.1, 1.05);
@@ -120,23 +127,27 @@ function reading(t) {
   const force = during(8, 0.1, 1.9);
   const name = during(9, 0.0, 9);
   const tap = Math.max(...[0.35, 0.6].map((at) => span(t, STARTS[8] + at, STARTS[8] + at + 0.07, STARTS[8] + at + 0.08, STARTS[8] + at + 0.18)));
-  const eyes = Math.max(you, why, name, 0.8 * force, during(1, 4.5, 5.6)); // up from his paper, at you
+  const eyes = Math.max(alike, never, nobody, 0.8 * anybody, why, name, 0.8 * force, during(1, 4.5, 5.6)); // up from his paper, at you
   return {
-    near: 0.2 + 0.32 * you + 0.36 * why + 0.12 * name - 0.12 * scale,
-    down: mix(0.46, -0.16, eyes) - 0.75 * bubbles * (1 - eyes) + 0.4 * floor,
-    look: 1.35 * scale - 0.3 * bubbles + 0.08 * Math.sin(t * 0.8),
-    lean: 0.5 * floor + 0.2 * you,
-    tilt: 0.14 * why,
+    near: 0.2 + 0.2 * nobody + 0.46 * alike + 0.36 * why + 0.12 * name - 0.12 * scale,
+    down: mix(0.2, -0.16, eyes) - 0.75 * bubbles * (1 - eyes) + 0.4 * floor,
+    look: 1.35 * scale + anybody * mix(0.6, -0.6, seg(since, 0.2, 1.1)) + 0.14 * shakes - 0.3 * bubbles + 0.08 * Math.sin(t * 0.8),
+    lean: 0.5 * floor + 0.14 * alike,
+    tilt: 0.14 * why + alike * mix(-0.2, 0.2, seg(since, 3.75, 4.15)),
     l: [
       [brow, [mix(-0.1, -0.02, hair), mix(mix(1.36, 1.62, hair), 1.98, point), mix(mix(0.5, 0.34, hair), 0.1, point)]],
-      [you, [-0.42, 1.1, 1.0]],
-      [so, [-0.42 + 0.2 * Math.sin((t - STARTS[3]) * 9), 0.86, 0.5]],
+      [anybody, [mix(-0.2, -0.72, seg(since, 0.2, 1.1)), 1.12, 0.7]],
+      [nobody, [-0.44 + 0.09 * shakes, 1.12, 0.9]],
+      [alike, [mix(-0.62, -0.42, seg(since, 3.75, 4.15)), 1.1, mix(0.6, 1.05, seg(since, 3.75, 4.15))]],
+      [never, [-0.44 + 0.12 * shakes, 0.98, 0.8]],
+      [so, [-0.46, 1.34, 0.75]],
+      [nor, [-0.42 + 0.2 * Math.sin((t - STARTS[3]) * 6.4), 0.92, 0.7]],
       [scale, [-0.52, 1.24, 0.2]],
       [floor, [-0.3, 0.5, 0.6]],
       [force, [-0.12, 0.8, 0.52]],
       [name, [-0.4, 1.3, 0.42]],
     ],
-    sheet: { y: -0.16 * you - 0.2 * why - 0.1 * tap, down: 0.35 * you + 0.3 * why },
+    sheet: { y: -0.16 * alike - 0.2 * why - 0.1 * tap, down: 0.35 * alike + 0.3 * why },
   };
 }
 
@@ -231,19 +242,21 @@ export function lawyer() {
       carpet.position.set(0, 0.013 - veil.position.y, 15);
       const does = reading(is === 'reads' || is === 'taken' ? read : 0);
       const specs = pushed(is === 'comes' ? k - READS : read);
-      he.specs?.slides(is === 'comes' && k < READS - 0.12 ? 1 : specs.k, is === 'leaves' ? 0 : specs.up);
+      he.specs.slides(is === 'comes' && k < READS - 0.12 ? 1 : specs.k, is === 'leaves' ? 0 : specs.up);
       const word = is === 'reads' || (is === 'taken' && read < BREAKS) ? nods(read) : 0;
       const begun = is === 'comes' ? 0 : 1;
       const near = mix(0.2, does.near, begun * (1 - off)) + 0.42 * peers;
       const p = nearer(near);
       const toUs = Math.atan2(at.eye.x - p.x, at.eye.z - p.z);
+      // (Low in the picture one looks down on him, and his face was behind his case: he looks up as far.)
+      const upTo = Math.atan2(at.eye.y - p.y - HEAD.y, Math.hypot(at.eye.x - p.x, at.eye.z - p.z));
       const seen = is === 'leaves' ? seg(k, 0, 0.14) : 0;
       const s = {
         x: mix(p.x, at.edge + 0.42 + 0.95 * (1 - peeks), round) + there + drags * 4.6, y: p.y - DOWN * deep + 0.16 * off + hops - 0.02 * stops - 0.014 * word, z: p.z,
         turn: toUs + 0.25 * drags, size, tall: 1 - 0.05 * stops + 0.1 * span(e, HAVE - 0.1, HAVE + 0.05, HAVE + 0.2, LIFT + 0.2),
         lean: mix(does.lean, 0, 1 - begun) - 0.15 * off, roll: 0.07 * kicks - 0.16 * drags + 0.4 * round * peeks,
         look: mix(does.look * begun, 0, Math.max(off, seen)) - 0.5 * drags - 0.7 * eyes,
-        down: mix(mix(-0.1, does.down, begun), -0.1, Math.max(off, seen)) + 0.17 * word, tilt: does.tilt * begun,
+        down: mix(mix(-0.1, does.down, begun), -0.1, Math.max(off, seen)) - 0.85 * upTo * (1 - round) + 0.17 * word, tilt: does.tilt * begun,
       };
       // ── his case, on the edge of the picture: slammed down; what he stands behind ──
       const front = 1 - CASE.before;
@@ -271,7 +284,7 @@ export function lawyer() {
       spot.x -= 0.36 * big * rests;
       const has = grasp(s, spot.toArray());
       // (Round the edge it holds on to that.)
-      const l = hold(steps === 0 ? grasp(s, [mix(at.edge, at.eye.x, 0.36 / at.far) + there - 0.03 + 0.6 * (1 - peeks), p.y + HEAD.y - 0.62, p.z + 0.3]) : has, [[knocks, [-0.44, 1.12, 0.92 + 0.34 * knock]], ...(begun ? does.l.map(([a, where]) => [a * (1 - off) * (1 - deep), where]) : []), [!he.specs || is === 'leaves' || is === 'taken' ? 0 : specs.hand, [-0.03, 1.27 - 0.05 * specs.k, 0.7]], [off, [-0.5 - 0.1 * kicks, 0.9 + 0.1 * kicks, 0.3]]]);
+      const l = hold(steps === 0 ? grasp(s, [mix(at.edge, at.eye.x, 0.36 / at.far) + there - 0.03 + 0.6 * (1 - peeks), p.y + HEAD.y - 0.62, p.z + 0.3]) : has, [[knocks, [-0.44, 1.12, 0.92 + 0.34 * knock]], ...(begun ? does.l.map(([a, where]) => [a * (1 - off) * (1 - deep), where]) : []), [is === 'leaves' || is === 'taken' ? 0 : specs.hand, [-0.03, 1.27 - 0.05 * specs.k, 0.7]], [off, [-0.5 - 0.1 * kicks, 0.9 + 0.1 * kicks, 0.3]]]);
       const up = is === 'comes' ? seg(k, SLAM, SLAM + 0.16, quick) : 1;
       const at_ = [0.5 + 0.08 * kicks, 0.84 + does.sheet.y * begun * (1 - off) + 0.05 * kicks - 0.5 * (1 - up) - 0.02 * word, 0.6];
       stands(he, { ...s, l, r: at_ }, clock, 5);
