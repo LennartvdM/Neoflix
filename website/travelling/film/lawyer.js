@@ -16,7 +16,7 @@
  * before the lens. Yes? He steps in, slams his case down on the bottom edge (everybody jumps), and the play pales behind him (`veil`): he stands on our side of it. He knocks on the glass, and
  * reads (it is what the brand may be named for: "now it's a parody"): very fast, and very pompously. "Just let him hold the paper in front of his face with his glasses poking out above" (the owner,
  * 2026-12-31, after two goes that had him do much more, LAWYER.md). So that is all he does: his glasses go along the lines and bob with every word (`speaks`), and after a full stop they come up over the edge, at you.
- * What he reads from is a small stack of A4's (smallprint.js). It has a slow movement of its own, for it is in his hands and not on his head, and now and then a page of it goes over the top, while he drones on.
+ * What he reads from is a small stack of A4's (smallprint.js). It has a slow movement of its own, for it is in his hands and not on his head, and now and then the front page goes to the back, while he drones on.
  * Behind him the others notice that nobody is looking at them. Two of them come up from behind, take a sheet each, and read it with care (`moves`).
  * He gets as far as the name Neoflix: then they have him by the arms, and his papers run after him. A moment later a hand comes back for his case. Somebody points elsewhere sooner: he pulls his head back; or he stops, looks, and goes down behind his case, like a lift, and they go home.
  */
@@ -117,9 +117,9 @@ const speaks = (t) => {
 };
 /** He has it up before his face, in both hands, and his glasses poke out above it (the owner, 2026-12-31). Where the middle of its top is, seen from him; how large it is; and how far beside and below that his hands are. */
 const PAPER = { at: { wide: [0, 1.225, 0.7], upright: [0, 1.27, 0.7] }, big: 1.5, hands: [0.34, 0.46] };
-/** When he has finished a page, in seconds of his reading (in the middle of whatever he is saying), and how long it takes to flip it over. */
+/** When he has finished a page, in seconds of his reading (in the middle of whatever he is saying), and how long it takes to put it behind the rest. */
 const FLIPS = [4.7, 10.2, 14.9];
-const TAKES = 1.3;
+const TAKES = 1.15;
 const flipping = (t) => { const at = FLIPS.findLast((one) => t >= one); return at === undefined ? 0 : clamp((t - at) / TAKES); };
 
 /**
@@ -321,7 +321,7 @@ export function lawyer() {
         from(own, [px + x * PAPER.hands[0], py - PAPER.hands[1], pz + 0.02], spot);
         return grasp(s, [spot.x + drift.x + drift.roll * 0.5, spot.y + drift.y + x * 0.4 * drift.roll, spot.z]);
       };
-      const has_ = span(flips, 0.001, 0.14, 0.84, 1); // the hand that flips it
+      const has_ = span(flips, 0.001, 0.05, 0.96, 1); // the hand that flips it
       const l = hold(steps === 0 ? grasp(s, [mix(at.edge, at.eye.x, 0.36 / at.far) + there - 0.03 + 0.6 * (1 - peeks), p.y + HEAD.y - 0.62, p.z + 0.3]) : has, [
         [knocks, [-0.44, 1.12, 0.92 + 0.34 * knock]],
         [script, side(-1)],
