@@ -1175,6 +1175,7 @@ the panel; what the page rests on stays on the page. The build fails when a part
 - The map (a browser without WebGL) still has all of it.
 - Merged with it: six small scenes for "How they went about it" (illustration), and three pages in a better order (wider site).
 - **Seen on the way:** the entry for the Framer Awards has its own session and folder, `website/framer/`.
+- **The sample with Framer's own tools** (488): may it be published on a free framer.app address, to see it move? And after that: only this twin on a "How this is made" page, or more of the site?
 
 ### 409. Where one is, without seeing it (2026-12-29)
 
