@@ -86,7 +86,7 @@ const hooked = (text, hook) => {
  * room for that. `by`: how he was called, or null. What is still to come of a clause is there already and not to be seen, so that no word jumps to the next line halfway. Where nothing moves he
  * doesn't come, and it is not typed. A screen reader has it in one piece.
  */
-const SAYS = { w: 470, over: 640, least: 290, gap: 22, apart: 64, edge: 16, foot: 0.905, top: 88, above: 70, heads: 0.575, letters: { phone: 30, upright: 26, wide: 26 }, smallest: 0.7, between: 0.55, first: 0.32, sinks: 11 };
+const SAYS = { w: 620, over: 640, least: 290, gap: 22, apart: 28, edge: 16, foot: 0.905, top: 88, heads: 0.6, letters: { phone: 30, upright: 26, wide: 26 }, smallest: 0.7, between: 0.55, first: 0.32, sinks: 11 };
 function Disclaimer({ by, flightRef, still, frame }) {
   const ref = useRef(null);
   const lines = useRef([]);
@@ -97,7 +97,7 @@ function Disclaimer({ by, flightRef, still, frame }) {
   useLayoutEffect(() => {
     const el = ref.current;
     const { x, y, high, beside } = spotIn(STAGE.w, STAGE.h);
-    const half = HEAD_HIGH * high * STAGE.h * 1.1;
+    const half = HEAD_HIGH * high * STAGE.h * (beside ? 0.95 : 1.1);
     const [cx, cy] = [x * STAGE.w, y * STAGE.h];
     const of = el.offsetParent?.getBoundingClientRect();
     if (!of?.width) return;
@@ -114,7 +114,7 @@ function Disclaimer({ by, flightRef, still, frame }) {
       w = Math.min(next ? SAYS.w : SAYS.over, next ? free : STAGE.w - 2 * SAYS.edge);
       left = next ? cx - half - SAYS.gap - w : Math.max(SAYS.edge, Math.min(STAGE.w - 2 * SAYS.edge - w, cx - w / 2));
       // (Beside him the play goes on under it: it ends over their heads.)
-      top = next ? Math.max(SAYS.top, cy - half - SAYS.above) : SAYS.top;
+      top = SAYS.top;
       room = (next ? STAGE.h * SAYS.heads : cy - half - SAYS.gap) - top;
     }
     Object.assign(el.style, { width: `${w.toFixed(1)}px`, transform: `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)` });

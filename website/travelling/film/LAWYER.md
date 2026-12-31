@@ -58,3 +58,18 @@ None of these has to be right, and nothing here has to stay because it was built
 ## Log
 
 (newest first)
+
+### 1. The recital (2026-12-31)
+
+Shown first: three directions as strips (behind his back; what he says, happens; the small print grows). Then the owner wrote, and that leads:
+- "The small print grows and he should be more expressive in his animations like a shakespeare play." "If he goes further into the right side then the screen has more space for the text. More space for text means the text can flow faster, with fewer interruptions, because part of the gag is the speed."
+- "The characters at the back might start to notice the attention isn't on them, they start to approach the lawyer from his back, they're taking a few leafs of paper to verify and then finally decide to drag him off before neofl..."
+- "Too much paper and too detailed, it's still just classic southpark fidelity." "It shouldn't be tablets. They can bend and such, like actual paper."
+
+What it is now. **He**: at the right edge, half out of the picture (`spotIn`); every paragraph has a great gesture (`PLAYS` in `lawyer.js`). **The text**: twice as fast, about 19 s instead of 40, a little faster all the time (`PACE.hurries`); it has the middle, and the pile stays there after he has gone for as long as one points at it.
+"The floor is decorative" is now third, for an early short one; the words are the same. **The paper** (`smallprint.js`): one sheet that becomes three in one bending strip, and five on the pile. That is all there is. **The two** (`moves`): one waves at us, nobody looks; they tiptoe up, take a page, read,
+look at each other, shake their heads, and one goes round to his other arm. When he goes his papers fly after him. Somebody points elsewhere: he sinks as he did, and the two walk home.
+Tried and dropped: silences in which he looks round and they freeze (it broke the speed).
+
+Outside his own files: `Words.jsx` (`SAYS` and the room in `Disclaimer`), `travelling.css` (the walk-on button is out of sight while a mouse points at the words), `offer.js` (the footage goes when his head comes round the edge), `told.js` (what a screen reader is told).
+`scripts/travelling-lawyer.mjs` stopped halfway on `--leave` with a mouse: what the page called off went on. Mended.
