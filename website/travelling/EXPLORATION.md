@@ -7,8 +7,6 @@ is in `README.md`; this file is why they were tried.
 
 ## Next
 
-- **First: the threads** (`THREADS.md`, the owner, 2026-12-28: "the substance is okay but the mesh isn't"): all twelve are there, in the column beside the text (367). The end of a page leads on along the thread too (368). A phone has them in the contents and under a section (369). What is offered goes by what sections say (370). The list in the contents answers to the one chosen, and Back leads along the way one came (375).
-
 - **Heads**: a new scene, or a new way of holding something, goes past `node scripts/travelling-heads.mjs <scene>` (`CLIPPING-LOG.md`). What somebody holds goes through `onBody`, like their hands; what is flat and faces us goes by a head with `before()` (troupe.js).
 - **More footage** (132, 133): moving, once the film's own file is here (For the owner). Two of the film's stills (p032, p061)
   show a real baby on a screen: not used.
@@ -18,8 +16,7 @@ is in `README.md`; this file is why they were tried.
   the panel are gone (round 5); these two are different enough (the whole
   line, one way) that it may be fine.
 
-- **One site (284, `website/ONE-SITE.md`), in this order:**   the story's own pictures as panels in a page (`film-strip.mjs`); the old toolbox's pages leading on to their new page; 
-  Substance on the pages (`more`) is asked of the wider site's session: look at what it brings and merge it.
+- **The story's own pictures as panels in a page** (`film-strip.mjs`; 284), only where a drawing doesn't do it already.
 
 **Before touching the words in `places.js`, or `film/broll.js`:** the story can be edited in the Studio on another branch
 (`claude/charming-hopper-wb6k7b`, 5c58c3b, 2026-12-23; not merged here). It took this folder as of d18ed9a. There, `STORY` and `QUESTIONS` are plain
@@ -980,6 +977,8 @@ All sixteen, both sentences, at 384 × 560 (a phone inside the Claude app). They
 **Not a fault, and it looked like one:** a black tablet at the four units and a dark first slide. That was the quick clock of `travelling-lawyer.mjs`, which doesn't draw what isn't photographed; drawn in full both are as they should be. It says so there now.
 
 **The 32 unit answers in the same window, a round later:** all fit, nothing changed. With the quick clock three rooms were empty and some dark; drawn in full (`left > 2` to `false`, a step of a tenth: 19 s for four) they are there.
+
+*Afterwards, with the whole check (`travelling-sweep.mjs phone`: 96 places; `travelling-pages.mjs --only phone`: 23 pages): all good.*
 
 ### 478. The 32 answers against their pages (2026-12-31)
 
