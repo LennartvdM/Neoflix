@@ -124,12 +124,13 @@ const flipping = (t) => { const at = FLIPS.findLast((one) => t >= one); return a
 
 /**
  * What goes on behind his back, in seconds of his reading. Is nobody looking at us? They come: on tiptoe, in one go and in their own time, whatever he is at. A sheet each. And they read it, slowly and with care, each at
- * their own pace (`PAGES`): "they're the ones reading carefully rather than droning up absurd boiler plate" (the owner, 2026-12-31). Nobody shakes their head, "they already know what's up": they put it down, look at him,
+ * their own pace (`WAITS`): "they're the ones reading carefully rather than droning up absurd boiler plate" (the owner, 2026-12-31). Nobody shakes their head, "they already know what's up": they put it down, look at him,
  * and one goes round behind him, for he has two arms.
  */
 const [WAVES, COMES, NEAR, LEAF, READS_IT, AGREE, ROUND] = [0.5, 0.1, 0.36, 0.38, 0.43, 0.86, 0.88].map((k) => k * BREAKS).map((v, n) => (n ? v : 0.5));
-/** How long each of the two takes over a line, when they begin with it after having taken it, and how far down the page they start. */
-const PAGES = [{ line: 2.1, waits: 0.1 }, { line: 2.9, waits: 0.75 }];
+/** Each of the two has a page of three lines, and is through it when it is time to do something: so however long he talks, that is how slowly they read. How long each waits before beginning. (The first has less time for it: that one goes round.) */
+const LINES = 3;
+const WAITS = [0.1, 0.75];
 const crept = (t) => 0.9 * seg(t, COMES, NEAR, (v) => mix(v, ease.sine(v), 0.5));
 
 const begun_ = (is) => (is === 'comes' ? 0 : 1);
@@ -378,12 +379,12 @@ export function lawyer() {
       const takes = span(t, LEAF + d, LEAF + d + 0.3, LEAF + d + 0.32, LEAF + d + 0.7);
       const ends = i ? BREAKS - 0.75 : AGREE;
       const reads = span(t, READS_IT + d, READS_IT + d + 0.35, ends - 0.1, ends + 0.2);
-      const page = PAGES[i];
-      const at_ = Math.max(0, t - READS_IT - d - page.waits) / page.line;
+      const begins_ = READS_IT + d + WAITS[i];
+      const at_ = clamp((t - begins_) / (ends - 0.1 - begins_), 0, 0.999) * LINES;
       const [row, k_] = [Math.floor(at_), at_ % 1];
-      const back = seg(k_, 0.84, 1, ease.sine);
+      const back = row < LINES - 1 ? seg(k_, 0.84, 1, ease.sine) : 0;
       const along = mix(mix(1, -1, clamp(k_ / 0.84)), 1, back);
-      const lowers = Math.min(row + back, 3);
+      const lowers = row + back;
       const done = seg(t, ends - 0.05, ends + 0.3); // and then they look at him
       const leaf_ = seg(t, LEAF + d + 0.28, LEAF + d + 0.32) * (1 - seg(t, ends + 0.05, ends + 0.3));
       const s = {

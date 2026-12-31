@@ -62,6 +62,7 @@ None of these has to be right, and nothing here has to stay because it was built
 ### 9. Damage and injury (2026-12-31)
 
 The owner: "the disclaimer disclaims any damage or personal injury that comes from correct or incorrect application of the gopro camera to the forehead." It stands after the definitions, as the fifth. He takes about three seconds longer, and puts a page away once more.
+And "the background figures have to match, their actions, lengthwise": all they do goes by the length of his text, their reading too. Each has three lines and is through them exactly when it is time to act, the one at about 3 s a line, the other at about 3.7. (It was a fixed time, and they read the last line over and over.) Change the text, and they follow.
 
 ### 8. A lighter paper (2026-12-31)
 
