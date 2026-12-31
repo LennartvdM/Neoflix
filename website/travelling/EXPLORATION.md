@@ -39,7 +39,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 **Only you can say**
 
-- **The sample with Framer's own tools** (488): may it be published on a free framer.app address, to see it move? And after that: only this twin on a "How this is made" page, or more of the site?
+- **The sample with Framer's own tools** (488) is at https://make-teams-742068.framer.app. Only this twin on a "How this is made" page, or more of the site?
 - **The old toolbox:** how long it stays beside the new pages; the PowerPoint that compares care to Formula 1, keep it or not; who reads the legal lines of the sample protocol (`wider/OLD-TOOLBOX.md`).
 - **Framer:** the entry for the Awards closes on 31 January 2027.
 - **Is it smooth on your phone,** and on a computer with a graphics card? Here it can only be counted, not timed.
@@ -963,7 +963,7 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 
 ### 488. Unpacked into Framer's own tools: a sample (2026-12-31)
 
-The owner: "it might impress the judges if I can demonstrate that it could technically be build with Framer's own tools", and "Build the sample". The third slide and "Does it work?" are rebuilt without code in a project of their own: the film as a video, the lawyer as eleven states that follow each other, the scrollytell as seven, the chart as frames. `framer/native/README.md` says what became what and what got flatter. Whether the rest follows is the owner's to say, after seeing it move.
+The owner: "it might impress the judges if I can demonstrate that it could technically be build with Framer's own tools", and "Build the sample". The third slide and "Does it work?" are rebuilt without code in a project of their own: the film as a video, the lawyer as eleven states that follow each other, the scrollytell as seven, the chart as frames. `framer/native/README.md` says what became what and what got flatter. It is published and moves (https://make-teams-742068.framer.app). Whether the rest follows is the owner's to say.
 
 ### 487. To neoflix.care, by way of Framer (2026-12-31)
 
