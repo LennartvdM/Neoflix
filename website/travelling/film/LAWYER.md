@@ -59,6 +59,14 @@ None of these has to be right, and nothing here has to stay because it was built
 
 (newest first)
 
+### 7. A stack of A4's (2026-12-31)
+
+The owner: "The paper shouldn't move along with his head. It can move but at different pace, independently. And he should occasionally flip to a new page on his stack of printed A4's."
+
+- The paper has a pose of its own (`own`, `drift`): nothing of the bobbing or of his coming nearer is in it, and it drifts slowly. The hands go with the paper.
+- Three sheets, not quite straight on each other. Three times a page goes over the top to our side (`FLIPS`), for a moment right before his glasses, and he goes on talking. The times are nobody's paragraphs.
+- "The floor is decorative" is back where the owner wrote it, seventh: it "should be later mentioned", "because of how contrived it is". (I had moved it to third, for an early short one.)
+
 ### 6. The words stay where they are (2026-12-31)
 
 The owner: "his text can definitely not re-adjust, that's a great way to give anyone trying to read it a headache"; and of how the paragraphs pile up and sink: "the paragraphs are fine". A line could break at the cursor, in the middle of a word. Now where the lines end is measured once, before he begins (`breaks` in `Words.jsx`), and letters are only uncovered. `node scripts/travelling-lawyer-words.mjs` counts letters that ever stand somewhere else in their paragraph than they end: it has to be 0.

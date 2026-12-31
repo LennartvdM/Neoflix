@@ -12,17 +12,17 @@ export const HOOK = '(not affiliated)';
 export const printFor = (by) => [
   'Neoflix is not affiliated with, sponsored by or endorsed by GoPro, Inc. GoPro is a trademark of GoPro, Inc.',
   'For the purposes of this sentence, “forehead” means the area directly above the eyebrows, up to a reasonable point.',
-  'The floor is decorative.',
   '“Your” refers to the proverbial you and to no specific person, real or fictional. Any resemblance between the proverbial you and the actual you is unintended and purely coincidental.',
   '“So” is intended as an interjection and not as a conjunction or adverb. No causality may be inferred from it.',
   'The persons shown are not to scale. Their heads are.',
   'Thought bubbles remain the property of whoever is thinking them.',
+  'The floor is decorative.',
   `The undersigned did not come here voluntarily. He was ${by === 'hover' ? 'hovered over' : 'tapped'}.`,
   `This disclaimer remains in force until you ${by === 'hover' ? 'move your cursor' : 'tap somewhere else'}.`,
   'With regard to the name Neofl',
 ];
-/** Which is which. (The owner's order, but for the floor: it is short, and an early one.) */
-export const AT = { mark: 0, forehead: 1, floor: 2, your: 3, so: 4, persons: 5, bubbles: 6, why: 7, force: 8, name: 9 };
+/** Which is which, in the owner's order. (The floor has been earlier for a while: "it should be later mentioned", for it is so contrived.) */
+export const AT = { mark: 0, forehead: 1, your: 2, so: 3, persons: 4, bubbles: 5, floor: 6, why: 7, force: 8, name: 9 };
 /**
  * It is typed, and goes on without a stop, a word at a time (the owner, 2026-12-31: "continuously typed animation but also paced per word burst"). And it is fast: "the text can flow faster, with fewer
  * interruptions, because part of the gag is the speed" (the owner, the same night). So hardly a breath between two paragraphs, and he goes faster and faster (`hurries`: how much slower than this he is at the first word, and at the last).

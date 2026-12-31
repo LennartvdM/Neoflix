@@ -16,7 +16,7 @@
  * before the lens. Yes? He steps in, slams his case down on the bottom edge (everybody jumps), and the play pales behind him (`veil`): he stands on our side of it. He knocks on the glass, and
  * reads (it is what the brand may be named for: "now it's a parody"): very fast, and very pompously. "Just let him hold the paper in front of his face with his glasses poking out above" (the owner,
  * 2026-12-31, after two goes that had him do much more, LAWYER.md). So that is all he does: his glasses go along the lines and bob with every word (`speaks`), and after a full stop they come up over the edge, at you.
- * The paper is a document: one sheet, upright (smallprint.js).
+ * What he reads from is a small stack of A4's (smallprint.js). It has a slow movement of its own, for it is in his hands and not on his head, and now and then a page of it goes over the top, while he drones on.
  * Behind him the others notice that nobody is looking at them. Two of them come up from behind, take a sheet each, and read it with care (`moves`).
  * He gets as far as the name Neoflix: then they have him by the arms, and his papers run after him. A moment later a hand comes back for his case. Somebody points elsewhere sooner: he pulls his head back; or he stops, looks, and goes down behind his case, like a lift, and they go home.
  */
@@ -117,6 +117,10 @@ const speaks = (t) => {
 };
 /** He has it up before his face, in both hands, and his glasses poke out above it (the owner, 2026-12-31). Where the middle of its top is, seen from him; how large it is; and how far beside and below that his hands are. */
 const PAPER = { at: { wide: [0, 1.225, 0.7], upright: [0, 1.27, 0.7] }, big: 1.5, hands: [0.34, 0.46] };
+/** When he has finished a page, in seconds of his reading (in the middle of whatever he is saying), and how long it takes to flip it over. */
+const FLIPS = [4.7, 10.2, 14.9];
+const TAKES = 1.3;
+const flipping = (t) => { const at = FLIPS.findLast((one) => t >= one); return at === undefined ? 0 : clamp((t - at) / TAKES); };
 
 /**
  * What goes on behind his back, in seconds of his reading. Is nobody looking at us? They come: on tiptoe, in one go and in their own time, whatever he is at. A sheet each. And they read it, slowly and with care, each at
@@ -301,10 +305,27 @@ export function lawyer() {
       // (Round the edge it holds on to that.)
       script = is === 'comes' ? seg(k, READS - 0.38, READS, quick) : is === 'returns' ? Math.max(script, seg(k, 0.15, RISES)) : script;
       const [px, py, pz] = PAPER.at[STAGE.upright ? 'upright' : 'wide'];
-      const side = (x) => [px + x * PAPER.hands[0], py - PAPER.hands[1] - 0.015 * word, pz + 0.02];
+      // It is in his hands: how he bobs and comes nearer is not in it, and it drifts a little by itself.
+      const calm = nearer(0.2 + 0.42 * peers);
+      const own = { ...s, x: s.x - (p.x - calm.x) * (1 - round), y: s.y - p.y + calm.y + 0.014 * word, z: s.z - p.z + calm.z };
+      const flips = is === 'comes' ? 0 : flipping(read);
+      const lands_ = span(flips, 0.86, 0.95, 0.95, 1);
+      const drift = { x: 0.018 * Math.sin(clock * 0.63), y: 0.02 * Math.sin(clock * 0.94) - 0.022 * lands_, roll: 0.018 * Math.sin(clock * 0.51 + 1) };
+      // (It comes up from below.)
+      from(own, [px, py - 0.9 * (1 - script), pz], spot);
+      spot.x += drift.x;
+      spot.y += drift.y;
+      foot.set(0, mix(at.eye.y, edge.y, (at.eye.z - spot.z) / (at.eye.z - edge.z)), 0);
+      print.shows({ top: spot, foot, faces: own.turn, roll: s.roll + drift.roll, flips, big: (script > 0 ? PAPER.big : 0) * size });
+      const side = (x) => {
+        from(own, [px + x * PAPER.hands[0], py - PAPER.hands[1], pz + 0.02], spot);
+        return grasp(s, [spot.x + drift.x + drift.roll * 0.5, spot.y + drift.y + x * 0.4 * drift.roll, spot.z]);
+      };
+      const has_ = span(flips, 0.001, 0.14, 0.84, 1); // the hand that flips it
       const l = hold(steps === 0 ? grasp(s, [mix(at.edge, at.eye.x, 0.36 / at.far) + there - 0.03 + 0.6 * (1 - peeks), p.y + HEAD.y - 0.62, p.z + 0.3]) : has, [
         [knocks, [-0.44, 1.12, 0.92 + 0.34 * knock]],
         [script, side(-1)],
+        ...(has_ > 0 ? [[has_, grasp(s, print.edge(spot).toArray())]] : []),
       ]);
       const up = is === 'comes' ? seg(k, SLAM, SLAM + 0.16, quick) : 1;
       const o = hold([0.42, 0.7 - 0.5 * (1 - up), 0.4], [[script, side(1)], [shoves, [0.05, 1.24, 0.7]],]);
@@ -312,11 +333,6 @@ export function lawyer() {
       // (The words are under him there: he ends where they begin, and goes down behind that. Until he is lifted.)
       ends.constant = STAGE.upright && (is !== 'comes' || k > SLAM) && e < LIFT ? -mix(at.eye.y, edge.y, (at.eye.z - s.z) / (at.eye.z - edge.z)) : 99;
       he.parts.body.visible = !STAGE.upright || script < 0.95 || e >= LIFT; // (behind his paper: a bit of it stuck out below that)
-      // ── his script: from his hand down, to where the picture ends ──
-      // (It comes up from below.)
-      from(s, [px, py - 0.015 * word - 0.9 * (1 - script), pz], spot);
-      foot.set(0, mix(at.eye.y, edge.y, (at.eye.z - spot.z) / (at.eye.z - edge.z)), 0);
-      print.shows({ top: spot, foot, faces: s.turn, big: (script > 0 ? PAPER.big : 0) * size * (1 - seg(deep, 0.5, 0.95)) });
       taken.forEach((one, i) => (one.visible = false));
     },
     /** `i`: 0 the one on our right, 1 the other, who goes round behind him. */
