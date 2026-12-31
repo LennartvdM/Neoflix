@@ -964,6 +964,12 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 481. Does anything move while one reads? (2026-12-31, nothing changed)
+
+The lawyer's words hopped from line to line while they were typed, and the owner: "a great way to give anyone trying to read it a headache". So: where else does text move by itself? He is the only one who types. And every page and the contents, loaded and scrolled through at 1366x768 and 384x700, with the browser's own count of what shifts (`layout-shift`): on a computer nothing while loading, and after that only the button and the dots under the column on two pages (0.01). On a phone only `.trv-pg__ground`, the sheet that slides over the film along with the text. (In a headless Chromium, one pass each.)
+
+The new lawyer was tried together with the story in a folder of its own: merges, builds, plays. The owner: "Not yet". *A trap:* `build.sh` begins with `npm ci`, and that empties `node_modules` through a link to it. A trial folder gets its own.
+
 ### 480. One list of what waits for the owner (2026-12-31)
 
 It stood in three files, thirty points, half of them settled: sessions long merged, a "coordinator" who has been the chair since papers 2 to 4 were read, an outline picked on the 26th. Each held against what is there now. What is left is at the top of this file, in the order in which it is in the way of going live.
