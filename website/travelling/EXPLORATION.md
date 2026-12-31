@@ -986,6 +986,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 478. The 32 answers against their pages (2026-12-31)
+
+After the slides (473, 474) the units' short answers in the film, each beside what its page says: times, numbers, who, and which of the two hospitals in Philadelphia. **They agree, all 32.** One was in the wrong voice, and it was mine, of yesterday: Vienna at "Who sees it first?" said "They don't say who sees it first", where every answer is in the unit's own "we". It says "Our page doesn't say" now, as the two other gaps do (Vienna on how long, Philadelphia on its Children's Hospital).
+
 ### 477. The lawyer has a session of his own (2026-12-31)
 
 The owner: "The lawyer gag still needs work, make it its own session". All that was said about him, what is there, and what I see in it: `film/LAWYER.md`; that session keeps its log there, on the branch `claude/neoflix-lawyer`. New: `scripts/travelling-lawyer.mjs`, the whole act as pictures on one sheet in under a minute (what isn't photographed is played and not drawn). Until his work is merged this session leaves `lawyer.js`, `spectacles.js`, `disclaimer.js` and `Disclaimer` in `Words.jsx` alone.
