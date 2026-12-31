@@ -9,11 +9,9 @@ const asks = (n) => [...code[n].matchAll(/["'](\.\.?\/[^"']+\.tsx)["']/g)].map((
 const all = [...new Set(api.tree.getNodesOfTypes('CodeFileNode').flatMap((n) => [n.name, `engine/${n.name}`]))];
 const now = {};
 for (const n of all) { try { now[n] = (await api.files.read(n)).source; } catch { /* (not a file by that name) */ } }
-// Where the pictures and videos are, the project knows: that file stays, unless something new is asked for.
-const asked = [...code['NeoflixMedia.tsx'].matchAll(/^ "([^"]+)": /gm)].map((m) => m[1]);
-const lacks = asked.filter((path) => !now['NeoflixMedia.tsx']?.includes(`"${path}"`));
-if (lacks.length) throw new Error(`upload these first, and add them to NeoflixMedia.tsx: ${lacks.join(', ')}`);
-code['NeoflixMedia.tsx'] = now['NeoflixMedia.tsx'];
+// Where the pictures and videos are, on-framer.json knows; what is new or changed has to go up first.
+const lacks = [...code['NeoflixMedia.tsx'].matchAll(/^ "([^"]+)": "__MEDIA__/gm)].map((m) => m[1]);
+if (lacks.length) throw new Error(`upload these first, and write their addresses in on-framer.json: ${lacks.join(', ')}`);
 const order = [];
 const visit = (n) => { if (order.includes(n)) return; asks(n).forEach(visit); order.push(n); };
 Object.keys(code).sort().forEach(visit);

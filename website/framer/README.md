@@ -1,6 +1,6 @@
 # website/framer/ — the site in Framer
 
-For the Framer Awards 2026 (the owner, 2026-12-29). neoflix.care stays on Netlify as it is; this is the bridge to a project in Framer. The log: `LOG.md`.
+For the Framer Awards 2026 (the owner, 2026-12-29). Since 2026-12-31 this is to be neoflix.care itself (the owner: "push all this to the framer site, neoflix.care not story.neoflix.care"); this is the bridge to the project in Framer. The site from before (papers, PDFs, the old toolbox) stays whole on Netlify's own address, neoflixduplicate.netlify.app: the sources link to it (`OLD` in `content.mjs`), and `moved.html` sends its old addresses on. So `main` must go on being built there. The log: `LOG.md`.
 
 ```bash
 cd website
@@ -12,13 +12,13 @@ node framer/push.mjs --dry               # the whole way, nobody at the other en
 FRAMER_PROJECT=… FRAMER_API_KEY=… node framer/push.mjs   # into the project. Never publishes.
 ```
 
-A newer version of the site drops in by running `build` and `push` again; without a key: `build`, `stand-in` to look, `send`, upload `code.json` and `content.json`, run `in-framer.js` and `cms-in-framer.js` with those addresses, publish. Nothing of the site is copied or forked; the few swaps are listed at the top of `build.mjs`.
+A newer version of the site drops in by running `build` and `push` again; without a key: `build`, `stand-in` to look, `send`, upload `code.json` and `content.json`, `send` again with their addresses, upload `programs.json`, and run its three programs (`code`, `cms`, `sheet`: the end of `send.mjs` says how), publish. What `send` names as "by themselves" goes up first, and into `on-framer.json`. Nothing of the site is copied or forked; the few swaps are listed at the top of `build.mjs`.
 
 ## What is native, what is code (to say so in the entry)
 
 | Framer's own | Code components |
 |---|---|
-| Pages, their addresses (`/questions/<slug>`), navigation, layout, breakpoints | `NeoflixStory`: the 3D film one walks through, with its own captions and buttons |
+| Pages, their addresses (`/questions/<slug>`), navigation, layout, breakpoints | `NeoflixStory`: the site's whole interface: the 3D film one walks through, and beside it the pages (`/?read=<slug>`) with their column, threads and sheets |
 | All text of the pages: two CMS collections, Pages and Parts, in Framer's text styles | `NeoflixScene`: one living place of that film above a page; the place comes out of the CMS |
 | Tables, lists, sources, page before and next | `NeoflixFigure`: the drawing that belongs to a part; about 50 of them hold the words of that part as well |
 

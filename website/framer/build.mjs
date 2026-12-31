@@ -7,9 +7,10 @@
  * loudly when the source no longer looks the way it expects:
  *   react, react-dom   whoever loads the engine hands them over (Framer's own React; never a second one)
  *   assetUrl           from an address on Framer's own servers (media.json, filled by push.mjs)
- *   Page.jsx           the pages are Framer's: opening one is going to its address (engine/leaves.jsx)
+ *   (Page.jsx          is not swapped any more: a page opens beside the film as on the site, at /?read=<slug>, the way the site itself does it where it has no addresses.
+ *                      The same page is also Framer's own, at /questions/<slug>.)
  *   the scroll        of a page is the window's (engine/page.js), for the figures one reads along with
- *   Link               an ordinary link: to a page here, or for the rest to neoflix.care
+ *   Link               an ordinary link: to a page here, or for the rest to the old site (OLD in content.mjs)
  *   broll.js           only with --no-footage: then no person of flesh and blood is shown, fetched or uploaded
  *
  * Out, in framer/out/ (not in git):
@@ -30,10 +31,14 @@ import { anchorOf } from './engine/anchors.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { PLACES } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { GROUPS, LOOK } from '../travelling/look.js';
+import { WORD } from '../wider/content/own-sheets.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, '..');
 const out = resolve(here, 'out');
+/** Where the Framer version lives. */
+const HERE = 'https://neoflix.care';
 const footage = !process.argv.includes('--no-footage');
 rmSync(out, { recursive: true, force: true });
 for (const dir of ['code', 'media']) mkdirSync(resolve(out, dir), { recursive: true });
@@ -49,13 +54,20 @@ const take = (path) => {
   media[path] = { name, sha, size: statSync(file).size };
 };
 for (const name of ['phone', 'wide']) take(`videos/opening/${name}.webm`);
-for (const name of readdirSync(resolve(site, 'public/travelling/places')).filter((it) => !it.includes('-pale'))) take(`travelling/places/${name}`);
+for (const name of readdirSync(resolve(site, 'public/travelling/places'))) take(`travelling/places/${name}`);
+for (const name of readdirSync(resolve(site, 'public/travelling/clips'))) take(`travelling/clips/${name}`);
+for (const from of readdirSync(resolve(site, 'public/wider'))) for (const name of readdirSync(resolve(site, 'public/wider', from))) take(`wider/${from}/${name}`);
+for (const id of WORD) take(`sheets/${id}.docx`);
 for (const name of ['inter-latin', 'space-grotesk-latin']) take(`fonts/${name}.woff2`);
 if (footage) {
   for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`);
   for (const [, still] of readFileSync(resolve(site, 'travelling/film/broll.js'), 'utf8').matchAll(/still: '([^']+)'/g)) take(`${still}.webp`);
   [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
 }
+
+// What is on Framer's servers already, by its contents: only what changed or is new has to go up. A sheet to write in is so small that it stands in the code itself.
+const there = JSON.parse(readFileSync(resolve(here, 'on-framer.json'), 'utf8'));
+const addressIn = (path) => (path.endsWith('.docx') ? `data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,${readFileSync(resolve(out, 'media', media[path].name)).toString('base64')}` : there[path]?.sha === media[path].sha ? there[path].url : `__MEDIA__/${media[path].name}`);
 
 // THE ENGINE.
 const GIVEN = { react: 'React', 'react-dom': 'ReactDOM', 'react/jsx-runtime': 'jsx' };
@@ -93,16 +105,20 @@ const result = await build({
       b.onLoad({ filter: /.*/, namespace: 'given' }, ({ path }) => {
         if (path === 'react-router-dom') {
           return { resolveDir: site, loader: 'jsx', contents: `import React from 'react'; import { placeOf } from ${JSON.stringify(resolve(here, 'engine/anchors.js'))};
-            export const Link = ({ to, ...rest }) => { const ours = /^\\/questions(\\/|$)/.test(to); return <a {...rest} href={ours ? placeOf(to) : ${JSON.stringify(SITE_URL)} + to} {...(ours ? {} : { target: '_blank', rel: 'noopener' })} />; };` };
+            export const Link = ({ to, ...rest }) => { const ours = /^\\/(questions|sheets)(\\/|$)/.test(to); return <a {...rest} href={ours ? placeOf(to) : ${JSON.stringify(SITE_URL)} + to} {...(ours ? {} : { target: '_blank', rel: 'noopener' })} />; };` };
         }
         const given = GIVEN[path];
         return { contents: `const it = globalThis.__NEOFLIX.${given}; export default it; ${NAMES[given].map((name) => `export const ${name} = it.${name};`).join(' ')}` };
       });
       b.onLoad({ filter: /utils\/assetUrl\.js$/ }, () => ({
         contents: `const NOT = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; // (nothing to be seen: what isn't here in this version)
-          export const assetUrl = (from) => globalThis.__NEOFLIX.media[from.replace(/^\\//, '')] || NOT;`,
+          export const assetUrl = (from) => { const path = from.replace(/^\\//, ''); const it = globalThis.__NEOFLIX.media[path]; if (!it) (globalThis.__NEOFLIX.lacks ||= new Set()).add(path); return it || NOT; };
+          export const paleOf = (src) => { const { media } = globalThis.__NEOFLIX; const path = Object.keys(media).find((one) => media[one] === src && !one.includes('-pale')); return path ? assetUrl(path.replace('.webp', '-pale.webp')) : NOT; };`,
       }));
-      b.onResolve({ filter: /\/Page\.jsx$/ }, ({ importer }) => (/Travelling\.jsx$/.test(importer) ? { path: resolve(here, 'engine/leaves.jsx') } : null));
+      // The pale one of a picture is found by its name on the site; on Framer's servers a file has another name (assetUrl, `paleOf`).
+      b.onLoad({ filter: /travelling\/Picture\.jsx$/ }, () => { const it = swap('travelling/Picture.jsx', "src.replace('.webp', '-pale.webp')", 'paleOf(src)'); return { ...it, contents: `import { paleOf } from '../lib/utils/assetUrl.js';\n${it.contents}` }; });
+      // The address under a page on paper is the one it has here.
+      b.onLoad({ filter: /travelling\/Page\.jsx$/ }, () => swap('travelling/Page.jsx', "import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';", `import { resolveRouteMeta } from '../shared/routeMeta.js'; const SITE_URL = ${JSON.stringify(HERE)};`));
       // What is read along with moves the page: here that is the window (engine/page.js).
       b.onLoad({ filter: /wider\/figures\/(Walk|along)\.jsx$/ }, ({ path }) => {
         const text = readFileSync(path, 'utf8');
@@ -121,7 +137,10 @@ const files = readdirSync(resolve(out, 'raw')).filter((name) => name.endsWith('.
 const called = Object.fromEntries(files.map((name) => [name, name === 'engine.js' ? 'NeoflixEngine.tsx' : `engine/${name.replace(/\.js$/, '').replace(/[^\w]/g, '_')}.tsx`]));
 const NOTE = '// Made by website/framer/build.mjs out of the source of neoflix.care. Change it there, not here.\n// @ts-nocheck\n';
 // One sheet, each of the source's own in it once (esbuild gives every door a copy of what they share), in the order the source asks for them.
-const sheets = [...new Set(Object.values(result.metafile.outputs).flatMap(({ inputs }) => Object.keys(inputs)).filter((path) => path.endsWith('.css')))].map((path) => resolve(path));
+// In the order the site itself loads them: with equal weight the later one wins (2026-12-31: page.css came after column.css, and a line in the column lay over a button).
+const STYLES = ['look', 'travelling', 'into', 'page', 'figures', 'stage', 'column', 'layout', 'peek', 'walk-card', 'wider', 'board'];
+const rank = (path) => { const at = STYLES.indexOf(path.split('/').pop().replace('.css', '')); if (at < 0) throw new Error(`a stylesheet whose place in the order nobody has said: ${path} (STYLES)`); return at; };
+const sheets = [...new Set(Object.values(result.metafile.outputs).flatMap(({ inputs }) => Object.keys(inputs)).filter((path) => path.endsWith('.css')))].sort((a, b) => rank(a) - rank(b)).map((path) => resolve(path));
 const { outputFiles: [{ text: css }] } = await build({ stdin: { contents: sheets.map((path) => `@import ${JSON.stringify(path)};`).join('\n'), loader: 'css', resolveDir: site }, bundle: true, minify: true, write: false });
 const put = (name, text) => { mkdirSync(dirname(resolve(out, 'code', name)), { recursive: true }); writeFileSync(resolve(out, 'code', name), text); };
 for (const name of files) {
@@ -132,6 +151,23 @@ for (const name of files) {
   });
   put(called[name], NOTE + text);
 }
+// The look (travelling/look.js) as controls for Framer: a group each, on every component of ours, so that they can all hang on the same colour styles.
+const BOARD = readFileSync(resolve(site, 'travelling/Board.jsx'), 'utf8');
+const specimens = [...BOARD.slice(BOARD.indexOf('export const SPECIMENS')).matchAll(/\{ is: '([\w-]+)', title: '((?:[^'\\]|\\.)+)', says: '((?:[^'\\]|\\.)+)'/g)].map((m) => m.slice(1));
+if (specimens.length < 12) throw new Error(`the pattern sheet has only ${specimens.length} things that this can read`);
+put('engine/look.tsx', `${NOTE}const GROUPS = ${JSON.stringify(GROUPS)};
+const LOOK = ${JSON.stringify(LOOK.map(({ along, ...it }) => it), null, 1)};
+export const SPECIMENS = ${JSON.stringify(specimens)};
+const key = (name) => name.replace(/-(\\w)/g, (_, c) => c.toUpperCase());
+const group = (name) => "look" + name;
+/** A control for each, in the groups of the list. */
+export const lookControls = (T) => Object.fromEntries(Object.keys(GROUPS).map((name) => [group(name), { type: T.Object, title: name, description: GROUPS[name], controls: Object.fromEntries(LOOK.filter((it) => it.group === name).map((it) => [key(it.name),
+  it.type === "color" ? { type: T.Color, title: it.title, defaultValue: it.value, description: it.says }
+  : it.type === "number" ? { type: T.Number, title: it.title, defaultValue: it.value, min: it.min, max: it.max, step: it.step, unit: it.unit, description: it.says }
+  : { type: T.Enum, title: it.title, defaultValue: it.value, options: Object.values(it.options), optionTitles: Object.keys(it.options), description: it.says }])) }]));
+/** And back: { name: value }, as look.js wants it. */
+export const lookFrom = (props) => Object.fromEntries(LOOK.map((it) => [it.name, props[group(it.group)]?.[key(it.name)]]).filter(([, value]) => value != null));
+`);
 // What there is to use, by what it is called on the contents: the address of that very part (code/NeoflixUse.tsx).
 const sheetPage = (id) => Object.keys(PLACES).find((slug) => PLACES[slug].sheets?.includes(id));
 put('engine/tools.tsx', `${NOTE}export default ${JSON.stringify(Object.fromEntries(TOOLS.flatMap(({ of }) => of).map(({ page, part, sheet, as }) => {
@@ -141,7 +177,7 @@ put('engine/tools.tsx', `${NOTE}export default ${JSON.stringify(Object.fromEntri
   return [as || part || SHEETS[sheet].title, `/questions/${on}#${at}`];
 })), null, 1)};\n`);
 put('engine/styles.tsx', `${NOTE}export default ${JSON.stringify(css)};\n`);
-put('NeoflixMedia.tsx', `${NOTE}// Where each file is on Framer's servers: filled by push.mjs, once they are there.\nexport default ${JSON.stringify(Object.fromEntries(Object.keys(media).map((path) => [path, `__MEDIA__/${media[path].name}`])), null, 1)};\n`);
+put('NeoflixMedia.tsx', `${NOTE}// Where each file is on Framer's servers (on-framer.json; push.mjs fills in what is new).\nexport default ${JSON.stringify(Object.fromEntries(Object.keys(media).map((path) => [path, addressIn(path)])), null, 1)};\n`);
 for (const name of readdirSync(resolve(here, 'code'))) {
   const text = readFileSync(resolve(here, 'code', name), 'utf8');
   put(name, footage ? text.replace(/^\.trv-words__film .*\n/m, '') : text);

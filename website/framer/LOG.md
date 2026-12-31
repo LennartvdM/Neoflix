@@ -129,3 +129,44 @@ The owner added the record; it worked at once, certificate and all, without publ
 `NeoflixLookup` stands on the contents, under the introduction: the site's own search (`wider/find.js`), its own examples and its own dress; what it finds leads to that part here. Only its few lines of markup are written again (`engine/lookup.jsx`), because `Lookup` in `Page.jsx` isn't exported. Seen on story.neoflix.care at 1440 and 390: it finds, the link opens, no errors; all 24 addresses at 390 again: nothing too wide.
 
 **Left:** the toolbox's clip; Safari and a real phone; the whole site's description in the browser (harmless). Apart from those: the sprint.
+
+## 11 · The current build, whole (2026-12-30)
+
+The owner: "The framer site lacks a ton of things that the current build has." Right: I had cut the site's own pages out of the interface and made plain ones in Framer in their place, so "Read more" left the film, and the column, the threads, "On this page", the dots, the moments, the clips, the sheets and the page-by-page turning were gone.
+**Now `Page.jsx` is not swapped any more.** A page opens beside the film, which goes on, as on the site; its address is `/?read=<slug>`, the way `site.js` itself has it where it has no addresses. So a next sprint brings everything along by itself.
+**Framer's own pages stay** at `/questions/<slug>`, out of the CMS, for links, for search and to edit; their button now is "Read this beside the film" and opens that same page there. Who walks in by the film doesn't meet them: say so honestly in the entry.
+**Brought in:** claude/vigilant-gates-7qrzzs as of 57ce417b, code and CMS. The CMS program ran for real for the first time: 54 items changed, none new, none gone.
+**On the way:** a pale picture is found by its file's name, which Framer changes (`paleOf`). `on-framer.json` keeps what is on Framer's servers by its contents: only what changed goes up. Sheets to write in stand in the code as data. On paper Framer's boxes cut a page off after one sheet: opened for print.
+**Seen live:** opening a page out of the film, Back and Forward, a line of "What there is to use" landing on its part, column and dots, a phone, the way from a Framer page to the film; 24 addresses at 390 without errors. Printing whole seen in the stand-in.
+**Left:** the plain pages lack the clips. Safari, a real phone.
+
+## 12 · A sheet with everything on it, to come (2026-12-30)
+
+The owner, to the story's session (passed on by it): "Framer probably wants to see one of those design pattern sheets that break down all the elements and allow them to be tweaked through it all like a control board … it demonstrates clear ontology, so let's give them that." The story's session makes the list of everything the look is made of, and the specimens; here come the styles by the same names, the controls by the same groups, and the page on the canvas.
+**Tried on the canvas, and taken away:** a colour style given to a control reaches the component as `var(--token-…)` and works on as a CSS variable; controls in groups (`ControlType.Object`) work; two components side by side don't touch each other if the variables stand on their own root; a component does run its effects on the canvas. The controls of a new file are there only in a later program.
+
+## 13 · What it is made of (2026-12-30)
+
+**In the project: Design pages → "What it is made of".** The six groups of `travelling/look.js` in Framer's own frames, texts and swatches, and under them twelve living things out of the site (`NeoflixSpecimen`, one component with "Shows" and a control for everything, in the same groups). Made by `sheet-in-framer.js`, that can be run again:
+a colour style that is there keeps its value, the page is made anew.
+**The colours are the project's own colour styles**, by the names of the list (five were renamed, nine are new), and everything of ours hangs on them: the story on the home page, the scenes and drawings on Framer's pages, the twelve on the sheet. Tried: "Doctor" to magenta, the sheet went along at once; put back. What comes out as it is on the site
+counts as nothing set (`engine/look.js`), so that the film keeps its opening video.
+**Not one place for all:** type, space, corners and movement are controls on each thing by itself; only the colours are shared.
+The assets are in folders: People, Colours, Text styles, Links tables quotes, Components, The engine.
+**A sample needs some seconds** to load on the canvas; a picture of the sheet taken at once has empty places. A top frame on a design page doesn't grow by itself: its height is a number (6480).
+
+**The site as of 6b53362 is in the project, not published**: the owner's yes first. New in it: a 22nd page ("about-neoflix"), four clips, the comic. Programs now go up as a file and are run from there (`send.mjs` with two addresses → `programs.json`): much shorter. The CMS made eleven items by itself.
+
+**No other looks on show** (the owner, about a test picture in other colours: "I definitely don't like whatever this is"; passed on by the story's session): everything stands in our own look, no example variants on the canvas or in the entry's pictures. The two other corners went off the sheet.
+
+## 14 · To neoflix.care itself (2026-12-31)
+
+The owner: "Good let's push all this to the framer site, neoflix.care not story.neoflix.care." Done by the story's session.
+**In and published:** the site of that day (nobody speaks but the lawyer; "So, a gopro"), code, CMS and the sheet: 15 fields brought up to date, three parts new, 27 pictures and the two opening videos new. Version `d38c96aa7`, on story.neoflix.care.
+**The old addresses.** 210 links here led to neoflix.care, to papers and toolbox pages this project doesn't have. They now go to neoflixduplicate.netlify.app, Netlify's own address of the same site, that stays when the domain leaves it. Redirects aren't in the Basic plan, so a snippet
+in the head of our 404 page sends an old address on (`moved.html`; in Framer: Custom Code, "Old addresses"). A visitor doesn't notice; a search engine sees a 404 there, so those pages lose their place in Google. With a plan that has redirects that would be solved.
+**The styles stood in another order** than on the site: page.css after column.css, so "or scroll over it" lay across "Back to the film" and headings had other sizes. The order is a list in `build.mjs` now, and a stylesheet that isn't in it stops the build. Compared after that: 535 elements of a page, live and at home, not one difference.
+**Seen live:** 22 pages at 1440 and 390 without errors, nothing too wide; 57 links to ourselves and the old site, none dead; old addresses arrive; no cookies.
+
+**Waiting for the owner: the domain.** A site in Framer can have one domain of its own, so story.neoflix.care has to go first (`api.domains.remove`, then `api.domains.add('neoflix.care')`, which names the records). Then at Netlify, by the owner: take neoflix.care off the project
+(Domain management), and in the DNS zone put Framer's records where the NETLIFY ones are. The zone itself has to stay, and in it the two MX records of ImprovMX: they are info@neoflix.care.

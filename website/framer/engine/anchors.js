@@ -16,6 +16,8 @@ export function anchorOf(page, to) {
 }
 /** An address in a text, as it is here: the site writes a part by its name (/questions/<page>#<the part's name>). A part that isn't here leaves the page. */
 export function placeOf(to) {
+  const [, sheet] = /^\/sheets\/([\w-]+)$/.exec(to) || [];
+  if (sheet) { const on = Object.keys(PLACES).find((slug) => PLACES[slug].sheets?.includes(sheet)); return on ? `/questions/${on}#${anchorOf(on, `sheet-${sheet}`)}` : '/questions/like-ours'; }
   const [, page, name] = /^\/questions\/([\w-]+)#(.+)$/.exec(to) || [];
   if (!page) return to;
   let part = name;

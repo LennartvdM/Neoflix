@@ -19,7 +19,8 @@ import { figureAt } from '../wider/figures/where.js';
 const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** A sheet has no address of its own here: it stands whole on its page. */
 const sheetHome = (id) => Object.keys(PLACES).find((slug) => PLACES[slug].sheets?.includes(id));
-export const OLD = 'https://neoflix.care';
+/** The site from before (papers, their PDFs, the old toolbox) lives on at Netlify's own address, now that neoflix.care is this one (moved.html). */
+export const OLD = 'https://neoflixduplicate.netlify.app';
 export const address = (to) => {
   const [, sheet] = /^\/sheets\/([\w-]+)$/.exec(to) || [];
   if (sheet && sheetHome(sheet)) return `/questions/${sheetHome(sheet)}`;
@@ -78,7 +79,7 @@ export function content({ mail = true } = {}) {
       tag: home.q != null ? 'Eight questions' : STORY[home.s].tag,
       summary: bare(paragraphs(text)[0]),
       answer: prose(text),
-      unknown: `<p>${line(open)}</p>`,
+      unknown: open ? `<p>${line(open)}</p>` : '',
       sources: `<ul>${from.map((name) => `<li><p>${sourceOf(name)}</p></li>`).join('')}</ul>`,
       // The four units side by side: a field each, so that in Framer they are four cards of its own.
       units: home.q != null ? UNITS.map((unit, u) => { const { h, b } = answerOf(home.q, u); return { name: unit.name, body: `<p><strong>${esc(h)}</strong> ${esc(b)}</p>` }; }) : null,

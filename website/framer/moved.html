@@ -1,0 +1,9 @@
+<script>
+/* The page "not found", first thing in its head: an address of the site from before (the papers, their PDFs, the old toolbox) goes on to the same page there.
+   In Framer: Site Settings, Custom Code, "Old addresses", on /404 only. Our copy: website/framer/moved.html. (Framer's own redirects aren't in the Basic plan.) */
+(function () {
+  if (!/^\/(toolbox|publications|papers|neoflix|privacy|contact|previews|docs-assets)([\/-]|$)/i.test(location.pathname)) return;
+  document.documentElement.style.visibility = 'hidden';
+  location.replace('https://neoflixduplicate.netlify.app' + location.pathname + location.search + location.hash);
+})();
+</script>

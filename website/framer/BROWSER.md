@@ -13,7 +13,7 @@ Paste into the extension's side panel, one at a time. It never pays, never publi
 
 > In my Framer project Neoflix, open Site Settings → General and find API Keys. Take me to where a key is made and stop there. I'll make the key and copy it myself. Don't read it out or repeat it.
 
-**3 · The domain** (after the plan has been bought, by the owner)
+**3 · The domain** (done on 2026-12-29, for story.neoflix.care; what neoflix.care itself needs is in `LOG.md`, 14)
 
 > In my Framer project Neoflix, open Site Settings → Hosting → Domains, choose "Connect a domain you own" and enter story.neoflix.care. Tell me exactly which DNS record Framer asks for. Then open app.netlify.com → Domains → neoflix.care and
 > show me a new record with those values, filled in but not saved. Change nothing else there: neoflix.care itself has to stay as it is.

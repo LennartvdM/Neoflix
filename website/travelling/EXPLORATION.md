@@ -25,11 +25,11 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-*One list, true on 2026-12-31 (round 480). The wider site's and the FAQ's questions are in it too; what is settled is gone.*
+*One list, true on 2026-12-31 (round 487). The wider site's and the FAQ's questions are in it too; what is settled is gone.*
 
 **Before it can go live**
 
-1. **Into `main`?** The new story in place of the homepage of neoflix.care, yes or no. The branches collide in 18 files, so it is a day of its own: `wider/TOGETHER.md`. The Studio's copy of the story is from before round 105.
+1. **neoflix.care goes to the Framer version** (your yes, 2026-12-31). It is published; what is left is the domain: `framer/LOG.md`, 14. The old site stays whole at neoflixduplicate.netlify.app, so nothing has to go into `main` for it (`wider/TOGETHER.md` is for if you ever want that).
 2. **Leiden has to have seen it.** The pages say "we" and that the wording isn't the researchers'. Who is "we", and has the team read them?
 3. **The fifteen questions for Veerle** are ready to send: `wider/QUESTIONS.md`. Four of them are your own points to check: all four units happy with "They've figured out the awkward parts"; the filmed session, real or partly acted; the lawyer's last line about the name; and whether the units stand behind being paraphrased as "we".
 4. **The people in the real footage** are recognisable. Have they agreed to be seen on this site?
@@ -40,7 +40,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 **Only you can say**
 
 - **The old toolbox:** how long it stays beside the new pages; the PowerPoint that compares care to Formula 1, keep it or not; who reads the legal lines of the sample protocol (`wider/OLD-TOOLBOX.md`).
-- **Framer:** the newer version waits for your yes, and the entry for the Awards closes on 31 January 2027.
+- **Framer:** the entry for the Awards closes on 31 January 2027.
 - **Is it smooth on your phone,** and on a computer with a graphics card? Here it can only be counted, not timed.
 
 **Small, no hurry**
@@ -959,6 +959,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - **Glasses.** Nobody here has eyes, so a brow is all there is to read; heavy, dark and coming down in the middle is a scowl. So they hang a little at the outer ends. First large, round and thick: "you picked a wrong set, these look like lab glasses"; it is the big pane that does that. Now thin, blue ("the blue rims help"), small and a little square, with hardly any pane; chosen out of six on his head. (`film-strip.mjs --swap` tries one thing otherwise in one file.)
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
+
+### 487. To neoflix.care, by way of Framer (2026-12-31)
+
+The owner: "Good let's push all this to the framer site, neoflix.care not story.neoflix.care." The newest version is in Framer and published; what was found on the way, and what the domain still needs: `framer/LOG.md`, 14.
 
 ### 486. So, a gopro (2026-12-31)
 
