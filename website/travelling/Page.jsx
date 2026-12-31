@@ -53,11 +53,12 @@ const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the stor
 const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
 /** px between the top of the text and a part that has come to its place: at least as much as fades there (page.css, .trv-pg__leaf::before). */
 const airIn = (all) => Math.max(34, Math.min(84, 0.1 * all.clientHeight));
-/** Brings `el` to the top of the text it is in. */
+/** Brings `el` to the top of the text it is in; with the drawing that belongs to it, which on a phone stands above its name. */
 const bring = (el, behavior = 'auto') => {
   const all = el.closest('.trv-pg__scroll');
+  const top = el.closest('.nfg-beside') || el;
   el.dispatchEvent(new Event('brought')); // (a sheet opens for who comes for it)
-  all.scrollTo({ top: all.scrollTop + el.getBoundingClientRect().top - lifted(el) - all.getBoundingClientRect().top - airIn(all), behavior });
+  all.scrollTo({ top: all.scrollTop + top.getBoundingClientRect().top - lifted(top) - all.getBoundingClientRect().top - airIn(all), behavior });
 };
 const pageWith = (sheet) => ORDER.find((slug) => PLACES[slug].sheets?.includes(sheet));
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -40,7 +40,7 @@ export function homeOf(slug) {
 }
 /** The page under a place of the story. Some places share one: the desk, the notes and the one colleague are all the first look. Then each has its own part of it (`PARTS`: its name in more.js), and the text goes there as one walks on. */
 const DOORS = { ...Object.fromEntries(HOMES), beside: 'we-debrief', desk: 'the-first-look', notes: 'the-first-look', peer: 'the-first-look', yours: 'how-to-begin' };
-export const PARTS = { beside: 'What people remember afterwards', notes: 'Three more questions, and why', peer: 'Ruben looks back', wider: 'When it’s a conversation' };
+export const PARTS = { beside: 'What people remember afterwards', plan: 'Finding a time', notes: 'Three more questions, and why', peer: 'Ruben looks back', wider: 'When it’s a conversation' };
 export function pageUnder({ s, q }) {
   const slug = s != null ? DOORS[STORY[s]?.id] : QUESTIONS[q]?.slug;
   return slug && PLACES[slug] ? slug : null;

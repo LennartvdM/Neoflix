@@ -12,7 +12,7 @@ import { Teach } from './teach';
 import { Got } from './got';
 import { Stayed } from './stayed';
 import { Guess } from './guess';
-import { Cases, Conversation, Guidelines, Keep, Newcomer, Rehearsed, Three, Unseen, Which, Whose, Write } from './own';
+import { Afternoon, Cases, Conversation, Guidelines, Keep, Newcomer, Rehearsed, Three, Unseen, Which, Whose, Write } from './own';
 import { Moment } from './moments';
 import { Crumbs, Free, Pays, Share, Stays, Larger, Through } from './faq';
 import { Edits, Twice } from './twice';
@@ -114,7 +114,7 @@ export default {
   'ran-into': RanInto,
   road: Road,
   guess: Guess,
-  keep: Keep, guidelines: Guidelines, three: Three, write: Write, cases: Cases, which: Which, newcomer: Newcomer, unseen: Unseen, rehearsed: Rehearsed, conversation: Conversation, whose: Whose,
+  keep: Keep, guidelines: Guidelines, three: Three, write: Write, cases: Cases, which: Which, newcomer: Newcomer, unseen: Unseen, rehearsed: Rehearsed, afternoon: Afternoon, conversation: Conversation, whose: Whose,
   moment: Moment,
   twice: Twice, edits: Edits,
   sum: Sum,

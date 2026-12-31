@@ -140,6 +140,7 @@ export const THREADS = [
     id: 'time-and-money', name: 'Time and money',
     stops: stops(
       ['what-it-costs', 'The hours in Leiden'],
+      ['what-it-costs', 'Finding a time', 'A time that suits doctors and nurses'],
       ['what-it-costs', 'What to put in a budget'],
       ['what-it-costs', 'What keeps it small'],
       ['what-it-costs', 'Where it took a lot of time'],

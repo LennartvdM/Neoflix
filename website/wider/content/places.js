@@ -320,6 +320,7 @@ export const LINKS = {
   'Toolbox 8.1': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.1-positioning',
   'Toolbox 8.3': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.3-during-recording',
   'Toolbox 8.2': '/toolbox/level-2-in-action/8.-recording-during-the-intervention/8.2-settings',
+  'Toolbox 11.1': '/toolbox/level-2-in-action/11.-lets-neoflix/11.1-getting-the-most-out-of-your-neoflix-session',
   'Toolbox 11.3': '/toolbox/level-2-in-action/11.-lets-neoflix/11.3-tasks-of-the-chair',
   'Toolbox 13': '/toolbox/level-2-in-action/13.1-the-neoflix-approach',
   'Toolbox 13.1': '/toolbox/level-2-in-action/13.1-the-neoflix-approach/13.1-protocol-or-equipment-adjustment',
@@ -359,5 +360,5 @@ export const NAMES = {
   'Toolbox 3.1': 'Advice in the old toolbox: making it safe', 'Toolbox 3.2': 'Advice in the old toolbox: keeping it simple', 'Toolbox 3.3': 'Advice in the old toolbox: starting small', 'Toolbox 5.1': 'Advice in the old toolbox: asking for consent', 'Toolbox 5.3': 'Advice in the old toolbox: privacy', 'Toolbox 6': 'Advice in the old toolbox: recording equipment', 'Toolbox 7.2': 'Advice in the old toolbox: clear audio', 'Toolbox 8.1': 'Advice in the old toolbox: where the camera goes', 'Toolbox 8.2': 'Advice in the old toolbox: camera settings', 'Toolbox 8.3': 'Advice in the old toolbox: during the recording', 'Toolbox 9': 'Advice in the old toolbox: after the recording',
   'Toolbox 13': 'Advice in the old toolbox: what to do with a point', 'Toolbox 13.1': 'Advice in the old toolbox: the example of the gloves', 'Toolbox 13.3': 'Advice in the old toolbox: learning from variety', 'Toolbox 13.2': 'Advice in the old toolbox: a question for research', 'Toolbox 13.4': 'Advice in the old toolbox: training that came out of it',
   'Toolbox 14': 'Advice in the old toolbox: education and training', 'Toolbox 15': 'Advice in the old toolbox: recordings for research', 'Toolbox 16': 'Advice in the old toolbox: introducing something new', 'Toolbox 17': 'Advice in the old toolbox: going on improving', 'Toolbox 1.2': 'Advice in the old toolbox: examples of use', 'Toolbox 2.2': 'Advice in the old toolbox: bringing the team along',
-  'Toolbox 18': 'Advice in the old toolbox: together with another unit', 'Toolbox 10': 'Advice in the old toolbox: watching it first', 'Toolbox 11.3': 'Advice in the old toolbox: tasks of the chair',
+  'Toolbox 18': 'Advice in the old toolbox: together with another unit', 'Toolbox 10': 'Advice in the old toolbox: watching it first', 'Toolbox 11.1': 'Advice in the old toolbox: a good session', 'Toolbox 11.3': 'Advice in the old toolbox: tasks of the chair',
 };

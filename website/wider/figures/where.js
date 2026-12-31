@@ -158,6 +158,7 @@ export const WHERE = {
   },
   'what-it-costs': {
     'What keeps it small': beside('small'),
+    'Finding a time': { ...beside('afternoon'), holds: ['in the afternoon, when both doctors and nurses can come'] },
     'Where it took a lot of time': { figure: 'sum', how: 'after', foot: false, high: 380 },
     'What to put in a budget': { figure: 'budget', how: 'instead', whole: true, high: 620, holds: ['A phone or tablet that belongs to the ward, and a stand', 'An action camera, separate microphones, or fixed cameras.', 'Software that can put several recordings side by side', 'Connecting the monitor’s data'] },
     'The hours in Leiden': { shows: 2, figure: 'takes', how: 'instead', words: 'All of it in a table', high: 3300, holds: ['Seventeen times half an hour is {together: eight and a half hours}', '2 to 3 hours for each session, with the first look included', 'Half an hour, with seventeen people on average'] },

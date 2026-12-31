@@ -471,6 +471,12 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Othman 2026', 'Paper 4', 'Paper 2'],
     },
     {
+      kind: 'text', name: 'Finding a time',
+      text: 'It helps to look for it only once. Leiden has a fixed time every other week, in the afternoon, when both doctors and nurses can come. The old toolbox suggests the nurses’ handover, and inviting the doctors to that.\n\nAsk the people in the recording first, because they can tell the others what the camera missed. The old toolbox leaves two to three weeks between the procedure and the session, and that gives them time to look at it beforehand. If they can’t come, you could show another recording and keep theirs for the next time.\n\nThen send the invitation well in advance, and stop after half an hour, even if people are still talking. They have to fit it in around their shift.\n\nYou won’t get everybody at once, since somebody has to stay with the patients. In Leiden 101 of the 125 people on the unit came at least once in nine months, and what came up was in a newsletter for those who weren’t there. People could also join online, though some found it hard to take part that way.',
+      note: 'Showing another recording is our own suggestion.',
+      from: ['Paper 4', 'Paper 2', 'Toolbox 2.3', 'Toolbox 11.1'],
+    },
+    {
       kind: 'table', name: 'What to put in a budget',
       heads: ['', 'To begin with', 'Later on'],
       rows: [

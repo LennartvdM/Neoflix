@@ -94,6 +94,19 @@ export const Unseen = () => (
   </Scene>
 );
 
+/** Finding a time: a week on the wall, full of what the two of them have to do, and one afternoon in it that is free for both. */
+const FULL = [[0, 0, 'n'], [0, 1, 'd'], [0, 2, 'n'], [1, 0, 'd'], [1, 1, 'n'], [1, 2, 'd'], [2, 0, 'n'], [2, 1, 'd'], [3, 0, 'd'], [3, 1, 'n'], [3, 2, 'n'], [4, 0, 'n'], [4, 1, 'n'], [4, 2, 'd']]; // [day, part of the day, whose]
+export const Afternoon = () => (
+  <Scene>
+    <Shade x={40} w={24} /><Shade x={182} w={24} />
+    <rect x="34" y="26" width="152" height="94" rx="8" fill="#fff" stroke={LINE} strokeWidth="1.9" /><path d="M34 40 V34 q0 -8 8 -8 h136 q8 0 8 8 v6 Z" fill="var(--c-wash-deep)" stroke={LINE} strokeWidth="1.9" strokeLinejoin="round" />
+    {FULL.map(([day, part, who]) => <rect key={`${day}${part}`} x={42 + day * 28} y={47 + part * 23} width="24" height="18" rx="4" fill={who === 'n' ? 'var(--c-nurse-light)' : 'var(--c-doctor-light)'} opacity="0.75" />)}
+    <g className="nfg-a-up"><rect x="95" y="90" width="30" height="24" rx="7" fill="#fff" stroke={BLUE} strokeWidth="3" /><Stroke d="M103.500 102 l4.600 4.600 l8.800 -9.600" w={3.2} c={BLUE} /></g>
+    <Person x={40} y={FLOOR} k={1.16} as="nurse" look={0.7} hands={[]} /><Person x={182} y={FLOOR} k={1.16} as="doctor" look={-0.7} hands={[]} />
+    <Hand x={72} y={164} as="nurse" /><Hand x={150} y={164} as="doctor" />
+  </Scene>
+);
+
 /** When it's a conversation: the two of them at the bed, and the camera behind the parent, so that it sees whose work it is. */
 export const Conversation = () => (
   <Scene>

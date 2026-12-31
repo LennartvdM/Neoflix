@@ -43,6 +43,7 @@ export const ALT = {
   through: 'A barrier stands wide open. A nurse walks through with a few sheets under one arm.',
   cases: 'Somebody opens a drawer in a wall of files. There are only two folders in it.',
   conversation: 'A doctor and a parent stand on either side of a small bed with a baby in it, and talk. A camera on a stand is behind the parent, and points at the doctor.',
+  afternoon: 'A week on the wall, nearly full with what the nurses and the doctors have to do. A nurse and a doctor stand in front of it. One afternoon is free for both, and has a ring round it.',
   rehearsed: 'A colleague lies on a bed, plays the patient and says that all is well. A doctor stands beside it, and a phone on a stand records it.',
   whose: 'A recording lies on a table, with a label that has a question mark on it. Around it are a patient, the hospital and a doctor. Nine of the eleven publications lie beside them: two say it’s the patient’s, four that it’s perhaps the hospital’s, one that it’s perhaps the surgeon’s, and two see no clear owner.',
   unseen: 'Somebody points at a recording with the monitor in it. On the other recording there is only the baby, with a question mark above it.',

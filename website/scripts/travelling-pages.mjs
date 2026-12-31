@@ -1,7 +1,7 @@
 /**
  * travelling-pages.mjs — every page under the story (travelling/Page.jsx, site.js), opened by its address in a window and on a
  * phone: it is there with its own title, nothing in it is wider than the window, a link in it to another page opens that page,
- * and shutting it leaves the film. Needs dist/ served:  node scripts/travelling-pages.mjs [http://localhost:4179]
+ * and shutting it leaves the film. (A part begins where its drawing does: on a phone that stands above its name.) Needs dist/ served:  node scripts/travelling-pages.mjs [http://localhost:4179]
  */
 import { createRequire } from 'node:module';
 import { MORE } from '../wider/content/more.js';
@@ -60,7 +60,7 @@ const inWindow = async (name, viewport, phone) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.locator('.trv-pg__here a, .trv-pg__parts a').last().click();
       await page.waitForTimeout(200);
-      const top = await page.evaluate((to) => { const el = document.querySelector(to); return el.getBoundingClientRect().top - el.closest('.trv-pg__scroll').getBoundingClientRect().top; }, doors.at(-1).to);
+      const top = await page.evaluate((to) => { const el = document.querySelector(to); return (el.closest('.nfg-beside') || el).getBoundingClientRect().top - el.closest('.trv-pg__scroll').getBoundingClientRect().top; }, doors.at(-1).to);
       const end = await page.evaluate(() => { const el = document.querySelector('.trv-pg__scroll'); return el.scrollTop + el.clientHeight >= el.scrollHeight - 2; });
       if (!end && (top < 0 || top > 90)) fault(slug, `the door to ${doors.at(-1).to} lands at ${Math.round(top)} px`);
     }
@@ -202,7 +202,7 @@ const inWindow = async (name, viewport, phone) => {
   else {
     await hit.click();
     await page.waitForTimeout(500);
-    const at = await page.evaluate((name) => { const h = [...document.querySelectorAll('.trv-pg h2')].find((x) => x.textContent === name); return h ? Math.round(h.getBoundingClientRect().top - h.closest('.trv-pg__scroll').getBoundingClientRect().top) : null; }, part);
+    const at = await page.evaluate((name) => { const h = [...document.querySelectorAll('.trv-pg h2')].find((x) => x.textContent === name); return h ? Math.round((h.closest('.nfg-beside') || h).getBoundingClientRect().top - h.closest('.trv-pg__scroll').getBoundingClientRect().top) : null; }, part);
     if (at == null || at < 0 || at > 110) fault('contents', `"${part}", found by looking up, is at ${at} px`);
     await page.goBack();
     await page.waitForTimeout(600);
@@ -258,7 +258,7 @@ const inWindow = async (name, viewport, phone) => {
     const name = (await tool.innerText()).split('\n')[0];
     await tool.click();
     await page.waitForTimeout(500);
-    const near = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__main h2')].filter((x) => { const t = x.getBoundingClientRect().top - x.closest('.trv-pg__scroll').getBoundingClientRect().top; return t >= 0 && t < 210; }).length);
+    const near = await page.evaluate(() => [...document.querySelectorAll('.trv-pg__main h2')].filter((x) => { const t = (x.closest('.nfg-beside') || x).getBoundingClientRect().top - x.closest('.trv-pg__scroll').getBoundingClientRect().top; return t >= 0 && t < 210; }).length);
     if (sheet && await page.evaluate((t) => [...document.querySelectorAll('.trv-pg__sheet.closed h2')].some((h) => h.textContent === t), name)) fault('contents', `"${name}" is not open for who comes for it`);
     if (!near) fault('contents', `"${name}"${sheet ? ' (a sheet)' : ''} doesn't open at its part of the page`);
   }
@@ -678,7 +678,7 @@ const byAddress = () => Promise.all([[1185, 860], [384, 700]].map(async ([width,
   const at = () => page.evaluate(() => {
     const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
     const [up, mark] = [el?.getBoundingClientRect().top, (x) => x.querySelector('[id^="part-"], [id^="sheet-"]')];
-    const part = [...(el?.querySelectorAll('.trv-pg__part') || [])].filter((x) => mark(x)).find((x) => Math.abs(mark(x).getBoundingClientRect().top - up - 60) < 90);
+    const part = [...(el?.querySelectorAll('.trv-pg__part') || [])].filter((x) => mark(x)).find((x) => Math.abs((mark(x).closest('.nfg-beside') || mark(x)).getBoundingClientRect().top - up - 60) < 90);
     return { hash: window.location.hash, page: window.location.pathname.replace(/\/$/, ''), part: part ? mark(part).textContent.trim() : null, top: el?.scrollTop };
   });
   const comes = async (how, page_, hash, part) => {

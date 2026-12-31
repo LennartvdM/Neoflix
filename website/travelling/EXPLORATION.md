@@ -986,6 +986,12 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 474. Finding a time (2026-12-31)
+
+The next slide that didn't hold (473): slide 9 ("Now find a time that suits everyone. That may take a few tries.") opened on the hours a session costs. **New on that page:** *Finding a time*, from what Leiden did and the old toolbox's *Scheduling for success*, that hadn't come along to the new pages: look for it once, a fixed time every other week; the ones in the recording first; stop after half an hour; and that not everybody comes (101 of the 125, once at least, in nine months). The slide leads there. The drawing beside it (`afternoon`) is the film's own board: a full week, and one afternoon that is free for both.
+**Also:** on a phone a link to a part landed on its name, with the feet of its drawing cut off above it. Scrolling already took the drawing for the beginning of the part; now a link does too, on every page.
+**The other fourteen** I read against their page too: they hold.
+
 ### 473. A chat at the bedside counts too, and now there is something about it (2026-12-31)
 
 After 472 I read the page under each slide against what the slide says. One didn't hold: slide 12 ("It doesn't have to be a procedure. A chat at the bedside counts too.") led to *Outside neonatology*, trauma and operations, with not a word on recording a conversation. **New there, first:** *When it's a conversation*, and the slide leads straight to it (`PARTS`). Read for it: Ho 2019 in full (open licence; five rheumatologists in Vancouver, twenty appointments, looked at by each other and then by themselves), Boss 2016 the summary only (nineteen conversations with parents on a neonatal ward, sound only), and what the old toolbox says on camera and sound. A drawing beside it (`conversation`), a stop on the thread *Other departments*, and the lookup knows "conversation", "consultation", "bad news".
