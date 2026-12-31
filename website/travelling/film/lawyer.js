@@ -17,7 +17,7 @@
  * reads (it is what the brand may be named for: "now it's a parody"): very fast, and very pompously. "Just let him hold the paper in front of his face with his glasses poking out above" (the owner,
  * 2026-12-31, after two goes that had him do much more, LAWYER.md). So that is all he does: his glasses go along the lines and bob with every word (`speaks`), and after a full stop they come up over the edge, at you.
  * The paper is a document: one sheet, upright (smallprint.js).
- * Behind him the others notice that nobody is looking at them. Two of them come up from behind, take a leaf each to check, read it, and look at each other (`moves`). No.
+ * Behind him the others notice that nobody is looking at them. Two of them come up from behind, take a sheet each, and read it with care (`moves`).
  * He gets as far as the name Neoflix: then they have him by the arms, and his papers run after him. A moment later a hand comes back for his case. Somebody points elsewhere sooner: he pulls his head back; or he stops, looks, and goes down behind his case, like a lift, and they go home.
  */
 import * as THREE from 'three';
@@ -93,22 +93,24 @@ export function counsel() {
 const { out: quick } = ease;
 /**
  * How his head goes with what he says. He reads it: his eyes are on his script, and go along its lines as the words come and back to the beginning of the next (`along`, 1 to -1: from our side he reads to the left).
- * Down on every word, deeper on a long one (`nod`). And after a full stop he looks up from it for a moment, at you: have you all got that? (`up`) What he does follows from what he says, never from where a paragraph of
+ * Down once in every two words, deeper when there is a long one among them (`nod`; on every word it was too fast, the owner). And after a full stop he looks up from it for a moment, at you: have you all got that? (`up`) What he does follows from what he says, never from where a paragraph of
  * ours begins: "the paragraphs themselves aren't any interactive increments" (the owner, 2026-12-31).
  */
-const LINE = 38; // letters in a line of his
+const LINE = 80; // letters to a line of his (his eyes went as fast as his bobbing did)
 const SPOKEN = WORDS.map((w, i) => ({ ...w, ends: WORDS[i + 1]?.at ?? BREAKS, heavy: clamp((w.letters - 2) / 7) }));
 const LETTERS = SPOKEN.reduce((all, w) => [...all, all.at(-1) + w.letters + 1], [0]);
 const apart = (from, least) => from.reduce((all, t) => (t - (all.at(-1) ?? 0) > least && t < BREAKS - 1 ? [...all, t] : all), []);
 const LOOKS_UP = apart(SPOKEN.filter((w) => w.stops === 2).map((w) => w.at + w.takes), 2);
+const PAIRS = SPOKEN.filter((_, i) => i % 2 === 0).map((w, n) => ({ at: w.at, ends: SPOKEN[2 * n + 1]?.ends ?? w.ends, heavy: Math.max(w.heavy, SPOKEN[2 * n + 1]?.heavy ?? 0) }));
 const speaks = (t) => {
   const i = SPOKEN.findLastIndex((w) => t >= w.at);
   if (i < 0) return { nod: 0, along: 1, up: 0 };
   const w = SPOKEN[i];
   const k = clamp((t - w.at) / Math.max(w.ends - w.at, 0.1));
+  const two = PAIRS[i >> 1];
   const line = ((LETTERS[i] + k * (w.letters + 1)) / LINE) % 1;
   return {
-    nod: Math.sin(Math.PI * Math.min(k * 1.15, 1)) * (0.3 + 0.7 * w.heavy),
+    nod: Math.sin(Math.PI * clamp((t - two.at) / Math.max(two.ends - two.at, 0.1))) ** 2 * (0.4 + 0.6 * two.heavy),
     along: line < 0.86 ? mix(1, -1, line / 0.86) : mix(-1, 1, ease.sine((line - 0.86) / 0.14)),
     up: Math.max(0, ...LOOKS_UP.map((at) => span(t, at - 0.22, at - 0.04, at + 0.24, at + 0.46))),
   };
@@ -117,10 +119,13 @@ const speaks = (t) => {
 const PAPER = { at: { wide: [0, 1.225, 0.7], upright: [0, 1.27, 0.7] }, big: 1.5, hands: [0.34, 0.46] };
 
 /**
- * What goes on behind his back, in seconds of his reading. Is nobody looking at us? They look at each other, and come: on tiptoe, in one go and in their own time, whatever he is at. A leaf each, to check. They read it, line by line; they look at each other.
- * They shake their heads. And one goes round behind him, for he has two arms.
+ * What goes on behind his back, in seconds of his reading. Is nobody looking at us? They come: on tiptoe, in one go and in their own time, whatever he is at. A sheet each. And they read it, slowly and with care, each at
+ * their own pace (`PAGES`): "they're the ones reading carefully rather than droning up absurd boiler plate" (the owner, 2026-12-31). Nobody shakes their head, "they already know what's up": they put it down, look at him,
+ * and one goes round behind him, for he has two arms.
  */
-const [WAVES, COMES, NEAR, LEAF, READS_IT, AGREE, ROUND] = [0.5, 0.13, 0.52, 0.55, 0.6, 0.8, 0.88].map((k) => k * BREAKS).map((v, n) => (n ? v : 0.5));
+const [WAVES, COMES, NEAR, LEAF, READS_IT, AGREE, ROUND] = [0.5, 0.1, 0.36, 0.38, 0.43, 0.86, 0.88].map((k) => k * BREAKS).map((v, n) => (n ? v : 0.5));
+/** How long each of the two takes over a line, when they begin with it after having taken it, and how far down the page they start. */
+const PAGES = [{ line: 2.1, waits: 0.1 }, { line: 2.9, waits: 0.75 }];
 const crept = (t) => 0.9 * seg(t, COMES, NEAR, (v) => mix(v, ease.sine(v), 0.5));
 
 const begun_ = (is) => (is === 'comes' ? 0 : 1);
@@ -188,7 +193,7 @@ export function lawyer() {
       const wanted = is === 'reads' || is === 'returns' ? crept(read) : is === 'taken' && k < OUT ? 1 : 0;
       const by = is === 'taken' && k >= OUT ? -1 : clamp(wanted - came, -dt * (came < 0.32 ? 0.26 : 0.62), dt * (is === 'taken' ? 0.9 : 1.1));
       came = clamp(came + by);
-      pace += ((dt ? by / dt / 0.13 : 0) - pace) * Math.min(1, dt * 14);
+      pace += ((dt ? by / dt / 0.18 : 0) - pace) * Math.min(1, dt * 14);
       if (is === 'comes' && k > SLAM) stood = true;
       if (is === 'comes' && k > READS) { before = true; to('reads'); }
       else if (is === 'returns' && k > RISES) to('reads');
@@ -311,7 +316,7 @@ export function lawyer() {
       // (It comes up from below.)
       from(s, [px, py - 0.015 * word - 0.9 * (1 - script), pz], spot);
       foot.set(0, mix(at.eye.y, edge.y, (at.eye.z - spot.z) / (at.eye.z - edge.z)), 0);
-      print.shows({ top: spot, foot, big: PAPER.big, clock, faces: s.turn, size: (script > 0 ? 1 : 0) * size * (1 - seg(deep, 0.5, 0.95)) });
+      print.shows({ top: spot, foot, faces: s.turn, big: (script > 0 ? PAPER.big : 0) * size * (1 - seg(deep, 0.5, 0.95)) });
       taken.forEach((one, i) => (one.visible = false));
     },
     /** `i`: 0 the one on our right, 1 the other, who goes round behind him. */
@@ -350,22 +355,26 @@ export function lawyer() {
       const home = seg(-pace, 0.2, 1);
       const step = Math.sin(c * 40 + i * 1.6);
       const d = 0.18 * i; // never quite at the same time
-      const other = i ? 1 : -1; // where the other one is
       // Hello? Nobody is looking at us. They look at each other.
       const waves = i ? 0 : span(t, WAVES, WAVES + 0.2, WAVES + 1.0, WAVES + 1.2);
       const puzzled = span(t, WAVES + 1.2 + d, WAVES + 1.4 + d, COMES + 0.1, COMES + 0.35) * (1 - on);
-      // A leaf of it, and what does it say? Line by line.
+      // A sheet of it, and what does it say? Along the line, slowly; back, and a line down. The one goes on to the last moment.
       const takes = span(t, LEAF + d, LEAF + d + 0.3, LEAF + d + 0.32, LEAF + d + 0.7);
-      const reads = span(t, READS_IT + d, READS_IT + d + 0.25, AGREE - 0.1, AGREE + 0.1);
-      const line = ((t - READS_IT - d) * 1.9) % 1;
-      const agree = span(t, AGREE, AGREE + 0.2, ROUND - 0.15, ROUND + 0.05);
-      const no = agree * Math.sin((t - AGREE) * 15);
-      const leaf_ = seg(t, LEAF + d + 0.28, LEAF + d + 0.32) * (1 - seg(t, ROUND + 0.1, ROUND + 0.4));
+      const ends = i ? BREAKS - 0.75 : AGREE;
+      const reads = span(t, READS_IT + d, READS_IT + d + 0.35, ends - 0.1, ends + 0.2);
+      const page = PAGES[i];
+      const at_ = Math.max(0, t - READS_IT - d - page.waits) / page.line;
+      const [row, k_] = [Math.floor(at_), at_ % 1];
+      const back = seg(k_, 0.84, 1, ease.sine);
+      const along = mix(mix(1, -1, clamp(k_ / 0.84)), 1, back);
+      const lowers = Math.min(row + back, 3);
+      const done = seg(t, ends - 0.05, ends + 0.3); // and then they look at him
+      const leaf_ = seg(t, LEAF + d + 0.28, LEAF + d + 0.32) * (1 - seg(t, ends + 0.05, ends + 0.3));
       const s = {
         ...how, x: px, z: pz, y: mix(how.y ?? 0, there.y * (1 - (e ? 0 : home)), on) + 0.07 * Math.abs(step) * goes,
         turn: mix(mix(how.turn, toUs, on) + home * Math.PI * 0.85 * on, i ? 0.75 : -0.75, has * (1 - drags)) + drags * 0.9,
-        look: mix(mix(mix(how.look, how.turn > 0 ? -how.turn : -how.turn, waves), toward({ x: how.x, z: how.z, turn: how.turn }, BESIDE[2 - i].x, BESIDE[2 - i].z), puzzled), mix(0.35 * (1 - reads), other * 1.05 + 0.2 * no, agree) + reads * mix(-0.16, 0.16, line), on) * (1 - has),
-        down: mix(how.down ?? 0, 0.55 * reads + 0.4 * takes, on),
+        look: mix(mix(mix(how.look, how.turn > 0 ? -how.turn : -how.turn, waves), toward({ x: how.x, z: how.z, turn: how.turn }, BESIDE[2 - i].x, BESIDE[2 - i].z), puzzled), (0.3 + 0.2 * done) * (1 - reads) + reads * 0.2 * along, on) * (1 - has),
+        down: mix(how.down ?? 0, reads * (0.34 + 0.11 * lowers) + 0.4 * takes * (1 - reads), on),
         lean: mix(how.lean ?? 0, 0.3 * goes + 0.45 * takes + 0.35 * has, on),
         roll: mix(how.roll ?? 0, 0.06 * step * goes, on) + 0.06 * swings * drags,
         tall: mix(how.tall ?? 1, 1 + 0.08 * goes * (1 - home), on), tilt: mix(how.tilt ?? 0, 0, on),

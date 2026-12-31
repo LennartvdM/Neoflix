@@ -59,6 +59,14 @@ None of these has to be right, and nothing here has to stay because it was built
 
 (newest first)
 
+### 5. Slower, and plainer (2026-12-31)
+
+The owner, to the story session: "The background characters shouldn't shake their heads (they already know what's up) and they should read at their own pace, each their own pace, slowly. They're the ones reading carefully rather than droning up absurd boiler plate. The lawyers head moves too fast so make him bob with every two words rather than one." And: "His paper still looks overwrought."
+
+- He bobs once in two words (`PAIRS`).
+- The two are there sooner, and read for twice as long: along the line and a line down, 2.1 s to a line for the one and 2.9 s for the other (`PAGES`), by nobody's clock but theirs. No shaking, no looks at each other. The one puts it down and looks at him; the other reads on until they have to grab him.
+- One white sheet, three thick lines, one bend. No heading, no curl, no ripple, no shadows on it. Theirs are the same.
+
 ### 4. Glasses over a paper (2026-12-31)
 
 The owner, of 3: "just let him hold the paper in front of his face with his glasses poking out above". So: facing us, his paper before his face in both hands (`PAPER`), his glasses above it, bobbing with the words and going along the lines; after a full stop they come up, at you. No gestures, no turning.
