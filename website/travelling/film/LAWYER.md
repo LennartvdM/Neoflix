@@ -59,6 +59,10 @@ None of these has to be right, and nothing here has to stay because it was built
 
 (newest first)
 
+### 9. Damage and injury (2026-12-31)
+
+The owner: "the disclaimer disclaims any damage or personal injury that comes from correct or incorrect application of the gopro camera to the forehead." It stands after the definitions, as the fifth. He takes about three seconds longer, and puts a page away once more.
+
 ### 8. A lighter paper (2026-12-31)
 
 The owner, with a picture of a page going up behind the words: "The dark border of the paper and the white paper itself feel weird and interfere with the text. Probably better to reduce the border of the paper to very light." The border, the white and the lines are all close to the wall behind them now.

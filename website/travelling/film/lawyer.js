@@ -28,7 +28,7 @@ import { EASY, from, stands, toward } from './scenes/troupe.js';
 import { leaf, smallprint } from './smallprint.js';
 import { spectacles } from './spectacles.js';
 import { STAGE } from '../world.js';
-import { AT, BREAKS, STARTS, WORDS, spotIn } from './disclaimer.js';
+import { BREAKS, WORDS, spotIn } from './disclaimer.js';
 
 /** He comes: round the edge; he has seen who it is; he steps in, his case up; and down. He knocks on the glass, twice. Then he reads. */
 const [PEEKS, STEPS, UP, SLAM, STANDS, READS] = [0.26, 0.95, 1.2, 1.36, 1.42, 2.15];
@@ -118,7 +118,7 @@ const speaks = (t) => {
 /** He has it up before his face, in both hands, and his glasses poke out above it (the owner, 2026-12-31). Where the middle of its top is, seen from him; how large it is; and how far beside and below that his hands are. */
 const PAPER = { at: { wide: [0, 1.225, 0.7], upright: [0, 1.27, 0.7] }, big: 1.5, hands: [0.34, 0.46] };
 /** When he has finished a page, in seconds of his reading (in the middle of whatever he is saying), and how long it takes to put it behind the rest. */
-const FLIPS = [4.7, 10.2, 14.9];
+const FLIPS = [4.7, 10.2, 14.9, 19.3];
 const TAKES = 1.15;
 const flipping = (t) => { const at = FLIPS.findLast((one) => t >= one); return at === undefined ? 0 : clamp((t - at) / TAKES); };
 
