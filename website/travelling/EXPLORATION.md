@@ -986,6 +986,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 471. How the lawyer's act ends, seen again (2026-12-31)
+
+After all that changed in 469, his exit from "This disclaimer remains in force" to the crew being back in the circle, on a desktop and a phone. Nothing to mend: the pile breaks off at "Neofl" and goes with him, the hand comes for his case, the real footage waits for the crew. "(not affiliated)" stays yellow after he is gone, until one moves away: as he said it would.
+
 ### 470. The green heart in the doctor's thought (2026-12-31)
 
 Known since 467. In the first slides the edge of the thought cloud has a notch right over the assistant's head, and cut her cap into a large green heart: the brightest thing there, beside a patient. A thought has less room than a screen. **Tried,** six places, each at three moments: only lower and she is a green ball without a face; further aside and another notch gets her. A step back, a little aside and lower (`ASIDE`, headcam.js) she is whole at every moment, and behind the hands it is about. On a screen she stands where she stood.
