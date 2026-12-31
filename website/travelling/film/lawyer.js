@@ -16,7 +16,7 @@
  * before the lens. Yes? He steps in, slams his case down on the bottom edge (everybody jumps), and the play pales behind him (`veil`): he stands on our side of it. He knocks on the glass, and
  * reads (it is what the brand may be named for: "now it's a parody"): very fast, and very pompously. "Just let him hold the paper in front of his face with his glasses poking out above" (the owner,
  * 2026-12-31, after two goes that had him do much more, LAWYER.md). So that is all he does: his glasses go along the lines and bob with every word (`speaks`), and after a full stop they come up over the edge, at you.
- * What he reads from is a small stack of A4's (smallprint.js). It has a slow movement of its own, for it is in his hands and not on his head, and now and then the front page goes to the back, while he drones on.
+ * What he reads from is a small stack of A4's (smallprint.js). It has a slow movement of its own, for it is in his hands and not on his head, and now and then the page before his eyes goes to the back (our side), while he drones on.
  * Behind him the others notice that nobody is looking at them. Two of them come up from behind, take a sheet each, and read it with care (`moves`).
  * He gets as far as the name Neoflix: then they have him by the arms, and his papers run after him. A moment later a hand comes back for his case. Somebody points elsewhere sooner: he pulls his head back; or he stops, looks, and goes down behind his case, like a lift, and they go home.
  */

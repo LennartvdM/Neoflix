@@ -2,7 +2,8 @@
  * smallprint.js: what the lawyer reads from (lawyer.js): a small stack of printed A4's; and the sheets the two behind him read. Plain white, three thick lines, one bend. It has been a pile, a scroll and a
  * document with a heading and curls, and every time it was too much: "too much paper and too detailed, it's still just classic southpark fidelity"; "his paper still looks overwrought" (the owner, 2026-12-31).
  * It is to be as simple as the people who hold it. What does happen: now and then he has finished a page. "You browse it like a deck of
- * card. Front page goes up, and keeps facing the same way while being shoved behind the rest" (the owner).
+ * card. Front page goes up, and keeps facing the same way while being shoved behind the rest" (the owner). The front is
+ * his: the page before his eyes goes to the back of his stack, and that is our side.
  *
  *   const print = smallprint()
  *   print.group
@@ -49,7 +50,7 @@ function sheet() {
 }
 export const leaf = () => mesh(sheet(), stuff(), { cast: false, take: false });
 
-/** The front page: up until it is clear of the rest, and down again behind them. It is never turned. */
+/** The page he has read: up on his side until it is clear of the rest, and down again on ours. It is never turned. */
 const CLEAR = HIGH * 1.03;
 const lift = (flips) => CLEAR * (flips < 0.5 ? ease.sine(clamp(flips / 0.46)) : 1 - ease.sine(clamp((flips - 0.54) / 0.46)));
 const HELD = 0.307; // so far under its top a hand has it (PAPER.hands in lawyer.js)
@@ -76,7 +77,7 @@ export function smallprint() {
       all.rotation.set(0, faces, roll, 'YXZ');
       all.scale.setScalar(Math.max(big, 0.001));
       const up = lift(flips);
-      page.position.set(0, up - HIGH / 2, mix(0.014, -0.045, ease.sine(clamp((flips - 0.46) / 0.08))));
+      page.position.set(0, up - HIGH / 2, mix(-0.045, 0.014, ease.sine(clamp((flips - 0.46) / 0.08))));
       page.rotation.z = 0.05 * (up / CLEAR); // (one hand has it, at its side)
     },
     edge(out) {

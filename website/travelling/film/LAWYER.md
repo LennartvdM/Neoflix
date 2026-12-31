@@ -64,7 +64,7 @@ None of these has to be right, and nothing here has to stay because it was built
 The owner: "The paper shouldn't move along with his head. It can move but at different pace, independently. And he should occasionally flip to a new page on his stack of printed A4's."
 
 - The paper has a pose of its own (`own`, `drift`): nothing of the bobbing or of his coming nearer is in it, and it drifts slowly. The hands go with the paper.
-- Three sheets, not quite straight on each other. Three times (`FLIPS`) the front page goes up and down again behind the rest, for a moment right before his glasses, and he goes on talking. (First it was flipped over the top: "it shouldn't be a flip over, you browse it like a deck of card. Front page goes up, and keeps facing the same way while being shoved behind the rest".) The times are nobody's paragraphs.
+- Three sheets, not quite straight on each other. Three times (`FLIPS`) the front page goes up and down again behind the rest, for a moment right before his glasses, and he goes on talking. (First it was flipped over the top: "it shouldn't be a flip over, you browse it like a deck of card. Front page goes up, and keeps facing the same way while being shoved behind the rest". Then from our side: "he shuffles a back card to the front, front should shuffle to the back". The front is his: the page before his eyes goes up and comes down on our side.) The times are nobody's paragraphs.
 - "The floor is decorative" is back where the owner wrote it, seventh: it "should be later mentioned", "because of how contrived it is". (I had moved it to third, for an early short one.)
 
 ### 6. The words stay where they are (2026-12-31)
