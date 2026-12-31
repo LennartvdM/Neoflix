@@ -39,6 +39,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 **Only you can say**
 
+- **The sample with Framer's own tools** (488): may it be published on a free framer.app address, to see it move? And after that: only this twin on a "How this is made" page, or more of the site?
 - **The old toolbox:** how long it stays beside the new pages; the PowerPoint that compares care to Formula 1, keep it or not; who reads the legal lines of the sample protocol (`wider/OLD-TOOLBOX.md`).
 - **Framer:** the entry for the Awards closes on 31 January 2027.
 - **Is it smooth on your phone,** and on a computer with a graphics card? Here it can only be counted, not timed.
@@ -1175,7 +1176,6 @@ the panel; what the page rests on stays on the page. The build fails when a part
 - The map (a browser without WebGL) still has all of it.
 - Merged with it: six small scenes for "How they went about it" (illustration), and three pages in a better order (wider site).
 - **Seen on the way:** the entry for the Framer Awards has its own session and folder, `website/framer/`.
-- **The sample with Framer's own tools** (488): may it be published on a free framer.app address, to see it move? And after that: only this twin on a "How this is made" page, or more of the site?
 
 ### 409. Where one is, without seeing it (2026-12-29)
 
