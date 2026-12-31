@@ -39,7 +39,7 @@ const [READ, ENDS] = (() => {
     const words = text.split(' ').map((word) => {
       const slow = PACE.hurries[0] + (PACE.hurries[1] - PACE.hurries[0]) * (done / said);
       done += word.length;
-      const one = { n, at: t, from: at, letters: word.length, takes: PACE.letter * word.length * slow };
+      const one = { n, at: t, from: at, letters: word.length, takes: PACE.letter * word.length * slow, stops: /[.!?]\W*$/.test(word) ? 2 : /,\W*$/.test(word) ? 1 : 0 };
       at += word.length + 1;
       t += one.takes + (PACE.word + (/[.!?]\W*$/.test(word) ? PACE.stop : /,\W*$/.test(word) ? PACE.comma : 0)) * slow;
       return one;
@@ -53,7 +53,7 @@ const [READ, ENDS] = (() => {
 /** When he begins with each paragraph, in seconds from when he begins to read; and when it breaks off, in the middle of a word. */
 export const STARTS = READ.map((one) => one.from);
 export const BREAKS = ENDS + 0.12;
-/** All of its words: { n: of which paragraph, at, takes, letters }. He nods along with them (lawyer.js). */
+/** All of its words: { n: of which paragraph, from: at which letter of it, at, takes, letters, stops: 1 after a comma, 2 after a full stop }. He nods along with them (lawyer.js). */
 export const WORDS = READ.flatMap((one) => one.words);
 /** How many letters of paragraph `n` are there at second `t`. (How he was called changes a few of its words; he takes as long over it.) */
 export const lettersAt = (n, t, by = 'hover') => {

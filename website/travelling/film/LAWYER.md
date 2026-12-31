@@ -59,6 +59,13 @@ None of these has to be right, and nothing here has to stay because it was built
 
 (newest first)
 
+### 3. He reads (2026-12-31)
+
+The owner, of 2: "better but still sloppy. He's not reading the paper and the character approach in increments per paragraph but the paragraphs themselves aren't any interactive increments and therefore a category error".
+
+- He held his script out to us and looked past it. Now he is turned to it, his head bowed to it, and his eyes go along its lines with the words and back to the beginning of the next (`along`). After a full stop he turns to you for a moment (`up`), and goes on reading. (Tried beside it: from the front, the script under his chin.)
+- **A paragraph is a matter of layout, and nothing in the room knows about it.** So nothing goes by `STARTS` any more: the two come in one go, in their own time; the script gets longer all the while; his looks up and his hands go by full stops and commas, for those are in what he says.
+
 ### 2. The orator (2026-12-31)
 
 The owner, of 1: "It's a mess. Garbage really. The 'shakespeare play' isn't about acting a shakespear play, it's about pompous orating with a script in front of you. Also he loses his head movements synced to the text." And on the way: "his suitcase is in the way, he's reading a paper".

@@ -5,8 +5,8 @@
  *
  *   const print = smallprint()
  *   print.group
- *   print.shows({ top, foot, eye, leaves, big, clock, size, along })
- *        `top`: his hand; `foot`: how high the bottom edge of the picture is there; `leaves`: how long it is, in sheets; `big`: how large one is; `along`: how far it is pulled to our right, out of the picture
+ *   print.shows({ top, foot, faces, leaves, big, clock, size })
+ *        `top`: his hand; `foot`: how high the bottom edge of the picture is there; `leaves`: how long it is, in sheets; `big`: how large one is; `faces`: which way, 0 is at us
  *   leaf()                           one sheet by itself, to hold between two hands
  */
 import * as THREE from 'three';
@@ -66,11 +66,11 @@ export function smallprint() {
   const [side, out] = [v3(), v3()];
   return {
     group: all,
-    shows({ top, foot, eye, leaves, big, clock = 0, along = 0, size = 1 }) {
+    shows({ top, foot, faces, leaves, big, clock = 0, size = 1 }) {
       const s = big * size;
       all.visible = s > 0.01 && leaves > 0.01 && top.y > foot.y;
       if (!all.visible) return;
-      out.copy(eye).sub(top).setY(0).normalize();
+      out.set(Math.sin(faces), 0, Math.cos(faces));
       side.set(out.z, 0, -out.x);
       const long = Math.min(leaves * HIGH * s, Math.max(top.y - foot.y, 0.05)); // (on a phone it ends where the picture does)
       const free = clamp((leaves * HIGH * s - long) / (0.1 * s)); // 0 while its end hangs there to be seen: that curls up
@@ -81,7 +81,7 @@ export function smallprint() {
         const sags = (1 - seg(d, 0, 0.36 * s)) * u * u;
         const curls = (1 - free) * seg(k, 0.6, 1) ** 2;
         const ripple = 0.035 * s * Math.sin(d * 6 - clock * 1.5) * clamp(d * 3) + 0.03 * s * u * Math.sin(d * 3.5 + clock * 1.1) * clamp(d * 3);
-        p.copy(top).addScaledVector(side, across + along).addScaledVector(out, 0.05 * s * (1 - u * u) - 0.07 * s * sags + ripple + 0.17 * s * curls);
+        p.copy(top).addScaledVector(side, across).addScaledVector(out, 0.05 * s * (1 - u * u) - 0.07 * s * sags + ripple + 0.17 * s * curls);
         p.y -= d + 0.06 * s * sags - 0.1 * s * curls;
       }, long / (HIGH * s));
     },
