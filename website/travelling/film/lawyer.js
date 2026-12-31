@@ -21,6 +21,7 @@ import { HEAD, INK, LARGE, ROLE, clamp, clay, ease, grow, mesh, mix, person, pil
 import { grasp, hold } from './acting.js';
 import { EASY, from, stands } from './scenes/troupe.js';
 import { spectacles } from './spectacles.js';
+import { STAGE } from '../world.js';
 import { BREAKS, STARTS, WORDS, spotIn } from './disclaimer.js';
 
 /** He comes: round the edge; he has seen who it is; he steps in, his case up; and down. He knocks on the glass, twice. Then he reads. */
@@ -288,6 +289,8 @@ export function lawyer() {
       const up = is === 'comes' ? seg(k, SLAM, SLAM + 0.16, quick) : 1;
       const at_ = [0.5 + 0.08 * kicks, 0.84 + does.sheet.y * begun * (1 - off) + 0.05 * kicks - 0.5 * (1 - up) - 0.02 * word, 0.6];
       stands(he, { ...s, l, r: at_ }, clock, 5);
+      // (Where his case stands on the words, he went on under it, through them. From the slam until he is lifted there is nothing of him below it.)
+      he.parts.body.visible = !STAGE.upright || !((is === 'comes' && k > SLAM) || is === 'reads' || (is === 'taken' && k < LIFT));
       from(s, [at_[0] + 0.02, at_[1] + 0.2, at_[2] + 0.02], sheet.position);
       sheet.rotation.set(-0.35 - does.sheet.down * begun, s.turn - 0.25, -0.06 + 0.25 * kicks, 'YXZ');
       grow(sheet, size);

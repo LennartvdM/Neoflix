@@ -978,6 +978,7 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - **Large.** The grey block is gone. One clause at a time, in the letters of the story, always in the same place; the one before blurs out. It stays a moment when it is said (`PACE.reads`), for who reads slower than he does. The letters are as large as the longest clause can be there. (`film/disclaimer.js`; it was smallprint.js.)
 - **Glasses.** Nobody here has eyes, so a brow is all there is to read; heavy, dark and coming down in the middle is a scowl. Six gentler ones side by side: large and round, lighter, hanging a little at the outer ends. (`film-strip.mjs --swap` tries one thing otherwise in one file.)
 - Where nothing moves the clauses come one by one as well, not typed.
+- Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
