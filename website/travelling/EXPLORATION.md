@@ -966,6 +966,8 @@ The owner about the mark of 482: "we still haven't figured 'not affiliated' out"
 
 "So GoPro / to your forehead. / And off you go!" now reads as if there were nothing. Then, about a second and a half after the words, somebody from legal sticks it on the corner of the name, a little askew: white, and yellow when it is pointed at, with dark letters (white ones on that yellow can't be read well). It lies beside the name's last letter and not on it: on my first try it covered "ro", and without the name there is no plug to notice. It has no brackets to the eye, and has them when it is read aloud, for there it does stand in the sentence. Who has asked for no movement finds it there at once.
 
+Afterwards the owner: "The hover hit box of the label needs to be much larger as there's nothing else to hover there anyway". It is the whole first line now, and well round the sticker: 260 by 104 px at 900 wide, on no other button in four windows.
+
 ### 482. The lawyer is in, and "(not affiliated)" is a mark (2026-12-31)
 
 The owner, in his session: "yeah that's good enough". Merged (4410d40): 0 of 809 letters move while they're typed. And then: "the only thing that bothers me is that [not affiliated] takes a huge part of the text and breaks up the message … a balance between someone noticing that a brand is being promoted clumsily, investigating and then noticing it was a trap to a gag".
