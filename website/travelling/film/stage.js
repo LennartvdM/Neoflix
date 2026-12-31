@@ -189,6 +189,20 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   const notice = makeNotice(camera);
   const pointing = makePointing(camera);
   let led = null; // the name of what leads somewhere and is pointed at (../Leads.jsx)
+  /**
+   * Right before the lens (lawyer.js): the point of the room that is at (`x`, `y`) of the picture, in parts of it, and that near that one unit there is `high` of its height; or at `far` from the camera.
+   * `at`: gives those for a picture that is so wide and high. Gives { x, y, z, far, foot: how high the bottom edge of the picture is there (or what is at `foot` of it), eye: where the camera is }.
+   */
+  const close = (at) => {
+    const { x, y, high, far, foot: ends = 1 } = at(frame.w, frame.h);
+    const d = far ?? ((seenLast?.tall ?? frame.h) / (high * frame.h)) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    const on = (fy) => {
+      const p = new THREE.Vector3(2 * x - 1, 1 - 2 * fy, 0.5).unproject(camera).sub(camera.position);
+      return p.multiplyScalar(d / p.dot(camera.getWorldDirection(new THREE.Vector3()))).add(camera.position);
+    };
+    const [p, foot] = [on(y), on(ends)];
+    return { x: p.x, y: p.y, z: p.z, far: d, foot: foot.y, eye: camera.position.clone() };
+  };
   let seenLast = null; // the picture as it was drawn last: { w, h, tall }
   let keptAt = null; // where the camera held what goes over into other colours (`calms`)
   let since = HURRY.every - 2; // how many times by a link since somebody was in a hurry
@@ -573,7 +587,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       told.print = null;
       // (What a scene gets, it gets as well while it is being left: whatever is missing there stops the film.)
       const trails = (secs) => building.where(t - secs) - building.where(t);
-      s.update({ tells: told, high: frame.h > frame.w, t: t - now.start, entered: t - (back ? now.start : now.from), backs: back ? t - now.from : 99, came: now.came, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: back || rides ? 0 : far, trails, ...state });
+      s.update({ tells: told, close, high: frame.h > frame.w, t: t - now.start, entered: t - (back ? now.start : now.from), backs: back ? t - now.from : 99, came: now.came, unit: now.unit, prev: now.prev, since: Math.max(t - now.since, 0), prevSince: Math.max(t - (now.prevSince ?? now.since), 0), out: 0, clock: t, away: back || rides ? 0 : far, trails, ...state });
       if (rides) state.hero.x += far;
       const k = caught ? ease.io(clamp((t - now.handed) / (now.skips ? now.skips * 0.45 : HANDOVER))) : 1;
       for (const part of ['hero', 'cam']) for (const f in state[part]) shown[part][f] = k < 1 && !(now.skips && part === 'hero') ? mix(caught[part][f], state[part][f], k) : state[part][f];

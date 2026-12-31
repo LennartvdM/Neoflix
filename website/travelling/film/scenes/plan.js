@@ -29,6 +29,7 @@
  * work out. Not that it matters because he already set a date that worked"):
  * see `TALKS`.
  */
+import { STAGE } from '../../world.js';
 import * as THREE from 'three';
 import { gives as gives_ } from '../notice.js';
 import { leads } from '../pointing.js';
@@ -416,7 +417,7 @@ export default function plan({ scene }) {
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
       photo.plays(again ? e - AGAIN : now - 2.3, 1 - clamp(out * 4), !!left);
-      photo.position.set(-2.75 + (left ? 0 : away), 3.5, -1.5);
+      photo.position.set((STAGE.phone ? -2.35 : -2.75) + (left ? 0 : away), 3.5, -1.5);
       const rests = now > DONE;
       const life = lives(now - DONE);
       const here = left ? 0 : away;

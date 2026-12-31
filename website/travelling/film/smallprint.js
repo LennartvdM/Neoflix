@@ -5,6 +5,8 @@
  * The last line breaks off there, and two of the crew walk him out. […] Move away sooner, and he packs up and leaves. It should also open with the keyboard."
  * He himself: film/lawyer.js. The page has the letters (Words.jsx), and both go by the seconds here. Node-safe.
  */
+import { STAGE } from '../world.js';
+
 export const HOOK = '(not affiliated)';
 /** `by`: how it was opened, 'hover', 'tap' or 'keys'. (With the keyboard nobody hovered; what the owner wrote for a finger is as true of a key.) */
 export const printFor = (by) => [
@@ -19,17 +21,50 @@ export const printFor = (by) => [
   `This disclaimer remains in force until you ${by === 'hover' ? 'move your cursor' : 'tap somewhere else'}.`,
   'With regard to the name Neofl',
 ];
-/** When each paragraph is there, in seconds from when he begins to read: at the pace at which one reads it. The last one comes letter by letter. */
-const PACE = { word: 0.19, rests: 0.4 };
-export const [STARTS, BREAKS] = (() => {
+/**
+ * It is typed, and goes on without a stop; but a word at a time, as somebody reads out loud who has read it out before: a word comes in one burst, then a breath, and a longer one at a comma or
+ * a full stop (the owner, 2026-12-31: "continuously typed animation but also paced per word burst"). In seconds.
+ */
+const PACE = { letter: 0.017, word: 0.075, comma: 0.13, stop: 0.24, rests: 0.34 };
+const [READ, ENDS] = (() => {
   let t = 0;
-  const all = printFor('hover');
-  const starts = all.map((text) => {
-    const at = t;
-    t += PACE.rests + PACE.word * text.split(' ').length;
-    return at;
+  const all = printFor('hover').map((text, n) => {
+    const from = t;
+    let at = 0;
+    const words = text.split(' ').map((word) => {
+      const one = { n, at: t, from: at, letters: word.length, takes: PACE.letter * word.length };
+      at += word.length + 1;
+      t += one.takes + PACE.word + (/[.!?]\W*$/.test(word) ? PACE.stop : /,\W*$/.test(word) ? PACE.comma : 0);
+      return one;
+    });
+    t += PACE.rests;
+    return { from, words };
   });
-  return [starts, starts.at(-1) + 1.5]; // (and there it breaks off)
+  const last = all.at(-1).words.at(-1);
+  return [all, last.at + last.takes];
 })();
-/** How many letters of the last paragraph are there at second `t`. */
-export const lettersAt = (t) => Math.round(Math.max(0, Math.min(1, (t - STARTS.at(-1)) / (BREAKS - STARTS.at(-1)))) * printFor('hover').at(-1).length);
+/** When he begins with each paragraph, in seconds from when he begins to read; and when it breaks off, in the middle of a word. */
+export const STARTS = READ.map((one) => one.from);
+export const BREAKS = ENDS + 0.12;
+/** All of its words: { n: of which paragraph, at, takes, letters }. He nods along with them (lawyer.js). */
+export const WORDS = READ.flatMap((one) => one.words);
+/** How many letters of paragraph `n` are there at second `t`. (How he was called changes a few of its words; he takes as long over it.) */
+export const lettersAt = (n, t, by = 'hover') => {
+  const text = printFor(by)[n];
+  const words = by === 'hover' ? READ[n].words : text.split(' ').reduce((all, word) => [...all, { from: all.length ? all.at(-1).from + all.at(-1).letters + 1 : 0, letters: word.length, ...(({ at, takes }) => ({ at, takes }))(READ[n].words[Math.min(all.length, READ[n].words.length - 1)]) }], []);
+  const now = words.findLast((one) => t >= one.at);
+  return now ? Math.min(text.length, now.from + Math.ceil(now.letters * Math.min(1, (t - now.at) / now.takes))) : 0;
+};
+/**
+ * Where he is in the picture: right before the lens. The middle of his head, in parts of the picture (x, y), and how much of its height goes into one of the room's units there (his head is
+ * about as high as one). `beside`: his small print stands beside him; otherwise there is no room for that, and it is above him. `foot`: where the
+ * picture ends for him, if that is not at its bottom.
+ */
+export const spotIn = (w, h) => {
+  if (STAGE.phone) return { x: 0.48, y: 0.69, high: 0.35, beside: false };
+  // (The words are under the picture there, and have to stay: somebody points at them. So his case stands on them.)
+  if (STAGE.upright) return { x: Math.min(0.76, 1 - (0.13 * h) / w), y: 0.37, high: 0.29, foot: 0.6, beside: true };
+  return w > 1.55 * h ? { x: Math.max(0.77, 1 - (0.42 * h) / w), y: 0.52, high: 0.49, beside: true } : { x: 0.72, y: 0.68, high: 0.4, beside: false };
+};
+/** From the middle of his head to over its top, in those units. */
+export const HEAD_HIGH = 0.54;

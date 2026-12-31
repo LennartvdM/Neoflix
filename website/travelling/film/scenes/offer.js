@@ -55,7 +55,7 @@ const BEFORE = { x: -1.24, z: 0.66, turn: 1.75 };
 const ASIDE = { x: -1.72, z: 1.0, turn: 1.45 };
 const OUT = v3(-0.5, 0.78, 0.98);
 /** The footage: over the shoulders of who stands before it; and which second of it is on when we arrive. */
-const REAL = { x: 2.95, y: 2.85, z: -2.6, from: -4.7 };
+const REAL = { x: 2.95, y: 2.75, z: -2.6, from: -4.7 };
 const BIG = 1.7; // it is small, and it is what this is about
 const SIDE = 0.125; // from its middle to its side, where a hand has it
 const CLOUD = { x: -2.1, y: 2.5, z: 1.0, s: 0.42 };
@@ -197,7 +197,7 @@ export default function offer({ scene }) {
   const who = thinker(scene);
   const lens = who.lens('offer');
   const them = stretched(company(scene));
-  const real = broll('glasses', { h: 4.9 });
+  const real = broll('glasses', { h: 4.0 });
   real.position.set(REAL.x, REAL.y, REAL.z);
   // The idea, and the thing.
   const mark = headset();
@@ -224,7 +224,7 @@ export default function offer({ scene }) {
     still: JOURNEY + 1.2,
     both: true, // (what one points at there answers all the same)
     picks(n) { called = n >= 0; },
-    update({ tells, t, entered: e, out, left, clock: runs, hero, cam, away }) {
+    update({ tells, close, t, entered: e, out, left, clock: runs, hero, cam, away }) {
       if (e < was.e - 0.5) {
         he.clears();
         [lag, called] = [0, false];
@@ -251,14 +251,18 @@ export default function offer({ scene }) {
         who.take(group, since(e, runs));
       }
       // (Before its beginning it waits with its first picture, past its end with its last.)
-      real.plays(again ? e - lag - AGAIN : now + REAL.from, 1 - clamp(out * 4), !!left);
+      // While the lawyer talks it goes out of sight, and then goes on where it was.
+      real.plays(again ? e - lag - AGAIN : now + REAL.from, 1 - clamp(Math.max(out * 4, he.pales() * 1.8)), !!left);
       real.position.x = REAL.x + there;
 
-      he.shows(runs, there, gone);
+      he.shows(runs, there, gone, close);
 
       // ── how everyone stands ──
       const doc = { x: MIDDLE.x, z: MIDDLE.z, ...doctor(now) };
       const one = pale(now);
+      const jolt = he.jolts(); // (his case lands)
+      doc.y += jolt;
+      one.y += jolt * 1.3;
       // Well? From one to the other.
       const asks = seg(now, DONE, DONE + 0.7);
       if (rest) {
@@ -387,7 +391,7 @@ export default function offer({ scene }) {
           const stiff = again ? 0 : span(now, 10.95, 11.1, 11.75, 12.2);
           const awaits = again ? 0 : span(now, 5.6 + i * 0.1, 5.95, 7.7, 8.0);
           const hands = (x) => hold(x < 0 ? EASY.l : EASY.r, [[awaits, [x * 0.13, 0.84, 0.33]], [stiff, i === 2 && x < 0 ? [-0.3, 1.38 + 0.03 * Math.sin(now * 15), 0.12] : [x * 0.33, 0.42, 0.02]], ...mutes(i, x)]);
-          them.put(i, he.moves(i - 1, { size: shown(i), ...me, x: me.x + there, tall: o.tall * mute[i].tall, lean: o.lean + mute[i].lean, tilt: mute[i].tilt, roll: o.roll, y: o.y, look, down: o.down + mute[i].down - (now > -3.3 && now < 0.6 && !again ? 0.3 * span(now, -3.2, -2.9, -2.0, -1.6) : 0), l: hands(-1), r: hands(1) }), runs);
+          them.put(i, he.moves(i - 1, { size: shown(i), ...me, x: me.x + there, tall: o.tall * mute[i].tall, lean: o.lean + mute[i].lean, tilt: mute[i].tilt, roll: o.roll, y: o.y + jolt * (0.8 + 0.3 * i), look, down: o.down + mute[i].down - (now > -3.3 && now < 0.6 && !again ? 0.3 * span(now, -3.2, -2.9, -2.0, -1.6) : 0), l: hands(-1), r: hands(1) }), runs);
         });
         // What they had heard goes.
         them.heard.forEach((o) => {

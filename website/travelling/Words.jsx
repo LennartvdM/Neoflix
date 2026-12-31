@@ -7,7 +7,7 @@ import { arrange } from './captions.js';
 import { TONES, seenAt } from './film/wall.js';
 import { real } from './film/palette.js';
 import { AWAY, FINISHED, OVER, THEN, UNFINISHED, finishedAt, letters, unfinishedIn } from './film/unfinished.js';
-import { HOOK, STARTS, lettersAt, printFor } from './film/smallprint.js';
+import { HEAD_HIGH, HOOK, STARTS, lettersAt, printFor, spotIn } from './film/smallprint.js';
 import { firstGoes } from './first.js';
 import { PHONE, paced, replies } from './phone.js';
 import { ROUTE_META } from '../shared/routeMeta.js';
@@ -77,17 +77,37 @@ const hooked = (text, hook) => {
   return after === undefined || !hook ? whole(text) : <>{whole(before)}<button type="button" className="trv-hook" {...hook}>{HOOK.replace(/ /g, '\u00a0')}</button>{whole(after)}</>;
 };
 /**
- * What the lawyer reads out, beside him: one grey block, as far down as he is (film/smallprint.js, film/lawyer.js). `by`: how he was called, or null.
- * Where nothing moves he doesn't come, and all of it is there at once. A screen reader has it in one piece.
+ * What the lawyer reads out, beside him, or above him where there is no room for that: one grey block, typed as he says it, a word at a time (film/smallprint.js, film/lawyer.js). `by`: how he
+ * was called, or null. What is still to come is there already and not to be seen, so that no word jumps to the next line halfway. Where nothing moves he doesn't come, and all of it is there at
+ * once. A screen reader has it in one piece.
  */
-const BLOCK = { w: 460, gap: 12, edge: 14, at: [0.98, 1.72, 2.15], under: [0.98, -0.2, 2.15], foot: 0.09 }; // (on a phone there is no room above him: under him, and the words make way; `foot`: of the picture, for what stands at its bottom)
+const BLOCK = { w: 460, over: 580, least: 290, gap: 18, edge: 14, foot: 0.9 };
 function SmallPrint({ by, flightRef, still, frame }) {
   const ref = useRef(null);
   const lines = useRef([]);
   const [last, setLast] = useState(by);
   if (by && by !== last) setLast(by);
+  // Where he stands is known, and so is where the block goes: it stays there.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const { x, y, high, beside } = spotIn(STAGE.w, STAGE.h);
+    const half = HEAD_HIGH * high * STAGE.h * 1.1;
+    const [cx, cy] = [x * STAGE.w, y * STAGE.h];
+    const said = el.parentElement.querySelector('.trv-words__h');
+    const [of, its] = [el.offsetParent?.getBoundingClientRect(), said?.getBoundingClientRect()];
+    const from = STAGE.upright ? 0 : of && its ? ((its.right - of.left) * STAGE.w) / of.width : 0;
+    const room = cx - half - 2 * BLOCK.gap - from;
+    const next = beside && room >= (STAGE.upright ? 240 : BLOCK.least);
+    const w = Math.min(next ? BLOCK.w : BLOCK.over, next ? room : STAGE.w - 2 * BLOCK.edge);
+    el.style.width = `${w}px`;
+    const tall = el.offsetHeight;
+    const left = next ? cx - half - BLOCK.gap - w : Math.max(BLOCK.edge, Math.min(STAGE.w - BLOCK.edge - w, cx - w / 2));
+    const top = Math.max(VIEW.top + BLOCK.edge, Math.min(next ? cy - tall / 2 : cy - half - BLOCK.gap - tall, STAGE.h * BLOCK.foot - tall));
+    el.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
+  }, [last, frame.x, frame.y, frame.tall, STAGE.w, STAGE.h]);
   useLayoutEffect(() => {
     let raf = 0;
+    const says = printFor(last || 'hover');
     const tick = () => {
       raf = requestAnimationFrame(tick);
       const el = ref.current;
@@ -96,24 +116,25 @@ function SmallPrint({ by, flightRef, still, frame }) {
       el.classList.toggle('on', on);
       if (!on) return;
       const n = STARTS.findLastIndex((at) => t >= at);
-      lines.current.forEach((p, i) => p?.classList.toggle('on', i <= n));
-      const end = lines.current.at(-1);
-      const says = printFor(last).at(-1).slice(0, lettersAt(t));
-      if (end.textContent !== says) end.textContent = says;
-      const till = lines.current[n];
-      el.style.setProperty('--till', `${till.offsetTop + till.offsetHeight + 12}px`);
-      // Above him, as near as it goes; what has been read stays where it is.
-      const p = flightRef.current.where?.(...(STAGE.phone ? BLOCK.under : BLOCK.at)) ?? { x: frame.x, y: frame.y };
-      const x = Math.max(BLOCK.edge, Math.min(STAGE.w - BLOCK.edge - el.offsetWidth, p.x - el.offsetWidth / 2));
-      el.style.transform = `translate(${x.toFixed(1)}px, ${(STAGE.phone ? Math.min(p.y + BLOCK.gap, STAGE.h * (1 - BLOCK.foot) - el.offsetHeight) : Math.max(VIEW.top + BLOCK.edge, p.y - el.offsetHeight - BLOCK.gap)).toFixed(1)}px)`;
+      lines.current.forEach((p, i) => {
+        if (!p) return;
+        const letters = i > n ? 0 : i < n ? says[i].length : lettersAt(i, t, last || 'hover');
+        const [is, , rest] = p.children;
+        if (is.textContent.length === letters) return;
+        is.textContent = says[i].slice(0, letters);
+        rest.textContent = says[i].slice(letters);
+      });
+      lines.current.forEach((p, i) => p?.classList.toggle('now', i === n));
+      const caret = lines.current[n].children[1];
+      el.style.setProperty('--till', `${caret.offsetTop + caret.offsetHeight + 12}px`);
     };
     tick();
     return () => cancelAnimationFrame(raf);
-  }, [by, last, still, frame.x, frame.y]);
+  }, [by, last, still]);
   return (
     <>
-      <div ref={ref} className="trv-print" aria-hidden="true" style={{ width: STAGE.phone ? STAGE.w - 2 * BLOCK.edge : BLOCK.w }}>
-        {printFor(last || 'hover').map((text, n, all) => <p key={n} ref={(el) => (lines.current[n] = el)}>{n < all.length - 1 ? text : null}</p>)}
+      <div ref={ref} className="trv-print" aria-hidden="true">
+        {printFor(last || 'hover').map((text, n) => <p key={`${last} ${n}`} ref={(el) => (lines.current[n] = el)}><span /><i /><span>{text}</span></p>)}
       </div>
       <div className="trv-print__said" role="status">{by ? printFor(by).map((text) => <p key={text}>{text}</p>) : null}</div>
     </>

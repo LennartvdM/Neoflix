@@ -9,10 +9,10 @@ aren't the best ones you could use. Time for a full pass."
 
 ## The rules
 
-1. **It is a suggestion** (the owner, 2026-12-30: "impressionistic, just vibes and brief social proof and evidence that it's real people and it's not all just a
-   baffling but theoretical slick animation. So it doesn't help if the footage element is very concrete with outlines and such. **Full colour, yes, but everything
-   else about it should be a suggestion**"). No frame, no side, no corner, no line round it. In focus at its heart; from there it goes out of focus and dissolves into the room (`HEART`).
-2. **It comes out of the blur and goes back into it** (`KEYS`: 0.7 s and 0.6 s), the same everywhere. The owner: "blur entries and exits help a lot". Nothing baked into the clip.
+1. **A plain picture with a normal edge** (the owner, 2026-12-31: "The real life footage has the feather border again which is a funeral vibe. Normal borders is good just make it fade blur in and out"). Whole, sharp to
+   its edge, corners a little round. No frame round it, no line, no shadow, no soft edge: a portrait that dissolves at its sides is what stands on a coffin. In full colour, brief, and behind everything: that much of
+   "impressionistic, just vibes and brief social proof" (2026-12-30) stays.
+2. **It comes out of the blur and goes back into it**, picture and edge together (`KEYS`: 0.7 s and 0.6 s), the same everywhere. The owner: "blur entries and exits help a lot". Nothing baked into the clip.
 3. **It moves, or it isn't in the film.** One frame is a photograph, and a photograph belongs on a page.
 4. **Somebody does something you can catch at a glance**, more or less what the scene says at that moment. It need not be read, only recognised: people, doing this.
 5. **Large, and behind everything:** the recording, the thoughts and whoever stands there may be in front of it. Never behind the words.
@@ -23,12 +23,11 @@ aren't the best ones you could use. Time for a full pass."
 10. **Not there in time, then not this visit.** For who wants less motion or has a slow line the whole film stands still, at `offer` just before the shot: no real picture there, and nothing missing.
     (Looked at on 2026-12-29: a clip that never arrives, less motion, a slow line; at `offer` only.)
 
-The one exception to 1 is `yours`: there it is on a phone, and a phone has an edge of its own. The picture dissolves towards it all the same.
+At `yours` it is on a phone, and fills its screen.
 
-**What this replaces.** For two rounds (2026-12-29) they were screens: whole, a hard edge, round corners, clear of everything. Tidy, and wrong: they became things in the
-room, to be looked at. Before that they had been soft at the edge as well, but the haze of it was see-through grey, and it was a rectangle all the same.
+**What this replaces.** Two rounds with a soft edge (until 2026-12-29, and 2026-12-30), and one in between as screens, with a frame and a shadow, which made things in the room of them. Neither again.
 
-**How it stays without an edge.** `cel.js` draws a line round things afterwards, by their depth, and takes a pixel that is almost solid for an edge. So it ran round the heart
+**How it stays without a line.** `cel.js` draws a line round things afterwards, by their depth, and takes a pixel that is almost solid for an edge. So it ran round the heart
 of the picture, and the lines of the building behind ran through it. The way it is mixed in (`blendAlpha` in `broll.js`) says: no line here.
 
 ## Stock-taking, 2026-12-29

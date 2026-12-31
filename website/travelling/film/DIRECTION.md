@@ -317,7 +317,7 @@ someone claps, alone; the pale one, who thought of it, looks at us.
 ### Footage of real people (`broll.js`)
 
 Six short shots, at `offer`, `notes`, `peer`, `plan`, `together` and `yours`: evidence that people already do this, while the drawn ones do the same. In full colour, and
-everything else about them is a suggestion (the owner): no frame and no edge, large, behind everything, out of the blur and back into it, once a visit. The rules, the stock-taking and what is still wanted: `REAL-FOOTAGE.md`.
+with a plain sharp edge and nothing round it (the owner, 2026-12-31), large, behind everything, out of the blur and back into it, once a visit. The rules, the stock-taking and what is still wanted: `REAL-FOOTAGE.md`.
 
 ### rounds: "Show what you see. No more looking at your back."
 - *Journey.* The thought goes back into the head; on the forehead is

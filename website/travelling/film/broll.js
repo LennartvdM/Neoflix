@@ -7,8 +7,8 @@
  *
  * - It moves, or it isn't here. (A photograph that posed as a shot was most of what was wrong with it.)
  * - One way in and one way out, everywhere: `KEYS`. Nothing else happens to it, neither here nor in the clip.
- * - A suggestion (the owner, 2026-12-30: "impressionistic, just vibes and brief social proof … Full colour, yes, but everything else
- *   about it should be a suggestion"): no frame, no side, no corner. In focus at its heart, and from there it dissolves into the room.
+ * - A plain picture, whole and sharp to its edge, with corners a little round (the owner, 2026-12-31, of the soft edge it had: "a funeral vibe. Normal borders is good just make it fade blur in and
+ *   out"). Only while it comes and goes it is out of focus, and then its edge is as well. No frame, no line, no shadow.
  * - Once a visit, never with sound, large, and behind everything: never behind the words.
  *
  *   const real = broll('glasses', { h: 3.3 })   public/videos/broll/glasses.mp4, and .webp: the one picture of it
@@ -40,7 +40,8 @@ export const BROLL = {
 /** Seconds. It comes up out of the blur and goes back into it: a glance, not a memory. */
 export const KEYS = { comes: 0.7, goes: 0.6 };
 const FAR = 0.09; // how far out of focus, in parts of its height
-const HEART = [0.42, 1]; // from its middle (0) to the end of the picture (1): whole up to the first, nothing left at the second
+const CORNER = 0.035; // how round, in parts of its height
+const PAD = 0.1; // so much room round it, in parts of its height, to be out of focus in
 const AHEAD = 9; // so many seconds before it is to be seen it is fetched
 const soft = (k) => k * k * (3 - 2 * k);
 
@@ -52,13 +53,13 @@ export const real = { k: 1 };
 
 export function broll(name, { h = 3, on = false } = {}) {
   const { ratio, lasts } = BROLL[name];
-  const uniforms = { map: { value: null }, k: { value: 0 }, blur: { value: 0 }, ratio: { value: ratio }, heart: { value: new THREE.Vector2(...(on ? [0.75, 1.35] : HEART)) } };
-  const o = new THREE.Mesh(new THREE.PlaneGeometry(h * ratio, h), new THREE.ShaderMaterial({
+  const uniforms = { map: { value: null }, k: { value: 0 }, blur: { value: 0 }, ratio: { value: ratio }, pad: { value: on ? 0 : PAD }, corner: { value: on ? 0.06 : CORNER } };
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(h * ratio + (on ? 0 : 2 * PAD * h), h + (on ? 0 : 2 * PAD * h)), new THREE.ShaderMaterial({
     uniforms,
     transparent: true,
     depthWrite: false,
     // The line round things is drawn afterwards, by their depth (cel.js): so also of what is behind this, straight through it. As far as this covers
-    // it, it says what a line round somebody says: not one more here. And it covers nowhere quite: from 0.95 up a pixel is a solid one there, with an edge.
+    // it, it says what a line round somebody says: not one more here.
     blending: THREE.CustomBlending,
     blendSrc: THREE.SrcAlphaFactor,
     blendDst: THREE.OneMinusSrcAlphaFactor,
@@ -66,19 +67,20 @@ export function broll(name, { h = 3, on = false } = {}) {
     blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
     blendAlpha: 1 - LINED,
     vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D map; uniform float ratio,blur,k; uniform vec2 heart; varying vec2 vU;
+    fragmentShader: `uniform sampler2D map; uniform float ratio,blur,k,pad,corner; varying vec2 vU;
       void main(){
-        // How far from its heart, by a shape between a round one and the picture's own: nowhere a side, nowhere a corner.
-        vec2 q=abs(vU-.5)*2.; float a=atan(vU.y-.5,(vU.x-.5)*ratio);
-        float r=pow(pow(q.x,2.6)+pow(q.y,2.6),1./2.6)*(1.+.05*sin(a*3.+1.)+.04*sin(a*5.+4.));
-        float e=1.-smoothstep(heart.x,heart.y,r); e*=.94*k;
+        // In parts of its height, from its middle; and how far that is outside its edge.
+        vec2 p=(vU-.5)*(vec2(ratio,1.)+2.*pad); vec2 at=p/vec2(ratio,1.)+.5;
+        vec2 q=abs(p)-vec2(ratio,1.)*.5+corner; float off=length(max(q,0.))+min(max(q.x,q.y),0.)-corner;
+        // The edge is sharp when the picture is, and as far out of focus as that otherwise.
+        float w=max(fwidth(off)*.75,blur*${PAD.toFixed(2)});
+        float e=(1.-smoothstep(-w,w,off))*k;
         if (e<.004) discard;
-        // In focus at its heart; the further out, the less.
-        float soft=max(blur,.7*smoothstep(heart.x*.8,heart.y,r));
-        vec3 ink=texture2D(map,vU).rgb; // as it was filmed: no light of ours on it
+        float soft=blur;
+        vec3 ink=texture2D(map,clamp(at,0.,1.)).rgb; // as it was filmed: no light of ours on it
         if (soft>.001) { // all that lies round it, each out of a coarser picture of it, so that they join up
           vec3 all=vec3(0.); float far=${FAR.toFixed(3)}*soft; float lod=log2(max(far*.45*float(textureSize(map,0).y),1.));
-          for (int i=0;i<12;i++) { float t=float(i)*2.4; float d=far*sqrt((float(i)+.5)/12.); all+=textureLod(map,clamp(vU+d*vec2(cos(t)/ratio,sin(t)),0.,1.),lod).rgb; }
+          for (int i=0;i<12;i++) { float t=float(i)*2.4; float d=far*sqrt((float(i)+.5)/12.); all+=textureLod(map,clamp(at+d*vec2(cos(t)/ratio,sin(t)),0.,1.),lod).rgb; }
           ink=mix(ink,all/12.,smoothstep(0.,.25,soft));
         }
         gl_FragColor=vec4(ink,e);

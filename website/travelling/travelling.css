@@ -778,12 +778,13 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-hook { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: help; pointer-events: auto; text-decoration: underline dotted; text-decoration-thickness: 0.05em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 0.16em; -webkit-tap-highlight-color: transparent; }
 .trv-hook:is(:hover, [aria-expanded='true']) { text-decoration-color: currentColor; }
 .trv-hook:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-.trv-print { position: absolute; left: 0; top: 0; z-index: 3; box-sizing: border-box; padding: 12px 16px; border-radius: 6px; background: #e4e6eb; color: #555b69; font: 400 13.5px/1.42 var(--text); --till: 0px; clip-path: inset(0 0 calc(100% - var(--till)) 0 round 6px); opacity: 0; transition: clip-path 0.3s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.2s; }
+.trv-print { position: absolute; left: 0; top: 0; z-index: 3; box-sizing: border-box; padding: 12px 16px; border-radius: 6px; background: #e4e6eb; color: #555b69; font: 400 13.5px/1.42 var(--text); --till: 0px; clip-path: inset(0 0 calc(100% - var(--till)) 0 round 6px); opacity: 0; transition: clip-path 0.16s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.2s; }
 .trv-print.on { opacity: 1; }
-.trv-words .trv-print p { opacity: 0; transition: opacity 0.25s; }
 .trv-words .trv-print p + p { margin-top: 5px; }
-.trv-words .trv-print p.on { opacity: 1; }
-.trv-words .trv-print p:last-child { min-height: 1.42em; }
+.trv-print span + i + span { visibility: hidden; }
+/* Where he is: as wide as nothing, or the words after it would move. */
+.trv-print i { position: relative; display: inline-block; width: 0; height: 1.1em; vertical-align: text-bottom; }
+.trv-print .now i::after { content: ''; position: absolute; inset: 0 auto 0 1px; width: 0.5em; background: currentColor; opacity: 0.55; }
 .pocket .trv-print { padding: 16px 20px; border-radius: 10px; font-size: 19.5px; line-height: 1.36; }
 .pocket .trv-print p + p { margin-top: 6px; }
 .pocket .trv-print.on ~ .trv-words__at, .pocket .trv-words__at:has(~ .trv-print.on) { opacity: 0; transition: opacity 0.2s; }

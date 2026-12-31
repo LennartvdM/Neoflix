@@ -957,6 +957,19 @@ The owner, of the heads that turn to whoever hovers: "much slower and on delay a
 takes 1.8 s, they look for about five seconds and go back to what they were doing, pointer or not. Who stands beside them joins in later and has seen it sooner; everybody has a pace of their own. A pointer that only passes over is not noticed, and who has just looked doesn't do it again within 4 s.
 Things that are touched still give at once, so a hover is answered. `film-strip.mjs --quick` plays the steps in between without drawing them: 15 s where it was over 100.
 
+### 467. The lawyer stands at the glass (2026-12-31)
+
+The owner: "I mean the lawyer himself is meant to be stale but you seem to have interpreted to make his entry meagre as well. But he's a gag. He should be out in front in the face of the camera"; "his disclaimer should be continuously typed animation but also paced per word burst"; "up and close to the screen, showing he's clearly not
+part of the play"; "while hovering he must already peek around the edge of the screen"; and why he is there at all: "It actually justifies the gopro namedrop because now it's a parody". He walked in among the others and was as small as they are.
+Now (`film/lawyer.js`) his head comes round the edge of the picture the moment one points, right before the lens; he steps in, slams his case on the bottom edge (they all jump), the play pales behind him, he knocks on the glass twice, and reads. He does what each paragraph says, with the least a man can do: where a forehead is, and a reasonable
+point above it; you; whose heads are to scale. "Give him annoying glasses": two pairs were made and turned down ("wrong rendering style"; "those look like swimming goggles, produce a sheet of various glasses from which to select first"). There are twelve now (`film/spectacles.js`), and he has none on until the owner picks a number (`WORN`). They come down while he reads, he pushes them back up with one finger, and they gleam. Two of them run at the lens and drag him off; a hand comes back for his case. Pointed elsewhere while he peeks: he pulls his head back. Later: he looks, and goes down behind his case like a lift.
+The text (`film/smallprint.js`, `WORDS`) is typed letter by letter, each word in one burst, with a breath at a comma and a longer one at a full stop, 25 s in all; he nods with the same words. What is still to come is laid out already, so nothing jumps to the next line. Where he stands is one list of four windows (`spotIn`), which the film and the page both read.
+
+### 468. The real footage has a normal edge (2026-12-31)
+
+The owner: "The real life footage has the feather border again which is a funeral vibe. Normal borders is good just make it fade blur in and out". All six shots (`film/broll.js`) are whole and sharp to their edge, with corners a little round; only while a shot comes and goes it is out of focus, and its edge with it. No frame and no shadow: that was the round with
+the screens. With an edge one sees where it is cut off, so two are smaller: at `offer` it had run under the buttons, at `together` out of the window. While the lawyer talks (467) the shot goes out of sight, and it goes on where it was when he has left. Rule 1 in `REAL-FOOTAGE.md` is rewritten.
+
 ### 424. A page can be shut from the moment one sees it (2026-12-29)
 
 With several checks running side by side, Escape right after a page opened did nothing, once in five runs. The page only began to listen after it had been painted; on a busy machine that leaves a gap in which one sees it and can't shut it. It listens before it is painted now. Merged with it, the
