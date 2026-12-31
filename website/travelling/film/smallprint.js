@@ -13,18 +13,18 @@
  *   leaf()                           one by itself, its middle in the middle
  */
 import * as THREE from 'three';
-import { clamp, clay, ease, mesh, mix, v3 } from './kit.js';
+import { clamp, ease, mesh, mix, v3 } from './kit.js';
 
 const [WIDE, HIGH] = [0.44, 0.62];
 
-/** Three thick lines, and an edge as everybody here has. (Drawn by number: no picture, and a script without a window can make it too.) */
+/** (All of it very light: the lawyer's words stand over it when a page goes up. "The dark border of the paper and the white paper itself feel weird and interfere with the text", the owner.) Three thick lines, and an edge as everybody here has. (Drawn by number: no picture, and a script without a window can make it too.) */
 let drawn = null;
 function print() {
   if (drawn) return drawn;
   const [w, h] = [220, 310];
   const px = WIDE / w;
   const inside = (x, y, a, b, r) => r - Math.hypot(Math.max(Math.abs(x) - a + r, 0), Math.max(Math.abs(y) - b + r, 0)); // how far within a rounded one of half `a` by half `b`
-  const [paper, edge, ink] = ['#ffffff', '#7484b4', '#b4c0da'].map((c) => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; });
+  const [paper, edge, ink] = ['#f4f7fd', '#d3dcee', '#d9e2f3'].map((c) => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; });
   const data = new Uint8Array(w * h * 4);
   for (let j = 0; j < h; j += 1) for (let i = 0; i < w; i += 1) {
     const [x, y] = [(i + 0.5) * px - WIDE / 2, (j + 0.5) * px - HIGH / 2];
@@ -37,7 +37,8 @@ function print() {
   Object.assign(drawn, { colorSpace: THREE.SRGBColorSpace, wrapT: THREE.RepeatWrapping, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy: 4, needsUpdate: true });
   return drawn;
 }
-const stuff = () => clay('#ffffff', { map: print(), side: THREE.DoubleSide, roughness: 0.8 });
+/** Of the very colour it is drawn in: in the light of the room it was a white hole. */
+const stuff = () => new THREE.MeshBasicMaterial({ map: print(), side: THREE.DoubleSide, toneMapped: false });
 
 /** It bends one way, a little, as a sheet does that is held at its sides. `long`: how much of it there is, from its top. */
 const [ACROSS, BEND] = [10, 0.07];
@@ -59,10 +60,10 @@ export function smallprint() {
   const material = stuff();
   const ends = new THREE.Plane(v3(0, 1, 0), 99);
   material.clippingPlanes = [ends];
-  const one = () => { const o = mesh(sheet(), material, { cast: false, take: false }); o.frustumCulled = false; return o; };
+  const one = () => { const o = leaf(); o.material = material; o.frustumCulled = false; return o; };
   const stack = [one(), one(), one()];
   stack.forEach((o, n) => {
-    o.position.set([0, 0.012, -0.01][n], -HIGH / 2, -0.014 * n);
+    o.position.set([0, 0.012, -0.01][n], -HIGH / 2, -0.022 * n);
     o.rotation.z = [0, 0.028, -0.022][n];
   });
   const page = one();
@@ -77,7 +78,7 @@ export function smallprint() {
       all.rotation.set(0, faces, roll, 'YXZ');
       all.scale.setScalar(Math.max(big, 0.001));
       const up = lift(flips);
-      page.position.set(0, up - HIGH / 2, mix(-0.045, 0.014, ease.sine(clamp((flips - 0.46) / 0.08))));
+      page.position.set(0, up - HIGH / 2, mix(-0.066, 0.014, ease.sine(clamp((flips - 0.46) / 0.08))));
       page.rotation.z = 0.05 * (up / CLEAR); // (one hand has it, at its side)
     },
     edge(out) {
