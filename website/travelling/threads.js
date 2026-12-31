@@ -244,6 +244,12 @@ export const BESIDE = [
   ['about-neoflix', 'What can we use and share?', [['asking-first', 'other-uses', 'Before any other use']]],
   ['about-neoflix', 'Does this site keep track of visitors?', [['who-sees-it', 'kept-for', 'How long, where, and for whom']]],
   ['about-neoflix', 'Where can we send questions or suggestions?', [['your-own-ward', 'like-ours', 'If you write to one of them']]],
+  // (Nor are those of how the site is made: beside it stands what was made twice, and where to begin with recording.)
+  ['how-this-is-made', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['does-it-help', 'does-it-work', 'What we know so far']]],
+  ['how-this-is-made', 'One slide, made twice', [['does-it-help', 'does-it-work', 'What we know so far']]],
+  ['how-this-is-made', 'What became what', [['does-it-help', 'does-it-work', 'What we know so far']]],
+  ['how-this-is-made', 'What got lost on the way', [['your-own-ward', 'how-to-begin', 'Step by step']]],
+  ['how-this-is-made', 'What is Framer’s own on this site', [['your-own-ward', 'how-to-begin', 'Step by step']]],
 ];
 /**
  * Beside these sections the film comes to a standstill: [page, section]. A corridor somebody strolls through, past people in bow ties, doesn't belong beside a text about a child that died.

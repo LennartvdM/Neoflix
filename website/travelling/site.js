@@ -24,7 +24,7 @@ const HOMES = [
   ['units', 'like-ours'],
 ];
 /** After the eight questions: what is yours. */
-const YOURS = ['how-to-begin', 'to-keep-going', 'to-decide', 'about-neoflix'];
+const YOURS = ['how-to-begin', 'to-keep-going', 'to-decide', 'about-neoflix', 'how-this-is-made'];
 
 const named = [...HOMES.map(([, page]) => page), ...QUESTIONS.map((x) => x.slug), ...YOURS];
 /** Every page, in the order one reads them. (A page nobody has given a home comes last, so that none is lost.) */

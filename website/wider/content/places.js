@@ -22,6 +22,7 @@
  */
 
 import { FAQ, FAQ_PLACE } from './faq.js';
+import { MADE, MADE_PLACE } from './made.js';
 
 /** A text's paragraphs; and one of them in pieces: strings, and `{ words, to }` for what leads somewhere. */
 export const paragraphs = (text) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
@@ -63,7 +64,7 @@ export const GROUPS = [
     intro: 'For heads of department, for a first recording, and for later.',
     places: ['to-decide', 'like-ours', 'how-to-begin', 'to-keep-going', 'other-uses', 'two-units', 'elsewhere'],
   },
-  { name: 'About Neoflix', intro: 'Who pays for it, and what you may use.', places: [FAQ] },
+  { name: 'About Neoflix', intro: 'Who pays for it, and what you may use.', places: [FAQ, MADE] },
 ];
 
 export const PLACES = {
@@ -287,6 +288,7 @@ If you try it in your own field, we’d be interested to hear how it went.`,
     from: ['Paper 1', 'Toolbox 1.3'],
   },
   [FAQ]: FAQ_PLACE,
+  [MADE]: MADE_PLACE,
 };
 
 /** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */

@@ -79,6 +79,7 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
 // A part one is sent to by name (find.js, PART_ABOUT) exists.
 for (const [, page, part] of readFileSync(new URL('../wider/find.js', import.meta.url), 'utf8').matchAll(/'([\w-]+)\|([^']+)':/g)) if (!MORE[page]?.some((x) => x.name === part)) wrong.push(`find.js: “${part}” isn't on ${page}`);
 if (!find('GDPR')[0].says.some(([w, found]) => found && w === 'GDPR')) wrong.push('looking up “GDPR”: the first hit doesn’t have the word itself');
+// (How the site is made is of no use to a ward: only the FAQ mentions it.)
 // No page is an island: each is mentioned in the words of at least two others, and leads on to at least two (what it says itself, not the buttons under it).
 const speaksOf = Object.fromEntries(Object.keys(PLACES).map((slug) => [slug, new Set([...JSON.stringify([PLACES[slug], MORE[slug] || []]).matchAll(/\]\(\/questions\/([\w-]+)/g)].map(([, to]) => to).filter((to) => to !== slug))]));
 for (const [slug, out] of Object.entries(speaksOf)) {
@@ -87,7 +88,7 @@ for (const [slug, out] of Object.entries(speaksOf)) {
   for (const [, to, part] of JSON.stringify([PLACES[slug], MORE[slug] || []]).matchAll(/\]\(\/questions\/([\w-]+)#([^)]+)\)/g)) if (!MORE[to]?.some((x) => x.name === part)) wrong.push(`${slug}: “${part}” isn't on ${to}`);
   const by = Object.values(speaksOf).filter((o) => o.has(slug)).length;
   if (out.size < 2) wrong.push(`${slug} leads on to ${out.size} other pages in its text`);
-  if (by < 2) wrong.push(`${slug} is mentioned on ${by} other pages`);
+  if (by < (slug === 'how-this-is-made' ? 1 : 2)) wrong.push(`${slug} is mentioned on ${by} other pages`);
 }
 if (wrong.length) { console.error(`[wider-more]\n  ${wrong.join('\n  ')}`); process.exit(1); }
 console.log(`[wider-more] ${count} things under the answers: all good`);

@@ -14,6 +14,7 @@
  * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
  */
 import { FAQ, FAQ_PARTS } from './faq.js';
+import { MADE, MADE_PARTS } from './made.js';
 
 export const MORE = {
   'what-is-recorded': [
@@ -1302,4 +1303,5 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
   ],
   [FAQ]: FAQ_PARTS,
+  [MADE]: MADE_PARTS,
 };

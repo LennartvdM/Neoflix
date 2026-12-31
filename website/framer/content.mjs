@@ -80,7 +80,7 @@ export function content({ mail = true } = {}) {
       summary: bare(paragraphs(text)[0]),
       answer: prose(text),
       unknown: open ? `<p>${line(open)}</p>` : '',
-      sources: `<ul>${from.map((name) => `<li><p>${sourceOf(name)}</p></li>`).join('')}</ul>`,
+      sources: !from.length ? '' : `<ul>${from.map((name) => `<li><p>${sourceOf(name)}</p></li>`).join('')}</ul>`,
       // The four units side by side: a field each, so that in Framer they are four cards of its own.
       units: home.q != null ? UNITS.map((unit, u) => { const { h, b } = answerOf(home.q, u); return { name: unit.name, body: `<p><strong>${esc(h)}</strong> ${esc(b)}</p>` }; }) : null,
       chapter: CONTENTS.find(({ pages: its }) => its.includes(slug))?.pages.length > 1 ? (home.q != null ? 'Eight questions' : 'Your unit') : 'The story',

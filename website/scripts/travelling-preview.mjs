@@ -53,6 +53,7 @@ for (const name of readdirSync(resolve(site, 'public/travelling/clips'))) take(`
 // (The clips themselves where they are light enough for a preview; Page.jsx shows the picture for the others.)
 for (const clip of Object.values(MORE).flat().flatMap((part) => (part.kind === 'clip' ? part.clips || [part] : []))) { const path = clip.src.replace(/^\//, ''); if (existsSync(resolve(site, 'public', path)) && statSync(resolve(site, 'public', path)).size < 20e6) take(path); }
 for (const name of readdirSync(resolve(site, 'public/travelling/places'))) take(`travelling/places/${name}`); // the story's places as pictures, in the contents
+for (const name of readdirSync(resolve(site, 'public/wider/made'))) take(`wider/made/${name}`); // the third slide twice (figures/made.jsx)
 for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`); // people of flesh and blood (film/broll.js)
 for (const name of ['phone', 'wide']) take(`videos/opening/${name}.webm`); // the first seconds of the film (film/Opening.jsx)
 for (const name of ['inter-latin', 'space-grotesk-latin']) take(`fonts/${name}.woff2`);

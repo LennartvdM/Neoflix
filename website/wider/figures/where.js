@@ -16,6 +16,7 @@ const talk = (high) => ({ figure: 'talk', how: 'instead', whole: true, foot: fal
 const beside = (figure) => ({ figure, how: 'beside', high: 200 });
 
 export const WHERE = {
+  'how-this-is-made': { 'One slide, made twice': { figure: 'made-twice', how: 'after', high: 380 } },
   'about-neoflix': {
     'Is there a fee?': { ...beside('free'), holds: ['No, absolutely none.'] },
     'Who pays for it?': { ...beside('pays'), holds: ['supported the making of this website', 'Five of the six papers mention a grant', 'had no specific grant'] },

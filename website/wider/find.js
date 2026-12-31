@@ -25,6 +25,7 @@ const ABOUT = {
   'the-staffs-say': 'consent staff permission refuse withdraw filmed colleagues', 'the-familys-say': 'consent parents family patients permission privacy refuse sign', 'kept-for': 'store storage delete keep access server usb hacked hackers security secure leak leaked stolen watches video owns', 'the-family-sees-it': 'parents watch copy',
   'what-changed': 'improvement protocol results tips', 'how-to-begin': 'start begin steps first barriers obstacles', 'to-decide': 'management manager boss head', 'to-keep-going': 'continue sustain', 'other-uses': 'teaching research education study training',
   'about-neoflix': 'faq frequently asked questions neoflix',
+  'how-this-is-made': 'framer website design designer developer code cartoon',
 };
 /** The same for one part of a page or a sheet: `page|part`, or the sheet's name. */
 const PART_ABOUT = {

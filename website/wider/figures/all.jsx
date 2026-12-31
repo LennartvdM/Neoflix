@@ -17,6 +17,7 @@ import { Moment } from './moments';
 import { Crumbs, Free, Pays, Share, Stays, Larger, Through } from './faq';
 import { Edits, Twice } from './twice';
 import { Sum } from './sum';
+import { MadeTwice } from './made';
 import { Rounds } from './rounds';
 import { Along } from './along';
 import { SCENES } from './aside';
@@ -118,6 +119,7 @@ export default {
   moment: Moment,
   twice: Twice, edits: Edits,
   sum: Sum,
+  'made-twice': MadeTwice,
   rounds: Rounds,
   recorded: Recorded,
   settings: Settings,

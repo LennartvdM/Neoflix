@@ -39,7 +39,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 **Only you can say**
 
-- **The sample with Framer's own tools** (488) is at https://make-teams-742068.framer.app. Only this twin on a "How this is made" page, or more of the site?
+- **The sample with Framer's own tools** (488) is on neoflix.care/questions/how-this-is-made (489). Its lawyer as nested parts with small code modules of our own (see 489), or leave it as it is?
 - **The old toolbox:** how long it stays beside the new pages; the PowerPoint that compares care to Formula 1, keep it or not; who reads the legal lines of the sample protocol (`wider/OLD-TOOLBOX.md`).
 - **Framer:** the entry for the Awards closes on 31 January 2027.
 - **Is it smooth on your phone,** and on a computer with a graphics card? Here it can only be counted, not timed.
@@ -960,6 +960,12 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - **Glasses.** Nobody here has eyes, so a brow is all there is to read; heavy, dark and coming down in the middle is a scowl. So they hang a little at the outer ends. First large, round and thick: "you picked a wrong set, these look like lab glasses"; it is the big pane that does that. Now thin, blue ("the blue rims help"), small and a little square, with hardly any pane; chosen out of six on his head. (`film-strip.mjs --swap` tries one thing otherwise in one file.)
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
+
+### 489. How this site is made (2026-12-31)
+
+The owner: "Make that page." The last page of the site, `/questions/how-this-is-made`: the third slide twice, side by side, as it is here and as it was made with Framer's own tools (488); what became what, what got lost, and what is Framer's own on the real site. Words in `wider/content/made.js`, the figure in `wider/figures/made.jsx`: two pictures first, and "Play both" puts the real slides in their place, each a window of 1440 x 900 made smaller. Scrolling over ours scrolls the page (`letGo`), or the story in it would hold one up. A phone keeps the pictures and the links.
+**Seen:** all pages in two windows, a phone and paper; layout in nine widths; live, both slides playing and one made larger. Side by side they are hardly to be told apart until something moves.
+**The owner about the copy:** "that's nuts. But the lawyers doesn't work yet though … I was wondering if there aren't smarter, more impressive ways to do things, nesting stuff, or maybe creating framer code modules in which you add the tools". Looked at again at six sizes: he starts at every one, but in a low or narrower window his disclaimer ran through the "Read more" card; the card steps aside now, and the wide arrangement begins at 1400. What remains is the way it is built: 39 states because a state is the only memory Framer has, so he forgets where he was and every paragraph is a picture of its own.
 
 ### 488. Unpacked into Framer's own tools: a sample (2026-12-31)
 

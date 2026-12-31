@@ -13,7 +13,7 @@ This is the sample: the third slide and the page "Does it work?", in a project o
 | The scrollytell | One component with seven states and a sticky place; seven invisible sections set the state (Scroll Variant). The two people are layers that go from one spot to the next |
 | The chart of the studies | Frames: every dot, line and number |
 | The two drawings | Vectors in a component each; point at one and whoever is in it moves |
-| Four widths | Breakpoints: 1440, 1200, 810, 390. Under 1200 the seven stops stand under one another |
+| Four widths | Breakpoints of the page: 1440, 1200, 810, 390; of the slide: 1400, 810, 390 (between 1200 and 1400 the lawyer stood over his own disclaimer). Under 1200 the seven stops stand under one another |
 
 **What got flatter.** The people don't look at the pointer, the film doesn't go on into the next slide, its colours don't go pale by themselves (a veil lies over it). Unhover and the lawyer begins again; on the site he goes on where he was. In the scrollytell dots fade, they don't rearrange themselves, and pointing at a word doesn't light up what it is about.
 **Seen moving, on the published page:** the film plays once and rests, pause and play, the lawyer up to his sixth paragraph and away again, the seven stops down and back up, both drawings when pointed at, a phone's tap; 384, 810, 900, 1200, 1440 and 1920 wide, no errors. Not seen: Safari, a real phone, his last five paragraphs.
