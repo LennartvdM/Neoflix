@@ -76,7 +76,9 @@ export const TAKES = [
 ];
 /** What they see in their head is the first, before anyone filmed it. It hangs in a cloud: circles x, y, r, in half screens high. */
 const HANDS = TAKES.length;
-export const THOUGHT = TAKES.push({ ...TAKES[0], thought: true }) - 1;
+// (In a cloud there is less room than on a screen: where she stands there its edge cut a green heart out of her cap.)
+const ASIDE = [0.72, -0.34, -1.35];
+export const THOUGHT = TAKES.push({ ...TAKES[0], thought: true, at: ASIDE }) - 1;
 export const CLOUD = [[0, 0, 0.72], [-0.6, 0, 0.66], [0.6, 0, 0.66], ...Array.from({ length: 11 }, (_, i) => {
   const a = (i / 11) * Math.PI * 2 + 0.2;
   return [Math.cos(a) * 1.16, Math.sin(a) * 0.62, 0.3 + 0.07 * Math.sin(i * 2.4)];
@@ -538,7 +540,8 @@ function recorder(outer) {
       }));
       dressed.set(cloth, who.cuff, PEOPLE[who.cuff]);
       dressed.whoever(mate, who.mate);
-      mate.position.set(who.side * 0.5, 0, -0.95);
+      const [mx, , mz] = who.at ?? [0.5, 0, -0.95];
+      mate.position.set(who.side * mx, 0, mz);
       mate.rotation.y = -0.35 * who.side;
     }
     hands.draw({ n: n % HANDS, on, holds: seg(t, TAKE.works + 1.7, TAKE.works + 2.6), clock, comes, dress, path: who.path, flesh: !paints[0].is() ? flesh.set(who.cuff).lerp(white, 0.72) : flesh.set(skinOf(who.cuff)) });
@@ -553,13 +556,13 @@ function recorder(outer) {
     const nods = span(s, 4.9, 5.2, 5.25, 5.6) + span(s, 5.55, 5.85, 5.9, 6.3);
     const jumps_ = span(t, SNAP + 0.03, SNAP + 0.13, SNAP + 0.14, SNAP + 0.36); // the glove!
     const up = Math.max(span(t, 1.5, 1.9, 2.9, 3.4), span(t, SNAP, SNAP + 0.25, SNAP + 0.9, SNAP + 1.4), span(s, 4.4, 4.8, 5.9, 6.4));
-    mate.position.y = 0.09 * jumps_;
+    mate.position.y = 0.09 * jumps_ + (who.at?.[1] ?? 0);
     mate.look(0.05, mix(0.75, -0.1, up) + 0.45 * nods).lean(0.12 + 0.1 * (1 - up)).bob(clock, 4);
     mate.hands([-0.3, 0.78, 0.36], [0.3, 0.78, 0.36]);
 
     const alone = n ? 0 : ease.sine(now.alone);
     mate.visible = alone < 0.99;
-    mate.position.x = who.side * (0.5 + 1.7 * alone);
+    mate.position.x = who.side * ((who.at?.[0] ?? 0.5) + 1.7 * alone);
     crew.forEach((p, i) => {
       const { x, z, to: [tx, tz], lean, eyes, busy = 0, tries = 0, greets } = CREW[i];
       p.visible = mate.visible;

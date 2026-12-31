@@ -90,7 +90,7 @@ export function counsel() {
   he.parts.head.add(he.specs);
   // (The line round him is of the slate he is of. A plain grey one looked brown, between all this blue: "outlines should fit his fill colour", the owner.)
   const slate = clay(GREY.line).clone();
-  slate.userData.calm = 0.4; // (or it is as blue as the rest of them)
+  slate.userData.calm = 0.6; // (or it is as blue as the rest of them)
   he.traverse((o) => { if (o.userData.line) o.userData.line = slate; });
   return he;
 }
