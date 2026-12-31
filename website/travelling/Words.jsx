@@ -61,11 +61,14 @@ const leftOf = (asked) => {
 };
 
 const sizeOf = (said) => (said.story ? 44 : said.h.length <= 12 ? 84 : said.h.length <= 20 ? 60 : 48);  // (the story in one size: two voices, one under the other, sound the same everywhere)
+const UNDER_BAR = 80; // what stands round its own middle never gets higher than this: in a low window it would lie under the bar
 const place = ({ x, y, w, hold }, card = null) => {
   const up = hold === 'middle' ? '-50%' : hold === 'bottom' ? '-100%' : '0%';
   // Under them stands the card into their text (`doorTo` in world.js): what would reach it goes up by that much. (`min`: its own height is only known there.)
-  if (card && x < card.x + card.w && x + w > card.x) return { left: x, top: y, width: w, translate: `0 min(${up}, calc(${Math.round(VIEW.top + card.y - 8 - y)}px - 100%))` };
-  return { left: x, top: y, width: w, translate: up === '0%' ? undefined : `0 ${up}` };
+  const over = card && x < card.x + card.w && x + w > card.x;
+  const goes = over ? `min(${up}, calc(${Math.round(VIEW.top + card.y - 8 - y)}px - 100%))` : up;
+  if (hold === 'middle') return { left: x, top: y, width: w, translate: `0 max(${Math.round(UNDER_BAR - y)}px, ${goes})` };
+  return { left: x, top: y, width: w, translate: goes === '0%' ? undefined : `0 ${goes}` };
 };
 /** A headline never breaks inside a word: "opt-out" stays whole. And a few words of the story stay together. */
 const TIGHT = [/leave space/, /your time,/, /\(not affiliated\)/];

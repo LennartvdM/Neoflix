@@ -986,6 +986,11 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 476. The table in a low window (2026-12-31)
+
+All sixteen slides measured in thirteen low and narrow windows, down to 700 × 520 (the words against the bar above them and the card into their page below). **Fifteen had room everywhere. The table didn't:** with its two moments from the session film it is the tallest, and in a window of 820 × 700 "Round the table" stood against the bar, in lower ones under it. The words gave way upwards for the card, and nothing held them below the bar; now there is a highest place for them too (`UNDER_BAR`, `Words.jsx`), for every slide.
+**Two things that weren't wrong:** in pictures of all sixteen the screens were empty after thirteen seconds: that is this machine drawing three films at once, they fill. And my first measure took a label in the picture for the words: the picture showed it was fine at 1366 × 625.
+
 ### 475. Seventy things somebody might type (2026-12-31)
 
 "AI" had shown that the lookup finds what the pages lack (472), so I asked it seventy things a doctor, a nurse or a manager might. Twenty-four gave nothing. **Fourteen of those we do answer, in other words:** "can I say no" (nothing but small words), "IRB", "DPO", "encryption", "tripod", "iPad", "performance review", "psychologist" … it knows them now. **"Bad news" was a mistake of its own:** the lookup took the s off and looked for "new". And of two pieces as good it shows the text now, and no longer the small print.
