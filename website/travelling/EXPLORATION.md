@@ -28,54 +28,32 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 ## For the owner
 
-- **To check before it goes live (the owner's own list, `SIXTEEN-SLIDES.md`):** slide 14, are all four units happy with "They've figured out the awkward parts" (Vienna's and Philadelphia's pages leave some of the eight questions
-  open)? Slide 3, show Leiden the lawyer's last line, about the name Neoflix. Slide 10, was the filmed session partly acted?
-- **The film's panel (410):** the arrow with "As published", "a design study" and the 32 dots is gone on a computer. Do you miss any of it?
-- **From the film into the text has a session of its own** (2026-12-29: "clunky and inhumane"; the page has to assemble, swiftly and with care, in deference to the film that made way): branch
-  `claude/neoflix-into-the-text`, notes in `travelling/INTO-THE-TEXT.md`. Until it is merged nobody else changes how a page opens and shuts.
-- **The real footage has a session of its own** (2026-12-29: "pretty terribly handled ... effect debris ... many shots aren't the best ones"): branch `claude/neoflix-footage`, log in `film/REAL-FOOTAGE.md`. It keeps
-  the list of shots it needs from you. Until it is merged nobody else changes `broll.js`, the broll scripts, or the lines in scenes that place real footage.
-- **The three real clips on "What do you record?"** have sound of their own (the room), and the old player had a button for it. They're silent now, as all footage in the film is. Is that all right, or is there
-  something in it people should hear?
-- **Hovering over the film above a page (303):** it leans in now. In, or rather out? And are these the right scenes for a column beside the text?
-- **The units' short answers (293):** two outside readers found some of the 32 headings slick beside the plain pages ("First a word, then a firm yes.",
-  "Seven years. The state says so.", "Yes. They can even have a copy.", "It gets us talking.", "We took three things home.", "No, not here."). On the pages
-  they are no longer headlines. In the film they stand as they were: say so if you want those plainer too.
-- **The old toolbox (288):** `website/wider/OLD-TOOLBOX.md` lists what is still only there and needs you: the PowerPoint that compares care to Formula 1 (offer it
-  or not?), "Join the Neoflix network" (what does joining mean, who answers?), the sample protocol's legal lines (Dutch rules; somebody from legal), the guideline
-  as one large figure (to be drawn again; since 2026-12-27 its content stands in plain words as the sheet "The whole of it on one page", under "How do we
-  start?": is that enough, or do you still want the figure itself?).
-- **Is it smooth on your phone?** And if not: where? (199) Everything here is counted, not timed: there is no graphics card in this container.
-- **Outline: picked and built in** (rounds 144 to 157): colour 2, 3.4 px, brightness 2. (Head size: picked, +70%, built in round 147.)
-- **Bringing the branches together** (the Studio's, this one and the wider site's): when, and which way round. There is a proposal: `website/wider/TOGETHER.md` on `claude/neoflix-wider-site`. Rounds from 105 on are not in the Studio's copy.
-- **Real footage:** the owner's shots from the session film are in (2026-12-29). What is still wanted, two things: `film/REAL-FOOTAGE.md`.
-- **"A yes can still be taken back later"** (Leiden, "Your team"): from the toolbox (3.1, consent may be withdrawn at any time), not from Leiden's own page. Do they stand behind it?
-- **"Wait, do I have to become a film director?"** (Leiden, "What do you record?") is our own note, on your remark about AI on a computer of one's own. It says so.
-- Real people are recognisable in the footage (50, in colour since 60): is that agreed
-  with them for this too?
-- The new sentences of the story (round 47, and `notes` and `teach` in 61) are
-  Claude's, on your outline. So are the answers (the eight lines that led in are gone, 229), now in each unit's own "we" (117, 118): do the units agree to being paraphrased like that?
-- "What if a mistake is on it?" and "Who runs it, and by what rules?" are not
-  among the eight questions; the researcher's film spends much of its time on
-  both.
+*One list, true on 2026-12-31 (round 480). The wider site's and the FAQ's questions are in it too; what is settled is gone.*
 
-- **The drawn map is out of sight** since round 29: with the film, stepping
-  back shows the building. The network of the prototype (threads per unit,
-  links where two questions share a source) now only shows without WebGL.
-  To bring it back, or let it go.
+**Before it can go live**
 
-- "Who sees it first?", Leiden: the answer says people watch it with
-  "the coordinator". The sources say the chair (paper 4). Not rewritten;
-  one word to decide.
+1. **Into `main`?** The new story in place of the homepage of neoflix.care, yes or no. The branches collide in 18 files, so it is a day of its own: `wider/TOGETHER.md`. The Studio's copy of the story is from before round 105.
+2. **Leiden has to have seen it.** The pages say "we" and that the wording isn't the researchers'. Who is "we", and has the team read them?
+3. **The fifteen questions for Veerle** are ready to send: `wider/QUESTIONS.md`. Four of them are your own points to check: all four units happy with "They've figured out the awkward parts"; the filmed session, real or partly acted; the lawyer's last line about the name; and whether the units stand behind being paraphrased as "we".
+4. **The people in the real footage** are recognisable. Have they agreed to be seen on this site?
+5. **Papers with a publisher's licence:** `/publications` offers the PDFs of all six, two of them are the publisher's. Is that allowed?
 
-- "The questions your unit will meet", over the questions at the end, is
-  Claude's line too (round 13).
-- The closing sentence and its three parts are Claude's words after the
-  toolbox's Quick-start (a familiar routine procedure, a smartphone,
-  watching with those involved, privacy and support first). To rewrite
-  or stand behind, like the rest of the story.
-- `main` has moved on by some hundred commits (the Studio, /privacy,
-  /publications). This branch has not been merged with it.
+**Five answers the FAQ waits for** (with a proposal for each: `wider/FAQ.md`): speakers and who pays their travel; whether the Neoflix network exists; who reads info@neoflix.care; ask before reuse, or an open licence; who keeps the site up now the PhD is finished.
+
+**Only you can say**
+
+- **The old toolbox:** how long it stays beside the new pages; the PowerPoint that compares care to Formula 1, keep it or not; who reads the legal lines of the sample protocol (`wider/OLD-TOOLBOX.md`).
+- **The lawyer:** good enough for the story? His own session, `film/LAWYER.md`.
+- **Framer:** the newer version waits for your yes, and the entry for the Awards closes on 31 January 2027.
+- **Is it smooth on your phone,** and on a computer with a graphics card? Here it can only be counted, not timed.
+
+**Small, no hurry**
+
+- The three real clips on "What do you record?" are silent, though they have the sound of the room. Is there something in it people should hear?
+- Some of the units' 32 headlines in the film are slicker than the pages ("Seven years. The state says so."). Two outside readers noticed (293).
+- "Wait, do I have to become a film director?" (Leiden, "What do you record?") is our own note, and says so.
+- The drawn map is only there without WebGL now (29). Let it go altogether?
+- The shots that are still wanted: `film/REAL-FOOTAGE.md`.
 
 ## Rounds
 
@@ -985,6 +963,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - **Glasses.** Nobody here has eyes, so a brow is all there is to read; heavy, dark and coming down in the middle is a scowl. So they hang a little at the outer ends. First large, round and thick: "you picked a wrong set, these look like lab glasses"; it is the big pane that does that. Now thin, blue ("the blue rims help"), small and a little square, with hardly any pane; chosen out of six on his head. (`film-strip.mjs --swap` tries one thing otherwise in one file.)
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
+
+### 480. One list of what waits for the owner (2026-12-31)
+
+It stood in three files, thirty points, half of them settled: sessions long merged, a "coordinator" who has been the chair since papers 2 to 4 were read, an outline picked on the 26th. Each held against what is there now. What is left is at the top of this file, in the order in which it is in the way of going live.
 
 ### 479. The story on a low phone (2026-12-31)
 
