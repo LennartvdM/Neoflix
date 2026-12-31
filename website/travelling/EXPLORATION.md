@@ -960,6 +960,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 488. Unpacked into Framer's own tools: a sample (2026-12-31)
+
+The owner: "it might impress the judges if I can demonstrate that it could technically be build with Framer's own tools", and "Build the sample". The third slide and "Does it work?" are rebuilt without code in a project of their own: the film as a video, the lawyer as eleven states that follow each other, the scrollytell as seven, the chart as frames. `framer/native/README.md` says what became what and what got flatter. Whether the rest follows is the owner's to say, after seeing it move.
+
 ### 487. To neoflix.care, by way of Framer (2026-12-31)
 
 The owner: "Good let's push all this to the framer site, neoflix.care not story.neoflix.care." The newest version is in Framer and published; what was found on the way, and what the domain still needs: `framer/LOG.md`, 14.

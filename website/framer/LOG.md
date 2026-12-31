@@ -177,3 +177,8 @@ NETLIFY ones are. The zone itself has to stay, and in it the two MX records of I
 A `@` 31.43.160.6, A `@` 31.43.161.6, CNAME `www` sites.framer.app; the MX, SPF, docs and story records stayed. The new records were seen by the world within minutes. Then the owner confirmed the removal of story.neoflix.care, `api.domains.add('neoflix.care')` was ready at once, certificate and all, www leads on to it.
 Published once more (`cb03e3356`), because canonical, sitemap and sharing named the story address. Seen there: 22 pages at 1440 and 390, nothing wrong; 57 links, none dead; three old addresses arrive at the old site; no cookies.
 story.neoflix.care no longer answers (one domain per site); links to it that were given out are dead. The old site names www.neoflix.care as its own address to search engines.
+
+## 15 · The same with Framer's own tools: a sample (2026-12-31)
+
+The owner: "Build the sample." The third slide and "Does it work?" stand in a project of their own (5A7kBxJVHcNKujM1T6Ms), without a line of code in it, next to the real ones hardly to be told apart as still pictures. What became what, what got flatter and what wasn't tried: `native/README.md`. Not published, and the live project wasn't touched.
+**Learnt about `exec`:** absolute places are in px, with `centerAnchorX/Y` in percent; a new rich text begins with an empty paragraph (`v:<id>:n0`, take it out); an SVG without `intrinsicWidth/Height` is stretched from a square; an alias is good for one program only; `tree.serialize` has to be awaited.
