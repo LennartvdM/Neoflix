@@ -71,15 +71,17 @@ const place = ({ x, y, w, hold }, card = null) => {
   return { left: x, top: y, width: w, translate: goes === '0%' ? undefined : `0 ${goes}` };
 };
 /** A headline never breaks inside a word: "opt-out" stays whole. And a few words of the story stay together. */
-const TIGHT = [/leave space/, /your time,/, /\(not affiliated\)/, /to your(?= forehead)/];
+const TIGHT = [/leave space/, /your time,/, /to your(?= forehead)/];
 const whole = (text) => TIGHT.reduce((t, r) => t.replace(r, (bit) => bit.replace(/ /g, '\u00a0')), text).split(/(\S+-\S+)/).map((bit, n) => (n % 2 ? <span key={bit} className="trv-whole">{bit}</span> : bit));
 
 /** The same, with what one can point at in it as a button. */
 const hooked = (text, hook) => {
   const [before, after] = text.split(HOOK);
   if (after === undefined || !hook) return whole(text);
-  // It is a mark on the name before it, as small as a ™ (the owner, 2026-12-31: "takes a huge part of the text and breaks up the message"), and all of that stays on one line.
-  return <><span className="trv-hooked">{before}<button type="button" className="trv-hook" {...hook}>{HOOK.replace(/ /g, '\u00a0')}</button></span>{whole(after)}</>;
+  // It is a sticker on the name before it, that legal put on afterwards (the owner, 2026-12-31, from a sheet of six: "5 works best"). The sentence reads as if it weren't there; read aloud it has its brackets.
+  const [, first, name] = before.match(/^(.*?)(\S+)\s*$/);
+  const [, says] = HOOK.match(/^\((.*)\)$/);
+  return <><span className="trv-hooked">{first}<span className="trv-hooked__on">{name}{' '}<button type="button" className="trv-hook" {...hook}><i>(</i>{says}<i>)</i></button></span></span>{' '}{whole(after.trim())}</>;
 };
 /** Takes a paragraph apart into the lines it has just now, each a line of its own from then on: { from, to, typed, rest }, in letters. */
 function breaks(p, text) {

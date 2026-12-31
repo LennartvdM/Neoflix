@@ -960,6 +960,12 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 483. "Not affiliated" is a sticker (2026-12-31)
+
+The owner about the mark of 482: "we still haven't figured 'not affiliated' out". Making it smaller left a note in the middle of a sentence. So six ways on the real slide, on one sheet: the mark, an asterisk with a footnote, squeezed in above, under the sentence, a sticker, only a trademark sign. I would have taken the asterisk. The owner: "5 works best", the sticker.
+
+"So GoPro / to your forehead. / And off you go!" now reads as if there were nothing. Then, about a second and a half after the words, somebody from legal sticks it on the corner of the name, a little askew: white, and yellow when it is pointed at, with dark letters (white ones on that yellow can't be read well). It lies beside the name's last letter and not on it: on my first try it covered "ro", and without the name there is no plug to notice. It has no brackets to the eye, and has them when it is read aloud, for there it does stand in the sentence. Who has asked for no movement finds it there at once.
+
 ### 482. The lawyer is in, and "(not affiliated)" is a mark (2026-12-31)
 
 The owner, in his session: "yeah that's good enough". Merged (4410d40): 0 of 809 letters move while they're typed. And then: "the only thing that bothers me is that [not affiliated] takes a huge part of the text and breaks up the message … a balance between someone noticing that a brand is being promoted clumsily, investigating and then noticing it was a trap to a gag".
