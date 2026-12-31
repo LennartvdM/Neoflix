@@ -194,8 +194,6 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   // room is now, and where a point of the scene is, in the stage's pixels.
   flightRef.current.away = (name) => stageRef.current?.away(name) ?? null;
   flightRef.current.says = (name) => (still ? -1 : (stageRef.current?.says(name) ?? -1));
-  // (The first slide: also while it is still a video.)
-  flightRef.current.since = (name) => (still ? null : bakedRef.current?.on() ? (name === FIRST ? bakedRef.current.time() : null) : open && shown ? (stageRef.current?.since(name) ?? null) : null);
   flightRef.current.prints = (name) => (still ? null : stageRef.current?.prints(name) ?? null);
   flightRef.current.names = (name) => stageRef.current?.names(name) ?? null;
   flightRef.current.opens = (name) => stageRef.current?.opens(name) ?? null;

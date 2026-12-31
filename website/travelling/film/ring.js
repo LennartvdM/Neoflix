@@ -12,7 +12,7 @@ export const FIRST = { x: -0.4, y: 2.05, z: 9.6, tx: 0.1, ty: 1.72, tz: 0 };
 const FOV = 26;
 
 /** A point of the room in the window, in the frame the picture has there ({ x, y, tall }). */
-export function where([px, py, pz], cam, frame) {
+function where([px, py, pz], cam, frame) {
   const unit = (v) => v.map((c) => c / Math.hypot(...v));
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const dot = (a, b) => a.reduce((sum, c, i) => sum + c * b[i], 0);

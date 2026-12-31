@@ -960,6 +960,15 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 485. They mime; only the lawyer talks (2026-12-31)
+
+**The owner:** "The characters (except for the laywer) shouldn't speak. It doesn't work. They're miming and gesticulation and then suddenly the start talking makes it look dysfunctional. It was a bad idea."
+
+**Out:** the sentence that didn't fit on slide 1 ("So if I put a small bend in the catheter here, it"), the shove and the ducking round it, and its end above the table on slide 10; `film/unfinished.js` with it. (Built from the sixteen slides, 464; the owner's own document says so at its top now, its text is untouched.) The first slide is what it was before that: the thought is there after a second, and the two lines come 2.4 seconds sooner. On a phone the first line stands in the page again before there is any code.
+**Stayed:** what isn't language. A thought is a picture; a balloon has one sign in it (?, a tick, a cross, three dots), and the lines beside a face are quotes of real people from the real film.
+**The rule:** nobody in the film says words. What they mean is in what they do, or in a picture over their head. The lawyer may talk because he isn't part of the play.
+**And a false alarm:** the sweep said that slide 3 was "never said" in narrow windows. It skips a line whose turn it isn't yet, but looked only at the letters' own parent, and since the sticker (483) some stand a layer deeper.
+
 ### 484. A mouse that only lies there (2026-12-31)
 
 With the large area of 483 a mouse that rests at the left calls the lawyer by itself. Walked in with the keys and the mouse at 150, 215: he was called a second before the sentence was there, and three before the sticker. So he comes for who points: a mouse that lay there already when the sticker came has to move first (6 px), one that comes from outside calls him at once. *Learnt:* the browser says "enter" when something appears under a mouse that doesn't move, and says nothing more once it is on it. So what counts is the first movement, wherever it began.

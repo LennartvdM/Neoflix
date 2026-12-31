@@ -770,9 +770,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-words__ask + .trv-words__h { margin-top: 13px !important; }
 .trv-words__turn { color: var(--accent); }
 .trv-words__h + .trv-words__turn { margin-top: 0.42em !important; }
-/* The sentence that doesn't fit (film/unfinished.js): a thing one can push. It stands in the page before any of this does: the same in first.js. */
-.trv-unfinished { position: absolute; left: 0; top: 0; z-index: 3; margin: 0; padding: 0.42em 0.62em 0.5em; border-radius: 0.62em; background: rgba(255, 255, 255, 0.94); box-shadow: 0 0.22em 0.9em rgba(60, 80, 160, 0.16); font-family: var(--display); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; white-space: nowrap; text-align: center; color: var(--brand); pointer-events: none; will-change: transform; }
-.trv-unfinished span { display: block; }
 .trv-words__film + .trv-words__film { margin-top: 14px !important; }
 .trv-words__film.waits { visibility: hidden; animation: none; }
 /* "(not affiliated)", and what the lawyer reads out (Words.jsx, film/disclaimer.js). */

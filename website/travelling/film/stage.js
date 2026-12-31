@@ -520,8 +520,6 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     says: (name) => (now?.name === name ? told.now : -1),
     /** Where the things are that an answer names, if they do not stay where they are (`tells.at`: x, y, z, and if need be half the width a name has, and its free side), or null. */
     names: (name) => (now?.name === name ? (told.at ?? null) : null),
-    /** For how many seconds the slide has been open, where the page goes along with that (`tells.since`; unfinished.js), or null. */
-    since: (name) => (now?.name === name && now.start != null ? (told.since ?? null) : null),
     /** How far somebody is with what they read out (`tells.print`; disclaimer.js), or null. */
     prints: (name) => (now?.name === name ? (told.print ?? null) : null),
     /** And where what opens is at this moment (`tells.opens`): the middle of its foot, how wide and high, and how far it is open. */
@@ -583,7 +581,6 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       told.now = -1;
       told.at = null;
       told.opens = null;
-      told.since = null;
       told.print = null;
       // (What a scene gets, it gets as well while it is being left: whatever is missing there stops the film.)
       const trails = (secs) => building.where(t - secs) - building.where(t);

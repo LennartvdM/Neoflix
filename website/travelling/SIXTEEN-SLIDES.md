@@ -1,4 +1,4 @@
-<!-- The owner's own document, word for word (sent 2026-12-30). Don't edit it: `scripts/travelling-check.mjs` holds the story's lines against the table. How it was built: EXPLORATION.md, 464 and on. -->
+<!-- The owner's own document, word for word (sent 2026-12-30). Don't edit it: `scripts/travelling-check.mjs` holds the story's lines against the table. How it was built: EXPLORATION.md, 464 and on. Taken back by the owner on 2026-12-31: the sentence of slide 1 and its end on slide 10 ("The characters (except for the laywer) shouldn't speak"; 485). -->
 
 # Neoflix: the sixteen slides
 

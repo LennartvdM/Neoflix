@@ -14,6 +14,11 @@ So: one film that never cuts. The visitor scrolls; the film travels on
 2026-12-22): `../captions.js` says where, and moves the frame aside for them.
 So leave wall or floor free on one side, or over people's heads.
 
+**Nobody in it speaks** (the owner, 2026-12-31: "The characters (except for the laywer) shouldn't speak. […] They're
+miming and gesticulation and then suddenly the start talking makes it look dysfunctional"). They mime: what they mean is in what
+they do, in a thought (a picture), or in a balloon with one sign in it; never a word. Only the lawyer talks (`LAWYER.md`): he isn't
+part of the play.
+
 ## The one story
 
 The hero is **what you know**: two hands round a child, and the

@@ -237,12 +237,11 @@ export default function together({ scene }) {
     arrive: WALK[1] - 1.1,
     journey: JOURNEY,
     still: JOURNEY + DONE + 1,
-    update({ tells, t, entered: e, out, left, clock, hero, cam, away }) {
+    update({ t, entered: e, out, left, clock, hero, cam, away }) {
       const again = t - e > 0.5;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
-      tells.since = again ? 99 : t; // (for the sentence above the table: film/unfinished.js)
-      photo.plays(again ? e - AGAIN : now + 3.4, 1 - clamp(out * 4), !!left);
+      photo.plays(again ? e - AGAIN : now + 3.4, 1 - clamp(out * 4), !!left); // (gone again before their clouds come up beside it)
       photo.scale.setScalar(STAGE.phone ? 0.86 : 1); // (whole, in a narrow window as well)
       photo.position.set((STAGE.phone ? 2.75 : 3.25) + (left ? 0 : away), 4.0, -3.2);
       const here = 1 - out;
