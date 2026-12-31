@@ -58,3 +58,60 @@ None of these has to be right, and nothing here has to stay because it was built
 ## Log
 
 (newest first)
+
+### 7. A stack of A4's (2026-12-31)
+
+The owner: "The paper shouldn't move along with his head. It can move but at different pace, independently. And he should occasionally flip to a new page on his stack of printed A4's."
+
+- The paper has a pose of its own (`own`, `drift`): nothing of the bobbing or of his coming nearer is in it, and it drifts slowly. The hands go with the paper.
+- Three sheets, not quite straight on each other. Three times (`FLIPS`) the front page goes up and down again behind the rest, for a moment right before his glasses, and he goes on talking. (First it was flipped over the top: "it shouldn't be a flip over, you browse it like a deck of card. Front page goes up, and keeps facing the same way while being shoved behind the rest". Then from our side: "he shuffles a back card to the front, front should shuffle to the back". The front is his: the page before his eyes goes up and comes down on our side.) The times are nobody's paragraphs.
+- "The floor is decorative" is back where the owner wrote it, seventh: it "should be later mentioned", "because of how contrived it is". (I had moved it to third, for an early short one.)
+
+### 6. The words stay where they are (2026-12-31)
+
+The owner: "his text can definitely not re-adjust, that's a great way to give anyone trying to read it a headache"; and of how the paragraphs pile up and sink: "the paragraphs are fine". A line could break at the cursor, in the middle of a word. Now where the lines end is measured once, before he begins (`breaks` in `Words.jsx`), and letters are only uncovered. `node scripts/travelling-lawyer-words.mjs` counts letters that ever stand somewhere else in their paragraph than they end: it has to be 0.
+
+### 5. Slower, and plainer (2026-12-31)
+
+The owner, to the story session: "The background characters shouldn't shake their heads (they already know what's up) and they should read at their own pace, each their own pace, slowly. They're the ones reading carefully rather than droning up absurd boiler plate. The lawyers head moves too fast so make him bob with every two words rather than one." And: "His paper still looks overwrought."
+
+- He bobs once in two words (`PAIRS`).
+- The two are there sooner, and read for twice as long: along the line and a line down, 2.1 s to a line for the one and 2.9 s for the other (`PAGES`), by nobody's clock but theirs. No shaking, no looks at each other. The one puts it down and looks at him; the other reads on until they have to grab him.
+- One white sheet, three thick lines, one bend. No heading, no curl, no ripple, no shadows on it. Theirs are the same.
+
+### 4. Glasses over a paper (2026-12-31)
+
+The owner, of 3: "just let him hold the paper in front of his face with his glasses poking out above". So: facing us, his paper before his face in both hands (`PAPER`), his glasses above it, bobbing with the words and going along the lines; after a full stop they come up, at you. No gestures, no turning.
+Then: "slightly higher up and the paper currently looks like a newspaper". So one upright sheet with a heading, higher; it doesn't get longer any more, for a document doesn't.
+What was found on the way and stays: nothing goes by paragraphs; the case is put away; the two come up in one go.
+
+### 3. He reads (2026-12-31)
+
+The owner, of 2: "better but still sloppy. He's not reading the paper and the character approach in increments per paragraph but the paragraphs themselves aren't any interactive increments and therefore a category error".
+
+- He held his script out to us and looked past it. Now he is turned to it, his head bowed to it, and his eyes go along its lines with the words and back to the beginning of the next (`along`). After a full stop he turns to you for a moment (`up`), and goes on reading. (Tried beside it: from the front, the script under his chin.)
+- **A paragraph is a matter of layout, and nothing in the room knows about it.** So nothing goes by `STARTS` any more: the two come in one go, in their own time; the script gets longer all the while; his looks up and his hands go by full stops and commas, for those are in what he says.
+
+### 2. The orator (2026-12-31)
+
+The owner, of 1: "It's a mess. Garbage really. The 'shakespeare play' isn't about acting a shakespear play, it's about pompous orating with a script in front of you. Also he loses his head movements synced to the text." And on the way: "his suitcase is in the way, he's reading a paper".
+
+So the poses are gone (`PLAYS`), and so are the pile and everything that flew. He stands like a statue, chin up, his script held up before him: one long sheet that turns out to be longer at one paragraph after the other. His head goes with every word: down on it, deeper on a long one, a little to the
+one side and the other between the weighty ones, his chin down over the sentence, and at its end up from his script, at you (`speaks`; it goes by the same seconds as the letters). One hand makes a point per paragraph and beats along (`POINTS`). What is behind him pales more.
+The case still comes down with a slam, and is put away before he begins; at the end the hand has to feel for it below the edge. On a phone he is cut off where the sentence begins (`ends`), for there was nothing left to hide that.
+What the owner asked for in 1 stands: at the right edge, the text in the middle and fast, the two who come and check a page each and drag him off.
+
+### 1. The recital (2026-12-31)
+
+Shown first: three directions as strips (behind his back; what he says, happens; the small print grows). Then the owner wrote, and that leads:
+- "The small print grows and he should be more expressive in his animations like a shakespeare play." "If he goes further into the right side then the screen has more space for the text. More space for text means the text can flow faster, with fewer interruptions, because part of the gag is the speed."
+- "The characters at the back might start to notice the attention isn't on them, they start to approach the lawyer from his back, they're taking a few leafs of paper to verify and then finally decide to drag him off before neofl..."
+- "Too much paper and too detailed, it's still just classic southpark fidelity." "It shouldn't be tablets. They can bend and such, like actual paper."
+
+What it is now. **He**: at the right edge, half out of the picture (`spotIn`); every paragraph has a great gesture (`PLAYS` in `lawyer.js`). **The text**: twice as fast, about 19 s instead of 40, a little faster all the time (`PACE.hurries`); it has the middle, and the pile stays there after he has gone for as long as one points at it.
+"The floor is decorative" is now third, for an early short one; the words are the same. **The paper** (`smallprint.js`): one sheet that becomes three in one bending strip, and five on the pile. That is all there is. **The two** (`moves`): one waves at us, nobody looks; they tiptoe up, take a page, read,
+look at each other, shake their heads, and one goes round to his other arm. When he goes his papers fly after him. Somebody points elsewhere: he sinks as he did, and the two walk home.
+Tried and dropped: silences in which he looks round and they freeze (it broke the speed).
+
+Outside his own files: `Words.jsx` (`SAYS` and the room in `Disclaimer`), `travelling.css` (the walk-on button is out of sight while a mouse points at the words), `offer.js` (the footage goes when his head comes round the edge), `told.js` (what a screen reader is told).
+`scripts/travelling-lawyer.mjs` stopped halfway on `--leave` with a mouse: what the page called off went on. Mended.

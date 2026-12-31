@@ -251,8 +251,8 @@ export default function offer({ scene }) {
         who.take(group, since(e, runs));
       }
       // (Before its beginning it waits with its first picture, past its end with its last.)
-      // While the lawyer talks it goes out of sight, and then goes on where it was.
-      real.plays(again ? e - lag - AGAIN : now + REAL.from, 1 - clamp(Math.max(out * 4, he.pales() * 1.8)), !!left);
+      // As soon as the lawyer looks round the edge it goes out of sight, and then goes on where it was.
+      real.plays(again ? e - lag - AGAIN : now + REAL.from, 1 - clamp(Math.max(out * 4, he.hushes())), !!left);
       real.position.x = REAL.x + there;
 
       he.shows(runs, there, gone, close);

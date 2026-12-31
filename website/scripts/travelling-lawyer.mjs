@@ -31,12 +31,15 @@ await page.addInitScript((step) => {
   for (const what of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) { const draws = WebGL2RenderingContext.prototype[what]; WebGL2RenderingContext.prototype[what] = function (...how) { if (!own.blind) draws.apply(this, how); }; }
   window.__own = own;
   performance.now = () => own.held ?? now();
-  let waiting = [];
-  window.requestAnimationFrame = (f) => (own.held === null ? raf(() => f(performance.now())) : (waiting.push(f), -1));
+  let waiting = new Map();
+  let last = 1e9;
+  const cancels = cancelAnimationFrame.bind(window);
+  window.cancelAnimationFrame = (id) => (waiting.delete(id) ? undefined : cancels(id)); // (without it what the page had called off went on, and broke off the clock)
+  window.requestAnimationFrame = (f) => (own.held === null ? raf(() => f(performance.now())) : (waiting.set((last += 1), f), last));
   own.hold = () => { own.held = now(); };
   own.go = (seconds) => new Promise((done) => {
     let left = Math.round(seconds / step);
-    const tick = () => { if (!left) return done(); left -= 1; own.blind = left > 2; own.held += step * 1000; const all = waiting; waiting = []; all.forEach((f) => f(own.held)); return raf(tick); };
+    const tick = () => { if (!left) return done(); left -= 1; own.blind = left > 2; own.held += step * 1000; const all = [...waiting]; waiting = new Map(); all.forEach(([, f]) => f(own.held)); return raf(tick); };
     raf(tick);
   });
 }, STEP);
