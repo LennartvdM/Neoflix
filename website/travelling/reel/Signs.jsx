@@ -15,11 +15,12 @@ function Sign({ n, goes, onPress }) {
   const sign = SIGNS[n];
   const ref = useRef(null);
   const waits = useRef(0);
+  const held = useRef(false); // (under somebody's pointer it stands still, or it would slip away from it)
   // It goes along with what it is on, picture by picture.
   useLayoutEffect(() => {
     const film = element();
     let id = 0;
-    const puts = (t) => { const [x, y] = placeAt(sign, t); ref.current.style.transform = `translate(${x.toFixed(2)}%, ${y.toFixed(2)}%)`; };
+    const puts = (t) => { if (held.current) return; const [x, y] = placeAt(sign, t); ref.current.style.transform = `translate(${x.toFixed(2)}%, ${y.toFixed(2)}%)`; };
     puts(film.currentTime);
     if (sign.points.length < 2) return undefined;
     const each = film.requestVideoFrameCallback ? (f) => film.requestVideoFrameCallback((_, { mediaTime }) => f(mediaTime)) : (f) => requestAnimationFrame(() => f(film.currentTime));
@@ -28,8 +29,8 @@ function Sign({ n, goes, onPress }) {
     return () => (film.cancelVideoFrameCallback ? film.cancelVideoFrameCallback(id) : cancelAnimationFrame(id));
   }, [sign]);
   useEffect(() => () => clearTimeout(waits.current), []);
-  const comes = (soon) => { clearTimeout(waits.current); waits.current = setTimeout(() => looks(true), soon ? 0 : RESTS); };
-  const leaves = () => { clearTimeout(waits.current); looks(false); };
+  const comes = (soon) => { held.current = true; clearTimeout(waits.current); waits.current = setTimeout(() => looks(true), soon ? 0 : RESTS); };
+  const leaves = () => { held.current = false; clearTimeout(waits.current); looks(false); };
   return (
     <span ref={ref} className={`trv-reel__at${sign.on ? '' : ' under'}${goes ? ' goes' : ''}`} inert={goes ? '' : undefined}>
       <a href={sign.sheet ? `${pageAddress(sign.page)}#sheet-${sign.sheet}` : partAddress(sign.page, sign.part)} className="trv-reel__sign" data-peek={sign.leads} aria-label={`Read about this: ${sign.says}, in “${PLACES[sign.page].title}”`}

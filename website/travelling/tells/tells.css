@@ -1,7 +1,11 @@
 /* What a picture says of itself (README.md). Everything here begins with tl. */
 .tl { position: absolute; z-index: 9; left: 0; top: 0; width: max-content; max-width: min(20em, calc(100vw - 32px)); pointer-events: none; user-select: none; font: 400 calc(13.5px * var(--letters, 1))/1.45 var(--text); color: var(--soft); }
 .tl[hidden] { display: none; }
-.tl > div { padding: 7px 12px 8px; border-radius: calc(10px * var(--corners, 1)); background: var(--c-card); box-shadow: 0 0 0 1px rgba(40, 50, 130, 0.07), 0 3px 12px rgba(40, 50, 130, 0.07); animation: tl-in 0.5s ease-out both; }
+.tl > div { padding: 7px 12px 8px; border-radius: calc(10px * var(--corners, 1));  box-shadow: 0 0 0 1px rgba(40, 50, 130, 0.07), 0 3px 12px rgba(40, 50, 130, 0.07); animation: tl-in 0.5s ease-out both; }
+/* (Its glass, travelling.css. Not in what comes out of a blur: a blur in a blur only comes at the end.) */
+.tl::before { content: ''; position: absolute; z-index: -1; inset: -42px; clip-path: inset(42px round calc(10px * var(--corners, 1))); background: var(--glass, var(--c-card)); -webkit-backdrop-filter: var(--glass-blur, none); backdrop-filter: var(--glass-blur, none); animation: tl-glass 0.3s ease-out both; }
+@keyframes tl-glass { from { opacity: 0; } }
+.tl.goes::before { opacity: 0; transition: opacity 0.15s; animation: none; }
 /* It comes into focus: from the picture's side, a few px, and out of a blur. */
 @keyframes tl-in { from { opacity: 0; filter: blur(4px); translate: var(--dx, 0) var(--dy, 0); } 60% { opacity: 1; } }
 .tl.goes > div { opacity: 0; filter: blur(4px); transition: opacity 0.15s, filter 0.15s; animation: none; }
@@ -42,6 +46,6 @@ dd:has(> .nfg-told) { position: relative; }
 .lying .trv-told > button { width: 44px; height: 44px; }
 .lying .trv-told .tl { top: 52px; font-size: 18px; }
 
-@media (prefers-reduced-motion: reduce) { .tl > div, .tl.goes > div { animation: none; transition: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .tl::before, .tl > div, .tl.goes > div { animation: none; transition: none; filter: none; } }
 @media (forced-colors: active) { .tl > div, .trv-pg .trv-pg__tells { border: 1px solid CanvasText; } }
 @media print { .tl, .trv-pg__tells { display: none !important; } }

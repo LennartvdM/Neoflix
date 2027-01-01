@@ -1,9 +1,12 @@
 /* Peeks (README.md): what one sees of a thing before going there. Everything here begins with pk. */
 .pk { position: absolute; z-index: 8; left: 0; top: 0; transform: translate(var(--x, 0), var(--y, 0)); pointer-events: none; user-select: none; font: 400 13px/1.35 var(--text); color: var(--ink); --bar: #cdd8ee; }
-.pk-card { border-radius: 14px; background: var(--c-card); box-shadow: 0 0 0 1px rgba(40, 50, 130, 0.07), 0 2px 5px rgba(40, 50, 130, 0.07), 0 14px 34px rgba(40, 50, 130, 0.17); }
+.pk-card { position: relative; isolation: isolate; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 0 1px rgba(40, 50, 130, 0.07), 0 2px 5px rgba(40, 50, 130, 0.07), 0 14px 34px rgba(40, 50, 130, 0.17); }
 div.pk :where(p, ol, ul, li, h6):not(:where(.nfg *)) { margin: 0; padding: 0; list-style: none; max-width: none; font-size: inherit; line-height: inherit; color: inherit; }
 div.pk :where(i, em):not(:where(.nfg *)) { font-style: normal; }
 
+/* (Its glass, travelling.css.) */
+.pk-card::before { content: ''; position: absolute; z-index: -1; inset: -42px; clip-path: inset(42px round 14px); background: var(--glass, var(--c-card)); -webkit-backdrop-filter: var(--glass-blur, none); backdrop-filter: var(--glass-blur, none); }
+.pk-card.tag::before { clip-path: inset(42px round 12px); }
 .pk[data-in=film] { z-index: 31; } /* (the film's frame at the foot of the window has 30) */
 
 /* It comes a few px, from what it belongs to, and is there; going down a list it goes along. (`--dx`, `--dy`: from where. Peek.jsx sets them.) */
@@ -17,7 +20,7 @@ div.pk :where(i, em):not(:where(.nfg *)) { font-style: normal; }
 /* 1: a tag. */
 .pk-card.tag { display: flex; align-items: center; gap: 12px; width: max-content; max-width: 290px; padding: 8px 16px 8px 8px; border-radius: 12px; }
 .pk-card > p > b { display: block; font: 500 14px/1.3 var(--text); color: var(--brand); text-wrap: balance; }
-.pk-card > p > span { display: block; color: var(--ink-mute); }
+.pk-card > p > span { display: block; color: var(--glass-mute, var(--ink-mute)); }
 .pk-card.tag > p > b + span { margin-top: 2px; }
 
 /* 2: a glimpse. */
@@ -33,7 +36,7 @@ div.pk :where(i, em):not(:where(.nfg *)) { font-style: normal; }
 .pk .pk-card.page > ol { padding: 0 4px; }
 .pk .pk-card.page > ol li { padding: 6px 0 7px; font-size: 14px; }
 .pk .pk-card.page > ol li + li { border-top: 1px solid rgba(28, 28, 110, 0.09); }
-.pk-card.page > p { padding: 9px 2px 0; font-size: 12.5px; color: var(--ink-mute); }
+.pk-card.page > p { padding: 9px 2px 0; font-size: 12.5px; color: var(--glass-mute, var(--ink-mute)); }
 
 /* A thing, small: 248 wide, 146 high, and it fades where there is more of it. A stamp is the same, shrunk, with bars for its words. */
 .pk-mini { --k: 1; position: relative; flex: none; width: calc(248px * var(--k)); height: calc(146px * var(--k)); overflow: hidden; border-radius: 9px; background: var(--c-doctor-skin); }
@@ -116,6 +119,14 @@ div.pk :where(i, em):not(:where(.nfg *)) { font-style: normal; }
 .pk-thread > div i.on { background: var(--accent); }
 .pk-thread li { padding: 5px 0; border-top: 1px solid rgba(28, 28, 110, 0.09); }
 .pk-thread > p { padding-top: 6px; border-top: 1px solid rgba(28, 28, 110, 0.09); color: var(--ink-mute); }
+
+/* In a glimpse nothing has a canvas of its own: it stands on the glass of the card. (The owner, 2027-01-01: "The illustrations themselves can have backgroundblurs rather than white canvasses".) What is white by itself stays so:
+   paper, a screen, a child. A stamp keeps its ground: without it, it has no edge. */
+.pk-mini:not(.stamp) { background: none; box-shadow: none; border-radius: 0; }
+.pk-mini:not(.stamp) .pk-drawing .nfg { --c-card: transparent; }
+.pk-mini:not(.stamp) .nfg-room .card { fill: none; } .pk-mini:not(.stamp) .nfg-room > .floor { display: none; }
+.pk-mini:not(.stamp) .nfg-along__frame::after { content: none; }
+.pk-mini:not(.stamp) :is(.pk-talk p:nth-child(odd), .pk-units p, .nfg-talk dl > :not(.chair, .right) dd) { background: rgba(255, 255, 255, 0.62); }
 
 /* (As a stamp no word is one: they are what they look like from a distance.) */
 .pk-mini.stamp :is(.pk-table b, .pk-lines li span, .pk-words p, .pk-talk p, .pk-talk b, .pk-units p, .pk-units b, .pk-sheet section b) { color: transparent; }

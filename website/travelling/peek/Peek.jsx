@@ -88,7 +88,7 @@ export default function Peek({ root, slug }) {
     const onMove = (event) => {
       if (event.pointerType === 'touch') return;
       // (What comes by under a pointer that rests, while one scrolls, isn't pointed at.)
-      if (event.clientX === it.x && event.clientY === it.y) return;
+      if (event.clientX === it.x && event.clientY === it.y) { if (it.over && !it.keys && linkAt(event.target) !== it.over) drops(); return; } // (but what goes from under it isn't pointed at any more)
       [it.x, it.y] = [event.clientX, event.clientY];
       const el = linkAt(event.target);
       if (el === it.over) return;

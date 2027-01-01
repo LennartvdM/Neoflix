@@ -971,6 +971,11 @@ A phone has no pointing: there the button says in words where it leads, in the c
 **They go along with the camera**, which is in somebody's hand: `scripts/film-signs.py` finds the thing in every picture (`signs-go.js`). A button that stood still drifted onto faces.
 **Found on the way:** on the whole screen the subtitles stood left of the middle; a list that scrolls by itself took a glimpse elsewhere away; a card level with its button lay over the film's titles, so there it hangs.
 **Not known:** how subtle it is over seven minutes, and whether twenty-six is too many. That is for the owner to see.
+**Then glass** (the owner: "We can even bake a background blur into the tooltips."): the glimpses, what a picture says of itself and the bubble on the film's line are frosted glass (`--glass` in `travelling.css`). Put on the card itself
+the blur gave out near the right and the bottom edge, and one read the page's own words through it, sharp; now it reaches 42px further and is cut to the card. The words on it are a little darker, for over the dark of the film.
+A button stands still under the pointer: with the camera moving it slipped away, and its card stayed behind.
+
+And "The illustrations themselves can have backgroundblurs rather than white canvasses": in a hover card the drawing has no canvas any more and stands on the glass itself (`peek.css`: in a glimpse `--c-card` is nothing inside a drawing, and the sheet and the floor of a scrollytell picture are left out). White by itself is still white: paper, screens, the child. A stamp keeps its ground, or it would have no edge. On the pages it was tried as well, with a soft ground out of focus in blue and teal: nothing lies behind a figure there but one flat tone, so a blur shows nothing, and the colours became a haze behind words one has to read. So not there.
 
 ### 501. The film is here, and speaks English (2027-01-01)
 

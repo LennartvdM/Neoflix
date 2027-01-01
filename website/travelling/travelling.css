@@ -11,6 +11,14 @@
    interface's own. Every class is prefixed, so nothing here can reach
    into another route's markup or be reached by its sheet. */
 
+/* What comes up beside the pointer (peeks, what a picture says of itself, the bubble on the film's line) is frosted glass (a `::before` that reaches 42px further and is cut to the card: at the edge itself a browser has too little to blur): what is under it goes soft, and the words stay easy to read (`--glass-mute`: 4.5 to 1, also over the
+   darkest of the film). The owner, 2027-01-01: "We can even bake a background blur into the tooltips." Solid where a browser can't, or somebody asked their computer for less of it. */
+@supports ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) and (color: color-mix(in srgb, red, blue)) {
+  .trv { --glass: color-mix(in srgb, var(--c-card) 74%, transparent); --glass-blur: blur(14px) saturate(1.4); --glass-mute: color-mix(in srgb, var(--ink-mute) 45%, var(--ink)); }
+  .trv :is(.tl, .trv-reel__there) { --glass: color-mix(in srgb, var(--c-card) 86%, transparent); } /* (their words are lighter) */
+  @media (prefers-reduced-transparency: reduce) { .trv, .trv :is(.tl, .trv-reel__there) { --glass: var(--c-card); --glass-blur: none; } }
+}
+
 .trv {
   --up: 1; /* the small letters grow by this where the stage is drawn small (Travelling.jsx, `lift`) */
   --up-row: 1; /* and those in a row, where the stage is not wide either */
