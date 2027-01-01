@@ -151,9 +151,9 @@ export default function Leads({ scene, unit, live, flightRef, tells = false, onL
     document.documentElement.addEventListener('pointerleave', nowhere);
     parent.addEventListener('pointerdown', onDown, { passive: true });
     parent.addEventListener('click', onPress, true);
-    // Under a finger one shows itself, once.
+    // Under a finger one shows itself, once; and what plays the real film does so for everybody.
     let looks = 0;
-    if (tells && !told.has(place) && window.matchMedia?.('(pointer: coarse)').matches) {
+    if (tells && !told.has(place) && (window.matchMedia?.('(pointer: coarse)').matches || (FILE && all.some((x) => x.reel)))) {
       const from = performance.now();
       looks = setInterval(() => {
         const now = performance.now() - from;

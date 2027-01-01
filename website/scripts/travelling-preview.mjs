@@ -2,9 +2,12 @@
  * travelling-preview.mjs — the travelling interface as a small site of its own, to
  * look at outside the site (a shared preview page).
  *
- *   node scripts/travelling-preview.mjs <folder> [--perf]
+ *   node scripts/travelling-preview.mjs <folder> [--perf] [--film <file>]
  *
  * --perf: with what it costs at the top of it, as `/travelling?perf` has on the site (film/perf.js).
+ *
+ * --film <file>: the session film for travelling/reel/, as a file beside the page (32 MB at most). Without it the stand-in, that only says which second
+ * it is: so the player can be tried.
  *
  * Built from the real source, not a copy of it. Two swaps: files are found beside
  * the page, not at the root; and there is no router: a <Link> is an ordinary link to the live site.
@@ -28,7 +31,8 @@ import { MORE } from '../wider/content/more.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const perf = process.argv.includes('--perf');
-const to = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const real = process.argv.includes('--film') ? resolve(process.argv[process.argv.indexOf('--film') + 1]) : null;
+const to = process.argv.slice(2).find((a, n, all) => !a.startsWith('--') && all[n - 1] !== '--film');
 if (!to || /\.html$/.test(to)) {
   console.error('usage: node scripts/travelling-preview.mjs <folder>');
   process.exit(1);
@@ -113,6 +117,11 @@ film.forEach((path) => code.find((c) => c.path === path).imports.forEach((i) => 
 const early = [page.path, ...named('import-statement')];
 early.forEach((path) => film.delete(path));
 
+// The session film. (The stand-in goes along in a script: then one can go to any second of it, whatever the page is served by.)
+if (real) { mkdirSync(resolve(out, 'videos/session'), { recursive: true }); copyFileSync(real, resolve(out, 'videos/session/film.mp4')); }
+const reel = real ? 'videos/session/film.mp4' : `data:video/mp4;base64,${readFileSync(resolve(site, 'scripts/stand-in-film.mp4')).toString('base64')}`;
+writeFileSync(resolve(out, 'code/film.js'), `window.NEOFLIX_FILM = ${JSON.stringify(reel)};\n`);
+
 const FACES = [['Inter', 'inter-latin', [400, 500, 600]], ['Space Grotesk', 'space-grotesk-latin', [400, 500, 600]]];
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -143,6 +152,7 @@ ${FIRST.head}
 ${FIRST.ground}
 <div id="root"></div>
 ${FIRST.words}${perf ? '\n<script>window.__PERF = true;</script>' : ''}
+<script defer src="code/film.js"></script>
 <script type="module" src="${page.path}"></script>
 </body>
 </html>
