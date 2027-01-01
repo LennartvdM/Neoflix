@@ -597,6 +597,22 @@ const bySections = async () => {
     if (!(by > 0 ? last.end : last.top)) faults.push(`sections: going ${way} by the wheel one doesn't get to the end`);
     if (met.size < last.many - 1) faults.push(`sections: going ${way} only ${met.size} of ${last.many} are met where they begin`); // (the last may be too near the end for that)
   }
+  // And somebody calm isn't carried past one: the rest of the same turn of the hand pays for what the catch went ahead by (the owner, 2027-01-01: "people who aren't in a rush add their scroll to the snap and overshoot").
+  const begins = await page.evaluate(() => {
+    const el = document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll');
+    const top = el.getBoundingClientRect().top + Math.max(34, Math.min(84, 0.1 * el.clientHeight)) - el.scrollTop;
+    return [...el.querySelectorAll('.trv-pg__main > .trv-pg__part:has([id^="part-"], [id^="sheet-"]):not(:has(.nfg-walk))')].map((part) => part.getBoundingClientRect().top - top).filter((y) => y > 400 && y < el.scrollHeight - el.clientHeight - 100);
+  });
+  for (const [clicks, before] of [[2, 100], [3, 200], [4, 300]]) {
+    await page.evaluate((y) => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTo({ top: y, behavior: 'instant' }), begins[0] - before);
+    await page.waitForTimeout(500);
+    for (let k = 0; k < clicks; k += 1) { await page.mouse.wheel(0, 100); await page.waitForTimeout(40); }
+    await page.waitForTimeout(1300);
+    const past = Math.round((await page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop)) - begins[0]);
+    if (Math.abs(past) > 4) faults.push(`sections: one turn of ${clicks} clicks from ${before} px before a section ends ${past} px past where it begins`);
+  }
+  await page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(500);
   // Whoever is in a hurry isn't held up: many quick clicks bring one at least as far as they would without it ("the user's own scrolling has to be added to the motion and not be capped by it").
   const quick = await page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop);
   for (let k = 0; k < 24; k += 1) { await page.mouse.wheel(0, 100); await page.waitForTimeout(70); }

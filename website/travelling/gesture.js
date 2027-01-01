@@ -59,7 +59,7 @@ export function glider(root, arrives) {
 }
 
 /**
- * What kind of turn of the wheel this is. `fresh`: after a pause, so a gesture of its own. `notch`: a click of a mouse's wheel. `pulls`: of a trackpad, fingers that go on pulling; what is left of a flick only fades (measured since `mark`). `speed`: how fast such clicks follow each other, in px per ms.
+ * What kind of turn of the wheel this is. `fresh`: after a pause, so a gesture of its own. `notch`: a click of a mouse's wheel. `pulls`: of a trackpad, fingers that go on pulling; what is left of a flick only fades (measured since `mark`). `holds`: they have done so for longer than one stroke of the fingers takes. `speed`: how fast such clicks follow each other, in px per ms.
  */
 export function gait() {
   let [last, was, pull, most, at] = [-Infinity, 0, 0, 0, -Infinity];
@@ -68,10 +68,11 @@ export function gait() {
       const [size, gap] = [Math.abs(by), t - last];
       const fresh = gap > WHEEL.gap;
       const notch = size >= 40 && (gap >= 35 || size === was);
-      pull = fresh ? size : pull + (size - pull) * 0.2;
+      pull = fresh ? size : pull + (size - pull) * (1 - Math.exp(-gap / 60)); // (by the clock: one trackpad sends twice as often as another)
       most = Math.max(most, pull);
       [last, was] = [t, size];
-      return { fresh, notch, pulls: !fresh && t - at > 250 && pull > 0.75 * most, speed: notch && !fresh ? Math.min(3, size / Math.max(16, gap)) : 0 };
+      const pulls = !fresh && t - at > 250 && pull > 0.75 * most;
+      return { fresh, notch, pulls, holds: pulls && t - at > 550, speed: notch && !fresh ? Math.min(3, size / Math.max(16, gap)) : 0 };
     },
     mark: (t) => { [at, most] = [t, 0]; },
   };

@@ -18,7 +18,7 @@
  */
 import { WHEEL, busy, gait, glider, paceOf, stepper } from '../../travelling/gesture.js';
 
-const [NEAR, READS, MORE, DRAG, QUIET] = [0.36, 16, 240, 24, 130]; // how near is nearly there (of what shows of the text); how tight the spring is to the end of what one reads; px somebody turns on for a stop more; px a finger has to go; ms without movement
+const [NEAR, READS, MORE, DRAG, QUIET] = [0.36, 16, 0.5, 24, 130]; // how near is nearly there (of what shows of the text); how tight the spring is to the end of what one reads; how far somebody turns on for a stop more, of what shows of the text (the rest of one turn of the hand isn't one: sections.js); px a finger has to go; ms without movement
 const KEYS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
 
 export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
@@ -94,7 +94,7 @@ export function beats(root, { rests, goes = () => {}, rest = () => {} }) {
     let due = feed(event.timeStamp, 0, by);
     if (ours && !due) {
       more = notch || pulls ? more + Math.abs(by) : 0;
-      if (more < MORE) { event.preventDefault(); return; } // the tail of what has been answered, or not enough yet for one more
+      if (more < MORE * root.clientHeight) { event.preventDefault(); return; } // the tail of what has been answered, or not enough yet for one more
       due = true;
     }
     if (due) { more = 0; wheel.mark(event.timeStamp); }

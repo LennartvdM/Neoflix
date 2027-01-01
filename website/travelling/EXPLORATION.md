@@ -961,6 +961,16 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 493. A scroll that knows where you are going (2027-01-01)
+
+The owner: "The scrolling in the chapters is still wack. It overshoots. Which is my fault. I wanted people to be able to scroll fast through pages and not be braked by the scroll snap. But that meant that people who aren't in a rush add their scroll to the snap and overshoot", and "I basically want a telepathic scroll system, as unreasonable as that sounds".
+
+**Seen first, in px:** one turn of three clicks that began 80 to 280 px before a section ended 200 px past it, five clicks 400 px past. And who was in a hurry got up to 950 px more than they had asked for: every section on the way gave them some.
+**The rule now** (`sections.js`): what the catch goes ahead by is a loan. The clicks after it, of the same turn of the hand, pay that back first, and bring it there sooner instead of further. Who goes on well past it gets all of those clicks at once. Who has been turning for a whole window is in a hurry: nothing is caught on the way, only where they stop, and then as part of the same movement.
+And it learns the hand: somebody whose turns are always six clicks long isn't in a hurry with six.
+**Seen after:** turns of two to five clicks that reach a section end at 0 px from it, on and back; 30 quick clicks are good for 3000 px and bring one 3000. In a scrollytell one turn is one stop, of one click or of four (three was two stops already: `MORE`, beats.js). On a trackpad a flick, or one stroke of two fingers, ends at the section; a hard flick goes through; who keeps pulling goes on from there.
+**Learned:** 403 ("added to the motion and not capped by it") was right for the hurried and wrong for the calm. They can't be told apart at a click, but they can at the end of the turn, and until then it costs neither of them anything. And a stale one, found by the trackpad: a new flick after a landing was still counted with the one before. The build holds it now (`--only sections`). Not felt under a real hand here. **Kept.**
+
 ### 492. Every live page once more (2027-01-01)
 
 **Expected:** nothing wrong after the two releases of last night. **Seen:** 23 pages in two widths without an error, 58 links to ourselves and the old site and none dead; www leads on, a wrong address gives the page for it. One flaw: that page itself stood in the sitemap as `/404`. It says `noindex` now and is out of it (live version `6e199ed1f`). **Kept.**
