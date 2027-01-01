@@ -961,6 +961,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 492. Every live page once more (2027-01-01)
+
+**Expected:** nothing wrong after the two releases of last night. **Seen:** 23 pages in two widths without an error, 58 links to ourselves and the old site and none dead; www leads on, a wrong address gives the page for it. One flaw: that page itself stood in the sitemap as `/404`. It says `noindex` now and is out of it (live version `6e199ed1f`). **Kept.**
+
 ### 491. The two copies by keyboard alone (2026-12-31)
 
 **Expected:** that the lawyer couldn't be called without a mouse. **Seen:** he could (Enter, and Enter again sends him away), but the pause button and the place to point at had no name, so a screen reader had nothing to say there. Both slides have the names now ("Not affiliated: read the disclaimer", "Pause the film", "Play the film"), and both are buttons to it.
