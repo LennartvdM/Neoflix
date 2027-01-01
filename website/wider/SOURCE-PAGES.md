@@ -31,6 +31,11 @@ used it.
 **They are ordinary pages.** So they have a peek, a column, print, a phone version, a place in the search and two kinds of rows in Framer's CMS without anything new being made for it: no new kind of part, no new field and no layout
 of their own. On the contents they stand last, under "Where it comes from", and in the order of the site they come after everything else. They are on no thread and are no place in the story; they borrow a picture from it.
 
+## Only what is in the sources
+
+No considerations of our own on these pages, and none of the owner's: to Veerle it would be strange to find them here without a source in her work. What isn't in her work or in the material that is on the site already, is told to the owner in
+the session. It doesn't go on a page, and not on the list of questions for Veerle either (the owner, 2027-01-01, through the story's session).
+
 ## Where it is
 
 | | |
