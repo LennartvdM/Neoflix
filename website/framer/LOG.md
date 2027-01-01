@@ -200,4 +200,5 @@ The owner: "Rebuild the lawyer slide". What it is: `native/README.md`, the secon
 Once, `programs.json` came back empty from Framer's own address, right after it had been read: ask for its text first, and look at the length.
 
 **Seen while looking, and older than this release** (since 30 December): on the plain pages between about 810 and 1200 wide, where the film is a wide band, the still stayed behind the living film, and everybody was there twice. `NeoflixScene` never took it away; in the column they stand in nearly the same place. Now it
-fades once the film is there (`.nfx-before`, `NeoflixFrame.tsx`). Seen in the stand-in, and on the live pages with the rule put in by hand at 820, 1000 and 1185 wide. **Not live yet.** The stand-in doesn't have Framer's breakpoints: look at a real page at those widths after a release.
+fades once the film is there (`.nfx-before`, `NeoflixFrame.tsx`). Seen in the stand-in, and on the live pages with the rule put in by hand at 820, 1000 and 1185 wide. The stand-in doesn't have Framer's breakpoints, so look at a real page at those widths after a release.
+**Live** the same day, at the owner's word: version `059ab5ddb`. Seen on neoflix.care at 384, 820, 1185 and 1440 wide: everybody once, no errors; `live.mjs` good.
