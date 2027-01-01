@@ -32,7 +32,7 @@ export default function NeoflixScene(props: any) {
             style={{ ...style, background: "#d9e2f0" }}
             given={{ place: name, unit, zoom, look: lookFrom(props) }}
             label={label}
-            before={<img src={media[`travelling/places/${STILLS[name] || name}.webp`]} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+            before={<img src={media[`travelling/places/${STILLS[name] || name}.webp`]} alt="" className="nfx-before" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
         />
     )
 }

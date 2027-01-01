@@ -24,6 +24,8 @@ function comes(what) {
 const OURS = `
 .trv.nfx-scene { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; padding: 0; overflow: hidden; background: none; display: block; }
 .trv.nfx-figure { position: static; inset: auto; z-index: auto; overflow: visible; animation: none; min-height: 0; height: auto; width: 100%; padding: 0; background: none; display: block; place-items: normal; place-content: normal; font: 17px/1.6 var(--text); container: part leaf / inline-size; }
+/* The still goes once the film is there: in a wide band they don't stand in the same place. */
+.nfx-before:has(+ .nfx-scene .trv-film.shown) { opacity: 0; transition: opacity 0.5s 0.3s; }
 .trv-words__film { display: none !important; }
 .nfx-specimen { position: relative; }
 .nfx-specimen .lk-film { background: none; }

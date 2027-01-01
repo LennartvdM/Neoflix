@@ -198,3 +198,6 @@ The owner: "Rebuild the lawyer slide". What it is: `native/README.md`, the secon
 **The owner:** "Put quotes live". Live version `b22627212`. 16 code files new, 8 changed, 15 gone; in the CMS only the text of the eleven passages (seen in a dry run first: in the program of `programs.json`, `const dry = true`). The player for the session film went along, and is not to be seen as long as
 `SESSION_FILE` is `null`: links to the film go to Vimeo. Seen on neoflix.care: the quotes on a full page, on a phone and on one of Framer's plain pages; no errors; `live.mjs` good.
 Once, `programs.json` came back empty from Framer's own address, right after it had been read: ask for its text first, and look at the length.
+
+**Seen while looking, and older than this release** (since 30 December): on the plain pages between about 810 and 1200 wide, where the film is a wide band, the still stayed behind the living film, and everybody was there twice. `NeoflixScene` never took it away; in the column they stand in nearly the same place. Now it
+fades once the film is there (`.nfx-before`, `NeoflixFrame.tsx`). Seen in the stand-in, and on the live pages with the rule put in by hand at 820, 1000 and 1185 wide. **Not live yet.** The stand-in doesn't have Framer's breakpoints: look at a real page at those widths after a release.
