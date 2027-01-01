@@ -30,7 +30,7 @@ During a procedure the lead has information the rest of the team doesn't, and th
 | 1 | In the room | Procedures rarely leave space for lectures. | Everyone is locked in. | We already debrief |
 | 2 | Afterwards | Everything may lean on just one perspective. | But that's quite hard to share in hindsight. | What people remember afterwards |
 | 3 | An idea | So, a gopro (not affiliated) to your forehead. | And off you go! | Being recorded yourself |
-| 4 | A camera on | It goes wherever you go. | And it sees what you see. | What if a mistake is on it? |
+| 4 | A camera on | It goes wherever you go. | And it sees what you see. | What if it captured a mistake? |
 | 5 | On film | Now everyone can see what you saw. | Your hands, your words, your way with a patient. | Does it work? |
 | 6 | Your desk | Have a look at it yourself first. | Take your time, nobody else has seen it yet. | Who sees it first? |
 | 7 | Your notes | Jot down what stands out. | Start with what went well. | Three more questions, and why |

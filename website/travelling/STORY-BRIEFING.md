@@ -126,7 +126,7 @@ Since 30 December 2026 the lines are the owner's own (`SIXTEEN-SLIDES.md`, which
 - **If you stay:** The doctor walks the corridors for as long as you like.
 - **Words now (dark / blue; a phone has the same two):** “It goes wherever you go.” / “And it sees what you see.”
 - **Words last night:** “Show what you see.” / “No more looking at your back.”
-- **Page under it:** What if a mistake is on it?
+- **Page under it:** What if it captured a mistake?
 
 ### 5. On film
 
@@ -274,7 +274,7 @@ This matters for the story: **the sixteen places are also the site’s structure
 - How a session is run, the ground rules, and the moment from the real film in which a senior nurse asks “How can it be that you just didn’t stop?”, the room goes quiet, and the chair asks for another way to put it. (*Who is in the room?*) The real film spends most of its time on how a meeting goes; for an opening story that was judged too much.
 - **The gloves by the sink**, in four drawn steps: they saw it, they changed the protocol, it didn’t hold, they said it again. It’s also in Leiden’s own answer to question 8. (*What changed because of it?*)
 - Consent and privacy, for staff and for families. These were once part of the line that everybody had to follow, and it became hard to follow.
-- Mistakes on a recording, and the law. (*What if a mistake is on it?*)
+- Mistakes on a recording, and the law. (*What if it captured a mistake?*)
 - Whether it works. (*Does it work?*)
 
 ## 9. What the research says, and doesn’t

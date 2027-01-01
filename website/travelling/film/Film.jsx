@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Opening from './Opening.jsx';
 import { IN } from './opening.js';
 import { leftWalk } from '../walk.js';
@@ -62,6 +62,15 @@ const MOST = 2; // device pixels per pixel, at most
 const isLight = () => !!window.matchMedia?.('(pointer: coarse)').matches;
 const QUIET = { light: 20, else: 30 }; // pictures a second, then
 const HUSH = 1.6; // (s) so long it takes to come to a standstill
+/** Of a picture gliding to another place in the window for a page, or back from it, the frame (`x`, `y`, `tall`) at `k` of the way: evenly to the eye, every moment so many times larger or smaller, about the one point that stays where it is. */
+const glides = (was, to, k) => {
+  let e = lands(k * REST);
+  const ratio = to.tall / was.tall;
+  if (Math.abs(ratio - 1) > 0.01) e = (ratio ** e - 1) / (ratio - 1);
+  return { x: was.x + (to.x - was.x) * e, y: was.y + (to.y - was.y) * e, tall: was.tall + (to.tall - was.tall) * e };
+};
+/** The stage is a little larger under a page: the same picture in the window, in its px then. */
+const sameIn = (at, k, w, h) => ({ x: (at.x - w / 2) * k + w / 2, y: (at.y - h / 2) * k + h / 2, tall: at.tall * k });
 const LIES = 1000; // (ms) the page has come to rest by then (into.js), and the picture has glided to its place beside it
 /** `?perf`: what it costs, on the page (perf.js). Asked once: the address goes along with where you are. */
 const looksIn = typeof window !== 'undefined' && (/[?&]perf\b/.test(window.location.search) || !!window.__PERF);
@@ -218,6 +227,26 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   };
 
   const { x, y, tall } = frame;
+  // The opening is the film as well, until there is one: for a page it glides along in the same way, with the same clock.
+  const bakedWas = useRef(null);
+  useLayoutEffect(() => {
+    const was = bakedWas.current;
+    const to = { x, y, tall };
+    bakedWas.current = { at: () => to, w, h, shownAt, page };
+    if (!was || was.page === page || was.w !== w || was.h !== h || still || !bakedRef.current?.on()) return void bakedRef.current?.lies(to);
+    const from = sameIn(was.at(), was.shownAt / shownAt, w, h);
+    const { waits, lands: takes } = (page ? INTO : BACK).film;
+    const began = performance.now();
+    const at = () => { const k = (performance.now() - began - waits) / takes / REST; return k < 1 ? glides(from, to, k) : to; };
+    bakedWas.current.at = at;
+    let raf = 0;
+    const goes = () => {
+      bakedRef.current?.lies(at());
+      if (at() !== to) raf = requestAnimationFrame(goes);
+    };
+    goes();
+    return () => cancelAnimationFrame(raf);
+  }, [x, y, tall, w, h, shownAt, page, still]);
   const ratioRef = useRef(1);
   const givesRef = useRef({ ratio: 1, thrift: isLight(), shadows: true });
   const paceRef = useRef(null);
@@ -230,13 +259,9 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     const { lands: takes, waits } = g?.by || {};
     const k = !g ? 1 : g.by ? (g.began == null ? 0 : (performance.now() - g.began - waits) / takes / REST) : (timeRef.current - g.from) / GLIDE;
     if (k >= 1) glideRef.current = null;
-    // For a page, or back from it, it goes with the page's clock (into.js), and evenly to the eye: every moment so many times larger or smaller, about the one point that stays where it is.
-    let e = k * k * (3 - 2 * k);
-    if (g?.by && k < 1) {
-      e = lands(k * REST);
-      const ratio = tall / g.was.tall;
-      if (Math.abs(ratio - 1) > 0.01) e = (ratio ** e - 1) / (ratio - 1);
-    }
+    // For a page, or back from it, it goes with the page's clock (into.js).
+    if (g?.by && k < 1) return glides(g.was, { x, y, tall }, k);
+    const e = k * k * (3 - 2 * k);
     const at = (f) => (k < 1 ? g.was[f] + ({ x, y, tall }[f] - g.was[f]) * e : { x, y, tall }[f]);
     return { x: at('x'), y: at('y'), tall: at('tall') };
   };
@@ -268,8 +293,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
     if (was && was.w === w && was.h === h && was.scale === scale && !still) {
       if (was.y !== y || was.tall !== tall || was.x !== x || was.shownAt !== shownAt) {
         // (The stage is a little larger under a page: the picture begins where it was in the window.)
-        const [at, k] = [was.at(), was.shownAt / shownAt];
-        glideRef.current = { was: { x: (at.x - w / 2) * k + w / 2, y: (at.y - h / 2) * k + h / 2, tall: at.tall * k }, from: timeRef.current, by: was.page !== page ? (page ? INTO : BACK).film : null };
+        glideRef.current = { was: sameIn(was.at(), was.shownAt / shownAt, w, h), from: timeRef.current, by: was.page !== page ? (page ? INTO : BACK).film : null };
       }
     } else glideRef.current = null;
     wasRef.current = { w, h, scale, x, y, tall, shownAt, page, at: placed };

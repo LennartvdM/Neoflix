@@ -1,5 +1,5 @@
 /**
- * looking.jsx — two ways of looking (What if a mistake is on it?): eight moments of one recording, twice the same, and in one of them something falls. The one looks for that; the other looks at all eight,
+ * looking.jsx — two ways of looking (What if it captured a mistake?): eight moments of one recording, twice the same, and in one of them something falls. The one looks for that; the other looks at all eight,
  * and that one is among them. The words are the table's, a column under each.
  */
 import React from 'react';

@@ -27,7 +27,7 @@ don't do as the page says; and pages that were only a heading.
 |---|---|
 | We already debrief | Make every clinical encounter a learning opportunity |
 | Does it work? | 1.4 unburdening the process |
-| What if a mistake is on it? | 1.1 beyond the procedure; 8.3 during recording |
+| What if it captured a mistake? | 1.1 beyond the procedure; 8.3 during recording |
 | What do you record? | 3.3 small; 6 recording equipment; 6.1 fixed cameras; 6.2 mobile cameras; 6.3 wearable cameras; 6.4 patient monitoring systems; 6.5 motion detecting cameras; 7 creating footage; 7.1 steady footage; 7.2 clear audio; 7.3 lighting; 8 recording during the intervention; 8.1 positioning; 8.2 settings |
 | Who sees it first? | 10 previewing; 10.1 questions to ask during previewing |
 | Who is in the room? | Streamlining neonatal care a success story; 5.2 case selection; 11 lets neoflix; 11.1 getting the most out of your neoflix session; 11.2 a safe learning environment; 11.3 tasks of the chair; 11.4 unlocking insights |

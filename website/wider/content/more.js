@@ -746,7 +746,7 @@ So the sessions changed along the way. They added a closing round, in which the 
       tells: [
         { at: 'Something goes wrong', text: 'Say {you: you} are being recorded, and something goes wrong. For {baby: the baby} you do what you would always do.\n\nAfterwards it’s {report: reported in the usual way}, just as it would be without a recording.' },
         { at: 'Who looks at it first', text: 'In Leiden {them: the people who were in it} see a recording [before anybody else](/questions/the-first-look#From the recording to the session), and if one of them says no it isn’t shown.\n\nIn Melbourne there’s one more step. If a recording shows a serious departure from the usual care, or something that may be distressing for the team, such as a death, {director: the director of the unit} is asked about it before it’s shown in a session.' },
-        { at: 'Can somebody else ask for it?', text: 'Perhaps this is what worries you. {court: Whether a court could ask for it} isn’t clear, and it differs by country. Until your legal department has said otherwise, you’d better assume that it can.\n\nIn Leiden it hasn’t led to any problems so far. What is known from courts in the United States is at the end of this page.' },
+        { at: 'Could it be used against you?', text: '{court: Whether a court could ask for it} isn’t clear, and it differs by country. Until your legal department has said otherwise, assume that it can.\n\nIn Leiden it hasn’t led to any problems so far. What is known from courts in the United States is further down this page.' },
         { at: 'So ask beforehand', text: '{legal: Your legal department} can look into it before anything is recorded. There are {four: four questions}: whether a recording could be used in court, whether it has any protection, whether it has to be kept after an incident, and whether it’s part of the medical record.\n\nThey’re written out further down this page, so that you can send them on.' },
         { at: 'If it’s shown in a session', text: 'Then {chair: the chair} sees to it that nobody goes looking for somebody to blame. The question is {how: how it could come about}. How busy was it, what could you see from where you stood, who had just left?\n\nAn error is discussed, but as something that happened to people who were trying to do it well.' },
         { at: 'Mostly it’s about something else', text: 'In nine months Leiden noted [120 points](/questions/what-changed#Where the 120 points went). {most: 84 of them} were about colleagues doing the same thing in different ways, where what works best depends on the child and the situation.\n\n{rest: The other 36} were something to practise, something to change in a protocol or the equipment, or a question for somebody else.' },
@@ -761,10 +761,10 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 4', 'Paper 1', 'Weimar 2025', 'Succar 2024', 'Paper 3', 'FAQ', 'Toolbox 3.1'],
     },
     {
-      kind: 'text', name: 'If it ended badly',
-      text: 'Sometimes nobody made a mistake, and the child died or did badly all the same. In interviews in Melbourne doctors and nurses talked about seeing such a recording, and they felt differently about it. Some said they couldn’t tell beforehand how they would take it, and would rather not see it. For others it would be less confronting than being there, and could have made them less afraid of it.\n\nMost of them did expect that recordings of resuscitations could be hard on colleagues, more than they had found it themselves. So it helps not to go by your own feeling in this.\n\nOn your own ward you could leave such a recording alone at first. The people who were there will often want [to talk about it](/questions/we-debrief#Doing both) straight away, and that doesn’t take a recording. Later on you can ask each of them whether they’d want to look at it, by themselves or with one other person. If it’s ever shown to a group, say beforehand what is on it, so that anybody can stay away without having to explain.',
-      note: 'What you could do is our own suggestion. The sources only say that in Melbourne the director of the unit is asked first.',
-      from: ['Weimar 2025'],
+      kind: 'history', name: 'What courts have said',
+      text: 'For the United States, a review from 2024 found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording. That kind of protection depends on the recording being made as part of quality improvement, and it says nothing about other countries. Much of the other case law on hospital video was about recordings that had been destroyed, which is one more reason to agree beforehand on what is deleted, and when.',
+      note: 'We have only read the summary.',
+      from: ['Succar 2024'],
     },
     {
       kind: 'list', name: 'To ask your legal department',
@@ -775,6 +775,18 @@ So the sessions changed along the way. They added a closing round, in which the 
         'Is it part of the medical record, so that [a patient or family can ask for it](/questions/the-family-sees-it)?',
       ],
       from: ['Paper 4', 'Paper 1', 'Leiden', 'Toolbox 3.1'],
+    },
+    {
+      kind: 'text', name: 'Being watched while you work',
+      text: 'People can work differently because they know that they’re being observed. The review that the work in Leiden began with says that it’s usually [a change for the better](/questions/does-it-work#Knowing you’re recorded), and in the interviews there all of them said that they [forgot about the camera](/questions/being-recorded#Does it get in the way?) once they were working.\n\nIt’s a different matter when everything is recorded, all the time. In the United States staff were asked what would worry them about that in their operating theatres. What they mentioned most was whether it would still feel safe there, and after that their privacy. One of them wrote: “I’m concerned the black box data will be used for punitive purposes or to scrutinize interpersonal communication instead of being used to improve safety.”\n\nIt has been studied in other kinds of work as well. People who were monitored had more stress, however it was done, and there was no evidence that they worked any better for it. Where it was done more openly and intruded less, they felt better about it.\n\nSo recording to learn has to stay something else than keeping an eye on people. The old toolbox says to make that clear to staff, and to rule out on paper that a recording is ever used to punish somebody. In Leiden a recording in which you can be recognised is only made [if you agree](/questions/the-staffs-say#Asking three times, as in Leiden), you see it before your colleagues do, and you decide whether they get to see it.',
+      note: 'The survey had answers from 47 people, about a system that records everything in the theatre all the time. The studies of other work were 94 groups of workers taken together, and of those we have only read the summary.',
+      from: ['Paper 1', 'Paper 2', 'Campbell 2023', 'Ravid 2022', 'Toolbox 6', 'Toolbox 3.1', 'Paper 4'],
+    },
+    {
+      kind: 'text', name: 'If it ended badly',
+      text: 'Sometimes nobody made a mistake, and the child died or did badly all the same. In interviews in Melbourne doctors and nurses talked about seeing such a recording, and they felt differently about it. Some said they couldn’t tell beforehand how they would take it, and would rather not see it. For others it would be less confronting than being there, and could have made them less afraid of it.\n\nMost of them did expect that recordings of resuscitations could be hard on colleagues, more than they had found it themselves. So it helps not to go by your own feeling in this.\n\nOn your own ward you could leave such a recording alone at first. The people who were there will often want [to talk about it](/questions/we-debrief#Doing both) straight away, and that doesn’t take a recording. Later on you can ask each of them whether they’d want to look at it, by themselves or with one other person. If it’s ever shown to a group, say beforehand what is on it, so that anybody can stay away without having to explain.',
+      note: 'What you could do is our own suggestion. The sources only say that in Melbourne the director of the unit is asked first.',
+      from: ['Weimar 2025'],
     },
     {
       kind: 'table', name: 'Two ways of looking',
@@ -796,12 +808,6 @@ So the sessions changed along the way. They added a closing round, in which the 
       ],
       note: 'The old toolbox’s answer to what the dangers of video review are.',
       from: ['FAQ', 'Paper 4'],
-    },
-    {
-      kind: 'history', name: 'What courts have said',
-      text: 'For the United States, a review from 2024 found only two court cases in which the video review of a trauma team was mentioned. In both, state law protected the recording. That kind of protection depends on the recording being made as part of quality improvement, and it says nothing about other countries. Much of the other case law on hospital video was about recordings that had been destroyed, which is one more reason to agree beforehand on what is deleted, and when.',
-      note: 'We have only read the summary.',
-      from: ['Succar 2024'],
     },
   ],
   'two-units': [
@@ -1176,7 +1182,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         ['Time', 'About eleven hours of staff time for a session, and more for the follow-up, at an hour when doctors and nurses can both come', '[What does it take?](/questions/what-it-costs)'],
         ['Patients and families', 'Consent, an opt-out or a waiver, together with your privacy officer', '[Is the family all right with it?](/questions/the-familys-say)'],
         ['Storage', 'Where, for how long, and who can open it', '[How long do you keep it?](/questions/kept-for)'],
-        ['An incident', 'Whether a recording has to be kept, together with your legal department', '[What if a mistake is on it?](/questions/a-mistake)'],
+        ['An incident', 'Whether a recording has to be kept, together with your legal department', '[What if it captured a mistake?](/questions/a-mistake)'],
         ['Follow-up', 'Who sees to it that something is done with what comes out', '[What changed because of it?](/questions/what-changed)'],
       ],
       from: ['Paper 4', 'Paper 1', 'Paper 3', 'Toolbox 3.1'],

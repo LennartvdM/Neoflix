@@ -53,7 +53,7 @@ export const Write = () => (
     <g transform="translate(180 50) rotate(9)"><rect x="-26" y="-17" width="52" height="34" rx="5" fill="#fff" stroke={BLUE} strokeWidth="2" /><Stroke d="M-24 -13 L0 5 L24 -13" w={2.4} c={BLUE} /></g>
   </Scene>
 );
-/** What if a mistake is on it: a whole wall of drawers, and only two cases in them. */
+/** What if it captured a mistake: a whole wall of drawers, and only two cases in them. */
 export const Cases = () => (
   <Scene>
     <Shade x={148} w={64} /><Shade x={50} />

@@ -17,7 +17,7 @@ import { AREA, IN, LASTS } from './opening.js';
  * It goes first: public/travelling-start.js asks for it before the page has any code, and the film, which keeps the machine busy for
  * seconds, waits until they have all come in (`begun`: it plays; `calm`: they are there, or it is not going to play).
  *
- * `api`: `on()`: is there anything of it to be seen; `time()`: the second it is at; `gives()`: the film is there, it goes.
+ * `api`: `on()`: is there anything of it to be seen; `lies(frame)`: where it is now, on its way to another `frame`; `time()`: the second it is at; `gives()`: the film is there, it goes.
  * Where that can't be drawn it stays away, and the page opens as it did.
  */
 const AFTER = 400; // ms: the ring on the floor has begun to draw itself
@@ -74,6 +74,12 @@ function lays(canvas, video) {
 
 const ENOUGH = 1500; // ms: it has begun to come in, and waits no longer until it can play to its end
 
+/** Where in the stage it lies, as the film has its `frame`. */
+const place = (frame, w, h) => {
+  const part = (v, of) => `${(v / of) * 100}%`;
+  return { left: part(frame.x + AREA.left * frame.tall, w), top: part(frame.y + AREA.top * frame.tall, h), width: part((AREA.right - AREA.left) * frame.tall, w), height: part((AREA.foot - AREA.top) * frame.tall, h) };
+};
+
 export default function Opening({ frame, w, h, light, api, begun, calm }) {
   const ref = useRef(null);
   const videoRef = useRef(null);
@@ -89,6 +95,7 @@ export default function Opening({ frame, w, h, light, api, begun, calm }) {
   useImperativeHandle(api, () => ({
     on: () => isRef.current === 'plays',
     time: () => Math.min(videoRef.current?.currentTime ?? 0, LASTS - 1 / 30),
+    lies(at) { if (ref.current) Object.assign(ref.current.style, place(at, w, h)); },
     gives() {
       if (isRef.current === 'gone') return;
       videoRef.current?.pause();
@@ -96,7 +103,7 @@ export default function Opening({ frame, w, h, light, api, begun, calm }) {
       if (ref.current) ref.current.style.opacity = 0;
       turns('gone');
     },
-  }), []);
+  }), [w, h]);
 
   useEffect(() => {
     const video = window.__OPENING || document.createElement('video');
@@ -174,13 +181,12 @@ export default function Opening({ frame, w, h, light, api, begun, calm }) {
   }, []);
 
   if (is === 'gone') return null;
-  const part = (v, of) => `${(v / of) * 100}%`;
   return (
     <div
       ref={ref}
       className={`trv-opening ${is}`}
       aria-hidden="true"
-      style={{ left: part(frame.x + AREA.left * frame.tall, w), top: part(frame.y + AREA.top * frame.tall, h), width: part((AREA.right - AREA.left) * frame.tall, w), height: part((AREA.foot - AREA.top) * frame.tall, h) }}
+      style={place(frame, w, h)}
     >
       <canvas ref={canvasRef} />
     </div>

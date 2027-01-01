@@ -4,7 +4,8 @@
 .trv-pg.column .trv-pg__back { height: var(--foot); }
 /* (Until the film is there: the picture of the place. It takes a while on a machine without much of a graphics card.) */
 .trv-pg.column .trv-pg__back .trv-pic { position: absolute; left: 0; bottom: 6px; width: 100%; height: calc(100% - 100px); object-fit: contain; object-position: 50% 100%; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); transition: opacity 0.6s; }
-.trv:has(.trv-film[data-plays]) .trv-pg__back .trv-pic { opacity: 0; }
+/* (The opening as a video is the film as well: with that picture behind it everybody was there twice. The owner, 2027-01-01: "ghosting on the minimised story movie box".) */
+.trv:has(:is(.trv-film[data-plays], .trv-opening.plays)) .trv-pg__back .trv-pic { opacity: 0; }
 /* (And if it doesn't come at all, that picture stays, on a ground of its own: behind it is the map then.) */
 .trv-pg.column.unfilmed .trv-pg__band { background: var(--c-wash); }
 .trv:has(.trv-film) .trv-pg.unfilmed .trv-pg__back .trv-pic { opacity: 1; }

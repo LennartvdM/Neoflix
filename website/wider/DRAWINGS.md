@@ -25,7 +25,7 @@ The voices are divided (the owner, 2026-12-25): the text is "the dry but warm gr
 
 ## Better without
 
-Whether it goes ahead, does it work, what if a mistake is on it, your team, the family, how long you keep it, and another field. The reason stands with each (`plain`).
+Whether it goes ahead, does it work, what if it captured a mistake, your team, the family, how long you keep it, and another field. The reason stands with each (`plain`).
 Two rough storyboards were taken out for it: a mistake during work (the film never shows care going wrong), and a camera in physiotherapy (nobody has told us of one; the
 story shows that as an idea, and here it would read as a fact).
 

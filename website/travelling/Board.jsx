@@ -59,7 +59,7 @@ function Colours() {
 function Letters() {
   return (
     <div className="lk-letters">
-      <div><small>Title</small><h1>What if a mistake is on it?</h1></div>
+      <div><small>Title</small><h1>What if it captured a mistake?</h1></div>
       <div><small>Heading</small><h2>What people remember afterwards</h2></div>
       <div><small>Label</small><i className="label">To take along</i></div>
       <div><small>Text</small><p>Nobody watches for the sake of finding a mistake. You look at how it went, <mark>with the people who were there</mark>.</p></div>

@@ -31,7 +31,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 1. **neoflix.care is the Framer version** since 2026-12-31, 22:51 in Amsterdam: done (`framer/LOG.md`, 14). The old site stays whole at neoflixduplicate.netlify.app, and has to: our sources link to it. So what follows is about a site that is live.
 2. **Leiden has to have seen it.** The pages say "we" and that the wording isn't the researchers'. Who is "we", and has the team read them?
-3. **The fifteen questions for Veerle** are ready to send: `wider/QUESTIONS.md`. Four of them are your own points to check: all four units happy with "They've figured out the awkward parts"; the filmed session, real or partly acted; the lawyer's last line about the name; and whether the units stand behind being paraphrased as "we".
+3. **The sixteen questions for Veerle** are ready to send: `wider/QUESTIONS.md`. Four of them are your own points to check: all four units happy with "They've figured out the awkward parts"; the filmed session, real or partly acted; the lawyer's last line about the name; and whether the units stand behind being paraphrased as "we".
 4. **The people in the real footage** are recognisable. Have they agreed to be seen on this site?
 5. **Papers with a publisher's licence:** `/publications` offers the PDFs of all six, two of them are the publisher's. Is that allowed?
 
@@ -961,6 +961,16 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - **Glasses.** Nobody here has eyes, so a brow is all there is to read; heavy, dark and coming down in the middle is a scowl. So they hang a little at the outer ends. First large, round and thick: "you picked a wrong set, these look like lab glasses"; it is the big pane that does that. Now thin, blue ("the blue rims help"), small and a little square, with hardly any pane; chosen out of six on his head. (`film-strip.mjs --swap` tries one thing otherwise in one file.)
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
+
+### 503. Everybody was there twice, and a chapter that says what it is about (2027-01-01)
+The owner: "Going from siteload quickly to the first side chapter leads to ghosting on the minimised story movie box. That's probably because the loading imposter is messing with the resizing."
+
+**It was:** the picture of the place in the column went away only for the film itself, and not for the video that stands in for it: the two lay over each other for as long as the film took to come (four to nine seconds here). And the video was at its small place at once, where the film glides.
+**Made:** the video counts as the film (`column.css`), and glides with the page's clock, there and back (`Film.jsx`, `glides`; `Opening.jsx`, `lies`).
+
+"What if it captured a mistake?" is the page's name now, in the owner's words. "And the chapter beats around the bush, it's the fear of liability. It's okay to be honest about it." It begins with that, and the court and the legal department come right after the scrollytell.
+"And it leads to a greater concern that medical staff ends up operating in a panopticon and change their behaviour accordingly": a part of its own, "Being watched while you work", with two sources we didn't have (Campbell 2023, read in full; Ravid 2022, its summary).
+What the sources don't say isn't on the page ("that would be my editorialisation"). It is question 16 for Veerle (`wider/QUESTIONS.md`).
 
 ### 502. The film points at the site (2027-01-01)
 The owner: "we're going to add subtle overlays on the video referring back to the site, the overlays are discrete subtle buttons but hovering shows the preview thumbnail".
