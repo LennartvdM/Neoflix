@@ -122,7 +122,7 @@ export const STORY = [
     id: "beside",
     tag: "Afterwards",
     mark: "They",
-    h: "Everything leans on the lead’s perspective.",
+    h: "Everything may lean on just one perspective.",
     turn: "But that’s quite hard to share in hindsight.",
     on: "Find a way",
   },

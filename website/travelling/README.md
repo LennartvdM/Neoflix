@@ -186,7 +186,7 @@ there. Don't change a word of them. (The scenes' own heads in `film/scenes/` quo
 All of it with the beats in between, as a storyboard: `node scripts/travelling-storyboard.mjs <folder>` (the beats are named in `film/storyboard.js`).
 
 1. Procedures rarely leave space for lectures. *Everyone is locked in.*
-2. Everything leans on the lead’s perspective. *But that’s quite hard to share in hindsight.*
+2. Everything may lean on just one perspective. *But that’s quite hard to share in hindsight.*
 3. So, a gopro (not affiliated) to your forehead. *And off you go!*
 4. It goes wherever you go. *And it sees what you see.*
 5. Now everyone can see what you saw. *Your hands, your words, your way with a patient.*

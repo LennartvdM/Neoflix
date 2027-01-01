@@ -100,11 +100,16 @@
 .trv-pg__leaf::before { top: 0; height: 34px; background: linear-gradient(var(--c-colleague-skin), rgba(246, 249, 254, 0)); }
 .trv-pg__leaf::after { bottom: 0; height: clamp(64px, 14vh, 110px); background: linear-gradient(0deg, var(--c-wash-light) 8%, rgba(234, 240, 249, 0)); }
 .trv-pg__leaf.above::before, .trv-pg__leaf.below::after { opacity: 1; }
-/* Walked on in the story: the text goes along at once, to the side. */
-.trv-pg__leaf.comes { animation: trv-pg-comes 0.45s cubic-bezier(0.2, 0.85, 0.2, 1) both; }
-.trv-pg__leaf.goes { animation: trv-pg-goes 0.45s cubic-bezier(0.2, 0.85, 0.2, 1) both; }
-@keyframes trv-pg-comes { from { transform: translateX(calc(var(--way) * 100%)); } }
-@keyframes trv-pg-goes { to { transform: translateX(calc(var(--way) * -100%)); } }
+/* Walked on in the story: the text goes along at once, to the side.
+   On a spring (the owner, 2027-01-01: "a bit icky and fast. Might need a more confident spring"): it starts from rest, is fastest after a tenth of a second, is there after half of one, goes 1% past it and settles.
+   It was a curve that began at its top speed and only braked. The numbers are that spring (damping 0.82, 9 a second), one for every 31 ms. The two pages move as one strip, with a margin between them; who goes on
+   before it has settled goes on from where it is (`--from`, Page.jsx). Page.jsx, TURNS, has its length as well. */
+.trv-pg__leaf { --turn: 1s cubic-bezier(0.34, 0.1, 0.2, 1); --gap: 56px; }
+@supports (animation-timing-function: linear(0, 1)) { .trv-pg__leaf { --turn: 1s linear(0, 0.0339, 0.1161, 0.2235, 0.3402, 0.4553, 0.5621, 0.657, 0.7385, 0.8063, 0.8612, 0.9046, 0.938, 0.9629, 0.981, 0.9936, 1.0019, 1.007, 1.0098, 1.011, 1.011, 1.0103, 1.0093, 1.008, 1.0067, 1.0055, 1.0043, 1.0033, 1.0025, 1.0018, 1.0013, 1.0009, 1); } }
+.trv-pg__leaf.comes { animation: trv-pg-comes var(--turn) both; }
+.trv-pg__leaf.goes { animation: trv-pg-goes var(--turn) both; }
+@keyframes trv-pg-comes { from { transform: translateX(calc(var(--way) * (100% + var(--gap)) + var(--from, 0px))); } }
+@keyframes trv-pg-goes { from { transform: translateX(var(--from, 0px)); } to { transform: translateX(calc(var(--way) * (-100% - var(--gap)))); } }
 
 .trv-pg__crumb { flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px max(var(--edge), calc(50% - 560px)); font-size: calc(15px * var(--letters)); }
 .trv-pg__crumb > a, .trv-pg__crumb > button { border: 0; background: none; padding: 10px 0; color: var(--soft); text-decoration: none; white-space: nowrap; }

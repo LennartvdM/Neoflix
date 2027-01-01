@@ -480,6 +480,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
  * the journey are still to go, or null when it is over (Travelling.jsx).
  */
 const OUT = 2000;
+const ALONE = 20000; // ms
 export default function WordsIn({ name, beat = 0, shown, lit, depth, back, still, flightRef, onLeave, asked, onPath, onRead, doored }) {
   const said = saidAt(name);
   // Who comes back to a sentence has heard it: all of it is there at once.
@@ -510,7 +511,14 @@ export default function WordsIn({ name, beat = 0, shown, lit, depth, back, still
   useEffect(() => {
     if (!lit || !shown) return undefined;
     if (still) return pass(2);
-    const timers = cues.map((at, n) => setTimeout(() => pass(n + 1), Math.max(at, 0) * 1000));
+    // At the very beginning the second sentence is about who is there, so it comes once they all are, however long that took to load (the owner, 2027-01-01: "'everyone is locked in' … should be tethered to the completion of the
+    // appearance of the characters, not pre-empt them"). If nobody ever comes it is said all the same.
+    const opened = performance.now();
+    const says = (n) => {
+      if (n < 2 || name !== 's:0' || back || flightRef.current.allIn?.() || performance.now() - opened > ALONE) pass(n);
+      else timers[n - 1] = setTimeout(() => says(n), 50);
+    };
+    const timers = cues.map((at, n) => setTimeout(() => says(n + 1), Math.max(at, 0) * 1000));
     return () => timers.forEach(clearTimeout);
   }, [name, lit, shown, still]);
   // What stood in the page before there was any code (first.js).

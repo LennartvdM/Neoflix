@@ -102,7 +102,7 @@ Since 30 December 2026 the lines are the owner's own (`SIXTEEN-SLIDES.md`, which
 - **On the way:** Time-out. The mask comes off. The doctor walks on; the crew hurries after. Heads together.
 - **What you see when the words come:** The doctor takes a step back, and wants to tell the other three.
 - **Then:** The doctor says it, and a small copy of the thought comes out. It’s thrown to the others, and blurs on its way. So this is what the three of them have: something blurry. The doctor jumps to take down the sharp one. It stays out of reach.
-- **Words now (dark / blue; a phone has the same two):** “Everything leans on the lead’s perspective.” / “But that’s quite hard to share in hindsight.”
+- **Words now (dark / blue; a phone has the same two):** “Everything may lean on just one perspective.” / “But that’s quite hard to share in hindsight.”
 - **Words last night:** “If only you could just hand it over.” / “Put into words, it blurs.”
 - **Page under it:** We already debrief
 

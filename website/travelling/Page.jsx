@@ -50,7 +50,7 @@ import { dawns, sections } from './sections.js';
 import Peeks from './peek/door.jsx';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
-const TURNS = 480; // ms: the text that goes is out of the window (page.css, trv-pg-goes)
+const TURNS = 1020; // ms: the text that goes is out of the window, and the one that comes has settled (page.css, trv-pg-goes)
 /** px between the top of the text and a part that has come to its place: at least as much as fades there (page.css, .trv-pg__leaf::before). */
 const airIn = (all) => Math.max(34, Math.min(84, 0.1 * all.clientHeight));
 /** Brings `el` to the top of the text it is in; with the drawing that belongs to it, which on a phone stands above its name. */
@@ -778,7 +778,7 @@ function stands(el, { to, below, end }) {
 }
 
 /** One text, with its own scroll. Where there is more of it, above or below, it fades away there. `goes`: it is on its way out, to that side. */
-function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread, does }) {
+function Leaf({ slug, anchor, glides, comes, goes, from, wide, side, on, along, thread, does }) {
   const ref = useRef(null);
   const settles = useRef(null); // the part it was opened at, for as long as things above it may still find their place
   const opened = useRef(false);
@@ -863,7 +863,7 @@ function Leaf({ slug, anchor, glides, comes, goes, wide, side, on, along, thread
     };
   }, []);
   return (
-    <div className={`trv-pg__leaf${goes ? ' goes' : comes ? ' comes' : ''}`} style={{ '--way': goes || comes || 0, '--wide': `${wide}px` }} inert={goes ? '' : undefined} aria-hidden={goes ? true : undefined}>
+    <div className={`trv-pg__leaf${goes ? ' goes' : comes ? ' comes' : ''}`} style={{ '--way': goes || comes || 0, '--from': `${from}px`, '--wide': `${wide}px` }} inert={goes ? '' : undefined} aria-hidden={goes ? true : undefined}>
       <div className="trv-pg__scroll" ref={ref} onScroll={looks}>
         <div>{isContents ? <Contents does={does} side={side} thread={thread} /> : <Place slug={slug} does={does} on={on} along={along} thread={thread} side={side} />}</div>
       </div>
@@ -1028,11 +1028,15 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
     if (el) bring(el, calm() ? 'auto' : 'smooth');
     else does.onFollow(lead);
   };
+  const paperRef = useRef(null);
   // The one that is there, and while they change the one that goes.
-  const [leaves, setLeaves] = useState({ nr: 0, slug, comes: 0, was: null });
+  const [leaves, setLeaves] = useState({ nr: 0, slug, comes: 0, from: 0, was: null });
   if (leaves.slug !== slug) {
     const to = way || (ORDER.indexOf(slug) > ORDER.indexOf(leaves.slug) ? 1 : -1);
-    setLeaves({ nr: leaves.nr + 1, slug, comes: calm() ? 0 : to, was: calm() ? null : { nr: leaves.nr, slug: leaves.slug } });
+    // (Who goes on before the last turn has settled goes on from where that page is now, and doesn't see it jump.)
+    const there = leaves.was && paperRef.current?.querySelector('.trv-pg__leaf:not(.goes)');
+    const from = there ? there.getBoundingClientRect().left - there.parentElement.getBoundingClientRect().left : 0;
+    setLeaves({ nr: leaves.nr + 1, slug, from, comes: calm() ? 0 : to, was: calm() ? null : { nr: leaves.nr, slug: leaves.slug } });
   }
   useEffect(() => {
     if (!leaves.was) return undefined;
@@ -1082,7 +1086,6 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const chooses = (thread) => { setAlong(thread && { id: thread.id, n: null, d: 0 }); if (thread) showsStrand(); }; // (chosen in the contents, without a column)
   const walksRef = useRef(walks);
   walksRef.current = walks;
-  const paperRef = useRef(null);
   const pageRef = useRef(null);
   useLayoutEffect(() => (shuts ? clears(pageRef.current) : enters ? assembles(pageRef.current, { film: !unfilmed }) : undefined), [shuts]);
   useEffect(() => forward(pageRef.current), []); // (what one points at takes a step forward)
@@ -1120,7 +1123,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   }, [band || side, shuts]);
   const home = isContents ? null : homeOf(slug);
   const name = isContents ? { tag: 'Contents', h: WELCOME.title } : { tag: is.s != null && pageUnder({ s: is.s }) === slug ? STORY[is.s].tag : placeName(home), h: PLACES[slug].title }; // (where two or three places share a page: the one the film is at)
-  const { nr, comes, was } = leaves;
+  const { nr, comes, from, was } = leaves;
   // How wide the paper is going to be: the text is laid out for that at once, and the paper moves over it. The one that goes keeps what it had.
   const wide = window.innerWidth - side;
   // Along a thread, where one is on it: the section one is reading; else the stop one went to, or the first on this page.
@@ -1162,7 +1165,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
         </nav>
         <div className="trv-pg__leaves">
           {/* (The one that is there first: so the one that goes is not moved in the document, and stays where it was scrolled to.) */}
-          {[{ nr, slug, anchor, comes }, was && { ...was, goes: comes }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} glides={way !== 0} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone, onTucks: setTucks }} />)}
+          {[{ nr, slug, anchor, comes, from }, was && { ...was, goes: comes, from }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} glides={way !== 0} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone, onTucks: setTucks }} />)}
         </div>
       </div>
       {shuts || phone ? null : <Peeks page={pageRef} slug={slug} />}

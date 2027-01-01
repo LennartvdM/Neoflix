@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Opening from './Opening.jsx';
+import { IN } from './opening.js';
 import { leftWalk } from '../walk.js';
 import { BACK, INTO, LIES as REST, lands } from '../into.js';
 import { makePace } from './pace.js';
@@ -192,6 +193,8 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
 
   // For the words that stand in the picture (Words.jsx): how far off a scene's
   // room is now, and where a point of the scene is, in the stage's pixels.
+  // Whether everybody of the first scene has come in: in the video, or in the film where that doesn't play (the second sentence waits for it).
+  flightRef.current.allIn = () => (plays ? timeRef.current : bakedRef.current?.on() ? bakedRef.current.time() : 0) >= IN;
   flightRef.current.away = (name) => stageRef.current?.away(name) ?? null;
   flightRef.current.says = (name) => (still ? -1 : (stageRef.current?.says(name) ?? -1));
   flightRef.current.prints = (name) => (still ? null : stageRef.current?.prints(name) ?? null);

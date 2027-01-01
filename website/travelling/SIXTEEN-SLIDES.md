@@ -1,4 +1,4 @@
-<!-- The owner's own document, word for word (sent 2026-12-30). Don't edit it: `scripts/travelling-check.mjs` holds the story's lines against the table. How it was built: EXPLORATION.md, 464 and on. Taken back by the owner on 2026-12-31: the sentence of slide 1 and its end on slide 10 ("The characters (except for the laywer) shouldn't speak"; 485). And the line of slide 3 is the owner's newer one of that day: "So, a gopro (no capitals) to your forehead". -->
+<!-- The owner's own document, word for word (sent 2026-12-30). Don't edit it: `scripts/travelling-check.mjs` holds the story's lines against the table. How it was built: EXPLORATION.md, 464 and on. Taken back by the owner on 2026-12-31: the sentence of slide 1 and its end on slide 10 ("The characters (except for the laywer) shouldn't speak"; 485). And the line of slide 3 is the owner's newer one of that day: "So, a gopro (no capitals) to your forehead". The line of slide 2 is theirs of 2027-01-01: "everything may lean on just one perspective". -->
 
 # Neoflix: the sixteen slides
 
@@ -28,7 +28,7 @@ During a procedure the lead has information the rest of the team doesn't, and th
 | | Slide | Dark | Blue | Chapter |
 |---|---|---|---|---|
 | 1 | In the room | Procedures rarely leave space for lectures. | Everyone is locked in. | We already debrief |
-| 2 | Afterwards | Everything leans on the lead's perspective. | But that's quite hard to share in hindsight. | What people remember afterwards |
+| 2 | Afterwards | Everything may lean on just one perspective. | But that's quite hard to share in hindsight. | What people remember afterwards |
 | 3 | An idea | So, a gopro (not affiliated) to your forehead. | And off you go! | Being recorded yourself |
 | 4 | A camera on | It goes wherever you go. | And it sees what you see. | What if a mistake is on it? |
 | 5 | On film | Now everyone can see what you saw. | Your hands, your words, your way with a patient. | Does it work? |

@@ -961,6 +961,19 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 496. "Everyone is locked in." waits for everyone (2027-01-01)
+
+**The owner:** "'everyone is locked in' then hits too early, it should be tethered to the completion of the appearnce of the characters, not pre-empt them". It had a stopwatch of its own (1.6 s from the opening of the page), and the characters come when their video can play.
+**Now** it asks the picture: once everybody has come in (`IN` in `film/opening.js`, second 2.2 of the scene), in the video or in the film where that doesn't play. If nobody ever comes it is said after twenty seconds. And slide 2, in the owner's words: "Everything may lean on just one perspective."
+Also: `--only into` found a drawing out of its place; the check's own pointer lay on it (what one points at takes a step forward). The pointer goes aside now. **Kept.**
+
+### 495. A page turns on a spring (2027-01-01)
+
+**The owner:** "The pagenation transitions feel a bit icky and fast. Might need a more confident spring". **Seen:** the turn began at its top speed (about 7500 px a second, in a window of 1185) and only braked, so half of it was over in two or three frames: a jump with a soft
+end. **Now** a true spring (damping 0.82, 9 a second): from rest, fastest after a tenth of a second at less than half that speed, there after half a second, 1% past it, settled. The two pages go as one strip with 56 px between them. Because it takes longer, somebody may
+go on before it has settled: that page goes on from where it is. **Learned:** the first version of that took the whole page away (it read a ref declared further down); nothing in the build sees that, only going on in the middle of a turn does, so that is a check now
+(`travelling-pages.mjs --only ends`). **Kept.**
+
 ### 494. Slow clicks (2027-01-01)
 
 **Expected:** that somebody who clicks slowly is still carried one click past a section, for that click is made before one sees that it has come. **Seen:** yes, two clicks 600 ms apart ended 99 px past it. A click counts as a new one only once the text has come to rest, where it was from 8 px before it: now 0. A third one goes on, and should. Who is in a hurry: unchanged. **Kept.**

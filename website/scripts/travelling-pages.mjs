@@ -525,6 +525,29 @@ const byEnds = async () => {
   if (!(await page.$('.trv-pg__leaf:not(.goes) .trv-pg__on .ready'))) await turns(1, 100);
   await turns(1, 100);
   await is('on from the end of the contents', first, 'top', '');
+  // On again while the page is still turning: it goes on from where it is (Page.jsx, `from`).
+  const [was, then] = await page.evaluate(async () => {
+    const leaf = () => document.querySelector('.trv-pg__leaf:not(.goes)');
+    const at = (l) => Math.round(l.getBoundingClientRect().left - l.parentElement.getBoundingClientRect().left);
+    const turned = async (from) => { for (let n = 0; n < 200 && leaf() === from; n += 1) await new Promise(requestAnimationFrame); };
+    const held = (ms) => document.querySelectorAll('.trv-pg__leaf').forEach((l) => l.getAnimations().forEach((a) => { a.pause(); a.currentTime = ms; }));
+    const [one] = [leaf()];
+    one.querySelector('.trv-pg__on a.next').click();
+    await turned(one);
+    held(250);
+    const two = leaf();
+    const before = at(two);
+    two.querySelector('.trv-pg__on a.next').click();
+    await turned(two);
+    if (!leaf()) return [before, 'no page at all'];
+    held(0);
+    const after = at(two);
+    document.querySelectorAll('.trv-pg__leaf').forEach((l) => l.getAnimations().forEach((a) => a.play()));
+    return [before, after];
+  });
+  if (was < 20 || was !== then) faults.push(`ends: on in the middle of a turn: the page was at ${was} px, and then ${then}`);
+  await page.waitForTimeout(1600);
+  await is('on twice', PLACES[ORDER[2]].title, 'top', '');
   await context.close();
 };
 // Every section of a page is met where it begins, by whoever turns the wheel, on and back (travelling/sections.js; the owner, 2026-12-29: "a subtle scroll snap that the user can feel as a new distinct section").
@@ -675,6 +698,8 @@ const intoAndBack = async () => {
     await opens();
     await page.mouse.move(300, 500);
     await page.mouse.wheel(0, 60);
+    await page.waitForTimeout(100);
+    await page.mouse.move(4, 500); // (a drawing one points at takes a step forward: that is not coming in)
     await settles();
     const again = await lies();
     if (again.moved.length || again.faint.length || again.enters) fault(`${how}: opened again, it is not all there: ${JSON.stringify(again)}`);
