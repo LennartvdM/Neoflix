@@ -241,9 +241,13 @@
 .trv-pg__number a { color: #fff; }
 
 .trv-pg__passage { padding: 6px 0 6px 28px; border-left: 3px solid var(--mint); }
-.trv-pg__passage blockquote { font: 400 calc(19px * var(--letters))/1.65 var(--text); color: var(--brand); }
-.trv-pg__passage figcaption { margin-top: 16px; font-size: calc(14px * var(--letters)); color: var(--soft); }
-.trv-pg__passage small { margin-left: 8px; font-size: calc(13px * var(--letters)); color: var(--ink-mute); }
+/* What somebody wrote or said, word for word: in the letter of the titles, between quotation marks, and the first of those outside the text. */
+.trv-pg__passage blockquote { font: 400 calc(21px * var(--letters))/1.5 var(--display); letter-spacing: -0.005em; color: var(--brand); text-wrap: pretty; }
+.trv-pg__passage blockquote p { text-indent: -0.44em; }
+.trv-pg__passage blockquote p + p { margin-top: 0.7em; }
+.trv-pg__passage figcaption b { font-weight: 600; color: var(--ink); }
+.trv-pg__passage figcaption { margin-top: 14px; font-size: calc(14px * var(--letters)); color: var(--soft); }
+.trv-pg__passage small { display: block; margin-top: 3px; font-size: calc(13px * var(--letters)); color: var(--ink-mute); }
 
 .trv-pg__history { padding: 30px 34px 32px; border-radius: calc(16px * var(--corners)); background: var(--c-card); }
 .trv-pg__history h2 { font-size: calc(21px * var(--letters)); }

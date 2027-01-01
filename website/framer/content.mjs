@@ -42,7 +42,7 @@ const KINDS = {
   steps: ({ steps }, start) => `<ol${start > 1 ? ` start="${start}"` : ''}>${steps.map(({ title, text }) => `<li><p><strong>${esc(title)}</strong>${text ? ` ${line(text)}` : ''}</p></li>`).join('')}</ol>`,
   list: ({ lines }) => `<ul>${lines.map((l) => `<li><p>${line(l)}</p></li>`).join('')}</ul>`,
   number: ({ figure, what }) => `<h3>${esc(figure)}</h3><p>${line(what)}</p>`,
-  passage: ({ text, who }) => `<blockquote>${paragraphs(text).map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote><p>${who ? `${esc(who)}. ` : ''}Word for word.</p>`,
+  passage: ({ text, who }) => `<blockquote>${paragraphs(text).map((p, n, all) => `<p>“${esc(p)}${n === all.length - 1 ? '”' : ''}</p>`).join('')}</blockquote><p>${who ? `${esc(who)}. ` : ''}Word for word.</p>`,
   dialogue: ({ lines, at }) => `${lines.map(({ who, text }) => `<p><strong>${esc(who)}</strong> ${esc(text)}</p>`).join('')}<p>Word for word, from the film’s subtitles${at != null ? `, from ${clock(at)}` : ''}.</p>`,
   history: ({ text }) => prose(text),
   text: ({ text }) => prose(text),

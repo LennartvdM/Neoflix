@@ -32,8 +32,9 @@ export const endOf = (lines) => (cueOf(lines.at(-1).text)?.end ?? 0) + BEFORE;
 export function Said({ text, to }) {
   const cue = cueOf(text);
   const along = useReel((s) => (cue && s.on && s.t >= cue.t - BEFORE - 0.1 && s.t < cue.end + 0.1 ? Math.round(Math.max(0, Math.min(1, (s.t - cue.t) / (cue.end - cue.t))) * 50) / 50 : -1));
-  if (!FILE || !cue) return text;
-  return <FilmAt at={Math.max(0, cue.t - BEFORE)} to={to} className={`trv-said${along >= 0 ? ' now' : ''}`} style={along >= 0 ? { '--along': along } : undefined} title={`Hear it, at ${clock(cue.t)} in the film`}>{text}</FilmAt>;
+  const said = `“${text}”`; // (the marks say: this is word for word)
+  if (!FILE || !cue) return said;
+  return <FilmAt at={Math.max(0, cue.t - BEFORE)} to={to} className={`trv-said${along >= 0 ? ' now' : ''}`} style={along >= 0 ? { '--along': along } : undefined} title={`Hear it, at ${clock(cue.t)} in the film`}>{said}</FilmAt>;
 }
 
 /** A picture of the film at second `t`, out of the one sheet with all of them (scripts/film-web.mjs); nothing without that sheet. */

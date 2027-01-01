@@ -227,6 +227,7 @@
 .nfg-talk dd { position: relative; align-self: center; padding: 15px 22px 17px; border-radius: calc(20px * var(--corners)); background: var(--c-card); font-size: calc(16px * var(--letters)); line-height: 1.5; color: var(--ink); }
 .nfg-talk dl > div:not(.again) dd::before { content: ''; position: absolute; bottom: 20px; left: -7px; width: 16px; height: 16px; border-radius: 0 0 0 4px; background: inherit; rotate: 45deg; }
 .nfg-talk dl > .right:not(.again) dd::before { left: auto; right: -7px; }
+.nfg-talk dd { text-indent: -0.42em; } /* (the opening mark stands outside the lines) */
 .nfg-talk .right dd { background: var(--c-doctor-wash); }
 .nfg-talk .chair dd { background: var(--brand); color: #fff; }
 .nfg-talk > .trv-pg__small { margin-top: 20px; }
@@ -522,7 +523,7 @@
 .nfg-along__piece svg { display: block; width: 100%; height: auto; margin-top: auto; overflow: visible; }
 .nfg-along__piece dl { display: grid; gap: 6px; margin-top: 8px; margin-bottom: 8px; }
 .nfg-along__piece dl > div { max-width: 86%; justify-self: start; padding: 6px 13px; border-radius: calc(14px * var(--corners)) calc(14px * var(--corners)) calc(14px * var(--corners)) 4px; background: var(--c-nurse-wash); font-size: calc(15.5px * var(--letters)); line-height: 1.4; color: var(--ink); } .nfg-along__piece dl > .right { justify-self: end; border-radius: calc(14px * var(--corners)) calc(14px * var(--corners)) 4px calc(14px * var(--corners)); background: var(--c-doctor-wash); }
-.nfg-along__piece dl > div > * { display: inline; margin: 0; } .nfg-along__piece dt { font-size: calc(14px * var(--letters)); color: var(--soft); } .nfg-along__piece dt::after { content: ' '; white-space: pre; } .nfg-along__piece .again dt { display: none; }
+.nfg-along__piece dl > div > * { display: inline; margin: 0; } .nfg-along__piece dt { margin-right: 3px; font-size: calc(14px * var(--letters)); font-weight: 600; color: var(--ink); } .nfg-along__piece dt::after { content: ' '; white-space: pre; } .nfg-along__piece .again dt { display: none; }
 .nfg-along .tube { fill: none; stroke: var(--c-nurse-body); stroke-width: 13; } .nfg-along .ring { fill: none; stroke: var(--doctor); stroke-width: 3; }
 .nfg-along__time { position: absolute; bottom: 24px; left: var(--piece); right: var(--piece); height: 8px; border-radius: 4px; background: var(--c-none); }
 .nfg-along__time i { position: absolute; inset: 0; border-radius: 4px; background: var(--c-doctor-cap); transform-origin: 0 0; transform: scaleX(var(--gone, 1)); }

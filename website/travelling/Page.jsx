@@ -326,10 +326,11 @@ function Part({ part, id, does, count }) {
     );
   }
   if (kind === 'passage') {
+    const [who] = /^[^,(]*[^,( ]/.exec(part.who || '') || ['']; // (the name; what it says after that is about the name)
     return (
       <figure className="trv-pg__passage">
-        <blockquote>{paragraphs(part.text).map((p) => <p key={p}>{p}</p>)}</blockquote>
-        <figcaption>{part.who || <Froms names={part.from} does={does} />}<small>Word for word.{part.who && part.from ? <> From: <Froms names={part.from} does={does} />.</> : null}</small></figcaption>
+        <blockquote>{paragraphs(part.text).map((p, n, all) => <p key={p}>“{p}{n === all.length - 1 ? '”' : ''}</p>)}</blockquote>
+        <figcaption>{part.who ? <><b>{who}</b>{part.who.slice(who.length)}</> : <Froms names={part.from} does={does} />}<small>Word for word.{part.who && part.from ? <> From: <Froms names={part.from} does={does} />.</> : null}</small></figcaption>
       </figure>
     );
   }

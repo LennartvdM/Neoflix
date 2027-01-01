@@ -961,6 +961,12 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 499. Quotes that look like quotes (2027-01-01)
+
+**The owner:** "there's a lot of quotes in the chapters, make them more clearly quotes. The design is good but I mean typographically". **Seen:** a passage out of a paper was set as an ordinary paragraph with a line beside it, without a single quotation mark, and in the half hour as one long picture the name of
+who speaks ran on into what is said. **Now** one rule: what is word for word stands between quotation marks, and nothing else does (the units' answers are paraphrased, and have none). A passage is in the letter of the titles, a little larger, its opening mark outside the lines; under it the name, and
+on a line of its own where it is from. In the balloons the opening mark stands outside the lines as well. **Kept.**
+
 ### 498. The session film comes into the site (2027-01-01)
 
 **The owner:** "the main weakness is that the site draws heavily from the movie … but the whole thing is hosted on vimeo out of our reach", and later: "build a player that's fit for this site, cut segment it, chapterise it … whatever it requires to bring the movie back into the site".

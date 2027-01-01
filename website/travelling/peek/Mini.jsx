@@ -60,7 +60,7 @@ const Table = ({ part }) => {
   );
 };
 const Lines = ({ lines, numbered }) => <ol className={`pk-lines${numbered ? ' numbered' : ''}`}>{lines.slice(0, 5).map((l, n) => <li key={n}><i>{numbered ? n + 1 : null}</i><span>{l}</span></li>)}</ol>;
-const Words = ({ children, quote, who }) => <div className={`pk-words${quote ? ' quote' : ''}`}><p>{children}</p>{who ? <b>{who}</b> : null}</div>;
+const Words = ({ children, quote, who }) => <div className={`pk-words${quote ? ' quote' : ''}`}><p>{children}{quote ? '”' : null}</p>{who ? <b>{who}</b> : null}</div>;
 
 function Section({ page, part }) {
   const look = looksLike(page, part);
@@ -76,7 +76,7 @@ function Plain({ part }) {
   if (part.kind === 'list') return <Lines lines={part.lines.map(plain)} />;
   if (part.kind === 'number') return <div className="pk-number"><b>{part.figure}</b><p>{plain(part.what)}</p></div>;
   if (part.kind === 'passage') return <Words quote who={part.who}>{plain(part.text)}</Words>;
-  if (part.kind === 'dialogue') return <div className="pk-talk">{part.lines.slice(0, 3).map((l, n) => <p key={n}><b>{l.who}</b>{l.text}</p>)}</div>;
+  if (part.kind === 'dialogue') return <div className="pk-talk">{part.lines.slice(0, 3).map((l, n) => <p key={n}><b>{l.who}</b>“{l.text}”</p>)}</div>;
   // (Whatever else there will be: its first words.)
   return <Words>{plain(paragraphs(part.text || part.what || part.lines?.[0]?.text || part.lines?.[0] || part.name || '')[0])}</Words>;
 }

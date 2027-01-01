@@ -789,7 +789,7 @@ const byFilm = async () => {
     await page.waitForTimeout(700);
     const stood = (await quote.boundingBox()).y;
     await press(quote);
-    await until('a quote', ({ t, plays, frame, now }) => plays && t > 225 && t < 236 && /(column|foot) on/.test(frame) && now?.startsWith('Currently'));
+    await until('a quote', ({ t, plays, frame, now }) => plays && t > 225 && t < 236 && /(column|foot) on/.test(frame) && now?.startsWith('“Currently'));
     if (Math.abs((await quote.boundingBox()).y - stood) > 1) fault('the text moves when a quote plays');
     if (!phone) await until('beside it', ({ says }) => says === 'A senior nurse is worried');
     await page.evaluate(() => { window.REEL.currentTime = 254.6; });

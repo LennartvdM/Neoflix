@@ -30,7 +30,7 @@ const under = (x, n, all) => `<div class="m" id="${idOf(x)}">${x.name ? `<h4>${e
   steps: () => `<ol start="${countBefore(all, n) + 1}">${x.steps.map((s) => `<li><b>${esc(s.title)}.</b>${s.text ? ` ${line(s.text)}` : ''}</li>`).join('')}</ol>`,
   list: () => `<ul>${x.lines.map((l) => `<li>${line(l)}</li>`).join('')}</ul>`,
   number: () => `<p><b class="fig">${esc(x.figure)}</b> ${line(x.what)}</p>`,
-  passage: () => `<blockquote><p>${esc(x.text)}</p><footer>${esc(x.who)}</footer></blockquote>`,
+  passage: () => `<blockquote><p>“${esc(x.text)}”</p><footer>${esc(x.who)}</footer></blockquote>`,
   dialogue: () => `<dl class="d">${x.lines.map((l) => `<dt>${esc(l.who)}</dt><dd>${esc(l.text)}</dd>`).join('')}</dl>`,
   clip: () => `<div class="cl">${x.clips.map((c) => `<figure><img alt="${esc(c.alt)}" src="data:image/webp;base64,${readFileSync(resolve(docs, '../website/public/travelling/clips', `${c.src.split('/').pop().replace('.mp4', '')}.webp`)).toString('base64')}"><figcaption>${esc(c.what)}</figcaption></figure>`).join('')}</div>`,
   history: () => p(paragraphs(x.text)), text: () => p(paragraphs(x.text)),
