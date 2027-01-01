@@ -813,6 +813,24 @@ const byFilm = async () => {
       if (!over) fault('the title beside the text is not to be seen while the film plays');
     }
 
+    // The small buttons in the picture (reel/signs.js): point at one and what it leads to is there, and the film holds; press it and one is there, and the film waits.
+    await page.evaluate(() => { window.REEL.currentTime = 171; });
+    const sign = page.locator('.trv-reel.on .trv-reel__at:not(.goes) .trv-reel__sign');
+    await sign.waitFor({ timeout: 6000 }).catch(() => fault('no sign in the picture'));
+    if (phone) {
+      if (!(await sign.locator('span').isVisible())) fault('a sign doesn’t say where it leads, where nobody can point');
+      await sign.tap();
+    } else {
+      await sign.hover();
+      await page.locator('.pk[data-in=film]', { hasText: 'How they went about it' }).waitFor({ timeout: 6000 }).catch(() => fault('a sign shows nothing of where it leads'));
+      await until('pointing at a sign', ({ plays }) => !plays);
+      await page.mouse.move(300, 500, { steps: 4 });
+      await until('no longer pointing at it', ({ plays }) => plays);
+      await sign.click();
+    }
+    await page.waitForURL('**/questions/two-units**', { timeout: 15000 }).catch(() => fault('a sign doesn’t lead to its page'));
+    await until('after a sign', ({ plays, frame }) => !plays && /(column|foot) on/.test(frame));
+
     await page.goto(`${base}/questions/a-session/`);
     const begin = page.locator('.trv-reel__begin');
     await begin.waitFor({ timeout: 20000 });

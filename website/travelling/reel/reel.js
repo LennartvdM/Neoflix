@@ -14,6 +14,7 @@ const FADES = 420; // ms: reel.css has the same
 let is = { on: false, host: 'side', at: 0, to: null, t: 0, plays: false, waits: false, rests: false, fails: false, from: null, subtitles: true };
 let film = null;
 let leaves = 0;
+let looked = false; // it holds because somebody looks at a sign in it
 const all = new Set();
 const say = (more) => { is = { ...is, ...more }; all.forEach((tell) => tell()); };
 const listen = (tell) => { all.add(tell); return () => all.delete(tell); };
@@ -21,17 +22,17 @@ const listen = (tell) => { all.add(tell); return () => all.delete(tell); };
 export const useReel = (pick) => useSyncExternalStore(listen, () => pick(is), () => pick(is));
 
 const waitsToGo = () => { clearTimeout(leaves); leaves = setTimeout(close, STAYS); };
-function looks() {
+function tracks() {
   const t = film.currentTime;
   if (is.to != null && t >= is.to) { film.pause(); say({ t, to: null, rests: true }); waitsToGo(); } else if (Math.abs(t - is.t) > 0.1) say({ t });
 }
-function runs() { if (film.paused) return; looks(); requestAnimationFrame(runs); }
+function runs() { if (film.paused) return; tracks(); requestAnimationFrame(runs); }
 function theFilm() {
   if (film) return film;
   film = document.createElement('video');
   film.playsInline = true;
   film.preload = 'none';
-  const on = { playing: () => { say({ plays: true, waits: false, fails: false, rests: false }); runs(); }, pause: () => say({ plays: false }), waiting: () => say({ waits: true }), seeked: looks, timeupdate: looks,
+  const on = { playing: () => { say({ plays: true, waits: false, fails: false, rests: false }); runs(); }, pause: () => say({ plays: false }), waiting: () => say({ waits: true }), seeked: tracks, timeupdate: tracks,
     ended: () => { say({ plays: false, rests: true }); waitsToGo(); }, error: () => say({ plays: false, waits: false, fails: true }) };
   Object.entries(on).forEach(([name, f]) => film.addEventListener(name, f));
   // (An iPhone's whole screen is the video alone, without our subtitles over it: there the film has to have them itself.)
@@ -59,7 +60,7 @@ export const puts = (el) => { if (is.on && film.parentNode !== el) { const plays
 /** Play from second `at`; `from`: [left, top, right, bottom] in the window of what was pressed (over the story it grows out of that); `to`: where the quote is over (none: it goes on). Says whether it can: if not, whoever asked is a link to Vimeo. */
 export function press(at, { to = null, host = 'side', poster, from = null } = {}) {
   if (!FILE || !frames.size) return false;
-  clearTimeout(leaves);
+  clearTimeout(leaves); looked = false;
   theFilm();
   if (!film.src || film.error) { if (poster) film.poster = poster; film.src = `${FILE}#t=${at}`; } else film.currentTime = at;
   say({ on: true, host: frames.has(host) ? host : 'side', at, to, t: at, from, waits: true, rests: false, fails: false });
@@ -70,7 +71,15 @@ export function press(at, { to = null, host = 'side', poster, from = null } = {}
 export const subtitles = () => say({ subtitles: !is.subtitles });
 /** To another frame, where it was. */
 export const moves = (host) => { if (is.on && is.host !== host && frames.has(host)) say({ host }); };
-export const holds = () => { clearTimeout(leaves); if (film.paused) { say({ rests: false }); starts(); } else film.pause(); };
+export const holds = () => { clearTimeout(leaves); looked = false; if (film.paused) { say({ rests: false }); starts(); } else film.pause(); };
+/** Somebody looks at a sign in the picture (Signs.jsx), or has looked: meanwhile it holds, if it played. */
+export function looks(at) {
+  if (at ? film.paused : !looked) return;
+  looked = at;
+  if (at) film.pause(); else if (is.on) starts();
+}
+/** It stays where it is, and waits beside the text: somebody went to read. */
+export const waitsThere = () => { clearTimeout(leaves); looked = false; film.pause(); moves('side'); };
 export const seeks = (t) => { clearTimeout(leaves); film.currentTime = t; say({ t, to: null, rests: false }); };
 /** So many seconds on, or back. */
 export const hops = (d) => { seeks(Math.max(0, Math.min(lengthOf(Infinity) - 1, film.currentTime + d))); return true; };
@@ -79,6 +88,7 @@ export const minds = (there) => { clearTimeout(leaves); if (!there && is.on && i
 export function close() {
   clearTimeout(leaves);
   if (!is.on) return;
+  looked = false;
   say({ on: false, to: null, rests: false });
   const began = performance.now();
   const fades = () => {

@@ -13,6 +13,7 @@ to Vimeo, as before.
 | `moments.js` | What is said when (from `system/content/session-film.js`), and the film's fifteen chapters, each with where these pages go on about it. Node-safe. |
 | `Reel.jsx` | The frames it can stand in, the line with the chapters, the list of chapters, and what asks it to play (`FilmAt`, `Said`). |
 | `subtitles.js` | What is being said, in English, in the picture: everybody in the film speaks Dutch. On, unless one switches it off. |
+| `signs.js`, `Signs.jsx` | The small buttons in the picture, each to what these pages say about what one sees there: which, when, on what, where to. `signs-go.js` (made) is where each of them goes. |
 | `reel.css` | All of its looks. |
 
 ## Where it plays
@@ -24,6 +25,14 @@ to Vimeo, as before.
   space, five seconds on or back, Escape. Beside it is what is in it, and where to read on.
 
 A quote plays to its own end, a part that is named in the column to the end of that part; then it waits seven seconds for who wants to hear more, and goes. It never plays by itself.
+
+## The signs
+
+The owner, 2027-01-01: "subtle overlays on the video referring back to the site … discrete subtle buttons but hovering shows the preview thumbnail". One at a time, on a thing and never on a face, four seconds at least; on a title under
+the words. Pointing at one holds the film and shows the glimpse of `peek/`; pressing it goes there, and the film waits. Where nobody can point the button has its name.
+
+A new one is a row in `signs.js`: from, to, what it is on (`[second, x, y]` in hundredths of the picture), and the address. Then `python3 scripts/film-signs.py <the film> <folder>` follows that thing through the shot (the camera is in
+somebody's hand) and puts pictures in the folder: look at them, for what walks in front of it. The build fails on an address that isn't there, one that is there too short, and two at once. In another cut of the film all of them have to be looked at again.
 
 ## The film
 

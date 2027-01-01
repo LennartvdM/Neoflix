@@ -7,10 +7,32 @@
 @keyframes trv-reel-waits { from { background-position: 125% 0; } to { background-position: -25% 0; } }
 
 /* What is being said: on a dark ground of its own, because what is behind it is mostly white coats. */
-.trv-reel__subtitle { position: absolute; inset: auto 4% 5%; margin: 0; text-align: center; font: 600 clamp(13px, 2.9cqw, 30px)/1.5 var(--text); color: #fff; pointer-events: none; transition: bottom 0.25s; }
+.trv-reel__subtitle { position: absolute; inset: auto 4% 5%; max-width: none !important; margin: 0; text-align: center; font: 600 clamp(13px, 2.9cqw, 30px)/1.5 var(--text); color: #fff; pointer-events: none; transition: bottom 0.25s; }
 .trv-reel__subtitle q { display: block; max-width: 25em; margin: 0 auto; quotes: none; text-wrap: balance; }
 .trv-reel__subtitle span { padding: 0.16em 0.5em 0.2em; border-radius: 0.35em; background: rgba(20, 20, 58, 0.78); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .trv-reel:fullscreen:is(:hover, :focus-within) .trv-reel__subtitle { bottom: 110px; }
+
+/* The signs: small buttons on things in the picture, each to what these pages say about it (Signs.jsx). Quiet, until somebody is near. */
+.trv-reel__signs { position: absolute; inset: 0; pointer-events: none; }
+.trv-reel:fullscreen .trv-reel__signs { inset: 0; margin: auto; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); }
+.trv-reel__at { position: absolute; inset: 0; animation: trv-reel-sign 0.42s both; transition: opacity 0.3s, filter 0.3s; }
+.trv-reel__at.goes { opacity: 0; filter: blur(5px); }
+@keyframes trv-reel-sign { from { opacity: 0; filter: blur(5px); } }
+.trv-reel a.trv-reel__sign { position: absolute; left: -13px; top: -13px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; text-decoration: none; background: rgba(20, 20, 58, 0.5); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75); opacity: 0.6; pointer-events: auto; transition: opacity 0.18s, background-color 0.18s, color 0.18s, scale 0.2s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.trv-reel__sign::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; }
+.trv-reel__sign i { width: 10px; height: 9px; background: linear-gradient(currentColor 0 0) 0 0 / 10px 1.6px, linear-gradient(currentColor 0 0) 0 50% / 10px 1.6px, linear-gradient(currentColor 0 0) 0 100% / 6px 1.6px; background-repeat: no-repeat; }
+.trv-reel__sign span { display: none; }
+.trv-reel__picture:hover .trv-reel__sign { opacity: 0.9; }
+.trv-reel a.trv-reel__sign:is(:hover, :focus-visible) { opacity: 1; color: var(--brand); background: #fff; scale: 1.16; }
+.trv-reel__sign:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.trv-reel.stage .trv-reel__sign, .trv-reel:fullscreen .trv-reel__sign { zoom: 1.15; }
+/* Where nobody points it says where it leads, and stands still in the corner. */
+@media (hover: none) {
+  .trv-reel__at { transform: none !important; }
+  .trv-reel a.trv-reel__sign { left: 8px; top: 8px; display: flex; gap: 7px; width: auto; max-width: calc(100% - 40px); height: 28px; padding: 0 12px 0 10px; border-radius: 14px; background: rgba(20, 20, 58, 0.72); box-shadow: none; opacity: 1; font: 500 13px/1 var(--text); }
+  .trv-reel__sign i { flex: none; }
+  .trv-reel__sign span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.3; }
+}
 
 /* Beside the text: in the cartoon's own place, which goes out of sight behind it. */
 .trv-reel:is(.column, .foot, .stage) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.42s, visibility 0s 0.42s; }

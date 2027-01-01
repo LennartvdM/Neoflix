@@ -26,6 +26,8 @@ Two short lists, and **the lower of the two decides** (`levels.js`). Nothing is 
 | "On this page" | 2 | beside the list; over it where it is a row |
 | a result of looking something up | 2 | beside the list |
 | "What there is to use" | 2 | beside the list |
+| a sign in the picture of the session film | 2 | over the text where the film is beside it, else next to it; under the words of a title |
+| a chapter's "Read", beside the large film | 2 | beside the list, over the film |
 | a page in the contents | 3 | beside the list |
 | "Before this" and "Next" at the end | 3 | above it |
 

@@ -5,6 +5,7 @@
  * It takes no pointer, so nothing of what is under it is in the way of a click or a scroll. It never lies over the link itself.
  */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Card, { worth } from './Card.jsx';
 import { contextOf, levelOf, targetOf } from './levels.js';
 
@@ -23,14 +24,15 @@ export function spot(el, context, w, h) {
   const [W, H] = [window.innerWidth, window.innerHeight];
   const rows = rowsOf(el);
   const box = el.getBoundingClientRect();
-  const level = clamp(box.top + box.height / 2 - h / 2, EDGE, H - h - EDGE);
-  const by = context.by && el.closest(context.by)?.getBoundingClientRect();
+  const level = clamp(context.hangs ? box.top : box.top + box.height / 2 - h / 2, EDGE, H - h - EDGE);
+  const whole = document.fullscreenElement; // (there the film has all of the screen: nothing is beside it)
+  const by = !whole && context.by && el.closest(context.by)?.getBoundingClientRect();
   if (by && context.goes === 'edge') return { x: Math.max(EDGE, by.left - w + TUCK), y: level, dx: 8, dy: 0 };
   if (by) {
     const [right, left] = [W - by.right - AIR - EDGE, by.left - AIR - EDGE];
     if (Math.max(right, left) >= w) { const on = right >= w; return { x: on ? by.right + AIR : by.left - AIR - w, y: level, dx: on ? -8 : 8, dy: 0 }; }
   }
-  if (context.goes === 'after' && W - box.right - 2 * AIR - EDGE >= w) return { x: box.right + 2 * AIR, y: level, dx: -8, dy: 0 };
+  if ((context.goes === 'after' || whole) && W - box.right - 2 * AIR - EDGE >= w) return { x: box.right + 2 * AIR, y: level, dx: -8, dy: 0 };
   const [first, last] = [rows[0], rows.at(-1)];
   if (first.top - AIR - h >= EDGE) return { x: clamp(first.left - 8, EDGE, W - w - EDGE), y: first.top - AIR - h, dx: 0, dy: 8 };
   return { x: clamp(last.left - 8, EDGE, W - w - EDGE), y: Math.min(last.bottom + AIR, H - h - EDGE), dx: 0, dy: -8 };
@@ -60,7 +62,7 @@ export default function Peek({ root, slug }) {
       const context = contextOf(el);
       const target = targetOf(el.dataset.peek || el.getAttribute('href'), now.current.slug);
       const level = levelOf(context, target);
-      const said = `${el.textContent} ${el.closest('li')?.textContent ?? ''}`;
+      const said = context.name === 'film' ? '' : `${el.textContent} ${el.closest('li')?.textContent ?? ''}`; // (a sign in the film has its name only for who doesn't point)
       if (!el.isConnected || !target || !worth(target, level, said)) return void hides();
       clearTimeout(it.out);
       const was = now.current.is;
@@ -93,7 +95,8 @@ export default function Peek({ root, slug }) {
       if (el) arms(el); else drops();
     };
     // (The Tab key brings a link into sight, and its peek goes along.)
-    const onScroll = () => { if (it.keys) now.current.puts?.(); else away(); };
+    // (Something that scrolls elsewhere, such as the film's list of chapters, moves nothing of it.)
+    const onScroll = (event) => { const el = it.over || now.current.is?.el; if (!el || !event.target.contains(el)) return; if (it.keys) now.current.puts?.(); else away(); };
     const onFocus = (event) => { const el = event.target.matches?.(':focus-visible') && linkAt(event.target); if (el) arms(el, true); else drops(); };
     const onKey = (event) => {
       if (event.key !== 'Escape' || !now.current.is || now.current.goes) return;
@@ -116,7 +119,7 @@ export default function Peek({ root, slug }) {
     const box = ref.current;
     if (!is || !box) return undefined;
     const puts = () => {
-      const own = root.getBoundingClientRect(); // (it lies in the page, which may itself be on its way: CLAUDE.md, rule 11)
+      const own = (document.fullscreenElement?.contains(box) ? document.fullscreenElement : root).getBoundingClientRect(); // (it lies in the page, which may itself be on its way: CLAUDE.md, rule 11)
       const { x, y, dx, dy } = spot(is.el, is.context, box.offsetWidth, box.offsetHeight);
       Object.entries({ '--x': x - own.left, '--y': y - own.top, '--dx': dx, '--dy': dy }).forEach(([name, v]) => box.style.setProperty(name, `${Math.round(v)}px`));
     };
@@ -129,9 +132,12 @@ export default function Peek({ root, slug }) {
 
   if (!is) return null;
   const key = is.moves ? 'goes along' : (is.target.name || '') + is.said;
-  return (
+  const card = (
     <div ref={ref} className={`pk${is.moves ? ' moves' : ''}${goes ? ' goes' : ''}`} aria-hidden="true" inert="" data-level={is.level} data-in={is.context.name} key={is.context.goes === 'over' ? key : is.context.name}>
       <Card target={is.target} level={is.level} said={is.said} here={slug} />
     </div>
   );
+  // (On the whole screen only what is in that element is to be seen.)
+  const whole = document.fullscreenElement;
+  return whole?.contains(is.el) ? createPortal(card, whole) : card;
 }

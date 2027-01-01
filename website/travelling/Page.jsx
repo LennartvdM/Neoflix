@@ -147,7 +147,7 @@ function Units({ q, does }) {
 }
 
 /** Moments of the real session: when, and what one sees. With a film of our own (reel/) they stand beside it, and it goes there; without one each has its picture, and leads to Vimeo. */
-function Moments({ moments }) {
+function Moments({ moments, does }) {
   const at = useReel((s) => (s.on ? moments.findLastIndex((m) => m.at <= s.t + 0.4) : -1));
   const list = (
     <ol className={FILE ? undefined : 'trv-pg__moments'}>
@@ -160,7 +160,7 @@ function Moments({ moments }) {
       ))}
     </ol>
   );
-  return FILE ? <div className="trv-pg__session"><div><FilmSeen says="The film from Leiden, seven minutes, with sound" />{list}</div><Script /></div> : <>{list}<Script /></>;
+  return FILE ? <div className="trv-pg__session"><div><FilmSeen says="The film from Leiden, seven minutes, with sound" onRead={({ page, part, sheet }) => does.onRead(page, sheet ? `sheet-${sheet}` : { part })} />{list}</div><Script /></div> : <>{list}<Script /></>;
 }
 /** All that is said in the film, to read, and to go to. */
 function Script() {
@@ -553,7 +553,7 @@ function Place({ slug, does, on, along, thread, side }) {
         <div className="trv-pg__main">
           {figureAt(slug, 'top') ? <Section kind="figure"><Figure {...figureAt(slug, 'top')} line={(text_) => <Line text={text_} does={does} />} /></Section> : null}
           {home.q != null ? <Section kind="units"><Units q={home.q} does={does} /></Section> : null}
-          {moments ? <Section kind="moments"><Moments moments={moments} /></Section> : null}
+          {moments ? <Section kind="moments"><Moments moments={moments} does={does} /></Section> : null}
           <Drawings more={more}>{more?.map((part, n) => {
             const all = part.name && !side ? through(slug, part.name) : []; // (beside the film they stand in its column: `Column`)
             const here = lies >= 0 && all.find((x) => x.thread === strand && x.n === lies);
@@ -1177,13 +1177,15 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   useEffect(() => { does.onSilent(silent); return () => does.onSilent(false); }, [silent]);
   const here = strand ? [strand.stops.findIndex((stop) => stop.page === slug && stop.part === part), strand.stops[along.n]?.page === slug ? along.n : -1, strand.stops.findIndex((stop) => stop.page === slug)].find((n) => n >= 0) ?? null : null;
   const goes = (thread, n) => goesAlong(thread, n, here == null || strand !== thread ? (ORDER.indexOf(thread.stops[n].page) > ORDER.indexOf(slug) ? 1 : -1) : Math.sign(n - here));
+  /** To a part of a page, or a sheet on it: on this one the text goes there. */
+  const shows = ({ page, part: to_, sheet }) => { if (page === slug) brings(sheet ? `sheet-${sheet}` : anchorOf(slug, to_)); else does.onRead(page, sheet ? `sheet-${sheet}` : { part: to_ }); };
   const wides = useRef({});
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
     <div ref={pageRef} inert={shuts ? '' : undefined} className={`trv-pg${shuts ? ' clears' : ''}${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}${unfilmed ? ' unfilmed' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
       {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} shuts={shuts} leads={shuts ? null : leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && (!isContents || unfilmed) ? pictureOf(isContents ? null : slug, is) : null} unfilmed={unfilmed}>
-        {foot && !shuts ? <Reel place="column" /> : null}
-        {foot ? <div className="trv-col"><Column slug={slug} part={part} film={onFilm} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} onRead={(stop) => { if (stop.page === slug) brings(anchorOf(slug, stop.part)); else does.onRead(stop.page, { part: stop.part }); }} /></div> : null}
+        {foot && !shuts ? <Reel place="column" onRead={shows} /> : null}
+        {foot ? <div className="trv-col"><Column slug={slug} part={part} film={onFilm} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} onRead={shows} /></div> : null}
       </Band> : null}
       <div className="trv-pg__sheet-of-paper" ref={paperRef}>
         <div className="trv-pg__ground" />
@@ -1214,7 +1216,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
           {[{ nr, slug, anchor, comes, from }, was && { ...was, goes: comes, from }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} glides={way !== 0} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone, onTucks: setTucks }} />)}
         </div>
       </div>
-      {foot || shuts ? null : <Reel place="foot" />}
+      {foot || shuts ? null : <Reel place="foot" onRead={shows} />}
       {shuts || phone ? null : <Peeks page={pageRef} slug={slug} />}
     </div>
   );

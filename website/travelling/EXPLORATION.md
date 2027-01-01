@@ -962,6 +962,16 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 502. The film points at the site (2027-01-01)
+The owner: "we're going to add subtle overlays on the video referring back to the site, the overlays are discrete subtle buttons but hovering shows the preview thumbnail".
+
+**Made:** twenty-six small round buttons in the picture, one at a time, each on a thing one sees: the whiteboard, the folder with recordings, the empty chair, the notes, the QR code. On the teal titles it stands under the words.
+Point at one: the glimpse that links have everywhere (`peek/`), and the film holds as long as one looks. Press it: one is at that part of the page, and the film waits beside it. Over the story it shuts, as with the chapters.
+A phone has no pointing: there the button says in words where it leads, in the corner. The chapters beside the large film have glimpses too.
+**They go along with the camera**, which is in somebody's hand: `scripts/film-signs.py` finds the thing in every picture (`signs-go.js`). A button that stood still drifted onto faces.
+**Found on the way:** on the whole screen the subtitles stood left of the middle; a list that scrolls by itself took a glimpse elsewhere away; a card level with its button lay over the film's titles, so there it hangs.
+**Not known:** how subtle it is over seven minutes, and whether twenty-six is too many. That is for the owner to see.
+
 ### 501. The film is here, and speaks English (2027-01-01)
 
 **The owner** had the film rebuilt in layers by another session, and put it at film.neoflix.care: with the teal and the titles in the picture, without subtitles. Offered and not taken (not yet): teal in the file and the titles drawn by the site. **Measured first:** the teal is there during all 24 pieces of

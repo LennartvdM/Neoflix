@@ -13,10 +13,15 @@ import { homeOf } from '../site.js';
 import { threadOf } from '../threads.js';
 
 /**
- * Where it stands: the first of these a link is in. `allows`: how much at the most (1 a tag, 2 a glimpse, 3 a page). `goes`: where the peek comes, `by` which edge or list (peek/Peek.jsx, `spot`). `rest`: ms the pointer has to stay on it first:
+ * Where it stands: the first of these a link is in. `allows`: how much at the most (1 a tag, 2 a glimpse, 3 a page). `goes`: where the peek comes, `by` which edge or list (peek/Peek.jsx, `spot`). `hangs`: not level with it but from there down, where there are words over it. `rest`: ms the pointer has to stay on it first:
  * longest in a text, where it only comes by. What isn't named here is a link in a text.
  */
 export const CONTEXTS = [
+  { name: 'film', of: '.trv-reel.column .trv-reel__sign', allows: 2, goes: 'edge', by: '.trv-pg__band', rest: 160 },
+  { name: 'film', of: '.trv-reel.foot .trv-reel__sign', allows: 2, goes: 'edge', by: '.trv-reel', rest: 160 },
+  { name: 'film', of: '.trv-reel__at.under .trv-reel__sign', allows: 2, goes: 'after', hangs: true, rest: 160 },
+  { name: 'film', of: '.trv-reel__sign', allows: 2, goes: 'after', rest: 160 },
+  { name: 'chapters', of: '.trv-reel__chapters', allows: 2, goes: 'beside', by: '.trv-reel__chapters', rest: 140 },
   { name: 'parts', of: '.trv-pg__parts', allows: 2, goes: 'beside', by: '.trv-pg__parts', rest: 120 },
   { name: 'column', of: '.trv-col', allows: 2, goes: 'edge', by: '.trv-pg__band', rest: 140 },
   { name: 'found', of: '.trv-pg__found', allows: 2, goes: 'beside', by: '.trv-pg__found', rest: 140 },

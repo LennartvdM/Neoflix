@@ -5,14 +5,17 @@
  * foot of the window, and in the story itself it comes up large, out of the card or the screen that was pressed. `Seen`: a large one in the text, on the page about a session. `FilmAt`: a way to a moment of it, and `Said`: a quote one can press and hear; both are links to Vimeo as long as the
  * site has no film of its own, or when somebody wants a new tab.
  */
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { assetUrl as media } from '../../lib/utils/assetUrl';
 import { SESSION_SHEET } from '../../system/content/films.js';
 import { LINKS } from '../../wider/content/places.js';
+import Peeks from '../peek/door.jsx';
 import { LENGTH, STRETCHES, clock, cueOf, stillAt, stretchAt } from './moments.js';
-import { FADES, FILE, cameFrom, close, element, holds, hops, isOn, lengthOf, minds, moves, press, puts, seeks, stands, subtitles, useReel } from './reel.js';
+import { FADES, FILE, cameFrom, close, element, holds, hops, isOn, lengthOf, minds, moves, press, puts, seeks, stands, subtitles, useReel, waitsThere } from './reel.js';
 import { subtitleAt } from './subtitles.js';
 import './reel.css';
+
+const Signs = lazy(() => import('./Signs.jsx')); // (the small buttons in the picture)
 
 /** Play from second `at`; whether it can (reel.js, `press`). */
 export const playFrom = (at, more) => press(at, { poster: media(stillAt(at)), ...more });
@@ -102,7 +105,7 @@ function Chapters({ onRead }) {
       {STRETCHES.map((x) => (
         <li key={x.at} className={x.n === at ? 'now' : undefined}>
           <button type="button" onClick={() => press(x.at)} aria-current={x.n === at || undefined}><Shot t={x.shows} /><b>{clock(x.at)}</b><span>{x.says}</span></button>
-          {x.n === at && onRead ? x.about.map(({ page, part, says }) => <button key={page + part} type="button" className="about" onClick={() => { close(); onRead({ page, part }); }}><b>Read</b><span>{says}</span></button>) : null}
+          {x.n === at && onRead ? x.about.map(({ page, part, says }) => <button key={page + part} type="button" className="about" data-peek={`/questions/${page}#${part}`} onClick={() => { close(); onRead({ page, part }); }}><b>Read</b><span>{says}</span></button>) : null}
         </li>
       ))}
     </ol>
@@ -115,16 +118,17 @@ function Subtitle() {
   return text ? <p className="trv-reel__subtitle"><q><span>{text}</span></q></p> : null;
 }
 
-/** The picture, in the frame it is for now. */
-function Picture({ host, children }) {
+/** The picture, in the frame it is for now. `onRead`: to what a sign in it is about. */
+function Picture({ host, onRead, children }) {
   const ref = useRef(null);
   const [is, waits] = [useReel((s) => s.on && s.host === host), useReel((s) => s.waits)];
   useLayoutEffect(() => stands(host, ref.current), [host]);
   useLayoutEffect(() => { if (is) puts(ref.current); }, [is]);
-  return <div ref={ref} className={`trv-reel__picture${is && waits ? ' waits' : ''}`} onClick={(event) => { if (event.target === element()) holds(); }}>{is ? <Subtitle /> : children}</div>;
+  const goes = (sign) => { if (document.fullscreenElement) document.exitFullscreen(); waitsThere(); onRead(sign); };
+  return <div ref={ref} className={`trv-reel__picture${is && waits ? ' waits' : ''}`} onClick={(event) => { if (event.target === element()) holds(); }}>{is ? <>{onRead ? <Suspense fallback={null}><Signs onPress={goes} /></Suspense> : null}<Subtitle /></> : children}</div>;
 }
 
-/** The frame that goes with a page. `place`: 'column' (in the cartoon's place), 'foot' (of the window), or 'stage' (large, over the story; `onRead`: to a part of a page). */
+/** The frame that goes with a page. `place`: 'column' (in the cartoon's place), 'foot' (of the window), or 'stage' (large, over the story). `onRead`: to a part of a page, or a sheet on it. */
 export function Reel({ place, onRead }) {
   const is = useReel((s) => s.on && s.host === 'side');
   const [there, setThere] = useState(false); // (and a moment longer, while it fades)
@@ -136,6 +140,7 @@ export function Reel({ place, onRead }) {
   }, [is]);
   // Over the story it grows out of what was pressed: a card, or the screen in the room. And as long as it is there it has the keyboard.
   const large = place === 'stage';
+  const signs = onRead && ((sign) => { if (large) close(); onRead(sign); });
   useLayoutEffect(() => {
     if (!is || !large) return undefined;
     const was = document.activeElement;
@@ -150,7 +155,7 @@ export function Reel({ place, onRead }) {
   }, [is, large]);
   // Escape shuts the film first, and the page only after that.
   useEffect(() => {
-    const onKey = (event) => { if (event.key === 'Escape' && isOn() && !document.fullscreenElement) { event.stopImmediatePropagation(); event.preventDefault(); close(); }
+    const onKey = (event) => { if (event.key === 'Escape' && isOn() && !document.fullscreenElement && !document.querySelector('.trv-reel .pk:not(.goes), .pk[data-in=film]:not(.goes)')) { event.stopImmediatePropagation(); event.preventDefault(); close(); }
       if (!large || !isOn() || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.('input')) return;
       // (Large over the story the keys are the film's: to walk on one closes it first.)
       const does = { ' ': () => !event.target.closest?.('button, a') && (holds(), true), ArrowLeft: () => hops(-5), ArrowRight: () => hops(5), ArrowUp: () => true, ArrowDown: () => true }[event.key];
@@ -172,14 +177,14 @@ export function Reel({ place, onRead }) {
   return (
     <section ref={ref} className={`trv-reel ${place}${is ? ' on' : there ? ' goes' : ''}`} aria-label="The film of a session" aria-hidden={is ? undefined : true} inert={is ? undefined : ''}
       onClick={(event) => { if (large && event.target === ref.current) close(); }} onPointerEnter={() => minds(true)} onPointerLeave={() => minds(false)} onFocus={() => minds(true)} onBlur={() => minds(false)}>
-      {large ? <div className="trv-reel__own"><Picture host="side" /><Holds frame={ref} closes /></div> : <><Picture host="side" /><Holds frame={ref} closes /></>}
-      {large ? <Chapters onRead={onRead} /> : null}
+      {large ? <div className="trv-reel__own"><Picture host="side" onRead={signs} /><Holds frame={ref} closes /></div> : <><Picture host="side" onRead={signs} /><Holds frame={ref} closes /></>}
+      {large ? <><Chapters onRead={onRead} /><Peeks page={ref} /></> : null}
     </section>
   );
 }
 
 /** A large one in the text, with a picture of the film on it until somebody presses it. Once it has gone out of sight the film goes on beside the text. */
-export function Seen({ says }) {
+export function Seen({ says, onRead }) {
   const ref = useRef(null);
   const is = useReel((s) => s.on && s.host === 'text');
   useEffect(() => {
@@ -190,7 +195,7 @@ export function Seen({ says }) {
   }, [is]);
   return (
     <div ref={ref} className={`trv-reel text${is ? ' on' : ''}`} onPointerEnter={() => minds(true)} onPointerLeave={() => minds(false)}>
-      <Picture host="text">
+      <Picture host="text" onRead={onRead}>
         <FilmAt at={0} host="text" className="trv-reel__begin" aria-label={says}><img src={media(stillAt(114))} alt="" /><i /></FilmAt>
       </Picture>
       {is ? <Holds frame={ref} /> : <p className="trv-reel__says">{says}</p>}
