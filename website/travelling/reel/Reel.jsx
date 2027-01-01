@@ -10,7 +10,8 @@ import { assetUrl as media } from '../../lib/utils/assetUrl';
 import { SESSION_SHEET } from '../../system/content/films.js';
 import { LINKS } from '../../wider/content/places.js';
 import { LENGTH, STRETCHES, clock, cueOf, stillAt, stretchAt } from './moments.js';
-import { FADES, FILE, cameFrom, close, element, holds, hops, isOn, lengthOf, minds, moves, press, puts, seeks, stands, useReel } from './reel.js';
+import { FADES, FILE, cameFrom, close, element, holds, hops, isOn, lengthOf, minds, moves, press, puts, seeks, stands, subtitles, useReel } from './reel.js';
+import { subtitleAt } from './subtitles.js';
 import './reel.css';
 
 /** Play from second `at`; whether it can (reel.js, `press`). */
@@ -66,6 +67,7 @@ function Line({ t, all }) {
 /** What one holds it with: under the picture, and on the whole screen over its foot. */
 function Holds({ frame, closes }) {
   const [t, plays, rests, fails] = [useReel((s) => Math.floor(s.t * 4) / 4), useReel((s) => s.plays), useReel((s) => s.rests), useReel((s) => s.fails)];
+  const reads = useReel((s) => s.subtitles);
   const all = lengthOf(LENGTH);
   const large = () => {
     if (document.fullscreenElement) return void document.exitFullscreen();
@@ -78,6 +80,7 @@ function Holds({ frame, closes }) {
     <div className="trv-reel__holds">
       <button type="button" className={plays ? 'hold' : 'play'} onClick={holds} aria-label={plays ? 'Hold the film' : 'Play the film'} title={plays ? 'Hold' : rests ? 'Hear more' : 'Play'} />
       <Line t={t} all={all} />
+      <button type="button" className="subs" onClick={subtitles} aria-pressed={reads} aria-label="Subtitles in English" title={reads ? 'Without subtitles' : 'With subtitles'} />
       <button type="button" className="large" onClick={large} aria-label="On the whole screen, or back" title="On the whole screen" />
       {closes ? <button type="button" className="away" onClick={close} aria-label="Close the film" title="Close" /> : null}
       <p>{fails ? <>It doesn’t play here. <a href={`${LINKS.film}#t=${Math.floor(t)}s`} target="_blank" rel="noopener">Open it at Vimeo</a></> : <><b>{clock(t)}</b> {STRETCHES[n].says}</>}</p>
@@ -98,12 +101,18 @@ function Chapters({ onRead }) {
     <ol ref={ref} className="trv-reel__chapters" aria-label="What’s in the film">
       {STRETCHES.map((x) => (
         <li key={x.at} className={x.n === at ? 'now' : undefined}>
-          <button type="button" onClick={() => press(x.at)} aria-current={x.n === at || undefined}><Shot t={x.at + 2} /><b>{clock(x.at)}</b><span>{x.says}</span></button>
+          <button type="button" onClick={() => press(x.at)} aria-current={x.n === at || undefined}><Shot t={x.shows} /><b>{clock(x.at)}</b><span>{x.says}</span></button>
           {x.n === at && onRead ? x.about.map(({ page, part, says }) => <button key={page + part} type="button" className="about" onClick={() => { close(); onRead({ page, part }); }}><b>Read</b><span>{says}</span></button>) : null}
         </li>
       ))}
     </ol>
   );
+}
+
+/** What is being said, in English. */
+function Subtitle() {
+  const text = useReel((s) => (s.subtitles ? subtitleAt(s.t) : ''));
+  return text ? <p className="trv-reel__subtitle"><q><span>{text}</span></q></p> : null;
 }
 
 /** The picture, in the frame it is for now. */
@@ -112,7 +121,7 @@ function Picture({ host, children }) {
   const [is, waits] = [useReel((s) => s.on && s.host === host), useReel((s) => s.waits)];
   useLayoutEffect(() => stands(host, ref.current), [host]);
   useLayoutEffect(() => { if (is) puts(ref.current); }, [is]);
-  return <div ref={ref} className={`trv-reel__picture${is && waits ? ' waits' : ''}`} onClick={(event) => { if (event.target === element()) holds(); }}>{is ? null : children}</div>;
+  return <div ref={ref} className={`trv-reel__picture${is && waits ? ' waits' : ''}`} onClick={(event) => { if (event.target === element()) holds(); }}>{is ? <Subtitle /> : children}</div>;
 }
 
 /** The frame that goes with a page. `place`: 'column' (in the cartoon's place), 'foot' (of the window), or 'stage' (large, over the story; `onRead`: to a part of a page). */

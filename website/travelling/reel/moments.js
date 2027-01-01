@@ -22,6 +22,10 @@ const LED = { vo: 'Voice-over', footage: 'On the recording', Facilitator: 'Chair
 /** All that is said in it, with who says it as the pages call them. */
 export const SCRIPT = LINES.map(({ t, end, who, text }) => ({ t, end, who: LED[who] ?? who, text: text.replace(/'/g, '’') }));
 
+/** The second of a chapter's small picture: the first one (there is one for every four seconds) in which one sees somebody, and not a title. */
+const titled = (t) => LINES.some((line) => line.who === 'vo' && t > line.t - 0.8 && t < line.end + 0.8);
+const pictureOf = (from, to) => { for (let t = Math.ceil(from / 4) * 4; t < to; t += 4) if (!titled(t)) return t; return from + 2; };
+
 /** [from second, what one sees, [page, part, what it says there]…] */
 export const STRETCHES = [
   [0, 'Ruben switches his camera on', ['what-is-recorded', 'On the day', 'Say that it’s on'], ['what-is-recorded', 'In use', 'The cameras, being put on']],
@@ -39,11 +43,13 @@ export const STRETCHES = [
   [325, 'What comes out of it', ['what-changed', 'How a point is followed up', 'Who takes a point further'], ['what-changed', 'When once wasn’t enough', 'What had to be done twice']],
   [365, 'A few questions before they leave', ['to-keep-going', 'What you could keep count of', 'What people think of it'], ['the-room', 'What people said afterwards', 'What 179 forms say']],
   [390, 'And again next time', ['to-keep-going', 'Once in a while, together', 'What to ask yourselves now and then'], ['what-it-costs', 'Finding a time', 'Half an hour that suits everybody']],
-].map(([at, says, ...about], n, rows) => ({ n, at, to: rows[n + 1]?.[0] ?? LENGTH, says, about: about.map(([page, part, words]) => ({ page, part, says: words })) }));
+].map(([at, says, ...about], n, rows) => ({ n, at, to: rows[n + 1]?.[0] ?? LENGTH, says, shows: pictureOf(at, rows[n + 1]?.[0] ?? LENGTH), about: about.map(([page, part, words]) => ({ page, part, says: words })) }));
 export const stretchAt = (t) => STRETCHES.findLastIndex((x) => x.at <= t + 0.4);
 /** Where in the film one sees what a part of a page is about: the stretch that names it first. */
 export const seenIn = (page, part) => STRETCHES.find((x) => x.about[0].page === page && x.about[0].part === part) || STRETCHES.find((x) => x.about.some((stop) => stop.page === page && stop.part === part)) || null;
 
 /** A picture for while it loads: the last of the stills we have from before that. */
 const STILLS = [[0, 'working'], [57, 'first'], [114, 'rules'], [202, 'asks'], [270, 'bend'], [325, 'takeaway'], [340, 'form']];
+/** The files all of these come from, for who packs the site up. */
+export const PICTURES = STILLS.map(([, name]) => `videos/session/${name}.webp`);
 export const stillAt = (t) => `videos/session/${STILLS.findLast(([at]) => at <= t + 0.5)[1]}.webp`;

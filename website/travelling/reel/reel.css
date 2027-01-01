@@ -1,10 +1,16 @@
 /* reel.css — the session film in the site (Reel.jsx). */
 .trv-reel { --pad: 12px; }
-.trv-reel__picture { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: calc(12px * var(--corners)); background: var(--c-none); }
+.trv-reel__picture { position: relative; overflow: hidden; container: reel / inline-size; aspect-ratio: 16 / 9; border-radius: calc(12px * var(--corners)); background: var(--c-none); }
 .trv-reel__picture video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 .trv-reel__picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) 0 0 / 250% 100%; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 .trv-reel__picture.waits::after { opacity: 1; transition-delay: 0.5s; animation: trv-reel-waits 1.6s linear infinite; }
 @keyframes trv-reel-waits { from { background-position: 125% 0; } to { background-position: -25% 0; } }
+
+/* What is being said: on a dark ground of its own, because what is behind it is mostly white coats. */
+.trv-reel__subtitle { position: absolute; inset: auto 4% 5%; margin: 0; text-align: center; font: 600 clamp(13px, 2.9cqw, 30px)/1.5 var(--text); color: #fff; pointer-events: none; transition: bottom 0.25s; }
+.trv-reel__subtitle q { display: block; max-width: 25em; margin: 0 auto; quotes: none; text-wrap: balance; }
+.trv-reel__subtitle span { padding: 0.16em 0.5em 0.2em; border-radius: 0.35em; background: rgba(20, 20, 58, 0.78); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.trv-reel:fullscreen:is(:hover, :focus-within) .trv-reel__subtitle { bottom: 110px; }
 
 /* Beside the text: in the cartoon's own place, which goes out of sight behind it. */
 .trv-reel:is(.column, .foot, .stage) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.42s, visibility 0s 0.42s; }
@@ -40,14 +46,17 @@
 .trv-reel__chapters .about { padding-block: 5px 7px; font-size: calc(14px * var(--letters)); color: var(--accent); }
 .trv-reel__chapters .about b { color: inherit; }
 
-.trv-reel__holds { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px 34px; align-items: center; min-height: 58px; }
-.trv-reel.text .trv-reel__holds { grid-template-columns: 34px minmax(0, 1fr) 34px; }
+.trv-reel__holds { display: grid; grid-template-columns: 34px minmax(0, 1fr) repeat(3, 34px); align-items: center; min-height: 58px; }
+.trv-reel.text .trv-reel__holds { grid-template-columns: 34px minmax(0, 1fr) repeat(2, 34px); }
 .trv-reel__holds button { position: relative; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--brand); cursor: pointer; transition: background-color 0.18s; }
 .trv-reel__holds button:hover { background: var(--c-pen-soft); }
 .trv-reel__holds button::before { content: ''; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: currentColor; }
 .trv-reel__holds .play::before { translate: 1px; clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
 .trv-reel__holds .hold::before { clip-path: polygon(10% 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 90% 0, 90% 100%, 10% 100%); }
 .trv-reel__holds .large::before { background: linear-gradient(currentColor 0 0) 0 0 / 6px 2px, linear-gradient(currentColor 0 0) 0 0 / 2px 6px, linear-gradient(currentColor 0 0) 100% 100% / 6px 2px, linear-gradient(currentColor 0 0) 100% 100% / 2px 6px; background-repeat: no-repeat; }
+.trv-reel__holds .subs::before { width: 18px; height: 14px; border-radius: 3px; background: linear-gradient(currentColor 0 0) 3px 7px / 7px 2px, linear-gradient(currentColor 0 0) 12px 7px / 3px 2px, linear-gradient(currentColor 0 0) 3px 10px / 3px 2px, linear-gradient(currentColor 0 0) 8px 10px / 7px 2px; background-repeat: no-repeat; box-shadow: inset 0 0 0 1.6px currentColor; }
+.trv-reel__holds .subs[aria-pressed=false]::before { opacity: 0.45; }
+.trv-reel__holds .subs[aria-pressed=false]::after { content: ''; position: absolute; inset: 0; margin: auto; width: 24px; height: 2px; rotate: -32deg; background: currentColor; }
 .trv-reel__holds .away::before { rotate: 45deg; background: linear-gradient(currentColor 0 0) 50% / 2px 100% no-repeat, linear-gradient(currentColor 0 0) 50% / 100% 2px no-repeat; }
 .trv-reel__holds :is(button, input):focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
 /* The line: a piece for every chapter. */

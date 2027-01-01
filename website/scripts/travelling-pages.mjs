@@ -791,6 +791,12 @@ const byFilm = async () => {
     await press(quote);
     await until('a quote', ({ t, plays, frame, now }) => plays && t > 225 && t < 236 && /(column|foot) on/.test(frame) && now?.startsWith('“Currently'));
     if (Math.abs((await quote.boundingBox()).y - stood) > 1) fault('the text moves when a quote plays');
+    // What is being said stands in the picture, in English, and can be switched off and on.
+    const subtitle = page.locator('.trv-reel.on .trv-reel__subtitle');
+    if (!(await subtitle.textContent({ timeout: 4000 }).catch(() => '')).includes('levying')) fault('no subtitle under a quote');
+    await press(page.locator('.trv-reel.on .subs'));
+    if (await subtitle.count()) fault('the subtitles can’t be switched off');
+    await press(page.locator('.trv-reel.on .subs'));
     if (!phone) await until('beside it', ({ says }) => says === 'A senior nurse is worried');
     await page.evaluate(() => { window.REEL.currentTime = 254.6; });
     await until('the end of the quotes', ({ t, plays }) => !plays && t > 255 && t < 256.5);

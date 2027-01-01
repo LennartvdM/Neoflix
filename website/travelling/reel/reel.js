@@ -4,13 +4,14 @@
  */
 import { useSyncExternalStore } from 'react';
 import { SESSION_FILE } from '../../system/content/films.js';
+import { SUBTITLES } from './subtitles.js';
 
 /** Where the film is, or null: then a quote is a link to Vimeo. (`NEOFLIX_FILM`: the preview has a copy of its own, and a check a film that says what second it is.) */
 export const FILE = (globalThis.NEOFLIX_FILM ?? SESSION_FILE) || null;
 
 const STAYS = 7000; // ms it waits when a quote is over, for who wants to hear more; then it goes, and the cartoon is back
 const FADES = 420; // ms: reel.css has the same
-let is = { on: false, host: 'side', at: 0, to: null, t: 0, plays: false, waits: false, rests: false, fails: false, from: null };
+let is = { on: false, host: 'side', at: 0, to: null, t: 0, plays: false, waits: false, rests: false, fails: false, from: null, subtitles: true };
 let film = null;
 let leaves = 0;
 const all = new Set();
@@ -33,6 +34,14 @@ function theFilm() {
   const on = { playing: () => { say({ plays: true, waits: false, fails: false, rests: false }); runs(); }, pause: () => say({ plays: false }), waiting: () => say({ waits: true }), seeked: looks, timeupdate: looks,
     ended: () => { say({ plays: false, rests: true }); waitsToGo(); }, error: () => say({ plays: false, waits: false, fails: true }) };
   Object.entries(on).forEach(([name, f]) => film.addEventListener(name, f));
+  // (An iPhone's whole screen is the video alone, without our subtitles over it: there the film has to have them itself.)
+  const track = film.addTextTrack?.('subtitles', 'English', 'en');
+  if (track && window.VTTCue) {
+    SUBTITLES.forEach(({ t, end, text }) => track.addCue(new VTTCue(t, end, text)));
+    track.mode = 'disabled';
+    film.addEventListener('webkitbeginfullscreen', () => { track.mode = is.subtitles ? 'showing' : 'disabled'; });
+    film.addEventListener('webkitendfullscreen', () => { track.mode = 'disabled'; });
+  }
   return film;
 }
 const starts = () => { film.volume = 1; film.play().catch((e) => { if (e.name === 'NotAllowedError') say({ plays: false, waits: false }); }); };
@@ -57,6 +66,8 @@ export function press(at, { to = null, host = 'side', poster, from = null } = {}
   starts();
   return true;
 }
+/** The subtitles on or off; it stays that way for the visit. */
+export const subtitles = () => say({ subtitles: !is.subtitles });
 /** To another frame, where it was. */
 export const moves = (host) => { if (is.on && is.host !== host && frames.has(host)) say({ host }); };
 export const holds = () => { clearTimeout(leaves); if (film.paused) { say({ rests: false }); starts(); } else film.pause(); };

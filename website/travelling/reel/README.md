@@ -4,14 +4,15 @@ The owner, 2027-01-01: "the site draws heavily from the movie, which is fine, bu
 means we can't encapsulate [it] in a piece of software that integrates into the site", and "you can literally do whatever you want with that
 movie, build a player that's fit for this site, cut segment it, chapterise it".
 
-Nothing of it shows as long as there is no film of our own: `SESSION_FILE` in `system/content/films.js` is null, and every way to a moment is a
-link to Vimeo, as before. Put an address there and the same links play it here.
+The film is at `SESSION_FILE` in `system/content/films.js` since 2027-01-01. With null there nothing of this shows, and every way to a moment is a link
+to Vimeo, as before.
 
 | File | What |
 | --- | --- |
 | `reel.js` | The film: one `<video>`, whoever asks for it. It moves to the frame it is for, and plays on while it does. |
 | `moments.js` | What is said when (from `system/content/session-film.js`), and the film's fifteen chapters, each with where these pages go on about it. Node-safe. |
 | `Reel.jsx` | The frames it can stand in, the line with the chapters, the list of chapters, and what asks it to play (`FilmAt`, `Said`). |
+| `subtitles.js` | What is being said, in English, in the picture: everybody in the film speaks Dutch. On, unless one switches it off. |
 | `reel.css` | All of its looks. |
 
 ## Where it plays
@@ -29,8 +30,14 @@ A quote plays to its own end, a part that is named in the column to the end of t
 `node scripts/film-web.mjs <the finished film> <folder>` makes what the site needs: the film for the web, a smaller one for the preview and the sheet with small pictures, and says what to
 put in `films.js`. Film and preview files don't go into the repository; the sheet goes to `public/videos/session/`.
 
+**What is there now** (`session.mp4`, made by the session that has the raw footage, put there by the owner): 1280 × 720, 103 MB, a whole picture every second, the teal and
+the titles in the picture, no subtitles. The teal stays in the file: it covers faces, the child and the procedure, and what a page lays over a film hides nothing from
+somebody who opens the file. The clean footage does not go online, nor pictures from it, until the owner has cleared it. (Checked: the teal is there during every
+second of the 24 pieces of narration.) Another version needs another name: browsers keep a file for a month.
+
 The film's own address is https://film.neoflix.care (Bunny, set up by the owner). In another cut the seconds are others: then `session-film.js` and the chapters in `moments.js` have to go along.
-A film without titles in the picture needs subtitles from us; the lines and their seconds are there.
+**The subtitles** are the lines in `session-film.js`, cut where a sentence ends; within a long turn their times are an estimate, by length. The film's own subtitle file
+(`2 Subtitles.vtt`, 104 of them) has the right ones: once the owner has sent it, take the times from there. `[Patient]` stays as it is.
 
 If somebody in it withdraws their consent, it has to come down in two places: there and at Vimeo.
 

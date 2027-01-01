@@ -19,6 +19,8 @@
  *
  * Not part of build.sh; nothing on the site uses it.
  */
+import { PICTURES } from '../travelling/reel/moments.js';
+import { SESSION_SHEET } from '../system/content/films.js';
 import { FIRST } from '../travelling/first.js';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, relative, resolve } from 'node:path';
@@ -51,6 +53,7 @@ const take = (path) => {
   media.add(path);
 };
 [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
+[...PICTURES, ...(real ? [SESSION_SHEET.file] : [])].forEach(take); // (the stand-in has no pictures to show)
 Object.values(PLACES).forEach((x) => x.moments?.forEach((m) => take(`videos/session/${m.still}.webp`))); // the pages under the story (travelling/Page.jsx)
 Object.values(MORE).flat().flatMap((part) => [part.draw, ...(part.steps || []).map((step) => step.draw)]).filter(Boolean).forEach((draw) => ['', '-start'].forEach((which) => take(`wider/${draw}${which}.webp`))); // and their small drawings
 for (const name of readdirSync(resolve(site, 'public/travelling/clips'))) take(`travelling/clips/${name}`); // the pictures of the toolbox's clips
@@ -120,7 +123,18 @@ early.forEach((path) => film.delete(path));
 // The session film. (The stand-in goes along in a script: then one can go to any second of it, whatever the page is served by.)
 if (real) { mkdirSync(resolve(out, 'videos/session'), { recursive: true }); copyFileSync(real, resolve(out, 'videos/session/film.mp4')); }
 const reel = real ? 'videos/session/film.mp4' : `data:video/mp4;base64,${readFileSync(resolve(site, 'scripts/stand-in-film.mp4')).toString('base64')}`;
-writeFileSync(resolve(out, 'code/film.js'), `window.NEOFLIX_FILM = ${JSON.stringify(reel)};\n`);
+// (To go to any second of a file, a server has to give a part of it. Where this one can't, the whole film is fetched first, and then it plays from memory.)
+const inParts = `(() => {
+  const own = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+  let whole = null;
+  const from = (file) => (whole ??= fetch(file, { headers: { Range: 'bytes=0-1' } }).then((r) => { if (r.status !== 206) return r.blob().then((b) => URL.createObjectURL(new Blob([b], { type: 'video/mp4' }))); return file; }).catch(() => file));
+  Object.defineProperty(HTMLMediaElement.prototype, 'src', { configurable: true, get() { return own.get.call(this); }, set(to) {
+    const [file, at] = String(to).split('#');
+    if (file !== window.NEOFLIX_FILM) { own.set.call(this, to); return; }
+    from(file).then((there) => { own.set.call(this, there + '#' + at); return this.play(); }).catch(() => this.dispatchEvent(new Event('error')));
+  } });
+})();\n`;
+writeFileSync(resolve(out, 'code/film.js'), `window.NEOFLIX_FILM = ${JSON.stringify(reel)};\n${real ? inParts : 'window.NEOFLIX_SHEET = false;\n'}`);
 
 const FACES = [['Inter', 'inter-latin', [400, 500, 600]], ['Space Grotesk', 'space-grotesk-latin', [400, 500, 600]]];
 const html = `<!DOCTYPE html>

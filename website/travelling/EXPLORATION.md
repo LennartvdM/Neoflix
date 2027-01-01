@@ -42,6 +42,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 - **The slide made three times** (488 to 490) is on neoflix.care/questions/how-this-is-made: as it is, without code, and from parts with two small tools of our own. Is one of them what you want to show the jury first?
 - **The old toolbox:** how long it stays beside the new pages; the PowerPoint that compares care to Formula 1, keep it or not; who reads the legal lines of the sample protocol (`wider/OLD-TOOLBOX.md`).
 - **Framer:** the entry for the Awards closes on 31 January 2027.
+- **The session film:** whether the clean footage may ever be seen; now the teal covers it, in the file itself (`reel/README.md`). `2 Subtitles.vtt`, for the right times. And credit at Bunny before about 15 January, or the film goes off.
 - **Is it smooth on your phone,** and on a computer with a graphics card? Here it can only be counted, not timed.
 
 **Small, no hurry**
@@ -960,6 +961,13 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - **Glasses.** Nobody here has eyes, so a brow is all there is to read; heavy, dark and coming down in the middle is a scowl. So they hang a little at the outer ends. First large, round and thick: "you picked a wrong set, these look like lab glasses"; it is the big pane that does that. Now thin, blue ("the blue rims help"), small and a little square, with hardly any pane; chosen out of six on his head. (`film-strip.mjs --swap` tries one thing otherwise in one file.)
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
+
+### 501. The film is here, and speaks English (2027-01-01)
+
+**The owner** had the film rebuilt in layers by another session, and put it at film.neoflix.care: with the teal and the titles in the picture, without subtitles. Offered and not taken (not yet): teal in the file and the titles drawn by the site. **Measured first:** the teal is there during all 24 pieces of
+narration, so it hides what it hid; the cut is the same (6:44.52), so quotes and chapters fit; any second of it can be asked for. **New:** subtitles in the picture, because everybody speaks Dutch (`reel/subtitles.js`), on a dark ground of their own, for what is behind them is white coats; a button puts them off. The
+chapters have a picture each, never one of a title while there is another. The sheet with small pictures ran up to four seconds behind (ffmpeg's `fps`): it takes the exact seconds now. **Not known:** whether a subtitle inside a long turn comes at the right moment, until the film's own subtitle file is here; the sound;
+an iPhone, which shows the film alone on its whole screen and gets the subtitles as a track.
 
 ### 500. What a picture says of itself (2027-01-01)
 

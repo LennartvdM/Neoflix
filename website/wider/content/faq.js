@@ -43,7 +43,7 @@ export const FAQ_PARTS = [
   },
   {
     kind: 'text', name: 'Does this site keep track of visitors?', own: true,
-    text: 'No. It sets no cookies and keeps no visitor statistics. The session film is on Vimeo, and our link asks Vimeo not to track you.\n\nMore about the site itself is under [How this site is made](/questions/how-this-is-made).',
+    text: 'No. It sets no cookies and keeps no visitor statistics. The session film plays from our own address, film.neoflix.care, and not from a video platform.\n\nMore about the site itself is under [How this site is made](/questions/how-this-is-made).',
   },
   {
     kind: 'text', name: 'Where can we send questions or suggestions?', own: true,

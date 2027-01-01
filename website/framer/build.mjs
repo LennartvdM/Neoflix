@@ -19,6 +19,8 @@
  *   content.json the pages as data: what goes into Framer's CMS (content.mjs)
  *   report.json  how large everything is
  */
+import { PICTURES } from '../travelling/reel/moments.js';
+import { SESSION_SHEET } from '../system/content/films.js';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -63,6 +65,7 @@ if (footage) {
   for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`);
   for (const [, still] of readFileSync(resolve(site, 'travelling/film/broll.js'), 'utf8').matchAll(/still: '([^']+)'/g)) take(`${still}.webp`);
   [...STORY, ...QUESTIONS.flatMap((question) => question.cells)].forEach((cell) => cell?.film && take(`videos/session/${cell.film.frame}.webp`));
+  [...PICTURES, SESSION_SHEET.file].forEach(take); // (the film itself is at an address of its own: SESSION_FILE)
 }
 
 // What is on Framer's servers already, by its contents: only what changed or is new has to go up. A sheet to write in is so small that it stands in the code itself.
