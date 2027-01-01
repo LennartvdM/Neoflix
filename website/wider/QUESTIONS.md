@@ -1,6 +1,6 @@
 # Questions for Veerle
 
-Sixteen things the new pages can't find out from the papers, the toolbox or the film. Written so that it can be sent as it is. Nothing has been sent.
+Fifteen things the new pages can't find out from the papers, the toolbox or the film. Written so that it can be sent as it is. Nothing has been sent.
 
 ---
 
@@ -16,7 +16,6 @@ The new pages behind the Neoflix story are written, from your papers, the toolbo
 4. Who covers the beds during a session, and are the chair's two to three hours paid time? And is the price of the eye-tracking glasses in the toolbox (10,000 to 20,000) in euros?
 5. Has there ever been a recording of a serious incident, and what happened to it?
 6. One paper says 47 procedures were recorded, another 48. Which is right? And are staff asked for consent twice, as the interview paper says, or three times, as your page in the toolbox says?
-16. If recording becomes normal, staff may come to feel that they're always being watched, and start to work accordingly: by the book, saying less, leaving the difficult things to somebody else. Have you discussed that in Leiden, and is there something that keeps it from going that way? The chapter "What if it captured a mistake?" now says what the studies say about it. It doesn't say what you think, because we don't know.
 
 **About the others**
 

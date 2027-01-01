@@ -78,7 +78,6 @@ export const THREADS = [
     id: 'feeling-safe', name: 'Feeling safe',
     stops: stops(
       ['we-debrief', 'What people remember afterwards', 'It took away some of the self-criticism'],
-      ['a-mistake', 'Being watched while you work', 'Recording to learn, and not to keep an eye on people'],
       ['a-mistake', 'If it ended badly', 'It can be harder on a colleague than on you'],
       ['a-mistake', 'Two ways of looking', 'Not only at what went wrong'],
       ['a-mistake', 'What to watch for', 'Looking for somebody to blame'],
