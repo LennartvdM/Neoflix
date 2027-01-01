@@ -401,7 +401,7 @@ async function filmLinks(outDir, template) {
   const inPage = new Set([...template.matchAll(/\/assets\/([\w-]+\.js)/g)].map((found) => found[1])); // (it names those itself)
   const first = (await withAll([page])).filter((name) => !inPage.has(name));
   const later = [...(await codeOf(page)).matchAll(/import\("\.\/([\w-]+\.js)"\)/g)].map((found) => found[1])
-    .filter((name) => !name.startsWith('perf-')); // (the measuring panel: only who asks for it, with ?perf)
+    .filter((name) => !/^(perf|Peek|Signs)-/.test(name)); // (the measuring panel: only who asks for it, with ?perf; the peeks: only who points at something; the buttons in the film: only who has it on)
   // Who arrives on a page under the story (/questions/…) reads first: what that page is made of goes with the first, and the film after it.
   const reads = (await withAll(later.filter((name) => name.startsWith('Page-')))).filter((name) => !inPage.has(name) && !first.includes(name));
   const film = (await withAll(later.filter((name) => !reads.includes(name)))).filter((name) => !inPage.has(name) && !first.includes(name) && !reads.includes(name));

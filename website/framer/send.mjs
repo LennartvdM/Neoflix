@@ -11,6 +11,16 @@ mkdirSync(resolve(out, 'send'), { recursive: true });
 const code = {};
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(resolve(dir, e.name)) : (code[relative(resolve(out, 'code'), resolve(dir, e.name))] = readFileSync(resolve(dir, e.name), 'utf8'))));
 walk(resolve(out, 'code'));
+// Framer takes a file in after all it asks for, so files that ask for each other in a ring can't go in (in-framer.js): said here, before anything goes up.
+const asks = (name) => [...code[name].matchAll(/["'](\.\.?\/[^"']+\.tsx)["']/g)].map((m) => relative('/', resolve('/', dirname(name), m[1]))).filter((it) => code[it]);
+const seen = new Set();
+const visit = (name, way = []) => {
+  if (way.includes(name)) throw new Error(`these files ask for each other: ${[...way.slice(way.indexOf(name)), name].join(' → ')}`);
+  if (seen.has(name)) return;
+  asks(name).forEach((it) => visit(it, [...way, name]));
+  seen.add(name);
+};
+Object.keys(code).forEach((name) => visit(name));
 const media = JSON.parse(readFileSync(resolve(out, 'media.json'), 'utf8'));
 const there = JSON.parse(readFileSync(resolve(out, '../on-framer.json'), 'utf8'));
 const content = JSON.parse(readFileSync(resolve(out, 'content.json'), 'utf8'));

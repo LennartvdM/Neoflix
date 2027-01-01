@@ -9,7 +9,6 @@ import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } f
 import { assetUrl as media } from '../../lib/utils/assetUrl';
 import { SESSION_SHEET } from '../../system/content/films.js';
 import { LINKS } from '../../wider/content/places.js';
-import Peeks from '../peek/door.jsx';
 import { LENGTH, STRETCHES, clock, cueOf, stillAt, stretchAt } from './moments.js';
 import { FADES, FILE, cameFrom, close, element, holds, hops, isOn, lengthOf, minds, moves, press, puts, seeks, stands, subtitles, useReel, waitsThere } from './reel.js';
 import { subtitleAt } from './subtitles.js';
@@ -129,7 +128,8 @@ function Picture({ host, onRead, children }) {
 }
 
 /** The frame that goes with a page. `place`: 'column' (in the cartoon's place), 'foot' (of the window), or 'stage' (large, over the story). `onRead`: to a part of a page, or a sheet on it. */
-export function Reel({ place, onRead }) {
+/* `peeks`: what shows a page before one goes there (peek/door.jsx). It is handed in: a drawing on a page can hold the film, a peek can hold that drawing, and files that ask for each other in a ring can't go into Framer. */
+export function Reel({ place, onRead, peeks: Peeks }) {
   const is = useReel((s) => s.on && s.host === 'side');
   const [there, setThere] = useState(false); // (and a moment longer, while it fades)
   const ref = useRef(null);
@@ -178,7 +178,7 @@ export function Reel({ place, onRead }) {
     <section ref={ref} className={`trv-reel ${place}${is ? ' on' : there ? ' goes' : ''}`} aria-label="The film of a session" aria-hidden={is ? undefined : true} inert={is ? undefined : ''}
       onClick={(event) => { if (large && event.target === ref.current) close(); }} onPointerEnter={() => minds(true)} onPointerLeave={() => minds(false)} onFocus={() => minds(true)} onBlur={() => minds(false)}>
       {large ? <div className="trv-reel__own"><Picture host="side" onRead={signs} /><Holds frame={ref} closes /></div> : <><Picture host="side" onRead={signs} /><Holds frame={ref} closes /></>}
-      {large ? <><Chapters onRead={onRead} /><Peeks page={ref} /></> : null}
+      {large ? <><Chapters onRead={onRead} />{Peeks ? <Peeks page={ref} /> : null}</> : null}
     </section>
   );
 }

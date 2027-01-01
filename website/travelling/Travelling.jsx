@@ -12,6 +12,7 @@ import { BACK } from './into.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, WHAT, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
+import Peeks from './peek/door.jsx';
 import { Reel, playFrom } from './reel/Reel.jsx';
 import { close as shutFilm, useReel } from './reel/reel.js';
 import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partAt, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
@@ -2071,7 +2072,7 @@ function Story({ look }) {
         </div>
       </div>
       {/* (The film of a real session, large over the story, from a card or from the screen in the room: reel/.) */}
-      {reading || flow ? null : <Reel place="stage" onRead={follow} />}
+      {reading || flow ? null : <Reel place="stage" onRead={follow} peeks={Peeks} />}
       {sheet ? (
         <Suspense fallback={null}>
           <Page {...sheet} goes={!reading} enters={!landedRef.current} />
