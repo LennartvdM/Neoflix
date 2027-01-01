@@ -46,6 +46,8 @@ import './layout.css';
 import { assembles, clears, lifted, topOf } from './into.js';
 import Picture from './Picture.jsx';
 import { forward } from './forward.js';
+import { tells } from './tells/tells.js';
+import './tells/tells.css';
 import { dawns, sections } from './sections.js';
 import Peeks from './peek/door.jsx';
 import { FilmAt, Reel, Said, Seen as FilmSeen, endOf } from './reel/Reel.jsx';
@@ -299,7 +301,7 @@ function Part({ part, id, does, count }) {
         {head}
         <div role="region" aria-label={name || part.label} tabIndex={0}>
           <table style={{ '--longest': Math.max(...part.rows.map((row) => row[0].length)) }}>
-            <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h}</th>)}</tr></thead>
+            <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h || <span className="nfg-hear">What</span>}</th>)}</tr></thead>
             <tbody>{part.rows.map((row) => <tr key={row[0]}>{row.map((cell, n) => (n ? <td key={part.heads[n]} data-head={part.heads[n]}><Line text={cell} does={does} /></td> : <th key="0" scope="row">{asks && unitOf(cell) >= 0 ? <UnitName u={unitOf(cell)} does={does}>{cell}</UnitName> : cell}</th>))}</tr>)}</tbody>
           </table>
         </div>
@@ -1120,6 +1122,8 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const pageRef = useRef(null);
   useLayoutEffect(() => (shuts ? clears(pageRef.current) : enters ? assembles(pageRef.current, { film: !unfilmed }) : undefined), [shuts]);
   useEffect(() => forward(pageRef.current), []); // (what one points at takes a step forward)
+  useEffect(() => tells(pageRef.current), []); // (and after a moment it says what is in it)
+  const [stops, setStops] = useState(() => tells.stops());
   // The window is called what the page is called (the address changed without the site's router: Travelling.jsx), and the story's name again after.
   useEffect(() => {
     if (shuts) return undefined;
@@ -1184,6 +1188,8 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
       <div className="trv-pg__sheet-of-paper" ref={paperRef}>
         <div className="trv-pg__ground" />
         <nav className="trv-pg__crumb" aria-label="Where you are">
+          {/* (Only there for who comes by with the Tab key: what a pointer gets by pointing, they get by stopping there.) */}
+          <button type="button" className="trv-pg__tells" aria-pressed={stops} onClick={() => setStops(tells.stops(!stops))}><i aria-hidden="true" />Stop at the pictures too, and read what’s in them</button>
           <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}>{isContents ? 'Neoflix' : 'Contents'}</a>
           {/* Beside the column: what the page is about, and all there is on that. Without one: where it is in the story. */}
           {foot && about ? (

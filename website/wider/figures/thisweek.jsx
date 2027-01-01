@@ -40,7 +40,7 @@ export function ThisWeek({ part, line }) {
         {[0, 4, 3, 1, 5, 2].flatMap((row) => [[LATER, 2], [THERE, 1]].map(([all, half]) => <g key={`${row}${half}`} className={near(row, half) ? 'near' : 'far'} onPointerEnter={() => setAt([row, half])} onPointerLeave={() => setAt(null)}>{all[row]}</g>))}
       </svg>
       <table onPointerLeave={() => setAt(null)}>
-        <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h}</th>)}</tr></thead>
+        <thead><tr>{part.heads.map((h, n) => <th key={h || n} scope="col">{h || <span className="nfg-hear">What</span>}</th>)}</tr></thead>
         <tbody>{part.rows.map(([name, there, later], row) => (
           <tr key={name}><th scope="row">{name}</th><td data-head={part.heads[1]} className={at && near(row, 1) ? 'on' : undefined} {...points(row, 1)}><Own row={row} half={0} />{line(there)}</td><td data-head={part.heads[2]} className={at && near(row, 2) ? 'on' : undefined} {...points(row, 2)}><Own row={row} half={1} />{line(later)}</td></tr>
         ))}</tbody>

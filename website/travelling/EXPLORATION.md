@@ -961,6 +961,14 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 500. What a picture says of itself (2027-01-01)
+
+**The owner:** "Accessibility now, but not just alt-text. The alt text has its own hover tooltip effect so non-lesser-abled people also get the access to the accessibility". **Measured first**, on all 24 pages: names, headings, contrast and the order of the Tab key were in order (the rounds of 2026-12-29), nothing is lost at
+400 % or with wider letter spacing. But 312 drawings, those in lists and in scrollytells, said nothing to who can't see them. **Now** every one does: 357 sentences in `wider/figures/alt.js`, one per drawing and one per stop.
+**And everybody gets them** (`tells/`, its README has the whole of it): point at a picture for a moment, and the same words come beside it, out of a blur, where they cover the least. They are read out of the picture's accessible name, so there's one text and not two. In the film the pointer is over the picture all the time: there a button with
+an eye shows them, and pressed it goes along from place to place, like subtitles. With the keys: a button only they come across, that makes the Tab key stop at the pictures as well. Also: three tables had a heading without words, on a phone the dots of the story's line had no name for who hears them, and the four units' buttons there were just too low to press easily.
+**Left as it is:** the small marks of the story's line under the small film are 10 px wide, less than the 24 that is advised. They can't be wider in that row, and every place in it can be reached by the contents, the arrows and scrolling too. **Not tried:** a real screen reader.
+
 ### 499. Quotes that look like quotes (2027-01-01)
 
 **The owner:** "there's a lot of quotes in the chapters, make them more clearly quotes. The design is good but I mean typographically". **Seen:** a passage out of a paper was set as an ordinary paragraph with a line beside it, without a single quotation mark, and in the half hour as one long picture the name of

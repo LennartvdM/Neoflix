@@ -1,0 +1,50 @@
+/* What a picture says of itself (README.md). Everything here begins with tl. */
+.tl { position: absolute; z-index: 9; left: 0; top: 0; width: max-content; max-width: min(21.5em, calc(100vw - 32px)); pointer-events: none; user-select: none; font: 400 calc(15px * var(--letters, 1))/1.5 var(--text); color: var(--ink); }
+.tl[hidden] { display: none; }
+.tl > div { padding: 11px 16px 13px; border-radius: calc(14px * var(--corners, 1)); background: var(--c-card); box-shadow: 0 0 0 1px rgba(40, 50, 130, 0.08), 0 2px 5px rgba(40, 50, 130, 0.07), 0 14px 34px rgba(40, 50, 130, 0.17); animation: tl-in 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+/* It comes into focus: from the picture's side, a few px, and out of a blur. */
+@keyframes tl-in { from { opacity: 0; filter: blur(7px); translate: var(--dx, 0) var(--dy, 0); } 60% { opacity: 1; } }
+.tl.goes > div { opacity: 0; filter: blur(4px); transition: opacity 0.15s, filter 0.15s; animation: none; }
+.tl b { display: flex; align-items: center; gap: 6px; margin: 0 0 3px; font: 500 calc(12.5px * var(--letters, 1))/1.4 var(--text); color: var(--teal); }
+.tl b svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.tl b svg circle { fill: currentColor; stroke: none; }
+.tl p, .trv-pg .tl p { margin: 0; max-width: none; font: inherit; color: inherit; text-wrap: pretty; }
+
+/* With the keys: a button that is only to be seen when one comes to it, and then the Tab key stops at the pictures as well. */
+.trv-pg .trv-pg__tells { position: absolute; z-index: 9; left: 16px; top: 100%; margin-top: 8px; padding: 9px 15px; border: 0; border-radius: calc(10px * var(--corners, 1)); background: var(--c-card); color: var(--brand); font: 500 calc(14.5px * var(--letters, 1))/1.35 var(--text); box-shadow: 0 0 0 1px rgba(40, 50, 130, 0.1), 0 10px 28px rgba(40, 50, 130, 0.17); white-space: nowrap; }
+.trv-pg .trv-pg__tells:not(:focus-visible) { width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.trv-pg .trv-pg__tells i { display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--teal); }
+.trv-pg .trv-pg__tells[aria-pressed='true'] i { background: var(--teal); }
+[data-stops]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+/* (`position: absolute` inside its own line: where the focus goes, the page follows.) */
+dd:has(> .nfg-told) { position: relative; }
+.nfg-told, .nfg-walk__told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-tells]:has(~ dd > .nfg-told:focus-visible), dl:has(> dd > .nfg-told:focus-visible) > [data-tells] { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.nfg-walk:has(.nfg-walk__told:focus-visible) .nfg-walk__picture { outline: 2px solid var(--accent); outline-offset: -6px; border-radius: 14px; }
+
+/* In the film: one button for what is in the picture at this place (Told.jsx). */
+.trv-told { position: absolute; z-index: 30; right: 80px; top: 27px; }
+.trv-told > button { position: absolute; right: 0; top: 0; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; background: rgba(255, 255, 255, 0.45); transition: background-color 0.2s; }
+.trv-told > button:hover, .trv-told > button[aria-expanded='true'] { background: rgba(59, 91, 219, 0.14); }
+.trv-told > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.trv-told > button svg { width: 19px; fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-linejoin: round; }
+.trv-told > button svg circle { fill: var(--brand); stroke: none; }
+.trv-told .tl { left: auto; right: 0; top: 44px; max-width: min(25em, calc(100vw - 32px)); width: 25em; pointer-events: auto; user-select: text; }
+/* (On a phone the whole stage is drawn larger and made smaller: travelling.css, `.pocket`.) */
+.pocket.upright .trv-told { right: 94px; top: 13px; }
+.pocket.upright .trv-told:not(.story) { right: 154px; top: 4px; }
+.pocket.upright .trv-told > button { width: 62px; height: 62px; background: none; opacity: 0.7; }
+.pocket.upright .trv-told > button[aria-expanded='true'] { background: rgba(59, 91, 219, 0.14); opacity: 1; }
+.pocket.upright .trv-told > button svg { width: 32px; }
+.pocket.upright .trv-told .tl { right: -68px; top: 74px; width: 586px; max-width: none; font-size: 24.5px; }
+.pocket.upright .trv-told:not(.story) .tl { right: -128px; }
+.pocket.upright .trv-told .tl b { font-size: 21px; }
+.pocket.upright .trv-told .tl > div { padding: 20px 28px 24px; border-radius: 24px; }
+.lying .trv-told { right: 76px; top: 14px; }
+.lying .trv-told:not(.story) { right: 120px; top: 9px; }
+.lying .trv-told > button { width: 44px; height: 44px; }
+.lying .trv-told .tl { top: 52px; font-size: 18px; }
+
+@media (prefers-reduced-motion: reduce) { .tl > div, .tl.goes > div { animation: none; transition: none; filter: none; } }
+@media (forced-colors: active) { .tl > div, .trv-pg .trv-pg__tells { border: 1px solid CanvasText; } .tl b svg circle { fill: CanvasText; } }
+@media print { .tl, .trv-pg__tells { display: none !important; } }

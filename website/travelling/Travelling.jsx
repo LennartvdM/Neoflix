@@ -77,6 +77,7 @@ import {
   placeAt,
 } from './world.js';
 import { toldOf } from './told.js';
+import Told from './tells/Told.jsx';
 import { WHEEL, stepper } from './gesture.js';
 import { OPENS_AT } from './phone.js';
 import './look.css';
@@ -1182,6 +1183,7 @@ function Route({ q, u, asked, ahead, shown, onGo, onAll, onNext }) {
             type="button"
             className={`trv-route__stop${i === q ? ' on' : ''}${been ? ' been' : ''}`}
             style={{ left: at(i) }}
+            aria-label={question.short} // (on a phone the word isn't there, only the dot)
             aria-current={i === q ? 'step' : undefined}
             tabIndex={shown ? 0 : -1}
             data-goto={i === q ? undefined : `${i}:${u}`}
@@ -2055,6 +2057,9 @@ function Story({ look }) {
           >
             <Mini q={q} u={u} depth={depth} seen={seen} trail={trail} onGo={go} />
           </Console>
+
+          {/* What is in the picture, to read (one for the way in and for the questions: asked to stay, it goes along from place to place). */}
+          {noFilm || !filmed || flow || reading ? null : <Told words={toldOf(sceneOf(s, q), u)} place={`${s}-${q}-${u}`} story={onStory} />}
 
           <Route q={q} u={u} asked={asked} ahead={ahead} shown={!onStory} onGo={go} onAll={() => toStory(FORK)} onNext={() => step1('along', 1, true)} />
 

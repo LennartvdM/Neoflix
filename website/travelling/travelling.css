@@ -128,7 +128,7 @@
 .lying .trv-wayin__what { left: 302px; top: 17px; font-size: 15px; }
 .pocket.lying .trv-wayin__what { left: 306px; top: 15px; font-size: 17px; }
 .trv-wayin__brand svg { width: 1.05em; height: 0.2em; fill: var(--accent); overflow: visible; }
-.trv-wayin__skip { position: absolute; right: 78px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
+.trv-wayin__skip { position: absolute; right: 122px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
 .trv-moves { position: absolute; border: 0; border-radius: 50%; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; cursor: pointer; background: rgba(28, 28, 110, 0.06); transition: background-color 0.2s; }
 .trv-moves:hover { background: rgba(59, 91, 219, 0.14); }
 .trv-moves:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -140,7 +140,7 @@
 .trv-wayin__all { position: absolute; left: 150px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
 .trv-wayin__all:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
 .upright .trv-wayin__all { display: none; }
-.upright .trv-wayin__all.fork { display: block; left: auto; right: 78px; }
+.upright .trv-wayin__all.fork { display: block; left: auto; right: 122px; }
 .pocket.upright .trv-wayin__all.fork { font-size: 23px; padding: 12px 22px; right: 100px; top: 20px; }
 .lying .trv-wayin__all { left: 176px; top: 16px; font-size: 17px; padding: 10px 18px; }
 .trv-wayin__on { text-decoration: none; position: absolute; left: 50%; bottom: 47px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border: 0; border-radius: 999px; padding: 12px 18px 12px 24px; background: rgba(255, 255, 255, 0.7); color: var(--brand); font: 600 calc(14px * var(--up)) var(--text); cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
@@ -269,7 +269,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 /* With the film, on a larger screen, one line is all of it. */
 :where(.trv:not(.pocket)) .line.films:not(.published) .trv-console__more { display: none; }
 :where(.trv:not(.pocket)) .line.films:not(.published) .trv-moves { right: 20px; }
-:where(.trv:not(.pocket):not(.upright)) .line.films:not(.published) .trv-console__note { right: 68px; }
+:where(.trv:not(.pocket):not(.upright)) .line.films:not(.published) .trv-console__note { right: 110px; }
 .line .trv-console__whole { right: 74px; top: 66px; }
 .line:not(.open) .trv-console__depth,
 .line:not(.open):not(.published) .trv-console__switch,
@@ -917,9 +917,9 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .upright .line .trv-console__brand { left: 22px; top: 26px; }
 .upright .line .trv-console__brand button { font-size: 0; }
 .upright .line .trv-console__mark { width: 24px; height: 5px; }
-.upright .line.line .trv-console__ask { left: 62px; top: 9px; width: auto; right: 70px; }
-.upright .line .trv-console__contents { left: auto; right: 66px; top: 13px; }
-.upright:not(.pocket) .line.line .trv-console__ask { right: 172px; }
+.upright .line.line .trv-console__ask { left: 62px; top: 9px; width: auto; right: 116px; }
+.upright .line .trv-console__contents { left: auto; right: 112px; top: 13px; }
+.upright:not(.pocket) .line.line .trv-console__ask { right: 216px; }
 .upright .line .trv-console__ask h2 { font-size: 22px; }
 .upright .line .trv-console__more { top: 11px; }
 .upright .line .trv-moves { top: 11px; }
@@ -986,7 +986,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket .trv-words__h.beat.on:first-child { transition-delay: 0s; }
 .trv-begins .trv-words__h.beat.on { transition: none; }
 .pocket.upright .trv-words.story.gone { animation-duration: 0.4s; }
-.pocket.upright .trv-wayin .trv-wayin__all { display: block; left: auto; right: 96px; top: 20px; font-size: 23px; font-weight: 500; padding: 12px 18px; background: none; }
+.pocket.upright .trv-wayin .trv-wayin__all { display: block; left: auto; right: 160px; top: 20px; font-size: 23px; font-weight: 500; padding: 12px 18px; background: none; }
 .pocket.upright .trv-wayin .trv-moves { background: none; opacity: 0.7; }
 .pocket.upright .trv-wayin .trv-wayin__more { left: 26px; top: auto; bottom: 32px; padding: 20px 26px; background: none; transition: opacity 0.8s 0.9s; }
 .pocket.upright .trv-wayin.tells .trv-wayin__more { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
@@ -1059,13 +1059,13 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-console.line.open { height: 330px; }
 .pocket.upright .line .trv-console__brand { left: 18px; top: 22px; }
 .pocket .trv-console__contents, .lying .trv-console__contents { display: none; }
-.pocket.upright .line.line .trv-console__ask { left: 56px; top: 10px; right: 84px; }
+.pocket.upright .line.line .trv-console__ask { left: 56px; top: 10px; right: 218px; }
 .pocket.upright .line .trv-console__ask h2 { font-size: 29px; }
 .pocket.upright .line .trv-console__ask b { font-size: 19px; }
 .pocket.upright .line .trv-console__more { width: 62px; height: 62px; right: 12px; top: 4px; }
 .pocket.upright .line .trv-console__more svg { width: 28px; }
 .pocket.upright .line .trv-console__units { left: 14px; right: 14px; top: 66px; justify-content: space-between; }
-.pocket.upright .line .trv-console__units button { font-size: 21px; padding: 7px 15px; }
+.pocket.upright .line .trv-console__units button { font-size: 21px; padding: 10px 15px; margin-block: -3px; }
 .pocket.upright .line .trv-console__units button.all { margin-left: 0; }
 .pocket.upright .line .trv-console__depth { left: 14px; top: 138px; }
 .pocket.upright .line .trv-console__depth i { display: none; }
@@ -1146,7 +1146,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .trv-words__aside + .trv-words__under > :not(.trv-words__more) { display: none; }
 .lying .trv-opens.path > span { left: 9px; top: 8px; font-size: 15px; padding: 2px 8px 3px; }
 .lying .trv-wayin__brand { left: 44px; top: 26px; font-size: 26px; }
-.lying .trv-wayin__skip { top: 16px; right: 84px; font-size: 17px; padding: 10px 18px; }
+.lying .trv-wayin__skip { top: 16px; right: 136px; font-size: 17px; padding: 10px 18px; }
 .lying .trv-wayin .trv-moves { top: 14px; right: 24px; }
 .lying .trv-moves { width: 44px; height: 44px; }
 .lying .trv-wayin__on { bottom: 16px; font-size: 18px; }

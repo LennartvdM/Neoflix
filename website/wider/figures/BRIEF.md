@@ -143,7 +143,7 @@ gets one or two walks, for what matters most on it.
 
 "… make sure it starts adding alt text and accesibility features." So, for every figure:
 
-- **It has a name or it is hidden, on purpose.** A scene beside a text gets one sentence in `alt.js`: what is in the picture, plainly, and no more than is in it. A chart says its numbers, as a list, a table or an
+- **It has a name or it is hidden, on purpose.** Since 2027-01-01 everybody reads those names: point at a picture and they come beside it (`travelling/tells/`), so they are written to be read too. A figure of several drawings has one each, a scrollytell one per stop (`alt.js` says how). A scene beside a text gets one sentence in `alt.js`: what is in the picture, plainly, and no more than is in it. A chart says its numbers, as a list, a table or an
   `aria-label`. What only repeats the words right beside it is `aria-hidden`. `scripts/figures-check.mjs` fails on a drawing with neither, and on a scene without its sentence.
 - **When a drawing changes, its sentence does too.** They stand under each other on the sheet (`figures-sheet.mjs`, "Read aloud").
 - **Never by colour alone**: a word or a shape says it as well. Text at least 4.5 to 1.

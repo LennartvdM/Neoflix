@@ -26,6 +26,7 @@ import { paragraphs } from '../content/places.js';
 import { beats } from './beats.js';
 import { Begins } from './where-it-begins.js';
 import { frame, seen as shows } from './frame.js';
+import { Told } from './told.js';
 
 const bits = (text) => text.split(/(\{[\w-]+: [^}]+\})/).filter(Boolean).map((bit) => { const m = bit.match(/^\{([\w-]+): ([^}]+)\}$/); return m ? { is: m[1], words: m[2] } : bit; });
 const named = (text) => bits(text).filter((b) => b.is).map((b) => b.is);
@@ -72,6 +73,7 @@ const SEEN = new Map();
 
 export default function Walk({ stops, line, Picture }) {
   const ref = useRef(null);
+  const told = useContext(Told); // what the picture shows at every stop, in words (alt.js)
   const [at, setAt] = useState(Math.min(useContext(Begins), stops.length - 1));
   const [led, setLed] = useState(null); // what the text is pointing at of its own accord
   const [own, setOwn] = useState(null); // what the reader points at
@@ -240,8 +242,10 @@ export default function Walk({ stops, line, Picture }) {
         {stops.map((stop, n) => (
           <div key={stop.at} className={`nfg-walk__stop${left(n) ? ' left' : ''}${n === at ? ' on' : n < at ? ' before' : ''}`} onFocus={() => comes(n)}>
             <Marker names={named(stop.text)} lit={n === at ? lit : null} />
-            {paper ? <div className="nfg-walk__still"><Picture at={n} lit={null} /></div> : null}
+            {paper ? <div className="nfg-walk__still" role={told ? 'img' : undefined} aria-label={told?.[n]}><Picture at={n} lit={null} /></div> : null}
             <h3>{stop.at}</h3>
+            {/* (For who hears it: under the name of its own stop, and at all of them, also where there is only one picture.) */}
+            {told && !paper ? <span className="nfg-walk__told" role="img" aria-label={told[n]} /> : null}
             {paragraphs(stop.text).flatMap((p) => (STAGE.phone && !paper ? paced(p) : [p])).map((p) => (
               <p key={p}>{bits(p).map((b, k) => (b.is
                 ? <span key={k} className={`nfg-says${n === at && lit === b.is ? ' lit' : ''}`} data-is={b.is} onPointerEnter={() => n === at && setOwn(b.is)} onPointerLeave={() => setOwn(null)} onClick={() => { arrives(n); setOwn(b.is); }}>{b.words}</span>
@@ -251,7 +255,7 @@ export default function Walk({ stops, line, Picture }) {
         ))}
       </div>
       {probe >= 0 ? <div className="nfg-walk__probe" aria-hidden="true"><Picture at={probe} lit={null} /></div> : null}
-      <div className="nfg-walk__picture"><div onPointerOver={over} onPointerLeave={() => setOwn(null)} style={view ? { '--view': `translate(${view.x.toFixed(1)}px, ${view.y.toFixed(1)}px) scale(${view.z.toFixed(3)})` } : undefined}>{view ? <i className="nfg-walk__floor" style={ground} /> : null}<Picture at={at} lit={lit} /><i className="nfg-walk__soft" /><i className="nfg-walk__soft right" /></div></div>
+      <div className="nfg-walk__picture"><div data-tells={told?.[at]} onPointerOver={over} onPointerLeave={() => setOwn(null)} style={view ? { '--view': `translate(${view.x.toFixed(1)}px, ${view.y.toFixed(1)}px) scale(${view.z.toFixed(3)})` } : undefined}>{view ? <i className="nfg-walk__floor" style={ground} /> : null}<Picture at={at} lit={lit} /><i className="nfg-walk__soft" /><i className="nfg-walk__soft right" /></div></div>
     </div>
   );
 }

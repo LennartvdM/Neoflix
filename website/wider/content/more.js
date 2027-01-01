@@ -35,7 +35,7 @@ export const MORE = {
     {
       kind: 'clip', name: 'In use',
       clips: [
-        { src: '/travelling/clips/gopro.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind him.', what: 'The GoPro is switched on in the resuscitation room.' },
+        { src: '/travelling/clips/gopro.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind them.', what: 'The GoPro is switched on in the resuscitation room.' },
         { src: '/travelling/clips/glasses-on.mp4', alt: 'Ruben takes the glasses and a small recorder from a trolley, clips the recorder on and puts the glasses on.', what: 'Ruben puts on the eye-tracking glasses. The cable goes to a small recorder.' },
         { src: '/travelling/clips/through-the-glasses.mp4', alt: 'A room on the unit, first from the height of a table, then moving as the glasses are picked up. Somebody with a phone comes over and shows what was filmed on it.', what: 'What the glasses record themselves: first from the table, then as they’re picked up. At the end a colleague shows, on a phone, how they were put on.' },
       ],

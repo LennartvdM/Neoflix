@@ -75,7 +75,15 @@ for (const [file, text] of Object.entries(sources)) for (const [tag] of text.rep
     const own = Object.values(sources).some((text) => new RegExp(`export (?:const|function) ${names[figure]}\\b(?:(?!\\nexport )[\\s\\S])*?(?:role="img"|<Marks [^>]*name=)`).test(text));
     if (own === !!ALT[figure]) wrong.push(`${figure}: ${own ? 'says itself what is in it, and so does alt.js' : 'nothing says what is in this scene (wider/figures/alt.js)'}`);
   }
-  for (const figure of Object.keys(ALT)) if (!used.has(figure)) wrong.push(`alt.js: ${figure} stands on no page`);
+  for (const figure of Object.keys(ALT)) if (!used.has(figure) && !['glance', 'moment'].includes(figure)) wrong.push(`alt.js: ${figure} stands on no page`); // (those two come through Figure.jsx)
+  // A scrollytell says at every stop what is in its picture then; and a small picture that differs by where it stands has its words there.
+  for (const [slug, at] of Object.entries(WHERE)) for (const [key, { figure }] of Object.entries(at)) {
+    const part = (MORE[slug] || []).find((it) => keyOf(it) === key);
+    if (!part?.tells || !new RegExp(`export const ${names[figure]} = [^\n]*<Walk `).test(Object.values(sources).join('\n'))) continue;
+    if (ALT[figure]?.length !== part.tells.length) wrong.push(`${figure}: ${part.tells.length} stops, and words for the picture at ${ALT[figure]?.length ?? 0} of them (alt.js)`);
+  }
+  for (const { name } of TOOLS) if (!ALT.moment[name]) wrong.push(`alt.js: nothing says what is in the picture of the list “${name}” (moment)`);
+  for (const [figure, it] of Object.entries(ALT)) for (const text of [it].flatMap((x) => (typeof x === 'string' ? [x] : Object.values(x).flat()))) if (!/[.!?]$/.test(text)) wrong.push(`alt.js, ${figure}: not a whole sentence: “${text}”`);
 }
 /** A figure's name is its class (`nfg-<name>`, Figure.jsx). A part inside another figure with that name takes its colours along to it: that gave the one who keeps count a blue face, for three rounds. */
 {
