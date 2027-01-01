@@ -31,7 +31,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 1. **neoflix.care is the Framer version** since 2026-12-31, 22:51 in Amsterdam: done (`framer/LOG.md`, 14). The old site stays whole at neoflixduplicate.netlify.app, and has to: our sources link to it. So what follows is about a site that is live.
 2. **Leiden has to have seen it.** The pages say "we" and that the wording isn't the researchers'. Who is "we", and has the team read them?
-3. **The sixteen questions for Veerle** are ready to send: `wider/QUESTIONS.md`. Four of them are your own points to check: all four units happy with "They've figured out the awkward parts"; the filmed session, real or partly acted; the lawyer's last line about the name; and whether the units stand behind being paraphrased as "we".
+3. **The fifteen questions for Veerle** are ready to send: `wider/QUESTIONS.md`. Four of them are your own points to check: all four units happy with "They've figured out the awkward parts"; the filmed session, real or partly acted; the lawyer's last line about the name; and whether the units stand behind being paraphrased as "we".
 4. **The people in the real footage** are recognisable. Have they agreed to be seen on this site?
 5. **Papers with a publisher's licence:** `/publications` offers the PDFs of all six, two of them are the publisher's. Is that allowed?
 
@@ -969,8 +969,7 @@ The owner: "Going from siteload quickly to the first side chapter leads to ghost
 **Made:** the video counts as the film (`column.css`), and glides with the page's clock, there and back (`Film.jsx`, `glides`; `Opening.jsx`, `lies`).
 
 "What if it captured a mistake?" is the page's name now, in the owner's words. "And the chapter beats around the bush, it's the fear of liability. It's okay to be honest about it." It begins with that, and the court and the legal department come right after the scrollytell.
-"And it leads to a greater concern that medical staff ends up operating in a panopticon and change their behaviour accordingly": a part of its own, "Being watched while you work", with two sources we didn't have (Campbell 2023, read in full; Ravid 2022, its summary).
-What the sources don't say isn't on the page ("that would be my editorialisation"). It is question 16 for Veerle (`wider/QUESTIONS.md`).
+Only what rests on Veerle's own work. A part on a wider concern of the owner's was made and taken out again the same day: "Don't put my own topics live before I talk it over with Veerle. Also not tucked away somewhere." So nothing of it stands on the site, in the search or in the questions. The chapter isn't live until the owner says so.
 
 ### 502. The film points at the site (2027-01-01)
 The owner: "we're going to add subtle overlays on the video referring back to the site, the overlays are discrete subtle buttons but hovering shows the preview thumbnail".

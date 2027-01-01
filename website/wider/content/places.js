@@ -126,17 +126,13 @@ For equipment you can start with a phone that belongs to the ward. [Neoflix itse
   },
   'a-mistake': {
     title: 'What if it captured a mistake?',
-    text: `What people are afraid of is that it will be used against them: in court, or by their own hospital. That’s a reasonable fear, and we can’t take all of it away.
-
-It isn’t clear whether a recording could be used as evidence in court. In some countries recordings for quality improvement have some protection by law, but that differs. So far, Leiden has been reviewing recordings since 2014 without any medicolegal problems, and as far as we know no other neonatal intensive care unit has reported any either. Ask your own legal department before the first recording.
+    text: `People may worry that it will be used against them. It isn’t clear whether a recording could be used as evidence in court. In some countries recordings for quality improvement have some protection by law, but that differs. So far, Leiden has been reviewing recordings since 2014 without any medicolegal problems, and as far as we know no other neonatal intensive care unit has reported any either. Ask your own legal department before the first recording.
 
 What your hospital may do with it you can settle beforehand, on paper: for example that a recording [won’t be used to assess anybody](/sheets/agreement). An incident still has to be reported in the usual way, whether or not there is a recording.
 
-The other worry is what it does to people to [work while they’re being watched](/questions/a-mistake#Being watched while you work). That has its own part below.
-
 In practice, error is a smaller part of it than you might expect. Mostly it’s about colleagues who do the same thing in different ways.`,
     open: 'Whether a recording can be used in court where you work, and how it went when there really was a serious incident on one.',
-    from: ['Paper 4', 'den Boer 2018', 'Paper 1', 'Paper 2', 'Paper 3', 'FAQ', 'Toolbox 1.1'],
+    from: ['Paper 4', 'den Boer 2018', 'Paper 1', 'Paper 2', 'Paper 3', 'FAQ', 'Toolbox 1.1', 'Toolbox 3.1'],
   },
   'being-recorded': {
     title: 'Being recorded yourself',
@@ -308,7 +304,7 @@ export const LINKS = {
   'Robbrecht 2025': 'https://doi.org/10.1186/s12909-024-06515-7', 'Rolston 2020': 'https://doi.org/10.1161/JAHA.119.014420', 'Murray 2025': 'https://doi.org/10.1136/tsaco-2024-001621', 'Hill 2025': 'https://doi.org/10.1038/s41372-025-02240-1',
   'Holm-Hansen 2022': 'https://doi.org/10.1136/bmjopen-2021-060642', 'Dainty 2021': 'https://doi.org/10.1002/aet2.10714',
   'Skåre 2018': 'https://doi.org/10.1016/j.resuscitation.2018.07.013', 'Nadler 2011': 'https://doi.org/10.1136/bmjqs.2010.043547', 'Scherer 2003': 'https://doi.org/10.1016/S0002-9610(03)00062-X', 'Raphael 2019': 'https://doi.org/10.1016/j.gie.2019.04.237', 'Brooks 2021': 'https://doi.org/10.1111/ijcp.14525',
-  'Hill 2026': 'https://doi.org/10.1038/s41372-026-02733-7', 'Ellis 1999': 'https://doi.org/10.1016/s0736-4679(99)00048-7', 'Succar 2024': 'https://doi.org/10.1097/ta.0000000000004408', 'Campbell 2023': 'https://doi.org/10.1186/s41077-023-00263-2', 'Ravid 2022': 'https://doi.org/10.1111/peps.12514',
+  'Hill 2026': 'https://doi.org/10.1038/s41372-026-02733-7', 'Ellis 1999': 'https://doi.org/10.1016/s0736-4679(99)00048-7', 'Succar 2024': 'https://doi.org/10.1097/ta.0000000000004408',
   'Ho 2019': 'https://doi.org/10.1186/s12909-019-1905-3', 'Boss 2016': 'https://doi.org/10.1097/pcc.0000000000000617',
   'Gallant 2022': 'https://doi.org/10.1097/sla.0000000000004759', 'Walsh 2023': 'https://doi.org/10.1093/bjsopen/zrad063',
   'Odongkara 2020': 'https://doi.org/10.1080/16549716.2020.1743496', 'Othman 2026': 'https://doi.org/10.1016/j.jss.2026.11.021',
@@ -355,7 +351,7 @@ export const NAMES = {
   'Robbrecht 2025': 'Review of video for doctors in training, Robbrecht (2025)', 'Rolston 2020': 'Cardiac arrest in the emergency department, Rolston (2020)', 'Murray 2025': 'A trauma team before and after, Murray (2025)', 'Hill 2025': 'Intubation attempts on video, Hill (2025)',
   'Holm-Hansen 2022': 'Recording in a district hospital, Holm-Hansen (2022)', 'Dainty 2021': 'What staff thought beforehand, Dainty (2021)',
   'Skåre 2018': 'Newborns in Norway, Skåre (2018)', 'Nadler 2011': 'Teamwork at resuscitations, Nadler (2011)', 'Scherer 2003': 'Trauma teams, Scherer (2003)', 'Raphael 2019': 'The time-out in endoscopy, Raphael (2019)', 'Brooks 2021': 'Cardiac arrest, Brooks (2021)',
-  'Hill 2026': 'Survey of units in the United States, Hill (2026)', 'Ellis 1999': 'Survey of trauma centres, Ellis (1999)', 'Succar 2024': 'Trauma video review and the law, Succar (2024)', 'Campbell 2023': 'What staff thought of recording operations, Campbell (2023)', 'Ravid 2022': 'Being monitored at work, Ravid (2022)',
+  'Hill 2026': 'Survey of units in the United States, Hill (2026)', 'Ellis 1999': 'Survey of trauma centres, Ellis (1999)', 'Succar 2024': 'Trauma video review and the law, Succar (2024)',
   'Ho 2019': 'Recorded appointments, looked at by colleagues, Ho (2019)', 'Boss 2016': 'Conversations with parents, Boss (2016)',
   'Gallant 2022': 'What patients think of recording, Gallant (2022)', 'Walsh 2023': 'Recording operations, a review, Walsh (2023)',
   'Odongkara 2020': 'Practising in Uganda, Odongkara (2020)', 'Othman 2026': 'Trauma teams, a review, Othman (2026)',
