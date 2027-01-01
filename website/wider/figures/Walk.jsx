@@ -71,6 +71,9 @@ const HORIZON = 244; // where the floor begins in a drawing 560 wide (props.jsx,
 // What there is to see at each stop of a picture, once measured.
 const SEEN = new Map();
 
+/** What the page scrolls in. None in a peek (travelling/peek): that is the picture by itself, and it stands still, also where the card hangs inside the page (in Framer). */
+const pageOf = (el) => (el.closest('.pk-mini') ? null : el.closest('.trv-pg__scroll'));
+
 export default function Walk({ stops, line, Picture }) {
   const ref = useRef(null);
   const told = useContext(Told); // what the picture shows at every stop, in words (alt.js)
@@ -132,7 +135,7 @@ export default function Walk({ stops, line, Picture }) {
   };
   useLayoutEffect(() => {
     const el = ref.current;
-    const root = el.closest('.trv-pg__scroll');
+    const root = pageOf(el);
     if (!root) return undefined;
     const longest = () => Math.max(...[...el.querySelectorAll('.nfg-walk__stop')].map((stop) => stop.lastElementChild.getBoundingClientRect().bottom - stop.querySelector('h3').getBoundingClientRect().top));
     const lays = () => {
@@ -205,7 +208,7 @@ export default function Walk({ stops, line, Picture }) {
   // Which stop one is at, however one got there; and from stop to stop (beats.js).
   useEffect(() => {
     const el = ref.current;
-    const root = el.closest('.trv-pg__scroll');
+    const root = pageOf(el);
     if (!root) return undefined;
     const all = [...el.querySelectorAll('.nfg-walk__stop')];
     const looks = () => {

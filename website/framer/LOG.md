@@ -207,3 +207,11 @@ fades once the film is there (`.nfx-before`, `NeoflixFrame.tsx`). Seen in the st
 
 **The owner:** "Put it on neoflix.care", and while it went up: "'in picture' is redundant and it needs to be more subtle". Live version `336f96d88` (before it, in the same hour, `4e92ea021` and `80cfc8f0b`). Only code: nothing in the CMS changed (seen in a dry run). On Framer's own pages a drawing is a component by itself, that Framer cuts off
 at its edges: there the words lie on the page (`engine/figure.jsx`, `.nfx-tells`). The button for the Tab key is only on the full pages. An upload address from Framer is good for some minutes only, and `programs.json` can be empty right after it went up: ask again.
+
+## 20 · The film of our own, its buttons and the glass cards, live (2027-01-01)
+
+**The owner:** "Put it on neoflix.care". Live version `cdf06b09b` (before it, in the same hour, `b884fac72`). In the CMS one text: the line in the FAQ about where the film plays. Three new pictures went up (`videos/session/{sheet,asks,form}.webp`), stills from the finished film, with the teal.
+**Files in a ring can't go in.** A drawing could hold the film, the film the peeks, and the peeks that drawing: `in-framer.js` takes a file in after all it asks for, and went round until it fell over ("Maximum call stack size exceeded"; nothing had been changed). The story hands the peeks to the film now (`Reel peeks={…}`), and
+`send.mjs` says so before anything goes up.
+**A card can hang inside the page's own scroller** (the one of the film does). A scrollytell in it took itself for one on the page, laid itself out and stood on a pale sheet. In a peek it stands still now, wherever that hangs (`Walk.jsx`, `pageOf`; `along.jsx`).
+Seen on neoflix.care: the film from film.neoflix.care in place, a button with its card, the press that goes to the section, the FAQ's line, four widths, no errors; `live.mjs` good. On Framer's own pages a link to the film still opens it at Vimeo: there is no player there. Not seen: Safari, an iPhone, a real phone.

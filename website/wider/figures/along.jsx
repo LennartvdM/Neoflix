@@ -41,7 +41,7 @@ export function Along({ part, line }) {
   const [high, setHigh] = useState(null);
   useEffect(() => {
     const all = ref.current; const track = strip.current; const frame = track.parentNode;
-    const scroll = all.closest('.trv-pg__scroll');
+    const scroll = all.closest('.pk-mini') ? null : all.closest('.trv-pg__scroll'); // (in a peek it stands still: Walk.jsx, `pageOf`)
     if (!scroll || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let far = 0; let due = 0;
     const go = () => {
