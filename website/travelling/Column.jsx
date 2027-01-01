@@ -11,6 +11,8 @@ import { elsewhere } from './near.js';
 import { THREADS } from './threads.js';
 import Picture from './Picture.jsx';
 import { Stop } from './Thread.jsx';
+import { FilmAt } from './reel/Reel.jsx';
+import { STRETCHES, clock, seenIn } from './reel/moments.js';
 
 /** One way on: what it says there, and on which page. `still`: with the picture of that place. */
 function Way({ stop, still, is, onGo, pictureOf }) {
@@ -43,10 +45,11 @@ function Whole({ thread, n, onGo, onLeave, pictureOf }) {
   );
 }
 
-/** `slug`, `part`: the page and the section one is reading; `along`: { id } of the thread one follows; `n`: its stop there; `room`: px there are. `onFollow(thread)`, `onGo(thread, n)`, `onLeave()`. */
-export default function Column({ slug, part, along, n, room, contents, pictureOf, onFollow, onGo, onLeave }) {
+/** `slug`, `part`: the page and the section one is reading; `along`: { id } of the thread one follows; `n`: its stop there; `room`: px there are; `film`: the stretch of the session film that is playing (reel/moments.js), or -1. `onFollow(thread)`, `onGo(thread, n)`, `onLeave()`. */
+export default function Column({ slug, part, film = -1, along, n, room, contents, pictureOf, onFollow, onGo, onLeave, onRead }) {
   const most = Math.max(1, Math.min(4, Math.floor((room - 150) / 78)));
   const { rows, hospitals } = useMemo(() => (contents ? { rows: [], hospitals: [] } : elsewhere(slug, part, most, room > 480 ? 1 : 2)), [contents, slug, part, most, room]);
+  const seen = contents ? null : seenIn(slug, part);
   // Whole or not at all: what doesn't fit goes, from the last one on; the first stays, without its picture if need be.
   const near = useRef(null);
   useLayoutEffect(() => {
@@ -62,6 +65,16 @@ export default function Column({ slug, part, along, n, room, contents, pictureOf
     }
     if (over()) el.querySelector('img')?.setAttribute('hidden', '');
   });
+  // While the real film plays, whatever one is reading: what it is about there, on these pages.
+  if (film >= 0) {
+    const { says, about } = STRETCHES[film];
+    return (
+      <nav className="trv-col__near film" aria-label="What the film is about here">
+        <h2 role="presentation">{says}</h2>
+        <section>{about.map((stop, n) => <Way key={stop.page + stop.part} stop={stop} still={!n && room > 400} is={stop.page === slug && stop.part === part} onGo={() => onRead(stop)} pictureOf={pictureOf} />)}</section>
+      </nav>
+    );
+  }
   if (along) return <Whole key={along.id} thread={along} n={n} onGo={onGo} onLeave={onLeave} pictureOf={pictureOf} />;
   if (contents) {
     return (
@@ -78,6 +91,7 @@ export default function Column({ slug, part, along, n, room, contents, pictureOf
   return (
     <nav className="trv-col__near" ref={near} aria-label="More about this, on other pages">
       <h2 role="presentation">More about this</h2>{/* (the column comes before the text: a heading here would stand above the page's own title) */}
+      {seen ? <section key="film"><FilmAt at={seen.at} to={seen.to} className="trv-col__film"><b>{seen.says}</b><span>In the film of a session, {clock(seen.at)}</span></FilmAt></section> : null}
       {/* (The same way on stays where it is when the section changes; what is new comes in.) */}
       {rows.map(({ thread, stops }, k) => (
         <section key={thread.id}>

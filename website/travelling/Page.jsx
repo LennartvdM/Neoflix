@@ -28,7 +28,7 @@ import { DRAWN as COMIC } from '../wider/content/comic';
 import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
-import { find } from '../wider/find.js';
+import { find, inFilm } from '../wider/find.js';
 import Figure, { GLANCE, MOMENT, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf, aloneOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
@@ -48,6 +48,9 @@ import Picture from './Picture.jsx';
 import { forward } from './forward.js';
 import { dawns, sections } from './sections.js';
 import Peeks from './peek/door.jsx';
+import { FilmAt, Reel, Said, Seen as FilmSeen, endOf } from './reel/Reel.jsx';
+import { SCRIPT, clock, stretchAt } from './reel/moments.js';
+import { FILE, useReel } from './reel/reel.js';
 
 const SWIPE = 36; // px: a finger on the film has gone somewhere (as in the story itself)
 const TURNS = 1020; // ms: the text that goes is out of the window, and the one that comes has settled (page.css, trv-pg-goes)
@@ -86,6 +89,7 @@ function Go({ to, does, children, ...rest }) {
     return <a href={kind === 'sheets' ? to.split('#')[0] : partAddress(slug, part)} data-peek={to} onClick={onClick} {...rest}>{children}</a>;
   }
   if (to.startsWith('/')) return <Link to={to} data-peek={to} onClick={does.onLeave} {...rest}>{children}</Link>;
+  if (to === LINKS.film) return <FilmAt at={0} {...rest}>{children}</FilmAt>;
   return <a href={to} data-peek={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
 }
 /** Plain words, with the mail addresses in them to write to. */
@@ -140,19 +144,30 @@ function Units({ q, does }) {
   );
 }
 
-/** Moments of the real session: a still, when, and the line as the subtitles have it. */
+/** Moments of the real session: when, and what one sees. With a film of our own (reel/) they stand beside it, and it goes there; without one each has its picture, and leads to Vimeo. */
 function Moments({ moments }) {
-  return (
-    <ol className="trv-pg__moments">
-      {moments.map(({ at, still, text }) => (
-        <li key={at}>
-          <a href={`${LINKS.film}#t=${at}s`} target="_blank" rel="noopener">
-            <img src={media(`videos/session/${still}.webp`)} alt="" loading="lazy" />
-            <span><b>{clock(at)}</b>{text}</span>
-          </a>
+  const at = useReel((s) => (s.on ? moments.findLastIndex((m) => m.at <= s.t + 0.4) : -1));
+  const list = (
+    <ol className={FILE ? undefined : 'trv-pg__moments'}>
+      {moments.map((m, n) => (
+        <li key={m.at}>
+          <FilmAt at={m.at} host="text" className={n === at ? 'now' : undefined}>
+            {FILE ? <><b>{clock(m.at)}</b><span>{m.text}</span></> : <><img src={media(`videos/session/${m.still}.webp`)} alt="" loading="lazy" /><span><b>{clock(m.at)}</b>{m.text}</span></>}
+          </FilmAt>
         </li>
       ))}
     </ol>
+  );
+  return FILE ? <div className="trv-pg__session"><div><FilmSeen says="The film from Leiden, seven minutes, with sound" />{list}</div><Script /></div> : <>{list}<Script /></>;
+}
+/** All that is said in the film, to read, and to go to. */
+function Script() {
+  const now = useReel((s) => (s.on ? SCRIPT.findLastIndex((x) => x.t <= s.t + 0.2 && s.t < x.end + 0.2) : -1));
+  return (
+    <details className="trv-pg__script">
+      <summary>Everything that’s said in it</summary>
+      <ol>{SCRIPT.map(({ t, who, text }, n) => <li key={t}><FilmAt at={Math.max(0, t - 0.3)} className={[n === now && 'now', who === 'Voice-over' && 'aside'].filter(Boolean).join(' ') || undefined}><b>{clock(t)}</b><span>{who ? <i>{who}</i> : null}{text}</span></FilmAt></li>)}</ol>
+    </details>
   );
 }
 
@@ -163,7 +178,6 @@ const From = ({ name, does }) => {
 };
 /** Where one part is from: a name or a few. */
 const Froms = ({ names, does }) => [].concat(names || []).map((name, n) => <React.Fragment key={name}>{n ? '; ' : ''}<From name={name} does={does} /></React.Fragment>);
-const clock = (at) => `${Math.floor(at / 60)}:${String(at % 60).padStart(2, '0')}`;
 
 /** Steps that go on from the list before (`continues`) count on from it: the fourteen steps in four parts. */
 const countBefore = (more, n) => (more[n].kind === 'steps' && more[n].continues && n > 0 && more[n - 1].kind === 'steps' ? countBefore(more, n - 1) + more[n - 1].steps.length : 0);
@@ -334,8 +348,8 @@ function Part({ part, id, does, count }) {
     return (
       <section className="trv-pg__said-there">
         {head}
-        <dl>{part.lines.map((l, n) => <div key={n}><dt>{l.who}</dt><dd>{l.text}</dd></div>)}</dl>
-        <p className="trv-pg__small">Word for word, from the film’s subtitles{part.at != null ? <>, <a href={`${LINKS.film}#t=${part.at}s`} target="_blank" rel="noopener">from {clock(part.at)}</a></> : null}. {note ? <Line text={note} does={does} /> : null}</p>
+        <dl>{part.lines.map((l, n) => <div key={n}><dt>{l.who}</dt><dd><Said text={l.text} to={endOf(part.lines)} /></dd></div>)}</dl>
+        <p className="trv-pg__small">{FILE ? 'Press a line to hear it. ' : ''}Word for word, from the film’s subtitles{part.at != null ? <>, <FilmAt at={part.at}>from {clock(part.at)}</FilmAt></> : null}. {note ? <Line text={note} does={does} /> : null}</p>
       </section>
     );
   }
@@ -585,6 +599,7 @@ function Lookup({ does }) {
   const setAsked = (words) => { kept.asked = words; ask(words); };
   const words = asked.trim();
   const found = useMemo(() => (words.length >= 2 ? find(words, 8) : null), [words]);
+  const said = useMemo(() => (words.length >= 2 ? inFilm(words) : []), [words]);
   return (
     <section className="trv-pg__lookup" role="search" id="look-up">
       <label htmlFor="trv-lookup">Look something up</label>
@@ -596,7 +611,7 @@ function Lookup({ does }) {
         </p>
       )}
       <div aria-live="polite">
-        {found && !found.length ? <p className="trv-pg__small">Nothing on these pages about “{words}”. Everything there is stands below, in the story’s order and by the moment you need it.</p> : null}
+        {found && !found.length && !said.length ? <p className="trv-pg__small">Nothing on these pages about “{words}”. Everything there is stands below, in the story’s order and by the moment you need it.</p> : null}
         {found?.length ? (
           <ol className="trv-pg__found">
             {found.map((hit) => (
@@ -609,6 +624,21 @@ function Lookup({ does }) {
               </li>
             ))}
           </ol>
+        ) : null}
+        {said.length ? (
+          <>
+            <h3 className="trv-pg__infilm">Said in the film of a session</h3>
+            <ol className="trv-pg__found">
+              {said.map((hit) => (
+                <li key={hit.film}>
+                  <FilmAt at={Math.max(0, hit.film - 0.3)}>
+                    <b>{hit.title}</b><i>at {clock(hit.film)}</i>
+                    <span>{hit.says.map(([bit, is], n) => (is ? <mark key={n}>{bit}</mark> : bit))}</span>
+                  </FilmAt>
+                </li>
+              ))}
+            </ol>
+          </>
         ) : null}
       </div>
     </section>
@@ -949,7 +979,7 @@ function Band({ said, name, named, is, along, does, walked, shuts, leads, side, 
     const onWheel = (event) => {
       if (event.ctrlKey || window.visualViewport?.scale > 1.05) return;
       // Over what stands under the film it is not the story that goes on, but the list there, or else the text it is about.
-      if (event.target.closest('.trv-col')) {
+      if (event.target.closest('.trv-col, .trv-reel')) {
         const list = event.target.closest('.trv-col ol');
         if (list && list.scrollHeight > list.clientHeight + 2) return;
         event.preventDefault();
@@ -964,9 +994,9 @@ function Band({ said, name, named, is, along, does, walked, shuts, leads, side, 
       doesRef.current.onWalk(side ? 'round' : 'along', sum[side ? 0 : 1] > 0 ? 1 : -1);
     };
     let finger = null;
-    const onDown = ({ touches, target }) => { finger = target.closest('.trv-col') ? null : touches.length === 1 ? [touches[0].clientX, touches[0].clientY] : null; };
+    const onDown = ({ touches, target }) => { finger = target.closest('.trv-col, .trv-reel') ? null : touches.length === 1 ? [touches[0].clientX, touches[0].clientY] : null; };
     const onSwipe = (event) => {
-      if (event.touches.length > 1 || window.visualViewport?.scale > 1.05 || event.target.closest('.trv-col')) return;
+      if (event.touches.length > 1 || window.visualViewport?.scale > 1.05 || event.target.closest('.trv-col, .trv-reel')) return;
       event.preventDefault();
       if (!finger) return;
       const [x, y] = [finger[0] - event.touches[0].clientX, finger[1] - event.touches[0].clientY];
@@ -977,7 +1007,7 @@ function Band({ said, name, named, is, along, does, walked, shuts, leads, side, 
     };
     const onMove = (event) => {
       if (event.pointerType === 'touch' || clearsRef.current) return;
-      if (event.target.closest('.trv-col')) doesRef.current.onLean(null);
+      if (event.target.closest('.trv-col, .trv-reel')) doesRef.current.onLean(null);
       else doesRef.current.onLean(event.clientX, event.clientY);
       if (besideRef.current) doesRef.current.onCalm(event.target.closest('.trv-pg__back, .trv-leads') ? 0 : 0.85);
     };
@@ -1131,6 +1161,14 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   const about = threadOf(ABOUT[slug]);
   const part = reads.slug === slug ? reads.part : null;
   const silent = !shuts && silentBy(slug, part);
+  // While the real film stands in its place the cartoon rests; and the column says what the film is about there.
+  const onFilm = useReel((s) => (s.on ? stretchAt(s.t) : -1));
+  const makesWay = useReel((s) => s.on && s.host === 'side') && !!foot && !shuts;
+  useEffect(() => {
+    if (!makesWay) return undefined;
+    const id = setTimeout(() => does.onCovers(true), 500);
+    return () => { clearTimeout(id); does.onCovers(false); };
+  }, [makesWay]);
   useEffect(() => { does.onSilent(silent); return () => does.onSilent(false); }, [silent]);
   const here = strand ? [strand.stops.findIndex((stop) => stop.page === slug && stop.part === part), strand.stops[along.n]?.page === slug ? along.n : -1, strand.stops.findIndex((stop) => stop.page === slug)].find((n) => n >= 0) ?? null : null;
   const goes = (thread, n) => goesAlong(thread, n, here == null || strand !== thread ? (ORDER.indexOf(thread.stops[n].page) > ORDER.indexOf(slug) ? 1 : -1) : Math.sign(n - here));
@@ -1139,7 +1177,8 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   return (
     <div ref={pageRef} inert={shuts ? '' : undefined} className={`trv-pg${shuts ? ' clears' : ''}${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}${unfilmed ? ' unfilmed' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
       {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} shuts={shuts} leads={shuts ? null : leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && (!isContents || unfilmed) ? pictureOf(isContents ? null : slug, is) : null} unfilmed={unfilmed}>
-        {foot ? <div className="trv-col"><Column slug={slug} part={part} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} /></div> : null}
+        {foot && !shuts ? <Reel place="column" /> : null}
+        {foot ? <div className="trv-col"><Column slug={slug} part={part} film={onFilm} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} onRead={(stop) => { if (stop.page === slug) brings(anchorOf(slug, stop.part)); else does.onRead(stop.page, { part: stop.part }); }} /></div> : null}
       </Band> : null}
       <div className="trv-pg__sheet-of-paper" ref={paperRef}>
         <div className="trv-pg__ground" />
@@ -1168,6 +1207,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
           {[{ nr, slug, anchor, comes, from }, was && { ...was, goes: comes, from }].filter(Boolean).map((leaf) => <Leaf key={leaf.nr} {...leaf} glides={way !== 0} wide={wides.current[leaf.nr]} side={side} on={band || side ? is : null} along={leaf.goes ? null : along} thread={strand} does={{ ...does, onAlong: goesAlong, onFollow: chooses, onPast: setPast, onReads: (part_, sheet) => !leaf.goes && setReads((was_) => (was_.slug === leaf.slug && was_.part === part_ && was_.sheet === sheet ? was_ : { slug: leaf.slug, part: part_, sheet })), onNamed: setGone, onTucks: setTucks }} />)}
         </div>
       </div>
+      {foot || shuts ? null : <Reel place="foot" />}
       {shuts || phone ? null : <Peeks page={pageRef} slug={slug} />}
     </div>
   );

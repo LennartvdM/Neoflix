@@ -6,7 +6,9 @@
  * On paper, on a phone, and for whoever wants less motion, it is cut into its pieces, one under the other.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { LINKS, paragraphs } from '../content/places.js';
+import { paragraphs } from '../content/places.js';
+import { FilmAt, Said, endOf } from '../../travelling/reel/Reel.jsx';
+import { clock } from '../../travelling/reel/moments.js';
 import { Person } from './people';
 import { Folk, Says, Screen } from './props';
 import { edge, real } from './filmed.js';
@@ -14,7 +16,6 @@ import { edge, real } from './filmed.js';
 const [H, FRONT, BACK] = [206, 194, 142];
 /** Everybody is set down over the whole width and drawn closer to the middle, so that they can be larger: no small people low in a lot of white (the owner, 2026-12-28). */
 const close = (x) => 310 + (x - 310) * 0.76;
-const clock = (at) => `${Math.floor(at / 60)}:${String(at % 60).padStart(2, '0')}`;
 const p = (as, x, y, look, is) => ({ as, x, y, look, is });
 /** Who sits there when somebody talks: they look at whoever it is about. */
 const behind = (look) => [p('nurse', 236, BACK, look), p('doctor', 300, BACK, look), p('other', 364, BACK, look), p('nurse', 428, BACK, look)];
@@ -75,11 +76,11 @@ export function Along({ part, line }) {
             const out = n === 0 || n === tells.length - 1;
             return (
               <div key={stop.at} className={`nfg-along__piece${out ? ' out' : ''}${n === at ? ' on' : ''}`}>
-                <h3>{stop.at}{stop.from != null ? <a href={`${LINKS.film}#t=${stop.from}s`} target="_blank" rel="noopener">in the film, from {clock(stop.from)}</a> : null}</h3>
+                <h3>{stop.at}{stop.from != null ? <FilmAt at={stop.from}>in the film, from {clock(stop.from)}</FilmAt> : null}</h3>
                 {paragraphs(stop.text).map((text) => <p key={text}>{line(text)}</p>)}
                 {stop.said ? (
                   <dl>
-                    {stop.said.map(({ who, text }, k) => <div key={text} className={`${SIDE[who] || 'left'}${stop.said[k - 1]?.who === who ? ' again' : ''}`}><dt>{who}</dt><dd>{text}</dd></div>)}
+                    {stop.said.map(({ who, text }, k) => <div key={text} className={`${SIDE[who] || 'left'}${stop.said[k - 1]?.who === who ? ' again' : ''}`}><dt>{who}</dt><dd><Said text={text} to={endOf(stop.said)} /></dd></div>)}
                   </dl>
                 ) : null}
                 <svg viewBox={`74 42 472 ${H - 42}`} className={`nfg-room nfg-has${turned ? ' tall' : ''}`} aria-hidden="true">

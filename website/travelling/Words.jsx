@@ -1,4 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { FilmAt } from './reel/Reel.jsx';
+import { STRETCHES, cueOf, stretchAt } from './reel/moments.js';
+import { FILE } from './reel/reel.js';
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
 import { STORY, QUESTIONS, UNITS, answerOf } from './places.js';
@@ -243,9 +246,10 @@ function Moment({ film, waits, two }) { // (`waits`: its room is there already, 
   const h = (w * 406) / 720;
   const at = (want, size, room) => Math.round(Math.max(room - size, Math.min(0, room / 2 - want * size)));
   return (
-    <figure className={`trv-words__film${waits ? ' waits' : ''}${two ? ' two' : ''}`} title="Word for word from the session film’s subtitles">
+    <figure className={`trv-words__film${waits ? ' waits' : ''}${two ? ' two' : ''}`} title={FILE ? 'Word for word, from the film. Press to hear it' : 'Word for word from the session film’s subtitles'}>
       <i style={{ width: STILL.w, height: STILL.h, backgroundImage: `url(${media(`videos/session/${film.frame}.webp`)})`, backgroundSize: `${w}px auto`, backgroundPosition: `${at(film.face[0], w, STILL.w)}px ${at(film.face[1], h, STILL.h)}px` }} />
       <figcaption><b>{film.who} · {film.at}</b>{film.line}</figcaption>
+      {FILE ? <FilmAt className="trv-words__plays" at={Math.max(0, cueOf(film.line).t - 0.35)} to={STRETCHES[stretchAt(cueOf(film.line).t)].to} aria-label={`Hear it in the film: ${film.who}, at ${film.at}`} /> : null}
     </figure>
   );
 }

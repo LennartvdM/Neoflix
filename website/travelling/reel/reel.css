@@ -1,0 +1,131 @@
+/* reel.css — the session film in the site (Reel.jsx). */
+.trv-reel { --pad: 12px; }
+.trv-reel__picture { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: calc(12px * var(--corners)); background: var(--c-none); }
+.trv-reel__picture video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.trv-reel__picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) 0 0 / 250% 100%; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.trv-reel__picture.waits::after { opacity: 1; transition-delay: 0.5s; animation: trv-reel-waits 1.6s linear infinite; }
+@keyframes trv-reel-waits { from { background-position: 125% 0; } to { background-position: -25% 0; } }
+
+/* Beside the text: in the cartoon's own place, which goes out of sight behind it. */
+.trv-reel:is(.column, .foot, .stage) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.42s, visibility 0s 0.42s; }
+.trv-reel:is(.column, .foot, .stage).on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.42s, visibility 0s; }
+.trv-reel:is(.column, .foot, .stage) .trv-reel__picture { filter: blur(10px); transition: filter 0.42s; }
+.trv-reel:is(.column, .foot, .stage).on .trv-reel__picture { filter: none; }
+.trv-reel.column { position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--foot) + 44px); display: flex; flex-direction: column; justify-content: center; padding: 92px var(--pad) 0; }
+.trv-reel.column::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -24px; background: linear-gradient(var(--c-wash-light) calc(100% - 90px), var(--c-wash) calc(100% - 24px), transparent); }
+.trv-pg.column .trv-pg__band .trv-pg__said { z-index: 2; }
+.trv-pg.column .trv-pg__band:has(.trv-reel.on) > :is(.trv-pg__film, em) { visibility: hidden; } /* (to the film: which one, while another plays?) */
+.trv-reel.foot { position: absolute; z-index: 30; right: 16px; bottom: 16px; width: min(380px, calc(100% - 32px), 46vh); padding: 8px 8px 2px; border-radius: calc(18px * var(--corners)); background: var(--c-card); box-shadow: 0 10px 40px rgba(20, 20, 58, 0.22); }
+
+/* In the story: large, and beside it what is in it. */
+.trv-reel.stage { position: fixed; z-index: 60; inset: 0; display: grid; --tall: min(calc(100vh - 150px), calc((100vw - 32px) * 9 / 16)); grid-template-columns: calc(var(--tall) * 16 / 9); gap: 28px; place-content: center; background: var(--c-wash-light); }
+.trv-reel.stage .trv-reel__picture { filter: none; box-shadow: 0 18px 60px rgba(20, 20, 58, 0.2); }
+.trv-reel.stage .trv-reel__holds { margin-top: 10px; }
+.trv-reel.stage.on .trv-reel__holds, .trv-reel.stage.on .trv-reel__chapters { animation: trv-reel-comes 0.5s 0.3s both; }
+@keyframes trv-reel-comes { from { opacity: 0; translate: 0 8px; } }
+.trv-reel__chapters { display: none; position: relative; box-sizing: border-box; margin: 0; padding: 20px 0 40px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; list-style: none; -webkit-mask: linear-gradient(transparent, #000 24px calc(100% - 44px), transparent); mask: linear-gradient(transparent, #000 24px calc(100% - 44px), transparent); }
+@media (max-width: 899px) and (min-height: 600px) and (orientation: portrait) {
+  .trv-reel.stage { gap: 6px; }
+  .trv-reel.stage .trv-reel__chapters { display: block; height: calc(100vh - var(--tall) - 150px); height: calc(100dvh - var(--tall) - 150px); max-height: 560px; }
+}
+@media (min-width: 900px) and (min-height: 480px) {
+  .trv-reel.stage { --tall: min(calc(100vh - 150px), calc((100vw - 376px) * 9 / 16), 760px); grid-template-columns: calc(var(--tall) * 16 / 9) 300px; }
+  .trv-reel.stage .trv-reel__chapters { display: block; height: calc(var(--tall) + 68px); }
+}
+.trv-reel__chapters button { display: grid; grid-template-columns: calc(34px * var(--letters)) minmax(0, 1fr); gap: 8px; width: 100%; padding: 8px 12px 9px; border: 0; border-radius: calc(12px * var(--corners)); background: none; text-align: left; font: 500 calc(15px * var(--letters))/1.4 var(--text); color: var(--ink); cursor: pointer; transition: background-color 0.2s; }
+.trv-reel__chapters button:has(.trv-reel__shot) { grid-template-columns: 74px calc(34px * var(--letters)) minmax(0, 1fr); align-items: center; }
+.trv-reel__chapters button:hover { background: var(--c-card); }
+.trv-reel__chapters button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.trv-reel__chapters li.now { margin: 4px 0; border-radius: calc(12px * var(--corners)); background: var(--c-doctor-wash); }
+.trv-reel__chapters .about { padding-block: 5px 7px; font-size: calc(14px * var(--letters)); color: var(--accent); }
+.trv-reel__chapters .about b { color: inherit; }
+
+.trv-reel__holds { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px 34px; align-items: center; min-height: 58px; }
+.trv-reel.text .trv-reel__holds { grid-template-columns: 34px minmax(0, 1fr) 34px; }
+.trv-reel__holds button { position: relative; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--brand); cursor: pointer; transition: background-color 0.18s; }
+.trv-reel__holds button:hover { background: var(--c-pen-soft); }
+.trv-reel__holds button::before { content: ''; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: currentColor; }
+.trv-reel__holds .play::before { translate: 1px; clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
+.trv-reel__holds .hold::before { clip-path: polygon(10% 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 90% 0, 90% 100%, 10% 100%); }
+.trv-reel__holds .large::before { background: linear-gradient(currentColor 0 0) 0 0 / 6px 2px, linear-gradient(currentColor 0 0) 0 0 / 2px 6px, linear-gradient(currentColor 0 0) 100% 100% / 6px 2px, linear-gradient(currentColor 0 0) 100% 100% / 2px 6px; background-repeat: no-repeat; }
+.trv-reel__holds .away::before { rotate: 45deg; background: linear-gradient(currentColor 0 0) 50% / 2px 100% no-repeat, linear-gradient(currentColor 0 0) 50% / 100% 2px no-repeat; }
+.trv-reel__holds :is(button, input):focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+/* The line: a piece for every chapter. */
+.trv-reel__line { position: relative; height: 30px; margin: 0 12px 0 10px; }
+.trv-reel__line > i { position: absolute; top: 13px; height: 4px; border-right: 3px solid transparent; background: linear-gradient(90deg, var(--accent) calc(var(--of) * 100%), var(--c-rule) 0) padding-box; transition: scale 0.18s; }
+.trv-reel__line > i:first-of-type { border-radius: 2px 0 0 2px; }
+.trv-reel__line > i:last-of-type { border-right: 0; border-radius: 0 2px 2px 0; }
+.trv-reel__line > i.over { scale: 1 2.2; }
+.trv-reel__line input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0 -7px; width: calc(100% + 14px); height: 30px; margin: 0; background: none; border-radius: 12px; cursor: pointer; }
+.trv-reel__line input::-webkit-slider-runnable-track { height: 30px; background: none; }
+.trv-reel__line input::-moz-range-track { height: 30px; background: none; }
+.trv-reel__line input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: 8px; border: 0; border-radius: 50%; background: var(--accent); }
+.trv-reel__line input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--accent); }
+.trv-reel__there { --w: 176px; position: absolute; z-index: 2; bottom: 32px; left: clamp(-30px, calc(var(--x) * 100% - var(--w) / 2), calc(100% - var(--w) + 30px)); width: var(--w); box-sizing: border-box; padding: 8px 10px; border-radius: calc(12px * var(--corners)); background: var(--c-card); box-shadow: 0 6px 24px rgba(20, 20, 58, 0.22); font: 500 calc(13px * var(--letters))/1.35 var(--text); color: var(--ink); pointer-events: none; }
+.trv-reel__there b, .trv-reel__chapters b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--teal); }
+.trv-reel__shot { display: block; aspect-ratio: 16 / 9; border-radius: calc(8px * var(--corners)); background-color: var(--c-none); background-repeat: no-repeat; }
+.trv-reel__there .trv-reel__shot { margin: -4px -6px 7px; }
+.trv-reel__holds p { grid-column: 1 / 3; margin: 0 4px 6px 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 500 calc(13px * var(--letters))/1.3 var(--text); color: var(--ink-mute); }
+.trv-reel__holds .next { grid-column: 3 / -1; justify-self: end; width: auto; height: 26px; margin: 0 4px 6px 0; padding: 0 9px; border-radius: 13px; font: 600 calc(13px * var(--letters))/1 var(--text); color: var(--accent); white-space: nowrap; }
+.trv-reel__holds .next::before { content: none; }
+.trv-reel__holds p b { margin-right: 4px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--teal); }
+
+.trv-reel:fullscreen { display: block; width: 100%; height: 100%; padding: 0; background: #14143a; }
+.trv-reel:fullscreen .trv-reel__own { height: 100%; }
+.trv-reel:fullscreen .trv-reel__chapters { display: none !important; }
+.trv-reel:fullscreen .trv-reel__picture { height: 100%; aspect-ratio: auto; border-radius: 0; }
+.trv-reel:fullscreen .trv-reel__picture video { object-fit: contain; }
+.trv-reel:fullscreen .trv-reel__holds { position: absolute; inset: auto 0 20px; width: min(900px, 92%); margin: 0 auto; padding: 4px 12px; border-radius: 20px; background: rgba(255, 255, 255, 0.94); opacity: 0; transition: opacity 0.25s; }
+.trv-reel:fullscreen:is(:hover, :focus-within) .trv-reel__holds { opacity: 1; }
+
+/* In the text, on the page about a session: the film, and beside it the moments one can go to. */
+.trv-reel__begin { position: absolute; inset: 0; display: grid; place-items: center; }
+.trv-reel__begin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.trv-reel__begin i { position: relative; width: 74px; height: 74px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); box-shadow: 0 4px 18px rgba(20, 20, 58, 0.22); transition: transform 0.25s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.trv-reel__begin i::before { content: ''; position: absolute; left: 29px; top: 24px; width: 23px; height: 26px; background: var(--brand); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.trv-reel__begin:hover i { transform: scale(1.07); }
+.trv-reel__begin:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; border-radius: inherit; }
+.trv-reel__says { display: flex; align-items: center; min-height: 58px; margin: 0; font: 500 calc(15px * var(--letters))/1.4 var(--text); color: var(--ink-mute); }
+.trv-pg__session { container: session / inline-size; }
+.trv-pg__session > div ol { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin-top: 10px; }
+.trv-pg__session > div ol a { text-decoration: none; color: var(--ink); font-size: calc(15px * var(--letters)); line-height: 1.45; display: grid; grid-template-columns: calc(38px * var(--letters)) minmax(0, 1fr); gap: 8px; padding: 9px 14px 10px; border-radius: calc(12px * var(--corners)); transition: background-color 0.2s; }
+.trv-pg__session > div ol a b { margin: 0; font-weight: 600; color: var(--teal); font-variant-numeric: tabular-nums; }
+.trv-pg__session > div ol a:hover { background: var(--c-card); }
+.trv-pg__session > div ol a.now { background: var(--c-doctor-wash); }
+@container session (min-width: 760px) {
+  .trv-pg__session > div { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .trv-pg__session > div ol { margin-top: 0; }
+}
+
+/* All that is said in it. */
+.trv-pg__script { margin-top: 18px; }
+.trv-pg__script summary { width: fit-content; cursor: pointer; font-weight: 600; color: var(--accent); }
+.trv-pg__script ol { max-width: var(--measure); margin: 14px 0 0; padding: 0; list-style: none; }
+.trv-pg__script a { display: grid; grid-template-columns: calc(38px * var(--letters)) minmax(0, 1fr); gap: 8px; padding: 6px 12px 7px; border-radius: 10px; text-decoration: none; color: var(--ink); font-size: calc(15px * var(--letters)); line-height: 1.5; }
+.trv-pg__script a:hover { background: var(--c-card); }
+.trv-pg__script a.now { background: var(--c-doctor-wash); }
+.trv-pg__script b { color: var(--teal); font-weight: 600; font-variant-numeric: tabular-nums; }
+.trv-pg__script i { margin-right: 6px; font-style: normal; font-weight: 600; }
+.trv-pg__script .aside :is(span, i) { color: var(--ink-mute); }
+
+/* A quote one can hear. The whole balloon is it; a small mark in its corner says so, and a line runs along while it is said. Nothing of the text moves. */
+.trv-pg a.trv-said, a.trv-said { color: inherit; text-decoration: none; background: none; }
+.trv-said::before { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: inherit; cursor: pointer; }
+.trv-said::after { content: ''; position: absolute; right: 11px; bottom: 11px; width: 8px; height: 9px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); opacity: 0.3; transition: opacity 0.18s, scale 0.25s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.trv-said:is(:hover, :focus-visible)::after { opacity: 1; scale: 1.25; }
+.trv-said:focus-visible { outline: none; } .trv-said:focus-visible::before { outline: 3px solid var(--accent); outline-offset: 2px; }
+.trv-said.now::after { left: 22px; right: 22px; bottom: 6px; width: auto; height: 3px; border-radius: 2px; clip-path: none; opacity: 0.75; scale: var(--along) 1; transform-origin: 0 50%; transition: scale 0.15s linear; }
+.trv-pg__said-there dd { position: relative; }
+
+@media (prefers-reduced-motion: reduce) { .trv-reel, .trv-reel * { transition-duration: 0.01s !important; animation: none !important; } }
+@media print { .trv-reel, .trv-said::after { display: none !important; } }
+.trv-pg__infilm { margin: 26px 0 0; font: 600 calc(14px * var(--letters))/1.3 var(--text); color: var(--brand); }
+
+/* On the story's cards: all of it can be pressed, and the little picture has the mark. */
+.trv-words__film { position: relative; }
+.trv-words__plays { position: absolute; inset: -6px; border-radius: 14px; }
+.trv-words__plays:focus-visible { outline: 3px solid var(--accent); }
+.trv-words__film:has(.trv-words__plays) i { position: relative; transition: scale 0.25s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.trv-words__film:has(.trv-words__plays) i::after { content: ''; position: absolute; left: 8px; bottom: 8px; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); }
+.trv-words__film:has(.trv-words__plays) i::before { content: ''; position: absolute; z-index: 1; left: 17px; bottom: 15px; width: 8px; height: 10px; background: var(--brand); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.trv-words__film:has(.trv-words__plays:is(:hover, :focus-visible)) i { scale: 1.04; }

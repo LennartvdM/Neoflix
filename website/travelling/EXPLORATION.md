@@ -961,6 +961,15 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 498. The session film comes into the site (2027-01-01)
+
+**The owner:** "the main weakness is that the site draws heavily from the movie … but the whole thing is hosted on vimeo out of our reach", and later: "build a player that's fit for this site, cut segment it, chapterise it … whatever it requires to bring the movie back into the site".
+**Made** (`reel/`, its README has the whole of it): one player, that moves to where it's needed. Press a quote and it's heard there, with a line running along under it; the film stands in the cartoon's place beside the text, and nothing in the text moves. The film is cut into fifteen
+chapters, each with the parts of the site that go on about it: while it plays the column says so, and while one reads, a part that is in the film leads to those minutes of it. The line under it has a piece for every chapter. Looking something up looks in the film as well.
+In the story a card with a quote opens it large, and at "Now everyone can see what you saw." the screen in the room is a way in: the film grows out of it. Beside the large one stands what is in it. **Found on the way:** the title over the film lay under it (two sheets with equally strong
+rules, and the later one won). **Not there yet:** the film itself. The file is in the owner's Drive, too large to be fetched from here, and another session rebuilds it without titles in the picture; until `SESSION_FILE` has an address all of this is invisible and every link goes to Vimeo.
+Ideas that wait: an address for a moment of the film, to send to a colleague. **Kept**, to be looked at again with the real film.
+
 ### 497. The opening never played in Framer (2027-01-01)
 
 **Found** while trying 496 on neoflix.care, after the owner's "the initial slide takes longer to load": the video of the first seconds was fetched, and then not shown. In Framer the files come from another address, and a picture out of such a video may only be drawn if it was asked for with `crossOrigin`.

@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { leadsAt } from './leads.js';
 import { pageAddress, partAddress } from './site.js';
 import { STAGE } from './world.js';
+import { FILE } from './reel/reel.js';
 
 /**
  * Things in the picture that lead to their part of the text (leads.js: which, and where to; film/pointing.js: where they are).
@@ -141,7 +142,7 @@ export default function Leads({ scene, unit, live, flightRef, tells = false, onL
         rests(STAYS);
         return;
       }
-      const to = lead(name);
+      const to = { ...lead(name), box: ref.current.whereIs(name) }; // (`box`: where it is in the window, for what grows out of it)
       nowhere();
       shows(null);
       goRef.current(to);
@@ -244,11 +245,11 @@ export default function Leads({ scene, unit, live, flightRef, tells = false, onL
             if (event.metaKey || event.ctrlKey || event.shiftKey) return;
             event.preventDefault();
             shows(null);
-            onLead(lead);
+            onLead({ ...lead, box: ref.current.whereIs(lead.thing) });
           }}
         >
-          <span>Read more</span>
-          {lead.says}
+          <span>{FILE && lead.reel ? 'Play the film' : 'Read more'}</span>
+          {FILE && lead.reel ? lead.reel.says : lead.says}
         </a>
       ))}
     </nav>

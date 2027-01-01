@@ -139,6 +139,8 @@ working in; they're short, and GitHub renders them when browsing too.
   The first is `/questions/what-changed`.
 - **The look** → `website/travelling/look.js` (2026-12-30): the 25 things one can choose and the 51 colours that follow, each with a name. Pages, drawings and the film's people listen to it: say `var(--c-doctor)`, never the number;
   `look.css` is written from it (`scripts/travelling-look.mjs`, in `build.sh`). The pattern sheet with a control for each is at `/travelling/?look` (`Board.jsx`), and Framer has the same list.
+- **The session film** → `website/travelling/reel/` (read its README; the owner, 2027-01-01): a player of our own, so quotes play in place, the film knows the pages and the pages the film
+  (fifteen chapters, `moments.js`). It shows once `SESSION_FILE` in `system/content/films.js` has an address; until then every such link goes to Vimeo. `scripts/film-web.mjs` makes the files from a finished film.
 - **Peeks** → `website/travelling/peek/` (read its README): what one sees of a page, a section, a sheet or a paper by pointing at a link to it. How much is decided by two short lists
   (`levels.js`: where the link stands, what it points at; the lower counts), never per link; a new section has one by itself.
 - **Our own parts** → `website/wider/OWN-PARTS.md`: what the old toolbox was used for, and where the new site does that itself; `scripts/own-parts.mjs` (in `build.sh`)

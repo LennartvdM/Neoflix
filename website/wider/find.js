@@ -7,6 +7,7 @@
 import { MORE } from './content/more.js';
 import { PLACES, bare } from './content/places.js';
 import { SHEETS } from './content/sheets.js';
+import { SCRIPT } from '../travelling/reel/moments.js';
 
 /** What people type, and what it's called here. Only words that a visitor uses and the pages don't, or not everywhere. */
 const ALSO = [
@@ -50,17 +51,21 @@ const stem = (w) => {
 };
 /** What a part says, piece by piece; the small print last: of two pieces that are as good the first is shown. */
 const rowsOf = (x) => [...(x.tells || []).map((t) => `${t.at}: ${t.text.replace(/\{[\w-]+: ([^}]+)\}/g, '$1')}`), x.text, x.what, ...(x.lines || []).map((l) => l.text || l), ...(x.steps || []).map((s) => [s.title, s.text].filter(Boolean).join(': ')), ...(x.rows || []).map((r) => r.join(' · ')), ...(x.clips || []).map((c) => c.what), x.note].filter(Boolean).flatMap((t) => bare(t).split(/\n\s*\n/));
+const ready = (x) => ({ ...x, called: flat(x.name), under: flat(x.title), about: flat(x.about || ''), low: x.rows.map(flat) });
 const EVERY = [
   ...Object.entries(PLACES).flatMap(([page, x]) => [
     { page, title: x.title, name: x.title, about: ABOUT[page], rows: [...bare(x.text).split(/\n\s*\n/), ...(x.moments || []).map((m) => m.text)] },
     ...(MORE[page] || []).map((m) => ({ page, title: x.title, part: m.name, name: m.name || '', about: PART_ABOUT[`${page}|${m.name}`], rows: rowsOf(m) })),
   ]),
   ...Object.entries(SHEETS).map(([sheet, x]) => ({ sheet, title: x.title, name: x.title, about: PART_ABOUT[sheet], rows: [x.use, ...x.parts.flatMap((p) => p.lines || p.fill.map((f) => f.join(': '))), x.note].filter(Boolean) })),
-].map((x) => ({ ...x, called: flat(x.name), under: flat(x.title), about: flat(x.about || ''), low: x.rows.map(flat) }));
+].map(ready);
 
 /** At the beginning of a word; a very short one (“AI”, “usb”) has to be the whole word. */
 const starts = (text, w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[^a-z0-9 -]/g, '.')}${w.length < 4 ? '(?![a-z0-9])' : ''}`).test(text);
-export function find(asked, most = 12) {
+const SAID = SCRIPT.filter((x) => x.who && x.who !== 'Voice-over').map((x) => ready({ film: x.t, title: x.who, name: '', rows: [x.text] }));
+/** The same in what people say in the session film (travelling/reel/): [{ film: its second, title: who says it, says }], in the order of the film. Every word has to be there. */
+export const inFilm = (asked, most = 3) => find(asked, most, SAID).sort((a, b) => a.film - b.film);
+export function find(asked, most = 12, every = EVERY) {
   const typed = flat(asked).replace(/\b(gdpr|privacy)[- ]proof\b/g, '$1').split(/[^a-z0-9'-]+/).filter(Boolean);
   let words = typed.filter((w) => !SMALL.has(w) && w.length > 1);
   // “How long does it take?” is nothing but small words, and a question all the same.
@@ -71,10 +76,10 @@ export function find(asked, most = 12) {
   const ways = words.map((w) => {
     const s = stem(w);
     // A word that stands in one or two places only (“GDPR”) is what somebody is after: there it counts for most.
-    const rare = EVERY.filter((x) => x.low.some((row) => starts(row, s))).length <= 3;
+    const rare = every.filter((x) => x.low.some((row) => starts(row, s))).length <= 3;
     return [rare, s, ...ALSO.filter((all) => all.some((a) => a === w || stem(a) === s)).flat().map(stem).filter((a) => a !== s)];
   });
-  const look = (missing) => EVERY.map((x) => {
+  const look = (missing) => every.map((x) => {
     let points = 0;
     let without = 0;
     const seen = x.low.map(() => 0);
@@ -91,8 +96,8 @@ export function find(asked, most = 12) {
   }).filter(Boolean).sort((a, b) => b.points - a.points).slice(0, most);
   // Every word has to be there, in one form or another; if that gives nothing, all but one, and so on, down to half of them.
   let hits = look(0);
-  for (let missing = 1; !hits.length && missing <= ways.length / 2; missing += 1) hits = look(missing);
-  return hits.map(({ x, row }) => ({ ...(x.sheet ? { sheet: x.sheet } : { page: x.page }), ...(x.part ? { part: x.part } : {}), title: x.title, says: marked(row, ways.flatMap(([, ...all]) => all)) }));
+  for (let missing = 1; every === EVERY && !hits.length && missing <= ways.length / 2; missing += 1) hits = look(missing);
+  return hits.map(({ x, row }) => ({ ...(x.film != null ? { film: x.film } : x.sheet ? { sheet: x.sheet } : { page: x.page }), ...(x.part ? { part: x.part } : {}), title: x.title, says: marked(row, ways.flatMap(([, ...all]) => all)) }));
 }
 /** A piece of `row` round the first word that was found, some 140 characters, with what was found apart. */
 function marked(row, all) {

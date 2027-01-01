@@ -12,6 +12,8 @@ import { BACK } from './into.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, WHAT, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
+import { Reel, playFrom } from './reel/Reel.jsx';
+import { close as shutFilm, useReel } from './reel/reel.js';
 import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partAt, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
 import { firstGoes } from './first.js';
 import {
@@ -1500,7 +1502,7 @@ function Story({ look }) {
     else read(pageUnder({ s: at, q: asks }) ?? CONTENTS_PAGE, atPart({ s: at }), true, d);
   };
   /** From a thing in the picture (leads.js) to its part of the text. The film stays where it is, and Back is where one was. */
-  const follow = ({ page, part, sheet }) => read(page, sheet ? `sheet-${sheet}` : { part }, true);
+  const follow = ({ page, part, sheet, reel, box }) => (reel && playFrom(reel.at, { from: box })) || read(page, sheet ? `sheet-${sheet}` : { part }, true);
   const walk = (axis, d) => {
     // The last place has a few pages: those first, one after another.
     if (stateRef.current.s === CLOSING) {
@@ -1683,6 +1685,15 @@ function Story({ look }) {
     if (!lit || !focused?.classList?.contains('trv-st') || focused.classList.contains('here')) return;
     worldRef.current?.querySelector('.trv-st.here:not(.carried)')?.focus({ preventScroll: true });
   }, [lit, s, q, u]);
+
+  // The film of a real session over the story: the cartoon rests behind it, and who walks on leaves it.
+  const filmOver = useReel((x) => x.on) && !reading;
+  useEffect(() => {
+    if (!filmOver) return undefined;
+    const id = setTimeout(() => { flightRef.current.covered = true; }, 900);
+    return () => { clearTimeout(id); flightRef.current.covered = false; };
+  }, [filmOver]);
+  useEffect(() => { if (!reading) shutFilm(); }, [s, q, u]);
 
   // A place has an address, and Back leads out the way one came in: from a question to the wall, from there into the story.
   useBacks({ s, q, u, step }, flow, { toStory, go }, !!reading);
@@ -2054,6 +2065,8 @@ function Story({ look }) {
           </div>
         </div>
       </div>
+      {/* (The film of a real session, large over the story, from a card or from the screen in the room: reel/.) */}
+      {reading || flow ? null : <Reel place="stage" onRead={follow} />}
       {sheet ? (
         <Suspense fallback={null}>
           <Page {...sheet} goes={!reading} enters={!landedRef.current} />

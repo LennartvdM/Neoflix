@@ -11,6 +11,7 @@ import { MORE } from '../wider/content/more.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { STRETCHES, cueOf } from '../travelling/reel/moments.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (f) => readFileSync(resolve(root, f), 'utf8');
@@ -80,6 +81,9 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
 for (const [, page, part] of readFileSync(new URL('../wider/find.js', import.meta.url), 'utf8').matchAll(/'([\w-]+)\|([^']+)':/g)) if (!MORE[page]?.some((x) => x.name === part)) wrong.push(`find.js: “${part}” isn't on ${page}`);
 if (!find('GDPR')[0].says.some(([w, found]) => found && w === 'GDPR')) wrong.push('looking up “GDPR”: the first hit doesn’t have the word itself');
 // (How the site is made is of no use to a ward: only the FAQ mentions it.)
+// The session film (travelling/reel/): what it is about, second by second, is on the page it says; and every quote has its second, so that one can hear it.
+for (const { at, about } of STRETCHES) for (const { page, part } of about) if (!MORE[page]?.some((x) => x.name === part)) wrong.push(`the film at ${at}: “${part}” isn't on ${page}`);
+for (const [slug, parts] of Object.entries(MORE)) for (const l of parts.flatMap((x) => [...(x.kind === 'dialogue' ? x.lines : []), ...(x.tells || []).flatMap((stop) => stop.said || [])])) if (!cueOf(l.text)) wrong.push(`${slug}: “${l.text.slice(0, 40)}…” has no place in the film`);
 // No page is an island: each is mentioned in the words of at least two others, and leads on to at least two (what it says itself, not the buttons under it).
 const speaksOf = Object.fromEntries(Object.keys(PLACES).map((slug) => [slug, new Set([...JSON.stringify([PLACES[slug], MORE[slug] || []]).matchAll(/\]\(\/questions\/([\w-]+)/g)].map(([, to]) => to).filter((to) => to !== slug))]));
 for (const [slug, out] of Object.entries(speaksOf)) {

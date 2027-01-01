@@ -3,6 +3,7 @@
  * phone: it is there with its own title, nothing in it is wider than the window, a link in it to another page opens that page,
  * and shutting it leaves the film. (A part begins where its drawing does: on a phone that stands above its name.) Needs dist/ served:  node scripts/travelling-pages.mjs [http://localhost:4179]
  */
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
@@ -13,7 +14,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv.slice(2).find((a) => /^https?:/.test(a)) || 'http://localhost:4179';
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing|ends|into|address`: one of them.)
+// (The parts don't depend on each other: they run side by side. `--only window|phone|paper|colour|sections|pointing|ends|into|address|film`: one of them.)
 const only = process.argv.slice(2).find((a) => !a.startsWith('-') && !/^https?:/.test(a)) || null; // (with or without the `--only`: without it, a name was not heard, and all eight ran at once)
 const inWindow = async (name, viewport, phone) => {
   const context = await browser.newContext({ viewport, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
@@ -754,6 +755,103 @@ const byAddress = () => Promise.all([[1185, 860], [384, 700]].map(async ([width,
   await context.close();
 }));
 
+/**
+ * The session film, played by the site itself (travelling/reel/). With a film that is not the film (stand-in-film.mp4: it shows what second it is): a quote plays from where it is said and no further,
+ * in the frame beside the text, and the text stays where it is; the large one goes on there when one scrolls past it; Escape shuts the film and not the page; what somebody says can be looked up.
+ */
+const byFilm = async () => {
+  const film = readFileSync(new URL('./stand-in-film.mp4', import.meta.url));
+  const gives = (route) => {
+    const [, from, to] = /bytes=(\d+)-(\d*)/.exec(route.request().headers().range || 'bytes=0-');
+    const end = to ? Number(to) : film.length - 1;
+    return route.fulfill({ status: 206, contentType: 'video/mp4', headers: { 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${from}-${end}/${film.length}` }, body: film.subarray(Number(from), end + 1) });
+  };
+  await Promise.all([[1185, 860], [384, 700]].map(async ([width, height]) => {
+    const phone = width < 480;
+    const context = await browser.newContext({ viewport: { width, height }, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
+    const page = await context.newPage();
+    const fault = (what) => faults.push(`film, ${width} wide: ${what}`);
+    page.on('pageerror', (e) => fault(e.message));
+    await page.route('https://film.test/**', gives);
+    await page.addInitScript(() => {
+      window.NEOFLIX_FILM = 'https://film.test/session.mp4';
+      const { play } = HTMLMediaElement.prototype;
+      HTMLMediaElement.prototype.play = function plays() { if (this.src.includes('film.test')) window.REEL = this; return play.call(this); };
+    });
+    const at = () => page.evaluate(() => ({ t: window.REEL?.currentTime, plays: window.REEL ? !window.REEL.paused : false, frame: window.REEL?.closest('.trv-reel')?.className || '', now: document.querySelector('.trv-said.now')?.textContent, says: document.querySelector('.trv-col h2')?.textContent }));
+    const until = async (what, is) => { let got; for (let n = 0; n < 40; n += 1) { got = await at(); if (is(got)) return got; await page.waitForTimeout(250); } fault(`${what}: ${JSON.stringify(got)}`); return null; };
+    const press = (el) => el.evaluate((a) => a.click());
+
+    await page.goto(`${base}/questions/the-room/`);
+    const quote = page.locator('.trv-said', { hasText: 'Currently you’re levying' });
+    await quote.waitFor({ timeout: 20000 });
+    await quote.evaluate((a) => a.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(700);
+    const stood = (await quote.boundingBox()).y;
+    await press(quote);
+    await until('a quote', ({ t, plays, frame, now }) => plays && t > 225 && t < 236 && /(column|foot) on/.test(frame) && now?.startsWith('Currently'));
+    if (Math.abs((await quote.boundingBox()).y - stood) > 1) fault('the text moves when a quote plays');
+    if (!phone) await until('beside it', ({ says }) => says === 'A senior nurse is worried');
+    await page.evaluate(() => { window.REEL.currentTime = 254.6; });
+    await until('the end of the quotes', ({ t, plays }) => !plays && t > 255 && t < 256.5);
+    await page.keyboard.press('Escape');
+    await until('Escape', ({ frame }) => !/ on\b/.test(frame));
+    if (!(await page.locator('.trv-pg h1').count())) fault('Escape shuts the page with the film');
+
+    // The title over it is there to be read, and not under it.
+    await press(quote);
+    await until('a quote, once more', ({ plays }) => plays);
+    if (!phone) {
+      await page.waitForTimeout(600);
+      const over = await page.evaluate(() => { const [title, film] = ['.trv-pg__said.name', '.trv-reel.column'].map((s) => getComputedStyle(document.querySelector(s))); return Number(title.zIndex) > Number(film.zIndex) && title.opacity === '1'; });
+      if (!over) fault('the title beside the text is not to be seen while the film plays');
+    }
+
+    await page.goto(`${base}/questions/a-session/`);
+    const begin = page.locator('.trv-reel__begin');
+    await begin.waitFor({ timeout: 20000 });
+    await begin.evaluate((a) => a.scrollIntoView({ block: 'center' }));
+    await press(page.locator('.trv-pg__session > div a', { hasText: '3:22' }));
+    const was = await until('the large one', ({ t, plays, frame }) => plays && t > 201 && t < 215 && frame.includes('text on'));
+    await page.locator('.trv-pg__leaf:not(.goes) .trv-pg__scroll').evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    const goes = await until('scrolled past it', ({ t, plays, frame }) => plays && /(column|foot) on/.test(frame) && t > (was?.t ?? 0));
+    if (goes && was && goes.t > was.t + 14) fault(`it jumps when it goes beside the text: ${was.t} to ${goes.t}`);
+
+    await page.goto(`${base}/questions/`);
+    await page.locator('#trv-lookup').fill('propofol');
+    await page.locator('.trv-pg__infilm + ol a').first().waitFor({ timeout: 8000 }).catch(() => fault('looked up: propofol isn’t found in the film'));
+    await press(page.locator('.trv-pg__infilm + ol a').first());
+    await until('looked up', ({ t, plays }) => plays && t > 292 && t < 302);
+
+    // In the story: large, out of a card; the keys are the film's, and a chapter says where to read on.
+    if (!phone) {
+      await page.goto(`${base}/travelling/?at=together`);
+      const card = page.locator('.trv-words:not(.gone) .trv-words__plays').first();
+      await card.waitFor({ timeout: 40000 }).catch(() => fault('no card in the story that plays'));
+      await press(card);
+      const large = await until('a card in the story', ({ t, plays, frame }) => plays && t > 271 && t < 284 && /stage on/.test(frame));
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowRight');
+      const on = await until('five seconds on', ({ t, frame }) => t > (large?.t ?? 0) + 4 && /stage on/.test(frame));
+      if (on && !page.url().includes('at=together')) fault('a key for the film moves the story behind it');
+      await press(page.locator('.trv-reel__chapters button', { hasText: 'The exact dose' }));
+      await until('a chapter', ({ t, plays }) => plays && t > 305 && t < 316);
+      await press(page.locator('.trv-reel__chapters .about').first());
+      await page.waitForURL('**/questions/what-changed**', { timeout: 15000 }).catch(() => fault('a chapter doesn’t lead to its page'));
+      await until('reading on', ({ plays, frame }) => !plays || !/stage on/.test(frame));
+    }
+    await context.close();
+  }));
+  // Where there is no film of our own (`SESSION_FILE`), or somebody wants another tab: the film at Vimeo, from that second.
+  const page = await browser.newPage();
+  await page.addInitScript(() => { window.NEOFLIX_FILM = false; });
+  await page.goto(`${base}/questions/a-session/`);
+  const to = await page.locator('.trv-pg__moments a').first().getAttribute('href', { timeout: 20000 }).catch(() => null);
+  if (!/vimeo\.com.*#t=57s$/.test(to || '')) faults.push(`film: without one of our own the first moment leads to ${to}`);
+  if (await page.locator('.trv-reel, .trv-said').count()) faults.push('film: there is a player, and nothing to play');
+  await page.close();
+};
+
 await Promise.all([
   ['window', () => inWindow('window', { width: 927, height: 640 }, false)],
   ['phone', () => inWindow('phone', { width: 384, height: 700 }, true)],
@@ -764,6 +862,7 @@ await Promise.all([
   ['pointing', byPointing],
   ['into', intoAndBack],
   ['address', byAddress],
+  ['film', byFilm],
 ].filter(([name]) => !only || name === only).map(([, part]) => part()));
 await browser.close();
 console.log(faults.length ? faults.map((f) => `✗ ${f}`).join('\n') : `[travelling-pages] ${ORDER.length + 1} pages in two windows and on paper, all good`);

@@ -11,6 +11,7 @@
  *   part    the name of the part of it (wider/content/more.js), or
  *   sheet   what is to take along (sheets.js) on the page it stands on
  *   says    where it goes, in a few words: the label, and the link's own name
+ *   reel    the real film (reel/) from second `at`, in place of the page, once the site has one of its own; `says` with it
  *   first   under a finger one of them shows itself, once (Leads.jsx): this one. Else the first in the row.
  *
  * scripts/travelling-leads.mjs (in build.sh) fails on a page, a part or a sheet that isn't there, and on a thing no scene has.
@@ -19,7 +20,7 @@ export const LEADS = {
   moment: [{ thing: 'thought', page: 'we-debrief', part: 'What people remember afterwards', says: 'What people remember afterwards' }],
   beside: [{ thing: 'cloud', page: 'we-debrief', part: 'What you get from each', says: 'In words, or on a recording' }],
   offer: [{ thing: 'camera', page: 'what-is-recorded', part: 'The equipment', says: 'Which camera to use' }],
-  onfilm: [{ thing: 'recording', page: 'does-it-work', part: 'What we know so far', says: 'What we know so far' }],
+  onfilm: [{ thing: 'recording', page: 'does-it-work', part: 'What we know so far', says: 'What we know so far', reel: { at: 0, says: 'See a real one' } }],
   desk: [{ thing: 'recording', page: 'the-first-look', part: 'Ruben looks back', says: 'How Ruben looked back' }],
   notes: [{ thing: 'note', page: 'the-first-look', sheet: 'first-look', says: 'Questions for a first look' }],
   peer: [{ thing: 'notion', page: 'other-uses', part: 'Coaching in Melbourne', says: 'Coaching, one to one' }],
