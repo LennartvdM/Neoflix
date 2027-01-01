@@ -35,6 +35,7 @@ import { PLACES } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { GROUPS, LOOK } from '../travelling/look.js';
 import { WORD } from '../wider/content/own-sheets.js';
+import { PDF } from '../wider/content/sources.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, '..');
@@ -60,6 +61,7 @@ for (const name of readdirSync(resolve(site, 'public/travelling/places'))) take(
 for (const name of readdirSync(resolve(site, 'public/travelling/clips'))) take(`travelling/clips/${name}`);
 for (const from of readdirSync(resolve(site, 'public/wider'))) for (const name of readdirSync(resolve(site, 'public/wider', from))) take(`wider/${from}/${name}`);
 for (const id of WORD) take(`sheets/${id}.docx`);
+for (const file of Object.values(PDF)) take(file.slice(1)); // (the papers we may hand out)
 for (const name of ['inter-latin', 'space-grotesk-latin']) take(`fonts/${name}.woff2`);
 if (footage) {
   for (const name of readdirSync(resolve(site, 'public/videos/broll'))) take(`videos/broll/${name}`);

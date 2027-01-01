@@ -23,6 +23,7 @@
 
 import { FAQ, FAQ_PLACE } from './faq.js';
 import { MADE, MADE_PLACE } from './made.js';
+import { ADVICE, SOURCE_PLACES } from './sources.js';
 
 /** A text's paragraphs; and one of them in pieces: strings, and `{ words, to }` for what leads somewhere. */
 export const paragraphs = (text) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
@@ -65,6 +66,7 @@ export const GROUPS = [
     places: ['to-decide', 'like-ours', 'how-to-begin', 'to-keep-going', 'other-uses', 'two-units', 'elsewhere'],
   },
   { name: 'About Neoflix', intro: 'Who pays for it, and what you may use.', places: [FAQ, MADE] },
+  { name: 'Where it comes from', intro: 'The papers, and the advice from Leiden.', places: Object.keys(SOURCE_PLACES) },
 ];
 
 export const PLACES = {
@@ -293,13 +295,15 @@ If you try it in your own field, we’d be interested to hear how it went.`,
   },
   [FAQ]: FAQ_PLACE,
   [MADE]: MADE_PLACE,
+  ...SOURCE_PLACES,
 };
 
 /** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */
 export const LINKS = {
   'Toolbox 9.2': '/toolbox/level-2-in-action/9.-after-the-intervention/9.2-simple-video-editing',
   GDPR: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', 'Hollnagel 2015': 'https://www.england.nhs.uk/signuptosafety/wp-content/uploads/sites/16/2015/10/safety-1-safety-2-whte-papr.pdf',
-  Leiden: '/sheets/leiden', Vienna: '/sheets/vienna', Philadelphia: '/sheets/philadelphia', Melbourne: '/sheets/melbourne', units: '/questions/like-ours', FAQ: '/toolbox/welcome/quick-start/faqs', 'Quick-start': '/toolbox/welcome/quick-start',
+  Leiden: '/sheets/leiden', Vienna: '/sheets/vienna', Philadelphia: '/sheets/philadelphia', Melbourne: '/sheets/melbourne', units: '/questions/like-ours', FAQ: `/questions/${ADVICE}#What people asked them`, 'Quick-start': `/questions/${ADVICE}#Starting, in short`,
+  'BMJ Open Quality 2024': 'https://doi.org/10.1136/bmjoq-2023-002588',
   'Paper 5': '/publications/driving-research',
   'Root 2019': 'https://doi.org/10.3389/fped.2019.00294',
   'Dewar 2019': 'https://doi.org/10.29045/14784726.2019.09.4.2.4',
@@ -361,9 +365,10 @@ export const NAMES = {
   'Odongkara 2020': 'Practising in Uganda, Odongkara (2020)', 'Othman 2026': 'Trauma teams, a review, Othman (2026)',
   'Olson 2022': 'Recording in Uganda and Vietnam, Olson (2022)',
   'Hor 2014': 'An open ward in Sydney, Hor (2014)', 'Wyer 2024': 'A protocol acted out, Wyer (2024)', 'Wyer 2021': 'Protective clothing, Wyer (2021)',
-  Leiden: 'Leiden about itself', Vienna: 'Vienna about itself', Philadelphia: 'Philadelphia about itself', Melbourne: 'Melbourne about itself', units: 'The four units about themselves', film: 'The session film', FAQ: 'Leiden’s answers in the old toolbox', 'Quick-start': 'Advice in the old toolbox: quick start',
+  Leiden: 'Leiden about itself', Vienna: 'Vienna about itself', Philadelphia: 'Philadelphia about itself', Melbourne: 'Melbourne about itself', units: 'The four units about themselves', film: 'The session film', FAQ: 'Advice from Leiden: what people asked', 'Quick-start': 'Advice from Leiden: starting, in short',
+  'BMJ Open Quality 2024': 'The paper, in BMJ Open Quality (2024)',
   'Toolbox 1.1': 'Advice in the old toolbox: beyond the procedure', 'Toolbox 1.3': 'The history of recording, in the old toolbox', 'Toolbox 1.4': 'The studies in the old toolbox', 'Toolbox 2.1': 'Advice in the old toolbox: a pioneer team', 'Toolbox 2.3': 'Advice in the old toolbox: resources and a sample protocol',
-  'Toolbox 3.1': 'Advice in the old toolbox: making it safe', 'Toolbox 3.2': 'Advice in the old toolbox: keeping it simple', 'Toolbox 3.3': 'Advice in the old toolbox: starting small', 'Toolbox 5.1': 'Advice in the old toolbox: asking for consent', 'Toolbox 5.3': 'Advice in the old toolbox: privacy', 'Toolbox 6': 'Advice in the old toolbox: recording equipment', 'Toolbox 7.2': 'Advice in the old toolbox: clear audio', 'Toolbox 8.1': 'Advice in the old toolbox: where the camera goes', 'Toolbox 8.2': 'Advice in the old toolbox: camera settings', 'Toolbox 8.3': 'Advice in the old toolbox: during the recording', 'Toolbox 9': 'Advice in the old toolbox: after the recording',
+  'Toolbox 3.1': 'Advice from Leiden: making it safe', 'Toolbox 3.2': 'Advice in the old toolbox: keeping it simple', 'Toolbox 3.3': 'Advice in the old toolbox: starting small', 'Toolbox 5.1': 'Advice in the old toolbox: asking for consent', 'Toolbox 5.3': 'Advice in the old toolbox: privacy', 'Toolbox 6': 'Advice in the old toolbox: recording equipment', 'Toolbox 7.2': 'Advice in the old toolbox: clear audio', 'Toolbox 8.1': 'Advice in the old toolbox: where the camera goes', 'Toolbox 8.2': 'Advice in the old toolbox: camera settings', 'Toolbox 8.3': 'Advice in the old toolbox: during the recording', 'Toolbox 9': 'Advice in the old toolbox: after the recording',
   'Toolbox 13': 'Advice in the old toolbox: what to do with a point', 'Toolbox 13.1': 'Advice in the old toolbox: the example of the gloves', 'Toolbox 13.3': 'Advice in the old toolbox: learning from variety', 'Toolbox 13.2': 'Advice in the old toolbox: a question for research', 'Toolbox 13.4': 'Advice in the old toolbox: training that came out of it',
   'Toolbox 14': 'Advice in the old toolbox: education and training', 'Toolbox 15': 'Advice in the old toolbox: recordings for research', 'Toolbox 16': 'Advice in the old toolbox: introducing something new', 'Toolbox 17': 'Advice in the old toolbox: going on improving', 'Toolbox 1.2': 'Advice in the old toolbox: examples of use', 'Toolbox 2.2': 'Advice in the old toolbox: bringing the team along',
   'Toolbox 18': 'Advice in the old toolbox: together with another unit', 'Toolbox 10': 'Advice in the old toolbox: watching it first', 'Toolbox 11.1': 'Advice in the old toolbox: a good session', 'Toolbox 11.3': 'Advice in the old toolbox: tasks of the chair',

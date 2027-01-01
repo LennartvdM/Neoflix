@@ -12,14 +12,14 @@
  * What it says is wider/content/places.js; where it belongs in the story is site.js. One page is built from parts, always in
  * this order: the answer; the four units side by side (for the eight questions); moments of the real session; what the place
  * has more (wider/content/more.js: a table, steps, a list, a number, a passage, what was said, a small history); what to take along, in full, not behind a
- * click; the old toolbox's pages on it; what nobody knows; where it is from; and on to the next, as the story goes.
+ * click; what nobody knows; where it is from; and on to the next, as the story goes.
  */
 import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { WORD } from '../wider/content/own-sheets.js'; // (which sheets are there to write in)
 import { PAPER } from './paper.js'; // (how large a sheet is printed by itself)
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
-import { NOW } from '../wider/content/from-toolbox.js';
+import { isSource, journalOf, publishedIn } from '../wider/content/sources.js';
 import Act, { Acts } from '../wider/Act';
 import { FAQ } from '../wider/content/faq.js';
 import { MORE } from '../wider/content/more.js';
@@ -32,7 +32,7 @@ import { find, inFilm } from '../wider/find.js';
 import Figure, { GLANCE, MOMENT, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf, aloneOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
-import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, atPart, homeOf, pageAddress, pageUnder, partAddress, sameAddress } from './site.js';
+import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, RESTS_ON, atPart, homeOf, pageAddress, pageUnder, partAddress, sameAddress } from './site.js';
 import { paced } from './phone.js';
 import { asPhone } from './phone-pages.js';
 import { STAGE } from './world.js';
@@ -68,17 +68,12 @@ const bring = (el, behavior = 'auto') => {
 const pageWith = (sheet) => ORDER.find((slug) => PLACES[slug].sheets?.includes(sheet));
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const leads = (text) => bare(paragraphs(text)[0] || '').split(/(?<=[.?!])\s/)[0];
-/** What a toolbox page is called, from its address: …/11.3-tasks-of-the-chair is “11.3 Tasks of the chair”. */
-const called = (path) => {
-  const [, nr = '', name] = path.replace(/\/README$/, '').split('/').pop().match(/^([\d.]+)-(.*)$/) || [null, '', path.split('/').pop()];
-  const words = name.replace(/-/g, ' ');
-  return `${nr.replace(/\.$/, '')} ${words[0].toUpperCase()}${words.slice(1)}`.trim();
-};
 
 /**
  * Somewhere to go: another page (it comes up in this one's place), a sheet (it stands on its page), the rest of this site (the
  * story's card comes along and leads back), or away.
  */
+const fileAt = (file) => { try { return media(file); } catch { return journalOf(file); } };
 function Go({ to, does, children, ...rest }) {
   const [, kind, name, part] = to.match(/^\/(questions|sheets)\/([\w-]+)(?:#(.+))?$/) || []; // (`#` a section of that page, by its name)
   const slug = kind === 'sheets' ? pageWith(name) : name;
@@ -90,6 +85,7 @@ function Go({ to, does, children, ...rest }) {
     };
     return <a href={kind === 'sheets' ? to.split('#')[0] : partAddress(slug, part)} data-peek={to} onClick={onClick} {...rest}>{children}</a>;
   }
+  if (to.startsWith('/papers/')) return <a href={fileAt(to)} data-peek={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
   if (to.startsWith('/')) return <Link to={to} data-peek={to} onClick={does.onLeave} {...rest}>{children}</Link>;
   if (to === LINKS.film) return <FilmAt at={0} {...rest}>{children}</FilmAt>;
   return <a href={to} data-peek={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
@@ -457,6 +453,8 @@ const ALL_OF_IT = { s: STORY.findIndex((one) => one.id === 'fork') };
 
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
+/** Over a page's name. (The pages the sources lead to only borrow a picture: they are no place in the story.) */
+const tagOf = (slug) => (isSource(slug) ? 'Where it comes from' : placeName(homeOf(slug)));
 
 /**
  * The frame of every section of a page, whatever is in it: what is inside goes by the room this frame has, never by the window (layout.css, SECTIONS.md). A new section, out of a CMS one
@@ -496,7 +494,7 @@ function On({ slug, thread, does }) {
   return (
     <nav className="trv-pg__on" aria-label="On from here">
       {was >= 0 ? along(was, -1) : before && !thread ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : contents('All of it')}
-      {will >= 0 ? along(will, 1) : next && !thread ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next<i> · {placeName(homeOf(next))}</i></span>{PLACES[next].title}</Go> : contents(thread ? `That was the last of ${thread.name}` : 'That was the last', 'next')}
+      {will >= 0 ? along(will, 1) : next && !thread ? <Go to={`/questions/${next}`} does={does} className="next seen"><Seen slug={next} /><span>Next<i> · {tagOf(next)}</i></span>{PLACES[next].title}</Go> : contents(thread ? `That was the last of ${thread.name}` : 'That was the last', 'next')}
     </nav>
   );
 }
@@ -511,7 +509,6 @@ function Place({ slug, does, on, along, thread, side }) {
   // The threads through this page (threads.js), and the one that is being followed: over the section one came for, else over the first of its stops here.
   const strand = along?.n != null && !side && threadOf(along.id);
   const lies = strand ? (strand.stops[along.n].page === slug ? along.n : strand.stops.findIndex((stop) => stop.page === slug)) : -1;
-  const old = Object.entries(NOW).filter(([path, to]) => to === slug && path);
   const outline = outlineOf({ home, more, sheets });
   const aside = (
     <>
@@ -527,12 +524,6 @@ function Place({ slug, does, on, along, thread, side }) {
           <ul>{from.map((name) => <li key={name}><From name={name} does={does} /></li>)}</ul>
         </Folds>
         <p className="trv-pg__small">The wording is ours, not the researchers’.</p>
-        {old.length ? (
-          <details>
-            <summary>In the old toolbox <i>{old.length}</i></summary>
-            <ul>{old.map(([path]) => <li key={path}><Link to={`/toolbox/${path}`} onClick={does.onLeave}>{called(path)}</Link></li>)}</ul>
-          </details>
-        ) : null}
       </div>
     </>
   );
@@ -677,9 +668,26 @@ function Tools({ does }) {
   );
 }
 
+/** And what all of it rests on: the papers, and what the team in Leiden advises (wider/SOURCE-PAGES.md). */
+function RestsOn({ does }) {
+  return (
+    <section className="trv-pg__tools">
+      <h2 id="rests-on">Where it comes from</h2>
+      <p>Under each part of a page it says what it’s from. These are the ones we’ve used most.</p>
+      <div>
+        {RESTS_ON.map((slug) => (
+          <div key={slug}>
+            <ul><li><Go to={`/questions/${slug}`} does={does}><b>{PLACES[slug].title}</b><i>{publishedIn(slug) || 'From experience'}</i></Go></li></ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** All of it: a field to look something up, the story in pictures with the pages under each place, and what there is to use by the moment. */
 const LOOKS_UP = { id: 'look-up', name: 'Look something up' };
-const IN_CONTENTS = [{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }];
+const IN_CONTENTS = [{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }, { id: 'rests-on', name: 'Where it comes from' }];
 function Contents({ does, side, thread }) {
   // With a hospital or a subject chosen: what is said about it on each page, in place of what the page is about; the rest steps back.
   const said = (slug) => (thread ? thread.stops.map((stop, n) => ({ ...stop, n })).filter((stop) => stop.page === slug) : []);
@@ -717,6 +725,7 @@ function Contents({ does, side, thread }) {
         ))}
       </ol>
       <Section kind="tools"><Tools does={does} /></Section>
+      <Section kind="tools"><RestsOn does={does} /></Section>
       <footer><p>{WELCOME.who}</p><p><Go to={`/questions/${FAQ}`} does={does}>FAQ about Neoflix</Go>: whether there’s a fee, who pays for it, what you can use.</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p><p><a href="/travelling/?look" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); window.dispatchEvent(new Event('trv-look')); }}>What this site is made of</a>: its people, colours and letters, and a control for each.</p></footer>
       {thread ? null : <nav className="trv-pg__on" aria-label="On from here"><Go to={`/questions/${ORDER[0]}`} does={does} className="next seen"><Seen slug={ORDER[0]} /><span>From the beginning</span>{PLACES[ORDER[0]].title}</Go></nav>}
     </article>
@@ -1157,7 +1166,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
     return () => document.removeEventListener('keydown', onKey);
   }, [band || side, shuts]);
   const home = isContents ? null : homeOf(slug);
-  const name = isContents ? { tag: 'Contents', h: WELCOME.title } : { tag: is.s != null && pageUnder({ s: is.s }) === slug ? STORY[is.s].tag : placeName(home), h: PLACES[slug].title }; // (where two or three places share a page: the one the film is at)
+  const name = isContents ? { tag: 'Contents', h: WELCOME.title } : { tag: is.s != null && pageUnder({ s: is.s }) === slug ? STORY[is.s].tag : tagOf(slug), h: PLACES[slug].title }; // (where two or three places share a page: the one the film is at)
   const { nr, comes, from, was } = leaves;
   // How wide the paper is going to be: the text is laid out for that at once, and the paper moves over it. The one that goes keeps what it had.
   const wide = window.innerWidth - side;

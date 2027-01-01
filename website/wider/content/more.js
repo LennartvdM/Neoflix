@@ -15,6 +15,8 @@
  */
 import { FAQ, FAQ_PARTS } from './faq.js';
 import { MADE, MADE_PARTS } from './made.js';
+import { PLACES } from './places.js';
+import { sourceParts } from './sources.js';
 
 export const MORE = {
   'what-is-recorded': [
@@ -1311,3 +1313,4 @@ So the sessions changed along the way. They added a closing round, in which the 
   [FAQ]: FAQ_PARTS,
   [MADE]: MADE_PARTS,
 };
+Object.assign(MORE, sourceParts(PLACES, MORE)); // (the pages the sources lead to: what rests on them is counted out of all the others)

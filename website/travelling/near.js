@@ -15,13 +15,13 @@ const on = (thread, page) => thread.stops.filter((stop) => stop.page === page).l
 const idOf = (page, part) => `${page}|${part || ''}`;
 
 /** The words of a section, its name three times; without where they are from, addresses and endings. */
-const NOT_SAID = new Set(['kind', 'from', 'draw', 'clip', 'src', 'poster', 'at']);
+const NOT_SAID = new Set(['uses', 'kind', 'from', 'draw', 'clip', 'src', 'poster', 'at']);
 const strings = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.entries(x).flatMap(([key, y]) => (NOT_SAID.has(key) ? [] : strings(y))) : []);
 const wordsOf = (text) => (text.toLowerCase().replace(/\]\([^)]*\)/g, ' ').match(/[a-z]{4,}/g) || []).map((w) => w.replace(/(ings?|ed|es|s)$/, '').slice(0, 7)).filter((w) => w.length > 3);
 const weighed = () => {
   const all = ORDER.flatMap((page) => [
     [idOf(page), [PLACES[page].title, PLACES[page].text]],
-    ...(MORE[page] || []).filter((part) => part.name).map((part) => [idOf(page, part.name), [part.name, part.name, PLACES[page].title, ...strings(part)]]),
+    ...(MORE[page] || []).filter((part) => part.name && !part.uses).map((part) => [idOf(page, part.name), [part.name, part.name, PLACES[page].title, ...strings(part)]]),
   ]).map(([id, texts]) => [id, texts.flatMap(wordsOf).reduce((map, w) => map.set(w, (map.get(w) || 0) + 1), new Map())]);
   const holds = new Map();
   all.forEach(([, words]) => words.forEach((_, w) => holds.set(w, (holds.get(w) || 0) + 1)));
@@ -52,7 +52,7 @@ function rank() {
   ranked = new Map();
   ORDER.forEach((page, at) => {
     const here = new Map(); // and on this page
-    [null, ...(MORE[page] || []).map((part) => part.name).filter(Boolean)].forEach((part) => {
+    [null, ...(MORE[page] || []).filter((part) => part.name && !part.uses).map((part) => part.name)].forEach((part) => {
       const id = idOf(page, part);
       const { all, few } = rowsAt(page, part);
       const alone = !through(page, part).length ? likest(page, part, alike) : [];

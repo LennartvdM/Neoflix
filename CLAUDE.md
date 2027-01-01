@@ -137,6 +137,7 @@ working in; they're short, and GitHub renders them when browsing too.
 - **The second layer** → `website/wider/` (read `SHAPE.md`, then `LOG.md`): behind a
   question of the story, a page like a comic, with the same characters in small acts.
   The first is `/questions/what-changed`.
+- **The pages the sources lead to** → `website/wider/content/sources.js` (read `wider/SOURCE-PAGES.md`; the owner, 2027-01-01): a page for each paper and one for the advice from Leiden. Nothing new may lead to the old site: `scripts/own-parts.mjs` fails the build on it, and its list of what still does only gets shorter.
 - **The look** → `website/travelling/look.js` (2026-12-30): the 25 things one can choose and the 51 colours that follow, each with a name. Pages, drawings and the film's people listen to it: say `var(--c-doctor)`, never the number;
   `look.css` is written from it (`scripts/travelling-look.mjs`, in `build.sh`). The pattern sheet with a control for each is at `/travelling/?look` (`Board.jsx`), and Framer has the same list.
 - **The session film** → `website/travelling/reel/` (read its README; the owner, 2027-01-01): a player of our own, so quotes play in place, the film knows the pages and the pages the film

@@ -56,7 +56,7 @@
 .trv-pg__part :is(td, th, dt, dd, h3, button, figcaption) { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 15 5 5; }
 .trv-pg__table table { table-layout: fixed; }
 /* What the rows are called gets what the longest of them needs, in letters of 17 px, and never more than a third: the rest is for what they say. (In widths of the section: a cell takes no notice of a % beside px.) */
-.trv-pg__table thead th:first-child { width: min(31cqi, calc(var(--longest, 99) * 10.2px + 42px)); }
+.trv-pg__table thead th:first-child { width: min(max(31cqi, 188px), calc(var(--longest, 99) * 10.2px + 42px)); }
 .trv-pg__table thead:has(th:nth-child(4)) th:first-child { width: min(24cqi, calc(var(--longest, 99) * 10.2px + 42px)); }
 /* Two or more columns of words beside a name are too many for a narrow section: there the name stands over them, and each says what it is. */
 @media screen {

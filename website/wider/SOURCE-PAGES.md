@@ -1,0 +1,59 @@
+# The pages the sources lead to
+
+The owner, 2027-01-01: "a lot of links point towards the old site … this needs to be completely integrated site so all that content needs its own page on the current site. So new links, and new content, on here."
+
+Counted that day, in what goes to Framer: 222 links to 32 old pages, nearly all of them sources ("Where this is from", "From:"). Three quarters go to the six papers.
+
+## What somebody wants who follows one
+
+They have read something and want to know who says so. So a page for a source answers that first: what it is, whose it is, where the real thing can be read. Then what it found or advises, and how far that goes. It is not
+a copy of the old page, and not a second telling of what the site says already: it leads back to that.
+
+## The shape
+
+**A page for each paper.** Its address is that of the old page with another beginning: `/publications/practical-guidance` is `/questions/practical-guidance`. Always in this order:
+
+| Part | What it is | From |
+| --- | --- | --- |
+| The answer | What was done, what came out, what wasn't studied | `content/papers.js`, as it was written for Veerle |
+| The paper itself | Title, authors, journal, licence, the DOI, and the PDF where the licence allows us to hand it out (four of the six) | `pages/publications/records.js`, never retyped |
+| In numbers | The figures the rest of the site rests on | The paper |
+| What it says | What fits that paper: for the guideline what made it work, each with the way to where the site goes into it. Between them a few passages, word for word | The paper. Passages only from the four with an open licence |
+| What to bear in mind | Its limits | The paper's own |
+| Where we've used it | Every part of the site that names it | Counted at each build |
+
+The whole text is not set here again. Who wants to read all of it wants the tables, the figures and the references too, and those are in the PDF.
+
+**One page for the toolbox's advice**, "Advice from the team in Leiden" (`/questions/advice-from-leiden`), and not twenty-five. A source such as "making it safe" is a part of it, with an address of its own, so one lands on
+what they say about that. Most of the old pages come down to a few lines once what the site says already, and what has no source, is taken off. It says plainly that it is advice from experience and not a study. Under each part stands where we've
+used it.
+
+**They are ordinary pages.** So they have a peek, a column, print, a phone version, a place in the search and two kinds of rows in Framer's CMS without anything new being made for it: no new kind of part, no new field and no layout
+of their own. On the contents they stand last, under "Where it comes from", and in the order of the site they come after everything else. They are on no thread and are no place in the story; they borrow a picture from it.
+
+## Where it is
+
+| | |
+| --- | --- |
+| The pages, and what is worked out for them | `content/sources.js` |
+| Where a name leads | `LINKS` and `NAMES` in `content/places.js`; `SOURCES` in `travelling/places.js` (the film's) |
+| The check | `scripts/own-parts.mjs`, in `build.sh`: a link to the old site fails the build unless the old page is in its list `WAITING`, which only gets shorter. `--list` says what still leads where |
+
+**To make the next paper:** its parts in `PARTS`, its place in `SOURCE_PLACES` and `SOURCE_HOMES`, its journal's name in `LINKS` and `NAMES`, its number in `sourceParts`, and `SOURCES`/`LINKS` to the new address. Then its line goes from `WAITING`.
+
+## In Framer
+
+- The pages and parts are rows like the others. Their Chapter is "Where it comes from", which the contents page there has no list for yet: a fourth one, filtered on that.
+- The four PDFs have to go up once (`framer/send.mjs` names them under "by themselves"). Until they are in `on-framer.json` "as a PDF" leads to the journal there.
+- `moved.html` can send `/publications/<name>` to `/questions/<name>` once all six are there, and the old toolbox's addresses to their page (`content/from-toolbox.js`).
+
+## Still to do
+
+The other five papers, and the other 23 pages of the toolbox as parts of the advice page (or, where a study says it, that study as the source). `/publications`, which the FAQ links to, becomes the list on the contents. And the words "the old toolbox" in notes on the pages.
+
+## Log
+
+- **2027-01-01, the shape and two pages.** The guideline (59 links) and the advice page with its first three parts (25 links: 3.1, quick start, the FAQ). 222 links to the old site became 138. Every page's list "In the old toolbox" went from under its sources: on neoflix.care that
+  led to the old site as well, and what was worth having there is on the page itself.
+  Also: the first column of a table gets at least 188 px (`layout.css`), because long names were squeezed in a narrow frame as soon as a table with two columns had no figure in its place. The checks are green; `travelling-pages` has one fault
+  ("pointing": without the film "We already debrief" loses its column) that the version before this has too. Its ten parts are too much for this machine at once: one by one (`travelling-pages.mjs <part>`) they are fine.

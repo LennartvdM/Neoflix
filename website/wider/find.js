@@ -55,7 +55,7 @@ const ready = (x) => ({ ...x, called: flat(x.name), under: flat(x.title), about:
 const EVERY = [
   ...Object.entries(PLACES).flatMap(([page, x]) => [
     { page, title: x.title, name: x.title, about: ABOUT[page], rows: [...bare(x.text).split(/\n\s*\n/), ...(x.moments || []).map((m) => m.text)] },
-    ...(MORE[page] || []).map((m) => ({ page, title: x.title, part: m.name, name: m.name || '', about: PART_ABOUT[`${page}|${m.name}`], rows: rowsOf(m) })),
+    ...(MORE[page] || []).filter((m) => !m.uses).map((m) => ({ page, title: x.title, part: m.name, name: m.name || '', about: PART_ABOUT[`${page}|${m.name}`], rows: rowsOf(m) })),
   ]),
   ...Object.entries(SHEETS).map(([sheet, x]) => ({ sheet, title: x.title, name: x.title, about: PART_ABOUT[sheet], rows: [x.use, ...x.parts.flatMap((p) => p.lines || p.fill.map((f) => f.join(': '))), x.note].filter(Boolean) })),
 ].map(ready);

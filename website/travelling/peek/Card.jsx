@@ -4,6 +4,7 @@
 import React from 'react';
 import { PLACES } from '../../wider/content/places.js';
 import { SHEETS } from '../../wider/content/sheets.js';
+import { publishedIn } from '../../wider/content/sources.js';
 import { publicationRecords, publicationSlugs } from '../../pages/publications/records.js';
 import { assetUrl as media } from '../../lib/utils/assetUrl';
 import { QUESTIONS, STORY } from '../places.js';
@@ -30,7 +31,7 @@ function says(target) {
   const { is, page } = target;
   if (is === 'section') return [target.part.name || target.part.label || KIND[target.part.kind], PLACES[page].title];
   if (is === 'units') return ['The four units, in short', PLACES[page].title];
-  if (is === 'page') return [PLACES[page].title, onPage(page).length ? `A page, in ${things(onPage(page).length)}` : 'A page'];
+  if (is === 'page') return [PLACES[page].title, publishedIn(page) ? `The paper, ${publishedIn(page)}` : onPage(page).length ? `A page, in ${things(onPage(page).length)}` : 'A page'];
   if (is === 'sheet') return [SHEETS[target.id].title, 'One page, to print'];
   if (is === 'thread') return [target.thread.name, null];
   return [target.title, sourceSays(target)];

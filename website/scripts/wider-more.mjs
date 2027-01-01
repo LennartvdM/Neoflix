@@ -11,6 +11,7 @@ import { MORE } from '../wider/content/more.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { isSource } from '../wider/content/sources.js';
 import { STRETCHES, cueOf } from '../travelling/reel/moments.js';
 import { signsWrong } from '../travelling/reel/signs.js';
 
@@ -23,7 +24,7 @@ const from = joined ? 'website/wider/sources' : 'website/system/content';
 /** Only what may be quoted: the two papers under a publisher's licence are not here. */
 const paper = (id) => JSON.parse(read(`${from}/${joined ? '' : 'readings/'}${id}.json`)).sections.flatMap((s) => s.passages.map((p) => p.text)).join('\n');
 const docs = (dir) => readdirSync(resolve(root, dir), { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => read(`${dir}/${f}`)).join('\n');
-const QUOTED = { 'Paper 1': () => paper('narrative'), 'Paper 4': () => paper('practicalguidance'), 'Paper 5': () => paper('drivingresearch'), 'Paper 6': () => paper('internationalcollab'), film: () => read(`${from}/session-film.js`) };
+const QUOTED = { 'Paper 1': () => paper('narrative'), 'Paper 4': () => paper('practicalguidance'), 'BMJ Open Quality 2024': () => paper('practicalguidance'), 'Paper 5': () => paper('drivingresearch'), 'Paper 6': () => paper('internationalcollab'), film: () => read(`${from}/session-film.js`) };
 const KINDS = { table: ['name', 'heads', 'rows'], steps: ['name', 'steps'], list: ['name', 'lines'], number: ['figure', 'what'], passage: ['text', 'who'], history: ['name', 'text'], dialogue: ['name', 'lines'], text: ['name', 'text'], clip: ['name', 'clips'] };
 
 const wrong = signsWrong(MORE);
@@ -91,7 +92,9 @@ for (const [slug, out] of Object.entries(speaksOf)) {
   for (const to of out) if (!PLACES[to]) wrong.push(`${slug}: /questions/${to} is no page`);
   // A link to a section, by its name: the page would open at its top without a word if the section weren't there.
   for (const [, to, part] of JSON.stringify([PLACES[slug], MORE[slug] || []]).matchAll(/\]\(\/questions\/([\w-]+)#([^)]+)\)/g)) if (!MORE[to]?.some((x) => x.name === part)) wrong.push(`${slug}: “${part}” isn't on ${to}`);
-  const by = Object.values(speaksOf).filter((o) => o.has(slug)).length;
+  // (To a page that is a source one comes by its name under a part: then that is what counts.)
+  const leads = (names) => (names || []).some((name) => (LINKS[name] || SOURCES[name]?.to || '').split('#')[0] === `/questions/${slug}`);
+  const by = isSource(slug) ? Object.keys(PLACES).filter((page) => page !== slug && (leads(PLACES[page].from) || (MORE[page] || []).some((x) => leads(x.from)))).length : Object.values(speaksOf).filter((o) => o.has(slug)).length;
   if (out.size < 2) wrong.push(`${slug} leads on to ${out.size} other pages in its text`);
   if (by < (slug === 'how-this-is-made' ? 1 : 2)) wrong.push(`${slug} is mentioned on ${by} other pages`);
 }

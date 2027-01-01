@@ -6,6 +6,7 @@
  *   Parts   what a page has under its answer: each a name, its text as Framer's own rich text, its source, and the number of its drawing.
  * So on a page in Framer both are Framer's: its text styles, its layout, its lists. Only the film above and the drawings beside are code.
  */
+import { readFileSync } from 'node:fs';
 import { HELD as LATER, anchorOf, numbered, placeOf } from './engine/anchors.js';
 import { homeOf, ORDER, placeAtHome } from './order.mjs';
 import { SOURCES, STORY, UNITS, answerOf } from '../travelling/places.js';
@@ -14,6 +15,7 @@ import { CONTENTS } from '../travelling/site.js';
 import { MORE } from '../wider/content/more.js';
 import { LINKS, NAMES, PLACES, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { isSource, journalOf } from '../wider/content/sources.js';
 import { figureAt } from '../wider/figures/where.js';
 
 const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -21,7 +23,11 @@ const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const sheetHome = (id) => Object.keys(PLACES).find((slug) => PLACES[slug].sheets?.includes(id));
 /** The site from before (papers, their PDFs, the old toolbox) lives on at Netlify's own address, now that neoflix.care is this one (moved.html). */
 export const OLD = 'https://neoflixduplicate.netlify.app';
+/** A paper's file is on Framer's servers, like the pictures; until it has gone up (on-framer.json) its link leads to the journal. */
+const there = JSON.parse(readFileSync(new URL('./on-framer.json', import.meta.url), 'utf8'));
+const fileOf = (to) => there[to.slice(1)]?.url || journalOf(to);
 export const address = (to) => {
+  if (to.startsWith('/papers/')) return fileOf(to);
   const [, sheet] = /^\/sheets\/([\w-]+)$/.exec(to) || [];
   if (sheet && sheetHome(sheet)) return `/questions/${sheetHome(sheet)}`;
   return /^\/questions(\/|$)/.test(to) || !to.startsWith('/') ? placeOf(to) : OLD + to;
@@ -76,14 +82,14 @@ export function content({ mail = true } = {}) {
     const place = home.q != null ? SCENES.questions[home.q] : SCENES.story[home.s];
     return {
       slug, title, order: n + 1,
-      tag: home.q != null ? 'Eight questions' : STORY[home.s].tag,
+      tag: isSource(slug) ? 'Where it comes from' : home.q != null ? 'Eight questions' : STORY[home.s].tag,
       summary: bare(paragraphs(text)[0]),
       answer: prose(text),
       unknown: open ? `<p>${line(open)}</p>` : '',
       sources: !from.length ? '' : `<ul>${from.map((name) => `<li><p>${sourceOf(name)}</p></li>`).join('')}</ul>`,
       // The four units side by side: a field each, so that in Framer they are four cards of its own.
       units: home.q != null ? UNITS.map((unit, u) => { const { h, b } = answerOf(home.q, u); return { name: unit.name, body: `<p><strong>${esc(h)}</strong> ${esc(b)}</p>` }; }) : null,
-      chapter: CONTENTS.find(({ pages: its }) => its.includes(slug))?.pages.length > 1 ? (home.q != null ? 'Eight questions' : 'Your unit') : 'The story',
+      chapter: isSource(slug) ? 'Where it comes from' : CONTENTS.find(({ pages: its }) => its.includes(slug))?.pages.length > 1 ? (home.q != null ? 'Eight questions' : 'Your unit') : 'The story',
       place, still: placeAtHome(home),
       film: `/${home.q != null ? addressOf(home.q, 0) : storyAddress(home.s)}`, // back into the film, where this page is at home
       previous: ORDER[n - 1] || '', previousTitle: PLACES[ORDER[n - 1]]?.title || '', next: ORDER[n + 1] || '', nextTitle: PLACES[ORDER[n + 1]]?.title || '',

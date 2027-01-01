@@ -35,7 +35,7 @@ It describes how improvement took shape in one centre, and wasn’t designed to 
   },
   {
     id: 'practicalguidance',
-    text: `If you’re planning to organise this yourself, this is probably the most useful of the six. It describes how the unit in Leiden set up its sessions and adjusted its guideline over nine months, including consent, preparation, the role of the chair, safety and follow-up.
+    text: `If you’re planning to organise this yourself, this is probably the most useful of the six papers. It describes how the unit in Leiden set up its sessions and adjusted its guideline over nine months, including consent, preparation, the role of the chair, safety and follow-up.
 
 Of the 125 members of staff, 101 attended at least once and 80 recorded a procedure, and nobody refused to have a recording used. Nearly all of the questionnaires were positive, with about six in ten filled in, and most people felt safe enough to speak. Preparing a session took two to three hours.
 

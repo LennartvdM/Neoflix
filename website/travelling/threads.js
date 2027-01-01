@@ -235,6 +235,9 @@ export const BESIDE = [
   ['what-is-recorded', 'What you can’t tell from the picture', [['does-it-help', 'we-debrief', 'What you get from each']]],
   ['other-uses', 'Introducing something new', [['other-departments', 'elsewhere', 'A protocol that was acted out first'], ['doctors-and-nurses', 'what-changed', 'How it came to a time-out']]],
   ['other-uses', 'From a recording to a study', [['does-it-help', 'does-it-work', 'What we know so far'], ['asking-first', 'the-familys-say', 'What the units ask']]],
+  // The pages the sources lead to lie on no thread: what one would go and do with it.
+  ['practical-guidance', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['does-it-help', 'does-it-work', 'What we know so far']]],
+  ['advice-from-leiden', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['asking-first', 'the-staffs-say', 'Asking three times, as in Leiden']]],
   // The FAQ is about Neoflix itself: its words are like those of nothing else, so all of it is by hand.
   ['about-neoflix', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['does-it-help', 'does-it-work', 'What we know so far']]],
   ['about-neoflix', 'Is there a fee?', [['time-and-money', 'what-it-costs', 'What keeps it small'], ['time-and-money', 'what-it-costs', 'The hours in Leiden']]],

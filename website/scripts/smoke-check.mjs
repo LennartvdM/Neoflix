@@ -70,7 +70,7 @@ await check('every source and way on of the travelling interface has a page', as
     if (!SOURCES[name]?.to && !SOURCES[name]?.doi) throw new Error(`no address for "${name}"`);
   }
   const pages = [...Object.values(SOURCES), ...TOOLBOX_TREE, ...STORY.map((beat) => beat.leads), ...UNITS.map((unit) => ({ to: unit.page }))].map((x) => x?.to).filter(Boolean);
-  for (const to of pages) await mustExist(`${to.slice(1)}/index.html`);
+  for (const to of pages) await mustExist(`${to.slice(1).split('#')[0]}/index.html`);
 });
 
 await check('every page behind the story is there, and so is what it leads to', async () => {
@@ -86,7 +86,7 @@ await check('every page behind the story is there, and so is what it leads to', 
       const to = LINKS[name] || SOURCES[name]?.to;
       if (!to) throw new Error(`${slug}: no address for "${name}"`);
       if (!NAMES[name] && !SOURCES[name]?.title) throw new Error(`${slug}: "${name}" has no name`);
-      if (to.startsWith('/')) await mustExist(`${to.slice(1)}/index.html`);
+      if (to.startsWith('/')) await mustExist(`${to.slice(1).split('#')[0]}/index.html`);
     }
     for (const bit of paragraphs(PLACES[slug].text).flatMap(cut)) {
       if (typeof bit === 'string' && /\]\(/.test(bit)) throw new Error(`${slug}: a link that isn't one, in "${bit.slice(0, 60)}"`);
