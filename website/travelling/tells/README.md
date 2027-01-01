@@ -7,7 +7,8 @@ reads the picture's accessible name out of the page (`tells.js`), so what one he
 
 ## How it behaves
 
-- It waits 0.65 s, so who only goes by sees nothing. From one picture to the next it is quicker. It comes into focus out of a blur, from the picture's side.
+- It is quiet (the owner, the same day: "'in picture' is redundant and it needs to be more subtle"): only the words, small, in the soft ink, with hardly a shadow and no label. Where it lies says what it is about.
+- It waits 0.85 s, so who only goes by sees nothing. From one picture to the next it is quicker. It comes into focus out of a blur, from the picture's side.
 - It lies where it covers the least that is there to read: under the picture, over it, beside it, or on its foot (`spot`: lines of text count most, then what is drawn, then other pictures).
 - It takes no pointer: a click and the wheel go to what is under it. It stays while the pointer is on it, so it can be read at leisure.
 - It goes when one leaves, scrolls, presses or uses Escape. The first Escape is only for the card; the page stays.

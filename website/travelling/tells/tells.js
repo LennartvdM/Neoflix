@@ -11,12 +11,12 @@ const NAMED = '[role="img"][aria-label], img[alt]:not([alt=""]), video[aria-labe
 const NOT = '.trv-pg__back, .trv-pg__band, .nfg-walk__probe, [inert], .pk, .tl, input';
 const LEAST = [64, 34]; // px: a mark smaller than this is part of its line
 const TEXT = 'p, h1, h2, h3, h4, li, dt, dd, th, td, figcaption, summary, label, small, button, a';
-const REST = 650; // ms: who only goes by sees nothing
-const WARM = 260; // ms: one has just read one, and goes on to the next
+const REST = 850; // ms: who only goes by sees nothing
+const WARM = 320; // ms: one has just read one, and goes on to the next
 const COOLS = 500; // ms after one went, the next has to be waited for again
 const GAP = 160; // ms: to get from the picture to its words, which may be read at leisure there
 const LEAVES = 150; // ms (tells.css, .goes)
-const [AIR, EDGE] = [10, 12]; // px between the picture and its words; and to the edge of the window
+const [AIR, EDGE] = [7, 12]; // px between the picture and its words; and to the edge of the window
 
 let stopping = false;
 const shown = (el) => { const r = el.getBoundingClientRect(); return r.width >= LEAST[0] && r.height >= LEAST[1] ? r : null; };
@@ -43,6 +43,8 @@ export function pictureAt(target, root) {
 /** Of a figure that is more than its drawing, the drawing. */
 const largest = (el) => [...el.querySelectorAll('svg')].map((svg) => [svg, svg.getBoundingClientRect()]).sort((a, b) => b[1].width * b[1].height - a[1].width * a[1].height)[0]?.[0] || el;
 
+/** How wide its words are on the lines they have now. */
+const natural = (card) => { const range = document.createRange(); range.selectNodeContents(card.querySelector('p')); return range.getBoundingClientRect().width + card.offsetWidth - card.querySelector('p').clientWidth + 1; };
 const common = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
 const at = (x, y, w, h) => ({ left: x, top: y, right: x + w, bottom: y + h });
 
@@ -86,7 +88,7 @@ export function tells(root, host = root, about = root) {
   card.className = 'tl';
   card.hidden = true;
   card.setAttribute('aria-hidden', 'true'); // (who hears the page has heard these words already)
-  card.innerHTML = '<div><b><svg viewBox="0 0 20 20"><path d="M1.6 10 C4.4 5.2 7.2 3.8 10 3.8 S15.6 5.2 18.4 10 C15.6 14.8 12.8 16.2 10 16.2 S4.4 14.8 1.6 10 Z"/><circle cx="10" cy="10" r="2.7"/></svg>In the picture</b><p></p></div>';
+  card.innerHTML = '<div><p></p></div>';
   host.append(card);
   const it = { now: null, next: null, x: -1, y: -1, comes: 0, leaves: 0, out: 0, went: -Infinity, keys: false };
   const clear = (...names) => names.forEach((name) => { clearTimeout(it[name]); it[name] = 0; });
@@ -105,6 +107,8 @@ export function tells(root, host = root, about = root) {
     it.now = next;
     card.lastElementChild.lastElementChild.textContent = next.words;
     card.classList.remove('goes'); card.hidden = false;
+    card.style.width = `${Math.round(Math.max(170, next.el.getBoundingClientRect().width))}px`; // (no wider than its picture, so it stays clear of what is beside it; and no wider than its words)
+    card.style.width = `${Math.ceil(Math.min(card.offsetWidth, natural(card)))}px`;
     const own = host.getBoundingClientRect(); // (it lies in the page, which may itself be on its way: CLAUDE.md, rule 11)
     const { left, top, dx = 0, dy = 0 } = spot(next.el, card.offsetWidth, card.offsetHeight, about);
     Object.entries({ left: left - own.left, top: top - own.top, '--dx': dx, '--dy': dy }).forEach(([name, v]) => card.style.setProperty(name, `${Math.round(v)}px`));

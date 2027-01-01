@@ -24,7 +24,7 @@ export default function Told({ words, place, story }) {
       <button type="button" aria-label="What’s in the picture" aria-expanded={open} aria-pressed={stays} onClick={() => { clearTimeout(timer.current); setStays(!stays); setNear(false); }}>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.6 10 C4.4 5.2 7.2 3.8 10 3.8 S15.6 5.2 18.4 10 C15.6 14.8 12.8 16.2 10 16.2 S4.4 14.8 1.6 10 Z" /><circle cx="10" cy="10" r="2.7" /></svg>
       </button>
-      {open ? <div className="tl" key={place}><div><b>In the picture</b><p>{words}</p></div></div> : null}
+      {open ? <div className="tl" key={place}><div><p>{words}</p></div></div> : null}
     </div>
   );
 }
