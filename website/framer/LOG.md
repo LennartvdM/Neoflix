@@ -192,3 +192,9 @@ The owner: "Make that page." A 23rd page, live since `971388616`. It came in by 
 The owner: "Rebuild the lawyer slide". What it is: `native/README.md`, the second half. On neoflix.care it is the third picture on "How this site is made" (live version `84941b7ec`, 144 parts).
 **The film engine got a door for this** (`engine/scene.jsx`): `story`, `points`, `calls`, `plays`, `tells`. Left alone they change nothing for the live site.
 **Learnt about Framer:** a state inherits from the primary one only, so what is changed in "Tablet" has to be changed in "Tablet, lawyer" and "Tablet, paused" as well. A new frame is white until `fill: null`. A list of texts goes in as `[{ value: 'text' }]`. `createComponentFromFrame` makes a component of layers, and what set a state in there comes out as an event by itself. A width of `1fr` only works in a stack. An upload address is good for a few minutes: ask for it after the build, not before.
+
+## 18 · Quotes that look like quotes, live (2027-01-01)
+
+**The owner:** "Put quotes live". Live version `b22627212`. 16 code files new, 8 changed, 15 gone; in the CMS only the text of the eleven passages (seen in a dry run first: in the program of `programs.json`, `const dry = true`). The player for the session film went along, and is not to be seen as long as
+`SESSION_FILE` is `null`: links to the film go to Vimeo. Seen on neoflix.care: the quotes on a full page, on a phone and on one of Framer's plain pages; no errors; `live.mjs` good.
+Once, `programs.json` came back empty from Framer's own address, right after it had been read: ask for its text first, and look at the length.
