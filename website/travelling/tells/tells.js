@@ -63,22 +63,24 @@ function spot(el, w, h, about) {
     { ...at(r.right + AIR, y, w, h), dx: -6, more: 700 },
     { ...at(r.left - AIR - w, y, w, h), dx: 6, more: 700 },
     { ...at(x, see.bottom - h * 0.55, w, h), dy: 6, more: 900 }, // over its lower edge
-    { ...at(x, see.bottom - h - 8, w, h), dy: 6, more: 1000 }, // in it, at the foot
+    ...[x, keeps(see.left + 8), keeps(see.right - w - 8)].map((x) => ({ ...at(x, see.bottom - h - 8, w, h), dy: 6, more: 1000 })), // in it, at the foot, where it is emptiest
     { ...at(x, see.top + 8, w, h), dy: -6, more: 1100 },
   ].filter((it) => it.left >= within.left - 1 && it.right <= within.right + 1 && it.top >= within.top - 1 && it.bottom <= within.bottom + 1);
   if (!spots.length) return { left: x, top: Math.max(within.top, within.bottom - h), dy: 6 };
   // Everything there is to read near it, line by line.
   const lines = [];
   const near = { left: r.left - w - 40, right: r.right + w + 40, top: r.top - h - 40, bottom: r.bottom + h + 40 };
-  for (const it of about.querySelectorAll(TEXT)) {
-    if (!common(it.getBoundingClientRect(), near) || it.closest('.tl, .pk, [inert], .goes') || getComputedStyle(it).opacity === '0') continue;
-    const range = document.createRange(); range.selectNodeContents(it);
-    for (const line of range.getClientRects()) if (line.width < 1200) lines.push(line);
+  const texts = document.createTreeWalker(about, NodeFilter.SHOW_TEXT); // (the letters themselves: of a list item the picture in it would count as well)
+  while (texts.nextNode()) {
+    const it = texts.currentNode.parentElement;
+    if (!texts.currentNode.data.trim() || !common(it.getBoundingClientRect(), near) || it.closest('svg, .tl, .pk, [inert], .goes, .nfg-hear, .nfg-walk__probe') || getComputedStyle(it).opacity === '0') continue;
+    const range = document.createRange(); range.selectNodeContents(texts.currentNode);
+    for (const line of range.getClientRects()) lines.push(...(it.closest('h1, h2, h3, h4') ? [line, line] : [line])); // (a title counts double)
   }
   const svg = el.matches('svg') ? el : el.querySelector('svg');
   const marks = svg && !el.matches('.trv-pg__clip') ? [...svg.querySelectorAll('circle, ellipse, rect, path, text')].map((it) => it.getBoundingClientRect()).filter((m) => m.width > 3 && m.width < r.width * 0.8) : [r]; // (what is drawn, not the paper round it)
-  const others = [...about.querySelectorAll('svg, img, video')].filter((o) => !el.contains(o) && !o.contains(el) && !o.parentElement.closest('svg, .tl, .pk') && o.getBoundingClientRect().width > 50).map((o) => o.getBoundingClientRect());
-  const cost = (it) => lines.reduce((sum, line) => sum + common(it, line), 0) * 2 + Math.min(marks.reduce((sum, m) => sum + common(it, m), 0), w * h) * 0.9 + others.reduce((sum, o) => sum + common(it, o), 0) * 0.6 + it.more;
+  const others = [...about.querySelectorAll('svg, img, video')].filter((o) => !el.contains(o) && !o.contains(el) && !o.parentElement.closest('svg, .tl, .pk') && o.getBoundingClientRect().width > 50).map((o) => o.getBoundingClientRect()).filter((o) => common(o, r) < r.width * r.height * 0.6);
+  const cost = (it) => lines.reduce((sum, line) => sum + common(it, line), 0) * 4 + Math.min(marks.reduce((sum, m) => sum + common(it, m), 0), w * h) * 0.6 + others.reduce((sum, o) => sum + common(it, o), 0) * 0.6 + it.more;
   return spots.map((it) => [cost(it), it]).sort((a, b) => a[0] - b[0])[0][1];
 }
 

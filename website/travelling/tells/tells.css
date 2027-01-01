@@ -1,7 +1,7 @@
 /* What a picture says of itself (README.md). Everything here begins with tl. */
 .tl { position: absolute; z-index: 9; left: 0; top: 0; width: max-content; max-width: min(20em, calc(100vw - 32px)); pointer-events: none; user-select: none; font: 400 calc(13.5px * var(--letters, 1))/1.45 var(--text); color: var(--soft); }
 .tl[hidden] { display: none; }
-.tl > div { padding: 7px 12px 8px; border-radius: calc(10px * var(--corners, 1)); background: color-mix(in srgb, var(--c-card) 94%, transparent); box-shadow: 0 0 0 1px rgba(40, 50, 130, 0.07), 0 3px 12px rgba(40, 50, 130, 0.07); animation: tl-in 0.5s ease-out both; }
+.tl > div { padding: 7px 12px 8px; border-radius: calc(10px * var(--corners, 1)); background: var(--c-card); box-shadow: 0 0 0 1px rgba(40, 50, 130, 0.07), 0 3px 12px rgba(40, 50, 130, 0.07); animation: tl-in 0.5s ease-out both; }
 /* It comes into focus: from the picture's side, a few px, and out of a blur. */
 @keyframes tl-in { from { opacity: 0; filter: blur(4px); translate: var(--dx, 0) var(--dy, 0); } 60% { opacity: 1; } }
 .tl.goes > div { opacity: 0; filter: blur(4px); transition: opacity 0.15s, filter 0.15s; animation: none; }

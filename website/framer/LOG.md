@@ -202,3 +202,8 @@ Once, `programs.json` came back empty from Framer's own address, right after it 
 **Seen while looking, and older than this release** (since 30 December): on the plain pages between about 810 and 1200 wide, where the film is a wide band, the still stayed behind the living film, and everybody was there twice. `NeoflixScene` never took it away; in the column they stand in nearly the same place. Now it
 fades once the film is there (`.nfx-before`, `NeoflixFrame.tsx`). Seen in the stand-in, and on the live pages with the rule put in by hand at 820, 1000 and 1185 wide. The stand-in doesn't have Framer's breakpoints, so look at a real page at those widths after a release.
 **Live** the same day, at the owner's word: version `059ab5ddb`. Seen on neoflix.care at 384, 820, 1185 and 1440 wide: everybody once, no errors; `live.mjs` good.
+
+## 19 · What a picture says of itself, live (2027-01-01)
+
+**The owner:** "Put it on neoflix.care", and while it went up: "'in picture' is redundant and it needs to be more subtle". Live version `336f96d88` (before it, in the same hour, `4e92ea021` and `80cfc8f0b`). Only code: nothing in the CMS changed (seen in a dry run). On Framer's own pages a drawing is a component by itself, that Framer cuts off
+at its edges: there the words lie on the page (`engine/figure.jsx`, `.nfx-tells`). The button for the Tab key is only on the full pages. An upload address from Framer is good for some minutes only, and `programs.json` can be empty right after it went up: ask again.
