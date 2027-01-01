@@ -7,6 +7,7 @@ cd website
 node framer/build.mjs                    # everything Framer needs → framer/out/ (not in git)
 node framer/stand-in.mjs                 # Framer's part played by us: server render, then the browser
 node framer/look.mjs <folder> '/@9000'   # pictures of that, and what goes wrong or is fetched
+node framer/live.mjs                       # after a release, on neoflix.care itself: does the opening play (the stand-in has all files at one address, the site doesn't)
 npm i --no-save framer-api@5.2.1
 node framer/push.mjs --dry               # the whole way, nobody at the other end
 FRAMER_PROJECT=… FRAMER_API_KEY=… node framer/push.mjs   # into the project. Never publishes.

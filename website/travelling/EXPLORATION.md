@@ -961,6 +961,11 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 497. The opening never played in Framer (2027-01-01)
+
+**Found** while trying 496 on neoflix.care, after the owner's "the initial slide takes longer to load": the video of the first seconds was fetched, and then not shown. In Framer the files come from another address, and a picture out of such a video may only be drawn if it was asked for with `crossOrigin`.
+Nothing said so: the opening stays away when something is wrong, and the characters came with the film itself, seconds later. **Now** it is asked for that way. **Learned:** what is tried here on one address can't show this; `framer/live.mjs` looks at the site itself, after every release.
+
 ### 496. "Everyone is locked in." waits for everyone (2027-01-01)
 
 **The owner:** "'everyone is locked in' then hits too early, it should be tethered to the completion of the appearnce of the characters, not pre-empt them". It had a stopwatch of its own (1.6 s from the opening of the page), and the characters come when their video can play.

@@ -147,7 +147,8 @@ export default function Opening({ frame, w, h, light, api, begun, calm }) {
     video.addEventListener('canplaythrough', can);
     video.addEventListener('error', off);
     if (!video.src) {
-      Object.assign(video, { muted: true, playsInline: true, preload: 'auto' });
+      // (`crossOrigin`: in Framer the files come from another address, and then a picture out of it may only be drawn if it was asked for like this. Without it the opening stayed away there, and everybody waited for the film: framer/live.mjs.)
+      Object.assign(video, { crossOrigin: 'anonymous', muted: true, playsInline: true, preload: 'auto' });
       video.src = assetUrl(`videos/opening/${light ? 'phone' : 'wide'}.webm`);
     }
     Object.assign(video, { tabIndex: -1, disablePictureInPicture: true });
