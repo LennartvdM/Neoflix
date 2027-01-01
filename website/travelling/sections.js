@@ -23,7 +23,7 @@ const WHOLE = 0.78; // of that height: a section with no more than this to the n
 const PAST = 0.5; // of that height: who would have gone further past the start than this isn't stopped there
 const HAND = 0.8; // and at most this, for somebody whose turns are long by habit: it learns how far they turn when they aren't in a hurry
 const HURRY = 0.9; // of that height: who has turned this far without a pause is in a hurry
-const AT = 8; // px: so near it is there, and a new turn of the hand goes on from it
+const AT = 8; // px: so near it is there for fingers on a trackpad, and a new stroke goes on from it
 const SOONER = 14; // how tight the spring is once somebody turns on (gesture.js: 10 by itself)
 const STOPS = [110, 200]; // ms without a click: whoever was in a hurry has stopped (at least, at most; between them it goes by how fast the clicks came)
 const FLING = 400; // ms: so much further a text goes by itself that a finger lets go of, at the speed it had
@@ -86,7 +86,8 @@ export function sections(root, starts, scrollytells = () => []) {
   };
   /** One more turn by `by` px while a section is brought in, or where it just was. True: that was all it did. Null: it goes on from there, as from anywhere. */
   const pays = (by, now, { fresh, pulls, notch, gap = 0 }) => { // (`pulls`: fingers that go on and on at a trackpad; once they have paid they go on from there)
-    if (fresh && (!glide.on || Math.abs(root.scrollTop - caught) < AT)) return null;
+    // (A click while it is still coming down was made before one could see that it was there: it stays there. Fingers feel it sooner.)
+    if (fresh && (!glide.on || (!notch && Math.abs(root.scrollTop - caught) < AT))) return null;
     free += by;
     const past = (free - caught) * way;
     const h = root.clientHeight;

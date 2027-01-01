@@ -961,6 +961,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 494. Slow clicks (2027-01-01)
+
+**Expected:** that somebody who clicks slowly is still carried one click past a section, for that click is made before one sees that it has come. **Seen:** yes, two clicks 600 ms apart ended 99 px past it. A click counts as a new one only once the text has come to rest, where it was from 8 px before it: now 0. A third one goes on, and should. Who is in a hurry: unchanged. **Kept.**
+
 ### 493. A scroll that knows where you are going (2027-01-01)
 
 The owner: "The scrolling in the chapters is still wack. It overshoots. Which is my fault. I wanted people to be able to scroll fast through pages and not be braked by the scroll snap. But that meant that people who aren't in a rush add their scroll to the snap and overshoot", and "I basically want a telepathic scroll system, as unreasonable as that sounds".
