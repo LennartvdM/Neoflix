@@ -9,6 +9,7 @@
 /* (And if it doesn't come at all, that picture stays, on a ground of its own: behind it is the map then.) */
 .trv-pg.column.unfilmed .trv-pg__band { background: var(--c-wash); }
 .trv:has(.trv-film) .trv-pg.unfilmed .trv-pg__back .trv-pic { opacity: 1; }
+.trv-pg.column.unfilmed .trv-pg__back .trv-pic { transition: none; } /* (at once: the opening that stood in for the film is gone in that same moment) */
 .trv-pg.column.unfilmed .trv-pg__band em { left: 170px; }
 .trv-pg.column .trv-pg__said { top: 24px; left: 22px; right: 18px; z-index: 1; }
 .trv-pg.column .trv-pg__said b { font-size: calc(clamp(18px, 7.4cqi, 23px) * (0.6 + 0.4 * var(--letters))); } /* (less than the rest: it has the room over the film, and no more) */
