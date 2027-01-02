@@ -493,7 +493,8 @@ if (part === 'low') await Promise.all([visit(10), visit(10), tale(10)]); // (the
 if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1), visit(9), visit(9), visit(10)]);
 if (!part || part === 'beside') await Promise.all([visit(2), visit(3), visit(4), visit(8), narrow()]);
 if (!part || part === 'phone') await Promise.all([visit(5), visit(6), visit(7), swipe()]);
-if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5, 6, 7, 8, 9, 10].map(tale));
+// (Five at a time: with ten films starting at once some weren't there within half a minute.)
+if (!part || part === 'tale') for (const some of [[0, 1, 2, 3, 5], [6, 7, 8, 9, 10]]) await Promise.all(some.map(tale));
 if (part === 'beats') await Promise.all([5, 7].map(tale)); // (the story on a phone alone: travelling/phone.js)
 // These two are about time: not while the others keep the machine busy.
 if (!part || part === 'walk') await Promise.all([walk(), flick(true), flick(false)]);
