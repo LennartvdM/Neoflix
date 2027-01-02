@@ -981,6 +981,10 @@ The owner, with a question's slide in a window 891 by 590: "The stories that flo
 - **Previews.** "This tooltip is unreachable because it disappears as soon as the mouse hovers off the button to the tooltip." One can go to it now: it waits as long as one is on the way to it, also over other links, and pressed it does what its link does (peek/README.md).
 - **On this page.** "index menu needs to be hover and not click". It comes by pointing, stays while one is in it or at the preview beside it, and goes after that. On a phone and with the keys it opens by pressing, as before.
 
+### 511. The logo is the contents (2027-01-02)
+
+"Let the logo eat the 'contents' function so it gets more space, and make the animation much more subtle". The button "Contents" beside it is gone everywhere, and the logo has its room: a third to a half larger, with its name on every page too. It opens the contents, also from a question on a phone, where there was no way to them; on the contents it leads to the start of the story. Its rings settle from 13 and 18 degrees (was 62 and 97), give three when pointed at, go past their place once, just, and no longer come apart when pressed.
+
 ### 507. Titles by hand, and a thumb up (2027-01-02)
 
 The owner: "The 2d white board animation is also perfect to add record reflect refine as chapter titles in between the animations. And with him writing them quickly by

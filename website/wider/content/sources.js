@@ -131,11 +131,11 @@ It’s the only one of the six that isn’t about recording and review itself. H
   },
   [ADVICE]: {
     title: 'Advice from the team in Leiden',
-    text: `Most of what’s on these pages comes from a paper or another study. Some of it is advice, from the team in Leiden that began with Neoflix. They wrote it down for colleagues who wanted to try it as well.
+    text: `The team in Leiden started Neoflix. They wrote down their practical advice for colleagues who want to try it too. This page brings it together, sorted by subject.
 
-It’s what they would tell you if you asked them, and it hasn’t been tested. Where [their guideline](/questions/${GUIDELINE}) or another study says something about it too, we’ve tried to name that beside it.
+The advice comes from their own experience. It hasn’t been studied. Where [their guideline](/questions/${GUIDELINE}) or another study covers the same point, we mention it.
 
-Here it is by subject, in our words, with the places where we’ve used it.`,
+We’ve put it in our own words. At the end you’ll find the pages that use it.`,
     from: [],
   },
 };
