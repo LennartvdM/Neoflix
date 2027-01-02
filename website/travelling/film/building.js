@@ -492,6 +492,8 @@ export function makeBuilding() {
       const s = stops.find((p) => p.name === roomOf(name));
       return s ? s.x - at.x : null;
     },
+    /** All there are now, from left to right, and how far off each is: [{ name, x }] (giants.js). */
+    places: () => stops.map((s) => ({ name: s.name, x: s.x - at.x })),
     draw(t) {
       at.x = x.where(t);
       const high = y.where(t); // how far the floor you go to is still off

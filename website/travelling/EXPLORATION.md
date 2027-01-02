@@ -967,8 +967,9 @@ The owner: "What if we placed record reflect refine in giant letters in the back
 Record from slide 3 to 5, Reflect from 6 to 10, Refine from 11 to 13. Nowhere else: before it nobody has an idea yet, and after it, it is about your unit.
 First they stood behind the building, in the page. The owner: "It's too obscured and the scene transitions go too fast to read anything, though obviously don't slow those down. What if the words slowly scrolled in the background".
 Now they are in the film (`film/giants.js`) and go by slowly and by themselves, whatever the scene does: whoever walks sees the building go past and the word drift on.
-For a moment they were before the wall, over all of it, and smaller. The owner: "It should still be behind the wall panels", "And larger". So they are right behind it: in the openings, and in the window of the office before the city.
-White: a pale blue was gone before that city. They stand still with the film, are not there beside a page one reads, and not in what is recorded in the room.
+For a moment they were before the wall, over all of it, and smaller. The owner: "It should still be behind the wall panels", "And larger". And then: "The text should be lower and be part of the scene. It breaks perspective otherwise on transitions. We rely on the scroll to let people read it".
+So they stand on the floor right behind the wall, at every place its own: in the opening there, and in the window of the office before the city. They come and go with the building; on the way the word stands still, and once one is there it goes by slowly, from its first letter on.
+White: a pale blue was gone before that city. They are not there beside a page one reads, and not in what is recorded in the room.
 
 ### 505. Record, reflect, refine is back (2027-01-02)
 The owner, over the text of the site from before: "Record reflect refine is genuinely good and the catchphrase. It's gone missing entirely". It had shrunk to the title of one paper.

@@ -24,7 +24,7 @@ import { drawn } from './cel.js';
 import { colours, inColour } from './footage.js';
 import { passer } from './passers.js';
 import { gloves } from './hands.js';
-import { makeGiants } from './giants.js';
+import { ENDS, makeGiants } from './giants.js';
 import { hazed } from './haze.js';
 import { headcam } from './headcam.js';
 import { softens } from './soften.js';
@@ -118,7 +118,8 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   key.shadow.blurSamples = light ? 10 : 16;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), hazed(new THREE.ShadowMaterial({ color: '#2a3a72', opacity: 0.17 })));
+  // (It ends where the giant letters stand. Further back its end was a line through them.)
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 20 - ENDS).translate(0, -(20 + ENDS) / 2, 0), hazed(new THREE.ShadowMaterial({ color: '#2a3a72', opacity: 0.17 })));
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(sky, key, floor);
@@ -713,7 +714,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         cel.goes(k, (keptAt.x - x * k) / w, 1 - k - (keptAt.y - y * k) / h);
       }
       const much = 1 - (inner?.covers?.() ?? 0);
-      giants.draw(rides?.name ?? now.name, t, camera, base, whole || bare ? 0 : real.k); // (beside a page one reads, nothing drifts)
+      giants.draw(building.places(), rides?.name ?? now.name, t, whole || bare ? 0 : real.k); // (beside a page one reads, nothing drifts)
       if (!bare) return void cel.render(scene, camera, null, null, much);
       // (The camera looks only there meanwhile: whoever is outside it is not drawn at all.)
       const dpr = renderer.getPixelRatio();
