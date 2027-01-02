@@ -126,16 +126,6 @@
 .trv-wayin__brand { position: absolute; left: 38px; top: 20px; display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: 500 31px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); cursor: pointer; }
 /* (a finger needs more than the letters) */
 .trv-wayin__brand::after { content: ''; position: absolute; inset: -14px -12px; }
-.trv-wayin__what { position: absolute; left: 38px; top: 72px; margin: 0; font: 400 calc(14px * var(--up))/1.45 var(--text); color: var(--ink-soft, var(--brand)); white-space: nowrap; transition: opacity 0.4s; }
-.trv-wayin__what span { display: block; }
-.trv-wayin__what span:first-child { font-weight: 600; color: var(--brand); }
-.trv-wayin__what.gone { opacity: 0; transition-duration: 0.2s; }
-.trv:not(.pocket).upright .trv-wayin__brand { font-size: 26px; }
-.trv:not(.pocket).upright .trv-wayin__what { left: 176px; top: 12px; right: 292px; line-height: 1.25; white-space: normal; } /* (in a narrow window it goes on under itself, clear of "Skip to the questions") */
-.pocket.upright .trv-wayin__what { left: 30px; top: 82px; font-size: 23px; }
-@media (max-height: 610px) { .pocket.upright .trv-wayin__what { top: 70px; line-height: 1.22; } } /* (there the thought of the first scene begins right under it) */
-.lying .trv-wayin__what { left: 236px; top: 18px; font-size: 14px; }
-.pocket.lying .trv-wayin__what { left: 236px; top: 15px; font-size: 17px; }
 .trv-wayin__skip { position: absolute; right: 122px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
 .trv-moves { position: absolute; border: 0; border-radius: 50%; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; cursor: pointer; background: rgba(28, 28, 110, 0.06); transition: background-color 0.2s; }
 .trv-moves:hover { background: rgba(59, 91, 219, 0.14); }

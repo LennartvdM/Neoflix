@@ -113,8 +113,6 @@
  * watching it with those involved, privacy and support arranged
  * first), and `leads` is the page it goes on to.
  */
-/** Under the name, at the first place: what this is, for whoever comes in without knowing. */
-export const WHAT = ['Record. Reflect. Refine.', 'Looking back at recordings of your own work.', 'From the neonatal unit in Leiden.'];
 
 export const STORY = [
   { id: "moment", tag: "In the room", mark: "You", h: "Procedures rarely leave space for lectures.", turn: "Everyone is locked in." },

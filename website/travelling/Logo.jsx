@@ -64,6 +64,8 @@ export default function Logo({ word = true }) {
     const aims = (is) => () => { if (aimed === is) return; aimed = is; if (!apart) turns(); };
     const [on, off] = [aims(true), aims(false)];
     const hears = [['pointerenter', (event) => event.pointerType === 'mouse' && on()], ['pointerleave', off], ['focus', () => door.matches(':focus-visible') && on()], ['blur', off]];
+    // (Coming back from the contents the focus is on it again, and at the next arrow key the browser would draw a frame round it: that is only for who comes to it with the Tab key.)
+    hears.push(['keyup', (event) => event.key === 'Tab' && door.setAttribute('data-tabbed', '')], ['blur', () => door.removeAttribute('data-tabbed')]);
     hears.forEach(([what, does]) => door.addEventListener(what, does));
     if (opens) gathers();
     return () => { clearTimeout(timer); hears.forEach(([what, does]) => door.removeEventListener(what, does)); };

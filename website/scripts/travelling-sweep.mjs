@@ -83,13 +83,7 @@ function measure(view) {
   const words = document.querySelector('.trv-words:not(.gone)');
   if (words) {
     each(words, read);
-    // What stands under the name at the first place, clear of the buttons round it.
-    const what = document.querySelector('.trv-wayin.shown .trv-wayin__what:not(.gone)');
-    if (what) document.querySelectorAll('.trv-wayin button').forEach((e) => {
-      const [r, t] = [e.getBoundingClientRect(), what.getBoundingClientRect()];
-      if (seen(e) > 0.15 && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top) wrong.push(`under the name, over a button: "${e.textContent.slice(0, 40)}"`);
-    });
-    const solid = [...document.querySelectorAll('.trv-wayin__what:not(.gone), .trv-sign, .trv-route__stop, .trv-laid__card, .trv-wayin.shown button, .trv-wayin.shown a, .trv-console:not(.is-away)')].filter((e) => seen(e) > 0.15).map((e) => e.getBoundingClientRect());
+    const solid = [...document.querySelectorAll('.trv-sign, .trv-route__stop, .trv-laid__card, .trv-wayin.shown button, .trv-wayin.shown a, .trv-console:not(.is-away)')].filter((e) => seen(e) > 0.15).map((e) => e.getBoundingClientRect());
     // What stands at a thing in the picture fades near the edge: at rest it has to be there altogether.
     words.querySelectorAll('.trv-words__label').forEach((el) => {
       const there = Number(el.style.getPropertyValue('--seen'));
