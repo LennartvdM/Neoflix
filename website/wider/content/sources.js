@@ -10,6 +10,30 @@ import { doiUrl, publicationRecords, publicationSlugs } from '../../pages/public
 import { PAPERS } from './papers.js';
 
 export const ADVICE = 'advice-from-leiden';
+/** A page of the old toolbox that is named as a source, and the part of the advice page that has it now. */
+export const ADVISED = {
+  'Toolbox 1.1': 'A way of looking at safety',
+  'Toolbox 1.2': 'Teaching and research',
+  'Toolbox 2.1': 'Who goes first',
+  'Toolbox 2.3': 'An example of a trial',
+  'Toolbox 3.1': 'Making it safe',
+  'Toolbox 3.2': 'Storing it, and editing',
+  'Toolbox 3.3': 'Sound',
+  'Toolbox 5.1': 'Asking staff three times',
+  'Toolbox 5.3': 'Asking staff three times',
+  'Toolbox 6': 'Choosing a camera',
+  'Toolbox 7.2': 'Sound',
+  'Toolbox 8.2': 'Picture',
+  'Toolbox 8.3': 'While you’re recording',
+  'Toolbox 9': 'Storing it, and editing',
+  'Toolbox 9.2': 'Storing it, and editing',
+  'Toolbox 10': 'Watching it first',
+  'Toolbox 10.1': 'Watching it first',
+  'Toolbox 11.1': 'Chairing a session',
+  'Toolbox 11.3': 'Chairing a session',
+  'Toolbox 15': 'Teaching and research',
+  'Toolbox 17': 'Going on with it',
+};
 
 const intro = (id) => PAPERS.find((paper) => paper.id === id).text;
 const LICENCE = {
@@ -376,6 +400,29 @@ const PARTS = {
       note: '[How do we start?](/questions/how-to-begin) goes through this at greater length.',
     },
     {
+      kind: 'list', name: 'Who goes first', source: 'Toolbox 2.1',
+      lines: [
+        'A few people whom colleagues trust, and whose work is respected.',
+        'From different professions, so that everybody has somebody they’d go to with a question.',
+        'They’re the first to be recorded, help to set it up, and support the others.',
+        'Agree on who looks after the recordings and who chairs.',
+        'Take concerns seriously, and answer them honestly.',
+      ],
+      note: 'In Leiden these were Veerle Heesters, Ruben Witlox, Henriette van Zanten, Arjan te Pas and Veerle Heijstek.',
+    },
+    {
+      kind: 'table', name: 'An example of a trial', source: 'Toolbox 2.3', heads: ['', 'What it says'],
+      rows: [
+        ['Beforehand', 'Management tells doctors and nurses about the trial. They also hear about it in a newsletter, at handovers and in meetings.'],
+        ['Before the procedure', 'Everybody in the team is asked. If somebody says no, it isn’t recorded. Agree on who records, and where the camera goes.'],
+        ['Afterwards', 'Debrief as usual, and ask whether the recording can be used. It’s stored on a protected server, for those who are allowed to see it.'],
+        ['Watching it first', 'The people in it watch it, and say whether it can be shown in a session.'],
+        ['The session', 'Two to three weeks later, for half an hour at the most. During the nurses’ handover, with the doctors invited.'],
+        ['After the session', 'The recording is deleted, and what people learned is used to improve care.'],
+      ],
+      note: 'They wrote it as an example, to ask management for permission. It has a legal part as well, which isn’t here because the rules differ. There’s [a proposal](/sheets/proposal) that you can fill in yourself.',
+    },
+    {
       kind: 'table', name: 'Making it safe', source: 'Toolbox 3.1', heads: ['', 'What to find out in your own hospital'],
       rows: [
         ['Where to look', 'The hospital’s own policies, human resources, the legal or risk department, and the head of your department.'],
@@ -386,6 +433,119 @@ const PARTS = {
         ['For research', 'Whether that needs separate approval.'],
       ],
       note: 'Their own way is to [ask staff three times](/questions/the-staffs-say#Asking three times, as in Leiden).',
+    },
+    {
+      kind: 'steps', name: 'Asking staff three times', source: ['Toolbox 5.1', 'Toolbox 5.3'],
+      steps: [
+        { title: 'Before the procedure', text: 'Explain briefly what the recording is for, and that it’s voluntary. If somebody has doubts, don’t record.' },
+        { title: 'After the procedure', text: 'Let them look at it in private, and ask whether it may be used.' },
+        { title: 'Before the session', text: 'Ask again. They can still say no, also if they agreed earlier.' },
+      ],
+      note: 'Saying no has no consequences. They can look at the recording by themselves instead, which can be useful too. The team advises writing down both consent and refusal.',
+    },
+    {
+      kind: 'table', name: 'Choosing a camera', source: 'Toolbox 6', heads: ['', 'What’s good about it', 'What’s less good'],
+      rows: [
+        ['A fixed camera', 'It shows the whole room, always from the same side, so that recordings can be compared.', 'It doesn’t follow what happens elsewhere, it has to be installed, and it costs more at the start.'],
+        ['A phone or tablet', 'There usually is one, it’s easy to use, and the picture is good.', 'Put it on a stand, or the picture will be shaky. Switch off calls and notifications. It can’t be somebody’s own.'],
+        ['An action camera', 'It’s sturdy, has a wide view, and can be fixed almost anywhere.', 'The waterproof housing makes the sound worse, and the battery may not last.'],
+        ['Eye-tracking glasses', 'They show small work from the point of view of the person who does it, and leave the hands free.', 'Switching them on takes several steps, and the picture can be shaky. They cost 10,000 to 20,000, without a currency being mentioned.'],
+        ['The respiratory function monitor', 'It tells you how the infant is doing.', 'It has to be synchronised with the recording, and not every unit has one.'],
+      ],
+      note: 'Above all, use what is there and easy to operate, and give people a short instruction. What you see matters more than how sharp it is.',
+    },
+    {
+      kind: 'list', name: 'Picture', source: 'Toolbox 8.2',
+      lines: [
+        'The highest resolution that your storage allows: preferably 1080p, and at least 720p.',
+        'At least thirty frames a second, or sixty for quick movements.',
+        'White balance and exposure set by hand for the room, if that’s possible.',
+        'Zoom set beforehand, and not changed much during the procedure.',
+      ],
+    },
+    {
+      kind: 'list', name: 'Sound', source: ['Toolbox 7.2', 'Toolbox 3.3'],
+      lines: [
+        'You need it if you want to learn from how people communicate.',
+        'A separate microphone is much better than the one in a phone or camera. Put it close to whoever speaks most.',
+        'Check the level beforehand, and keep background noise down.',
+        'People can be recognised by their voices, so ask staff for explicit consent for the sound.',
+        'Delete the sound afterwards if you don’t need it. You could also begin without it.',
+      ],
+    },
+    {
+      kind: 'list', name: 'While you’re recording', source: 'Toolbox 8.3',
+      lines: [
+        'Say beforehand that it’s being recorded, briefly and clearly, also to a patient who is awake.',
+        'Keep to what has to be said for the care, without commenting for the recording.',
+        'Begin early enough to have the preparation and the time-out on it.',
+        'Keep recording if something unexpected happens, unless it’s safer for the patient to stop.',
+        'A complication is reported in any case.',
+        'If the patient isn’t comfortable with it, talk about it, or stop.',
+        'With a conversation, choose an angle and sound that respect the patient’s privacy.',
+      ],
+    },
+    {
+      kind: 'table', name: 'Storing it, and editing', source: ['Toolbox 9', 'Toolbox 9.2', 'Toolbox 3.2'], heads: ['', 'What they advise'],
+      rows: [
+        ['From the camera to the server', 'Over the hospital’s network and encrypted, rather than with a USB stick.'],
+        ['Where it’s kept', 'In a protected place on the hospital’s network, with backups.'],
+        ['Who can open it', 'Only people who are allowed to, and with a record of who did.'],
+        ['Finding it again', 'Fixed names for the files, and a few details with each, such as the procedure and the date.'],
+        ['How long', 'Decide that beforehand, by how useful it still is and what the rules are.'],
+        ['Cutting', 'Take off the beginning and the end if they aren’t needed. Use a program that IT agrees with.'],
+        ['Words in the picture', 'The time for instance, or something that needs explaining.'],
+        ['Making people harder to recognise', 'Blur faces or change voices, particularly when it goes to people outside the team. They still have to give consent.'],
+      ],
+    },
+    {
+      kind: 'list', name: 'Watching it first', source: ['Toolbox 10', 'Toolbox 10.1'],
+      lines: [
+        'The people in the recording can say what worries them, before others see it.',
+        'They can explain what you can’t see, such as how busy it was.',
+        'It becomes clear what the session should be about.',
+      ],
+      note: 'The questions they ask are on [the sheet for a first look](/sheets/first-look).',
+    },
+    {
+      kind: 'table', name: 'Chairing a session', source: ['Toolbox 11.1', 'Toolbox 11.3'], heads: ['', 'What they advise'],
+      rows: [
+        ['When', 'At a time that suits both doctors and nurses, for about half an hour. Send the invitation well in advance.'],
+        ['Who', 'Everybody who provides hands-on care, and if at all possible the people in the recording.'],
+        ['Preparing it', 'Check that they all agree. Choose fragments of about fifteen minutes altogether, around one subject or for an open discussion.'],
+        ['Opening', 'Say that it’s for learning and not about perfection. Go through the feedback rules, thank the people who were recorded, and introduce the case.'],
+        ['During', 'Ask for everybody’s view, and step in if somebody doesn’t keep to the rules.'],
+        ['The last five minutes', 'Sum up, ask for final comments, and ask what we can conclude from this session.'],
+      ],
+      note: '[The list for the chair](/sheets/chair) has all of this to take along.',
+    },
+    {
+      kind: 'table', name: 'A way of looking at safety', source: 'Toolbox 1.1', heads: ['', 'What they say about it'],
+      rows: [
+        ['Counting errors', 'Many studies look for fewer errors, or fewer departures from the guideline. That can make people worry that they’ll be blamed.'],
+        ['Seeing how it usually goes right', 'They prefer this one. You look at how people adapt to the situation, and learn from the differences.'],
+        ['When something does go wrong', 'That’s discussed too, without looking for somebody to blame.'],
+      ],
+      note: 'The idea comes from Hollnagel and others, who call the two Safety-I and Safety-II.',
+    },
+    {
+      kind: 'list', name: 'Teaching and research', source: ['Toolbox 1.2', 'Toolbox 15'],
+      lines: [
+        'Trainees can record themselves, for instance during elective intubations, and look at it with a specialist and each other.',
+        'For research you need approval from the ethics committee, and consent from everybody involved.',
+        'Blur or change what people can be recognised by.',
+        'Begin with a clear question, and work with researchers and IT.',
+      ],
+    },
+    {
+      kind: 'list', name: 'Going on with it', source: 'Toolbox 17',
+      lines: [
+        'Keep count of what came out of it, such as changes in protocols, tips, training and questions for research.',
+        'Ask what people think of it before you begin, and keep asking, also whether they feel safe.',
+        'Look at how it’s going every now and then with the group that set it up, and celebrate what went well.',
+        'Ask the team what else they’d like to record.',
+        'Try another place for the camera, such as the nurse’s side or the patient’s.',
+      ],
     },
     {
       kind: 'table', name: 'What people asked them', source: 'FAQ', heads: ['', 'What Leiden answered'],
@@ -413,8 +573,8 @@ export const isSource = (slug) => Object.hasOwn(SOURCE_PLACES, slug);
 export const publishedIn = (slug) => { const it = publicationRecords[SOURCE_PLACES[slug]?.paper]; return it ? `${it.journal}, ${it.year}` : null; };
 
 /** Where a source is named: [[page, [names of parts]]], in the order of the pages; '' is the page's own answer. */
-const named = (source, { places, more }) => Object.keys(places).filter((slug) => !isSource(slug)).map((slug) => [slug, [
-  ...new Set((more[slug] || []).filter((part) => part.from?.includes(source)).map((part) => part.name || '').concat(places[slug].from.includes(source) ? [''] : [])),
+const named = (sources, { places, more }, all = [].concat(sources)) => Object.keys(places).filter((slug) => !isSource(slug)).map((slug) => [slug, [
+  ...new Set((more[slug] || []).filter((part) => part.from?.some((name) => all.includes(name))).map((part) => part.name || '').concat(places[slug].from.some((name) => all.includes(name)) ? [''] : [])),
 ]]).filter(([, parts]) => parts.length);
 const linked = (slug, parts, title) => {
   const all = parts.filter(Boolean);
@@ -432,7 +592,7 @@ export function sourceParts(places, more) {
     }
     return [slug, parts.map(({ source, note, ...part }) => {
       const used = named(source, here).map(([page, its]) => linked(page, its, places[page].title)).join(', ');
-      return { ...part, own: true, of: source, note: `${note ? `${note} ` : ''}We’ve used this under: ${used}.` };
+      return { ...part, own: true, of: source, note: [note, used && `We’ve used this under: ${used}.`].filter(Boolean).join(' ') };
     })];
   }));
 }

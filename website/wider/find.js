@@ -7,6 +7,7 @@
 import { MORE } from './content/more.js';
 import { PLACES, bare } from './content/places.js';
 import { SHEETS } from './content/sheets.js';
+import { isSource } from './content/sources.js';
 import { SCRIPT } from '../travelling/reel/moments.js';
 
 /** What people type, and what it's called here. Only words that a visitor uses and the pages don't, or not everywhere. */
@@ -76,7 +77,7 @@ export function find(asked, most = 12, every = EVERY) {
   const ways = words.map((w) => {
     const s = stem(w);
     // A word that stands in one or two places only (“GDPR”) is what somebody is after: there it counts for most.
-    const rare = every.filter((x) => x.low.some((row) => starts(row, s))).length <= 3;
+    const rare = every.filter((x) => !isSource(x.page) && x.low.some((row) => starts(row, s))).length <= 3;
     return [rare, s, ...ALSO.filter((all) => all.some((a) => a === w || stem(a) === s)).flat().map(stem).filter((a) => a !== s)];
   });
   const look = (missing) => every.map((x) => {
@@ -91,6 +92,7 @@ export function find(asked, most = 12, every = EVERY) {
       points += best + Math.min(2, x.low.filter((row) => at(row, 1)).length * 0.4);
     }
     if (!x.part && !x.sheet) points += 0.5; // (of two as good, the answer itself before a part of a page)
+    if (isSource(x.page)) points *= 0.6; // (first the page that answers it, and then what that rests on)
     const i = seen.indexOf(Math.max(...seen));
     return { x, points, row: x.rows[i] || '' };
   }).filter(Boolean).sort((a, b) => b.points - a.points).slice(0, most);

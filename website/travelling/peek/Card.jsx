@@ -5,7 +5,6 @@ import React from 'react';
 import { PLACES } from '../../wider/content/places.js';
 import { SHEETS } from '../../wider/content/sheets.js';
 import { publishedIn } from '../../wider/content/sources.js';
-import { publicationRecords, publicationSlugs } from '../../pages/publications/records.js';
 import { assetUrl as media } from '../../lib/utils/assetUrl';
 import { QUESTIONS, STORY } from '../places.js';
 import { ORDER, homeOf } from '../site.js';
@@ -19,11 +18,7 @@ const things = (n) => (n === 1 ? 'one part' : `${n} parts`);
 
 /** What a source is, and where it opens. */
 function sourceSays({ name, to }) {
-  const [, own] = to.match(/^\/publications\/([\w-]+)/) || [];
-  const record = own && publicationRecords[Object.keys(publicationSlugs).find((id) => publicationSlugs[id] === own)];
-  if (record) return `${record.journal}, ${record.year}`;
   if (name === 'film') return 'Opens in a new window';
-  if (to.startsWith('/toolbox')) return 'In the old toolbox';
   return /^\/|^mailto/.test(to) ? null : 'On another site, in a new window';
 }
 /** [its name, what it is], for a tag and under a glimpse. */
@@ -46,8 +41,7 @@ function Place({ page }) {
 export function worth(target, level, said) {
   if (level < 1) return false;
   if (target.is !== 'source') return true;
-  const [name, what] = says(target);
-  return !flat(said).includes(flat(name)) || (!!what && target.to.startsWith('/publications'));
+  return !flat(said).includes(flat(says(target)[0]));
 }
 
 /** A thread: on which pages of the site it comes, and where it begins. */

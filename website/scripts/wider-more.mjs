@@ -74,6 +74,8 @@ for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'
   // In somebody else's words for it, 2026-12-31.
   ['AI', 'the-first-look'], ['chatgpt', 'the-first-look'], ['can I say no', 'being-recorded', 'the-staffs-say'], ['performance review', 'being-recorded'], ['IRB', 'the-familys-say'], ['whatsapp', 'kept-for'], ['sd card', 'kept-for'], ['encryption', 'kept-for'],
   ['tripod', 'what-is-recorded'], ['ipad', 'what-is-recorded', 'what-it-costs'], ['nobody has time', 'what-it-costs'], ['schedule', 'what-it-costs'], ['bad news', 'elsewhere'], ['physiotherapy', 'elsewhere'], ['psychologist', 'a-mistake'],
+  // What somebody asks is answered by its own page, and the paper or the advice it rests on comes after (sources.js).
+  ['microphone', 'what-is-recorded'], ['who chairs', 'chair', 'the-room'], ['vocal cords ultrasound', 'driving-research', 'other-uses'], ['Frontiers in Pediatrics', 'narrative-review'],
   // About Neoflix itself (faq.js).
   ['FAQ', 'about-neoflix'], ['is there a fee', 'about-neoflix'], ['is it free', 'about-neoflix'], ['who funds this', 'about-neoflix'], ['copyright', 'about-neoflix', 'kept-for'], ['cookies', 'about-neoflix'], ['feedback on the site', 'about-neoflix'], ['how do we join', 'about-neoflix']]) {
   const got = find(asked).slice(0, 2).map((x) => x.sheet || x.page);

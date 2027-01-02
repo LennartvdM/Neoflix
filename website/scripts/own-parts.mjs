@@ -5,24 +5,12 @@
  */
 import { LINKS, NAMES, PLACES } from '../wider/content/places.js';
 import { MORE } from '../wider/content/more.js';
+import { SHEETS } from '../wider/content/sheets.js';
 import { SOURCES, STORY, UNITS } from '../travelling/places.js';
 import { OLD, content } from '../framer/content.mjs';
 
-const F = '/toolbox/level-1-fundamentals/';
-const A = '/toolbox/level-2-in-action/';
-const G = '/toolbox/level-3-growth/';
-/** Old pages that have no page here yet. */
-const WAITING = [
-  ...['1.1-beyond-the-procedure', '1.2-use-cases', '1.3-history-of-videorecording-in-healthcare', '1.4-unburdening-the-process'].map((x) => `${F}1.-preproduction/${x}`),
-  ...['2.1-pioneer-team', '2.2-gaining-team-buy-in', '2.3-tips-and-tricks'].map((x) => `${F}2.-planning-your-initiative/${x}`),
-  ...['3.2-simple', '3.3-small'].map((x) => `${F}3.-safe-simple-and-small/${x}`),
-  ...['5.1-obtain-consent', '5.3-privacy-considerations'].map((x) => `${A}5.-preparation-and-consent/${x}`),
-  `${A}6.-recording-equipment`, `${A}7.-creating-footage/7.2-clear-audio`, ...['8.1-positioning', '8.2-settings', '8.3-during-recording'].map((x) => `${A}8.-recording-during-the-intervention/${x}`),
-  `${A}9.-after-the-intervention`, `${A}9.-after-the-intervention/9.2-simple-video-editing`, `${A}10.-previewing`, `${A}10.-previewing/10.1-questions-to-ask-during-previewing`,
-  ...['11.1-getting-the-most-out-of-your-neoflix-session', '11.3-tasks-of-the-chair'].map((x) => `${A}11.-lets-neoflix/${x}`),
-  `${A}13.1-the-neoflix-approach`, ...['13.1-protocol-or-equipment-adjustment', '13.2-input-for-research', '13.3-learning-from-variety-or-best-practices', '13.4-development-of-training-programs-or-educational-material'].map((x) => `${A}13.1-the-neoflix-approach/${x}`),
-  `${A}14.-education-and-training`, `${A}15.-recordings-for-research`, `${A}16.-tool-for-implementing-new-practices`, `${G}17.-continuous-improvement`, `${G}18.-expanding-your-video-program`,
-];
+/** Old pages that have no page here yet. (None, since 2027-01-02. A new source of that kind gets its part on the advice page: `ADVISED` in wider/content/sources.js.) */
+const WAITING = [];
 
 const list = process.argv.includes('--list');
 const from = {}; // the old page: where it is led to from
@@ -38,10 +26,12 @@ const names = (what, all) => Object.entries(all).filter(([, to]) => !ours(to)).f
 names('a source', { ...Object.fromEntries(Object.entries(SOURCES).map(([name, x]) => [name, x.to])), ...LINKS });
 names('the film', Object.fromEntries([...STORY.map((x) => [x.id, x.leads?.to]), ...UNITS.map((x) => [x.name, x.page])]));
 
+const wordsOf = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(wordsOf) : []);
 const wrong = [
   ...Object.entries(from).filter(([to]) => !WAITING.includes(to)).map(([to, where]) => `${to} is the site from before: give it a page here (${where.slice(0, 4).join('; ')})`),
   ...WAITING.filter((to) => !from[to]).map((to) => `nothing leads to ${to} any more: take it from the list in scripts/own-parts.mjs`),
-  ...Object.entries(NAMES).filter(([name, title]) => /old toolbox/i.test(title) && ours(LINKS[name] || SOURCES[name]?.to)).map(([name, title]) => `“${title}” (${name}) is on this site now, and is still called old`),
+  // (Nor is anybody told about it: to a reader there is one site.)
+  ...wordsOf([PLACES, MORE, SHEETS, NAMES]).filter((text) => /old (toolbox|site)/i.test(text)).map((text) => `“${text.slice(0, 90)}…” speaks of the old site`),
 ];
 if (list) for (const [to, where] of Object.entries(from).sort((a, b) => b[1].length - a[1].length)) console.log(`${to}, ${where.length}\n${where.map((w) => `    ${w}`).join('\n')}`);
 if (wrong.length) { console.error(`[own-parts] ✗\n  ${wrong.join('\n  ')}`); process.exit(1); }

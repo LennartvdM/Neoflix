@@ -24,7 +24,7 @@ a copy of the old page, and not a second telling of what the site says already: 
 
 The whole text is not set here again. Who wants to read all of it wants the tables, the figures and the references too, and those are in the PDF.
 
-**One page for the toolbox's advice**, "Advice from the team in Leiden" (`/questions/advice-from-leiden`), and not twenty-five. A source such as "making it safe" is a part of it, with an address of its own, so one lands on
+**One page for the toolbox's advice**, "Advice from the team in Leiden" (`/questions/advice-from-leiden`, sixteen parts; `ADVISED` says which old page is which part), and not twenty-five. A source such as "making it safe" is a part of it, with an address of its own, so one lands on
 what they say about that. Most of the old pages come down to a few lines once what the site says already, and what has no source, is taken off. It says plainly that it is advice from experience and not a study. Under each part stands where we've
 used it.
 
@@ -42,9 +42,9 @@ the session. It doesn't go on a page, and not on the list of questions for Veerl
 | --- | --- |
 | The pages, and what is worked out for them | `content/sources.js` |
 | Where a name leads | `LINKS` and `NAMES` in `content/places.js`; `SOURCES` in `travelling/places.js` (the film's) |
-| The check | `scripts/own-parts.mjs`, in `build.sh`: a link to the old site fails the build unless the old page is in its list `WAITING`, which only gets shorter. `--list` says what still leads where |
+| The check | `scripts/own-parts.mjs`, in `build.sh`: a link to the old site fails the build, and so do words about "the old toolbox" (`WAITING`, for what had no page yet, is empty) |
 
-**To make the next paper:** its parts in `PARTS`, its place in `SOURCE_PLACES` (`as`: its name in `from`) and `SOURCE_HOMES`, something to stand beside it in `BESIDE` (`travelling/threads.js`), and `SOURCES`/`LINKS` to the new address. Then its line goes from `WAITING`.
+**To make the next paper:** its parts in `PARTS`, its place in `SOURCE_PLACES` (`as`: its name in `from`) and `SOURCE_HOMES`, something to stand beside it in `BESIDE` (`travelling/threads.js`), and `SOURCES`/`LINKS` to the new address.
 
 ## In Framer
 
@@ -54,10 +54,14 @@ the session. It doesn't go on a page, and not on the list of questions for Veerl
 
 ## Still to do
 
-The other pages of the toolbox as parts of the advice page (or, where a study says it, that study as the source). And the words "the old toolbox" in notes on the pages.
+- `moved.html` could send the old toolbox's addresses to their new page as well (`content/from-toolbox.js` has where each went). Now somebody with an old bookmark still goes to the old site.
+- Reading it all once more as a visitor: on paper, in the owner's window, and each claim beside its source.
 
 ## Log
 
+- **2027-01-02, the rest of the advice.** Thirteen more parts on the advice page, each from one to three old pages. Nothing leads to the old site any more, and no page speaks of "the old toolbox": a reader knows of one site, and the advice is from the team in Leiden. Where the thing itself
+  could be named, it is: Peltier (1969) for the history, Brooks (2021) for a study, the paper with Vienna for watching together. Sources nobody named any more went (8.1, 13 with its examples, 14, 16, 18, 2.2): what they say is in record-reflect-refine or on the pages already. In the search a source comes
+  after the page that answers the question (`find.js`).
 - **2027-01-02, all six papers.** The review, the interviews, record-reflect-refine, the vocal cords, and Leiden and Vienna. Nothing leads to `/publications` any more; 135 links to the old site became 39, all of them to the toolbox. From the two papers under a publisher's licence
   nothing is quoted, and their pages rest on our own notes (`system/content/readings/`). What the papers say differently from each other (47 or 48 procedures, who took over whose face masks) isn't decided here: it's on the list for Veerle already.
 - **2027-01-01, the shape and two pages.** The guideline (59 links) and the advice page with its first three parts (25 links: 3.1, quick start, the FAQ). 222 links to the old site became 138. Every page's list "In the old toolbox" went from under its sources: on neoflix.care that
