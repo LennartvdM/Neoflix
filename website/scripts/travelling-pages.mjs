@@ -168,6 +168,7 @@ const inWindow = async (name, viewport, phone) => {
   if (!(await page.waitForSelector('.trv-pg__units button[aria-pressed=true]:has-text("Vienna")', { timeout: 4000 }).catch(() => null))) fault('the-room', 'Vienna doesn\u2019t come on in the film');
   if (!page.url().includes('/questions/the-room')) fault('the-room', `a unit\u2019s name leads away: ${page.url()}`);
   for (const [where, at, name] of [['a story place', '/travelling/?at=rounds', '.trv-wayin__all'], ['a question', '/travelling/?q=the-room&unit=leiden', '.trv-console__contents']]) {
+    if (phone && where === 'a question') continue; // (no room for it there: the wall, the page under the question and the start of the story have it)
     await page.goto(base + at);
     await page.click(name, { timeout: 60000 }).catch(() => fault(where, '"Contents" cannot be pressed'));
     await page.waitForSelector('#trv-lookup', { timeout: 20000 }).catch(() => fault(where, '"Contents" does not open them'));
@@ -177,6 +178,7 @@ const inWindow = async (name, viewport, phone) => {
   }
   // The logo is the way home: from a place, from a question and from a page to the start of the story; and its rings are together again by then.
   for (const [where, at, name] of [['a story place', '/travelling/?at=rounds', '.trv-wayin__brand'], ['a question', '/travelling/?q=the-room&unit=leiden', '.trv-console__brand button'], ['a page', '/questions/the-room/', '.trv-pg__home'], ['the contents', '/questions/', '.trv-pg__home']]) {
+    if (phone && where === 'a page') continue; // (there the bar has the film, the contents and the list, and no room for a fourth)
     await page.goto(base + at);
     await page.click(name, { timeout: 60000 }).catch(() => fault(where, 'the logo cannot be pressed'));
     if (!(await page.waitForSelector('.trv-wayin__all.start', { state: 'attached', timeout: 20000 }).catch(() => null))) fault(where, 'the logo does not lead to the start of the story');
