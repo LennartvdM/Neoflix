@@ -10,7 +10,7 @@ import { ringIn } from './ring.js';
  * The film: one canvas over the whole stage, behind the caption and the
  * glass. It plays the scene it is told to (`scene`, `unit`); `back` says
  * it has been told already: it is there at once.
- * `begins`: this is where the film itself begins.
+ * `begins`: this is where the film itself begins. `round`: how often it has begun anew (autoplay.js).
  *
  * Until the film is there the first seconds of it are a video (Opening.jsx): the film takes over from it, at the second it is at.
  *
@@ -75,7 +75,7 @@ const LIES = 1000; // (ms) the page has come to rest by then (into.js), and the 
 /** `?perf`: what it costs, on the page (perf.js). Asked once: the address goes along with where you are. */
 const looksIn = typeof window !== 'undefined' && (/[?&]perf\b/.test(window.location.search) || !!window.__PERF);
 const density = () => Math.min(window.devicePixelRatio || 1, isLight() ? 2 : 9);
-export default function Film({ scene, unit, begins, back, next, shown, still, w, h, scale, frame, shownAt, page, flightRef, onNone, onLost }) {
+export default function Film({ scene, unit, round = 0, begins, back, next, shown, still, w, h, scale, frame, shownAt, page, flightRef, onNone, onLost }) {
   const canvasRef = useRef(null);
   const stageRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -192,7 +192,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   // Null: it is still being made, and says so itself once it can go (`sets`). Only from the opening: who came in by a link sees no picture
   // yet, and once it is there it is simply there (`here`), so nobody has to wait for that.
   // By a link (Travelling.jsx, `moveTo`): from anywhere to anywhere.
-  const comes = () => (flightRef.current.skips === scene ? 'skip' : back ? 'end' : 'start');
+  const comes = () => (flightRef.current.anew ? 'anew' : flightRef.current.skips === scene ? 'skip' : back ? 'end' : 'start');
   flightRef.current.lasts = () => {
     if (!ready && opening && shown && !still) return null;
     const s = ready && shown && !still && stageRef.current;
@@ -204,6 +204,7 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
   // room is now, and where a point of the scene is, in the stage's pixels.
   // Whether everybody of the first scene has come in: in the video, or in the film where that doesn't play (the second sentence waits for it).
   flightRef.current.allIn = () => (plays ? timeRef.current : bakedRef.current?.on() ? bakedRef.current.time() : 0) >= IN;
+  flightRef.current.clock = () => (plays ? timeRef.current : bakedRef.current?.on() ? bakedRef.current.time() : stageRef.current || opening ? 0 : null);
   flightRef.current.away = (name) => stageRef.current?.away(name) ?? null;
   flightRef.current.says = (name) => (still ? -1 : (stageRef.current?.says(name) ?? -1));
   flightRef.current.prints = (name) => (still ? null : stageRef.current?.prints(name) ?? null);
@@ -324,10 +325,11 @@ export default function Film({ scene, unit, begins, back, next, shown, still, w,
       if (flightRef.current.sets) flightRef.current.sets(opens ? 0 : (lastedRef.current = stageRef.current.lasts(scene, timeRef.current, comes(), unit)));
       stageRef.current.go(scene, unit, timeRef.current, opens ? (back ? 'end' : 'here') : comes());
       flightRef.current.skips = null;
+      flightRef.current.anew = false;
       if (opens && left) stageRef.current.resumes(left.at, timeRef.current);
       stageRef.current.draw(timeRef.current);
     }
-  }, [ready, scene, unit, still, w, h, scale, x, y, tall, shownAt, page]);
+  }, [ready, scene, unit, round, still, w, h, scale, x, y, tall, shownAt, page]);
 
   // It opens: the empty room; everything that takes long, while nothing moves; and then it begins.
   const begin = () => {

@@ -156,7 +156,7 @@ const called = Object.fromEntries(files.map((name) => [name, name === 'engine.js
 const NOTE = '// Made by website/framer/build.mjs out of the source of neoflix.care. Change it there, not here.\n// @ts-nocheck\n';
 // One sheet, each of the source's own in it once (esbuild gives every door a copy of what they share), in the order the source asks for them.
 // In the order the site itself loads them: with equal weight the later one wins (2026-12-31: page.css came after column.css, and a line in the column lay over a button).
-const STYLES = ['look', 'logo', 'travelling', 'into', 'page', 'figures', 'stage', 'column', 'layout', 'reel', 'peek', 'tells', 'walk-card', 'wider', 'board'];
+const STYLES = ['look', 'logo', 'travelling', 'autoplay', 'into', 'page', 'figures', 'stage', 'column', 'layout', 'reel', 'peek', 'tells', 'walk-card', 'wider', 'board'];
 const rank = (path) => { const at = STYLES.indexOf(path.split('/').pop().replace('.css', '')); if (at < 0) throw new Error(`a stylesheet whose place in the order nobody has said: ${path} (STYLES)`); return at; };
 const sheets = [...new Set(Object.values(result.metafile.outputs).flatMap(({ inputs }) => Object.keys(inputs)).filter((path) => path.endsWith('.css')))].sort((a, b) => rank(a) - rank(b)).map((path) => resolve(path));
 const { outputFiles: [{ text: css }] } = await build({ stdin: { contents: sheets.map((path) => `@import ${JSON.stringify(path)};`).join('\n'), loader: 'css', resolveDir: site }, bundle: true, minify: true, write: false });

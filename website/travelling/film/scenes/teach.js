@@ -57,6 +57,8 @@ const RUNS = [[3.0, 4.75], [2.75, 4.55], [2.45, 4.4]];
 /** The board: where the drawing on it begins (its middle, below). */
 const B = { x: 0.75, y: 1.13, z: -1.1, w: 5.2, h: 2.72 };
 const EDGE = 0.1; // under the drawing
+/** Where it stands, and the drawing on it: [x0, y0, x1, y1, z] (../../Rewind.jsx goes on from there). */
+export const BOARD = { plate: [B.x - B.w / 2, B.y, B.x + B.w / 2, B.y + B.h, B.z + 0.04], sheet: [B.x - SHEET.w / 2, B.y + EDGE, B.x + SHEET.w / 2, B.y + EDGE + SHEET.h, B.z + 0.042] };
 const TAPS = [0.5, 0.78];
 const FROM = 0.85; // the second the drawing begins
 const END = FROM + LASTS;

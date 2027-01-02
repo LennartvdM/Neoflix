@@ -454,9 +454,15 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     },
     /**
      * Goes to scene `name` at second `t`. `at` 'end': comes back to it, already
-     * arrived. 'here': the visit opens on it, at the moment of arriving. 'skip': there by a link, from anywhere (`SKIP`).
+     * arrived. 'here': the visit opens on it, at the moment of arriving. 'skip': there by a link, from anywhere (`SKIP`). 'anew': as if there had been nothing before it (../Rewind.jsx).
      */
     go(name, unit, t, at = 'start') {
+      if (at === 'anew') {
+        [now, ...leaving].forEach((s) => s && there(on(s.name), false));
+        [now, rides, leaving, caught, dove, drew] = [null, null, [], null, null, null];
+        by.cuts();
+        at = 'start';
+      }
       if (rides?.name === name) {
         if (rides.unit !== unit) building.lift(unit, t, TURN);
         rides.unit = unit;
