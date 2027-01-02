@@ -148,9 +148,11 @@ If you’ve never been to a session, and there aren’t any where you work yet, 
   },
   'what-is-recorded': {
     title: 'What do you record?',
-    text: `During the study, Leiden recorded stabilisation at birth, intubation and surfactant administration, and sterile line insertions, all of them things that doctors and nurses do together. By now they have recorded nine different procedures. For a first recording, something routine is probably easiest, with a phone that belongs to the ward, on a stand and with its notifications off.
+    text: `For a first recording, something you do often and know well, with a phone that belongs to the ward, on a stand and with its notifications off.
 
-What you get to see depends a lot on where the camera is. More angles show more, but they also take more time to set up, which is why Leiden kept it to one or two. Sound is worth the trouble, because a lot of what you’d want to discuss is in how people talk to each other.`,
+You record it so that you can look back at it together afterwards: at what everybody did, and at how you talked to each other meanwhile. What you get to see depends a lot on where the camera is. More angles show more, but they also take more time to set up, which is why Leiden kept it to one or two. Sound is worth the trouble, because a lot of what you’d want to discuss is in how people talk to each other.
+
+During the study, Leiden recorded stabilisation at birth, intubation and surfactant administration, and sterile line insertions, all of them things that doctors and nurses do together. By now they have recorded nine different procedures.`,
     open: 'An easy way to save the monitor’s data together with the picture, other than filming the monitor, without special software.',
     from: ['Paper 4', 'Paper 2', 'Toolbox 6', 'Leiden', 'Vienna', 'Philadelphia', 'Melbourne'],
   },

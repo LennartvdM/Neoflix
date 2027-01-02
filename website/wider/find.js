@@ -51,7 +51,7 @@ const stem = (w) => {
   return s.length >= 5 ? s : w.length > 3 ? w.replace(/s$/, '') : w;
 };
 /** What a part says, piece by piece; the small print last: of two pieces that are as good the first is shown. */
-const rowsOf = (x) => [...(x.tells || []).map((t) => `${t.at}: ${t.text.replace(/\{[\w-]+: ([^}]+)\}/g, '$1')}`), x.text, x.what, ...(x.lines || []).map((l) => l.text || l), ...(x.steps || []).map((s) => [s.title, s.text].filter(Boolean).join(': ')), ...(x.rows || []).map((r) => r.join(' · ')), ...(x.clips || []).map((c) => c.what), x.note].filter(Boolean).flatMap((t) => bare(t).split(/\n\s*\n/));
+const rowsOf = (x) => [...(x.tells || []).map((t) => `${t.at}: ${t.text.replace(/\{[\w-]+: ([^}]+)\}/g, '$1')}`), x.gist, x.text, x.what, ...(x.lines || []).map((l) => l.text || l), ...(x.steps || []).map((s) => [s.title, s.text].filter(Boolean).join(': ')), ...(x.rows || []).map((r) => r.join(' · ')), ...(x.clips || []).map((c) => c.what), x.note].filter(Boolean).flatMap((t) => bare(t).split(/\n\s*\n/));
 const ready = (x) => ({ ...x, called: flat(x.name), under: flat(x.title), about: flat(x.about || ''), low: x.rows.map(flat) });
 const EVERY = [
   ...Object.entries(PLACES).flatMap(([page, x]) => [

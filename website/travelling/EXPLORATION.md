@@ -962,6 +962,14 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 504. Say what it is before you draw it (2027-01-02)
+The owner: "mind if the entire story is coherent and not overwrought, a lot of it visualised the papers like infographics but might miss grounded guidance as to what's going on".
+
+**Read from beginning to end, as a visitor:** they are right. A part is mostly a name and then a drawing ("The equipment", "Settings", "What the units use"), and nothing in between says what it is for or what to take from it. What one can do oneself comes last, in the last stop of a scrollytell or in the last part.
+And the first door of the story ("We already debrief") answers an objection to something nobody has explained yet; what a session looks like is the sixth page.
+**Made, on one page, to judge it by:** a part can have a `gist`, a line or two before its picture. "What do you record?" begins with what one does, and the cameras of the four units come last. Only from the papers and the advice that page rested on already.
+**Open, the owner's:** whether the other pages get it; which door comes first (the door titles are in `SIXTEEN-SLIDES.md`); what happens to the parts that don't rest on Veerle's work.
+
 ### 503. Everybody was there twice, and a chapter that says what it is about (2027-01-01)
 The owner: "Going from siteload quickly to the first side chapter leads to ghosting on the minimised story movie box. That's probably because the loading imposter is messing with the resizing."
 

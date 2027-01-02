@@ -68,7 +68,7 @@ export function content({ mail = true } = {}) {
       if (!(part.kind in KINDS)) throw new Error(`content.mjs has no way to write a part of kind "${part.kind}" (${slug}, ${part.name})`);
       if (!KINDS[part.kind]) return void held.push(`${slug}: ${part.name || part.kind}`);
       count = part.kind === 'steps' ? (part.continues ? count : 0) : count;
-      const body = KINDS[part.kind](part, count + 1);
+      const body = `${part.gist ? `<p>${line(part.gist)}</p>` : ''}${KINDS[part.kind](part, count + 1)}`; // (where `says` is true the plain page leaves the body out, and the gist with it: at the next release it needs a place of its own there)
       if (part.kind === 'steps') count += part.steps.length;
       const foot = [part.note ? line(part.note) : '', part.from ? `From: ${froms(part.from)}.` : ''].filter(Boolean).join(' ');
       if (!mail && HELD.test(JSON.stringify(part))) return void held.push(`${slug}: ${part.name || part.kind}`);

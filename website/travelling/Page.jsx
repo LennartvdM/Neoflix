@@ -263,10 +263,11 @@ export function More({ part, id, does, slug, count = 0 }) {
   // A figure of the illustration session's (wider/figures/where.js): before, after or beside the part, or in its place, with the part's own words folded under it.
   const figure = figureAt(slug, part);
   if (figure?.how === 'instead') {
-    const { name, note, from, ...rest } = part;
+    const { name, note, from, gist, ...rest } = part;
     return (
       <section className={side('nfg-part', part)}>
         {name ? <h2 id={id}>{name}</h2> : null}
+        <Gist part={part} does={does} />
         <Figure {...figure} part={part} line={(text) => <Line text={text} does={does} />} />
         {figure.whole ? null : <details className="nfg-words"><summary>{figure.words}</summary><Part part={{ ...rest, label: name, draw: null }} does={does} count={count} /></details>}
         {figure.foot === false ? null : <Foot note={note} from={from} does={does} />}
@@ -282,6 +283,13 @@ function Told({ part, id, does, count }) {
   if (!part.draw || !BESIDE.includes(part.kind)) return <Part part={part} id={id} does={does} count={count} />;
   return <div className={side(`trv-pg__drawn ${part.kind}`, part)}><Part part={{ ...part, draw: null }} id={id} does={does} count={count} /><Drawing draw={part.draw} /></div>;
 }
+/**
+ * What one is about to see and what to take from it, said before the picture or the table does (`gist` in more.js). The owner, 2027-01-02: "a lot of it visualised the papers like
+ * infographics but might miss grounded guidance as to what's going on".
+ */
+function Gist({ part, does }) {
+  return part.gist ? <p className="trv-pg__gist"><Line text={part.gist} does={does} /></p> : null;
+}
 /** Under a part: what to bear in mind, and where it is from. */
 function Foot({ note, from, does }) {
   return note || from ? <p className="trv-pg__small">{note ? <><Line text={note} does={does} />{' '}</> : null}{from ? <span className="trv-pg__from">From: <Froms names={from} does={does} />.</span> : null}</p> : null;
@@ -289,7 +297,7 @@ function Foot({ note, from, does }) {
 function Part({ part, id, does, count }) {
   const asks = useContext(Playing).q != null;
   const { kind, name, note } = part;
-  const head = <>{name ? <h2 id={id}>{name}</h2> : null}{part.draw ? <Drawing draw={part.draw} /> : null}</>;
+  const head = <>{name ? <h2 id={id}>{name}</h2> : null}<Gist part={part} does={does} />{part.draw ? <Drawing draw={part.draw} /> : null}</>;
   const foot = <Foot note={note} from={part.from} does={does} />;
   if (kind === 'table') {
     return (

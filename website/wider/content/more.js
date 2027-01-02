@@ -21,60 +21,8 @@ import { sourceParts } from './sources.js';
 export const MORE = {
   'what-is-recorded': [
     {
-      kind: 'table', name: 'The equipment',
-      heads: ['', 'What you get', 'What’s difficult about it'],
-      rows: [
-        ['A camera on the wall or ceiling', 'The whole team, and the same view every time, so that recordings can be compared.', 'It has to be installed, and it can’t follow when things happen elsewhere in the room.'],
-        ['A phone or tablet', 'Something most wards already have, and that everybody can operate.', 'Handheld it’s shaky, so it needs a stand. Calls and notifications have to be off. It has to belong to the ward and be set up by IT, with nothing going to the cloud: on somebody’s own phone the recording goes home with them.'],
-        ['An action camera, such as a GoPro', 'A wide view from something small that can be fixed almost anywhere.', 'In its waterproof housing the sound is poor, so you’d add a microphone. Melbourne’s sometimes overheats.'],
-        ['Eye-tracking glasses', 'What the person doing the procedure sees, including small work that can’t be filmed from a distance.', 'Switching them on takes several steps, which is awkward in an emergency. The picture moves with the head, and the rest of the team is mostly out of view. They cost 10,000 to 20,000.'],
-        ['The videolaryngoscope', 'The airway itself, during an intubation.', 'It’s a separate recording, to be combined with the others.'],
-        ['The respiratory function monitor', 'Pressures and flows during ventilation, next to what people were doing.', 'The recordings have to be synchronised, and not every unit has one.'],
-      ],
-      note: 'The glasses are the only item the team in Leiden gives a price for, without mentioning the currency.',
-      from: ['Toolbox 6', 'Paper 5', 'Paper 6', 'Melbourne'],
-    },
-    {
-      kind: 'clip', name: 'In use',
-      clips: [
-        { src: '/travelling/clips/gopro.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind them.', what: 'The GoPro is switched on in the resuscitation room.' },
-        { src: '/travelling/clips/glasses-on.mp4', alt: 'Ruben takes the glasses and a small recorder from a trolley, clips the recorder on and puts the glasses on.', what: 'Ruben puts on the eye-tracking glasses. The cable goes to a small recorder.' },
-        { src: '/travelling/clips/through-the-glasses.mp4', alt: 'A room on the unit, first from the height of a table, then moving as the glasses are picked up. Somebody with a phone comes over and shows what was filmed on it.', what: 'What the glasses record themselves: first from the table, then as they’re picked up. At the end a colleague shows, on a phone, how they were put on.' },
-      ],
-      from: ['Toolbox 6'],
-    },
-    {
-      kind: 'list', name: 'Settings',
-      lines: [
-        '1080p if your storage allows it, and at least 720p.',
-        'Thirty frames a second, or sixty if you want to look closely at quick movements.',
-        'Zoom set beforehand and then left alone.',
-        'White balance and exposure set by hand for that room, if the camera can do that.',
-        'The microphone close to whoever speaks most.',
-      ],
-      note: 'General advice on filming, from the team in Leiden. It doesn’t come from a study, so try it out in your own room.',
-      from: ['Toolbox 8.2', 'Toolbox 7.2'],
-    },
-    {
-      kind: 'table', name: 'What the units use',
-      heads: ['', 'Delivery or resuscitation room', 'On the unit', 'Who can be recognised'],
-      rows: [
-        ['Leiden', 'A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Eye-tracking glasses (Tobii Pro)', 'Everybody, except on the recording of the hands, which has no sound'],
-        ['Vienna', 'Fixed cameras, among them a GoPro, and glasses', 'The same, with glasses from Tobii Pro and ViewPoint System', 'The baby and the staff'],
-        ['Philadelphia, University hospital', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'Mobile cameras and eye-tracking glasses (Tobii Pro)', 'The baby and the staff'],
-        ['Philadelphia, Children’s Hospital', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'Not described', 'The staff, on the wide angle'],
-        ['Melbourne', 'One GoPro with an extra wide lens, fixed to the resuscitator with magnets, for the whole room and with the monitor in the picture as well', 'Not described', 'The baby, and the staff by their voices'],
-      ],
-      note: 'As the units describe it themselves. Melbourne says that its lens takes in the whole room, and also that of the staff you see hands and arms. Models will have changed since.',
-      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 6'],
-    },
-    {
-      kind: 'passage',
-      text: 'Although more cameras present to record the procedures would provide a more comprehensive view, it would also take more time to set up. Therefore, we chose one or two camera angles to record the neonatal procedures to minimise the time required to prepare for recording.',
-      who: 'The team in Leiden', from: ['Paper 4'],
-    },
-    {
       kind: 'steps', name: 'On the day',
+      gist: 'This is the whole of it, from putting the camera down to getting the recording off it. A phone on a stand is enough.',
       tells: [
         { at: 'Before the procedure', text: 'If {camera: the camera} is in place beforehand, it only has to be switched on. Check that {front: nobody will be standing in front of it}, and listen to {sound: a few seconds of sound}.' },
         { at: 'Say that it’s on', text: '{says: One sentence} before you begin is enough, as long as {team: everybody in the room} has heard it.' },
@@ -93,7 +41,61 @@ export const MORE = {
       from: ['Paper 4', 'Paper 2', 'Toolbox 8.3', 'Leiden', 'Philadelphia', 'Quick-start'],
     },
     {
+      kind: 'table', name: 'The equipment',
+      gist: 'Take what the ward already has and everybody can operate. What you can see matters more than how sharp it is, so decide first what you’d want to look back at, and then where the camera goes.',
+      heads: ['', 'What you get', 'What’s difficult about it'],
+      rows: [
+        ['A camera on the wall or ceiling', 'The whole team, and the same view every time, so that recordings can be compared.', 'It has to be installed, and it can’t follow when things happen elsewhere in the room.'],
+        ['A phone or tablet', 'Something most wards already have, and that everybody can operate.', 'Handheld it’s shaky, so it needs a stand. Calls and notifications have to be off. It has to belong to the ward and be set up by IT, with nothing going to the cloud: on somebody’s own phone the recording goes home with them.'],
+        ['An action camera, such as a GoPro', 'A wide view from something small that can be fixed almost anywhere.', 'In its waterproof housing the sound is poor, so you’d add a microphone. Melbourne’s sometimes overheats.'],
+        ['Eye-tracking glasses', 'What the person doing the procedure sees, including small work that can’t be filmed from a distance.', 'Switching them on takes several steps, which is awkward in an emergency. The picture moves with the head, and the rest of the team is mostly out of view. They cost 10,000 to 20,000.'],
+        ['The videolaryngoscope', 'The airway itself, during an intubation.', 'It’s a separate recording, to be combined with the others.'],
+        ['The respiratory function monitor', 'Pressures and flows during ventilation, next to what people were doing.', 'The recordings have to be synchronised, and not every unit has one.'],
+      ],
+      note: 'The glasses are the only item the team in Leiden gives a price for, without mentioning the currency.',
+      from: ['Toolbox 6', 'Paper 5', 'Paper 6', 'Melbourne'],
+    },
+    {
+      kind: 'passage',
+      text: 'Although more cameras present to record the procedures would provide a more comprehensive view, it would also take more time to set up. Therefore, we chose one or two camera angles to record the neonatal procedures to minimise the time required to prepare for recording.',
+      who: 'The team in Leiden', from: ['Paper 4'],
+    },
+    {
+      kind: 'clip', name: 'In use',
+      clips: [
+        { src: '/travelling/clips/gopro.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind them.', what: 'The GoPro is switched on in the resuscitation room.' },
+        { src: '/travelling/clips/glasses-on.mp4', alt: 'Ruben takes the glasses and a small recorder from a trolley, clips the recorder on and puts the glasses on.', what: 'Ruben puts on the eye-tracking glasses. The cable goes to a small recorder.' },
+        { src: '/travelling/clips/through-the-glasses.mp4', alt: 'A room on the unit, first from the height of a table, then moving as the glasses are picked up. Somebody with a phone comes over and shows what was filmed on it.', what: 'What the glasses record themselves: first from the table, then as they’re picked up. At the end a colleague shows, on a phone, how they were put on.' },
+      ],
+      from: ['Toolbox 6'],
+    },
+    {
+      kind: 'steps', name: 'The sound in Leiden',
+      gist: 'You’ll want to hear each other, because much of what people discuss afterwards is how something was said. In Leiden it took separate microphones before that worked.',
+      steps: [
+        { title: 'No sound', text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound.' },
+        { title: 'All the sound', text: 'After sound was added, it turned out after a few sessions that there was too much background noise in the delivery room to judge how people communicated.' },
+        { title: 'Their voices', text: 'So wireless microphones (Rode Wireless Go) were added.' },
+      ],
+      note: 'People can be recognised by their voices. So the team in Leiden advises asking staff for explicit consent for the sound, and deleting it afterwards if you don’t need it.',
+      from: ['Paper 4', 'Toolbox 3.3'],
+    },
+    {
+      kind: 'list', name: 'Settings',
+      gist: 'Set it once, before the first recording, and leave it that way.',
+      lines: [
+        '1080p if your storage allows it, and at least 720p.',
+        'Thirty frames a second, or sixty if you want to look closely at quick movements.',
+        'Zoom set beforehand and then left alone.',
+        'White balance and exposure set by hand for that room, if the camera can do that.',
+        'The microphone close to whoever speaks most.',
+      ],
+      note: 'General advice on filming, from the team in Leiden. It doesn’t come from a study, so try it out in your own room.',
+      from: ['Toolbox 8.2', 'Toolbox 7.2'],
+    },
+    {
       kind: 'steps', name: 'What gets missed',
+      gist: 'You won’t have everything on film. People forget, or there’s no time, in Leiden as well. So make switching it on as easy as you can.',
       steps: [
         { title: 'All of it', text: 'In Leiden not every procedure is recorded. Often there was no time, somebody forgot, or people weren’t used to the equipment. During the study it was mentioned regularly at the morning handover, and it helps if the equipment only has to be switched on.' },
         { title: 'The beginning', text: 'At the University hospital in Philadelphia this is the biggest problem. When a resuscitation is unexpected, nobody may have pressed the button in time.' },
@@ -104,20 +106,24 @@ export const MORE = {
       from: ['Paper 2', 'Paper 4', 'Philadelphia'],
     },
     {
-      kind: 'steps', name: 'The sound in Leiden',
-      steps: [
-        { title: 'No sound', text: 'Before Neoflix, the recordings had shown only the baby and the hands, without sound.' },
-        { title: 'All the sound', text: 'After sound was added, it turned out after a few sessions that there was too much background noise in the delivery room to judge how people communicated.' },
-        { title: 'Their voices', text: 'So wireless microphones (Rode Wireless Go) were added.' },
-      ],
-      note: 'People can be recognised by their voices. So the team in Leiden advises asking staff for explicit consent for the sound, and deleting it afterwards if you don’t need it.',
-      from: ['Paper 4', 'Toolbox 3.3'],
-    },
-    {
       kind: 'text', name: 'What you can’t tell from the picture',
       text: 'How a patient is doing is hard to see on a recording alone. In a study of trauma in children it was difficult to judge that without the vital signs beside it. With newborns it’s the colour, the Apgar score and how much a baby was stimulated that people see differently.\n\nSo it helps to have the monitor in the picture or next to it, as in Leiden, Philadelphia and Melbourne. And [ask the people who were there](/questions/the-first-look#From the recording to the session), because something can be obvious to them that nobody else can see.',
       note: 'Both studies are described in the literature review from Leiden. We haven’t read them ourselves.',
       from: ['Paper 1', 'Leiden', 'Philadelphia', 'Melbourne'],
+    },
+    {
+      kind: 'table', name: 'What the units use',
+      gist: 'This is what the four use by now, and not what you need to begin. Look here if you’d like to know what a set-up like theirs shows, and who can be recognised on it.',
+      heads: ['', 'Delivery or resuscitation room', 'On the unit', 'Who can be recognised'],
+      rows: [
+        ['Leiden', 'A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Eye-tracking glasses (Tobii Pro)', 'Everybody, except on the recording of the hands, which has no sound'],
+        ['Vienna', 'Fixed cameras, among them a GoPro, and glasses', 'The same, with glasses from Tobii Pro and ViewPoint System', 'The baby and the staff'],
+        ['Philadelphia, University hospital', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'Mobile cameras and eye-tracking glasses (Tobii Pro)', 'The baby and the staff'],
+        ['Philadelphia, Children’s Hospital', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'Not described', 'The staff, on the wide angle'],
+        ['Melbourne', 'One GoPro with an extra wide lens, fixed to the resuscitator with magnets, for the whole room and with the monitor in the picture as well', 'Not described', 'The baby, and the staff by their voices'],
+      ],
+      note: 'As the units describe it themselves. Melbourne says that its lens takes in the whole room, and also that of the staff you see hands and arms. Models will have changed since.',
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 6'],
     },
   ],
   'the-room': [
