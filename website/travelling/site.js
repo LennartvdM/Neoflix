@@ -109,7 +109,22 @@ export const BOARD = '/travelling/?look'; // (the pattern sheet, Board.jsx)
  */
 const plain = (name) => name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 export const partAddress = (slug, part) => `${linkTo(slug)}${part ? `#${plain(part)}` : ''}`;
-export const sameAddress = (a, b) => plain(a) === plain(b);
+/** What a part was called before 2027-01-02 (EXPLORATION.md, 515): an address somebody kept still arrives. */
+const ONCE = new Map([
+  ['Who comes, and how often', 'Who comes and how often'],
+  ['Asking three times, as in Leiden', 'Asking three times'],
+  ['How long, where, and for whom', 'Where it’s kept and for how long'],
+  ['One command, two meanings', 'When one command had two meanings'],
+  ['Half an hour, from beginning to end', 'How the half hour goes'],
+  ['What helps, according to Leiden', 'What Leiden says helps'],
+  ['Once in a while, together', 'Looking back together now and then'],
+  ['One slide, made three times', 'The same slide made three times'],
+  ['What they advise, and what worked for them', 'Their advice and what worked for them'],
+  ['Starting, in short', 'How to start'],
+  ['The third way: from parts', 'Built from parts'],
+  ['The four units, in short', 'How the four units do it'],
+].map(([was, is]) => [plain(was), plain(is)]));
+export const sameAddress = (a, b) => (ONCE.get(plain(a)) ?? plain(a)) === (ONCE.get(plain(b)) ?? plain(b));
 /** The part an address is of, as a page is opened at one (Page.jsx, `anchor`); null: its top. */
 export function partAt({ hash = '' } = {}) {
   if (hash.length < 2) return null;

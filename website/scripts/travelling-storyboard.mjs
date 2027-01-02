@@ -176,7 +176,7 @@ button{font:600 16px/1 Inter,sans-serif;color:#fff;background:var(--ink);border:
 textarea{display:block;width:100%;margin-top:16px;padding:16px;font:16px/1.5 Inter,sans-serif;color:var(--soft);background:#fff;border:1px solid #c9d2ec;border-radius:12px;resize:vertical}
 @media(max-width:620px){.place{grid-template-columns:minmax(0,1fr);gap:16px}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}figcaption{font-size:14px}}
 </style></head><body>
-<header><h1>The story, beat by beat</h1><p>Sixteen places and ${count} beats, in the order in which you see them. The large picture is where the words stand. The dark voice has done it before; the <b>blue one</b> thinks along, and the next place goes into what it said.</p><p><a href="#in-words">All of it in words, to copy</a></p></header>
+<header><h1>The whole story</h1><p>Sixteen places and ${count} beats, in the order in which you see them. The large picture is where the words stand. The dark voice has done it before; the <b>blue one</b> thinks along, and the next place goes into what it said.</p><p><a href="#in-words">All of it in words, to copy</a></p></header>
 ${places.map(row).join('\n')}
 <section id="questions"><h2>And behind the fork: eight questions</h2><p class="stay">Each has four answers, one per unit. After the last one the story goes on to its closing place, “${safe(STORY.at(-1).tag)}”.</p><div class="row" style="margin-top:24px">${asked.join('')}</div></section>
 <section id="in-words"><h2>All of it in words</h2><p class="stay">For whoever judges the story without having seen it: what it is, who is in it, both voices, every beat, the phone’s own words, and the eight questions with their answers.</p><p><button id="copy" type="button">Copy the text</button></p><textarea id="text" readonly rows="16" aria-label="The story in words">${safe(inWords)}</textarea></section>
@@ -196,7 +196,7 @@ h2,.turn{font:500 27px/1.14 "Space Grotesk",Inter,"Liberation Sans",sans-serif;l
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 14px;align-content:start}
 figure{position:relative}img{display:block;width:100%;border-radius:9px}.at img{outline:4px solid #3b5bdb;outline-offset:-1px}
 figcaption{margin-top:7px}figcaption b{color:#3b5bdb}i{font-style:normal;color:#0f766e;font-weight:600}
-</style><header><span><b>Neoflix: the story, beat by beat</b> · dark claims, blue thinks along · blue frame: where the words appear</span><span>Sheet ${n + 1} of ${SHEETS.length}</span></header>${ids.map((id) => {
+</style><header><span><b>Neoflix: the whole story</b> · dark claims, blue thinks along · blue frame: where the words appear</span><span>Sheet ${n + 1} of ${SHEETS.length}</span></header>${ids.map((id) => {
   const p = places.find((x) => x.id === id);
   return `<section><div><p class="no">${places.indexOf(p) + 1}. ${safe(p.tag)}</p><h2>${safe(p.h)}</h2>${p.parts ? `<ul>${p.parts.map((x) => `<li>${safe(x.h ?? x)}</li>`).join('')}</ul>` : ''}<p class="turn">${safe(p.turn)}</p>${p.board.stay ? `<p class="stay"><b>If you stay:</b> ${safe(p.board.stay)}</p>` : ''}</div><div class="row">${p.beats.map((b, k) => `<figure class="${b.when}"><img src="file://${dir}/frames/${p.scene}-${k}.webp"><figcaption><b>${b.no}</b> ${b.when === 'way' ? '<i>on the way</i> ' : ''}${safe(b.says)}</figcaption></figure>`).join('')}</div></section>`;
 }).join('')}`;

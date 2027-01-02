@@ -71,7 +71,7 @@
 .trv-pg.beside .trv-pg__marks button { width: 10.5px; }
 .trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; clip-path: inset(-100vh 0 0 0); border-radius: calc(20px * var(--corners)) calc(20px * var(--corners)) 0 0; }
 /* The paper itself, under all that is on it: it is laid by itself (into.js). (A little longer than it has to be: it goes a hair past its place.) */
-.trv-pg__ground { position: absolute; inset: 0 0 -12px; border-radius: inherit; background: linear-gradient(var(--c-colleague-skin) 56px, var(--c-wash-light)); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); pointer-events: none; }
+.trv-pg__ground { position: absolute; inset: 0 0 -12px; border-radius: inherit; background: linear-gradient(var(--c-colleague-skin) 62px, var(--c-wash-light)); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); pointer-events: none; }
 
 .trv-pg.beside .trv-pg__sheet-of-paper { border-radius: 0 calc(20px * var(--corners)) calc(20px * var(--corners)) 0; }
 
@@ -111,10 +111,10 @@
 @keyframes trv-pg-comes { from { transform: translateX(calc(var(--way) * (100% + var(--gap)) + var(--from, 0px))); } }
 @keyframes trv-pg-goes { from { transform: translateX(var(--from, 0px)); } to { transform: translateX(calc(var(--way) * (-100% - var(--gap)))); } }
 
-.trv-pg__crumb { flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px max(var(--edge), calc(50% - 560px)); font-size: calc(15px * var(--letters)); }
+.trv-pg__crumb { flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 16px max(var(--edge), calc(50% - 560px)) 4px; font-size: calc(15px * var(--letters)); }
 .trv-pg__crumb > a, .trv-pg__crumb > button { border: 0; background: none; padding: 10px 0; color: var(--soft); text-decoration: none; white-space: nowrap; }
 .trv-pg__crumb > a:hover, .trv-pg__crumb > button:hover { color: var(--accent); text-decoration: underline; }
-.trv-pg__crumb > .trv-pg__home { flex: none; margin: 0 4px 0 0; padding: 4px 0; font-size: 24px; line-height: 1; translate: 0 -3px; } /* (its name stands at its foot: on the line of the words beside it) */
+.trv-pg__crumb > .trv-pg__home { flex: none; margin: 0 4px 0 0; padding: 4px 0; font-size: 24px; line-height: 1; } /* (its dot is on the line of the words beside it, and it has as much air over it as what is at the other end of the bar; the owner, 2027-01-02: "a bit more head space") */
 .trv-pg__home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 .trv-pg__crumb > span { color: var(--ink-mute); }
 .trv-pg__crumb > b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -521,8 +521,8 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg.phone .trv-pg__band > :is(.trv-pg__said, em, .trv-pg__marks), .trv-pg.phone .trv-pg__band::before { display: none; }
 .trv-pg.phone .trv-pg__sheet-of-paper { transition: top 0.7s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.7s; }
 .trv-pg.phone.tucks .trv-pg__sheet-of-paper { top: 0; border-radius: 0; }
-.trv-pg.phone .trv-pg__crumb { min-height: 60px; font-size: calc(15px * var(--letters)); gap: 22px; }
-.trv-pg.phone .trv-pg__crumb > .trv-pg__home { font-size: 21px; }
+.trv-pg.phone .trv-pg__crumb { min-height: 60px; padding-block: 6px; font-size: calc(15px * var(--letters)); gap: 22px; }
+.trv-pg.phone .trv-pg__crumb > .trv-pg__home { font-size: 21px; translate: 0 -3px; }
 .trv-pg.phone .trv-pg__crumb > .trv-pg__film { order: -1; margin: 0; padding: 12px 0; background: none; color: var(--accent); font: 500 calc(15px * var(--letters))/1.3 var(--text); animation: none; }
 .trv-pg.phone .trv-pg__crumb > .trv-pg__film::before { content: '← '; }
 .trv-pg.phone .trv-pg__drops { flex: 0 1 auto; min-width: 0; }

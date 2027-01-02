@@ -28,7 +28,7 @@ export function Crosses({ slug, part, but, onGo }) {
   const at = (thread) => thread.stops.findIndex((stop) => stop.page === slug && stop.part === part);
   if (!some.length && !names.length) return null;
   return (
-    <nav className="trv-pg__crosses" aria-label="More about this, on other pages">
+    <nav className="trv-pg__crosses" aria-label="More about this on other pages">
       {some.map(({ thread, stops }) => (
         <section key={thread.id}>
           <button type="button" onClick={() => onGo(thread, at(thread), 0)} title="Everything about this">{thread.name}</button>
@@ -43,7 +43,7 @@ export function Crosses({ slug, part, but, onGo }) {
 /** In the contents: all of them, to choose one, that then lies under it (`Strand`). `onFollow(thread or null)`. */
 export function Threads({ along, pictureOf, onFollow, onGo }) {
   return (
-    <section className="trv-pg__threads" aria-label="By hospital, or by subject">
+    <section className="trv-pg__threads" aria-label="By hospital or by subject">
       {[['By hospital', true], ['By subject', false]].map(([name, units]) => (
         <React.Fragment key={name}>
           <h2>{name}</h2>

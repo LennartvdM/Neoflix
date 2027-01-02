@@ -5732,3 +5732,13 @@ Also: the giant words stood on the floor, whose far end cut off the foot of the 
 ### 513. Live, and every link tried (2027-01-02)
 
 Released to neoflix.care, all but the chapter about a mistake (`framer/LOG.md`, 21). Then every link on it was tried. None leads to the old site, GitBook or Vimeo. The links to parts and sheets on the full pages only worked with a click, and not in a new tab; now they do. A link to the film opens our own player at that second, with an address of its own (`filmAt`).
+
+### 514. The dot is the middle of the corner (2027-01-02)
+
+"make the dot of the logo the centroid of the rounded corner". The stage's corner has its middle on the dot now (`--corner`, 44px, in `travelling.css`), so the rings run parallel to it, and the panel at the questions has the same middle (14 in, 30 round: it ends in a half circle). The round button opposite stands in the middle of its own corner. Another size of corner takes both along. A phone has no corner there, and keeps its place.
+
+"Give the logo a bit more head space": on a page the logo and "On this page" both have 16px over them (it was 4 and 8), and stand on one line.
+
+### 515. No clipped tails (2027-01-02)
+
+The owner on a heading such as "The story, beat by beat": people have become allergic to it, it says AI marketing. It was all over the site: a thing, a comma, and a tail without a verb ("Recording, step by step", "The cameras, compared", "One command, two meanings"). Sixteen headings and some seventy links and labels now say it in one go ("What to do when you record", "How the cameras compare", "When one command had two meanings"). A heading that is new says it that way too: `scripts/travelling-check.mjs` stops the build at one with a comma or a colon in it. "Three more questions, and why" is the owner's own and stays; so do real lists, and a comma between two facts in a table. An address with an old name in it still arrives (`ONCE`, `travelling/site.js`).

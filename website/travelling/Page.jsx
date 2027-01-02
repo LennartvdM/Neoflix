@@ -121,8 +121,8 @@ const unitOf = (cell) => UNITS.findIndex(({ name }) => cell === name || cell ===
 /** The four units' short answers to one of the eight: what the story says in their rooms, side by side. */
 function Units({ q, does }) {
   return (
-    <section className="trv-pg__units" aria-label="The four units, in short">
-      <h2 id="the-four-units">The four units, in short</h2>
+    <section className="trv-pg__units" aria-label="How the four units do it">
+      <h2 id="the-four-units">How the four units do it</h2>
       <div>
         {UNITS.map((unit, u) => {
           const { h, b, open } = answerOf(q, u);
@@ -222,7 +222,7 @@ function Clip({ clip, does }) {
           <>
             <video ref={ref} src={src} poster={poster} muted playsInline preload="none" aria-label={clip.alt} onPlay={() => setIs('plays')} onPause={(event) => !event.currentTarget.ended && setIs('held')} onTimeUpdate={passes} onEnded={ends} />
             <button type="button" onClick={plays} aria-label={`${is === 'plays' ? 'Hold' : 'Play'}: ${clip.what}`}><i /></button>
-            {is !== 'still' && document.fullscreenEnabled ? <button type="button" className="large" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : ref.current.parentNode.requestFullscreen())} aria-label="On the whole screen, or back" /> : null}
+            {is !== 'still' && document.fullscreenEnabled ? <button type="button" className="large" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : ref.current.parentNode.requestFullscreen())} aria-label="On the whole screen or back" /> : null}
           </>
         ) : <img src={poster} alt={clip.alt} loading="lazy" />}
       </div>
@@ -424,7 +424,7 @@ export function Sheet({ id, does }) {
 const partId = (n) => `part-${n}`;
 function outlineOf({ home, more, sheets }, least = 4) {
   const all = [
-    ...(home.q != null ? [{ id: 'the-four-units', name: 'The four units, in short' }] : []),
+    ...(home.q != null ? [{ id: 'the-four-units', name: 'How the four units do it' }] : []),
     ...(more || []).map((part, n) => (part.name ? { id: partId(n), name: part.name } : null)).filter(Boolean),
     ...(sheets || []).map((id) => ({ id: `sheet-${id}`, name: SHEETS[id].title, sheet: true })),
   ];
@@ -605,7 +605,7 @@ function Lookup({ does }) {
   return (
     <section className="trv-pg__lookup" role="search" id="look-up">
       <label htmlFor="trv-lookup">Look something up</label>
-      <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="A word, or a whole question" autoComplete="off" spellCheck="false" enterKeyHint="search" />
+      <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="A word or a whole question" autoComplete="off" spellCheck="false" enterKeyHint="search" />
       {words ? null : (
         <p className="trv-pg__ask">
           For instance
@@ -665,7 +665,7 @@ function Tools({ does }) {
             <ul>
               {group.of.map((tool) => (
                 <li key={tool.sheet || `${tool.page}:${tool.part}`}>
-                  <To {...tool} does={does} className={tool.sheet ? 'sheet' : undefined}>{tool.sheet ? SHEETS[tool.sheet].title : tool.as || tool.part}{tool.sheet ? <i>one page, to print</i> : null}</To>
+                  <To {...tool} does={does} className={tool.sheet ? 'sheet' : undefined}>{tool.sheet ? SHEETS[tool.sheet].title : tool.as || tool.part}{tool.sheet ? <i>one page to print</i> : null}</To>
                 </li>
               ))}
             </ul>
@@ -695,7 +695,7 @@ function RestsOn({ does }) {
 
 /** All of it: a field to look something up, the story in pictures with the pages under each place, and what there is to use by the moment. */
 const LOOKS_UP = { id: 'look-up', name: 'Look something up' };
-const IN_CONTENTS = [{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }, { id: 'rests-on', name: 'Where it comes from' }];
+const IN_CONTENTS = [{ id: 'the-story', name: 'The story in pictures' }, { id: 'to-use', name: 'What there is to use' }, { id: 'rests-on', name: 'Where it comes from' }];
 function Contents({ does, side, thread }) {
   // With a hospital or a subject chosen: what is said about it on each page, in place of what the page is about; the rest steps back.
   const said = (slug) => (thread ? thread.stops.map((stop, n) => ({ ...stop, n })).filter((stop) => stop.page === slug) : []);
@@ -716,12 +716,12 @@ function Contents({ does, side, thread }) {
       </ol>
       <Section kind="lookup"><Lookup does={does} /></Section>
       {side ? null : (
-        <Folds className="trv-pg__follows" open={Boolean(thread)} name="By hospital, or by subject" says="Follow one through all the pages">
+        <Folds className="trv-pg__follows" open={Boolean(thread)} name="By hospital or by subject" says="Follow one through all the pages">
           <Threads along={thread} pictureOf={pictureOf} onFollow={does.onFollow} onGo={does.onAlong} />
         </Folds>
       )}
       <Outline outline={IN_CONTENTS} />
-      <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures{thread ? <button type="button" onClick={() => does.onFollow(null)} title="All pages again">{thread.name}</button> : null}</h2>
+      <h2 id="the-story" className="trv-pg__storyhead">The story in pictures{thread ? <button type="button" onClick={() => does.onFollow(null)} title="All pages again">{thread.name}</button> : null}</h2>
       <ol className={`trv-pg__story${thread ? ' along' : ''}`}>
         {CONTENTS.map(({ s, pages }) => (
           <li key={s} id={`place-${STORY[s].id}`} className={[pages.length > 4 && 'many', quiet(...pages) && 'quiet'].filter(Boolean).join(' ') || undefined}>

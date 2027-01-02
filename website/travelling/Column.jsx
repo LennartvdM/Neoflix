@@ -78,7 +78,7 @@ export default function Column({ slug, part, film = -1, along, n, room, contents
   if (along) return <Whole key={along.id} thread={along} n={n} onGo={onGo} onLeave={onLeave} pictureOf={pictureOf} />;
   if (contents) {
     return (
-      <nav className="trv-col__all" aria-label="By hospital, or by subject">
+      <nav className="trv-col__all" aria-label="By hospital or by subject">
         {[['By hospital', true], ['By subject', false]].map(([name, units]) => (
           <section key={name}>
             <h2>{name}</h2>
@@ -89,7 +89,7 @@ export default function Column({ slug, part, film = -1, along, n, room, contents
     );
   }
   return (
-    <nav className="trv-col__near" ref={near} aria-label="More about this, on other pages">
+    <nav className="trv-col__near" ref={near} aria-label="More about this on other pages">
       <h2 role="presentation">More about this</h2>{/* (the column comes before the text: a heading here would stand above the page's own title) */}
       {seen ? <section key="film"><FilmAt at={seen.at} to={seen.to} className="trv-col__film"><b>{seen.says}</b><span>In the film of a session, {clock(seen.at)}</span></FilmAt></section> : null}
       {/* (The same way on stays where it is when the section changes; what is new comes in.) */}

@@ -74,7 +74,7 @@ export function looksLike(page, part) {
 const nameOf = (part) => part.name || part.label || null;
 /** What is on a page: all of its sections that have a name, and its sheets, as targets with that name. */
 export const onPage = (page) => [
-  ...(homeOf(page).q != null ? [{ is: 'units', page, q: homeOf(page).q, name: 'The four units, in short' }] : []),
+  ...(homeOf(page).q != null ? [{ is: 'units', page, q: homeOf(page).q, name: 'How the four units do it' }] : []),
   ...(MORE[page] || []).filter(nameOf).map((part) => ({ is: 'section', page, part, name: nameOf(part) })),
   ...(PLACES[page].sheets || []).map((id) => ({ is: 'sheet', id, name: SHEETS[id].title })),
 ];

@@ -83,7 +83,7 @@ function Holds({ frame, closes }) {
       <button type="button" className={plays ? 'hold' : 'play'} onClick={holds} aria-label={plays ? 'Hold the film' : 'Play the film'} title={plays ? 'Hold' : rests ? 'Hear more' : 'Play'} />
       <Line t={t} all={all} />
       <button type="button" className="subs" onClick={subtitles} aria-pressed={reads} aria-label="Subtitles in English" title={reads ? 'Without subtitles' : 'With subtitles'} />
-      <button type="button" className="large" onClick={large} aria-label="On the whole screen, or back" title="On the whole screen" />
+      <button type="button" className="large" onClick={large} aria-label="On the whole screen or back" title="On the whole screen" />
       {closes ? <button type="button" className="away" onClick={close} aria-label="Close the film" title="Close" /> : null}
       <p>{fails ? <>It doesn’t play here. <a href={`${FILE}#t=${Math.floor(t)}`} target="_blank" rel="noopener">Open the film by itself</a></> : <><b>{clock(t)}</b> {STRETCHES[n].says}</>}</p>
       {next && !fails ? <button type="button" className="next" onClick={() => press(next.at)} title={`On to: ${next.says}`} aria-label={`On to the next part: ${next.says}`}>Next part</button> : null}

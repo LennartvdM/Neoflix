@@ -1017,7 +1017,7 @@ function Provenance({ q, u, tab, onLeave, onSheet }) {
   const cell = cellOf(q, u);
   const unit = UNITS[u];
   const from = (cell?.from || ['own']).map((name) =>
-    name === 'own' ? { to: unit.page, says: `${unit.name}’s own page` } : { to: SOURCES[name].to, says: calledOf(name), title: SOURCES[name].title }
+    name === 'own' ? { to: unit.page, says: `${unit.name}’s own page` } : { to: SOURCES[name].to, says: name.startsWith('Toolbox') && unit.slug === 'leiden' && cell.from.includes('own') ? 'its advice' : calledOf(name), title: SOURCES[name].title }
   );
   return (
     <p className="trv-console__note">

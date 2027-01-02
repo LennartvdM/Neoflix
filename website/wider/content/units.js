@@ -37,7 +37,7 @@ export const UNIT_SHEETS = {
         'Doctors and nurses together, about seventeen people, for half an hour every other week.',
         'The emphasis is on a safe setting to learn in, and what comes up is turned into something that can be done.',
       ] },
-      { name: 'Where they’re kept, and how long', lines: [
+      { name: 'Where they’re kept and for how long', lines: [
         'On a protected server of the hospital, which only designated members of the team can open.',
         'If people can be recognised, a recording is removed after use. The recordings of hands stay in the medical record, and can be used for research.',
       ] },
@@ -70,7 +70,7 @@ export const UNIT_SHEETS = {
         'Yes, recordings are also watched with parents.',
       ] },
       { name: 'Who looks at them', lines: ['Staff from more than one discipline, to improve care. It’s part of the weekly routine, according to the paper with Leiden. How a session goes isn’t described.'] },
-      { name: 'Where they’re kept, and how long', lines: [
+      { name: 'Where they’re kept and for how long', lines: [
         'Without names, on a computer of the study team with a password, which only they can open.',
         'They aren’t part of the medical record. How long they’re kept isn’t described.',
       ] },
@@ -110,7 +110,7 @@ export const UNIT_SHEETS = {
         'University hospital: the fellows lead a session for the whole unit six times a year, and staff can watch recordings by themselves.',
         'It uses them for quality improvement, education and research.',
       ] },
-      { name: 'Where they’re kept, and how long', lines: [
+      { name: 'Where they’re kept and for how long', lines: [
         'University hospital: 28 days, on a secure server that everybody who works on the unit can open, also from outside the hospital.',
         'Children’s Hospital: 45 days, on a secure server with a login, for those with permission from the audiovisual committee.',
         'At neither are they part of the medical record.',
@@ -154,7 +154,7 @@ export const UNIT_SHEETS = {
         'Highlights became a film of 45 minutes, since August 2020 part of the hospital’s advanced resuscitation training. It has been shown on sixteen training days, to an estimated 380 people.',
         'Now and then a working group looks at a recording. In 2024 they were also studying what one-to-one coaching brings junior doctors and nurses.',
       ] },
-      { name: 'Where they’re kept, and how long', lines: [
+      { name: 'Where they’re kept and for how long', lines: [
         'Seven years, as the state of Victoria requires, in a secure place with a password. They try to leave names out, and use a project number instead.',
         'They aren’t part of the medical record.',
       ] },

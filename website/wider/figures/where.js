@@ -16,7 +16,7 @@ const talk = (high) => ({ figure: 'talk', how: 'instead', whole: true, foot: fal
 const beside = (figure) => ({ figure, how: 'beside', high: 200 });
 
 export const WHERE = {
-  'how-this-is-made': { 'One slide, made three times': { figure: 'made-thrice', how: 'after', high: 380 } },
+  'how-this-is-made': { 'The same slide made three times': { figure: 'made-thrice', how: 'after', high: 380 } },
   'about-neoflix': {
     'Is there a fee?': { ...beside('free'), holds: ['No, absolutely none.'] },
     'Who pays for it?': { ...beside('pays'), holds: ['supported the making of this website', 'Five of the six papers mention a grant', 'had no specific grant'] },
@@ -37,7 +37,7 @@ export const WHERE = {
   },
   'the-room': {
     'When somebody is worried': talk(560),
-    'Who comes, and how often': {
+    'Who comes and how often': {
       shows: 1, figure: 'comes', how: 'instead', words: 'All of it in a table', high: 3600,
       holds: ['Fourteen medical staff and one nurse, on average', 'Three times a month', 'Seven medical staff, eight nurses, and a student or researcher, on average. The people in the recording are invited as well.', 'Every other week, for half an hour', 'Staff from more than one discipline', 'Part of the weekly routine', 'The whole unit, led by the fellows. Staff can also watch recordings on their own.', 'Six times a year', 'Mostly junior doctors (37 sessions), nurses separately (9), mixed groups (8), and one-to-one coaching (10)', '64 sessions in about four and a half years, up to January 2024', 'Eleven people from Leiden and five from Vienna on average, online', 'Five sessions in fifteen months, each 30 to 60 minutes'],
     },
@@ -67,7 +67,7 @@ export const WHERE = {
     'The team in Leiden, on what deleting costs (VR is video review)': beside('deleted'),
     'Who does it belong to?': { ...beside('whose'), holds: ['found eleven publications about it, and they don’t agree. Two say that the recording belongs to the patient. Four would put it in the medical record, which may make it the hospital’s, although one of them adds', 'One of those three thinks that the surgeon may have a claim to it. The last two don’t see a clear owner.'] },
     'To arrange with IT': { figure: 'road', how: 'instead', whole: true, high: 280, holds: ['encrypted and over the hospital’s network, so not on a USB stick', 'whether you can see afterwards who did', 'A backup, and what happens to that when the recording is deleted.', 'Fixed names for the files', 'Who deletes, and when.'] },
-    'How long, where, and for whom': { figure: 'how-long', how: 'instead', words: 'All of it in a table, with where it’s kept and who can open it', high: 2800, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years, because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
+    'Where it’s kept and for how long': { figure: 'how-long', how: 'instead', words: 'All of it in a table, with where it’s kept and who can open it', high: 2800, holds: ['28 days, longer with consent', '45 days, longer with consent', 'Seven years because of the rules in Victoria', 'Until it has been used. During the study that meant until the end of the project.'] },
   },
   'the-first-look': {
     'Which recording to show': beside('which'),
@@ -76,7 +76,7 @@ export const WHERE = {
     'Ruben looks back': talk(520),
     'Three more questions, and why': { figure: 'asks', how: 'instead', whole: true, high: 260 },
     'The team in Leiden': beside('beforehand'),
-    'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 860, holds: ['The people in it, with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
+    'How the units arrange it': { figure: 'who-sees', how: 'instead', whole: true, high: 860, holds: ['The people in it with the chair, and after that the session', 'The study team, on a computer with a password, and staff during a review', 'Everybody who works on the unit, also on their own', 'Those who have permission from the audiovisual committee', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group'] },
   },
   'the-family-sees-it': {
     'To agree on before you offer it': { ...beside('known'), holds: ['That anonymising isn’t watertight: somebody may still be recognised.'] },
@@ -92,8 +92,8 @@ export const WHERE = {
     '58 sessions': { figure: 'sessions-of', how: 'instead', whole: true, high: 260, holds: ['with 113 recordings of nine different procedures'] },
     'What you could keep count of': beside('tally'),
     'When there’s less room for it': { figure: 'less-room', how: 'instead', whole: true, high: 330, holds: ['Skip a session, rather than the first look', 'Show five minutes of one recording in a meeting you already have.', 'Six sessions a year is also a rhythm.', 'Stop collecting new ones for a while, and finish two.'] },
-    'What helps, according to Leiden': { figure: 'helps', how: 'instead', whole: true, high: 420, holds: ['More than one person who leads it', 'a camera that only has to be switched on', 'Telling everybody what came out of it', 'Recording the same procedure again after a few months'] },
-    'Once in a while, together': beside('few'),
+    'What Leiden says helps': { figure: 'helps', how: 'instead', whole: true, high: 420, holds: ['More than one person who leads it', 'a camera that only has to be switched on', 'Telling everybody what came out of it', 'Recording the same procedure again after a few months'] },
+    'Looking back together now and then': beside('few'),
     'Where it stopped': { ...beside('stopped'), high: 430, holds: ['one in ten had recorded resuscitations and given it up', 'such as a lack of support from the staff (33 percent) and of people to help run it (24 percent)', 'a lack of people came up at the centres that still did it as well (40 percent)', 'expected problems too, legal ones among them (34 percent)'] },
   },
   'other-uses': {
@@ -123,7 +123,7 @@ export const WHERE = {
     'Doing both': { figure: 'doing-both', how: 'instead', whole: true, high: 760, holds: ['Debrief as you always do', 'Ask whether the recording can be used', 'Look at it together', 'Bring it to a session'] },
     'On your own ward': { figure: 'guess', how: 'before', foot: false, high: 230 },
   },
-  'being-recorded': { 'Does it get in the way?': { ...beside('forgotten'), holds: ['I usually forget there is a camera present and work as I normally would.', 'felt self-conscious and hesitant'] }, 'What you could ask first': beside('ask-first'), 'What happens, in Leiden': { shows: 1, figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
+  'being-recorded': { 'Does it get in the way?': { ...beside('forgotten'), holds: ['I usually forget there is a camera present and work as I normally would.', 'felt self-conscious and hesitant'] }, 'What you could ask first': beside('ask-first'), 'What happens in Leiden': { shows: 1, figure: 'recorded', how: 'instead', words: 'All of it in a list', high: 3300 },
     'What Leiden got out of it': { figure: 'got', how: 'instead', whole: true, high: 480, holds: ['They saw things they did without realising.', 'They noticed how they acted towards each other.', 'They found out how long something had really taken.', 'They heard why a nurse, or a doctor, does it the way they do.'] } },
   'what-changed': { 'When once wasn’t enough': { figure: 'twice', how: 'instead', whole: true, high: 860, holds: ['Of the 120 points 25 came back after something had been done about them, and these four are the ones the paper describes.', 'Told them again, in the newsletter', 'Ordered larger bags, and made a short film with one', 'Gave it more attention in the training', 'Made a time-out, with a checklist'] },
     'On your own ward': { ...beside('three'), holds: ['write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again'] },
@@ -140,20 +140,20 @@ export const WHERE = {
     'And some that stayed': { figure: 'stayed', how: 'instead', whole: true, high: 900, holds: ['Sutured', 'Adhesive strips', 'Fentanyl and vecuronium', 'Muscle tone and the reflex of the toes', 'If the baby is more than a day old', 'In a sterile bag', 'After three minutes at the earliest', 'After two minutes at the earliest'] },
   },
   'a-session': {
-    'Half an hour, from beginning to end': { figure: 'along', how: 'instead', words: 'The five moments in short', high: 5200 },
+    'How the half hour goes': { figure: 'along', how: 'instead', words: 'The five moments in short', high: 5200 },
     'If your first one is this week': { figure: 'this-week', how: 'instead', whole: true, high: 860, holds: ['A second camera, editing, better sound', 'Joining online', 'A complete guideline', 'Somebody who writes down what came out'] },
     'How it goes in Melbourne': { figure: 'melbourne', how: 'instead', whole: true, high: 980 },
   },
   'the-staffs-say': {
     '80 of 125': { figure: 'of-them', how: 'instead', whole: true, high: 150 },
     'What people were hesitant about': { figure: 'worries', how: 'instead', whole: true, high: 1400, holds: ['They forgot about it once they were working.', 'Trust grew once they had sat in on a few, among nurses in particular.', 'The trainees saw it as one more chance to learn.'] },
-    'Asking three times, as in Leiden': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be shown', 'Somebody who agreed earlier can still say no.'] },
+    'Asking three times': { figure: 'asked-thrice', how: 'instead', words: 'The three moments in short', high: 2800, holds: ['If somebody in the team would rather not, you don’t record.', 'say whether it can be shown', 'Somebody who agreed earlier can still say no.'] },
     'In a team that was new to it': { ...beside('discomfort'), holds: ['On a scale from 1 to 5, their discomfort went from 3 to 2'] },
     'If somebody says no': beside('cover'),
     'What people asked in Toronto': { ...beside('presented'), holds: ['Hardly anybody knew, although there had been several presentations.'] },
   },
   'the-familys-say': {
-    'What the units ask': { figure: 'family-asked', how: 'instead', right: true, words: 'What is asked, in a table', high: 2300 },
+    'What the units ask': { figure: 'family-asked', how: 'instead', right: true, words: 'A table of what is asked', high: 2300 },
     'In the United States': { figure: 'nine', how: 'instead', whole: true, high: 130, holds: ['Nine hospitals there that use video review in neonatal care were asked how they arrange it. Four require consent. Five don’t, and in two of those five families can opt out.'] },
     'What a family will want to know': { figure: 'to-know', how: 'instead', whole: true, high: 620 },
   },
@@ -167,7 +167,7 @@ export const WHERE = {
   'what-is-recorded': {
     'What you can’t tell from the picture': beside('unseen'),
     'What the units use': {
-      figure: 'uses', how: 'instead', words: 'With what exactly, unit by unit', high: 430,
+      figure: 'uses', how: 'instead', words: 'What each unit uses exactly', high: 430,
       holds: ['A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Fixed cameras, among them a GoPro, and glasses', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'for the whole room and with the monitor in the picture as well', 'the staff by their voices'],
     },
     'On the day': { shows: 2, figure: 'on-the-day', how: 'instead', words: 'The five steps in short', high: 2800 },

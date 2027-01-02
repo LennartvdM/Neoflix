@@ -88,7 +88,7 @@ function Room({ at, lit }) {
       {CAST.map((c, k) => <Somebody key={c.id} c={c} k={k} at={at} lit={lit} p={now.people.find((p) => p.row === c.row && p.n === c.n)} />)}
       <g className={`nfg-room__set${now.laptop ? ' on' : ''}`}><path d="M491 294 h34 l5 22 h-44 Z" className="screen" /></g>
       <g data-is="often" className={`nfg-room__set year${now.year ? ' on' : ''}${lit === 'often' ? ' lit' : ''}`}>
-        <text x="20" y="364" className="many">In a year, week by week</text>
+        <text x="20" y="364" className="many">Every week of a year</text>
         {Array.from({ length: 52 }, (_, w) => <rect key={w} x={20 + w * 10.04} y="374" width="8" height="10" rx="2" className={often(w) ? 'on' : undefined} style={{ '--w': w }} />)}
       </g>
     </svg>

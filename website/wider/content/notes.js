@@ -23,7 +23,7 @@ export const WHY = {
   'What it is': 'What a colleague who isn’t sure asks. The story makes somebody curious; this has to hold up when they doubt it.',
   'In practice': 'Three of the story’s eight, each from its short answer onwards.',
   'Consent and privacy': 'Everything about consent, privacy and safety in one place, because one worry leads to the next.',
-  'Starting, and going on': 'For whoever decides, whoever starts, and the unit that has been doing it for a while.',
+  'Starting and going on': 'For whoever decides, whoever starts, and the unit that has been doing it for a while.',
 };
 
 export const NOTES = {

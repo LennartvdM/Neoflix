@@ -232,6 +232,12 @@ for (const [page, id] of Object.entries(ABOUT)) {
   else if (!thread?.stops.some((stop) => stop.page === page)) problems.push(`threads.js, ABOUT: ${page} is about ${id}, which doesn't come by there`);
 }
 
+// A heading says it in one go: no thing, comma and clipped tail ("The cameras, compared"), which people have come to read as AI marketing (the owner, 2027-01-02; EXPLORATION.md, 515).
+{
+  const may = ['Three more questions, and why', 'Record, reflect and refine']; // the owner's own line, and a list
+  const heads = [...Object.values(PLACES).map((place) => place.title), ...Object.values(MORE).flat().map((part) => part.name)].filter(Boolean);
+  for (const head of heads) if (/,|: /.test(head) && !may.includes(head)) problems.push(`the heading “${head}” has a clipped tail: say it in one go`);
+}
 // The story's lines are the owner's, to the letter (SIXTEEN-SLIDES.md); a phone takes the same ones (phone.js).
 {
   const straight = (text) => text.replace(/[’‘]/g, "'");
