@@ -43,6 +43,7 @@ import { ABOUT, silentBy, threadOf, through } from './threads.js';
 import { WHEEL, gait, stepper } from './gesture.js';
 import './layout.css';
 import { assembles, clears, lifted, topOf } from './into.js';
+import Logo from './Logo.jsx';
 import Picture from './Picture.jsx';
 import { forward } from './forward.js';
 import { tells } from './tells/tells.js';
@@ -961,15 +962,26 @@ function Marks({ is, along, onOver, onPlace }) {
 function Parts({ outline, now }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  // It is there for who points at it (the owner, 2027-01-02: "index menu needs to be hover and not click"), and goes a moment after one has left it and what is shown beside it (peek/). A finger and the Enter key open and shut it.
+  const timer = useRef(0);
+  const comes = (event) => { if (event.pointerType !== 'mouse') return; clearTimeout(timer.current); if (!open) timer.current = setTimeout(() => setOpen(true), 90); };
+  const leaves = (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const shuts = () => { if (ref.current?.matches(':hover') || ref.current?.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null) || document.querySelector('.pk[data-in=parts]:not(.goes)')) timer.current = setTimeout(shuts, 200); else setOpen(false); };
+    clearTimeout(timer.current);
+    timer.current = setTimeout(shuts, open ? 260 : 0);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const pressed = useRef('');
   useEffect(() => {
     if (!open) return undefined;
-    const outside = (event) => !ref.current?.contains(event.target) && setOpen(false);
+    const outside = (event) => !ref.current?.contains(event.target) && !event.target.closest?.('.pk') && setOpen(false); // (what is shown beside it belongs to it)
     document.addEventListener('pointerdown', outside);
     return () => document.removeEventListener('pointerdown', outside);
   }, [open]);
   return (
-    <div className="trv-pg__drops" ref={ref} onKeyDown={(event) => { if (event.key === 'Escape' && open) { event.stopPropagation(); event.nativeEvent.stopImmediatePropagation(); setOpen(false); } }}>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} aria-label="On this page"><span>{now || 'On this page'}</span></button>
+    <div className="trv-pg__drops" ref={ref} onPointerEnter={comes} onPointerLeave={leaves} onKeyDown={(event) => { if (event.key === 'Escape' && open) { event.stopPropagation(); event.nativeEvent.stopImmediatePropagation(); setOpen(false); } }}>
+      <button type="button" aria-expanded={open} onPointerDown={(event) => { pressed.current = event.pointerType; }} onClick={(event) => { clearTimeout(timer.current); setOpen(event.detail && pressed.current === 'mouse' ? true : !open); }} aria-label="On this page"><span>{now || 'On this page'}</span></button>
       {open ? <Outline outline={outline} side now={now} onGo={() => setOpen(false)} /> : null}
     </div>
   );
@@ -1210,7 +1222,9 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
         <nav className="trv-pg__crumb" aria-label="Where you are">
           {/* (Only there for who comes by with the Tab key: what a pointer gets by pointing, they get by stopping there.) */}
           <button type="button" className="trv-pg__tells" aria-pressed={stops} onClick={() => setStops(tells.stops(!stops))}><i aria-hidden="true" />Stop at the pictures too, and read what’s in them</button>
-          <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}>{isContents ? 'Neoflix' : 'Contents'}</a>
+          {/* The logo, as in the story's corner: to its start. With its name on the contents, and only its eye where the line says where one is. */}
+          <button type="button" className={`trv-pg__home${isContents ? ' named' : ''}`} onClick={() => does.onShut({ s: 0 })} aria-label="Neoflix: to the start of the story" title="To the start of the story"><Logo word={isContents} /></button>
+          {isContents ? null : <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}>Contents</a>}
           {/* Beside the column: what the page is about, and all there is on that. Without one: where it is in the story. */}
           {foot && about ? (
             <>

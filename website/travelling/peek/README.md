@@ -57,8 +57,9 @@ A section out of a CMS has a `kind`, and gets the small picture of that kind; a 
 
 ## Rules
 
+- **One can go to it** (the owner, 2027-01-02). From the link towards the card it stays, whatever lies between, as long as one comes closer; level with it or away from it, it goes at once, so a list still reads from row to row. On the card it stays. Pressed, it is its link that was pressed. The focus stays where it was, and a screen reader never comes across it.
 - The card is frosted glass (`--glass`, travelling.css), and in a glimpse the thing stands on it without a canvas of its own; it is solid where a browser can't, or where somebody asked their computer for less transparency.
-- It takes no pointer: a click, the wheel and a selection go to what is under it. It goes when one leaves the link, scrolls, presses, or on Escape (the first Escape is the peek's, the next one the page's).
+- It goes when one leaves the link, scrolls, presses, or on Escape (the first Escape is the peek's, the next one the page's).
 - With the Tab key it is there at once. It is hidden from a screen reader: the link says all of it.
 - A phone has none: there is no pointing there, and the cards that need a picture have one. None on paper.
 - Nothing is loaded for it before somebody points at something, and nothing at all from elsewhere.

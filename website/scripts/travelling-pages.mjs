@@ -167,13 +167,22 @@ const inWindow = async (name, viewport, phone) => {
   await vienna.click();
   if (!(await page.waitForSelector('.trv-pg__units button[aria-pressed=true]:has-text("Vienna")', { timeout: 4000 }).catch(() => null))) fault('the-room', 'Vienna doesn\u2019t come on in the film');
   if (!page.url().includes('/questions/the-room')) fault('the-room', `a unit\u2019s name leads away: ${page.url()}`);
-  for (const [where, at, name] of [['a story place', '/travelling/?at=rounds', '.trv-wayin__brand'], ['a question', '/travelling/?q=the-room&unit=leiden', '.trv-console__brand button']]) {
+  for (const [where, at, name] of [['a story place', '/travelling/?at=rounds', '.trv-wayin__all'], ['a question', '/travelling/?q=the-room&unit=leiden', '.trv-console__contents']]) {
     await page.goto(base + at);
-    await page.click(name, { timeout: 60000 }).catch(() => fault(where, 'the name cannot be pressed'));
-    await page.waitForSelector('#trv-lookup', { timeout: 20000 }).catch(() => fault(where, 'the name does not open the contents'));
+    await page.click(name, { timeout: 60000 }).catch(() => fault(where, '"Contents" cannot be pressed'));
+    await page.waitForSelector('#trv-lookup', { timeout: 20000 }).catch(() => fault(where, '"Contents" does not open them'));
     await page.goBack();
     await page.waitForTimeout(600);
     if (await page.$('.trv-pg h1')) fault(where, 'Back from the contents does not shut it');
+  }
+  // The logo is the way home: from a place, from a question and from a page to the start of the story; and its rings are together again by then.
+  for (const [where, at, name] of [['a story place', '/travelling/?at=rounds', '.trv-wayin__brand'], ['a question', '/travelling/?q=the-room&unit=leiden', '.trv-console__brand button'], ['a page', '/questions/the-room/', '.trv-pg__home'], ['the contents', '/questions/', '.trv-pg__home']]) {
+    await page.goto(base + at);
+    await page.click(name, { timeout: 60000 }).catch(() => fault(where, 'the logo cannot be pressed'));
+    if (!(await page.waitForSelector('.trv-wayin__all.start', { state: 'attached', timeout: 20000 }).catch(() => null))) fault(where, 'the logo does not lead to the start of the story');
+    await page.waitForTimeout(700);
+    const off = await page.evaluate(() => [...document.querySelectorAll('.trv-wayin .trv-logo__ring')].map((el) => el.style.rotate));
+    if (off.length !== 2 || off.some((x) => !['0deg', '-6deg', '5deg'].includes(x))) fault(where, `the logo's rings stay apart: ${off}`);
   }
   // Where the story ends it goes on as pages: the wall's ninth room, the closing place, and its one button opens "How do we start?" under the film.
   await page.goto(`${base}/travelling/?at=questions`);

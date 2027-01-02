@@ -1,0 +1,7 @@
+/* The logo (Logo.jsx), as the owner laid it out: the rings 1.3 times as high as the whole, the name half as high, at its foot. All of it in `em`: the letters of the button it stands in. */
+.trv-logo { --high: 1.34em; position: relative; flex: none; display: block; width: calc(var(--high) * 3.258); height: var(--high); margin-left: calc(var(--high) * 0.15); }
+.trv-logo.eye { width: calc(var(--high) * 1.1); }
+.trv-logo svg { position: absolute; display: block; overflow: visible; }
+.trv-logo__ring { left: calc(var(--high) * -0.15); top: -15%; width: calc(var(--high) * 1.296); height: calc(var(--high) * 1.296); fill: #48c1c4; } /* (its own colour) */
+.trv-logo__ring.outer { top: -14.6%; }
+.trv-logo__word { right: 0; bottom: 0; height: 50%; width: calc(var(--high) * 2.258); fill: var(--brand); }

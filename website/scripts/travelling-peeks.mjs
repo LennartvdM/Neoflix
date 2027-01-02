@@ -133,6 +133,59 @@ const manners = async () => {
   must(!(await peek(page)), 'it stays after a click');
   await page.context().close();
 };
+/** One can go to it: along a hand's own line, also where that crosses other links, at any pace; there it stays, and pressed it does what its link does. And whoever goes elsewhere is rid of it. */
+const reached = async () => {
+  const page = await opens('/questions/what-changed/', { width: 1185, height: 880 });
+  const middle = (is) => [is.x + is.w / 2, is.y + is.h / 2];
+  for (const [sel, nth, steps, pace] of [['.trv-col a', 0, 24, 14], ['.trv-col a', 1, 9, 30], ['.trv-pg__answer a', 0, 12, 14], ['.trv-pg__aside a', 0, 20, 14], ['.trv-pg__here a', 1, 20, 14]]) {
+    if (!(await points(page, sel, nth))) continue;
+    const is = await comes(page);
+    if (!is) { must(false, `${sel}: no peek to go to`); continue; }
+    const says = () => page.evaluate(() => document.querySelector('.pk:not(.goes)')?.textContent ?? null);
+    const said = await says();
+    const at = await page.evaluate(([s, n]) => { const r = document.querySelectorAll(s)[n].getClientRects()[0]; return [r.x + Math.min(20, r.width / 2), r.y + r.height / 2]; }, [sel, nth]);
+    const [x, y] = middle(is);
+    for (let n = 1; n <= steps; n += 1) { await page.mouse.move(at[0] + ((x - at[0]) * n) / steps, at[1] + ((y - at[1]) * n) / steps); await page.waitForTimeout(pace); }
+    await page.waitForTimeout(600);
+    must((await says()) === said, `${sel}: is gone before one is there`);
+    await page.mouse.move(is.x > 200 ? 4 : 1180, 70, { steps: 4 });
+    must(await gone(page), `${sel}: stays once one has been on it`);
+  }
+  await points(page, '.trv-col a'); const is = await comes(page);
+  const was = page.url();
+  if (is) { await page.mouse.move(...middle(is), { steps: 12 }); await page.mouse.down(); await page.mouse.up(); }
+  await page.waitForTimeout(900);
+  must(page.url() !== was, 'pressed, it doesn’t do what its link does');
+  await page.context().close();
+};
+/** The list of what is on the page comes by pointing at it, stays while one is in it or at what is shown beside it, and goes after that. */
+const listed = async () => {
+  const page = await opens('/questions/we-debrief/', { width: 1440, height: 880 });
+  const list = () => page.evaluate(() => !!document.querySelector('.trv-pg__drops .trv-pg__parts'));
+  const button = await page.locator('.trv-pg__drops > button').boundingBox();
+  await page.mouse.move(button.x + 30, button.y + 90); await page.mouse.move(button.x + 30, button.y + 15, { steps: 4 });
+  await page.waitForTimeout(400);
+  must(await list(), 'the list doesn’t come by pointing at it');
+  await page.mouse.down(); await page.mouse.up(); await page.waitForTimeout(150);
+  must(await list(), 'who points and presses as well shuts the list');
+  const row = await page.evaluate(() => { const r = document.querySelectorAll('.trv-pg__drops .trv-pg__parts a')[2].getBoundingClientRect(); return [r.x + 40, r.y + r.height / 2]; });
+  await page.mouse.move(...row, { steps: 8 });
+  const is = await comes(page);
+  must(is, 'nothing is shown beside the list');
+  if (is) {
+    await page.mouse.move(is.x + is.w / 2, is.y + is.h / 2, { steps: 20 }); await page.waitForTimeout(900);
+    must((await list()) && (await peek(page)), 'the list, or what is beside it, goes while one is on that');
+    const top = () => page.evaluate(() => document.querySelector('.trv-pg__leaf:not(.goes) .trv-pg__scroll').scrollTop);
+    const was = await top();
+    await page.mouse.down(); await page.mouse.up(); await page.waitForTimeout(1200);
+    must((await top()) > was + 100, 'pressed, what is beside the list leads nowhere');
+    must(!(await list()), 'the list stays once one has chosen');
+  }
+  await page.mouse.move(300, 500); await page.mouse.move(button.x + 30, button.y + 15, { steps: 4 }); await page.waitForTimeout(300);
+  await page.mouse.move(300, 500, { steps: 5 }); await page.waitForTimeout(700);
+  must(!(await list()), 'the list stays once one has left');
+  await page.context().close();
+};
 /** What it costs: the longest the page is held up when one comes, over a dozen pages of the contents, the heaviest there are. (Without the film: here that is drawn without a graphics card, and every picture of it is longer than this.) */
 const costs = async () => {
   const page = await opens('/questions/', { width: 1185, height: 880 });
@@ -149,6 +202,7 @@ const phone = async () => {
   await page.context().close();
 };
 await Promise.all([inWindow(1185, 880), inWindow(927, 820), manners(), phone()]);
+await Promise.all([reached(), listed()]);
 const cost = await costs();
 await browser.close();
 if (faults.length) { console.error(`travelling-peeks: ${faults.length} wrong\n  ${faults.join('\n  ')}`); process.exit(1); }

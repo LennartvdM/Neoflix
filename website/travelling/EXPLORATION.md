@@ -975,6 +975,12 @@ The owner, with a question's slide in a window 891 by 590: "The stories that flo
 - It comes with the picture, before "Ask Vienna" and "Next", and it is the only card with a colour. Where the corner has no room for it (upright, or a phone on its side) a button in its colour stands under the words, in place of the small link "The whole story".
 - The way back to the wall, the button with nine dots, has its name over it: "All".
 
+### 510. The logo in the corner, a preview one can go to, a list that comes by pointing (2027-01-02)
+
+- **The logo.** The owner: "I designed this myself and it's animated so it'd be a waste not to subtly include, like in the top as a home button. No need to slap it everywhere as that makes it a corporate vibe, it's not about branding, it's just a very cool logo". It stands where four dots and the typed name were (`Logo.jsx`), one on a screen: in the story's corner, in the panel at a question, and before "Contents" on a page (there only its eye; on the contents with its name). Its drawing, its colour and its spring are the owner's, from the old homepage. It swings into place once per visit, turns a little when one points at it and does it all again when pressed. It leads to the start of the story. Before, the name opened the contents, as the button beside it does.
+- **Previews.** "This tooltip is unreachable because it disappears as soon as the mouse hovers off the button to the tooltip." One can go to it now: it waits as long as one is on the way to it, also over other links, and pressed it does what its link does (peek/README.md).
+- **On this page.** "index menu needs to be hover and not click". It comes by pointing, stays while one is in it or at the preview beside it, and goes after that. On a phone and with the keys it opens by pressing, as before.
+
 ### 507. Titles by hand, and a thumb up (2027-01-02)
 
 The owner: "The 2d white board animation is also perfect to add record reflect refine as chapter titles in between the animations. And with him writing them quickly by

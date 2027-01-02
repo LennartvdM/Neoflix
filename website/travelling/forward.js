@@ -12,7 +12,7 @@
  */
 const DRAWN = '.nfg svg, .trv-pg__draw svg, .trv-pic';
 const ITEM = 'li, tr, dl > div, a, button';
-const NOT = '.trv-pg__back, .nfg-walk__probe, [inert]';
+const NOT = '.trv-pg__back, .nfg-walk__probe, [inert], .pk';
 const STEP = { up: 9, wide: 20, most: 1.16 }; // px higher; px wider at most, and times as large at most
 const UP = { duration: 260, easing: 'cubic-bezier(0.3, 1.5, 0.5, 1)' }; // (a little past it and back)
 const DOWN = { duration: 200, easing: 'cubic-bezier(0.3, 0, 0.3, 1)' };

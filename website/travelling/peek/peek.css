@@ -1,8 +1,12 @@
 /* Peeks (README.md): what one sees of a thing before going there. Everything here begins with pk. */
-.pk { position: absolute; z-index: 8; left: 0; top: 0; transform: translate(var(--x, 0), var(--y, 0)); pointer-events: none; user-select: none; font: 400 13px/1.35 var(--text); color: var(--ink); --bar: #cdd8ee; }
+.pk { position: absolute; z-index: 8; left: 0; top: 0; transform: translate(var(--x, 0), var(--y, 0)); cursor: pointer; user-select: none; font: 400 13px/1.35 var(--text); color: var(--ink); --bar: #cdd8ee; }
 .pk-card { position: relative; isolation: isolate; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 0 1px rgba(40, 50, 130, 0.07), 0 2px 5px rgba(40, 50, 130, 0.07), 0 14px 34px rgba(40, 50, 130, 0.17); }
 div.pk :where(p, ol, ul, li, h6):not(:where(.nfg *)) { margin: 0; padding: 0; list-style: none; max-width: none; font-size: inherit; line-height: inherit; color: inherit; }
 div.pk :where(i, em):not(:where(.nfg *)) { font-style: normal; }
+
+/* (On its way to the next row it is still to be caught; what is drawn in it hears nothing of its own.) */
+.pk-card > * { pointer-events: none; }
+.pk:hover > .pk-card > p > b, .pk:hover > .pk-card > h6 { color: var(--accent); }
 
 /* (Its glass, travelling.css.) */
 .pk-card::before { content: ''; position: absolute; z-index: -1; inset: -42px; clip-path: inset(42px round 14px); background: var(--glass, var(--c-card)); -webkit-backdrop-filter: var(--glass-blur, none); backdrop-filter: var(--glass-blur, none); }
@@ -10,6 +14,7 @@ div.pk :where(i, em):not(:where(.nfg *)) { font-style: normal; }
 .pk[data-in=film] { z-index: 31; } /* (the film's frame at the foot of the window has 30) */
 
 /* It comes a few px, from what it belongs to, and is there; going down a list it goes along. (`--dx`, `--dy`: from where. Peek.jsx sets them.) */
+.pk.goes { pointer-events: none; }
 .pk.moves { transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1); }
 .pk > .pk-card { animation: pk-in 0.17s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
 @keyframes pk-in { from { opacity: 0; translate: var(--dx, 0) var(--dy, 0); scale: 0.97; } 35% { opacity: 1; } }

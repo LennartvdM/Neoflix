@@ -114,6 +114,9 @@
 .trv-pg__crumb { flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px max(var(--edge), calc(50% - 560px)); font-size: calc(15px * var(--letters)); }
 .trv-pg__crumb > a, .trv-pg__crumb > button { border: 0; background: none; padding: 10px 0; color: var(--soft); text-decoration: none; white-space: nowrap; }
 .trv-pg__crumb > a:hover, .trv-pg__crumb > button:hover { color: var(--accent); text-decoration: underline; }
+.trv-pg__crumb > .trv-pg__home { flex: none; margin: 0 -2px 0 0; padding: 8px 0; font-size: 20px; line-height: 1; }
+.trv-pg__crumb > .trv-pg__home.named { translate: 0 -4px; }
+.trv-pg__home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 .trv-pg__crumb > span { color: var(--ink-mute); }
 .trv-pg__crumb > b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* (The column of the text goes by here, up into the strip: what stands in its way makes way.) */
@@ -483,7 +486,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 }
 @media (max-width: 560px) {
   .trv-pg__crumb { font-size: calc(14px * var(--letters)); gap: 7px; }
-  .trv-pg__crumb > span, .trv-pg__crumb > b, .trv-pg__crumb > button:not(.trv-pg__film) { display: none; } /* (the contents and the film; the page's name is right under it) */
+  .trv-pg__crumb > span, .trv-pg__crumb > b, .trv-pg__crumb > button:not(.trv-pg__film, .named) { display: none; } /* (the contents and the film; the page's name is right under it) */
 }
 @container (max-width: 31.765em) {
   .trv-pg__found a { grid-template-columns: minmax(0, 1fr); }
