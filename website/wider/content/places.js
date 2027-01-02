@@ -47,11 +47,11 @@ It comes down to three steps.`,
 /**
  * The three steps Neoflix has had as its name for itself from the start (the third paper, the film, and the site from before). The owner, 2027-01-02: "Record reflect refine is genuinely good
  * and the catchphrase. It's gone missing entirely". They are what the contents begin with; `still`: the place of the story whose picture it has; `from` and `to`: the places of the story
- * where one is in it, and its name stands behind the film (`Giants` in Travelling.jsx).
+ * where one is in it, and its name stands behind the film (travelling/film/giants.js).
  */
 export const PHASES = [
   { name: 'Record', from: 'offer', to: 'film', still: 'film', text: 'Film something you do often and know well. Ask the colleagues who’ll be in it beforehand.', pages: ['what-is-recorded', 'the-staffs-say', 'the-familys-say'] },
-  { name: 'Reflect', from: 'desk', seen: 'plan', to: 'together', still: 'together', text: 'Look at it yourself first, with the chair. Then together, doctors and nurses, for half an hour.', pages: ['the-first-look', 'a-session', 'the-room'] },
+  { name: 'Reflect', from: 'desk', to: 'together', still: 'together', text: 'Look at it yourself first, with the chair. Then together, doctors and nurses, for half an hour.', pages: ['the-first-look', 'a-session', 'the-room'] },
   { name: 'Refine', from: 'packet', to: 'teach', still: 'teach', text: 'Do something with what you saw. Change the protocol, practise it, or take it to research.', pages: ['what-changed', 'other-uses', 'to-keep-going'] },
 ];
 

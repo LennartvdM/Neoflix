@@ -10,7 +10,6 @@ import Leads from './Leads.jsx';
 import { arrange, besidePage } from './captions.js';
 import { BACK } from './into.js';
 import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, WHAT, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
-import { PHASES } from '../wider/content/places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
 import Peeks from './peek/door.jsx';
@@ -1300,23 +1299,6 @@ function Moves({ tab }) {
  */
 /** `?look`: the pattern sheet, everything it is made of and a control for each (Board.jsx). */
 const Board = lazy(() => import('./Board.jsx'));
-const GIANTS = PHASES.map(({ name, from, to, seen = from }) => ({ name, ...Object.fromEntries(Object.entries({ from, to, seen }).map(([key, id]) => [key, STORY.findIndex((x) => x.id === id)])) }));
-/**
- * The step one is in, in giant letters behind the film, hardly there (the owner, 2027-01-02: "giant letters in the backdrop of the story, subtle but large, almost like subliminal").
- * The film has no background of its own, so the building and everybody in it go by in front of them. A word is wider than the window and goes along more slowly than one walks: it
- * comes in with the first place of its step and has gone by after the last. `at`: 0 to 1, its first letter in the opening of the wall to its last; less before, more after.
- * (`seen`: from that place on. In the office there is a city outside the window, and no word.)
- */
-function Giants({ s }) {
-  return (
-    <div className="trv-giants" aria-hidden="true">
-      {GIANTS.map(({ name, from, to, seen }) => {
-        const is = s != null && s >= from && s <= to;
-        return <b key={name} className={is ? 'is' : undefined} style={{ '--at': is ? Math.max(0, (s - seen) / (to - seen)) : s != null && s < from ? -1.2 : 2.2 }}>{name}</b>;
-      })}
-    </div>
-  );
-}
 export default function Travelling(props) {
   const [board, setBoard] = useState(() => new URLSearchParams(window.location.search).has('look'));
   useEffect(() => {
@@ -1951,7 +1933,6 @@ function Story({ look }) {
               <div className="trv-haze rim" style={{ '--top': `${VIEW.top}px`, '--foot': `${VIEW.bottom}px` }} />
             </>
           )}
-          {flow ? null : <Giants s={onStory ? s : null} />}
           {flow ? null : (
             <Film
               key={reel.nr}

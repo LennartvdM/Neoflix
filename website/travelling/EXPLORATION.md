@@ -964,9 +964,10 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 
 ### 506. The step one is in, in giant letters (2027-01-02)
 The owner: "What if we placed record reflect refine in giant letters in the backdrop of the story, subtle but large, almost like subliminal".
-The film has no background of its own, so they stand behind the canvas (`Giants` in `Travelling.jsx`): the walls and everybody in the building go by in front of them, and nothing had to change in the film. White, half there, so what is written over them only gets easier to read.
-Record stands from slide 3 to 5, Reflect from 6 to 10, Refine from 11 to 13. Nowhere else: before it nobody has an idea yet, and after it, it is about your unit. A word is wider than the opening in the wall and reads on as one walks: "Rec", "eco", "ord".
-In the office (6 to 8) there is a city outside the window and no word; Reflect begins to be seen at the calendar.
+Record from slide 3 to 5, Reflect from 6 to 10, Refine from 11 to 13. Nowhere else: before it nobody has an idea yet, and after it, it is about your unit.
+First they stood behind the building, in the page. The owner: "It's too obscured and the scene transitions go too fast to read anything, though obviously don't slow those down. What if the words slowly scrolled in the background".
+Now they are in the film (`film/giants.js`): just before the back wall, so nothing of the building is over them, also not the window of the office. They go by slowly and by themselves, whatever the scene does: whoever walks sees the building go past and the word drift on.
+They hang just under the bar, above the heads and most of the screens, and are so large that a whole word fits in the window. White: a pale blue was gone before the city. They stand still with the film, are not there beside a page one reads, and not in what is recorded in the room.
 
 ### 505. Record, reflect, refine is back (2027-01-02)
 The owner, over the text of the site from before: "Record reflect refine is genuinely good and the catchphrase. It's gone missing entirely". It had shrunk to the title of one paper.

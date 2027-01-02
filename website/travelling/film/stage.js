@@ -24,6 +24,7 @@ import { drawn } from './cel.js';
 import { colours, inColour } from './footage.js';
 import { passer } from './passers.js';
 import { gloves } from './hands.js';
+import { makeGiants } from './giants.js';
 import { hazed } from './haze.js';
 import { headcam } from './headcam.js';
 import { softens } from './soften.js';
@@ -134,6 +135,9 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   scene.add(stand, blind);
   const building = makeBuilding();
   scene.add(building.group);
+  const giants = makeGiants(renderer);
+  scene.add(giants.group);
+  camera.layers.enable(1);
   renderer.localClippingEnabled = true;
   renderer.light = light; // (a phone: headcam.js)
   const cel = drawn(renderer);
@@ -709,6 +713,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         cel.goes(k, (keptAt.x - x * k) / w, 1 - k - (keptAt.y - y * k) / h);
       }
       const much = 1 - (inner?.covers?.() ?? 0);
+      giants.draw(rides?.name ?? now.name, t, camera, base, whole || bare ? 0 : real.k); // (beside a page one reads, nothing drifts)
       if (!bare) return void cel.render(scene, camera, null, null, much);
       // (The camera looks only there meanwhile: whoever is outside it is not drawn at all.)
       const dpr = renderer.getPixelRatio();
@@ -725,6 +730,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         [o.material].flat().forEach((m) => m?.dispose());
       }));
       scene.environment?.dispose();
+      giants.dispose();
       cel.dispose();
       renderer.dispose();
     },
