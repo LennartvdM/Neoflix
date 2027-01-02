@@ -66,6 +66,7 @@ function rank() {
         const list = thread.stops.map((stop, n) => ({ ...stop, n })).filter((stop) => stop.page !== page).map((stop) => [points(stop), stop]).sort((a, b) => b[0] - a[0]).map(([, stop]) => stop);
         return [thread, list];
       });
+      if (part && !lists.some(([, list]) => list.length)) return; // (nothing of its own: then it has what the page has, `elsewhere`)
       // What will be seen of it: the first of each list, and the second of a list that is alone.
       lists.forEach(([, list]) => list.slice(0, lists.length > 1 ? 1 : 3).forEach((stop) => { const to = idOf(stop.page, stop.part); here.set(to, (here.get(to) || 0) + 1); if (part) offered.set(to, (offered.get(to) || 0) + 1); }));
       ranked.set(id, lists);

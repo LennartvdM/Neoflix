@@ -23,7 +23,7 @@
 
 import { FAQ, FAQ_PLACE } from './faq.js';
 import { MADE, MADE_PLACE } from './made.js';
-import { ADVICE, SOURCE_PLACES } from './sources.js';
+import { ADVICE, JOURNALS, SOURCE_PLACES } from './sources.js';
 
 /** A text's paragraphs; and one of them in pieces: strings, and `{ words, to }` for what leads somewhere. */
 export const paragraphs = (text) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
@@ -296,11 +296,11 @@ If you try it in your own field, we’d be interested to hear how it went.`,
 
 /** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */
 export const LINKS = {
+  ...Object.fromEntries(JOURNALS.map((x) => [x.name, x.to])), // (a paper on its own page: sources.js)
   'Toolbox 9.2': '/toolbox/level-2-in-action/9.-after-the-intervention/9.2-simple-video-editing',
   GDPR: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', 'Hollnagel 2015': 'https://www.england.nhs.uk/signuptosafety/wp-content/uploads/sites/16/2015/10/safety-1-safety-2-whte-papr.pdf',
   Leiden: '/sheets/leiden', Vienna: '/sheets/vienna', Philadelphia: '/sheets/philadelphia', Melbourne: '/sheets/melbourne', units: '/questions/like-ours', FAQ: `/questions/${ADVICE}#What people asked them`, 'Quick-start': `/questions/${ADVICE}#Starting, in short`,
-  'BMJ Open Quality 2024': 'https://doi.org/10.1136/bmjoq-2023-002588',
-  'Paper 5': '/publications/driving-research',
+  'Paper 5': '/questions/driving-research',
   'Root 2019': 'https://doi.org/10.3389/fped.2019.00294',
   'Dewar 2019': 'https://doi.org/10.29045/14784726.2019.09.4.2.4',
   'den Boer 2018': 'https://doi.org/10.1136/archdischild-2017-314191', 'den Boer 2021': 'https://doi.org/10.1136/archdischild-2020-320059',
@@ -344,6 +344,7 @@ export const LINKS = {
 
 /** What each of `from` is called: what it is, since a number says nothing to a visitor (and the toolbox has none any more, on the Studio's branch). */
 export const NAMES = {
+  ...Object.fromEntries(JOURNALS.map((x) => [x.name, x.title])),
   'Toolbox 9.2': 'Advice in the old toolbox: simple editing',
   GDPR: 'The European privacy rules, GDPR (2016)', 'Hollnagel 2015': 'From Safety-I to Safety-II, Hollnagel (2015)',
   'Paper 1': 'Review of the literature (2022)', 'Paper 2': 'What staff make of it, interviews (2024)', 'Paper 3': 'Record, reflect and refine (2024)',
@@ -362,7 +363,6 @@ export const NAMES = {
   'Olson 2022': 'Recording in Uganda and Vietnam, Olson (2022)',
   'Hor 2014': 'An open ward in Sydney, Hor (2014)', 'Wyer 2024': 'A protocol acted out, Wyer (2024)', 'Wyer 2021': 'Protective clothing, Wyer (2021)',
   Leiden: 'Leiden about itself', Vienna: 'Vienna about itself', Philadelphia: 'Philadelphia about itself', Melbourne: 'Melbourne about itself', units: 'The four units about themselves', film: 'The session film', FAQ: 'Advice from Leiden: what people asked', 'Quick-start': 'Advice from Leiden: starting, in short',
-  'BMJ Open Quality 2024': 'The paper, in BMJ Open Quality (2024)',
   'Toolbox 1.1': 'Advice in the old toolbox: beyond the procedure', 'Toolbox 1.3': 'The history of recording, in the old toolbox', 'Toolbox 1.4': 'The studies in the old toolbox', 'Toolbox 2.1': 'Advice in the old toolbox: a pioneer team', 'Toolbox 2.3': 'Advice in the old toolbox: resources and a sample protocol',
   'Toolbox 3.1': 'Advice from Leiden: making it safe', 'Toolbox 3.2': 'Advice in the old toolbox: keeping it simple', 'Toolbox 3.3': 'Advice in the old toolbox: starting small', 'Toolbox 5.1': 'Advice in the old toolbox: asking for consent', 'Toolbox 5.3': 'Advice in the old toolbox: privacy', 'Toolbox 6': 'Advice in the old toolbox: recording equipment', 'Toolbox 7.2': 'Advice in the old toolbox: clear audio', 'Toolbox 8.1': 'Advice in the old toolbox: where the camera goes', 'Toolbox 8.2': 'Advice in the old toolbox: camera settings', 'Toolbox 8.3': 'Advice in the old toolbox: during the recording', 'Toolbox 9': 'Advice in the old toolbox: after the recording',
   'Toolbox 13': 'Advice in the old toolbox: what to do with a point', 'Toolbox 13.1': 'Advice in the old toolbox: the example of the gloves', 'Toolbox 13.3': 'Advice in the old toolbox: learning from variety', 'Toolbox 13.2': 'Advice in the old toolbox: a question for research', 'Toolbox 13.4': 'Advice in the old toolbox: training that came out of it',

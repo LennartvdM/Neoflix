@@ -44,17 +44,66 @@ const AUTHORS = 'Veerle Heesters and colleagues';
 const quote = (text, where, from) => ({ kind: 'passage', text, who: `${AUTHORS}, ${where}`, from: [from] });
 
 /** (On its own page a paper is its own source, under its journal's name: that leads to the journal, and not to where one is.) */
-const GUIDELINE = publicationSlugs.practicalguidance;
+const { narrative: REVIEW, providers: INTERVIEWS, recordreflectrefine: POINTS, practicalguidance: GUIDELINE, drivingresearch: CORDS, internationalcollab: TOGETHER } = publicationSlugs;
+/** What a paper is called as its own source: “Pediatric Research 2024”. */
+const own = (id) => `${publicationRecords[id].journal} ${publicationRecords[id].year}`;
+/** And where that leads, and what it says there: for LINKS and NAMES (places.js). */
+export const JOURNALS = Object.keys(publicationSlugs).map((id) => ({ name: own(id), to: doiUrl(publicationRecords[id]), title: `The paper, in ${publicationRecords[id].journal} (${publicationRecords[id].year})`, id }));
 
 export const SOURCE_PLACES = {
+  [REVIEW]: {
+    paper: 'narrative', as: 'Paper 1',
+    title: 'The review of the literature',
+    text: `${intro('narrative')}
+
+The studies themselves are under [Does it work?](/questions/does-it-work#What the studies found), each with what to bear in mind.`,
+    open: 'How to make the changes last, and what it does for patients. Both were still being studied.',
+    from: [own('narrative')],
+  },
+  [INTERVIEWS]: {
+    paper: 'providers', as: 'Paper 2',
+    title: 'The interviews with staff',
+    text: `${intro('providers')}
+
+If you’ve been asked to be recorded yourself, [there’s a page for you](/questions/being-recorded).`,
+    open: 'Whether it would go the same way in another unit. The authors say that it still has to be tried.',
+    from: [own('providers')],
+  },
+  [POINTS]: {
+    paper: 'recordreflectrefine', as: 'Paper 3',
+    title: 'Record, reflect and refine',
+    text: `${intro('recordreflectrefine')}
+
+What the points were about, and what became of them, is under [What changed because of it?](/questions/what-changed).`,
+    open: 'Whether procedures went better because of it, or the babies did.',
+    from: [own('recordreflectrefine')],
+  },
   [GUIDELINE]: {
-    paper: 'practicalguidance',
+    paper: 'practicalguidance', as: 'Paper 4',
     title: 'The guideline',
     text: `${intro('practicalguidance')}
 
 [The whole of it on one page](/sheets/overview) is there to print, and [How do we start?](/questions/how-to-begin) goes through it step by step.`,
     open: 'Whether care got better because of it. The authors want to study that next.',
-    from: ['BMJ Open Quality 2024'],
+    from: [own('practicalguidance')],
+  },
+  [CORDS]: {
+    paper: 'drivingresearch', as: 'Paper 5',
+    title: 'The vocal cords',
+    text: `${intro('drivingresearch')}
+
+It’s the only one of the six that isn’t about recording and review itself. Here it’s [an example](/questions/other-uses#From a recording to a study) of a question that could be answered by looking closely.`,
+    open: 'Whether it helps to synchronise ventilation with the infant’s own breaths.',
+    from: [own('drivingresearch')],
+  },
+  [TOGETHER]: {
+    paper: 'internationalcollab', as: 'Paper 6',
+    title: 'Leiden and Vienna together',
+    text: `${intro('internationalcollab')}
+
+[Can two units watch together?](/questions/two-units) goes through how they did it.`,
+    open: 'Whether the changes lasted, and whether it works for units that have only just begun.',
+    from: [own('internationalcollab')],
   },
   [ADVICE]: {
     title: 'Advice from the team in Leiden',
@@ -68,6 +117,148 @@ Here it is by subject, in our words, with the places where we’ve used it.`,
 };
 
 const PARTS = {
+  [REVIEW]: [
+    itself('narrative'),
+    {
+      kind: 'list', name: 'What it found',
+      lines: [
+        'People often deviate from guidelines in emergency care. A recording shows what is really done, next to what the guideline assumes.',
+        'Several studies found that guidelines were followed better after review, and that documentation or teamwork improved.',
+        'It’s considered most effective together with skills training or an improvement programme.',
+        'Notes made during a resuscitation are often inaccurate when they’re compared with the recording.',
+        'People who know that they’re being recorded may behave differently, though that’s usually a change for the better.',
+        'It isn’t part of the routine in most places.',
+      ],
+      note: 'Each with its studies: [What the studies found](/questions/does-it-work#What the studies found), [Even with a stopwatch](/questions/we-debrief#Even with a stopwatch) and [Knowing you’re recorded](/questions/does-it-work#Knowing you’re recorded).',
+      from: [own('narrative')],
+    },
+    {
+      kind: 'table', name: 'Two ways to use a recording', heads: ['', 'Looking back at your own work', 'Looking together at how the work is done'],
+      rows: [
+        ['In the paper', 'Reflection', 'Reflexivity'],
+        ['What it’s about', 'What somebody did, often next to the guideline', 'The situation they work in together, and how everybody deals with it'],
+        ['What can come of it', 'Following a guideline more closely, or a skill that improves', 'A change in the way of working that people have thought of together'],
+      ],
+      from: [own('narrative')],
+    },
+    quote('Where reflection is personal and focused on specific aspects of caregivers own conduct, reflexivity is broader and focused on how implications of learning can impact the context in which they work together.', 'on the difference between the two', own('narrative')),
+    {
+      kind: 'table', name: 'What it depends on', heads: ['', 'What the review says', 'More about it'],
+      rows: [
+        ['Trust', 'People can feel exposed, and fear negative comments. It helps to involve them in what it’s for.', '[What people were hesitant about](/questions/the-staffs-say#What people were hesitant about)'],
+        ['Consent', 'Staff are nearly always asked. Asking the patient is often difficult in an emergency, and the rules differ by country and by hospital.', '[What the units ask](/questions/the-familys-say#What the units ask)'],
+        ['Confidentiality', 'Recordings are only for those who are allowed to see them, and only watched where that has been agreed.', '[How long, where, and for whom](/questions/kept-for#How long, where, and for whom)'],
+        ['Equipment', 'It has to work, and there has to be somewhere to store it. Every hospital finds its own way.', '[The equipment](/questions/what-is-recorded#The equipment)'],
+        ['Time', 'Preparing a session takes a lot of it.', '[The hours in Leiden](/questions/what-it-costs#The hours in Leiden)'],
+      ],
+      from: [own('narrative')],
+    },
+    {
+      kind: 'list', name: 'What to bear in mind',
+      lines: [
+        'It includes what had been published up to 7 October 2021.',
+        'It’s a narrative review: one researcher chose the articles, and the results weren’t combined into one figure.',
+        'Most of the studies looked at guidelines and skills. What it does for patients was still being studied.',
+        'The authors work with recordings themselves. The last part is about their own unit, and about what they wanted to do next.',
+      ],
+      from: [own('narrative')],
+    },
+  ],
+  [INTERVIEWS]: [
+    itself('providers'),
+    {
+      kind: 'table', name: 'Who was asked', heads: ['', 'The interviews'],
+      rows: [
+        ['Who', '28 people in six different roles, chosen so that experience and profession varied.'],
+        ['Recorded themselves', '21 of them. The other seven had only attended.'],
+        ['When', 'Between December 2021 and September 2022, while eighteen sessions were held.'],
+        ['How a session went', 'Half an hour every two weeks, with one of five trained chairs, doctors as well as nurses.'],
+      ],
+      from: [own('providers')],
+    },
+    {
+      kind: 'table', name: 'What they said', heads: ['', 'In short', 'More about it'],
+      rows: [
+        ['What you get out of it', 'They saw things they hadn’t been aware of, and how long something really took. Some could use a tip straight away.', '[What Leiden got out of it](/questions/being-recorded#What Leiden got out of it)'],
+        ['Doctors and nurses together', 'They heard why the others work the way they do.', '[Who comes, and how often](/questions/the-room#Who comes, and how often)'],
+        ['Being recorded', 'Some were nervous. All of them said that they forgot the camera once they were working.', '[Does it get in the way?](/questions/being-recorded#Does it get in the way?)'],
+        ['Agreeing to it', 'It was easier with colleagues they trusted. Nurses in particular had more confidence in it after they had attended a few sessions.', '[What people were hesitant about](/questions/the-staffs-say#What people were hesitant about)'],
+        ['The chair', 'Above all somebody who keeps it respectful, brings in the quieter ones, and steps in when the tone changes.', '[For the chair](/sheets/chair)'],
+        ['Joining online', 'It was difficult to take part that way.', '[What had to be adjusted](/questions/the-room#What had to be adjusted)'],
+        ['Why it was sometimes not recorded', 'Too little time, forgetting it, or not knowing the equipment well.', '[What gets missed](/questions/what-is-recorded#What gets missed)'],
+      ],
+      note: 'In our own words. The paper is under its publisher’s licence, so we don’t quote from it.',
+      from: [own('providers')],
+    },
+    {
+      kind: 'list', name: 'What they advise other units',
+      lines: [
+        'Let people attend a few sessions before you ask them to be recorded.',
+        'Ask twice, for the recording and for showing it, and make it possible to say no.',
+        'Prepare each session with the people in the recording.',
+        'Train the chairs, and give them rules to hold on to.',
+        'Keep to a fixed time.',
+        'Keep an eye on whether people feel safe, also when you’ve been doing it for longer.',
+      ],
+      from: [own('providers')],
+    },
+    {
+      kind: 'list', name: 'What to bear in mind',
+      lines: [
+        'It’s one unit, which had been reviewing recordings since 2014 without any legal trouble.',
+        'The interviewer was part of the team that organised the sessions.',
+        'It says what people thought of it. Whether care improved wasn’t measured.',
+      ],
+      from: [own('providers')],
+    },
+  ],
+  [POINTS]: [
+    itself('recordreflectrefine'),
+    {
+      kind: 'table', name: 'In numbers', heads: ['', 'Nine months in Leiden'],
+      rows: [
+        ['Sessions', 'Eighteen, with seventeen people on average.'],
+        ['Procedures', 'Three: stabilisation at birth, intubation or surfactant, and sterile line insertion. One a month, so that each came round again after three.'],
+        ['Points', '120. Nearly half of them came from the line insertions.'],
+        ['Differences between colleagues', '84 points, passed on as tips.'],
+        ['Training', '20 points.'],
+        ['A protocol or equipment', '10 points.'],
+        ['A question', '6 points, for research or for an expert.'],
+        ['More than one round', '25 points came back on a later recording.'],
+      ],
+      from: [own('recordreflectrefine')],
+    },
+    {
+      kind: 'table', name: 'Three that came back', heads: ['', 'What happened', 'More about it'],
+      rows: [
+        ['Sterile gloves by the sink', 'They weren’t to be put down there any more, which only happened after a reminder in the newsletter.', '[The gloves by the sink](/questions/what-changed#The gloves by the sink)'],
+        ['Commands during an intubation', 'People understood them differently. A short film of each command became part of the training.', '[One command, two meanings](/questions/what-changed#One command, two meanings)'],
+        ['Saying clearly what you’re going to do', 'After several rounds it became a time-out before procedures, which took up to six months.', '[How it came to a time-out](/questions/what-changed#How it came to a time-out)'],
+      ],
+      from: [own('recordreflectrefine')],
+    },
+    {
+      kind: 'list', name: 'How they kept hold of it',
+      lines: [
+        'After every session a small group from all professions went through the notes, and through what people had written down anonymously.',
+        'Each point went one of four ways, depending on what it needed.',
+        'A change in a protocol went to a larger staff meeting first, because only part of the team is at any session.',
+        'When the same procedure came round again, they looked whether it had changed.',
+      ],
+      note: '[How a point is followed up](/questions/what-changed#How a point is followed up) has this step by step, and there’s [a form](/sheets/points) to write a point down on.',
+      from: [own('recordreflectrefine')],
+    },
+    {
+      kind: 'list', name: 'What to bear in mind',
+      lines: [
+        'It counts points, and what was done with them. It doesn’t measure whether the babies were better off.',
+        'The group that followed up on the points also chose which remarks became one.',
+        'Whether a change had held was judged from later recordings and discussions, which leaves room for bias.',
+        'It’s one centre. The authors would like to see it tried elsewhere, and followed for longer.',
+      ],
+      from: [own('recordreflectrefine')],
+    },
+  ],
   [GUIDELINE]: [
     itself('practicalguidance'),
     {
@@ -81,9 +272,9 @@ const PARTS = {
         ['Safe enough to speak', '173 of the 179 thought so. What held people back most was feeling inexperienced.'],
         ['Preparing a session', 'Two to three hours for the chair, with watching it beforehand included.'],
       ],
-      from: ['BMJ Open Quality 2024'],
+      from: [own('practicalguidance')],
     },
-    quote('Although no one objected to the use of their recordings for the review sessions, we are not sure whether participants felt duty-bound. Further studies are needed to investigate this.', 'on the fact that nobody refused', 'BMJ Open Quality 2024'),
+    quote('Although no one objected to the use of their recordings for the review sessions, we are not sure whether participants felt duty-bound. Further studies are needed to investigate this.', 'on the fact that nobody refused', own('practicalguidance')),
     {
       kind: 'table', name: 'What made it work', heads: ['', 'What they did', 'More about it'],
       rows: [
@@ -95,9 +286,9 @@ const PARTS = {
         ['A time that suits both', 'Half an hour in the afternoon, when doctors and nurses could come. Others joined online.', '[Finding a time](/questions/what-it-costs#Finding a time)'],
         ['Doing something with it', 'A round at the end to sum up, a newsletter, and a fixed way to go on with each kind of point.', '[How a point is followed up](/questions/what-changed#How a point is followed up)'],
       ],
-      from: ['BMJ Open Quality 2024'],
+      from: [own('practicalguidance')],
     },
-    quote('The viewing of a video with the participants prior to the session gave the necessary context and was considered a success factor and an important precondition for a safe learning environment.', 'on watching it first', 'BMJ Open Quality 2024'),
+    quote('The viewing of a video with the participants prior to the session gave the necessary context and was considered a success factor and an important precondition for a safe learning environment.', 'on watching it first', own('practicalguidance')),
     {
       kind: 'list', name: 'What to bear in mind',
       lines: [
@@ -106,7 +297,71 @@ const PARTS = {
         'The questionnaires say what people thought of the sessions, and not what the sessions did for patients.',
         'The people who evaluated the sessions had set them up as well. That’s why everybody could also answer anonymously.',
       ],
-      from: ['BMJ Open Quality 2024'],
+      from: [own('practicalguidance')],
+    },
+  ],
+  [CORDS]: [
+    itself('drivingresearch'),
+    {
+      kind: 'table', name: 'In numbers', heads: ['', 'What was measured'],
+      rows: [
+        ['Infants', 'Twenty, born before 30 weeks. The parents had given consent before the birth.'],
+        ['With ultrasound at birth', 'Possible in all twenty, without getting in the way of the stabilisation.'],
+        ['Not breathing, on ventilation', 'Eight infants. The cords were closed for a median of 93 percent of the time.'],
+        ['Breathing, on CPAP', 'Twelve infants. The cords were closed for a median of 57 percent of the time, between breaths and during breath holds.'],
+        ['One hour after birth', 'Fourteen infants could be measured. It was 46 percent of the time then.'],
+        ['What went in', 'The expired tidal volume was 3.5 mL/kg on average with the cords closed, and 5.7 with the cords open.'],
+      ],
+      from: [own('drivingresearch')],
+    },
+    quote('We found that VCs are closed during apnoea, in between breaths and during breath holds, impairing the effect of non-invasively applied iPPV.', 'in the conclusion. VCs are vocal cords, and iPPV is ventilation with intermittent positive pressure', own('drivingresearch')),
+    {
+      kind: 'list', name: 'What to bear in mind',
+      lines: [
+        'The group was small, because the first aim was to see whether it could be done at all. The findings were much the same from one infant to the next.',
+        'There are no measurements from right after birth, because the cord was clamped first. The first reliable ones were made after about two minutes.',
+        'It took place in one centre.',
+      ],
+      from: [own('drivingresearch')],
+    },
+  ],
+  [TOGETHER]: [
+    itself('internationalcollab'),
+    {
+      kind: 'table', name: 'In numbers', heads: ['', 'The five sessions'],
+      rows: [
+        ['When', 'Between December 2022 and March 2024.'],
+        ['About what', 'Intubation, surfactant through a thin catheter, an umbilical line, a long line, and cord clamping at birth.'],
+        ['How long', 'Half an hour to an hour, online.'],
+        ['Who came', 'Eight people from each unit on average. It varied from two to twenty, and there were more from Leiden.'],
+        ['Differences', 'Nineteen that both found relevant.'],
+        ['Changes', 'Seven of those led to a change or a new insight, in one unit or in both.'],
+      ],
+      note: '[Seven differences](/questions/two-units#Seven differences) says which, and [And some that stayed](/questions/two-units#And some that stayed) has others.',
+      from: [own('internationalcollab')],
+    },
+    quote('we identified interhospital variations that had not been detected during a preliminary review of local guidelines, such as the varying focus on non-pharmacological comfort measures during MIST/LISA.', 'on what the guidelines didn’t show', own('internationalcollab')),
+    {
+      kind: 'table', name: 'What made it possible', heads: ['', 'What they did', 'More about it'],
+      rows: [
+        ['Something to compare', 'Two units with similar patients, and for each session one procedure that both do often.', '[How they went about it](/questions/two-units#How they went about it)'],
+        ['A list beforehand', 'Made from both guidelines, and added to during the session.', '[What a guideline doesn’t show](/questions/two-units#What a guideline doesn’t show)'],
+        ['Consent for this use', 'The staff in a recording were told which one would be shown, and could say no.', '[Asking three times](/questions/the-staffs-say#Asking three times, as in Leiden)'],
+        ['Nothing that leaves the hospital', 'The recordings were anonymised, and only shown on a shared screen.', '[To arrange with IT](/questions/kept-for#To arrange with IT)'],
+        ['A chair from each side', 'They introduced the case, kept the time, and explained what was being said.', '[For the chair](/sheets/chair)'],
+      ],
+      from: [own('internationalcollab')],
+    },
+    {
+      kind: 'list', name: 'What to bear in mind',
+      lines: [
+        'The units chose the recordings themselves, so they may show the work at its best.',
+        'Some of the people already knew each other.',
+        'Both units had years of experience with their own sessions. For a unit that is new to it, it may go differently.',
+        'The two researchers who chaired the sessions also wrote down what came out of them. Only what the participants had agreed on was included.',
+        'It took a great deal of organising, and fewer nurses from Vienna could come.',
+      ],
+      from: [own('internationalcollab')],
     },
   ],
   [ADVICE]: [
@@ -152,7 +407,7 @@ const PARTS = {
 };
 
 /** In the order of the contents: [the place of the story whose picture stands beside it, the page] (travelling/site.js). */
-export const SOURCE_HOMES = [['together', GUIDELINE], ['offer', ADVICE]];
+export const SOURCE_HOMES = [['film', REVIEW], ['rounds', INTERVIEWS], ['teach', POINTS], ['together', GUIDELINE], ['wider', CORDS], ['packet', TOGETHER], ['offer', ADVICE]];
 export const isSource = (slug) => Object.hasOwn(SOURCE_PLACES, slug);
 /** Of a paper's page, where it was published, for a tag at a link to it: “BMJ Open Quality, 2024”. */
 export const publishedIn = (slug) => { const it = publicationRecords[SOURCE_PLACES[slug]?.paper]; return it ? `${it.journal}, ${it.year}` : null; };
@@ -172,8 +427,7 @@ export function sourceParts(places, more) {
   return Object.fromEntries(Object.entries(PARTS).map(([slug, parts]) => {
     const { paper } = SOURCE_PLACES[slug];
     if (paper) {
-      const source = { practicalguidance: 'Paper 4' }[paper];
-      const rows = named(source, here).map(([page, its]) => [places[page].title, linked(page, its, 'The answer itself')]);
+      const rows = named(SOURCE_PLACES[slug].as, here).map(([page, its]) => [places[page].title, linked(page, its, 'The answer itself')]);
       return [slug, [...parts, { kind: 'table', name: 'Where we’ve used it', own: true, uses: true, heads: ['On the page', 'Under'], rows }]];
     }
     return [slug, parts.map(({ source, note, ...part }) => {

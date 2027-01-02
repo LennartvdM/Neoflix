@@ -19,8 +19,8 @@ One of them was that the nurse knows the baby best, and could take the lead in s
   { id: 'longer', title: 'Some things take longer', text: `Communication was a theme that kept coming back, also after good examples had been added to the training.
 
 So they introduced a time-out before a procedure: who does what, and is everything there. They tried out the checklist on camera, reviewed that recording as well and adjusted it. Introducing it took up to six months.` },
-  { id: 'questions', title: 'Some points were questions', text: `Six of the 120 went to an expert, another unit or the research team, and sometimes a study comes out of that. An older example is the question whether closed vocal cords keep air out of the lungs of very preterm infants, which had come up in earlier recordings of births. Leiden looked at it with ultrasound in twenty infants. In those who were apnoeic, the cords were closed for a median of 93 percent of the time during ventilation. [The study of the vocal cords](/publications/driving-research)` },
-  { id: 'source', title: '', text: `The 120 points: Leiden, 2021 to 2022, after [“Record, reflect and refine”](/publications/record-reflect-refine) (2024). The words are ours, and so is what the people in the drawings hold up or carry.` },
+  { id: 'questions', title: 'Some points were questions', text: `Six of the 120 went to an expert, another unit or the research team, and sometimes a study comes out of that. An older example is the question whether closed vocal cords keep air out of the lungs of very preterm infants, which had come up in earlier recordings of births. Leiden looked at it with ultrasound in twenty infants. In those who were apnoeic, the cords were closed for a median of 93 percent of the time during ventilation. [The study of the vocal cords](/questions/driving-research)` },
+  { id: 'source', title: '', text: `The 120 points: Leiden, 2021 to 2022, after [“Record, reflect and refine”](/questions/record-reflect-refine) (2024). The words are ours, and so is what the people in the drawings hold up or carry.` },
   { id: 'film', title: '', text: `Ruben, in the middle, after a session on his own recording. Much of what people pick up is like this, too small for a protocol.` },
   { id: 'unknown', title: 'What we don’t know', text: `Mainly whether any of this made a difference to the babies, since the study looked at what the team noticed and what was done about it. It would also be interesting to know which of the changes are still in place.` },
 ];
@@ -49,8 +49,8 @@ export const DRAWN = [
 export const OTHERS = {
   title: 'And the other units?',
   units: [
-    { id: 'vienna', name: 'Vienna', text: 'watched together with Leiden, five times. Of nineteen differences, seven led to something new on one side or both. The other twelve stayed as they were: Leiden sutures the ET tube, Vienna tapes it. [The paper about it](/publications/international-collaboration)' },
-    { id: 'melbourne', name: 'Melbourne', text: 'made a 45-minute film of highlights for its resuscitation training. An estimated 380 people have seen it. [Melbourne’s own page](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-melbourne-australia)' },
-    { id: 'philadelphia', name: 'Philadelphia', text: 'reports very well attended sessions that get the professions talking to each other. Its page doesn’t name specific changes. [Philadelphia’s own page](/toolbox/level-1-fundamentals/4.-learning-from-success-stories/nicu-in-philadelphia-pennsylvania-usa)' },
+    { id: 'vienna', name: 'Vienna', text: 'watched together with Leiden, five times. Of nineteen differences, seven led to something new on one side or both. The other twelve stayed as they were: Leiden sutures the ET tube, Vienna tapes it. [The paper about it](/questions/international-collaboration)' },
+    { id: 'melbourne', name: 'Melbourne', text: 'made a 45-minute film of highlights for its resuscitation training. An estimated 380 people have seen it. [Melbourne’s own page](/sheets/melbourne)' },
+    { id: 'philadelphia', name: 'Philadelphia', text: 'reports very well attended sessions that get the professions talking to each other. Its page doesn’t name specific changes. [Philadelphia’s own page](/sheets/philadelphia)' },
   ],
 };

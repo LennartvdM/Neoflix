@@ -236,6 +236,11 @@ export const BESIDE = [
   ['other-uses', 'From a recording to a study', [['does-it-help', 'does-it-work', 'What we know so far'], ['asking-first', 'the-familys-say', 'What the units ask']]],
   // The pages the sources lead to lie on no thread: what one would go and do with it.
   ['practical-guidance', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['does-it-help', 'does-it-work', 'What we know so far']]],
+  ['narrative-review', null, [['does-it-help', 'does-it-work', 'What the studies found'], ['other-departments', 'elsewhere', 'Where else it has been done']]],
+  ['providers-perspective', null, [['asking-first', 'the-staffs-say', 'Asking three times, as in Leiden'], ['your-own-ward', 'how-to-begin', 'Step by step']]],
+  ['record-reflect-refine', null, [['doctors-and-nurses', 'what-changed', 'How it came to a time-out'], ['does-it-help', 'does-it-work', 'What we know so far']]],
+  ['driving-research', null, [['does-it-help', 'does-it-work', 'What we know so far']]],
+  ['international-collaboration', null, [['vienna', 'two-units', 'What a guideline doesn’t show'], ['your-own-ward', 'how-to-begin', 'Step by step']]],
   ['advice-from-leiden', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['asking-first', 'the-staffs-say', 'Asking three times, as in Leiden']]],
   // The FAQ is about Neoflix itself: its words are like those of nothing else, so all of it is by hand.
   ['about-neoflix', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['does-it-help', 'does-it-work', 'What we know so far']]],

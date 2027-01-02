@@ -1278,7 +1278,7 @@ So the sessions changed along the way. They added a closing round, in which the 
         { title: 'Something keeps coming back', text: 'On recordings of births, ventilating very preterm babies through a mask often did little as long as they didn’t breathe themselves. Something seemed to be in the way.' },
         { title: 'It becomes a question', text: 'Could it be that their vocal cords are closed? In animals that had been seen already.' },
         { title: 'You look at it properly', text: 'Leiden did so with ultrasound, in twenty babies born before thirty weeks. The ethics committee had approved it, and parents had given consent before the birth. That takes patience: 68 couples had agreed, and in the end twenty babies could take part, for instance because many were born later than thirty weeks after all.' },
-        { title: 'There’s an answer', text: 'In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation. When they were closed, less air went in. [The study](/publications/driving-research) is on this site.' },
+        { title: 'There’s an answer', text: 'In the eight babies who weren’t breathing, the cords were closed for a median of 93 percent of the time during ventilation. When they were closed, less air went in. [The study](/questions/driving-research) has a page of its own.' },
         { title: 'And you can look again', text: 'If practice changes because of it, new recordings can show whether that helps.' },
       ],
       from: ['Paper 5'],

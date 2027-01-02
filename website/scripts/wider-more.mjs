@@ -11,7 +11,7 @@ import { MORE } from '../wider/content/more.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
 import { SHEETS } from '../wider/content/sheets.js';
-import { isSource } from '../wider/content/sources.js';
+import { JOURNALS, PDF, isSource } from '../wider/content/sources.js';
 import { STRETCHES, cueOf } from '../travelling/reel/moments.js';
 import { signsWrong } from '../travelling/reel/signs.js';
 
@@ -24,7 +24,7 @@ const from = joined ? 'website/wider/sources' : 'website/system/content';
 /** Only what may be quoted: the two papers under a publisher's licence are not here. */
 const paper = (id) => JSON.parse(read(`${from}/${joined ? '' : 'readings/'}${id}.json`)).sections.flatMap((s) => s.passages.map((p) => p.text)).join('\n');
 const docs = (dir) => readdirSync(resolve(root, dir), { recursive: true }).filter((f) => f.endsWith('.md')).map((f) => read(`${dir}/${f}`)).join('\n');
-const QUOTED = { 'Paper 1': () => paper('narrative'), 'Paper 4': () => paper('practicalguidance'), 'BMJ Open Quality 2024': () => paper('practicalguidance'), 'Paper 5': () => paper('drivingresearch'), 'Paper 6': () => paper('internationalcollab'), film: () => read(`${from}/session-film.js`) };
+const QUOTED = { 'Paper 1': () => paper('narrative'), 'Paper 4': () => paper('practicalguidance'), 'Paper 5': () => paper('drivingresearch'), 'Paper 6': () => paper('internationalcollab'), film: () => read(`${from}/session-film.js`), ...Object.fromEntries(JOURNALS.filter(({ id }) => PDF[id]).map(({ name, id }) => [name, () => paper(id)])) };
 const KINDS = { table: ['name', 'heads', 'rows'], steps: ['name', 'steps'], list: ['name', 'lines'], number: ['figure', 'what'], passage: ['text', 'who'], history: ['name', 'text'], dialogue: ['name', 'lines'], text: ['name', 'text'], clip: ['name', 'clips'] };
 
 const wrong = signsWrong(MORE);
@@ -61,7 +61,7 @@ for (const [slug, more] of Object.entries(MORE)) {
 if (!count) wrong.push('there is nothing');
 // The toolbox (tools.js): what it names is there. And looking something up (find.js) leads where somebody would expect it to, first or second.
 for (const { name, of } of TOOLS) for (const { sheet, page, part } of of) if (sheet ? !SHEETS[sheet] : !MORE[page]?.some((x) => x.name === part)) wrong.push(`tools, ${name}: ${sheet || `${page}, ${part}`} isn't there`);
-for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'], ['GoPro', 'what-is-recorded'], ['what does it cost', 'what-it-costs'], ['psychological safety', 'the-room'], ['GDPR', 'the-familys-say'], ['chair', 'chair'], ['delete', 'kept-for'], ['debriefing', 'we-debrief'], ['evidence', 'does-it-work'], ['parents', 'the-familys-say', 'the-family-sees-it'], ['vocal cords', 'other-uses'], ['usb', 'kept-for'], ['settings', 'what-is-recorded'],
+for (const [asked, ...where] of [['consent', 'the-staffs-say', 'the-familys-say'], ['GoPro', 'what-is-recorded'], ['what does it cost', 'what-it-costs'], ['psychological safety', 'the-room'], ['GDPR', 'the-familys-say'], ['chair', 'chair'], ['delete', 'kept-for'], ['debriefing', 'we-debrief'], ['evidence', 'does-it-work'], ['parents', 'the-familys-say', 'the-family-sees-it'], ['vocal cords', 'other-uses', 'driving-research'], ['usb', 'kept-for'], ['settings', 'what-is-recorded'],
   // As a visitor would ask it, in a whole sentence.
   ['can parents refuse', 'the-familys-say'], ['what if someone makes a mistake on video', 'a-mistake'], ["my colleagues don't want to be filmed", 'the-staffs-say', 'being-recorded'], ['who watches the video', 'kept-for', 'the-room'],
   ['how long do you keep the videos', 'kept-for'], ['template', 'agreement', 'proposal'], ['mortality', 'does-it-work'], ['residents', 'the-room', 'the-first-look', 'what-it-costs'], ['where do I start', 'how-to-begin'], ['Which camera do we need?', 'what-is-recorded'], ['proof', 'does-it-work'], ['cheap camera', 'what-it-costs', 'what-is-recorded'], ['low resource', 'like-ours'], ['simulation', 'elsewhere'], ['can I practise without a patient', 'elsewhere'], ['tunnel vision', 'we-debrief'], ['adult patients', 'elsewhere'], ['death of a baby', 'a-mistake'], ['stress after a bad outcome', 'a-mistake'], ['operating room', 'elsewhere'], ['my colleagues are not interested', 'how-to-begin'], ['new colleagues', 'other-uses'], ['another department', 'elsewhere'],

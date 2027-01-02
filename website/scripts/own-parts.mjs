@@ -8,13 +8,11 @@ import { MORE } from '../wider/content/more.js';
 import { SOURCES, STORY, UNITS } from '../travelling/places.js';
 import { OLD, content } from '../framer/content.mjs';
 
-const P = '/publications';
 const F = '/toolbox/level-1-fundamentals/';
 const A = '/toolbox/level-2-in-action/';
 const G = '/toolbox/level-3-growth/';
 /** Old pages that have no page here yet. */
 const WAITING = [
-  P, ...['narrative-review', 'providers-perspective', 'record-reflect-refine', 'driving-research', 'international-collaboration'].map((x) => `${P}/${x}`),
   ...['1.1-beyond-the-procedure', '1.2-use-cases', '1.3-history-of-videorecording-in-healthcare', '1.4-unburdening-the-process'].map((x) => `${F}1.-preproduction/${x}`),
   ...['2.1-pioneer-team', '2.2-gaining-team-buy-in', '2.3-tips-and-tricks'].map((x) => `${F}2.-planning-your-initiative/${x}`),
   ...['3.2-simple', '3.3-small'].map((x) => `${F}3.-safe-simple-and-small/${x}`),

@@ -44,20 +44,22 @@ the session. It doesn't go on a page, and not on the list of questions for Veerl
 | Where a name leads | `LINKS` and `NAMES` in `content/places.js`; `SOURCES` in `travelling/places.js` (the film's) |
 | The check | `scripts/own-parts.mjs`, in `build.sh`: a link to the old site fails the build unless the old page is in its list `WAITING`, which only gets shorter. `--list` says what still leads where |
 
-**To make the next paper:** its parts in `PARTS`, its place in `SOURCE_PLACES` and `SOURCE_HOMES`, its journal's name in `LINKS` and `NAMES`, its number in `sourceParts`, and `SOURCES`/`LINKS` to the new address. Then its line goes from `WAITING`.
+**To make the next paper:** its parts in `PARTS`, its place in `SOURCE_PLACES` (`as`: its name in `from`) and `SOURCE_HOMES`, something to stand beside it in `BESIDE` (`travelling/threads.js`), and `SOURCES`/`LINKS` to the new address. Then its line goes from `WAITING`.
 
 ## In Framer
 
 - The pages and parts are rows like the others. Their Chapter is "Where it comes from", which the contents page there has no list for yet: a fourth one, filtered on that.
 - The four PDFs have to go up once (`framer/send.mjs` names them under "by themselves"). Until they are in `on-framer.json` "as a PDF" leads to the journal there.
-- `moved.html` can send `/publications/<name>` to `/questions/<name>` once all six are there, and the old toolbox's addresses to their page (`content/from-toolbox.js`).
+- `moved.html` sends `/publications/<name>` to `/questions/<name>`: our copy does, Framer's own has to be replaced by it at a release. The old toolbox's addresses could go to their page too (`content/from-toolbox.js`).
 
 ## Still to do
 
-The other five papers, and the other 23 pages of the toolbox as parts of the advice page (or, where a study says it, that study as the source). `/publications`, which the FAQ links to, becomes the list on the contents. And the words "the old toolbox" in notes on the pages.
+The other pages of the toolbox as parts of the advice page (or, where a study says it, that study as the source). And the words "the old toolbox" in notes on the pages.
 
 ## Log
 
+- **2027-01-02, all six papers.** The review, the interviews, record-reflect-refine, the vocal cords, and Leiden and Vienna. Nothing leads to `/publications` any more; 135 links to the old site became 39, all of them to the toolbox. From the two papers under a publisher's licence
+  nothing is quoted, and their pages rest on our own notes (`system/content/readings/`). What the papers say differently from each other (47 or 48 procedures, who took over whose face masks) isn't decided here: it's on the list for Veerle already.
 - **2027-01-01, the shape and two pages.** The guideline (59 links) and the advice page with its first three parts (25 links: 3.1, quick start, the FAQ). 222 links to the old site became 138. Every page's list "In the old toolbox" went from under its sources: on neoflix.care that
   led to the old site as well, and what was worth having there is on the page itself.
   Also: the first column of a table gets at least 188 px (`layout.css`), because long names were squeezed in a narrow frame as soon as a table with two columns had no figure in its place. The checks are green; `travelling-pages` has one fault

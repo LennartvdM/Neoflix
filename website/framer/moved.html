@@ -4,6 +4,9 @@
 (function () {
   if (!/^\/(toolbox|publications|papers|neoflix|privacy|contact|previews|docs-assets)([\/-]|$)/i.test(location.pathname)) return;
   document.documentElement.style.visibility = 'hidden';
+  // (Each paper has its page here, under the same name.)
+  var paper = /^\/publications\/(narrative-review|providers-perspective|record-reflect-refine|practical-guidance|driving-research|international-collaboration)\/?$/i.exec(location.pathname);
+  if (paper) return void location.replace('/questions/' + paper[1].toLowerCase());
   location.replace('https://neoflixduplicate.netlify.app' + location.pathname + location.search + location.hash);
 })();
 </script>

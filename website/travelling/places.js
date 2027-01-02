@@ -525,11 +525,11 @@ export function answerOf(q, u) {
  * build when a page is not there.
  */
 export const SOURCES = {
-  "Paper 1": { to: "/publications/narrative-review", title: "Video recording emergency care and video-reflection to improve patient care" },
-  "Paper 2": { to: "/publications/providers-perspective", title: "Using the providers’ perspective on video review of neonatal procedures to create a roadmap" },
-  "Paper 3": { to: "/publications/record-reflect-refine", title: "Record, reflect and refine" },
+  "Paper 1": { to: "/questions/narrative-review", title: "Video recording emergency care and video-reflection to improve patient care" },
+  "Paper 2": { to: "/questions/providers-perspective", title: "Using the providers’ perspective on video review of neonatal procedures to create a roadmap" },
+  "Paper 3": { to: "/questions/record-reflect-refine", title: "Record, reflect and refine" },
   "Paper 4": { to: "/questions/practical-guidance", title: "Implementing and redefining video review of real-time neonatal procedures using action research" },
-  "Paper 6": { to: "/publications/international-collaboration", title: "International Multicenter Video Review on Neonatal Procedures" },
+  "Paper 6": { to: "/questions/international-collaboration", title: "International Multicenter Video Review on Neonatal Procedures" },
   "Toolbox 2.3": { to: "/toolbox/level-1-fundamentals/2.-planning-your-initiative/2.3-tips-and-tricks", title: "Resources" },
   "Toolbox 3.1": { to: "/questions/advice-from-leiden#Making it safe", title: "Safe" },
   "Toolbox 3.2": { to: "/toolbox/level-1-fundamentals/3.-safe-simple-and-small/3.2-simple", title: "Simple" },
