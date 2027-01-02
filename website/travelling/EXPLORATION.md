@@ -5766,3 +5766,10 @@ The owner, of 516: "The rewind must be a 3D animation … an animation that look
 **At the fork** (the owner's picture): what comes down from the ceiling is cut off at the frame as well (`cut` in `fork.js`), and the rods reach the ceiling. In the same picture three questions hung out of their white label: a label is as wide as its words now, and the letters get smaller before it is wider than its room.
 
 Seen only in the test browser, at a few pictures a second: how fast it feels is for a real machine.
+
+### 518. Paused on the way (2027-01-02)
+
+**The owner**, with two pictures: "if I pause and play during the auto play the starting surgery scene appears on top of everything else … And they persist throughout the rewind". Two things lay over each other.
+**The opening's video** (`film/Opening.jsx`) was put there anew after every pause, on a visit that began at the beginning: it was away only while everything stood still. Once the film itself plays it never comes back (`Film.jsx`). It was so since there is a video; the four units and the rewind made it plain to see.
+**The doctor of the place before**: a pause on the way sets the film's clock back, and whoever one scene takes over from another then never got to the end of that (`ago` in `film/kit.js`, for the four who do so). He stood among the four units with the first thought over his head.
+Paused on the way from nine places: clean. `scripts/travelling-autoplay.mjs --only pause` is there for the first of the two.

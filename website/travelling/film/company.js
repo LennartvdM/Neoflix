@@ -18,7 +18,7 @@
  *   them.heard[i]               what they have over their head (thinker.js, `same`)
  */
 import * as THREE from 'three';
-import { ROLE, clamp, ease, grow, mix, person } from './kit.js';
+import { ROLE, ago, clamp, ease, grow, mix, person } from './kit.js';
 import { thinker } from './thinker.js';
 
 /** Where they stand, turned a little to us. The first is the student. */
@@ -82,7 +82,7 @@ function make(scene) {
       const p = people[i];
       const s = { ...REST, ...BESIDE[i], ...how };
       delete s.tone;
-      const k = clamp((clock - since) / TAKEN);
+      const k = clamp(ago(clock, since) / TAKEN);
       if (k < 1 && from[i]) for (const f in s) s[f] = mix(from[i][f], s[f], ease.io(k));
       shown[i] = s;
       [seen, drawn] = [clock, clock];

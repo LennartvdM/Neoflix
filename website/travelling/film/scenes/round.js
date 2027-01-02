@@ -12,7 +12,7 @@
  *     .take(group, clock)  this scene has them now
  *     .put(i, how, clock)  number i sits, stands, leans, holds like this (thinker.js, REST)
  */
-import { clamp, ease, mix, span } from '../kit.js';
+import { ago, clamp, ease, mix, span } from '../kit.js';
 import { wide } from '../acting.js';
 import { meeting } from '../meeting.js';
 
@@ -95,7 +95,7 @@ function make(room) {
     put(i, how, clock) {
       const s = { ...REST, ...how };
       const was = from[i];
-      const k = was ? ease.io(clamp((clock - since) / 0.7)) : 1;
+      const k = was ? ease.io(clamp(ago(clock, since) / 0.7)) : 1;
       if (k < 1) {
         for (const f in s) s[f] = f === 'l' || f === 'r' ? s[f].map((v, n) => mix(was[f][n], v, k)) : f === 'turn' ? s.turn + near(was.turn - s.turn) * (1 - k) : mix(was[f], s[f], k);
       }

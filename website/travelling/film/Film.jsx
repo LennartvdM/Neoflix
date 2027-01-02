@@ -511,7 +511,8 @@ export default function Film({ scene, unit, round = 0, begins, back, next, shown
       ) : null}
       {left && !gone && shown && left.w === w && left.h === h ? <div className="trv-left" ref={(el) => el?.replaceChildren(left.picture)} aria-hidden="true" /> : null}
       <canvas ref={canvasRef} className={`trv-film${open && shown ? ' shown' : ''}`} data-plays={plays || undefined} aria-hidden="true" />
-      {first && !still ? <Opening frame={frame} w={w} h={h} light={isLight()} api={bakedRef} begun={() => setBaked(true)} calm={calmRef.current.says} /> : null}
+      {/* (Once the film itself plays it never comes back: after a pause it was put there anew, and played on top of wherever one was. The owner, 2027-01-02.) */}
+      {first && !still && !plays ? <Opening frame={frame} w={w} h={h} light={isLight()} api={bakedRef} begun={() => setBaked(true)} calm={calmRef.current.says} /> : null}
     </>
   );
 }

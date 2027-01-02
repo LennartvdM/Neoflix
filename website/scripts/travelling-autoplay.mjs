@@ -1,14 +1,14 @@
 /**
  * travelling-autoplay.mjs — the story by itself (travelling/autoplay.js), as on a stand: it walks on, is run back after the four units and begins again; whoever
  * touches it has it in hand; Space stops it; the logo runs it back from the middle, and pressed twice one is there at once; "Skip to the end" is the four units; without motion it goes round as well. Needs dist/ served.
- *   node scripts/travelling-autoplay.mjs [--base http://localhost:4179] [--only loop,hand,middle,twice,end,still,phone]
+ *   node scripts/travelling-autoplay.mjs [--base http://localhost:4179] [--only loop,hand,middle,twice,end,pause,still,phone]
  */
 import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const arg = (name, or) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : or);
 const base = arg('--base', 'http://localhost:4179');
-const only = arg('--only', 'loop,hand,middle,twice,end,still,phone').split(',');
+const only = arg('--only', 'loop,hand,middle,twice,end,pause,still,phone').split(',');
 const faults = [];
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const at = (page) => page.evaluate(() => ({
@@ -89,6 +89,27 @@ const checks = {
     await page.locator('.trv-wayin__skip').dispatchEvent('click');
     await until(page, 'end: it leads to the four units', (x) => /four units/i.test(x.place), 30);
     if (await page.locator('.trv-wayin__skip').count()) faults.push('end: it still offers to skip');
+  },
+  // Paused and on again, on a visit that began at the beginning: the opening's video (film/Opening.jsx) is not put over it a second time. (The owner saw it, over the four units and through the whole rewind.)
+  async pause() {
+    const page = await opens('moment');
+    const over = async (when) => { if (await page.locator('.trv-opening').count()) faults.push(`pause: ${when}, the opening's video lies over the film`); };
+    await page.waitForFunction(() => document.querySelector('.trv-film')?.dataset.plays, null, { timeout: 60000 });
+    await page.locator('.trv-wayin__skip').dispatchEvent('click');
+    await until(page, 'pause: at the four units', (x) => /four units/i.test(x.place), 30);
+    await PRESS(page);
+    for (const name of ['Pause', 'Play']) {
+      await page.locator(`.trv-moves[aria-label="${name}"]`).first().dispatchEvent('click');
+      await page.waitForTimeout(3500);
+    }
+    await over('after a pause');
+    if ((await at(page)).says !== 'true') faults.push('pause: autoplay went off with it');
+    await LOGO(page);
+    await until(page, 'pause: it is run back', (x) => x.rewinds, 12);
+    await page.waitForTimeout(1500);
+    await over('while it is run back');
+    await until(page, 'pause: at the beginning again', (x) => !x.rewinds && /in the room/i.test(x.place), 60);
+    await over('at the beginning');
   },
   async still() {
     const page = await opens('units', { reducedMotion: 'reduce' });

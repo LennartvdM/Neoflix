@@ -28,6 +28,9 @@ export const ROLE = { doctor: INK.iris, nurse: '#74bcc6', family: INK.porcelain,
 
 // ── time ─────────────────────────────────────────────────────────────
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+/** How long ago second `since` was, for whoever takes somebody over from another scene. Where the film is paused on the way its clock is set back (stage.js, `still`): then that is long over.
+ * (It never came to an end: the doctor stood among the four units with the thought of the first place over his head. The owner, 2027-01-02.) */
+export const ago = (clock, since) => (clock < since ? Infinity : clock - since);
 export const mix = (a, b, k) => a + (b - a) * k;
 /** The curve of CSS's cubic-bezier(x1, y1, x2, y2). */
 const bezier = (x1, y1, x2, y2) => {

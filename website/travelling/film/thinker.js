@@ -18,7 +18,7 @@
  */
 import * as THREE from 'three';
 import { leads } from './pointing.js';
-import { INK, LARGE, ROLE, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3, asDrawn } from './kit.js';
+import { INK, LARGE, ROLE, ago, ball, clamp, clay, ease, glow, hoop, mix, person, slab, v3, asDrawn } from './kit.js';
 import { gives } from './notice.js';
 import { CLOUD, SCREEN, headcam } from './headcam.js';
 import { wide } from './acting.js';
@@ -192,7 +192,7 @@ function make(scene) {
     /** How they stood there last. */
     was: () => shown,
     put(how, clock) {
-      const k = takes > 0.02 ? clamp((clock - since) / takes) : 1; // (at once is from the first picture on)
+      const k = takes > 0.02 ? clamp(ago(clock, since) / takes) : 1; // (at once is from the first picture on)
       const s = { ...REST, ...how };
       const old = from || { ...s, size: 0, bubble: 0 };
       if (k < 1) for (const f in s) s[f] = mix(old[f], s[f], ease.io(HANDS.has(f) ? clamp(k * 2.4) : k));

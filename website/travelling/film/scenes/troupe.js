@@ -14,7 +14,7 @@
  *   stretched(them)             the three of company.js, who can now stretch (`tall`) and hold their head to one side (`tilt`)
  */
 import * as THREE from 'three';
-import { HEAD, asDrawn, clamp, ease, grow, mix, onBody, seg, v3 } from '../kit.js';
+import { HEAD, ago, asDrawn, clamp, ease, grow, mix, onBody, seg, v3 } from '../kit.js';
 import { wide } from '../acting.js';
 
 export const REST = { x: 0, y: 0, z: 0, turn: 0, roll: 0, look: 0, down: 0, tilt: 0, lean: 0, tall: 1, size: 1 };
@@ -100,7 +100,7 @@ export function stretched(them) {
     },
     put(i, { l = EASY.l, r = EASY.r, tilt = 0, tall = 1, ...how }, clock) {
       them.put(i, { ...how, lx: l[0], ly: l[1], lz: l[2], rx: r[0], ry: r[1], rz: r[2] }, clock);
-      const k = was ? ease.io(clamp((clock - since) / TAKEN)) : 1;
+      const k = was ? ease.io(clamp(ago(clock, since) / TAKEN)) : 1;
       now[i] = { tall: k < 1 ? mix(was[i].tall, tall, k) : tall, tilt: k < 1 ? mix(was[i].tilt, tilt, k) : tilt };
       hold(people[i], now[i].tall, now[i].tilt);
     },
