@@ -102,7 +102,7 @@ export const ROUTE_META = {
     canonicalPath: '/toolbox',
   },
   '/travelling': {
-    title: `Four units, the same questions | ${SITE_NAME}`,
+    title: `Four units answer the same questions | ${SITE_NAME}`,
     description:
       'A design study: how four neonatal units answer the same questions about recording and reviewing care, as places you travel between.',
     // A design study whose answers are shortened, not the researcher's

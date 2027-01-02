@@ -33,7 +33,7 @@ export const OWN_SHEETS = {
     use: 'To begin in the last five minutes, and to finish a few days later with a small group. The second part is for one point: copy it for each of the others.',
     parts: [
       { name: 'The session', fill: [
-        ['When, and about which procedure', 'you’ll need this to find it back'],
+        ['When and about which procedure', 'you’ll need this to find it back'],
         ['Who writes this down', 'somebody else than the chair, if you can'],
       ] },
       { name: 'One point', fill: [
@@ -44,7 +44,7 @@ export const OWN_SHEETS = {
         ['When we look again', 'on a recording of the same procedure'],
         ['Had it changed by then?', 'if not, it goes round once more'],
       ] },
-      { name: 'Where each kind goes, in Leiden', lines: [
+      { name: 'Where each kind goes in Leiden', lines: [
         'A tip goes to everybody, by email, in the newsletter or on a poster.',
         'Something to practise goes into a training, or something is made for it, such as a short film.',
         'A protocol or equipment is discussed in a larger staff meeting first, because only part of the team was at the session.',

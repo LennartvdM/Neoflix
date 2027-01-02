@@ -20,7 +20,7 @@ export default function Lookup() {
     <div className="trv trv-pg nfx-figure nfx-lookup">
       <section className="trv-pg__lookup" role="search">
         <label htmlFor="trv-lookup">Look something up</label>
-        <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="A word, or a whole question" autoComplete="off" spellCheck="false" enterKeyHint="search" />
+        <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="A word or a whole question" autoComplete="off" spellCheck="false" enterKeyHint="search" />
         {words ? null : <p className="trv-pg__ask">For instance {ASK.map(([one]) => <button key={one} type="button" onClick={() => setAsked(one)}>{one}</button>)}</p>}
         <div aria-live="polite">
           {found && !found.length ? <p className="trv-pg__small">Nothing on these pages about “{words}”. Everything there is stands below, in the story’s order and by the moment you need it.</p> : null}

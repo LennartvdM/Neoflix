@@ -22,7 +22,6 @@
  */
 
 import { FAQ, FAQ_PLACE } from './faq.js';
-import { SHORT, SHORT_PLACE } from './in-short.js';
 import { MADE, MADE_PLACE } from './made.js';
 import { ADVICE, ADVISED, JOURNALS, SOURCE_PLACES } from './sources.js';
 
@@ -39,7 +38,7 @@ export const WELCOME = {
   title: 'Record, reflect, refine',
   text: `Every other week, doctors and nurses of the neonatal unit in Leiden look back at recordings of their own work. They call it Neoflix. Units in Vienna, Philadelphia and Melbourne do something similar, each in its own way.
 
-It comes down to three steps.`,
+It comes down to three steps. Every chapter below belongs to one of them, or to what comes before and around them.`,
   // After pages/neoflix/content.js (contact) and the toolbox's first page.
   who: 'This comes out of the PhD research of Dr. Veerle Heesters at the neonatal department of Leiden University Medical Center, under the guidance of Professor Arjan te Pas and Dr. Ruben Witlox. The KNAW Van Walree Fund supported the website.',
   mail: 'info@neoflix.care',
@@ -73,11 +72,11 @@ export const GROUPS = [
     places: ['being-recorded', 'the-staffs-say', 'the-familys-say', 'the-family-sees-it', 'kept-for', 'a-mistake'],
   },
   {
-    name: 'Starting, and going on',
+    name: 'Starting and going on',
     intro: 'For heads of department, for a first recording, and for later.',
     places: ['to-decide', 'like-ours', 'how-to-begin', 'to-keep-going', 'other-uses', 'two-units', 'elsewhere'],
   },
-  { name: 'About Neoflix', intro: 'Who pays for it, and what you may use.', places: [FAQ, MADE, SHORT] },
+  { name: 'About Neoflix', intro: 'Who pays for it, and what you may use.', places: [FAQ, MADE] },
   { name: 'Where it comes from', intro: 'The papers, and the advice from Leiden.', places: Object.keys(SOURCE_PLACES) },
 ];
 
@@ -150,7 +149,7 @@ In practice, error is a smaller part of it than you might expect. Mostly it’s 
   },
   'being-recorded': {
     title: 'Being recorded yourself',
-    text: `In Leiden, a recording in which you can be recognised isn’t made or shown without you agreeing to it. You’re asked [three times](/questions/the-staffs-say#Asking three times, as in Leiden): beforehand, when you’ve seen it, and once more before a session. Below we go through it from the first question until it’s deleted.
+    text: `In Leiden, a recording in which you can be recognised isn’t made or shown without you agreeing to it. You’re asked [three times](/questions/the-staffs-say#Asking three times): beforehand, when you’ve seen it, and once more before a session. Below we go through it from the first question until it’s deleted.
 
 People there saw things they did without being aware of it, and some took away a tip that they could use straight away.
 
@@ -185,7 +184,7 @@ Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia 
 
 One of them [chairs](/sheets/chair), and opens with a few ground rules: be specific, describe rather than judge, and talk about what was done instead of who did it. The rules matter most when somebody is worried, as in the exchange from the film below. It’s about a procedure by Ruben, one of their colleagues. The senior nurse is asked to put it differently, and ends up with the same concern in a form that Ruben can answer.
 
-Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It needs [attention for as long as you go on](/questions/to-keep-going#Once in a while, together).`,
+Nearly everybody who filled in the questionnaire felt safe enough to speak. When people held back it was mostly because they felt inexperienced, and joining online didn’t make it any easier. It needs [attention for as long as you go on](/questions/to-keep-going#Looking back together now and then).`,
     open: 'Whether mixed sessions work better than separate ones, which nobody has compared as far as we know.',
     from: ['Paper 4', 'Paper 2', 'Paper 3', 'film', 'Leiden'],
     sheets: ['afterwards'],
@@ -297,7 +296,7 @@ The recordings were anonymised and only shared on screen, so they never left the
     title: 'Outside neonatology',
     text: `We can only speak from experience about neonatal units, since that’s what [all four of them](/questions/like-ours) are. Recording and review has been studied in other places as well, including trauma, obstetrics, paediatrics and resuscitation teams, and some of that work goes back to the 1960s.
 
-Much of what you’ll find here is about working with colleagues, such as [asking for their consent](/questions/the-staffs-say#Asking three times, as in Leiden), [watching it with them first](/questions/the-first-look#From the recording to the session) and [discussing each other’s work](/questions/the-room), and we’d expect that to be much the same elsewhere. There’s [a trauma team that was asked about it](/questions/the-staffs-say#In a team that was new to it) before and after they began. Consent from patients is different, because yours can often speak for themselves. Further down is what some of them said when they were asked.
+Much of what you’ll find here is about working with colleagues, such as [asking for their consent](/questions/the-staffs-say#Asking three times), [watching it with them first](/questions/the-first-look#From the recording to the session) and [discussing each other’s work](/questions/the-room), and we’d expect that to be much the same elsewhere. There’s [a trauma team that was asked about it](/questions/the-staffs-say#In a team that was new to it) before and after they began. Consent from patients is different, because yours can often speak for themselves. Further down is what some of them said when they were asked.
 
 If you try it in your own field, we’d be interested to hear how it went.`,
     open: 'How it goes in a unit outside neonatal care that has begun with these pages.',
@@ -305,7 +304,6 @@ If you try it in your own field, we’d be interested to hear how it went.`,
   },
   [FAQ]: FAQ_PLACE,
   [MADE]: MADE_PLACE,
-  [SHORT]: SHORT_PLACE,
   ...SOURCE_PLACES,
 };
 
@@ -317,7 +315,7 @@ export const LINKS = {
   ...Object.fromEntries(JOURNALS.map((x) => [x.name, x.to])), // (a paper on its own page: sources.js)
   GDPR: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', 'Hollnagel 2015': 'https://www.england.nhs.uk/signuptosafety/wp-content/uploads/sites/16/2015/10/safety-1-safety-2-whte-papr.pdf',
   Leiden: '/sheets/leiden', Vienna: '/sheets/vienna', Philadelphia: '/sheets/philadelphia', Melbourne: '/sheets/melbourne', units: '/questions/like-ours', ...Object.fromEntries(Object.entries(ADVISED).map(([name, part]) => [name, `/questions/${ADVICE}#${part}`])), 'Peltier 1969': 'https://pubmed.ncbi.nlm.nih.gov/5788378/',
-  FAQ: `/questions/${ADVICE}#What people asked them`, 'Quick-start': `/questions/${ADVICE}#Starting, in short`,
+  FAQ: `/questions/${ADVICE}#What people asked them`, 'Quick-start': `/questions/${ADVICE}#How to start`,
   'Paper 5': '/questions/driving-research',
   'Root 2019': 'https://doi.org/10.3389/fped.2019.00294',
   'Dewar 2019': 'https://doi.org/10.29045/14784726.2019.09.4.2.4',
@@ -355,5 +353,5 @@ export const NAMES = {
   'Odongkara 2020': 'Practising in Uganda, Odongkara (2020)', 'Othman 2026': 'Trauma teams, a review, Othman (2026)',
   'Olson 2022': 'Recording in Uganda and Vietnam, Olson (2022)',
   'Hor 2014': 'An open ward in Sydney, Hor (2014)', 'Wyer 2024': 'A protocol acted out, Wyer (2024)', 'Wyer 2021': 'Protective clothing, Wyer (2021)',
-  Leiden: 'Leiden about itself', Vienna: 'Vienna about itself', Philadelphia: 'Philadelphia about itself', Melbourne: 'Melbourne about itself', units: 'The four units about themselves', film: 'The session film', FAQ: 'Advice from Leiden: what people asked', 'Quick-start': 'Advice from Leiden: starting, in short',
+  Leiden: 'Leiden about itself', Vienna: 'Vienna about itself', Philadelphia: 'Philadelphia about itself', Melbourne: 'Melbourne about itself', units: 'The four units about themselves', film: 'The session film', FAQ: 'Advice from Leiden: what people asked', 'Quick-start': 'Advice from Leiden: how to start',
 };

@@ -17,7 +17,7 @@ export const ADVISED = {
   'Toolbox 2.1': 'Who goes first',
   'Toolbox 2.3': 'An example of a trial',
   'Toolbox 3.1': 'Making it safe',
-  'Toolbox 3.2': 'Storing it, and editing',
+  'Toolbox 3.2': 'Storing and editing',
   'Toolbox 3.3': 'Sound',
   'Toolbox 5.1': 'Asking staff three times',
   'Toolbox 5.3': 'Asking staff three times',
@@ -25,8 +25,8 @@ export const ADVISED = {
   'Toolbox 7.2': 'Sound',
   'Toolbox 8.2': 'Picture',
   'Toolbox 8.3': 'While you’re recording',
-  'Toolbox 9': 'Storing it, and editing',
-  'Toolbox 9.2': 'Storing it, and editing',
+  'Toolbox 9': 'Storing and editing',
+  'Toolbox 9.2': 'Storing and editing',
   'Toolbox 10': 'Watching it first',
   'Toolbox 10.1': 'Watching it first',
   'Toolbox 11.1': 'Chairing a session',
@@ -171,7 +171,7 @@ const PARTS = {
       rows: [
         ['Trust', 'People can feel exposed, and fear negative comments. It helps to involve them in what it’s for.', '[What people were hesitant about](/questions/the-staffs-say#What people were hesitant about)'],
         ['Consent', 'Staff are nearly always asked. Asking the patient is often difficult in an emergency, and the rules differ by country and by hospital.', '[What the units ask](/questions/the-familys-say#What the units ask)'],
-        ['Confidentiality', 'Recordings are only for those who are allowed to see them, and only watched where that has been agreed.', '[How long, where, and for whom](/questions/kept-for#How long, where, and for whom)'],
+        ['Confidentiality', 'Recordings are only for those who are allowed to see them, and only watched where that has been agreed.', '[Where it’s kept and for how long](/questions/kept-for#Where it’s kept and for how long)'],
         ['Equipment', 'It has to work, and there has to be somewhere to store it. Every hospital finds its own way.', '[The equipment](/questions/what-is-recorded#The equipment)'],
         ['Time', 'Preparing a session takes a lot of it.', '[The hours in Leiden](/questions/what-it-costs#The hours in Leiden)'],
       ],
@@ -204,7 +204,7 @@ const PARTS = {
       kind: 'table', name: 'What they said', heads: ['', 'In short', 'More about it'],
       rows: [
         ['What you get out of it', 'They saw things they hadn’t been aware of, and how long something really took. Some could use a tip straight away.', '[What Leiden got out of it](/questions/being-recorded#What Leiden got out of it)'],
-        ['Doctors and nurses together', 'They heard why the others work the way they do.', '[Who comes, and how often](/questions/the-room#Who comes, and how often)'],
+        ['Doctors and nurses together', 'They heard why the others work the way they do.', '[Who comes and how often](/questions/the-room#Who comes and how often)'],
         ['Being recorded', 'Some were nervous. All of them said that they forgot the camera once they were working.', '[Does it get in the way?](/questions/being-recorded#Does it get in the way?)'],
         ['Agreeing to it', 'It was easier with colleagues they trusted. Nurses in particular had more confidence in it after they had attended a few sessions.', '[What people were hesitant about](/questions/the-staffs-say#What people were hesitant about)'],
         ['The chair', 'Above all somebody who keeps it respectful, brings in the quieter ones, and steps in when the tone changes.', '[For the chair](/sheets/chair)'],
@@ -215,7 +215,7 @@ const PARTS = {
       from: [own('providers')],
     },
     {
-      kind: 'list', name: 'What they advise, and what worked for them',
+      kind: 'list', name: 'Their advice and what worked for them',
       lines: [
         'Let people attend a few sessions before you ask them to be recorded.',
         'Keep it voluntary. In Leiden people were asked twice, for the recording and for showing it, and they valued that.',
@@ -304,7 +304,7 @@ const PARTS = {
       rows: [
         ['Telling the team', 'Everybody heard beforehand what it was for and what the rules were.', '[What you can tell the team](/sheets/team)'],
         ['Making it easy to record', 'Short manuals with the equipment, a reminder at the morning handover, and no more than one or two cameras. Separate microphones came later, because the sound wasn’t good enough.', '[On the day](/questions/what-is-recorded#On the day)'],
-        ['Asking for consent', 'A fixed order in which people are asked, so that everybody knew that nothing would be shown without their agreement.', '[Asking three times](/questions/the-staffs-say#Asking three times, as in Leiden)'],
+        ['Asking for consent', 'A fixed order in which people are asked, so that everybody knew that nothing would be shown without their agreement.', '[Asking three times](/questions/the-staffs-say#Asking three times)'],
         ['Watching it first', 'The people in a recording went through it with the chair before the session.', '[From the recording to the session](/questions/the-first-look#From the recording to the session)'],
         ['Keeping it safe', 'Three rules for feedback, and a chair who is trusted on the ward. Several doctors and nurses were trained for it and took turns.', '[For the chair](/sheets/chair)'],
         ['A time that suits both', 'Half an hour in the afternoon, when doctors and nurses could come. Others joined online.', '[Finding a time](/questions/what-it-costs#Finding a time)'],
@@ -370,7 +370,7 @@ const PARTS = {
       rows: [
         ['Something to compare', 'Two units with similar patients, and for each session one procedure that both do often.', '[How they went about it](/questions/two-units#How they went about it)'],
         ['A list beforehand', 'Made from both guidelines, and added to during the session.', '[What a guideline doesn’t show](/questions/two-units#What a guideline doesn’t show)'],
-        ['Consent for this use', 'The staff in a recording were told which one would be shown, and could say no. Parents were asked too, except in Leiden for recordings in which nobody can be recognised.', '[Asking three times](/questions/the-staffs-say#Asking three times, as in Leiden)'],
+        ['Consent for this use', 'The staff in a recording were told which one would be shown, and could say no. Parents were asked too, except in Leiden for recordings in which nobody can be recognised.', '[Asking three times](/questions/the-staffs-say#Asking three times)'],
         ['Nothing that leaves the hospital', 'What could identify a patient was blurred or cut out, and the recordings were only shown on a shared screen.', '[To arrange with IT](/questions/kept-for#To arrange with IT)'],
         ['A chair from each side', 'They introduced the case, kept the time, and explained what was being said.', '[For the chair](/sheets/chair)'],
       ],
@@ -390,7 +390,7 @@ const PARTS = {
   ],
   [ADVICE]: [
     {
-      kind: 'steps', name: 'Starting, in short', source: 'Quick-start',
+      kind: 'steps', name: 'How to start', source: 'Quick-start',
       steps: [
         { title: 'Plan it', text: 'Decide what you’d like to get out of it. Explain that to colleagues and to management, in more than one meeting, and get permission. Write down how consent, storage and access are arranged.' },
         { title: 'Try it out', text: 'Begin with a few people who are willing to go first. Take a routine procedure with little at stake, and a smartphone. Watch it with those who were involved, with attention for what went well.' },
@@ -432,7 +432,7 @@ const PARTS = {
         ['After an incident or a claim', 'What happens to the recording then, and whether it has to be kept.'],
         ['For research', 'Whether that needs separate approval.'],
       ],
-      note: 'Their own way is to [ask staff three times](/questions/the-staffs-say#Asking three times, as in Leiden).',
+      note: 'Their own way is to [ask staff three times](/questions/the-staffs-say#Asking three times).',
     },
     {
       kind: 'steps', name: 'Asking staff three times', source: ['Toolbox 5.1', 'Toolbox 5.3'],
@@ -486,7 +486,7 @@ const PARTS = {
       ],
     },
     {
-      kind: 'table', name: 'Storing it, and editing', source: ['Toolbox 9', 'Toolbox 9.2', 'Toolbox 3.2'], heads: ['', 'What they advise'],
+      kind: 'table', name: 'Storing and editing', source: ['Toolbox 9', 'Toolbox 9.2', 'Toolbox 3.2'], heads: ['', 'What they advise'],
       rows: [
         ['From the camera to the server', 'Over the hospital’s network and encrypted, rather than with a USB stick.'],
         ['Where it’s kept', 'In a protected place on the hospital’s network, with backups.'],

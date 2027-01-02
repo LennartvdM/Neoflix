@@ -71,7 +71,7 @@
 .trv-pg.beside .trv-pg__marks button { width: 10.5px; }
 .trv-pg__sheet-of-paper { position: absolute; left: 0; bottom: 0; right: var(--side); top: var(--band); transition: top 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), right 0.8s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.8s; display: flex; flex-direction: column; clip-path: inset(-100vh 0 0 0); border-radius: calc(20px * var(--corners)) calc(20px * var(--corners)) 0 0; }
 /* The paper itself, under all that is on it: it is laid by itself (into.js). (A little longer than it has to be: it goes a hair past its place.) */
-.trv-pg__ground { position: absolute; inset: 0 0 -12px; border-radius: inherit; background: linear-gradient(var(--c-colleague-skin) 56px, var(--c-wash-light)); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); pointer-events: none; }
+.trv-pg__ground { position: absolute; inset: 0 0 -12px; border-radius: inherit; background: linear-gradient(var(--c-colleague-skin) 62px, var(--c-wash-light)); box-shadow: 0 -10px 40px rgba(20, 20, 58, 0.12); pointer-events: none; }
 
 .trv-pg.beside .trv-pg__sheet-of-paper { border-radius: 0 calc(20px * var(--corners)) calc(20px * var(--corners)) 0; }
 
@@ -108,17 +108,18 @@
 @supports (animation-timing-function: linear(0, 1)) { .trv-pg__leaf { --turn: 1s linear(0, 0.0339, 0.1161, 0.2235, 0.3402, 0.4553, 0.5621, 0.657, 0.7385, 0.8063, 0.8612, 0.9046, 0.938, 0.9629, 0.981, 0.9936, 1.0019, 1.007, 1.0098, 1.011, 1.011, 1.0103, 1.0093, 1.008, 1.0067, 1.0055, 1.0043, 1.0033, 1.0025, 1.0018, 1.0013, 1.0009, 1); } }
 .trv-pg__leaf.comes { animation: trv-pg-comes var(--turn) both; }
 .trv-pg__leaf.goes { animation: trv-pg-goes var(--turn) both; }
-/* To Neoflix in short and back: no turn of the page, the one is there while the other goes. */
+/* To the contents and back: no turn of the page, the one is there while the other goes. */
 .trv-pg__leaf.light.comes { animation: trv-pg-light 0.32s 0.06s ease-out both; }
 .trv-pg__leaf.light.goes { animation: trv-pg-light 0.14s ease-in reverse both; }
 @keyframes trv-pg-light { from { opacity: 0; } }
 @keyframes trv-pg-comes { from { transform: translateX(calc(var(--way) * (100% + var(--gap)) + var(--from, 0px))); } }
 @keyframes trv-pg-goes { from { transform: translateX(var(--from, 0px)); } to { transform: translateX(calc(var(--way) * (-100% - var(--gap)))); } }
 
-.trv-pg__crumb { flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px max(var(--edge), calc(50% - 560px)); font-size: calc(15px * var(--letters)); }
+.trv-pg__crumb { flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 16px max(var(--edge), calc(50% - 560px)) 4px; font-size: calc(15px * var(--letters)); }
 .trv-pg__crumb > a, .trv-pg__crumb > button { border: 0; background: none; padding: 10px 0; color: var(--soft); text-decoration: none; white-space: nowrap; }
 .trv-pg__crumb > a:hover, .trv-pg__crumb > button:hover { color: var(--accent); text-decoration: underline; }
-.trv-pg__crumb > .trv-pg__home { flex: none; margin: 0 4px 0 0; padding: 4px 0; font-size: 24px; line-height: 1; translate: 0 -3px; } /* (its name stands at its foot: on the line of the words beside it) */
+.trv-pg__crumb > .trv-pg__home { flex: none; margin: 0 4px 0 0; padding: 4px 0; font-size: 24px; line-height: 1; } /* (its dot is on the line of the words beside it, and it has as much air over it as what is at the other end of the bar; the owner, 2027-01-02: "a bit more head space") */
+.trv-pg__crumb > .trv-pg__down { overflow: hidden; text-overflow: ellipsis; } .trv-pg__down b { font-weight: 500; color: var(--brand); }
 .trv-pg__home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 .trv-pg__crumb > span { color: var(--ink-mute); }
 .trv-pg__crumb > b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -245,10 +246,10 @@
 .trv-pg__steps li span { color: var(--ink); }
 
 .trv-pg__list ul { display: grid; gap: 15px; }
-/* Neoflix in short (in-short.js): the whole site on one page, so close together; each chapter a name with a sentence under it. */
-.trv-pg__read.short { --apart: clamp(44px, 7vh, 64px); }
-.short.trv-pg__read .trv-pg__part > .trv-pg__list { max-width: none; }
-.short .trv-pg__list > p { max-width: var(--measure); }
+/* The chapters on the contents (in-short.js): the whole site on one page, so close together; each a scene, a name and a sentence. */
+.trv-pg__chapters { display: grid; gap: clamp(44px, 7vh, 64px); margin: clamp(44px, 7vh, 64px) 0; }
+.trv-pg__chapters .trv-pg__part > .trv-pg__list.trv-pg__brieflies { max-width: none; }
+.trv-pg__chapters .trv-pg__list > h2 { margin-bottom: 14px; } .trv-pg__chapters .trv-pg__list > p { max-width: var(--measure); margin: 0 0 24px; }
 .trv-pg__brieflies.trv-pg__brieflies ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 34px 30px; }
 .trv-pg__brieflies.trv-pg__brieflies ul:is(:has(> :nth-child(4):last-child), :has(> :nth-child(7):last-child)) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 34px 24px; } /* (four in a row, so that none is left by itself) */
 .trv-pg__brieflies.trv-pg__brieflies li { padding: 0; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 15 5 5; font-size: calc(16px * var(--letters)); line-height: 1.5; }
@@ -264,7 +265,6 @@
   .trv-pg__brieflies.trv-pg__brieflies .scene { margin: 2px 0 0; padding: 6px; }
   .trv-pg__brieflies.trv-pg__brieflies li.was::after { grid-column: 2; }
 }
-.trv-pg__shortly { margin-bottom: clamp(26px, 3.6cqi, 44px); }
 .trv-pg__list li { position: relative; padding-left: 26px; }
 .trv-pg__list li::before { content: ''; position: absolute; left: 2px; top: 0.68em; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
 
@@ -382,19 +382,6 @@
 .trv-pg__on span { display: block; margin-bottom: 2px; font: calc(14px * var(--letters))/1.6 var(--text); opacity: 0.85; text-wrap: wrap; } .trv-pg__on span i { font-style: normal; }
 @container leaf (max-width: 44.706em) { .trv-pg__on span i { display: none; } } /* (no room for where it is as well: the title is enough) */
 
-/* The contents begin with the three steps (PHASES in wider/content/places.js): side by side where there is room for it, each with its picture beside it where there isn't. */
-.trv-pg__phases { list-style: none; margin: clamp(26px, 3.6cqi, 44px) 0 clamp(30px, 4cqi, 50px); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6cqi, 32px); }
-.trv-pg__phases > li { display: flex; flex-direction: column; min-width: 0; }
-.trv-pg__phases > li > :is(.trv-pic, img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(16px * var(--corners)); }
-.trv-pg__phases h2 { margin: 16px 0 6px; font-size: calc(26px * var(--letters)); }
-.trv-pg__phases p { font-size: calc(16px * var(--letters)); line-height: 1.5; }
-.trv-pg__phases ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: calc(15px * var(--letters)); line-height: 1.4; }
-@container leaf (max-width: 40em) {
-  .trv-pg__phases { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .trv-pg__phases > li { display: grid; grid-template-columns: clamp(96px, 30cqi, 190px) minmax(0, 1fr); column-gap: 18px; align-content: start; grid-template-rows: auto auto 1fr; }
-  .trv-pg__phases > li > :is(.trv-pic, img) { grid-row: 1 / 4; aspect-ratio: 1; }
-  .trv-pg__phases h2 { margin-top: 0; }
-}
 /* The contents: the story down the side, the pages under each of its places. */
 .trv-pg__story { margin-top: clamp(26px, 4vw, 44px); display: grid; }
 .trv-pg__story > li { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 8px 30px; padding: 0 0 30px 34px; }
@@ -457,6 +444,16 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 }
 @container leaf (min-width: 50.647em) {
   .trv-pg__story:not(.along) > li.many ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* (What a page says stands with the chapters above, so here a place has room for a picture, its line and the name of its page: two next to each other.) */
+@container leaf (min-width: 50.647em) {
+  .trv-pg__story:not(.along) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+  .trv-pg__story:not(.along) > li:not(.many) { display: block; }
+  .trv-pg__story:not(.along) > li.many { grid-column: 1 / -1; }
+  .trv-pg__story:not(.along) > li::before { display: none; }
+  .trv-pg__story:not(.along) > li:not(.many) ul { margin: 4px 0 0 calc(clamp(140px, 17cqi, 176px) + 18px); }
+  .trv-pg__story:not(.along) > li:not(.many) ul a { padding: 0; border: 0; }
+  .trv-pg__story:not(.along) > li:not(.many) ul a b { font-size: calc(16px * var(--letters)); color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { .trv-pg__story > li.many ul a > .trv-pic { transition: none; } }
 .trv-pg__storyhead button { margin-left: 14px; border: 0; border-radius: 99px; padding: 6px 30px 7px 14px; vertical-align: 3px; background: var(--accent) no-repeat right 12px center / 9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M1 1l7 7M8 1L1 8' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); font: 500 calc(14px * var(--letters))/1.3 var(--text); letter-spacing: 0; color: #fff; }
@@ -552,8 +549,8 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 .trv-pg.phone .trv-pg__band > :is(.trv-pg__said, em, .trv-pg__marks), .trv-pg.phone .trv-pg__band::before { display: none; }
 .trv-pg.phone .trv-pg__sheet-of-paper { transition: top 0.7s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.7s; }
 .trv-pg.phone.tucks .trv-pg__sheet-of-paper { top: 0; border-radius: 0; }
-.trv-pg.phone .trv-pg__crumb { min-height: 60px; font-size: calc(15px * var(--letters)); gap: 22px; }
-.trv-pg.phone .trv-pg__crumb > .trv-pg__home { font-size: 21px; }
+.trv-pg.phone .trv-pg__crumb { min-height: 60px; padding-block: 6px; font-size: calc(15px * var(--letters)); gap: 22px; }
+.trv-pg.phone .trv-pg__crumb > .trv-pg__home { font-size: 21px; translate: 0 -3px; }
 .trv-pg.phone .trv-pg__crumb > .trv-pg__film { order: -1; margin: 0; padding: 12px 0; background: none; color: var(--accent); font: 500 calc(15px * var(--letters))/1.3 var(--text); animation: none; }
 .trv-pg.phone .trv-pg__crumb > .trv-pg__film::before { content: '← '; }
 .trv-pg.phone .trv-pg__drops { flex: 0 1 auto; min-width: 0; }

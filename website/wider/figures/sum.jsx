@@ -14,9 +14,9 @@ const Hour = ({ y, is, part = 1 }) => <g transform={`translate(18 ${y})`} classN
 /** Whoever comes, each with their own half hour under them; and whoever chairs, with the hours it takes them. Both rows say what they are: for a while they didn't, and nobody could have told. */
 const Rows = ({ people }) => (
   <dl className="nfg-sum__rows">
-    <div><dt>Everybody who comes, half an hour each</dt><dd><b>{half(people / 2)} {people === 2 ? 'hour' : 'hours'}</b></dd>
+    <div><dt>Half an hour for everybody who comes</dt><dd><b>{half(people / 2)} {people === 2 ? 'hour' : 'hours'}</b></dd>
       <dd className="them" aria-hidden="true">{Array.from({ length: people }, (_, k) => <svg key={k} aria-hidden="true" viewBox="0 0 36 68"><Head x={18} y={18} k={0.62} as={k === 0 ? 'guide' : k % 2 ? 'nurse' : 'doctor'} /><Hour y={52} is="all" part={0.5} /></svg>)}</dd></div>
-    <div><dt>Whoever chairs, to prepare it</dt><dd><b>2 to 3 hours</b></dd>
+    <div><dt>Preparation by whoever chairs</dt><dd><b>2 to 3 hours</b></dd>
       <dd className="them" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 36 36"><Head x={18} y={18} k={0.62} as="guide" /></svg>{[0, 1, 2].map((k) => <svg key={k} aria-hidden="true" viewBox="0 0 36 36"><Hour y={18} is={k === 2 ? 'chair maybe' : 'chair'} /></svg>)}</dd></div>
   </dl>
 );

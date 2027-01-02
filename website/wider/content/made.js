@@ -19,7 +19,7 @@ This page is about the site and not about recording. For that, [a session](/ques
 
 export const MADE_PARTS = [
   {
-    kind: 'text', name: 'One slide, made three times', own: true,
+    kind: 'text', name: 'The same slide made three times', own: true,
     text: `This is the third slide of the story. The first one is the slide as it is on this site. The second was made without code, and the third from parts, two of which we wrote ourselves. In all three you can point at “not affiliated”.\n\nThe page [Does it work?](/questions/does-it-work) was made a second time as well. [The copy](${TWINS.copy}does-it-work) has the same text and the same numbers.`,
   },
   {
@@ -45,7 +45,7 @@ export const MADE_PARTS = [
     note: 'On the other hand, anybody who can work with Framer could now change every word and every dot of it by hand.',
   },
   {
-    kind: 'list', name: 'The third way: from parts', own: true,
+    kind: 'list', name: 'Built from parts', own: true,
     lines: [
       'The film is one layer. In the panel beside it you choose which place it shows, what colour everybody is, and whether they notice you.',
       'The disclaimer is typed by a tool of its own. You give it paragraphs and a pace, and it remembers where it was when you come back.',

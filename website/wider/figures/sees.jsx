@@ -8,7 +8,7 @@ import { Person } from './people';
 
 /** first, what the unit says of them; then (or `also`: it isn't said when), and what it says of those. */
 const ORDER = {
-  Leiden: { first: ['doctor', 'nurse', 'guide'], says: 'The people in it, with the chair', then: ['nurse', 'doctor', 'nurse', 'doctor'], after: 'the session' },
+  Leiden: { first: ['doctor', 'nurse', 'guide'], says: 'The people in it with the chair', then: ['nurse', 'doctor', 'nurse', 'doctor'], after: 'the session' },
   Vienna: { first: ['guide', 'other'], says: 'The study team, on a computer with a password', also: ['doctor', 'nurse', 'other', 'doctor'], after: 'staff, during a review', computer: true },
   'Philadelphia, University hospital': { first: ['nurse', 'doctor', 'other', 'nurse', 'doctor', 'nurse'], says: 'Everybody who works on the unit, also on their own' },
   'Philadelphia, Children’s Hospital': { first: ['other', 'other'], says: 'Those with permission from the audiovisual committee' },

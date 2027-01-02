@@ -308,6 +308,9 @@ slide to slide, or between questions and units, only changes the address and add
 under the film. A page one asks for (a link in the text, the column beside it, the contents) does: Back is the page before, where one was reading
 it (`kept.at`, Page.jsx).
 
+**By itself** (`autoplay.js`, `Rewind.jsx`; the owner, 2027-01-02, for stands and conferences): one button plays the story and, pressed again, runs it back. How long each place stays is in `STAYS`: change it with a scene.
+After the whiteboard it is run back as a drawing and begins again. `scripts/travelling-autoplay.mjs` checks it.
+
 ## Stepping back
 
 "All four" beside the units takes you out of the building and shows it in

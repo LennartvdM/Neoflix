@@ -19,21 +19,21 @@ import { WORD } from '../wider/content/own-sheets.js'; // (which sheets are ther
 import { PAPER } from './paper.js'; // (how large a sheet is printed by itself)
 import { Link } from 'react-router-dom';
 import { assetUrl as media } from '../lib/utils/assetUrl';
-import { SHORT, STEPS, groupOf } from '../wider/content/in-short.js';
-import { isSource, journalOf, publishedIn } from '../wider/content/sources.js';
+import { SHORTLY as CHAPTERS, STEPS, groupOf } from '../wider/content/in-short.js';
+import { isSource, journalOf } from '../wider/content/sources.js';
 import Act, { Acts } from '../wider/Act';
 import { FAQ } from '../wider/content/faq.js';
 import { MORE } from '../wider/content/more.js';
 import { DRAWN } from '../wider/content/what-changed';
 import { DRAWN as COMIC } from '../wider/content/comic';
-import { LINKS, NAMES, PHASES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
+import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find, inFilm } from '../wider/find.js';
 import Figure, { GLANCE, MOMENT, ROUND, SHORTLY, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf, aloneOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
-import { ASK, BOARD, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, RESTS_ON, atPart, homeOf, linkTo, pageAddress, pageUnder, partAddress, sameAddress, sheetAddress } from './site.js';
+import { ASK, BOARD, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, atPart, homeOf, linkTo, pageAddress, pageUnder, partAddress, sameAddress, sheetAddress } from './site.js';
 import { paced } from './phone.js';
 import { asPhone } from './phone-pages.js';
 import { STAGE } from './world.js';
@@ -68,7 +68,6 @@ const bring = (el, behavior = 'auto') => {
 };
 const pageWith = (sheet) => ORDER.find((slug) => PLACES[slug].sheets?.includes(sheet));
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const leads = (text) => bare(paragraphs(text)[0] || '').split(/(?<=[.?!])\s/)[0];
 
 /**
  * Somewhere to go: another page (it comes up in this one's place), a sheet (it stands on its page), the rest of this site (the
@@ -122,8 +121,8 @@ const unitOf = (cell) => UNITS.findIndex(({ name }) => cell === name || cell ===
 /** The four units' short answers to one of the eight: what the story says in their rooms, side by side. */
 function Units({ q, does }) {
   return (
-    <section className="trv-pg__units" aria-label="The four units, in short">
-      <h2 id="the-four-units">The four units, in short</h2>
+    <section className="trv-pg__units" aria-label="How the four units do it">
+      <h2 id="the-four-units">How the four units do it</h2>
       <div>
         {UNITS.map((unit, u) => {
           const { h, b, open } = answerOf(q, u);
@@ -223,7 +222,7 @@ function Clip({ clip, does }) {
           <>
             <video ref={ref} src={src} poster={poster} muted playsInline preload="none" aria-label={clip.alt} onPlay={() => setIs('plays')} onPause={(event) => !event.currentTarget.ended && setIs('held')} onTimeUpdate={passes} onEnded={ends} />
             <button type="button" onClick={plays} aria-label={`${is === 'plays' ? 'Hold' : 'Play'}: ${clip.what}`}><i /></button>
-            {is !== 'still' && document.fullscreenEnabled ? <button type="button" className="large" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : ref.current.parentNode.requestFullscreen())} aria-label="On the whole screen, or back" /> : null}
+            {is !== 'still' && document.fullscreenEnabled ? <button type="button" className="large" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : ref.current.parentNode.requestFullscreen())} aria-label="On the whole screen or back" /> : null}
           </>
         ) : <img src={poster} alt={clip.alt} loading="lazy" />}
       </div>
@@ -320,18 +319,6 @@ function Part({ part, id, does, count }) {
         {head}
         <ol start={count + 1}>{part.steps.map((step, n) => <li key={step.title}>{step.draw ? <Drawing draw={step.draw} /> : null}<i aria-hidden="true">{count + n + 1}</i><b>{step.title}</b>{step.text ? <span>{STAGE.phone ? paragraphs(step.text).flatMap((p) => paced(p)).map((p) => <span key={p}><Line text={p} does={does} /></span>) : <Line text={step.text} does={does} />}</span> : null}</li>)}</ol>
         {foot}
-      </section>
-    );
-  }
-  if (part.short) {
-    // Neoflix in short: each page a scene, its name and a sentence. (Who points at the scene gets there too; the name is the link for everybody else.)
-    return (
-      <section className="trv-pg__list trv-pg__brieflies">
-        {head}
-        <ul>{part.lines.map((l) => {
-          const slug = cut(l)[0].to.split('/').pop();
-          return <li key={slug} className={kept.came === slug ? 'was' : undefined}><div className="scene" onClick={() => does.onRead(slug, null)}><Figure {...SHORTLY} part={{ name: slug }} /></div><p><Line text={l} does={does} /></p></li>;
-        })}</ul>
       </section>
     );
   }
@@ -437,7 +424,7 @@ export function Sheet({ id, does }) {
 const partId = (n) => `part-${n}`;
 function outlineOf({ home, more, sheets }, least = 4) {
   const all = [
-    ...(home.q != null ? [{ id: 'the-four-units', name: 'The four units, in short' }] : []),
+    ...(home.q != null ? [{ id: 'the-four-units', name: 'How the four units do it' }] : []),
     ...(more || []).map((part, n) => (part.name ? { id: partId(n), name: part.name } : null)).filter(Boolean),
     ...(sheets || []).map((id) => ({ id: `sheet-${id}`, name: SHEETS[id].title, sheet: true })),
   ];
@@ -475,7 +462,7 @@ const ALL_OF_IT = { s: STORY.findIndex((one) => one.id === 'fork') };
 /** Where a page is in the story: the place's name, as the route has it. */
 const placeName = ({ s, q }) => (s != null ? STORY[s].tag : 'Eight questions');
 /** Over a page's name. (The pages the sources lead to only borrow a picture: they are no place in the story.) */
-const tagOf = (slug) => (slug === SHORT ? 'The whole site' : isSource(slug) ? 'Where it comes from' : placeName(homeOf(slug)));
+const tagOf = (slug) => (isSource(slug) ? 'Where it comes from' : placeName(homeOf(slug)));
 
 /**
  * The frame of every section of a page, whatever is in it: what is inside goes by the room this frame has, never by the window (layout.css, SECTIONS.md). A new section, out of a CMS one
@@ -504,25 +491,46 @@ function Before({ slug, thread, does }) {
   return <a className="trv-pg__before" href={linkTo(to || CONTENTS_PAGE)} data-peek={to ? `/questions/${to}` : undefined} onClick={onClick}><span>Before this</span><b>{stop ? stop.says : to ? PLACES[to].title : 'Contents'}</b></a>;
 }
 
+/** To one of the groups of chapters on the contents. */
+function ToGroup({ name, does, ...rest }) {
+  return <a href={partAddress(CONTENTS_PAGE, name)} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); does.onRead(CONTENTS_PAGE, { part: name }); }} {...rest}>{name}</a>;
+}
 /**
- * Over the name of a page: the way up, to its own group in Neoflix in short (in-short.js). In one of the three steps all three are there, and its own is lit; they are no three pages to go
+ * Over the name of a page: the way up, to its own group on the contents (in-short.js). In one of the three steps all three are there, and its own is lit; they are no three pages to go
  * to and fro between (the owner, 2027-01-02: "the page swipe is too much for flicking between record, reflect refine"), but three places on that one page.
  */
 function Up({ slug, does }) {
   const group = groupOf(slug);
   if (!group) return null;
   return (
-    <nav className="trv-pg__step" aria-label="Where this is in Neoflix in short">
-      {(group.step ? STEPS : [group.name]).map((name) => <Go key={name} to={`/questions/${SHORT}#${name}`} does={does} aria-current={name === group.name ? 'step' : undefined} title={`${name}, in short`}>{name}</Go>)}
+    <nav className="trv-pg__step" aria-label="Where this is in the contents">
+      {(group.step ? STEPS : [group.name]).map((name) => <ToGroup key={name} name={name} does={does} aria-current={name === group.name ? 'step' : undefined} title={`${name}, on the contents`} />)}
     </nav>
   );
 }
-/** And on Neoflix in short itself: back to where one was, and as far down that page as one was. */
+/** And in the bar of the contents: back to where one was, and as far down that page as one was. */
 function Down({ does }) {
   const slug = kept.came;
   if (!slug) return null;
-  return <a className="trv-pg__before" href={linkTo(slug)} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); does.onRead(slug, { back: true }); }}><span>Back to</span><b>{PLACES[slug].title}</b></a>;
+  return <a className="trv-pg__down" href={linkTo(slug)} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); does.onRead(slug, { back: true }); }}>Back to <b>{PLACES[slug].title}</b></a>;
 }
+/** The chapters, with each a scene, its name and its answer in a sentence. (Who points at the scene gets there too; the name is the link for everybody else.) */
+const groupId = (n) => `group-${n}`;
+const Chapters = ({ does }) => (
+  <div className="trv-pg__chapters">
+    {CHAPTERS.map(({ name, gist, lines }, n) => (
+      <Section key={name} kind="chapters">
+        <section className="trv-pg__list trv-pg__brieflies">
+          <h2 id={groupId(n)}>{name}</h2>
+          {gist ? <p>{gist}</p> : null}
+          <ul>{Object.entries(lines).map(([slug, says]) => (
+            <li key={slug} className={kept.came === slug ? 'was' : undefined}><div className="scene" onClick={() => does.onRead(slug, null)}><Figure {...SHORTLY} part={{ name: slug }} /></div><p><Go to={`/questions/${slug}`} does={does}>{PLACES[slug].title}</Go> {says}</p></li>
+          ))}</ul>
+        </section>
+      </Section>
+    ))}
+  </div>
+);
 
 /** On from here, at the end of a page: along the thread one follows, if there is one, and else in the order of the site. */
 function On({ slug, thread, does }) {
@@ -572,13 +580,12 @@ function Place({ slug, does, on, along, thread, side }) {
   const playing = useMemo(() => ({ q, u, has }), [q, u, has]);
   return (
     <Playing.Provider value={playing}>
-      <article className={`trv-pg__read${slug === SHORT ? ' short' : ''}`}>
+      <article className="trv-pg__read">
         {/* On paper only: where this sheet is from. */}
         <p className="trv-pg__printed">Neoflix · {SITE_URL.replace(/^https?:\/\//, '')}{pageAddress(slug)}</p>
-        {slug === SHORT ? <Down does={does} /> : <Before slug={slug} thread={thread} does={does} />}
+        <Before slug={slug} thread={thread} does={does} />
         <Up slug={slug} does={does} />
         <h1 tabIndex={-1}>{title}</h1>
-        {slug === SHORT ? <div className="trv-pg__round"><Figure {...ROUND} /></div> : null}
         <div className="trv-pg__answer">
           <Prose text={text} does={does} />
         </div>
@@ -610,6 +617,7 @@ function Place({ slug, does, on, along, thread, side }) {
 
 /** Where on its page a part is: `part` is its name in more.js. (A part without a name, a quote, has no place of its own: then the page's top.) */
 const anchorOf = (page, part) => {
+  if (page === CONTENTS_PAGE) { const n = CHAPTERS.findIndex(({ name }) => sameAddress(name, part || '')); return n >= 0 ? groupId(n) : IN_CONTENTS.find(({ id }) => id === part)?.id ?? null; }
   const named = (is) => (MORE[page] || []).findIndex((x) => x.name && is(x.name));
   const n = part ? Math.max(named((name) => name === part), named((name) => sameAddress(name, part))) : -1;
   return n >= 0 ? partId(n) : null;
@@ -640,7 +648,7 @@ function Lookup({ does }) {
   return (
     <section className="trv-pg__lookup" role="search" id="look-up">
       <label htmlFor="trv-lookup">Look something up</label>
-      <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="A word, or a whole question" autoComplete="off" spellCheck="false" enterKeyHint="search" />
+      <input id="trv-lookup" type="search" value={asked} onChange={(event) => setAsked(event.target.value)} placeholder="A word or a whole question" autoComplete="off" spellCheck="false" enterKeyHint="search" />
       {words ? null : (
         <p className="trv-pg__ask">
           For instance
@@ -700,7 +708,7 @@ function Tools({ does }) {
             <ul>
               {group.of.map((tool) => (
                 <li key={tool.sheet || `${tool.page}:${tool.part}`}>
-                  <To {...tool} does={does} className={tool.sheet ? 'sheet' : undefined}>{tool.sheet ? SHEETS[tool.sheet].title : tool.as || tool.part}{tool.sheet ? <i>one page, to print</i> : null}</To>
+                  <To {...tool} does={does} className={tool.sheet ? 'sheet' : undefined}>{tool.sheet ? SHEETS[tool.sheet].title : tool.as || tool.part}{tool.sheet ? <i>one page to print</i> : null}</To>
                 </li>
               ))}
             </ul>
@@ -711,26 +719,9 @@ function Tools({ does }) {
   );
 }
 
-/** And what all of it rests on: the papers, and what the team in Leiden advises (wider/SOURCE-PAGES.md). */
-function RestsOn({ does }) {
-  return (
-    <section className="trv-pg__tools">
-      <h2 id="rests-on">Where it comes from</h2>
-      <p>Under each part of a page it says what it’s from. These are the ones we’ve used most.</p>
-      <div>
-        {RESTS_ON.map((slug) => (
-          <div key={slug}>
-            <ul><li><Go to={`/questions/${slug}`} does={does}><b>{PLACES[slug].title}</b><i>{publishedIn(slug) || 'From experience'}</i></Go></li></ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /** All of it: a field to look something up, the story in pictures with the pages under each place, and what there is to use by the moment. */
 const LOOKS_UP = { id: 'look-up', name: 'Look something up' };
-const IN_CONTENTS = [{ id: 'the-story', name: 'The story, in pictures' }, { id: 'to-use', name: 'What there is to use' }, { id: 'rests-on', name: 'Where it comes from' }];
+const IN_CONTENTS = [...CHAPTERS.map(({ name }, n) => ({ id: groupId(n), name })), { id: 'the-story', name: 'The story in pictures' }, { id: 'to-use', name: 'What there is to use' }];
 function Contents({ does, side, thread }) {
   // With a hospital or a subject chosen: what is said about it on each page, in place of what the page is about; the rest steps back.
   const said = (slug) => (thread ? thread.stops.map((stop, n) => ({ ...stop, n })).filter((stop) => stop.page === slug) : []);
@@ -739,25 +730,16 @@ function Contents({ does, side, thread }) {
     <article className="trv-pg__contents">
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
       <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
-      <ol className="trv-pg__phases">
-        {PHASES.map(({ name, still, text, pages }) => (
-          <li key={name}>
-            <Picture src={media(`travelling/places/${still}.webp`)} />
-            <h2>{name}</h2>
-            <p>{text}</p>
-            <ul>{pages.map((slug) => <li key={slug}><Go to={`/questions/${slug}`} does={does}>{PLACES[slug].title}</Go></li>)}</ul>
-          </li>
-        ))}
-      </ol>
-      <p className="trv-pg__shortly"><Go to={`/questions/${SHORT}`} does={does}>{PLACES[SHORT].title}</Go>: every chapter in a sentence, on one page.</p>
+      <div className="trv-pg__round"><Figure {...ROUND} /></div>
       <Section kind="lookup"><Lookup does={does} /></Section>
+      <Outline outline={IN_CONTENTS} />
+      <Chapters does={does} />
       {side ? null : (
-        <Folds className="trv-pg__follows" open={Boolean(thread)} name="By hospital, or by subject" says="Follow one through all the pages">
+        <Folds className="trv-pg__follows" open={Boolean(thread)} name="By hospital or by subject" says="Follow one through all the pages">
           <Threads along={thread} pictureOf={pictureOf} onFollow={does.onFollow} onGo={does.onAlong} />
         </Folds>
       )}
-      <Outline outline={IN_CONTENTS} />
-      <h2 id="the-story" className="trv-pg__storyhead">The story, in pictures{thread ? <button type="button" onClick={() => does.onFollow(null)} title="All pages again">{thread.name}</button> : null}</h2>
+      <h2 id="the-story" className="trv-pg__storyhead">The story in pictures{thread ? <button type="button" onClick={() => does.onFollow(null)} title="All pages again">{thread.name}</button> : null}</h2>
       <ol className={`trv-pg__story${thread ? ' along' : ''}`}>
         {CONTENTS.map(({ s, pages }) => (
           <li key={s} id={`place-${STORY[s].id}`} className={[pages.length > 4 && 'many', quiet(...pages) && 'quiet'].filter(Boolean).join(' ') || undefined}>
@@ -770,7 +752,7 @@ function Contents({ does, side, thread }) {
             <ul>
               {pages.map((slug) => (
                 <li key={slug} className={quiet(slug) ? 'quiet' : undefined}>
-                  <Go to={`/questions/${slug}`} does={does}>{pages.length > 4 && !thread ? <Seen slug={slug} /> : null}<b>{PLACES[slug].title}</b>{said(slug).length ? null : <span>{leads(PLACES[slug].text)}</span>}</Go>
+                  <Go to={`/questions/${slug}`} does={does}>{pages.length > 4 && !thread ? <Seen slug={slug} /> : null}<b>{PLACES[slug].title}</b></Go>
                   {said(slug).map((stop) => <Stop key={stop.part} className="says" stop={stop} onGo={() => does.onAlong(thread, stop.n, 1)}>{stop.says}</Stop>)}
                 </li>
               ))}
@@ -779,8 +761,7 @@ function Contents({ does, side, thread }) {
         ))}
       </ol>
       <Section kind="tools"><Tools does={does} /></Section>
-      <Section kind="tools"><RestsOn does={does} /></Section>
-      <footer><p>{WELCOME.who}</p><p><Go to={`/questions/${FAQ}`} does={does}>FAQ about Neoflix</Go>: whether there’s a fee, who pays for it, what you can use.</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p><p><a href={BOARD} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); window.dispatchEvent(new Event('trv-look')); }}>What this site is made of</a>: its people, colours and letters, and a control for each.</p></footer>
+      <footer><p>{WELCOME.who}</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p><p><a href={BOARD} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); window.dispatchEvent(new Event('trv-look')); }}>What this site is made of</a>: its people, colours and letters, and a control for each.</p></footer>
       {thread ? null : <nav className="trv-pg__on" aria-label="On from here"><Go to={`/questions/${ORDER[0]}`} does={does} className="next seen"><Seen slug={ORDER[0]} /><span>From the beginning</span>{PLACES[ORDER[0]].title}</Go></nav>}
     </article>
   );
@@ -1135,9 +1116,9 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
     // (Who goes on before the last turn has settled goes on from where that page is now, and doesn't see it jump.)
     const there = leaves.was && paperRef.current?.querySelector('.trv-pg__leaf:not(.goes)');
     const from = there ? there.getBoundingClientRect().left - there.parentElement.getBoundingClientRect().left : 0;
-    // (To Neoflix in short and back is no step to the side: it is there, and gone again.)
-    const light = slug === SHORT || leaves.slug === SHORT;
-    if (slug === SHORT) kept.came = leaves.slug === CONTENTS_PAGE ? null : leaves.slug;
+    // (To the contents and back is no step to the side: it is there, and gone again. Walking on in the story is one.)
+    const light = !way && (isContents || leaves.slug === CONTENTS_PAGE);
+    if (isContents) kept.came = way ? null : leaves.slug;
     setLeaves({ nr: leaves.nr + 1, slug, from, light, comes: calm() ? 0 : to, was: calm() ? null : { nr: leaves.nr, slug: leaves.slug } });
   }
   useEffect(() => {
@@ -1252,7 +1233,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
     <div ref={pageRef} inert={shuts ? '' : undefined} className={`trv-pg${shuts ? ' clears' : ''}${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}${unfilmed ? ' unfilmed' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
-      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} shuts={shuts} does={{ ...does, onWalk: walks }} side={side} still={foot && (!isContents || unfilmed) ? pictureOf(isContents ? null : (slug === SHORT && kept.came) || slug, is) : null} unfilmed={unfilmed}>
+      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} shuts={shuts} does={{ ...does, onWalk: walks }} side={side} still={foot && (!isContents || unfilmed) ? pictureOf(isContents ? null : slug, is) : null} unfilmed={unfilmed}>
         {foot && !shuts ? <Reel place="column" onRead={shows} /> : null}
         {foot ? <div className="trv-col"><Column slug={slug} part={part} film={onFilm} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} onRead={shows} /></div> : null}
       </Band> : null}
@@ -1265,7 +1246,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
           {isContents
             ? <button type="button" className="trv-pg__home" onClick={() => does.onShut({ s: 0 })} aria-label="Neoflix: to the start of the story" title="To the start of the story"><Logo /></button>
             : <a className="trv-pg__home" href={linkTo(CONTENTS_PAGE)} onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }} aria-label="Neoflix: the contents" title="Contents"><Logo /></a>}
-          {isContents ? null : slug === SHORT ? <b aria-current="page" className="trv-pg__brief">In short</b> : <a className="trv-pg__brief" href={partAddress(SHORT, groupOf(slug)?.name)} title="Neoflix in short: the whole site on one page" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); does.onRead(SHORT, { part: groupOf(slug)?.name }); }}>In short</a>}
+          {isContents && !phone ? <Down does={does} /> : null}
           {/* Beside the column: what the page is about, and all there is on that. Without one: where it is in the story. */}
           {foot && about ? (
             <>

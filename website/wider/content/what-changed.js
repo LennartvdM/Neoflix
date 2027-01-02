@@ -15,7 +15,7 @@ export const CHANGED = [
 One of them was that the nurse knows the baby best, and could take the lead in saying how much sedation it needs. On later recordings nurses were more assertive about it.` },
   { id: 'gloves', title: 'The gloves by the sink', text: `A few things did need a rule. On recordings of line insertions, for instance, the sterile gloves turned out to be lying next to the sink.` },
   { id: 'held', title: 'Not everything held the first time.', text: `About one in five of the points came back on a later recording and needed another round.` },
-  { id: 'command', title: 'One command, two meanings', text: `During intubation, not everybody understood the command to “lift” the laryngoscope in the same way. The team made a short training film that shows what each command asks for, after which it didn’t come up again.` },
+  { id: 'command', title: 'When one command had two meanings', text: `During intubation, not everybody understood the command to “lift” the laryngoscope in the same way. The team made a short training film that shows what each command asks for, after which it didn’t come up again.` },
   { id: 'longer', title: 'Some things take longer', text: `Communication was a theme that kept coming back, also after good examples had been added to the training.
 
 So they introduced a time-out before a procedure: who does what, and is everything there. They tried out the checklist on camera, reviewed that recording as well and adjusted it. Introducing it took up to six months.` },
@@ -42,7 +42,7 @@ export const DRAWN = [
   { id: 'gloves3', say: 'On the next recordings, they were still there.', alt: 'The box is by the sink again, and gets wet again. The one who washes looks round at the notice.' },
   { id: 'gloves4', say: 'It was repeated in the newsletter. After that, it held.', alt: 'The box now stands on another table. The hand still reaches for where it used to be.' },
   { id: 'words', say: '', alt: 'One gives a command to two others, who each have the same laryngoscope. One lifts it straight up, the other tips it back. It is said again, and both lift it.' },
-  { id: 'stop', say: 'A time-out, before you begin', alt: 'Three people are about to begin with a child. One says wait. Each says what is theirs to do, and then they begin.' },
+  { id: 'stop', say: 'A time-out before you begin', alt: 'Three people are about to begin with a child. One says wait. Each says what is theirs to do, and then they begin.' },
 ];
 
 /** The other units, each after its name. */

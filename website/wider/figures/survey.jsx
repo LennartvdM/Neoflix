@@ -34,7 +34,7 @@ export function HoldsBack({ part }) {
   return (
     <div className="nfg-card nfg-survey">
       {FLOWS.map((it) => <Flow key={it.is} {...it} />)}
-      <p className="nfg-ask">What stands in the way, for those nine</p>
+      <p className="nfg-ask">What stands in the way for those nine</p>
       <dl>
         {part.rows.map(([what, cell]) => {
           const [n, all] = cell.match(/\d+/g).map(Number);

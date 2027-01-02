@@ -5732,3 +5732,25 @@ Also: the giant words stood on the floor, whose far end cut off the foot of the 
 ### 513. Live, and every link tried (2027-01-02)
 
 Released to neoflix.care, all but the chapter about a mistake (`framer/LOG.md`, 21). Then every link on it was tried. None leads to the old site, GitBook or Vimeo. The links to parts and sheets on the full pages only worked with a click, and not in a new tab; now they do. A link to the film opens our own player at that second, with an address of its own (`filmAt`).
+
+### 514. The dot is the middle of the corner (2027-01-02)
+
+"make the dot of the logo the centroid of the rounded corner". The stage's corner has its middle on the dot now (`--corner`, 44px, in `travelling.css`), so the rings run parallel to it, and the panel at the questions has the same middle (14 in, 30 round: it ends in a half circle). The round button opposite stands in the middle of its own corner. Another size of corner takes both along. A phone has no corner there, and keeps its place.
+
+"Give the logo a bit more head space": on a page the logo and "On this page" both have 16px over them (it was 4 and 8), and stand on one line.
+
+### 515. No clipped tails (2027-01-02)
+
+The owner on a heading such as "The story, beat by beat": people have become allergic to it, it says AI marketing. It was all over the site: a thing, a comma, and a tail without a verb ("Recording, step by step", "The cameras, compared", "One command, two meanings"). Sixteen headings and some seventy links and labels now say it in one go ("What to do when you record", "How the cameras compare", "When one command had two meanings"). A heading that is new says it that way too: `scripts/travelling-check.mjs` stops the build at one with a comma or a colon in it. "Three more questions, and why" is the owner's own and stays; so do real lists, and a comma between two facts in a table. An address with an old name in it still arrives (`ONCE`, `travelling/site.js`).
+
+### 516. By itself, and run back (2027-01-02)
+
+"give the story an autoplay button and a rewind button (same button just click it multiple times) that way they can play it at stands and conferences. The story … loops back after the 2D whiteboard slide with a rewind animation (its own, one that condenses the rewind in a way that doesn't overload the DOM by omitting details)".
+
+One button at the top (`autoplay.js`): **Play the story**; while it plays it is **Rewind**, back to the first place, where it waits for the next press. Every place stays as long as there is something to see (`STAYS`, by the film's own clock), and after the whiteboard it is run back and begins again.
+
+The rewind (`Rewind.jsx`) is the drawing on that whiteboard, which already tells the whole story: the board comes up until it fills the stage, and the drawing runs backwards, Refine, Reflect, Record, until the board is empty. One canvas; the 3D film rests meanwhile. From another place the same board comes before it, at the part of the drawing that goes with that place. Then the first place begins as on opening the site (`'anew'` in `film/stage.js`).
+
+Not asked for, and there for a stand: who scrolls or opens a page has it in hand, and after a minute and a half without anybody (four on a page) it goes on by itself; without a moving pointer the buttons and the pointer go; the screen is asked not to go dark. Space stops it where it is. Without motion, or without WebGL, it goes round without the rewind.
+
+`scripts/travelling-autoplay.mjs` (needs `dist/` served) goes through all of that. Seen only in the test browser: not on a real screen at a stand, nor for hours on end.

@@ -19,15 +19,15 @@ const things = (n) => (n === 1 ? 'one part' : `${n} parts`);
 /** What a source is, and where it opens. */
 function sourceSays({ name, to }) {
   if (name === 'film') return 'Opens in a new window';
-  return /^\/|^mailto/.test(to) ? null : 'On another site, in a new window';
+  return /^\/|^mailto/.test(to) ? null : 'Opens another site in a new window';
 }
 /** [its name, what it is], for a tag and under a glimpse. */
 function says(target) {
   const { is, page } = target;
   if (is === 'section') return [target.part.name || target.part.label || KIND[target.part.kind], PLACES[page].title];
-  if (is === 'units') return ['The four units, in short', PLACES[page].title];
+  if (is === 'units') return ['How the four units do it', PLACES[page].title];
   if (is === 'page') return [PLACES[page].title, publishedIn(page) ? `The paper, ${publishedIn(page)}` : onPage(page).length ? `A page, in ${things(onPage(page).length)}` : 'A page'];
-  if (is === 'sheet') return [SHEETS[target.id].title, 'One page, to print'];
+  if (is === 'sheet') return [SHEETS[target.id].title, 'One page to print'];
   if (is === 'thread') return [target.thread.name, null];
   return [target.title, sourceSays(target)];
 }

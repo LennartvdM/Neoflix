@@ -64,7 +64,7 @@ export function Studies() {
         </section>
       ))}
       <section>
-        <h3>Eight more, without a percentage</h3>
+        <h3>Eight more without a percentage</h3>
         <p className="nfg-key" aria-hidden="true">{Object.keys(SIGNS).map((is) => <span key={is}><Sign is={is} /> {SIGNS[is][0]}</span>)}</p>
         <dl className="signs">
           {OTHERS.map(({ what, where, out, but }) => (

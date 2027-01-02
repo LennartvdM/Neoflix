@@ -29,7 +29,7 @@ what they say about that. Most of the old pages come down to a few lines once wh
 used it.
 
 **They are ordinary pages.** So they have a peek, a column, print, a phone version, a place in the search and two kinds of rows in Framer's CMS without anything new being made for it: no new kind of part, no new field and no layout
-of their own. On the contents they stand last, under "Where it comes from", and in the order of the site they come after everything else. They are on no thread and are no place in the story; they borrow a picture from it.
+of their own. On the contents they are a group of chapters, "What it rests on", and in the order of the site they come after everything else. They are on no thread and are no place in the story; they borrow a picture from it.
 
 ## Only what is in the sources
 
@@ -58,6 +58,9 @@ Nothing that is known. Veerle hasn't seen the introductions to her papers yet (q
 
 ## Log
 
+- **2027-01-02, one page to come back to** (the owner: "Merge with contents"). Neoflix in short is no page of its own any more: the contents (`/questions`) begins with it. The round and the three steps, looking something up, every chapter with its scene and its answer
+  (`Chapters`, `travelling/Page.jsx`), then the story in pictures (without the answers, which stand above it now, so in two columns) and what there is to use. The list of sources at the end went: they are a group of chapters. The words over a page's name lead to its group there (`/questions#reflect`),
+  and the logo does what it did. Who comes from a page sees "You were here", and "Back to …" in the bar. What is said below of `/questions/in-short` holds for that.
 - **2027-01-02, Neoflix in short, drawn** (the owner: "it could use lots of micro illustrations to liven it up and pre-empt the need to read"). Thirty scenes, one for each page of the site, and the three steps as a round at the top (`wider/figures/shortly.jsx`, its words in `alt.js`).
   Each shows what its sentence says, not only what it is about, and is made of the glances' own parts. What can be counted in one is a number of its page: 11 hours, 28 people, 120 points with 84 tips, 19 differences of which 7 led to something, 20 infants. A new page needs its scene (`figures-check`).
   The line about a mistake says only what stands in both wordings of that chapter, since the new one waits for Veerle.

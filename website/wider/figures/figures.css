@@ -981,7 +981,7 @@
 @media print { .trv-pg[data-prints] .trv-pg__sheet > div > div { break-inside: auto; } .trv-pg[data-prints] .trv-pg__sheet :is(li, dl > div) { break-inside: avoid; } .trv-pg[data-prints] .trv-pg__sheet h3 { break-after: avoid; } }
 
 /* Neoflix in short (shortly.jsx): a scene for each page of the site. */
-.trv-pg__round { grid-column: 1 / -1; margin-bottom: clamp(26px, 3.6cqi, 40px); }
+.trv-pg__round { margin: clamp(22px, 3cqi, 34px) 0 0; }
 .nfg-round svg { display: block; width: 100%; max-width: 660px; height: auto; }
 .nfg-shortly svg { display: block; width: 100%; height: auto; aspect-ratio: 200 / 96; }
 .nfg-sh-lines * { fill: none; stroke-dasharray: 3.4 3.4; }

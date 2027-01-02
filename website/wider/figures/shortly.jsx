@@ -1,5 +1,5 @@
 /**
- * shortly.jsx — Neoflix in short (/questions/in-short, content/in-short.js): one small scene for each page of the site, so that one has the answer before reading it (the owner, 2027-01-02: "it could use lots of
+ * shortly.jsx — the chapters on the contents (/questions, content/in-short.js): one small scene for each page of the site, so that one has the answer before reading it (the owner, 2027-01-02: "it could use lots of
  * micro illustrations to liven it up and pre-empt the need to read"). So each shows what its sentence says and not only what it is about. 200 by 96 and a floor at y = 92, as the glances, and made of the same things.
  * What can be counted in one is a number of the page it leads to: eleven hours, 28 people, 120 points of which 84 were tips, nineteen differences of which seven changed something, 20 infants.
  */

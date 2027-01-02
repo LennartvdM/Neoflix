@@ -1,21 +1,11 @@
 /**
- * in-short.js — Neoflix in short: the whole site on one page, each chapter with its answer in a sentence or two. The one home of its words (node-safe, plain data).
+ * in-short.js — what the contents (/questions) begins with: the whole site on one page, each chapter with its answer in a sentence or two and a small scene (figures/shortly.jsx). The one home of these words (node-safe).
  *
  * The owner, 2027-01-02: "I like the idea of there being a compendium that simplifies the structure that the site itself refers back to whenever people feel lost, sort of like how all
- * wikipedia [...] links eventually reach 'philosophy' as a page." So every page leads up to its own group here (Page.jsx, `Up`), and from here to every page: nothing is ever further than that.
+ * wikipedia [...] links eventually reach 'philosophy' as a page." And when it was there, next to the contents: "Merge with contents". So every page leads up to its own group there (Page.jsx, `Up`), and the logo does too.
  *
  * Every page of the site is in here once (scripts/wider-more.mjs fails the build when one is missing). What a line says is on the page it leads to; nothing is said only here.
  */
-export const SHORT = 'in-short';
-
-export const SHORT_PLACE = {
-  title: 'Neoflix in short',
-  text: `You record your own work, look back at it together, and do something with what you saw. Those are the three steps: record, reflect, refine. Then you record again.
-
-Here is the whole site on one page. Every chapter belongs to one of the steps, or to what comes before and around them.`,
-  from: ['Paper 3', 'Paper 4'],
-};
-
 /** In the order of the steps, and not of the film. `step`: one of the three. */
 export const SHORTLY = [
   { name: 'Before you begin', lines: {
@@ -66,5 +56,3 @@ export const SHORTLY = [
 export const STEPS = SHORTLY.filter((group) => group.step).map((group) => group.name);
 /** Under which of them a page is. */
 export const groupOf = (slug) => SHORTLY.find((group) => Object.hasOwn(group.lines, slug));
-/** As the parts of its page (more.js). */
-export const shortParts = (places) => SHORTLY.map(({ name, gist, lines }) => ({ kind: 'list', name, gist, short: true, own: true, lines: Object.entries(lines).map(([slug, says]) => `[${places[slug].title}](/questions/${slug}) ${says}`) }));

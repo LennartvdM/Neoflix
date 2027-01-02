@@ -24,7 +24,7 @@ dd:has(> .nfg-told) { position: relative; }
 .nfg-walk:has(.nfg-walk__told:focus-visible) .nfg-walk__picture { outline: 2px solid var(--accent); outline-offset: -6px; border-radius: 14px; }
 
 /* In the film: one button for what is in the picture at this place (Told.jsx). */
-.trv-told { position: absolute; z-index: 30; right: 80px; top: 27px; }
+.trv-told { position: absolute; z-index: 30; right: 73px; top: 27px; }
 .trv-told > button { position: absolute; right: 0; top: 0; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; background: none; opacity: 0.75; transition: background-color 0.2s; }
 .trv-told > button:is(:hover, :focus-visible, [aria-expanded='true']) { opacity: 1; }
 .trv-told > button:hover, .trv-told > button[aria-expanded='true'] { background: rgba(59, 91, 219, 0.14); }
