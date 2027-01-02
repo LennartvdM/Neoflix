@@ -585,7 +585,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__leaf.goes, .trv-pg__leaf::before, .trv-pg__leaf::after { display: none; }
   .trv-pg { --edge: 20px; } /* (the paper has a margin of its own) */
   .trv-pg__scroll > div { padding-bottom: 0; }
-  .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__before, .trv-pg__here, .trv-pg__lookup { display: none; }
+  .trv-pg__band, .trv-pg__crumb, .trv-pg__on, .trv-pg__before, .trv-pg__here, .trv-pg__lookup, .trv-pg__part[data-kind='uses'] { display: none; } /* (`uses`: where a source is named on the site, a list of links only) */
   .trv-pg__sheet-of-paper { display: block; position: static; overflow: visible; box-shadow: none; background: var(--c-card); }
   .trv-pg__takes, .trv-pg__all { display: none; }
   .trv-pg__read { display: block; padding-bottom: 0; } /* (its air at the foot made an empty last sheet) */

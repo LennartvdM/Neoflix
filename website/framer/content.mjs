@@ -21,7 +21,7 @@ import { figureAt } from '../wider/figures/where.js';
 const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** A sheet has no address of its own here: it stands whole on its page. */
 const sheetHome = (id) => Object.keys(PLACES).find((slug) => PLACES[slug].sheets?.includes(id));
-/** The site from before (papers, their PDFs, the old toolbox) lives on at Netlify's own address, now that neoflix.care is this one (moved.html). */
+/** The site from before (papers, their PDFs, the old toolbox) lives on at Netlify's own address, now that neoflix.care is this one. What would lead there fails the build (scripts/own-parts.mjs); who comes by an old address goes to its page here (moved.mjs). */
 export const OLD = 'https://neoflixduplicate.netlify.app';
 /** A paper's file is on Framer's servers, like the pictures; until it has gone up (on-framer.json) its link leads to the journal. */
 const there = JSON.parse(readFileSync(new URL('./on-framer.json', import.meta.url), 'utf8'));

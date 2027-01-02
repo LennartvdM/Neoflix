@@ -551,7 +551,7 @@ function Place({ slug, does, on, along, thread, side }) {
             return (
               <React.Fragment key={`${part.kind}${n}`}>
                 {here ? <Strand thread={strand} n={lies} came={along.n === lies ? along.d : 0} pictureOf={pictureOf} onGo={does.onAlong} onLeave={() => does.onAlong(null)} /> : null}
-                <Section kind={part.kind}><More part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} /></Section>
+                <Section kind={part.uses ? 'uses' : part.kind}><More part={part} id={partId(n)} does={does} slug={slug} count={countBefore(more, n)} /></Section>
                 {all.length && !STAGE.phone ? <Crosses slug={slug} part={part.name} but={here ? strand : null} onGo={does.onAlong} /> : null}
               </React.Fragment>
             );

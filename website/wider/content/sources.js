@@ -81,7 +81,7 @@ export const SOURCE_PLACES = {
     text: `${intro('narrative')}
 
 The studies themselves are under [Does it work?](/questions/does-it-work#What the studies found), each with what to bear in mind.`,
-    open: 'How to make the changes last, and what it does for patients. Both were still being studied.',
+    open: 'How to make the changes last, which hadn’t been studied yet, and what it does for patients.',
     from: [own('narrative')],
   },
   [INTERVIEWS]: {
@@ -149,7 +149,7 @@ const PARTS = {
         'People often deviate from guidelines in emergency care. A recording shows what is really done, next to what the guideline assumes.',
         'Several studies found that guidelines were followed better after review, and that documentation or teamwork improved.',
         'It’s considered most effective together with skills training or an improvement programme.',
-        'Notes made during a resuscitation are often inaccurate when they’re compared with the recording.',
+        'What is in the medical file about a newborn’s resuscitation often differs from the recording, as one study found.',
         'People who know that they’re being recorded may behave differently, though that’s usually a change for the better.',
         'It isn’t part of the routine in most places.',
       ],
@@ -215,12 +215,12 @@ const PARTS = {
       from: [own('providers')],
     },
     {
-      kind: 'list', name: 'What they advise other units',
+      kind: 'list', name: 'What they advise, and what worked for them',
       lines: [
         'Let people attend a few sessions before you ask them to be recorded.',
-        'Ask twice, for the recording and for showing it, and make it possible to say no.',
+        'Keep it voluntary. In Leiden people were asked twice, for the recording and for showing it, and they valued that.',
         'Prepare each session with the people in the recording.',
-        'Train the chairs, and give them rules to hold on to.',
+        'Have a chair who guides the discussion and steps in if necessary. In Leiden the chairs were trained, and there were rules for feedback.',
         'Keep to a fixed time.',
         'Keep an eye on whether people feel safe, also when you’ve been doing it for longer.',
       ],
@@ -256,8 +256,8 @@ const PARTS = {
       kind: 'table', name: 'Three that came back', heads: ['', 'What happened', 'More about it'],
       rows: [
         ['Sterile gloves by the sink', 'They weren’t to be put down there any more, which only happened after a reminder in the newsletter.', '[The gloves by the sink](/questions/what-changed#The gloves by the sink)'],
-        ['Commands during an intubation', 'People understood them differently. A short film of each command became part of the training.', '[One command, two meanings](/questions/what-changed#One command, two meanings)'],
-        ['Saying clearly what you’re going to do', 'After several rounds it became a time-out before procedures, which took up to six months.', '[How it came to a time-out](/questions/what-changed#How it came to a time-out)'],
+        ['A light that has to go into a sterile bag', 'Tips on how to do it weren’t enough. Larger bags were ordered, and a film showed them in use.', '[When once wasn’t enough](/questions/what-changed#When once wasn’t enough)'],
+        ['Giving clear instructions, and answering them', 'After several rounds it became a time-out before procedures, which took up to six months.', '[How it came to a time-out](/questions/what-changed#How it came to a time-out)'],
       ],
       from: [own('recordreflectrefine')],
     },
@@ -290,7 +290,7 @@ const PARTS = {
       rows: [
         ['Sessions', 'Eighteen: six about stabilisation at birth, six about intubation or surfactant, and six about line insertions.'],
         ['Who came', 'Seventeen people on average, of whom eight were nurses and seven doctors or other medical staff. In the study before this one it had been fourteen medical staff and one nurse.'],
-        ['Who took part', 'Of the 125 members of staff, 101 came at least once and 80 recorded a procedure.'],
+        ['Who took part', 'Of the 125 members of staff, 101 came at least once and 80 were recorded at least once.'],
         ['Who said no', 'Nobody, to having a recording used.'],
         ['What they thought of it', 'Of the 179 questionnaires 177 were positive. At 297 attendances, about four in ten weren’t filled in.'],
         ['Safe enough to speak', '173 of the 179 thought so. What held people back most was feeling inexperienced.'],
@@ -370,8 +370,8 @@ const PARTS = {
       rows: [
         ['Something to compare', 'Two units with similar patients, and for each session one procedure that both do often.', '[How they went about it](/questions/two-units#How they went about it)'],
         ['A list beforehand', 'Made from both guidelines, and added to during the session.', '[What a guideline doesn’t show](/questions/two-units#What a guideline doesn’t show)'],
-        ['Consent for this use', 'The staff in a recording were told which one would be shown, and could say no.', '[Asking three times](/questions/the-staffs-say#Asking three times, as in Leiden)'],
-        ['Nothing that leaves the hospital', 'The recordings were anonymised, and only shown on a shared screen.', '[To arrange with IT](/questions/kept-for#To arrange with IT)'],
+        ['Consent for this use', 'The staff in a recording were told which one would be shown, and could say no. Parents were asked too, except in Leiden for recordings in which nobody can be recognised.', '[Asking three times](/questions/the-staffs-say#Asking three times, as in Leiden)'],
+        ['Nothing that leaves the hospital', 'What could identify a patient was blurred or cut out, and the recordings were only shown on a shared screen.', '[To arrange with IT](/questions/kept-for#To arrange with IT)'],
         ['A chair from each side', 'They introduced the case, kept the time, and explained what was being said.', '[For the chair](/sheets/chair)'],
       ],
       from: [own('internationalcollab')],
@@ -414,7 +414,7 @@ const PARTS = {
       kind: 'table', name: 'An example of a trial', source: 'Toolbox 2.3', heads: ['', 'What it says'],
       rows: [
         ['Beforehand', 'Management tells doctors and nurses about the trial. They also hear about it in a newsletter, at handovers and in meetings.'],
-        ['Before the procedure', 'Everybody in the team is asked. If somebody says no, it isn’t recorded. Agree on who records, and where the camera goes.'],
+        ['Before the procedure', 'Everybody in the team is asked, and if possible the patient or the family as well, although the example doesn’t make that compulsory. If somebody says no, it isn’t recorded. Agree on who records, and where the camera goes.'],
         ['Afterwards', 'Debrief as usual, and ask whether the recording can be used. It’s stored on a protected server, for those who are allowed to see it.'],
         ['Watching it first', 'The people in it watch it, and say whether it can be shown in a session.'],
         ['The session', 'Two to three weeks later, for half an hour at the most. During the nurses’ handover, with the doctors invited.'],
@@ -437,16 +437,16 @@ const PARTS = {
     {
       kind: 'steps', name: 'Asking staff three times', source: ['Toolbox 5.1', 'Toolbox 5.3'],
       steps: [
-        { title: 'Before the procedure', text: 'Explain briefly what the recording is for, and that it’s voluntary. If somebody has doubts, don’t record.' },
+        { title: 'Before the procedure', text: 'Explain briefly what the recording is for, and that it’s voluntary. If somebody has doubts, see whether there’s another way. Otherwise don’t record.' },
         { title: 'After the procedure', text: 'Let them look at it in private, and ask whether it may be used.' },
         { title: 'Before the session', text: 'Ask again. They can still say no, also if they agreed earlier.' },
       ],
-      note: 'Saying no has no consequences. They can look at the recording by themselves instead, which can be useful too. The team advises writing down both consent and refusal.',
+      note: 'In their papers it’s two moments, for the recording and for showing it. Here they advise asking a third time. Saying no has no consequences. They can look at the recording by themselves instead, which can be useful too. The team advises writing down both consent and refusal.',
     },
     {
       kind: 'table', name: 'Choosing a camera', source: 'Toolbox 6', heads: ['', 'What’s good about it', 'What’s less good'],
       rows: [
-        ['A fixed camera', 'It shows the whole room, always from the same side, so that recordings can be compared.', 'It doesn’t follow what happens elsewhere, it has to be installed, and it costs more at the start.'],
+        ['A fixed camera', 'It can show the whole room, always from the same side, so that recordings can be compared.', 'There may be corners it can’t see, it doesn’t follow something unexpected, it has to be installed, and it can cost more at the start.'],
         ['A phone or tablet', 'There usually is one, it’s easy to use, and the picture is good.', 'Put it on a stand, or the picture will be shaky. Switch off calls and notifications. It can’t be somebody’s own.'],
         ['An action camera', 'It’s sturdy, has a wide view, and can be fixed almost anywhere.', 'The waterproof housing makes the sound worse, and the battery may not last.'],
         ['Eye-tracking glasses', 'They show small work from the point of view of the person who does it, and leave the hands free.', 'Switching them on takes several steps, and the picture can be shaky. They cost 10,000 to 20,000, without a currency being mentioned.'],
@@ -532,7 +532,7 @@ const PARTS = {
       kind: 'list', name: 'Teaching and research', source: ['Toolbox 1.2', 'Toolbox 15'],
       lines: [
         'Trainees can record themselves, for instance during elective intubations, and look at it with a specialist and each other.',
-        'For research you need approval from the ethics committee, and consent from everybody involved.',
+        'For research you need approval from the ethics committee and a good arrangement for consent, perhaps from everybody who can be seen: the patient, the staff, and others in the room.',
         'Blur or change what people can be recognised by.',
         'Begin with a clear question, and work with researchers and IT.',
       ],
@@ -550,10 +550,10 @@ const PARTS = {
     {
       kind: 'table', name: 'What people asked them', source: 'FAQ', heads: ['', 'What Leiden answered'],
       rows: [
-        ['What if a mistake is recorded?', 'Report it as you would without a recording. Ask a legal expert whether it could be used in court, since that differs by region. Recordings are for learning and for improving care, and for nothing else.'],
+        ['What if a mistake is recorded?', 'Report it as you would without a recording. Ask a legal expert whether it could be used in court, since that differs by region. Recordings are for learning and for improving care. In Leiden those of a resuscitation are also in the patient’s file, so that patients can see them.'],
         ['Could staff get into legal trouble?', 'They don’t know whether a recording can be used in a legal case. It hadn’t happened since they began in 2014.'],
         ['How do you meet the privacy rules?', 'Explain what it’s for, how it’s used and protected, and that people have a right to see it or have it deleted. Ask for consent in writing, and go to your data protection officer if you need to.'],
-        ['What if there’s no time to ask?', 'The law allows for exceptions in an emergency. Which ones differs, so ask a legal adviser or an ethics committee where you work.'],
+        ['What if there’s no time to ask the patient or the parents?', 'The law allows for exceptions in an emergency. Which ones differs, so ask a legal adviser or an ethics committee where you work.'],
         ['Can parents see it, or have a copy?', 'Discuss that with your team. If they can, agree on what may be done with it, social media included, and point out that anonymising can fail.'],
         ['What does it cost?', 'Equipment, people’s time, and possibly help from IT. There may be a grant, or money within the hospital.'],
         ['What’s difficult about it?', 'Getting people to switch the camera on. It becomes more of a habit, but it remains an extra step, sometimes when things are urgent.'],

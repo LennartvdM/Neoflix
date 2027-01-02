@@ -26,6 +26,8 @@ node scripts/system-check.mjs
 node scripts/wider-more.mjs
 # And no words on them send somebody to the old site for what they need
 node scripts/own-parts.mjs
+# Who comes by an address of the site from before gets to its page here
+node framer/moved.mjs --check
 # The figures on those pages: each stands at a part that is there, and is drawn after words that still are
 node scripts/figures-check.mjs
 # The travelling map is laid out by rules: nothing on it may overlap, and

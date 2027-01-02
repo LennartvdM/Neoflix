@@ -10,7 +10,8 @@ const A = 'level-2-in-action/';
 const of = (to, pages) => Object.fromEntries(pages.map((p) => [p, to]));
 
 export const NOW = {
-  ...of('', ['', 'welcome/who-is-this-for', 'welcome/neoflix', 'welcome/neoflix/how-it-works', `${F}level-1-fundamentals`, `${A}level-2-in-action`, `${A}record`, `${A}reflect`, `${A}refine`, 'level-3-growth/level-3-growth', 'welcome/quick-start/faqs']),
+  ...of('', ['', 'welcome/who-is-this-for', 'welcome/neoflix', 'welcome/neoflix/how-it-works', `${F}level-1-fundamentals`, `${A}level-2-in-action`, `${A}record`, `${A}reflect`, `${A}refine`, 'level-3-growth/level-3-growth']),
+  ...of('advice-from-leiden', ['welcome/quick-start/faqs']),
   ...of('how-to-begin', ['welcome/quick-start', `${F}1.-preproduction`, `${F}2.-planning-your-initiative`, `${F}2.-planning-your-initiative/2.1-pioneer-team`, `${F}2.-planning-your-initiative/2.3-tips-and-tricks`, `${F}3.-safe-simple-and-small`, `${F}4.-learning-from-success-stories/4.1-share-your-experience`]),
   ...of('to-keep-going', ['level-3-growth/17.-continuous-improvement']),
   ...of('other-uses', [`${F}1.-preproduction/1.2-use-cases`, `${A}13.1-the-neoflix-approach/13.2-input-for-research`, `${A}14.-education-and-training`, `${A}15.-recordings-for-research`, `${A}16.-tool-for-implementing-new-practices`]),

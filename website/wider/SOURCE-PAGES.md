@@ -50,15 +50,17 @@ the session. It doesn't go on a page, and not on the list of questions for Veerl
 
 - The pages and parts are rows like the others. Their Chapter is "Where it comes from", which the contents page there has no list for yet: a fourth one, filtered on that.
 - The four PDFs have to go up once (`framer/send.mjs` names them under "by themselves"). Until they are in `on-framer.json` "as a PDF" leads to the journal there.
-- `moved.html` sends `/publications/<name>` to `/questions/<name>`: our copy does, Framer's own has to be replaced by it at a release. The old toolbox's addresses could go to their page too (`content/from-toolbox.js`).
+- `moved.html` sends every old address to its page here: the 74 pages of the toolbox, the papers and their PDFs. It is made by `framer/moved.mjs`; Framer's own copy has to be replaced by it at a release.
 
 ## Still to do
 
-- `moved.html` could send the old toolbox's addresses to their new page as well (`content/from-toolbox.js` has where each went). Now somebody with an old bookmark still goes to the old site.
-- Reading it all once more as a visitor: on paper, in the owner's window, and each claim beside its source.
+Nothing that is known. Veerle hasn't seen the introductions to her papers yet (question 12 in `QUESTIONS.md`).
 
 ## Log
 
+- **2027-01-02, read beside the papers.** By somebody who hadn't written it, some 310 statements against the PDFs and the old pages. Every number and every quote was right. One thing was wrong (the commands during an intubation never came back: that was the light that didn't fit its bag), and
+  some twenty said a little more than the source, or left out who it was about: an example of a trial without the family, "no time to ask" without "the patient". Put right, here and in `papers.js`. Old addresses go to their page here now (`framer/moved.mjs`, checked in the build), and
+  "Where we've used it" stays off paper.
 - **2027-01-02, the rest of the advice.** Thirteen more parts on the advice page, each from one to three old pages. Nothing leads to the old site any more, and no page speaks of "the old toolbox": a reader knows of one site, and the advice is from the team in Leiden. Where the thing itself
   could be named, it is: Peltier (1969) for the history, Brooks (2021) for a study, the paper with Vienna for watching together. Sources nobody named any more went (8.1, 13 with its examples, 14, 16, 18, 2.2): what they say is in record-reflect-refine or on the pages already. In the search a source comes
   after the page that answers the question (`find.js`).
