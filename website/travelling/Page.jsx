@@ -33,7 +33,7 @@ import { find, inFilm } from '../wider/find.js';
 import Figure, { GLANCE, MOMENT, ROUND, SHORTLY, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf, aloneOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
-import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, RESTS_ON, atPart, homeOf, pageAddress, pageUnder, partAddress, sameAddress } from './site.js';
+import { ASK, BOARD, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, RESTS_ON, atPart, homeOf, linkTo, pageAddress, pageUnder, partAddress, sameAddress, sheetAddress } from './site.js';
 import { paced } from './phone.js';
 import { asPhone } from './phone-pages.js';
 import { STAGE } from './world.js';
@@ -76,6 +76,7 @@ const leads = (text) => bare(paragraphs(text)[0] || '').split(/(?<=[.?!])\s/)[0]
  */
 const fileAt = (file) => { try { return media(file); } catch { return journalOf(file); } };
 function Go({ to, does, children, ...rest }) {
+  if (to === LINKS.film) return <FilmAt at={0} {...rest}>{children}</FilmAt>;
   const [, kind, name, part] = to.match(/^\/(questions|sheets)\/([\w-]+)(?:#(.+))?$/) || []; // (`#` a section of that page, by its name)
   const slug = kind === 'sheets' ? pageWith(name) : name;
   if (kind && PLACES[slug]) {
@@ -84,11 +85,10 @@ function Go({ to, does, children, ...rest }) {
       event.preventDefault();
       does.onRead(slug, kind === 'sheets' ? `sheet-${name}` : part ? { part } : null);
     };
-    return <a href={kind === 'sheets' ? to.split('#')[0] : partAddress(slug, part)} data-peek={to} onClick={onClick} {...rest}>{children}</a>;
+    return <a href={kind === 'sheets' ? sheetAddress(slug, name) : partAddress(slug, part)} data-peek={to} onClick={onClick} {...rest}>{children}</a>;
   }
   if (to.startsWith('/papers/')) return <a href={fileAt(to)} data-peek={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
   if (to.startsWith('/')) return <Link to={to} data-peek={to} onClick={does.onLeave} {...rest}>{children}</Link>;
-  if (to === LINKS.film) return <FilmAt at={0} {...rest}>{children}</FilmAt>;
   return <a href={to} data-peek={to} target="_blank" rel="noopener" {...rest}>{children}</a>;
 }
 /** Plain words, with the mail addresses in them to write to. */
@@ -143,7 +143,7 @@ function Units({ q, does }) {
   );
 }
 
-/** Moments of the real session: when, and what one sees. With a film of our own (reel/) they stand beside it, and it goes there; without one each has its picture, and leads to Vimeo. */
+/** Moments of the real session: when, and what one sees. With a film of our own (reel/) they stand beside it, and it goes there; without one each has its picture. */
 function Moments({ moments, does }) {
   const at = useReel((s) => (s.on ? moments.findLastIndex((m) => m.at <= s.t + 0.4) : -1));
   const list = (
@@ -501,7 +501,7 @@ function Before({ slug, thread, does }) {
     if (stop) does.onAlong(thread, was, -1);
     else does.onRead(to ?? CONTENTS_PAGE, pulled ? { end: true } : null);
   };
-  return <a className="trv-pg__before" href={to ? pageAddress(to) : '#contents'} data-peek={to ? `/questions/${to}` : undefined} onClick={onClick}><span>Before this</span><b>{stop ? stop.says : to ? PLACES[to].title : 'Contents'}</b></a>;
+  return <a className="trv-pg__before" href={linkTo(to || CONTENTS_PAGE)} data-peek={to ? `/questions/${to}` : undefined} onClick={onClick}><span>Before this</span><b>{stop ? stop.says : to ? PLACES[to].title : 'Contents'}</b></a>;
 }
 
 /**
@@ -521,7 +521,7 @@ function Up({ slug, does }) {
 function Down({ does }) {
   const slug = kept.came;
   if (!slug) return null;
-  return <a className="trv-pg__before" href={pageAddress(slug)} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); does.onRead(slug, { back: true }); }}><span>Back to</span><b>{PLACES[slug].title}</b></a>;
+  return <a className="trv-pg__before" href={linkTo(slug)} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); does.onRead(slug, { back: true }); }}><span>Back to</span><b>{PLACES[slug].title}</b></a>;
 }
 
 /** On from here, at the end of a page: along the thread one follows, if there is one, and else in the order of the site. */
@@ -531,7 +531,7 @@ function On({ slug, thread, does }) {
     const stop = thread.stops[n];
     return <Stop stop={stop} onGo={() => does.onAlong(thread, n, d)} className={d > 0 ? 'next seen' : 'seen'}><Seen slug={stop.page} /><span>{d > 0 ? 'Next' : 'Before'} · {thread.name}</span>{stop.says}</Stop>;
   };
-  const contents = (says, className = '') => <a href="#contents" className={`${className} seen`} onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><Picture {...pictureOf(null, ALL_OF_IT)} /><span>{says}</span>Contents</a>;
+  const contents = (says, className = '') => <a href={linkTo(CONTENTS_PAGE)} className={`${className} seen`} onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}><Picture {...pictureOf(null, ALL_OF_IT)} /><span>{says}</span>Contents</a>;
   return (
     <nav className="trv-pg__on" aria-label="On from here">
       {was >= 0 ? along(was, -1) : before && !thread ? <Go to={`/questions/${before}`} does={does} className="seen"><Seen slug={before} /><span>Before this</span>{PLACES[before].title}</Go> : contents('All of it')}
@@ -623,7 +623,7 @@ function To({ page, part, sheet, does, children, ...rest }) {
     event.preventDefault();
     does.onRead(slug, anchor);
   };
-  return <a href={sheet ? `${pageAddress(slug)}#sheet-${sheet}` : partAddress(slug, part)} data-peek={sheet ? `/sheets/${sheet}` : `/questions/${slug}${part ? `#${part}` : ''}`} onClick={onClick} {...rest}>{children}</a>;
+  return <a href={sheet ? sheetAddress(slug, sheet) : partAddress(slug, part)} data-peek={sheet ? `/sheets/${sheet}` : `/questions/${slug}${part ? `#${part}` : ''}`} onClick={onClick} {...rest}>{children}</a>;
 }
 
 /**
@@ -780,7 +780,7 @@ function Contents({ does, side, thread }) {
       </ol>
       <Section kind="tools"><Tools does={does} /></Section>
       <Section kind="tools"><RestsOn does={does} /></Section>
-      <footer><p>{WELCOME.who}</p><p><Go to={`/questions/${FAQ}`} does={does}>FAQ about Neoflix</Go>: whether there’s a fee, who pays for it, what you can use.</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p><p><a href="/travelling/?look" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); window.dispatchEvent(new Event('trv-look')); }}>What this site is made of</a>: its people, colours and letters, and a control for each.</p></footer>
+      <footer><p>{WELCOME.who}</p><p><Go to={`/questions/${FAQ}`} does={does}>FAQ about Neoflix</Go>: whether there’s a fee, who pays for it, what you can use.</p><p>Questions, or something to add? <a href={`mailto:${WELCOME.mail}`}>{WELCOME.mail}</a></p><p><a href={BOARD} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); window.dispatchEvent(new Event('trv-look')); }}>What this site is made of</a>: its people, colours and letters, and a control for each.</p></footer>
       {thread ? null : <nav className="trv-pg__on" aria-label="On from here"><Go to={`/questions/${ORDER[0]}`} does={does} className="next seen"><Seen slug={ORDER[0]} /><span>From the beginning</span>{PLACES[ORDER[0]].title}</Go></nav>}
     </article>
   );
@@ -1264,7 +1264,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
           {/* The logo, as in the story's corner: the contents. On the contents itself it leads to the start of the story. */}
           {isContents
             ? <button type="button" className="trv-pg__home" onClick={() => does.onShut({ s: 0 })} aria-label="Neoflix: to the start of the story" title="To the start of the story"><Logo /></button>
-            : <a className="trv-pg__home" href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }} aria-label="Neoflix: the contents" title="Contents"><Logo /></a>}
+            : <a className="trv-pg__home" href={linkTo(CONTENTS_PAGE)} onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }} aria-label="Neoflix: the contents" title="Contents"><Logo /></a>}
           {isContents ? null : slug === SHORT ? <b aria-current="page" className="trv-pg__brief">In short</b> : <a className="trv-pg__brief" href={partAddress(SHORT, groupOf(slug)?.name)} title="Neoflix in short: the whole site on one page" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); does.onRead(SHORT, { part: groupOf(slug)?.name }); }}>In short</a>}
           {/* Beside the column: what the page is about, and all there is on that. Without one: where it is in the story. */}
           {foot && about ? (

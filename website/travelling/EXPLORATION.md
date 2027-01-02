@@ -29,7 +29,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 **Now that it is live**
 
-1. **neoflix.care is the Framer version** since 2026-12-31, 22:51 in Amsterdam: done (`framer/LOG.md`, 14). The old site stays whole at neoflixduplicate.netlify.app, and has to: our sources link to it. So what follows is about a site that is live.
+1. **neoflix.care is the Framer version** since 2026-12-31, 22:51 in Amsterdam: done (`framer/LOG.md`, 14). The old site stays whole at neoflixduplicate.netlify.app, though nothing here links to it any more (513). So what follows is about a site that is live.
 2. **Leiden has to have seen it.** The pages say "we" and that the wording isn't the researchers'. Who is "we", and has the team read them?
 3. **The fifteen questions for Veerle** are ready to send: `wider/QUESTIONS.md`. Four of them are your own points to check: all four units happy with "They've figured out the awkward parts"; the filmed session, real or partly acted; the lawyer's last line about the name; and whether the units stand behind being paraphrased as "we".
 4. **The people in the real footage** are recognisable. Have they agreed to be seen on this site?
@@ -38,6 +38,9 @@ first, or it is done twice. No check should depend on what the words are or how 
 **Five answers the FAQ waits for** (with a proposal for each: `wider/FAQ.md`): speakers and who pays their travel; whether the Neoflix network exists; who reads info@neoflix.care; ask before reuse, or an open licence; who keeps the site up now the PhD is finished.
 
 **Only you can say**
+
+- **"What if it captured a mistake?"**: the new wording waits until you have talked to Veerle ("Wait for Veerle", 2027-01-02). Everything in it is from the papers or the advice from Leiden; your own point about being watched isn't in it. Until then neoflix.care has the old wording (513).
+- **docs.neoflix.care** is still the old GitBook. Nothing leads there from the site. May that address go? (A line in the DNS; so is story.neoflix.care, which leads nowhere.)
 
 - **The slide made three times** (488 to 490) is on neoflix.care/questions/how-this-is-made: as it is, without code, and from parts with two small tools of our own. Is one of them what you want to show the jury first?
 - **The old toolbox:** how long it stays beside the new pages; the PowerPoint that compares care to Formula 1, keep it or not; who reads the legal lines of the sample protocol (`wider/OLD-TOOLBOX.md`).
@@ -5725,3 +5728,7 @@ don't show this station: they are about the questions.
 "remove the caption text. Just let the logo be". The three lines under the name at the first place (461) are gone, in every window. "Record, reflect, refine" is still the title of the contents and stands behind the story (`film/giants.js`).
 
 Also: the giant words stood on the floor, whose far end cut off the foot of the round letters; they stand just over it now. And on the way into the corridor there are none ("it's distracting and people don't get time to read it anyway"). The frame the browser drew round the logo after a visit to the contents is only there for who comes to it with the Tab key.
+
+### 513. Live, and every link tried (2027-01-02)
+
+Released to neoflix.care, all but the chapter about a mistake (`framer/LOG.md`, 21). Then every link on it was tried. None leads to the old site, GitBook or Vimeo. The links to parts and sheets on the full pages only worked with a click, and not in a new tab; now they do. A link to the film opens our own player at that second, with an address of its own (`filmAt`).

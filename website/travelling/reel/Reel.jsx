@@ -2,13 +2,13 @@
  * Reel.jsx — where the session film can be seen, and what asks it to play (reel.js has the film itself; README.md).
  *
  * `Reel`: its frame. On a page that is the cartoon's own place, at the top of the column: while the film plays the cartoon makes way for it, so nothing in the text moves. Without a column it lies at the
- * foot of the window, and in the story itself it comes up large, out of the card or the screen that was pressed. `Seen`: a large one in the text, on the page about a session. `FilmAt`: a way to a moment of it, and `Said`: a quote one can press and hear; both are links to Vimeo as long as the
- * site has no film of its own, or when somebody wants a new tab.
+ * foot of the window, and in the story itself it comes up large, out of the card or the screen that was pressed. `Seen`: a large one in the text, on the page about a session. `FilmAt`: a way to a moment of it, and `Said`: a quote one can press and hear; both are links to the page with the film,
+ * for when somebody wants a new tab, or the site has no film.
  */
 import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { assetUrl as media } from '../../lib/utils/assetUrl';
 import { SESSION_SHEET } from '../../system/content/films.js';
-import { LINKS } from '../../wider/content/places.js';
+import { filmAt } from '../../wider/content/places.js';
 import { LENGTH, STRETCHES, clock, cueOf, stillAt, stretchAt } from './moments.js';
 import { FADES, FILE, cameFrom, close, element, holds, hops, isOn, lengthOf, minds, moves, press, puts, seeks, stands, subtitles, useReel, waitsThere } from './reel.js';
 import { subtitleAt } from './subtitles.js';
@@ -25,7 +25,7 @@ export function FilmAt({ at, to, host, children, ...rest }) {
     const { left, top, right, bottom } = (event.currentTarget.closest('figure')?.querySelector('i') || event.currentTarget).getBoundingClientRect();
     if (playFrom(at, { to, host, from: [left, top, right, bottom] })) event.preventDefault();
   };
-  return <a href={`${LINKS.film}#t=${Math.floor(at)}s`} target="_blank" rel="noopener" onClick={plays} {...rest}>{children}</a>;
+  return <a href={filmAt(at)} target="_blank" rel="noopener" onClick={plays} {...rest}>{children}</a>;
 }
 
 const BEFORE = 0.35; // s: the subtitles' times are right to half a second
@@ -85,7 +85,7 @@ function Holds({ frame, closes }) {
       <button type="button" className="subs" onClick={subtitles} aria-pressed={reads} aria-label="Subtitles in English" title={reads ? 'Without subtitles' : 'With subtitles'} />
       <button type="button" className="large" onClick={large} aria-label="On the whole screen, or back" title="On the whole screen" />
       {closes ? <button type="button" className="away" onClick={close} aria-label="Close the film" title="Close" /> : null}
-      <p>{fails ? <>It doesn’t play here. <a href={`${LINKS.film}#t=${Math.floor(t)}s`} target="_blank" rel="noopener">Open it at Vimeo</a></> : <><b>{clock(t)}</b> {STRETCHES[n].says}</>}</p>
+      <p>{fails ? <>It doesn’t play here. <a href={`${FILE}#t=${Math.floor(t)}`} target="_blank" rel="noopener">Open the film by itself</a></> : <><b>{clock(t)}</b> {STRETCHES[n].says}</>}</p>
       {next && !fails ? <button type="button" className="next" onClick={() => press(next.at)} title={`On to: ${next.says}`} aria-label={`On to the next part: ${next.says}`}>Next part</button> : null}
     </div>
   );
@@ -187,6 +187,20 @@ export function Reel({ place, onRead, peeks: Peeks }) {
 export function Seen({ says, onRead }) {
   const ref = useRef(null);
   const is = useReel((s) => s.on && s.host === 'text');
+  useEffect(() => { // somebody came for a moment of it (`filmAt` in wider/content/places.js): it is said once, and then it is out of the address
+    const url = new URL(window.location.href);
+    const at = url.searchParams.get('film');
+    if (at == null) return undefined;
+    url.searchParams.delete('film');
+    try { window.history.replaceState(window.history.state, '', url); } catch { /* (a sandboxed frame may refuse) */ }
+    const goes = requestAnimationFrame(() => {
+      const [el, all] = [ref.current, ref.current.closest('.trv-pg__scroll')];
+      const [box, sees] = [el, all].map((one) => one.getBoundingClientRect());
+      all.scrollTo({ top: all.scrollTop + box.top - sees.top - Math.max(0, (sees.height - box.height) / 2) });
+      playFrom(Math.max(0, Number(at) || 0), { host: 'text' }); // (a browser may want a press first: then it stands there, ready)
+    });
+    return () => cancelAnimationFrame(goes);
+  }, []);
   useEffect(() => {
     if (!is) return undefined;
     const sees = new IntersectionObserver(([{ isIntersecting }]) => { if (!isIntersecting && !document.fullscreenElement) moves('side'); }, { threshold: 0.2 });

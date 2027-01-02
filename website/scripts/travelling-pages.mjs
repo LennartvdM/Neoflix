@@ -876,13 +876,19 @@ const byFilm = async () => {
     }
     await context.close();
   }));
-  // Where there is no film of our own (`SESSION_FILE`), or somebody wants another tab: the film at Vimeo, from that second.
+  // Somebody wants another tab, or there is no film of our own (`SESSION_FILE`): the page with the film, from that second. And coming in by that address, it stands there, from that second, and the address is the page's again.
   const page = await browser.newPage();
   await page.addInitScript(() => { window.NEOFLIX_FILM = false; });
   await page.goto(`${base}/questions/a-session/`);
   const to = await page.locator('.trv-pg__moments a').first().getAttribute('href', { timeout: 20000 }).catch(() => null);
-  if (!/vimeo\.com.*#t=57s$/.test(to || '')) faults.push(`film: without one of our own the first moment leads to ${to}`);
+  if (to !== '/questions/a-session?film=57') faults.push(`film: without one of our own the first moment leads to ${to}`);
   if (await page.locator('.trv-reel, .trv-said').count()) faults.push('film: there is a player, and nothing to play');
+  const comes = await browser.newPage({ viewport: { width: 1185, height: 820 } });
+  await comes.goto(`${base}/questions/a-session/?film=57`);
+  await comes.locator('.trv-reel.text.on').waitFor({ timeout: 20000 }).catch(() => faults.push('film: its own address doesn’t put it on'));
+  const stands = await comes.evaluate(() => { const r = document.querySelector('.trv-reel.text').getBoundingClientRect(); const v = document.querySelector('.trv-reel.text video'); return { seen: r.top > -20 && r.bottom < window.innerHeight + 20, src: v?.src || '', at: window.location.search }; });
+  if (!stands.seen || !/#t=57$/.test(stands.src) || stands.at.includes('film')) faults.push(`film: its own address gives ${JSON.stringify(stands)}`);
+  await comes.close();
   await page.close();
 };
 

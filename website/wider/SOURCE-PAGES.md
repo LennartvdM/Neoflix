@@ -60,6 +60,7 @@ Nothing that is known. Veerle hasn't seen the introductions to her papers yet (q
 
 - **2027-01-02, Neoflix in short, drawn** (the owner: "it could use lots of micro illustrations to liven it up and pre-empt the need to read"). Thirty scenes, one for each page of the site, and the three steps as a round at the top (`wider/figures/shortly.jsx`, its words in `alt.js`).
   Each shows what its sentence says, not only what it is about, and is made of the glances' own parts. What can be counted in one is a number of its page: 11 hours, 28 people, 120 points with 84 tips, 19 differences of which 7 led to something, 20 infants. A new page needs its scene (`figures-check`).
+  The line about a mistake says only what stands in both wordings of that chapter, since the new one waits for Veerle.
 - **2027-01-02, Neoflix in short** (the owner: "the page swipe is too much for flicking between record, reflect refine", and "a compendium that simplifies the structure that the site itself refers back to whenever people feel lost"). `/questions/in-short`, its words in `content/in-short.js`:
   every page of the site once, in the order of the steps, with its answer in a sentence. Every page leads up to its own group there: by the words over its name (`Up`, `travelling/Page.jsx`; they no longer lead from chapter to chapter) and by "In short" in the bar.
   Going there and back is a short fade, the film stays where it is, the page says "You were here", and back is as far down as one was. It is left out of the search, and the build fails when a page isn't on it.

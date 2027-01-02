@@ -31,7 +31,7 @@ const wrong = [
   ...Object.entries(from).filter(([to]) => !WAITING.includes(to)).map(([to, where]) => `${to} is the site from before: give it a page here (${where.slice(0, 4).join('; ')})`),
   ...WAITING.filter((to) => !from[to]).map((to) => `nothing leads to ${to} any more: take it from the list in scripts/own-parts.mjs`),
   // (Nor is anybody told about it: to a reader there is one site.)
-  ...wordsOf([PLACES, MORE, SHEETS, NAMES]).filter((text) => /old (toolbox|site)/i.test(text)).map((text) => `“${text.slice(0, 90)}…” speaks of the old site`),
+  ...wordsOf([PLACES, MORE, SHEETS, NAMES]).filter((text) => /old (neoflix )?(toolbox|site)/i.test(text)).map((text) => `“${text.slice(0, 90)}…” speaks of the old site`),
 ];
 if (list) for (const [to, where] of Object.entries(from).sort((a, b) => b[1].length - a[1].length)) console.log(`${to}, ${where.length}\n${where.map((w) => `    ${w}`).join('\n')}`);
 if (wrong.length) { console.error(`[own-parts] ✗\n  ${wrong.join('\n  ')}`); process.exit(1); }

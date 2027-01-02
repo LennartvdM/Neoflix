@@ -78,7 +78,7 @@ export const ALT = {
     'the-first-look': 'Two people look at a recording. Three colleagues are still waiting on the other side of the wall.',
     'a-session': 'Four people from behind, in front of a large screen. The chair stands beside it and points. A clock says half an hour.',
     'the-room': 'Nine people, doctors and nurses mixed.',
-    'a-mistake': 'A doctor and somebody from the legal department at a table, with a signed agreement between them.',
+    'a-mistake': 'A doctor and somebody from the legal department at a table, with a sheet about the law between them.',
     'the-family-sees-it': 'On the left two parents watch a recording. On the right they sit in front of a screen with nothing on it.',
     'what-changed': 'A doctor passes a note on to a nurse, and more of them are in the air. Beside them is a calendar that has filled up for more than half.',
     'other-uses': 'Somebody points out something on a screen to three people from behind.',

@@ -33,5 +33,5 @@ export default function OneFigure({ page, part, unit = -1, look }) {
   const it = MORE[page]?.[part];
   const figure = it && figureAt(page, it);
   if (!figure) return null;
-  return <div ref={ref} className="trv trv-pg nfx-figure" style={style}><Figure {...figure} part={it} line={(text) => <Line text={text} />} /></div>;
+  return <div ref={ref} className="trv trv-pg nfx-figure" style={style}>{it.gist && figure.how === 'instead' ? <p className="trv-pg__gist"><Line text={it.gist} /></p> : null}<Figure {...figure} part={it} line={(text) => <Line text={text} />} /></div>;
 }

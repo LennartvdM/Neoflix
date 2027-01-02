@@ -309,6 +309,9 @@ If you try it in your own field, we’d be interested to hear how it went.`,
   ...SOURCE_PLACES,
 };
 
+/** The session film from second `at`, as an address: the page about a session, where it stands large and is ready to play from there (travelling/reel/Reel.jsx, `Seen`). One press plays it in place; this is for a new tab. */
+export const filmAt = (at) => `/questions/a-session?film=${Math.floor(at)}`;
+
 /** Where they can be read, as far as travelling/places.js (SOURCES) doesn't say so already. */
 export const LINKS = {
   ...Object.fromEntries(JOURNALS.map((x) => [x.name, x.to])), // (a paper on its own page: sources.js)
@@ -329,7 +332,7 @@ export const LINKS = {
   'Odongkara 2020': 'https://doi.org/10.1080/16549716.2020.1743496', 'Othman 2026': 'https://doi.org/10.1016/j.jss.2026.11.021',
   'Olson 2022': 'https://doi.org/10.3389/fped.2022.952489',
   'Hor 2014': 'https://doi.org/10.1136/bmjqs-2014-002835', 'Wyer 2024': 'https://doi.org/10.1089/hs.2023.0165', 'Wyer 2021': 'https://doi.org/10.1136/bmjopen-2021-052985',
-  film: 'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1',
+  film: filmAt(0),
 };
 
 /** What each of `from` is called: what it is, since a number says nothing to a visitor (and the toolbox has none any more, on the Studio's branch). */

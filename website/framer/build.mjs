@@ -23,6 +23,7 @@ import { PICTURES } from '../travelling/reel/moments.js';
 import { SESSION_SHEET } from '../system/content/films.js';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, relative, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -89,6 +90,9 @@ const swap = (file, from, to) => {
   swapped.add(file);
   return { contents: text.replace(from, () => to), resolveDir: dirname(resolve(site, file)), loader: file.endsWith('x') ? 'jsx' : 'js' };
 };
+// What the owner has on hold doesn't go live by accident: held.patch puts the wording that is live back (README.md). It has to be in the source while this runs, and out of it again afterwards.
+const held = resolve(here, 'held.patch');
+if (existsSync(held) && spawnSync('git', ['apply', '--check', '-R', held], { cwd: resolve(site, '..') }).status) throw new Error('something is on hold for neoflix.care: from the root of the repository, git apply website/framer/held.patch, build, and git apply -R it when the release is done');
 const result = await build({
   entryPoints: { engine: resolve(here, 'engine/index.js') },
   bundle: true,
@@ -131,6 +135,15 @@ const result = await build({
         if (!from.test(text)) throw new Error(`${path} no longer looks for the scroll of the page the way it did`);
         return { contents: `import { pageScroll } from ${JSON.stringify(resolve(here, 'engine/page.js'))};\n${text.replace(from, to)}`, resolveDir: dirname(path), loader: 'jsx' };
       });
+      // The film's own address: there is a player only in the story's interface (content.mjs, `filmHere`).
+      b.onLoad({ filter: /wider\/content\/places\.js$/ }, () => swap('wider/content/places.js', '`/questions/a-session?film=${Math.floor(at)}`', '`/?read=a-session&film=${Math.floor(at)}`'));
+      // The whole page is at /?read=<slug>; what is at /questions/<slug> is Framer's own, with other names for its parts.
+      b.onLoad({ filter: /travelling\/site\.js$/ }, () => {
+        const it = swap('travelling/site.js', 'export const linkTo = (slug) => pageAddress(slug);', 'export const linkTo = (slug) => `/?read=${slug}`;');
+        return { ...it, contents: it.contents.replace("'/travelling/?look'", "'/?look'") };
+      });
+      // (Its address at Vimeo belongs to the site from before.)
+      b.onLoad({ filter: /system\/content\/films\.js$/ }, () => swap('system/content/films.js', "'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1'", 'null'));
       if (!footage) b.onLoad({ filter: /film\/broll\.js$/ }, () => swap('travelling/film/broll.js', 'export const real = { k: 1 };', 'export const real = { get k() { return 0; }, set k(k) {} };'));
     },
   }],
@@ -196,6 +209,9 @@ const all = [];
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(resolve(dir, e.name)) : all.push([relative(out, resolve(dir, e.name)), statSync(resolve(dir, e.name)).size])));
 walk(resolve(out, 'code')); walk(resolve(out, 'media'));
 all.sort((a, b) => b[1] - a[1]);
+// Nobody is sent to the site from before, to Vimeo, or to an address that is no more (the owner, 2027-01-02).
+const stale = all.filter(([name]) => /\.(tsx?|json|js)$/.test(name) && /vimeo\.com|netlify\.app|gitbook|docs\.neoflix|story\.neoflix/i.test(readFileSync(resolve(out, name), 'utf8'))).map(([name]) => name);
+if (stale.length) throw new Error(`an old address is in ${stale.join(', ')}`);
 const sum = (from) => Math.round(all.filter(([name]) => name.startsWith(from)).reduce((n, [, size]) => n + size, 0) / 1024);
 const report = { footage, code: { files: all.filter(([n]) => n.startsWith('code/')).length, kB: sum('code/') }, media: { files: Object.keys(media).length, kB: sum('media/') }, pages: pages.pages.length, parts: pages.parts.length, held: pages.held, largest: all.slice(0, 8).map(([name, size]) => `${name} ${Math.round(size / 1024)} kB`) };
 writeFileSync(resolve(out, 'report.json'), JSON.stringify(report, null, 1));

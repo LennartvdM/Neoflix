@@ -7,7 +7,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { assetUrl } from '../../lib/utils/assetUrl';
 import { SOURCES } from '../../travelling/places';
 import { Crumb, On, Prose, Way } from '../Around';
-import { GROUPS, LINKS, NAMES, PLACES, WELCOME, bare, paragraphs } from '../content/places';
+import { GROUPS, LINKS, NAMES, PLACES, WELCOME, bare, filmAt, paragraphs } from '../content/places';
 import { NOTES } from '../content/notes';
 import { WORD } from '../content/own-sheets';
 import { SHEETS } from '../content/sheets';
@@ -55,7 +55,7 @@ export function Place({ slug }) {
       <article className="wd-read">
         <h1>{title}</h1>
         <div className="wd-text"><Prose text={text} />
-          {moments ? <ol className="wd-moments">{moments.map(({ at, still, text: says }) => <li key={at}><a href={`${LINKS.film}#t=${at}s`} target="_blank" rel="noopener"><img src={assetUrl(`/videos/session/${still}.webp`)} alt="" loading="lazy" width="720" height="405" /><span><b>{Math.floor(at / 60)}:{String(at % 60).padStart(2, '0')}</b> {says}</span></a></li>)}</ol> : null}
+          {moments ? <ol className="wd-moments">{moments.map(({ at, still, text: says }) => <li key={at}><a href={filmAt(at)} target="_blank" rel="noopener"><img src={assetUrl(`/videos/session/${still}.webp`)} alt="" loading="lazy" width="720" height="405" /><span><b>{Math.floor(at / 60)}:{String(at % 60).padStart(2, '0')}</b> {says}</span></a></li>)}</ol> : null}
         </div>
         <aside>
           {sheets ? <><h2>To take along</h2><ul>{sheets.map((id) => <li key={id}><Link to={`/sheets/${id}`}>{SHEETS[id].title}</Link></li>)}</ul></> : null}

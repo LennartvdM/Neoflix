@@ -30,7 +30,6 @@ export const html = `<script>
   var to = null;
   var others = ${JSON.stringify(OTHERS)};
   var toolbox = ${JSON.stringify(byPage)};
-  if (/^(previews|docs-assets)$/.test(first)) return void location.replace('https://neoflixduplicate.netlify.app' + location.pathname); // (pictures and files: they are only there)
   if (first === 'toolbox') {
     // Its own page, or else that of what it stood under.
     for (var rest = path.slice(8); rest && !to; rest = rest.split('/').slice(0, -1).join('/')) for (var page in toolbox) if (toolbox[page].indexOf(rest) >= 0) to = page;

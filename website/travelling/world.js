@@ -12,7 +12,7 @@
  *   along the thread  the same unit on the next (or the last) question
  */
 
-import { QUESTIONS, UNITS, STORY } from './places.js';
+import { QUESTIONS, UNITS, STORY, calledOf } from './places.js';
 
 // The stage is drawn at this size and scaled as one piece.
 export const STAGE = { w: 1440, h: 900, upright: false, lying: false };
@@ -106,7 +106,7 @@ export const LINKS = (() => {
       const chapters = a.pages.filter((p) => /^c/.test(p) && b.pages.includes(p));
       const sources = a.under.map((x) => x[0]).filter((x) => b.under.some((y) => y[0] === x));
       const why = [...sources, ...chapters.map((c) => `Toolbox ${c.slice(1)}`)];
-      if (why.length) out.push({ a: i, b: j, why: `Both rest on ${why[0]}` });
+      if (why.length) out.push({ a: i, b: j, why: `Both rest on ${calledOf(why[0])}` });
     })
   );
   return out;

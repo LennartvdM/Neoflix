@@ -34,7 +34,7 @@ export const SHORTLY = [
     'the-first-look': 'In Leiden, the people who are in it, with the chair. Then they decide whether it can be shown.',
     'a-session': 'The chair shows a recording, or parts of one, and people talk about what they see.',
     'the-room': 'In Leiden, everybody who provides hands-on care, so doctors and nurses together.',
-    'a-mistake': 'You can settle beforehand what your hospital may do with it. Ask your legal department before the first recording.',
+    'a-mistake': 'Leiden has had no medicolegal problems since 2014, but it differs by country. Ask before the first recording.',
     'the-family-sees-it': 'In Leiden and Vienna they can. Melbourne and one of the hospitals in Philadelphia don’t show recordings to parents.',
   } },
   { name: 'Refine', step: true, gist: 'Do something with what you saw. Change the protocol, practise it, or take it to research.', lines: {

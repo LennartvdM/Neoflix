@@ -9,7 +9,7 @@ import WordsIn, { beatsAt, saidAt } from './Words.jsx';
 import Leads from './Leads.jsx';
 import { arrange, besidePage } from './captions.js';
 import { BACK } from './into.js';
-import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
+import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, aloneOf, answerOf, calledOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
 import Peeks from './peek/door.jsx';
@@ -763,10 +763,10 @@ function Slip({ source: [name, short], onLeave, style }) {
       <span>More on this</span>
       <i aria-hidden="true">{to ? '→' : '↗'}</i>
       <b>{short}</b>
-      {name}
+      {calledOf(name)}
     </>
   );
-  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${short}, ${name}` };
+  const props = { className: 'trv-sat slip', style, title, 'aria-label': `More on this: ${short}, ${calledOf(name)}` };
   return to ? (
     <Link to={to} onClick={onLeave} {...props}>
       {face}
@@ -1018,7 +1018,7 @@ function Provenance({ q, u, tab, onLeave, onSheet }) {
   const cell = cellOf(q, u);
   const unit = UNITS[u];
   const from = (cell?.from || ['own']).map((name) =>
-    name === 'own' ? { to: unit.page, says: `${unit.name}’s own page` } : { to: SOURCES[name].to, says: name, title: SOURCES[name].title }
+    name === 'own' ? { to: unit.page, says: `${unit.name}’s own page` } : { to: SOURCES[name].to, says: calledOf(name), title: SOURCES[name].title }
   );
   return (
     <p className="trv-console__note">

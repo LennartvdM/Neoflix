@@ -4,7 +4,7 @@
  */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PLACES } from '../../wider/content/places.js';
-import { pageAddress, partAddress } from '../site.js';
+import { partAddress, sheetAddress } from '../site.js';
 import { element, looks, useReel } from './reel.js';
 import { SIGNS, placeAt, signAt } from './signs.js';
 
@@ -33,7 +33,7 @@ function Sign({ n, goes, onPress }) {
   const leaves = () => { held.current = false; clearTimeout(waits.current); looks(false); };
   return (
     <span ref={ref} className={`trv-reel__at${sign.on ? '' : ' under'}${goes ? ' goes' : ''}`} inert={goes ? '' : undefined}>
-      <a href={sign.sheet ? `${pageAddress(sign.page)}#sheet-${sign.sheet}` : partAddress(sign.page, sign.part)} className="trv-reel__sign" data-peek={sign.leads} aria-label={`Read about this: ${sign.says}, in “${PLACES[sign.page].title}”`}
+      <a href={sign.sheet ? sheetAddress(sign.page, sign.sheet) : partAddress(sign.page, sign.part)} className="trv-reel__sign" data-peek={sign.leads} aria-label={`Read about this: ${sign.says}, in “${PLACES[sign.page].title}”`}
         onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); clearTimeout(waits.current); onPress(sign); }}
         onPointerEnter={(event) => event.pointerType !== 'touch' && comes()} onPointerLeave={leaves} onFocus={(event) => event.target.matches(':focus-visible') && comes(true)} onBlur={leaves}><i aria-hidden="true" /><span>{sign.says}</span></a>
     </span>

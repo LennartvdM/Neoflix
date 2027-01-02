@@ -19,7 +19,7 @@
 // keep dnt=1, CLAUDE.md rule 7). `at` below are seconds into it.
 export const SESSION_FILM_SRC = 'https://player.vimeo.com/video/1031329353?h=055dbf5101&dnt=1';
 // The same film as a file of our own, for the site's own player (travelling/reel/README.md): its full address, and nothing else has to
-// change for it. (null: then every quote opens the film at Vimeo.) The teal and the titles are in the picture, as in the film at Vimeo; the subtitles are ours (travelling/reel/subtitles.js).
+// change for it. (null: then a quote is only a quote.) The teal and the titles are in the picture, as in the film at Vimeo; the subtitles are ours (travelling/reel/subtitles.js).
 export const SESSION_FILE = 'https://film.neoflix.care/session.mp4';
 /** A sheet with a small picture of it for every so many seconds (`node scripts/film-web.mjs <the film>` makes it and says what to put here): { file, every, across, down }, or null. */
 export const SESSION_SHEET = globalThis.NEOFLIX_SHEET ?? { file: 'videos/session/sheet.webp', every: 4, across: 10, down: 11 };

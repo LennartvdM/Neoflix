@@ -27,7 +27,11 @@ export const OLD = 'https://neoflixduplicate.netlify.app';
 /** A paper's file is on Framer's servers, like the pictures; until it has gone up (on-framer.json) its link leads to the journal. */
 const there = JSON.parse(readFileSync(new URL('./on-framer.json', import.meta.url), 'utf8'));
 const fileOf = (to) => there[to.slice(1)]?.url || journalOf(to);
+/** The film plays in the story's own interface; Framer's plain pages have no player (in full: a link in Framer can't hold `/?…`). build.mjs puts the same into the code. */
+export const filmHere = (at) => `https://neoflix.care/?read=a-session&film=${Math.floor(at)}`;
 export const address = (to) => {
+  const [, second] = /^\/questions\/a-session\?film=(\d+)$/.exec(to) || [];
+  if (second) return filmHere(second);
   if (to.startsWith('/papers/')) return fileOf(to);
   const [, sheet] = /^\/sheets\/([\w-]+)$/.exec(to) || [];
   if (sheet && sheetHome(sheet)) return `/questions/${sheetHome(sheet)}`;
@@ -69,7 +73,7 @@ export function content({ mail = true } = {}) {
       if (!(part.kind in KINDS)) throw new Error(`content.mjs has no way to write a part of kind "${part.kind}" (${slug}, ${part.name})`);
       if (!KINDS[part.kind]) return void held.push(`${slug}: ${part.name || part.kind}`);
       count = part.kind === 'steps' ? (part.continues ? count : 0) : count;
-      const body = `${part.gist ? `<p>${line(part.gist)}</p>` : ''}${KINDS[part.kind](part, count + 1)}`; // (where `says` is true the plain page leaves the body out, and the gist with it: at the next release it needs a place of its own there)
+      const body = `${part.gist ? `<p>${line(part.gist)}</p>` : ''}${KINDS[part.kind](part, count + 1)}`; // (where `says` is true the plain page leaves the body out, and engine/figure.jsx says the gist: at the next release it needs a place of its own there)
       if (part.kind === 'steps') count += part.steps.length;
       const foot = [part.note ? line(part.note) : '', part.from ? `From: ${froms(part.from)}.` : ''].filter(Boolean).join(' ');
       if (!mail && HELD.test(JSON.stringify(part))) return void held.push(`${slug}: ${part.name || part.kind}`);

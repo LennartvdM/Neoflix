@@ -522,6 +522,8 @@ export function answerOf(q, u) {
  * numbered in the order of /publications. smoke-check.mjs fails the
  * build when a page is not there.
  */
+/** What a source is called in the film's own small print: the advice from Leiden has a page here, and nobody knows its chapters by their number. */
+export const calledOf = (name) => (name.startsWith('Toolbox') ? 'Leiden’s advice' : name);
 export const SOURCES = {
   "Paper 1": { to: "/questions/narrative-review", title: "Video recording emergency care and video-reflection to improve patient care" },
   "Paper 2": { to: "/questions/providers-perspective", title: "Using the providers’ perspective on video review of neonatal procedures to create a roadmap" },
