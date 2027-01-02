@@ -237,3 +237,9 @@ The custom code "Old addresses" is the new one (`moved.mjs`): an old address goe
 **Went up:** the button that plays the story and runs it back (`travelling/autoplay.js`), the logo's place, and the headings without clipped tails (24 parts with another name or text).
 **Typed in Framer itself**, so not in any file of ours and changed there by hand: the links under "What there is to use" on the contents (their source is `wider/content/tools.js`) and the headings of the chapter's own page. Five of them still had the old wording. Whoever renames a tool changes it in both places.
 **Checked live:** `live.mjs` and `links.mjs` all good (63 pages, 2187 links within the site); play, rewind and beginning again work on neoflix.care.
+
+## 23 · The rewind in 3D, and a button for each thing (2027-01-02)
+
+**The owner:** "Put it on neoflix.care". Release `a1c4a74c4`, `EXPLORATION.md` round 517. Only code: no text in the CMS, no look, nothing typed in Framer. Held back as before: the chapter about a mistake (`held.patch`). Not in it either: the new contents page on the branch `claude/neoflix-integrated`, which the owner has not released.
+**Checked live:** `live.mjs` and `links.mjs` all good (63 pages, 2187 links within the site); from the four units the logo runs it back and it begins again; Autoplay on, and off with Space; "Skip to the end" leads to the four units; the logo opens the contents at the start; the labels at the wall of questions fit.
+`publishing.status()` names no changes when only code files changed: that is not a sign that there is nothing to publish.
