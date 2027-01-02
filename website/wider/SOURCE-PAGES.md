@@ -58,6 +58,9 @@ Nothing that is known. Veerle hasn't seen the introductions to her papers yet (q
 
 ## Log
 
+- **2027-01-02, doodles** (the owner, about the scenes in cards: "like giant buttons which clogs up the structure, and they're interactive but not functional", "poured into the concrete without fighting with the text, but also avoiding overlap, just freed from any layout schemes", "It should feel like doodles [...] the whimsical ways they're positioned").
+  The thirty scenes and the round are gone. The chapters are a name and a sentence, close together in one column. In the margin stand drawings without frames and with nothing to point at (`wider/figures/doodles.jsx`), along one dotted line from the camera at the top to the pencil that draws it at the end; a few have strayed, to a heading or the rule.
+  They have a strip of their own, so they can't come over the text however long it gets; in a narrow window they are smaller, on a phone and on paper they aren't there. Each group has its words in `alt.js`.
 - **2027-01-02, one page to come back to** (the owner: "Merge with contents"). Neoflix in short is no page of its own any more: the contents (`/questions`) begins with it. The round and the three steps, looking something up, every chapter with its scene and its answer
   (`Chapters`, `travelling/Page.jsx`), then the story in pictures (without the answers, which stand above it now, so in two columns) and what there is to use. The list of sources at the end went: they are a group of chapters. The words over a page's name lead to its group there (`/questions#reflect`),
   and the logo does what it did. Who comes from a page sees "You were here", and "Back to …" in the bar. What is said below of `/questions/in-short` holds for that.

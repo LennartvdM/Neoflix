@@ -980,8 +980,13 @@
 }
 @media print { .trv-pg[data-prints] .trv-pg__sheet > div > div { break-inside: auto; } .trv-pg[data-prints] .trv-pg__sheet :is(li, dl > div) { break-inside: avoid; } .trv-pg[data-prints] .trv-pg__sheet h3 { break-after: avoid; } }
 
-/* Neoflix in short (shortly.jsx): a scene for each page of the site. */
-.trv-pg__round { margin: clamp(22px, 3cqi, 34px) 0 0; }
-.nfg-round svg { display: block; width: 100%; max-width: 660px; height: auto; }
-.nfg-shortly svg { display: block; width: 100%; height: auto; aspect-ratio: 200 / 96; }
+/* In the margin of the contents (doodles.jsx): no frames, nothing to point at, and never over the text. */
+.trv-pg__margin { position: relative; pointer-events: none; margin-right: calc(-0.6 * var(--edge)); }
+.nfg-doodles { position: absolute; inset: 0; }
+.trv-pg__named { display: flex; align-items: flex-end; gap: 16px; } .trv-pg__named .nfg-stray { flex: none; margin-bottom: 9px; pointer-events: none; } .nfg-stray svg { display: block; height: auto; }
+.trv-pg__ruled { position: relative; } .trv-pg__ruled > .nfg-stray { position: absolute; right: 9%; bottom: 100%; pointer-events: none; } .trv-pg__ruled > .trv-pg__here { margin-top: 62px; }
+@media print { .nfg-stray { display: none; } }
+.nfg-doodle { position: absolute; height: auto; overflow: visible; }
+.nfg-wanders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .nfg-sh-lines * { fill: none; stroke-dasharray: 3.4 3.4; }
+@media print { .trv-pg__margin { display: none; } }

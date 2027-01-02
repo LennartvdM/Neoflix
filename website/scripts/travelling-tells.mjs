@@ -34,10 +34,12 @@ const one = async () => {
       const all = [...document.querySelectorAll('.trv-pg__leaf :is(.nfg svg, .trv-pg__draw img, .trv-pg__clip :is(video, img), .nfg img)')].filter((el) => !el.parentElement.closest('svg, .nfg-walk__probe') && large(el.getBoundingClientRect()));
       const bare = all.filter((el) => !name(el)).map((el) => el.closest('.nfg')?.className.match(/nfg-[\w-]+/)?.[0] || el.parentElement.className);
       const stops = [...document.querySelectorAll('.trv-pg__leaf .nfg-walk__stop')].filter((el) => !el.querySelector('[role="img"][aria-label]')).length;
-      all.forEach((el, n) => { el.dataset.nr = n; });
-      return { all: all.length, bare, stops };
+      // (The doodles in the margin have their words for who hears them, and nothing to point at: the owner, 2027-01-02.)
+      const pointed = all.filter((el) => getComputedStyle(el).pointerEvents !== 'none');
+      pointed.forEach((el, n) => { el.dataset.nr = n; });
+      return { every: all.length, all: pointed.length, bare, stops };
     });
-    pictures += found.all;
+    pictures += found.every;
     if (found.bare.length) no(`${found.bare.length} without a word about what is in them: ${[...new Set(found.bare)].join(', ')}`);
     if (found.stops) no(`${found.stops} stops of a scrollytell without words for their picture`);
     // Three of them, from the top, the middle and the end.

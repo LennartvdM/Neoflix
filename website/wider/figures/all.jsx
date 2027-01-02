@@ -57,7 +57,7 @@ import { Both, Study, Together } from './together';
 import { ToKnow } from './toknow';
 import { Moved } from './two';
 import { Uses } from './uses';
-import { Round, Shortly } from './shortly';
+import { Doodles, Stray } from './doodles';
 import { Views } from './views';
 import { WatchedTogether } from './watched';
 import { Worries } from './worries';
@@ -89,7 +89,7 @@ export default {
   fields: Fields,
   filled: Filled,
   'first-look': FirstLook,
-  shortly: Shortly, round: Round,
+  doodles: Doodles, stray: Stray,
   glance: Glance,
   got: Got,
   grew: Grew,

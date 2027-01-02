@@ -1,5 +1,5 @@
 /**
- * in-short.js — what the contents (/questions) begins with: the whole site on one page, each chapter with its answer in a sentence or two and a small scene (figures/shortly.jsx). The one home of these words (node-safe).
+ * in-short.js — what the contents (/questions) begins with: the whole site on one page, each chapter with its answer in a sentence or two; the doodles beside it are figures/doodles.jsx. The one home of these words (node-safe).
  *
  * The owner, 2027-01-02: "I like the idea of there being a compendium that simplifies the structure that the site itself refers back to whenever people feel lost, sort of like how all
  * wikipedia [...] links eventually reach 'philosophy' as a page." And when it was there, next to the contents: "Merge with contents". So every page leads up to its own group there (Page.jsx, `Up`), and the logo does too.

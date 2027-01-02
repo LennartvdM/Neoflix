@@ -181,10 +181,11 @@ export const WHERE = {
 /** At the foot of each unit's card, under one of the eight questions (glances.jsx). */
 export const GLANCE = { figure: 'glance', high: 96 };
 
-/** Over each chapter on the contents (shortly.jsx); its part is the page, { name: its slug }. */
-export const SHORTLY = { figure: 'shortly', high: 120 };
-/** And at its top the three steps as one round. */
-export const ROUND = { figure: 'round', high: 190 };
+/** In the margin of the contents (doodles.jsx); its part is a group of chapters, or `top`. */
+export const DOODLES = { figure: 'doodles', high: 0 };
+/** What has strayed from there to the name of a group: not to every one (and one is on the rule). */
+const STRAYED = ['rule', 'Before you begin', 'Record', 'Reflect', 'Refine', 'What it rests on'];
+export const strayAt = (name) => (STRAYED.includes(name) ? { figure: 'stray', high: 0, part: { name } } : {});
 
 /** At the head of each list under What there is to use, on the contents (moments.jsx); its part is the list, { name }. */
 export const MOMENT = { figure: 'moment', high: 104 };

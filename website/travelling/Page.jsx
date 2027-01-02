@@ -30,7 +30,7 @@ import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/c
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find, inFilm } from '../wider/find.js';
-import Figure, { GLANCE, MOMENT, ROUND, SHORTLY, figureAt, sheetMark } from '../wider/figures/Figure';
+import Figure, { GLANCE, MOMENT, DOODLES, strayAt, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf, aloneOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, BOARD, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, atPart, homeOf, linkTo, pageAddress, pageUnder, partAddress, sameAddress, sheetAddress } from './site.js';
@@ -514,19 +514,19 @@ function Down({ does }) {
   if (!slug) return null;
   return <a className="trv-pg__down" href={linkTo(slug)} onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); does.onRead(slug, { back: true }); }}>Back to <b>{PLACES[slug].title}</b></a>;
 }
-/** The chapters, with each a scene, its name and its answer in a sentence. (Who points at the scene gets there too; the name is the link for everybody else.) */
+/** The chapters: a name and its answer in a sentence, close together; beside them, in the margin, what somebody would draw there (figures/doodles.jsx). */
 const groupId = (n) => `group-${n}`;
+const Margin = ({ name }) => <div className="trv-pg__margin"><Figure {...DOODLES} part={{ name }} /></div>;
 const Chapters = ({ does }) => (
   <div className="trv-pg__chapters">
     {CHAPTERS.map(({ name, gist, lines }, n) => (
       <Section key={name} kind="chapters">
-        <section className="trv-pg__list trv-pg__brieflies">
-          <h2 id={groupId(n)}>{name}</h2>
+        <section>
+          <div className="trv-pg__named"><h2 id={groupId(n)}>{name}</h2><Figure {...strayAt(name)} /></div>
           {gist ? <p>{gist}</p> : null}
-          <ul>{Object.entries(lines).map(([slug, says]) => (
-            <li key={slug} className={kept.came === slug ? 'was' : undefined}><div className="scene" onClick={() => does.onRead(slug, null)}><Figure {...SHORTLY} part={{ name: slug }} /></div><p><Go to={`/questions/${slug}`} does={does}>{PLACES[slug].title}</Go> {says}</p></li>
-          ))}</ul>
+          <ul>{Object.entries(lines).map(([slug, says]) => <li key={slug} className={kept.came === slug ? 'was' : undefined}><Go to={`/questions/${slug}`} does={does}>{PLACES[slug].title}</Go> {says}</li>)}</ul>
         </section>
+        <Margin name={name} />
       </Section>
     ))}
   </div>
@@ -728,11 +728,15 @@ function Contents({ does, side, thread }) {
   const quiet = (...slugs) => thread && !slugs.some((slug) => said(slug).length);
   return (
     <article className="trv-pg__contents">
-      <h1 tabIndex={-1}>{WELCOME.title}</h1>
-      <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
-      <div className="trv-pg__round"><Figure {...ROUND} /></div>
-      <Section kind="lookup"><Lookup does={does} /></Section>
-      <Outline outline={IN_CONTENTS} />
+      <div className="trv-pg__opens">
+        <div>
+          <h1 tabIndex={-1}>{WELCOME.title}</h1>
+          <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
+          <Section kind="lookup"><Lookup does={does} /></Section>
+          <div className="trv-pg__ruled"><Outline outline={IN_CONTENTS} /><Figure {...strayAt('rule')} /></div>
+        </div>
+        <Margin name="top" />
+      </div>
       <Chapters does={does} />
       {side ? null : (
         <Folds className="trv-pg__follows" open={Boolean(thread)} name="By hospital or by subject" says="Follow one through all the pages">

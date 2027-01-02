@@ -4,14 +4,14 @@
  * stands in place of are there instead (Plain.jsx); and on paper too, for whoever prints before they are here.
  */
 import React, { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
-import { GLANCE, MOMENT, ROUND, SHORTLY, figureAt, sheetMark } from './where.js';
+import { GLANCE, MOMENT, DOODLES, strayAt, figureAt, sheetMark } from './where.js';
 import { tellsOf } from './alt.js';
 import { Told } from './told.js';
 import Plain from './Plain.jsx';
 import '../../travelling/look.css';
 import './figures.css';
 
-export { GLANCE, MOMENT, ROUND, SHORTLY, figureAt, sheetMark };
+export { GLANCE, MOMENT, DOODLES, strayAt, figureAt, sheetMark };
 let drawn = null;
 let failed = false;
 const ask = () => import('./all.jsx').then((all) => { drawn = all.default; });
