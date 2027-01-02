@@ -39,7 +39,7 @@ first, or it is done twice. No check should depend on what the words are or how 
 
 **Only you can say**
 
-- **"What if it captured a mistake?"**: may the new wording go live? Everything in it is from the papers or the advice from Leiden; your own point about being watched isn't in it. Until then neoflix.care has the old wording (513).
+- **"What if it captured a mistake?"**: the new wording waits until you have talked to Veerle ("Wait for Veerle", 2027-01-02). Everything in it is from the papers or the advice from Leiden; your own point about being watched isn't in it. Until then neoflix.care has the old wording (513).
 - **docs.neoflix.care** is still the old GitBook. Nothing leads there from the site. May that address go? (A line in the DNS; so is story.neoflix.care, which leads nowhere.)
 
 - **The slide made three times** (488 to 490) is on neoflix.care/questions/how-this-is-made: as it is, without code, and from parts with two small tools of our own. Is one of them what you want to show the jury first?
