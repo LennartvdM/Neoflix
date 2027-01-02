@@ -15,6 +15,7 @@ import { CONTENTS } from '../travelling/site.js';
 import { MORE } from '../wider/content/more.js';
 import { LINKS, NAMES, PLACES, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { SHORT } from '../wider/content/in-short.js';
 import { isSource, journalOf } from '../wider/content/sources.js';
 import { figureAt } from '../wider/figures/where.js';
 
@@ -82,7 +83,7 @@ export function content({ mail = true } = {}) {
     const place = home.q != null ? SCENES.questions[home.q] : SCENES.story[home.s];
     return {
       slug, title, order: n + 1,
-      tag: isSource(slug) ? 'Where it comes from' : home.q != null ? 'Eight questions' : STORY[home.s].tag,
+      tag: slug === SHORT ? 'Contents' : isSource(slug) ? 'Where it comes from' : home.q != null ? 'Eight questions' : STORY[home.s].tag,
       summary: bare(paragraphs(text)[0]),
       answer: prose(text),
       unknown: open ? `<p>${line(open)}</p>` : '',

@@ -22,6 +22,7 @@
  */
 
 import { FAQ, FAQ_PLACE } from './faq.js';
+import { SHORT, SHORT_PLACE } from './in-short.js';
 import { MADE, MADE_PLACE } from './made.js';
 import { ADVICE, ADVISED, JOURNALS, SOURCE_PLACES } from './sources.js';
 
@@ -76,7 +77,7 @@ export const GROUPS = [
     intro: 'For heads of department, for a first recording, and for later.',
     places: ['to-decide', 'like-ours', 'how-to-begin', 'to-keep-going', 'other-uses', 'two-units', 'elsewhere'],
   },
-  { name: 'About Neoflix', intro: 'Who pays for it, and what you may use.', places: [FAQ, MADE] },
+  { name: 'About Neoflix', intro: 'Who pays for it, and what you may use.', places: [FAQ, MADE, SHORT] },
   { name: 'Where it comes from', intro: 'The papers, and the advice from Leiden.', places: Object.keys(SOURCE_PLACES) },
 ];
 
@@ -304,6 +305,7 @@ If you try it in your own field, we’d be interested to hear how it went.`,
   },
   [FAQ]: FAQ_PLACE,
   [MADE]: MADE_PLACE,
+  [SHORT]: SHORT_PLACE,
   ...SOURCE_PLACES,
 };
 

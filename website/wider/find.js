@@ -7,6 +7,7 @@
 import { MORE } from './content/more.js';
 import { PLACES, bare } from './content/places.js';
 import { SHEETS } from './content/sheets.js';
+import { SHORT } from './content/in-short.js';
 import { isSource } from './content/sources.js';
 import { SCRIPT } from '../travelling/reel/moments.js';
 
@@ -54,7 +55,7 @@ const stem = (w) => {
 const rowsOf = (x) => [...(x.tells || []).map((t) => `${t.at}: ${t.text.replace(/\{[\w-]+: ([^}]+)\}/g, '$1')}`), x.gist, x.text, x.what, ...(x.lines || []).map((l) => l.text || l), ...(x.steps || []).map((s) => [s.title, s.text].filter(Boolean).join(': ')), ...(x.rows || []).map((r) => r.join(' · ')), ...(x.clips || []).map((c) => c.what), x.note].filter(Boolean).flatMap((t) => bare(t).split(/\n\s*\n/));
 const ready = (x) => ({ ...x, called: flat(x.name), under: flat(x.title), about: flat(x.about || ''), low: x.rows.map(flat) });
 const EVERY = [
-  ...Object.entries(PLACES).flatMap(([page, x]) => [
+  ...Object.entries(PLACES).filter(([page]) => page !== SHORT).flatMap(([page, x]) => [ // (Neoflix in short says nothing that isn't on the page it leads to)
     { page, title: x.title, name: x.title, about: ABOUT[page], rows: [...bare(x.text).split(/\n\s*\n/), ...(x.moments || []).map((m) => m.text)] },
     ...(MORE[page] || []).filter((m) => !m.uses).map((m) => ({ page, title: x.title, part: m.name, name: m.name || '', about: PART_ABOUT[`${page}|${m.name}`], rows: rowsOf(m) })),
   ]),

@@ -14,6 +14,7 @@
  * `scripts/wider-more.mjs` (in build.sh) holds it to that. What the sources don't say is said in a note, or left out.
  */
 import { FAQ, FAQ_PARTS } from './faq.js';
+import { SHORT, shortParts } from './in-short.js';
 import { MADE, MADE_PARTS } from './made.js';
 import { PLACES } from './places.js';
 import { sourceParts } from './sources.js';
@@ -1334,4 +1335,5 @@ So the sessions changed along the way. They added a closing round, in which the 
   [FAQ]: FAQ_PARTS,
   [MADE]: MADE_PARTS,
 };
+MORE[SHORT] = shortParts(PLACES);
 Object.assign(MORE, sourceParts(PLACES, MORE)); // (the pages the sources lead to: what rests on them is counted out of all the others)

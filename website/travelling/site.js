@@ -8,6 +8,7 @@
  * What a page says is in `wider/content/places.js`; this file only says where in the story it belongs.
  */
 import { PLACES } from '../wider/content/places.js';
+import { SHORT } from '../wider/content/in-short.js';
 import { SOURCE_HOMES } from '../wider/content/sources.js';
 import { QUESTIONS, STORY } from './places.js';
 
@@ -30,7 +31,7 @@ const YOURS = ['how-to-begin', 'to-keep-going', 'to-decide', 'about-neoflix', 'h
 /** And last, what all of it rests on: the pages the sources lead to (wider/SOURCE-PAGES.md). They have a picture out of the story, and are no place in it. */
 export const RESTS_ON = SOURCE_HOMES.map(([, page]) => page);
 
-const named = [...HOMES.map(([, page]) => page), ...QUESTIONS.map((x) => x.slug), ...YOURS, ...RESTS_ON];
+const named = [...HOMES.map(([, page]) => page), ...QUESTIONS.map((x) => x.slug), ...YOURS, SHORT, ...RESTS_ON];
 /** Every page, in the order one reads them. (A page nobody has given a home comes last, so that none is lost.) */
 export const ORDER = [...named, ...Object.keys(PLACES).filter((slug) => !named.includes(slug))].filter((slug) => PLACES[slug]);
 
@@ -55,7 +56,7 @@ export const partUnder = ({ s }) => PARTS[STORY[s]?.id] ?? null;
 export const CONTENTS = [
   ...HOMES.map(([id, page]) => ({ s: at(id), pages: [page] })),
   { s: at('fork'), pages: QUESTIONS.map((x) => x.slug) },
-  { s: at('yours'), pages: ORDER.slice(HOMES.length + QUESTIONS.length).filter((slug) => !RESTS_ON.includes(slug)) },
+  { s: at('yours'), pages: ORDER.slice(HOMES.length + QUESTIONS.length).filter((slug) => slug !== SHORT && !RESTS_ON.includes(slug)) },
 ].map((part) => ({ ...part, pages: part.pages.filter((slug) => PLACES[slug]) }));
 
 /** The marks in the strip of film beside a page: everywhere the story comes, in three rows' parts. A mark is a place: `{ s }`, `{ q }`, or at the last one a page (`slug`). */

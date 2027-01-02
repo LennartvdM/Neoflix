@@ -11,6 +11,7 @@ import { MORE } from '../wider/content/more.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find } from '../wider/find.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { SHORT, SHORTLY } from '../wider/content/in-short.js';
 import { JOURNALS, PDF, isSource } from '../wider/content/sources.js';
 import { STRETCHES, cueOf } from '../travelling/reel/moments.js';
 import { signsWrong } from '../travelling/reel/signs.js';
@@ -88,8 +89,12 @@ if (!find('GDPR')[0].says.some(([w, found]) => found && w === 'GDPR')) wrong.pus
 // The session film (travelling/reel/): what it is about, second by second, is on the page it says; and every quote has its second, so that one can hear it.
 for (const { at, about } of STRETCHES) for (const { page, part } of about) if (!MORE[page]?.some((x) => x.name === part)) wrong.push(`the film at ${at}: “${part}” isn't on ${page}`);
 for (const [slug, parts] of Object.entries(MORE)) for (const l of parts.flatMap((x) => [...(x.kind === 'dialogue' ? x.lines : []), ...(x.tells || []).flatMap((stop) => stop.said || [])])) if (!cueOf(l.text)) wrong.push(`${slug}: “${l.text.slice(0, 40)}…” has no place in the film`);
+// Neoflix in short has every page, once.
+const shortly = SHORTLY.flatMap((group) => Object.keys(group.lines));
+for (const slug of Object.keys(PLACES)) if (slug !== SHORT && shortly.filter((one) => one === slug).length !== 1) wrong.push(`in-short.js: ${slug} is there ${shortly.filter((one) => one === slug).length} times`);
+for (const slug of shortly) if (!PLACES[slug]) wrong.push(`in-short.js: ${slug} is no page`);
 // No page is an island: each is mentioned in the words of at least two others, and leads on to at least two (what it says itself, not the buttons under it).
-const speaksOf = Object.fromEntries(Object.keys(PLACES).map((slug) => [slug, new Set([...JSON.stringify([PLACES[slug], MORE[slug] || []]).matchAll(/\]\(\/questions\/([\w-]+)/g)].map(([, to]) => to).filter((to) => to !== slug))]));
+const speaksOf = Object.fromEntries(Object.keys(PLACES).filter((slug) => slug !== SHORT).map((slug) => [slug, new Set([...JSON.stringify([PLACES[slug], MORE[slug] || []]).matchAll(/\]\(\/questions\/([\w-]+)/g)].map(([, to]) => to).filter((to) => to !== slug))]));
 for (const [slug, out] of Object.entries(speaksOf)) {
   for (const to of out) if (!PLACES[to]) wrong.push(`${slug}: /questions/${to} is no page`);
   // A link to a section, by its name: the page would open at its top without a word if the section weren't there.

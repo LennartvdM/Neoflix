@@ -252,6 +252,7 @@ export const BESIDE = [
   ['about-neoflix', 'What can we use and share?', [['asking-first', 'other-uses', 'Before any other use']]],
   ['about-neoflix', 'Does this site keep track of visitors?', [['who-sees-it', 'kept-for', 'How long, where, and for whom']]],
   ['about-neoflix', 'Where can we send questions or suggestions?', [['your-own-ward', 'like-ours', 'If you write to one of them']]],
+  ['in-short', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['does-it-help', 'does-it-work', 'What we know so far']]],
   // (Nor are those of how the site is made: beside it stands what was made twice, and where to begin with recording.)
   ['how-this-is-made', null, [['your-own-ward', 'how-to-begin', 'Step by step'], ['does-it-help', 'does-it-work', 'What we know so far']]],
   ['how-this-is-made', 'One slide, made three times', [['does-it-help', 'does-it-work', 'What we know so far']]],

@@ -58,6 +58,9 @@ Nothing that is known. Veerle hasn't seen the introductions to her papers yet (q
 
 ## Log
 
+- **2027-01-02, Neoflix in short** (the owner: "the page swipe is too much for flicking between record, reflect refine", and "a compendium that simplifies the structure that the site itself refers back to whenever people feel lost"). `/questions/in-short`, its words in `content/in-short.js`:
+  every page of the site once, in the order of the steps, with its answer in a sentence. Every page leads up to its own group there: by the words over its name (`Up`, `travelling/Page.jsx`; they no longer lead from chapter to chapter) and by "In short" in the bar.
+  Going there and back is a short fade, the film stays where it is, the page says "You were here", and back is as far down as one was. It is left out of the search, and the build fails when a page isn't on it.
 - **2027-01-02, a trial on three chapters** (the owner: "keep thinking about whether the full text chapters are coherent", "record reflect refine threaded and laced", "Try three chapters"). `what-is-recorded`, `the-first-look` and `what-changed`:
   over the name stands which step it is, with the way to the other two (`Step`, `travelling/Page.jsx`, from `PHASES`), and each ends by handing over to the next ("And then …"), the third back to the first. Ruben's recording from the film goes through all three.
   The parts are in the order one needs them, and what was told twice is told once. Nothing new is claimed: the handovers rest on the film and papers 3 and 4. The other chapters wait for what the owner makes of these.

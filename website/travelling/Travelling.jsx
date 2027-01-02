@@ -16,6 +16,7 @@ import Peeks from './peek/door.jsx';
 import { Reel, playFrom } from './reel/Reel.jsx';
 import { close as shutFilm, useReel } from './reel/reel.js';
 import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partAt, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
+import { SHORT } from '../wider/content/in-short.js';
 import { firstGoes } from './first.js';
 import {
   LYING,
@@ -1476,7 +1477,7 @@ function Story({ look }) {
     setReading(slug);
     setAnchor(to);
     setWay(walked);
-    if (slug !== CONTENTS_PAGE && !here) moveTo(to?.u != null ? { ...homeOf(slug), u: to.u } : homeOf(slug)); // (`u`: along a hospital's thread, to its floor)
+    if (slug !== CONTENTS_PAGE && slug !== SHORT && !here) moveTo(to?.u != null ? { ...homeOf(slug), u: to.u } : homeOf(slug)); // (`u`: along a hospital's thread, to its floor)
   };
   /**
    * With a page open the story goes on as well (the owner, 2026-12-27): a step over the film is a step in it, and the text goes with it at once: "the
