@@ -415,7 +415,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
         </p>
       ) : null}
       {said.film && !aside && !brief && (said.beats ? cue >= 1 && beat === said.beats.length - 1 : said.story || deep) ? [said.film, said.also].filter(Boolean).map((film) => <Moment key={film.at} film={film} waits={cue < 2 && !said.beats} two={!!said.also} />) : null}
-      {(said.further?.length || (said.more && !doored)) && !said.beats && !brief && deep ? <Further parts={said.further || []} onLeave={onLeave} onRead={onRead} door={said.more && !doored ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}><span>Read more</span>{QUESTIONS.find(({ slug }) => slug === readOf(said.more))?.question || 'The whole story'}</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}><span>Read more</span>{QUESTIONS.find(({ slug }) => slug === readOf(said.more))?.question || 'The whole story'}</Link>) : null} /> : null}
+      {(said.further?.length || (said.more && !doored)) && !said.beats && !brief && deep ? <Further parts={said.further || []} onLeave={onLeave} onRead={onRead} door={said.more && !doored ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}>Read more</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}>Read more</Link>) : null} /> : null}
     </>
   );
   return (

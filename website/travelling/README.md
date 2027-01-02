@@ -237,7 +237,7 @@ choosing, takes them in order.
 
 It has an address, as every place of the story has: `/travelling?at=questions`, `?at=desk` (`storyAddress`, world.js). Who comes back by it from a page they went to from here
 finds the wall as they left it, ticks and all. The page behind a question (`website/wider`) is `/questions/<slug>`: as soon
-as that is in `shared/routeMeta.js`, a card "Read more" stands at its answers (`pageOf` in `Words.jsx`), and not before.
+as that is in `shared/routeMeta.js`, "Read more" stands at its answers (`pageOf` in `Words.jsx`), and not before.
 
 ## The way out
 
