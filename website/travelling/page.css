@@ -349,6 +349,19 @@
 .trv-pg__on span { display: block; margin-bottom: 2px; font: calc(14px * var(--letters))/1.6 var(--text); opacity: 0.85; text-wrap: wrap; } .trv-pg__on span i { font-style: normal; }
 @container leaf (max-width: 44.706em) { .trv-pg__on span i { display: none; } } /* (no room for where it is as well: the title is enough) */
 
+/* The contents begin with the three steps (PHASES in wider/content/places.js): side by side where there is room for it, each with its picture beside it where there isn't. */
+.trv-pg__phases { list-style: none; margin: clamp(26px, 3.6cqi, 44px) 0 clamp(30px, 4cqi, 50px); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6cqi, 32px); }
+.trv-pg__phases > li { display: flex; flex-direction: column; min-width: 0; }
+.trv-pg__phases > li > :is(.trv-pic, img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(16px * var(--corners)); }
+.trv-pg__phases h2 { margin: 16px 0 6px; font-size: calc(26px * var(--letters)); }
+.trv-pg__phases p { font-size: calc(16px * var(--letters)); line-height: 1.5; }
+.trv-pg__phases ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: calc(15px * var(--letters)); line-height: 1.4; }
+@container leaf (max-width: 40em) {
+  .trv-pg__phases { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .trv-pg__phases > li { display: grid; grid-template-columns: clamp(96px, 30cqi, 190px) minmax(0, 1fr); column-gap: 18px; align-content: start; grid-template-rows: auto auto 1fr; }
+  .trv-pg__phases > li > :is(.trv-pic, img) { grid-row: 1 / 4; aspect-ratio: 1; }
+  .trv-pg__phases h2 { margin-top: 0; }
+}
 /* The contents: the story down the side, the pages under each of its places. */
 .trv-pg__story { margin-top: clamp(26px, 4vw, 44px); display: grid; }
 .trv-pg__story > li { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 8px 30px; padding: 0 0 30px 34px; }

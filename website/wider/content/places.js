@@ -35,14 +35,24 @@ export const bare = (text) => cut(text).map((bit) => bit.words || bit).join('');
 
 /** What stands above them all, for a visitor. */
 export const WELCOME = {
-  title: 'Questions about recording and review',
+  title: 'Record, reflect, refine',
   text: `Every other week, doctors and nurses of the neonatal unit in Leiden look back at recordings of their own work. They call it Neoflix. Units in Vienna, Philadelphia and Melbourne do something similar, each in its own way.
 
-These are the questions that come up when colleagues hear about it, with what the four units do, what the studies found, and what isn’t known.`,
+It comes down to three steps.`,
   // After pages/neoflix/content.js (contact) and the toolbox's first page.
   who: 'This comes out of the PhD research of Dr. Veerle Heesters at the neonatal department of Leiden University Medical Center, under the guidance of Professor Arjan te Pas and Dr. Ruben Witlox. The KNAW Van Walree Fund supported the website.',
   mail: 'info@neoflix.care',
 };
+
+/**
+ * The three steps Neoflix has had as its name for itself from the start (the third paper, the film, and the site from before). The owner, 2027-01-02: "Record reflect refine is genuinely good
+ * and the catchphrase. It's gone missing entirely". They are what the contents begin with; `still`: the place of the story whose picture it has.
+ */
+export const PHASES = [
+  { name: 'Record', still: 'film', text: 'Film something you do often and know well. Ask the colleagues who’ll be in it beforehand.', pages: ['what-is-recorded', 'the-staffs-say', 'the-familys-say'] },
+  { name: 'Reflect', still: 'together', text: 'Look at it yourself first, with the chair. Then together, doctors and nurses, for half an hour.', pages: ['the-first-look', 'a-session', 'the-room'] },
+  { name: 'Refine', still: 'teach', text: 'Do something with what you saw. Change the protocol, practise it, or take it to research.', pages: ['what-changed', 'other-uses', 'to-keep-going'] },
+];
 
 export const GROUPS = [
   {

@@ -25,7 +25,7 @@ import { FAQ } from '../wider/content/faq.js';
 import { MORE } from '../wider/content/more.js';
 import { DRAWN } from '../wider/content/what-changed';
 import { DRAWN as COMIC } from '../wider/content/comic';
-import { LINKS, NAMES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
+import { LINKS, NAMES, PHASES, PLACES, WELCOME, bare, cut, paragraphs } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find, inFilm } from '../wider/find.js';
@@ -704,6 +704,16 @@ function Contents({ does, side, thread }) {
     <article className="trv-pg__contents">
       <h1 tabIndex={-1}>{WELCOME.title}</h1>
       <div className="trv-pg__answer">{paragraphs(WELCOME.text).map((p) => <p key={p}>{p}</p>)}</div>
+      <ol className="trv-pg__phases">
+        {PHASES.map(({ name, still, text, pages }) => (
+          <li key={name}>
+            <Picture src={media(`travelling/places/${still}.webp`)} />
+            <h2>{name}</h2>
+            <p>{text}</p>
+            <ul>{pages.map((slug) => <li key={slug}><Go to={`/questions/${slug}`} does={does}>{PLACES[slug].title}</Go></li>)}</ul>
+          </li>
+        ))}
+      </ol>
       <Section kind="lookup"><Lookup does={does} /></Section>
       {side ? null : (
         <Folds className="trv-pg__follows" open={Boolean(thread)} name="By hospital, or by subject" says="Follow one through all the pages">

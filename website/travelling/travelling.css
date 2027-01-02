@@ -129,8 +129,9 @@
 .trv-wayin__brand::after { content: ''; position: absolute; inset: -14px -12px; }
 .trv-wayin__what { position: absolute; left: 38px; top: 66px; margin: 0; font: 400 calc(14px * var(--up))/1.45 var(--text); color: var(--ink-soft, var(--brand)); white-space: nowrap; transition: opacity 0.4s; }
 .trv-wayin__what span { display: block; }
+.trv-wayin__what span:first-child { font-weight: 600; color: var(--brand); }
 .trv-wayin__what.gone { opacity: 0; transition-duration: 0.2s; }
-.trv:not(.pocket).upright .trv-wayin__what { left: 156px; top: 18px; right: 292px; line-height: 1.3; white-space: normal; } /* (in a narrow window it goes on under itself, clear of "Skip to the questions") */
+.trv:not(.pocket).upright .trv-wayin__what { left: 156px; top: 12px; right: 292px; line-height: 1.25; white-space: normal; } /* (in a narrow window it goes on under itself, clear of "Skip to the questions") */
 .pocket.upright .trv-wayin__what { left: 30px; top: 78px; font-size: 23px; }
 @media (max-height: 610px) { .pocket.upright .trv-wayin__what { top: 70px; line-height: 1.22; } } /* (there the thought of the first scene begins right under it) */
 .lying .trv-wayin__what { left: 302px; top: 18px; font-size: 14px; }

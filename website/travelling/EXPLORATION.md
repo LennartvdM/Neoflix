@@ -962,6 +962,11 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 505. Record, reflect, refine is back (2027-01-02)
+The owner, over the text of the site from before: "Record reflect refine is genuinely good and the catchphrase. It's gone missing entirely". It had shrunk to the title of one paper.
+It stands under the name on the first slide now, and the contents begin with it: three steps, each with a picture out of the story, what one does, and the three pages it leads to (`PHASES` in `wider/content/places.js`). The sixteen slides are as they were.
+**Open, the owner's:** whether the pages themselves go in this order too. It would put "what it is" before the objections (504).
+
 ### 504. Say what it is before you draw it (2027-01-02)
 The owner: "mind if the entire story is coherent and not overwrought, a lot of it visualised the papers like infographics but might miss grounded guidance as to what's going on".
 
