@@ -588,7 +588,7 @@ export function sourceParts(places, more) {
     const { paper } = SOURCE_PLACES[slug];
     if (paper) {
       const rows = named(SOURCE_PLACES[slug].as, here).map(([page, its]) => [places[page].title, linked(page, its, 'The answer itself')]);
-      return [slug, [...parts, { kind: 'table', name: 'Where we’ve used it', own: true, uses: true, heads: ['On the page', 'Under'], rows }]];
+      return [slug, [...parts, { kind: 'table', name: 'Where we’ve used it', own: true, uses: true, heads: ['On the page', 'The parts that rest on it'], rows }]];
     }
     return [slug, parts.map(({ source, note, ...part }) => {
       const used = named(source, here).map(([page, its]) => linked(page, its, places[page].title)).join(', ');

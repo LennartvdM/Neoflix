@@ -58,6 +58,7 @@ Nothing that is known. Veerle hasn't seen the introductions to her papers yet (q
 
 ## Log
 
+- **2027-01-02, on a phone.** A table with one column of text said its heading again on every card ("Nine months in Leiden", eight times). It stands over them once now, on every page (`page.css`).
 - **2027-01-02, read beside the papers.** By somebody who hadn't written it, some 310 statements against the PDFs and the old pages. Every number and every quote was right. One thing was wrong (the commands during an intubation never came back: that was the light that didn't fit its bag), and
   some twenty said a little more than the source, or left out who it was about: an example of a trial without the family, "no time to ask" without "the patient". Put right, here and in `papers.js`. Old addresses go to their page here now (`framer/moved.mjs`, checked in the build), and
   "Where we've used it" stays off paper.

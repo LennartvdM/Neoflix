@@ -488,6 +488,13 @@ button.trv-pg__beat:hover { text-decoration: underline; }
   .trv-pg__table td, .trv-pg__table tbody th { padding: 0; border: 0; }
   .trv-pg__table td { margin-top: 14px; }
   .trv-pg__table td::before { content: attr(data-head); display: block; margin-bottom: 1px; font: 600 calc(12px * var(--letters))/1.4 var(--text); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+  /* (One column of text: its heading stands over all the cards, once, and not in every one of them.) */
+  .trv-pg__table table:not(:has(thead th:nth-child(3))) :is(thead, thead tr, thead th) { display: block; }
+  .trv-pg__table table:not(:has(thead th:nth-child(3))) thead tr { padding: 0 0 12px; background: none; }
+  .trv-pg__table table:not(:has(thead th:nth-child(3))) thead th { width: auto; padding: 0; }
+  .trv-pg__table table:not(:has(thead th:nth-child(3))) thead th:first-child { display: none; }
+  .trv-pg__table table:not(:has(thead th:nth-child(3))) td { margin-top: 8px; }
+  .trv-pg__table table:not(:has(thead th:nth-child(3))) td::before { content: none; }
   .trv-pg__said-there dl > div { grid-template-columns: minmax(0, 1fr); }
   .trv-pg__number { grid-template-columns: minmax(0, 1fr); padding: 26px 24px 28px; } /* (a long figure, and its text under it) */
   .trv-pg__number b { white-space: normal; }
