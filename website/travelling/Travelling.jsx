@@ -1883,8 +1883,7 @@ function Story({ look }) {
     foot: beside?.foot ?? 0,
     said: onStory ? { tag: STORY[s].tag, h: aloneOf(s) } : { tag: `${unit.name} · ${question.short}`, h: answerOf(q, u).h },
     is: { s: onStory ? s : null, q, u: onStory ? null : u, slug: s === CLOSING ? (ORDER.includes(reading) && homeOf(reading).s === CLOSING ? reading : 'how-to-begin') : null },
-    does: { onCalm: (k) => { flightRef.current.calm = k; }, onCovers: (is) => { flightRef.current.covered = is; }, onSilent: (is) => { flightRef.current.silent = is; }, onPlace: toMark, onUnit: moveTo, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean, onFollow: follow },
-    leads: filmed && lit ? { scene, unit: onStory ? 0 : u, flightRef } : null,
+    does: { onCalm: (k) => { flightRef.current.calm = k; }, onCovers: (is) => { flightRef.current.covered = is; }, onSilent: (is) => { flightRef.current.silent = is; }, onPlace: toMark, onUnit: moveTo, onRead: read, onShut: shut, onLeave, onWalk: walk, onLean },
   };
   else if (reduced) sheetRef.current = null;
   const sheet = sheetRef.current;

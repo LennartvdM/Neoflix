@@ -26,7 +26,7 @@
 
 /* The film's place: what is there is the stage itself, behind. It is always in the window: the wheel over it walks on, a press goes back into it. */
 .trv-pg__band { position: absolute; left: 0; right: 0; top: 0; height: var(--band); touch-action: none; }
-.trv-pg__back { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; }
+.trv-pg__back { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
 .trv-pg__band > :is(.trv-pg__said, em) { pointer-events: none; }
 /* Light behind the words: a room is bare there and one doesn't see it, but in the corridor doors go by. */
 .trv-pg:not(.beside) .trv-pg__band::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(max(var(--edge), 50% - 560px) + min(38%, 360px) + 90px); background: linear-gradient(90deg, rgba(232, 239, 252, 0.86) 62%, transparent); pointer-events: none; }
@@ -516,7 +516,7 @@ button.trv-pg__beat:hover { text-decoration: underline; }
 /* A PAGE ON A PHONE (phone.js; the owner, 2026-12-29: "it needs more space and beats, spacing it out"). The film stands over it, without words; as soon as one reads the paper goes over it and nothing
    moves any more. The bar is three plain words. The text comes a thought or two at a time, every section has the room of a new page, and what it all rests on comes after it, not in between. */
 .trv-pg.phone { --edge: 26px; }
-.trv-pg.phone .trv-pg__band > :is(.trv-pg__said, em, .trv-pg__marks, .trv-leads), .trv-pg.phone .trv-pg__band::before { display: none; }
+.trv-pg.phone .trv-pg__band > :is(.trv-pg__said, em, .trv-pg__marks), .trv-pg.phone .trv-pg__band::before { display: none; }
 .trv-pg.phone .trv-pg__sheet-of-paper { transition: top 0.7s cubic-bezier(0.3, 0.7, 0.2, 1), border-radius 0.7s; }
 .trv-pg.phone.tucks .trv-pg__sheet-of-paper { top: 0; border-radius: 0; }
 .trv-pg.phone .trv-pg__crumb { min-height: 60px; font-size: calc(15px * var(--letters)); gap: 22px; }

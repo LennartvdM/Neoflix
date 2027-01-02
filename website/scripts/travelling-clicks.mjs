@@ -9,7 +9,6 @@ import { createRequire } from 'node:module';
 import { LEADS } from '../travelling/leads.js';
 import { QUESTIONS, STORY } from '../travelling/places.js';
 import { SCENES, addressOf, storyAddress } from '../travelling/world.js';
-import { homeOf, pageAddress, pageUnder } from '../travelling/site.js';
 import { SHEETS } from '../wider/content/sheets.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -23,11 +22,7 @@ const jobs = Object.keys(LEADS).filter((where) => !only || only.includes(where))
   const [scene, unit] = where.split(':');
   const q = SCENES.questions.indexOf(scene);
   const to = q >= 0 ? addressOf(q, Number(unit || 0)) : storyAddress(SCENES.story.indexOf(scene));
-  // (In the strip of film above or beside the page that belongs there: a press goes to the text, on that page or another.)
-  const here = q >= 0 ? { q } : { s: SCENES.story.indexOf(scene) };
-  const under = !Number(unit || 0) && pageUnder(here);
-  const page = under && JSON.stringify(homeOf(under)) === JSON.stringify(here) ? under : null; // (where the page is at home: opened by its address the film shows that place)
-  return LEADS[where].flatMap((lead, n) => ['mouse', 'finger', ...(n ? [] : ['keys', ...(page ? ['strip'] : [])])].map((by) => ({ where, to: by === 'strip' ? pageAddress(page) : `/travelling/${to}`, lead, by })));
+  return LEADS[where].flatMap((lead, n) => ['mouse', 'finger', ...(n ? [] : ['keys'])].map((by) => ({ where, to: `/travelling/${to}`, lead, by })));
 });
 
 async function tries({ where, to, lead, by, again = 0 }) {
@@ -41,7 +36,7 @@ async function tries({ where, to, lead, by, again = 0 }) {
   await page.addInitScript(() => { for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) window.WebGL2RenderingContext.prototype[name] = () => {}; });
   try {
     await (async () => {
-    await page.goto(`${base}${to}${by === 'strip' ? '/' : ''}`);
+    await page.goto(`${base}${to}`);
     const at = page.url();
     const spot = async () => page.evaluate((name) => {
       const box = document.querySelector('.trv-leads')?.whereIs?.(name);
@@ -88,7 +83,7 @@ async function tries({ where, to, lead, by, again = 0 }) {
             pressed = [x, y];
             return got;
           }
-          if (by !== 'strip' && (await page.$('.trv-pg'))) return null;
+          if ((await page.$('.trv-pg'))) return null;
         }
         return null;
       });
@@ -117,7 +112,6 @@ async function tries({ where, to, lead, by, again = 0 }) {
     }, heading), 6000);
     if (!lands) says(`it doesn't land at "${heading}"`);
     if (!page.url().includes(`/questions/${lead.page}`)) says(`the address is ${page.url()}`);
-    if (by === 'strip') return;
     await page.goBack();
     if (!(await page.waitForSelector('.trv-pg', { state: 'detached', timeout: 8000 }).then(() => true, () => null))) says('Back does not shut the page');
     if (page.url().replace(/\/\?/, '?') !== at.replace(/\/\?/, '?')) says(`Back leads to ${page.url()}, not ${at}`);

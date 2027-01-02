@@ -88,7 +88,7 @@
 .trv-pg.column .trv-pg__band:is(:hover, :has(:focus-visible)) { --lit: 0.5; }
 .trv-pg.column .trv-pg__band :is(.trv-pg__back, .trv-pg__said, .trv-pg__film, em, .trv-pg__marks, .trv-col :is(h2, button, li, p)), .trv-col__near a { transition: --lit 0.45s; }
 .trv-pg.column .trv-pg__band :is(.trv-pg__film, .trv-pg__marks, .trv-col :is(button, li)):is(:hover, :focus-visible, :has(:focus-visible)), .trv-col__near a:is(:hover, :focus-visible),
-.trv-pg.column .trv-pg__band:has(> :is(.trv-pg__back, .trv-leads):is(:hover, :has(:hover), :focus-visible)) :is(.trv-pg__back, .trv-pg__said) { --lit: 1; transition-duration: 0.18s; }
+.trv-pg.column .trv-pg__band:has(> .trv-pg__back:is(:hover, :focus-visible)) :is(.trv-pg__back, .trv-pg__said) { --lit: 1; transition-duration: 0.18s; }
 
 .trv-pg.column .trv-pg__band :is(.trv-pg__said, .trv-pg__said :is(i, b), em, .trv-col :is(h2, a, a b, a > span, p, button, button i)) { color: color-mix(in srgb, var(--own) calc(var(--lit) * 100%), var(--wash)); }
 .trv-pg.column .trv-pg__band :is(.trv-pg__said b, .trv-col h2) { --own: var(--brand); }
@@ -100,7 +100,8 @@
 .trv-pg.column .trv-pg__band :is(em, .trv-col :is(p, a > span, button i)) { --own: var(--ink-mute); }
 
 .trv-pg.column .trv-pg__band > .trv-pg__film { background: color-mix(in srgb, var(--c-pen-soft) calc(var(--lit) * 100%), var(--c-rule)); color: color-mix(in srgb, var(--brand) calc(var(--lit) * 100%), var(--wash)); }
-.trv-pg.column .trv-pg__band > .trv-pg__film:is(:hover, :focus-visible) { background: var(--night); color: #fff; transition: --lit 0.18s, background-color 0.18s, color 0.18s; }
+/* (The film is that button as well: point at it, and its words light up.) */
+.trv-pg.column .trv-pg__band:has(> .trv-pg__back:hover) > .trv-pg__film, .trv-pg.column .trv-pg__band > .trv-pg__film:is(:hover, :focus-visible) { background: var(--night); color: #fff; transition: --lit 0.18s, background-color 0.18s, color 0.18s; }
 .trv-pg.column .trv-pg__marks { opacity: calc(0.5 + 0.5 * var(--lit)); }
 .trv-col .trv-pic { opacity: calc(0.55 + 0.45 * var(--lit)); }
 /* What is warm in a small picture (Picture.jsx) is so when one points at it, wherever on a page it stands; until then it is all in the colours of the site. Nothing in between but the moment it takes. */

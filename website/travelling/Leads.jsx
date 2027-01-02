@@ -10,7 +10,7 @@ import { FILE } from './reel/reel.js';
  * The owner, 2026-12-28: "Assets in the story movie should be clickable (like the globe, being an obvious candidate) that should take the visitor the
  * corresponding text section." One sees it before one clicks: the thing answers, small, the pointer changes, and beside it a label says where it goes.
  *
- * It stands in whatever the film is seen through: the stage, or the strip above or beside a page (Page.jsx, `Band`). Every one is a real link, there for the
+ * It stands in whatever the film is seen through: the stage. (Not in the small film beside a page: that one only brings the story back.) Every one is a real link, there for the
  * keyboard and for who has it read out, in the order of the scene; to be seen only while its thing is pointed at or it has the focus. So nothing lies on the
  * picture: the wheel and the finger get where they always got, and what is pressed is asked of the picture itself, before anybody else hears of the press.
  *
@@ -28,7 +28,7 @@ const AIR = 12; // px between a thing and its label
 const EDGE = 12; // px to the edge of what the film is seen through
 const WAITS = [[0.62, 0.14], [0.62, 0.74], [0.42, 0.14], [0.42, 0.74], [0.8, 0.14]]; // of what the film is seen through: where a label may stand whose thing is not there yet
 const STILL = 3; // px: less than that it does not go along: a label that trembles can't be read
-const ON_IT = '.trv-shield, .trv-pg__back, .trv-leads a'; // the film itself; whatever else is under the pointer is meant itself
+const ON_IT = '.trv-shield, .trv-leads a'; // the film itself; whatever else is under the pointer is meant itself
 const WORDS = '.trv-words:not(.gone) :is(.trv-words__at.on > *, .trv-words__label.on), .trv-pg__said:not(.ducks):not(.waits)';
 const BUTTONS = ':scope > .trv-wayin.shown :is(button, a):not(.later), :scope > .trv-console:not(.is-away), :scope > .trv-route.shown, .trv-sign, .trv-pg__marks, :scope > em:not(.gone)';
 const told = new Set(); // where one has shown itself, this visit
@@ -128,7 +128,7 @@ export default function Leads({ scene, unit, live, flightRef, tells = false, onL
     // (Before the stage or the strip hears of it: there a press lands who is under way, or leads back into the film.)
     const onPress = (event) => {
       // (Pressed with a key: that is about the button, wherever on it.)
-      if (!event.detail || !event.target.closest?.('.trv-shield, .trv-pg__back')) return;
+      if (!event.detail || !event.target.closest?.('.trv-shield')) return;
       const finger = coarse(event);
       const name = under(event.clientX, event.clientY, finger ? FINGER : 0);
       if (!name) {

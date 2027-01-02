@@ -962,6 +962,11 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 508. The small film only brings the story back (2027-01-02)
+
+The owner: "The minimized film has the same hover elements but it gets in the way, the minimized film should only be about bringing back the full story". Beside a page the things in the picture still had their labels, and a press on
+one went to another part of the text. Gone: wherever one presses the small film, the story is back, and "Back to the film" under it lights up while one points, so picture and button are one. In the large film nothing changed.
+
 ### 507. Titles by hand, and a thumb up (2027-01-02)
 
 The owner: "The 2d white board animation is also perfect to add record reflect refine as chapter titles in between the animations. And with him writing them quickly by

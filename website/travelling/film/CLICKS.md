@@ -109,6 +109,9 @@ unless somebody scrolls first (`SETTLES`, `Page.jsx`). So looking something up l
 **Changed outside my own files:** `stage.js` (four questions one can ask it, and the recording has a name), `Film.jsx` (hands those on), `notice.js` (`spins`; what is pointed at as a way in is what is meant), `calendar.js`, `plan.js`, `packet.js`, `kept.js`,
 `kept-locked.js` (a name each; the board and that cabinet give way), `Travelling.jsx` and `Page.jsx` (they have `Leads`; a page can be opened at a part by its name), `build.sh` (one line). The opening shows nothing else than it did.
 
+**2027-01-02, out of the small film.** The owner: "The minimized film has the same hover elements but it gets in the way, the minimized film should only be about bringing back the full story." So beside a page nothing in
+the picture has a label or leads anywhere: wherever one presses it, the story is back, and its button lights up while one points. What is above about the strip beside a page was so until then.
+
 ## For the owner
 
 - **On a phone** one thing at every place shows its label by itself, once, for five seconds. Enough to find out, or too much?

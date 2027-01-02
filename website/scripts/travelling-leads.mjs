@@ -29,6 +29,8 @@ for (const [where, all] of Object.entries(LEADS)) {
     if (!says || says.length > 34) faults.push(`${where}, ${thing}: its label is ${says ? 'too long' : 'missing'}`);
   }
 }
+// (The small film beside a page only brings the story back: nothing in it leads anywhere. The owner, 2027-01-02.)
+if (/<Leads\b/.test(readFileSync(resolve(film, '../Page.jsx'), 'utf8'))) faults.push('Page.jsx: the small film has labels again');
 if (faults.length) {
   console.error(`travelling-leads: ${faults.length} wrong\n  ${faults.join('\n  ')}`);
   process.exit(1);

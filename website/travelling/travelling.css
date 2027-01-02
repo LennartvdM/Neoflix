@@ -712,10 +712,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-stage .trv-leads a { font-size: 24px; padding: 14px 22px 16px; max-width: 600px; border-radius: 22px; }
 .pocket.upright .trv-stage .trv-leads a span { font-size: 17px; }
 .lying .trv-stage .trv-leads a { font-size: 17px; }
-/* In the strip beside a page one is reading already: only where it goes, on one line, small. */
-.trv-pg__band .trv-leads a { font-size: 14px; padding: 6px 13px 7px; border-radius: 999px; max-width: calc(100% - 20px); color: var(--brand); background: rgba(255, 255, 255, 0.94); }
-.trv-pg__band .trv-leads a span { display: none; }
-[data-leading] > :is(.trv-shield, .trv-pg__back) { cursor: pointer; }
+[data-leading] > .trv-shield { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .trv-leads a, .trv-leads a.on { transition: none; transform: none; } }
 
 /* ── the words, in the picture (captions.js, Words.jsx) ──────────── */

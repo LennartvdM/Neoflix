@@ -36,7 +36,6 @@ import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, RESTS_ON, atPart, homeOf, p
 import { paced } from './phone.js';
 import { asPhone } from './phone-pages.js';
 import { STAGE } from './world.js';
-import Leads from './Leads.jsx';
 import Column from './Column.jsx';
 import './column.css';
 import { Crosses, Stop, Strand, Threads } from './Thread.jsx';
@@ -978,11 +977,13 @@ function Parts({ outline, now }) {
 const outlineFor = (slug, least) => (slug === CONTENTS_PAGE ? [LOOKS_UP, ...IN_CONTENTS] : outlineOf({ home: homeOf(slug), more: MORE[slug], sheets: PLACES[slug].sheets }, least));
 
 /**
+ * The small film is there to bring the story back (the owner, 2027-01-02: "the minimized film should only be about bringing back the full story"): nothing in it has a
+ * label or leads elsewhere, as things do in the large one (Leads.jsx).
  * What the film's place takes from who is over it: a tick of the wheel or a swipe walks on, a pointer is looked at, a press goes back into it.
  * `name`: { tag, h }, the page's own; once it has scrolled away in the text (`named`) it comes up in the place of the film's words, and those duck away until one is
  * back at the top (the owner, 2026-12-28: "the user never loses sight of what page they're on. The movie caption is less important than the header").
  */
-function Band({ said, name, named, is, along, does, walked, shuts, leads, side, still, unfilmed, children }) {
+function Band({ said, name, named, is, along, does, walked, shuts, side, still, unfilmed, children }) {
   const ref = useRef(null);
   const [over, setOver] = useState(null);
   const says = over || said;
@@ -1039,7 +1040,7 @@ function Band({ said, name, named, is, along, does, walked, shuts, leads, side, 
       if (event.pointerType === 'touch' || clearsRef.current) return;
       if (event.target.closest('.trv-col, .trv-reel')) doesRef.current.onLean(null);
       else doesRef.current.onLean(event.clientX, event.clientY);
-      if (besideRef.current) doesRef.current.onCalm(event.target.closest('.trv-pg__back, .trv-leads') ? 0 : 0.85);
+      if (besideRef.current) doesRef.current.onCalm(event.target.closest('.trv-pg__back') ? 0 : 0.85);
     };
     const onOut = () => {
       doesRef.current.onLean(null);
@@ -1059,7 +1060,6 @@ function Band({ said, name, named, is, along, does, walked, shuts, leads, side, 
       <span className={`trv-pg__said name${names ? '' : ' waits'}`} aria-hidden="true"><i>{last.current.tag}</i><b>{last.current.h}</b></span>
       {side ? <button type="button" className="trv-pg__film" onClick={() => does.onShut()}>{unfilmed ? 'Back to the story' : 'Back to the film'}</button> : null}
       <em className={walked ? 'gone' : undefined}>{window.matchMedia('(pointer: coarse)').matches ? 'Swipe here to walk on' : children ? 'or scroll over it' : 'Scroll here to walk on'}</em>
-      {leads ? <Leads {...leads} live onLead={does.onFollow} /> : null}
       <Marks is={is} along={along} onOver={setOver} onPlace={does.onPlace} />
       {children}
     </div>
@@ -1070,23 +1070,14 @@ function Band({ said, name, named, is, along, does, walked, shuts, leads, side, 
  * `slug`: the page, or `contents`. `band`: how high the film stands above it, in pixels; `side`: how wide beside it (both 0: there is no film). `said`: the words
  * of the place the film is at, for beside the picture; `is` { s, q, slug }: which that is. `way`: 1 or -1, on or back, if somebody walked here; else it is the order
  * of the pages that says so. `does`: onRead(slug, anchor), onShut(place?) back to the film (at a place, or where it is), onLeave for a
- * link to elsewhere on this site, onPlace(mark, d) to a place of the story and its text, onWalk(axis, d) a step in the story, onLean(x, y) where the pointer is over the film (null: it isn't), onCalm(k) how quiet what is on film is, 0 to 1,
- * onFollow(lead) from a thing in the picture to its part. `leads`: { scene, unit, flightRef }, once the film has
- * arrived: what there is to follow (Leads.jsx). `enters`: one comes to it out of the film; `goes`: one is back in it, and the page only clears (into.js). `anchor`: the part to open at, an id or { part: its name }.
+ * link to elsewhere on this site, onPlace(mark, d) to a place of the story and its text, onWalk(axis, d) a step in the story, onLean(x, y) where the pointer is over the film (null: it isn't), onCalm(k) how quiet what is on film is, 0 to 1. `enters`: one comes to it out of the film; `goes`: one is back in it, and the page only clears (into.js). `anchor`: the part to open at, an id or { part: its name }.
  */
-export default function Page({ slug, anchor: to, way, band, side, foot, said, is, does, leads, unfilmed, enters, goes: shuts }) {
+export default function Page({ slug, anchor: to, way, band, side, foot, said, is, does, unfilmed, enters, goes: shuts }) {
   const isContents = slug === CONTENTS_PAGE;
   const anchor = to?.back ? 'back' : to?.end ? 'end' : to?.thread ? 'thread' : to?.part ? anchorOf(slug, to.part) : to; // (by its name: who sends one there need not know how many come before it)
   const brings = (id) => {
     const el = paperRef.current.querySelector(`.trv-pg__leaf:not(.goes) #${id}`);
     if (el) bring(el, calm() ? 'auto' : 'smooth');
-  };
-  /** From a thing in the strip of film to its part of the text: if that is on this page, the text goes there and one sees it go. */
-  const follows = (lead) => {
-    const id = lead.sheet ? `sheet-${lead.sheet}` : anchorOf(lead.page, lead.part);
-    const el = lead.page === slug && id && paperRef.current.querySelector(`.trv-pg__leaf:not(.goes) #${id}`);
-    if (el) bring(el, calm() ? 'auto' : 'smooth');
-    else does.onFollow(lead);
   };
   const paperRef = useRef(null);
   // The one that is there, and while they change the one that goes.
@@ -1210,7 +1201,7 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
   wides.current = { [nr]: wide, ...(was ? { [was.nr]: wides.current[was.nr] ?? wide } : {}) };
   return (
     <div ref={pageRef} inert={shuts ? '' : undefined} className={`trv-pg${shuts ? ' clears' : ''}${side ? ' beside' : ''}${phone ? ' phone' : ''}${phone && tucks ? ' tucks' : ''}${foot ? ' column' : ''}${unfilmed ? ' unfilmed' : ''}`} style={{ '--band': `${band}px`, '--side': `${side}px`, '--foot': `${foot}px` }}>
-      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} shuts={shuts} leads={shuts ? null : leads} does={{ ...does, onWalk: walks, onFollow: follows }} side={side} still={foot && (!isContents || unfilmed) ? pictureOf(isContents ? null : slug, is) : null} unfilmed={unfilmed}>
+      {band || side ? <Band said={said} name={name} named={gone === slug} is={is} along={along} walked={walked} shuts={shuts} does={{ ...does, onWalk: walks }} side={side} still={foot && (!isContents || unfilmed) ? pictureOf(isContents ? null : slug, is) : null} unfilmed={unfilmed}>
         {foot && !shuts ? <Reel place="column" onRead={shows} /> : null}
         {foot ? <div className="trv-col"><Column slug={slug} part={part} film={onFilm} along={strand} n={here} room={window.innerHeight - foot} contents={isContents} pictureOf={pictureOf} onFollow={(thread) => setAlong({ id: thread.id, n: null, d: 0 })} onGo={goes} onLeave={() => setAlong(null)} onRead={shows} /></div> : null}
       </Band> : null}
