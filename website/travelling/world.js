@@ -24,7 +24,7 @@ export const STAGE = { w: 1440, h: 900, upright: false, lying: false };
  * Everything here reads STAGE and VIEW when it is asked, not before. (`STAGE.phone`: Travelling.jsx, `isPhone`. Then the story has words of its own, phone.js.)
  */
 /** `least`: and in a window as low as this, as with a browser at 200%, it gets lower still, for the letters' sake. */
-export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120, least: { at: 520, low: 730 }, words: 600 }; // (`words`: lower than this they take the whole height, and a card can't stand under them)
+export const SHAPE = { w: 1440, wide: 1800, low: 800, h: 900, snug: 1120, least: { at: 520, low: 730 }, words: 600 }; // (`words`: lower than this the words keep to themselves, without a moment of the film or two parts of a page under them, so that the card into their text has its room)
 /**
  * NEXT TO SOMETHING ELSE (the owner, 2026-12-22: "an awkward breakpoint
  * that requires me to move the preview in the sidebar every time we want to
@@ -746,11 +746,12 @@ export function signposts(q, u, seen = {}) {
   });
 }
 /**
- * And into the text under this question, on the other side, where the story has the same card (the owner, 2026-12-30: "'Your Team' story slides don't have cards that point to the text sections, they only point to more story beats"). In a narrow or a
- * low window there is no room for it: there it stands under the words (Words.jsx). `signs`: what `signposts` gave.
+ * And into the text under this question, on the other side, where the story has the same card (the owner, 2026-12-30: "'Your Team' story slides don't have cards that point to the text sections, they only point to more story beats"). In a
+ * window higher than it is wide, or one as low as a phone on its side, there is no room for it: there it stands under the words (Words.jsx). It is there as soon as one is, before the ways on: else it is a rail one can't get off (the owner, 2027-01-02:
+ * "no ingress into chapters … rails that they can't get out of, quite claustrophobic", in a window of 590 high, that had none because it was lower than 600). `signs`: what `signposts` gave.
  */
 export function doorTo(q, signs) {
-  if (STAGE.upright || STAGE.lying || STAGE.under) return null;
+  if (STAGE.upright || STAGE.lying) return null;
   const { question } = QUESTIONS[q];
   const w = signWidth('Read more', question) - 26; // (no arrow)
   const { y, h } = signs[0].box;

@@ -228,7 +228,7 @@ function useFit() {
     STAGE.phone = phone;
     const scale = phone ? shapeStage(window.innerWidth, window.innerHeight) : shapeStage(window.innerWidth - 32, window.innerHeight - 24);
     const flow = isList();
-    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : STAGE.lying ? ` lying${STAGE.w < LYING.tight ? ' tight' : ''}` : isSnug() ? ' snug' : ''}${phone ? ' pocket' : ''}${isTouch() ? ' touch' : ''}` };
+    return { flow, scale: flow ? 1 : scale, w: STAGE.w, h: STAGE.h, form: `${STAGE.upright ? ' upright' : STAGE.lying ? ` lying${STAGE.w < LYING.tight ? ' tight' : ''}` : isSnug() ? ' snug' : ''}${STAGE.under && !STAGE.upright && !STAGE.lying ? ' low' : ''}${phone ? ' pocket' : ''}${isTouch() ? ' touch' : ''}` };
   };
   const [fit, setFit] = useState(measure);
   useLayoutEffect(() => {
@@ -1175,6 +1175,7 @@ function Route({ q, u, asked, ahead, shown, onGo, onAll, onNext }) {
       {STOPS.slice(1).map((x, i) => <span key={x} className={`trv-route__walked${asked[i] && asked[i + 1] ? ' on' : ''}`} style={{ left: at(i), width: `${((x - STOPS[i]) * 100).toFixed(2)}%` }} />)}
       <button type="button" className="trv-route__all" onClick={onAll} tabIndex={shown ? 0 : -1} title="All eight questions" aria-label="Back to all eight questions" data-goto={`s:${FORK}`}>
         <svg viewBox="0 0 20 20" aria-hidden="true">{[3, 8.5, 14].flatMap((y) => [3, 8.5, 14].map((x) => <rect key={`${x} ${y}`} x={x} y={y} width="3.4" height="3.4" rx="1" />))}</svg>
+        <span className="trv-route__lab" aria-hidden="true">All</span>
       </button>
       {QUESTIONS.map((question, i) => {
         const been = asked[i];
@@ -1980,7 +1981,7 @@ function Story({ look }) {
           {!published && !flow ? (
             <div className="trv-glass" style={{ top: VIEW.top, height: VIEW.bottom - VIEW.top }}>
               {apart ? <LaidOut pile={pile} u={u} onGo={go} /> : null}
-              {lit && !onStory && !wide && depth >= SIGN.from ? <Signposts key={place} signs={signs} door={door} onGo={go} onStory={toStory} onRead={() => read(under, null, true)} /> : null}
+              {lit && !onStory && !wide && (door || depth >= SIGN.from) ? <Signposts key={place} signs={depth >= SIGN.from ? signs : []} door={door} onGo={go} onStory={toStory} onRead={() => read(under, null, true)} /> : null}
             </div>
           ) : null}
 

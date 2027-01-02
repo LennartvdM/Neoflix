@@ -967,6 +967,14 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 The owner: "The minimized film has the same hover elements but it gets in the way, the minimized film should only be about bringing back the full story". Beside a page the things in the picture still had their labels, and a press on
 one went to another part of the text. Gone: wherever one presses the small film, the story is back, and "Back to the film" under it lights up while one points, so picture and button are one. In the large film nothing changed.
 
+### 509. A question always has a way into its text (2027-01-02)
+
+The owner, with a question's slide in a window 891 by 590: "The stories that flow out of these have no ingress into chapters. It keeps the user into a rails that they can't get out of, quite claustrophobic".
+
+- The card "Read more" into the text was left out of every window lower than 600, and the preview's is often that. It is there now: in such a low window the moment of the film and the two small links under the words go (the page has them), so that the card has its room.
+- It comes with the picture, before "Ask Vienna" and "Next", and it is the only card with a colour. Where the corner has no room for it (upright, or a phone on its side) the same card stands under the words, in place of the small link "The whole story".
+- The way back to the wall, the button with nine dots, has its name over it: "All".
+
 ### 507. Titles by hand, and a thumb up (2027-01-02)
 
 The owner: "The 2d white board animation is also perfect to add record reflect refine as chapter titles in between the animations. And with him writing them quickly by

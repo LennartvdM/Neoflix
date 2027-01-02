@@ -404,6 +404,7 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
   const turn = invites && !said.beats ? <p key={said.forks ? invites : undefined} className={`trv-words__turn${on(2)}`} style={said.parts && !said.forks && !said.closes ? { '--d': `${0.6 + said.parts.length * 0.35}s` } : undefined}>{whole(invites)}</p> : null; // (the second voice comes after all of what was said)
   const deep = cue >= 2 && depth >= SEAMS_OPEN_AT;
   const aside = said.aside && replied === name && !gone ? said.aside : null;
+  const brief = doored && STAGE.under; // (a low window: the card into their text stands under the words, and nothing else)
   const foot = (
     <>
       {aside ? (
@@ -413,8 +414,8 @@ export function Words({ name, cue, beat = 0, there, depth, gone, stays, swift, f
           <small>Our own note, not {UNITS[said.unit].name}’s. <Link to={aside.to} onClick={(event) => { if (!onRead || event.metaKey || event.ctrlKey || event.shiftKey) { onLeave?.(event); return; } event.preventDefault(); onRead(readOf(aside.to), { part: aside.part }); }}>{aside.name}</Link></small>
         </p>
       ) : null}
-      {said.film && !aside && (said.beats ? cue >= 1 && beat === said.beats.length - 1 : said.story || deep) ? [said.film, said.also].filter(Boolean).map((film) => <Moment key={film.at} film={film} waits={cue < 2 && !said.beats} two={!!said.also} />) : null}
-      {(said.further?.length || (said.more && !doored)) && !said.beats && deep ? <Further parts={said.further || []} onLeave={onLeave} onRead={onRead} door={said.more && !doored ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}>The whole story</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}>The whole story</Link>) : null} /> : null}
+      {said.film && !aside && !brief && (said.beats ? cue >= 1 && beat === said.beats.length - 1 : said.story || deep) ? [said.film, said.also].filter(Boolean).map((film) => <Moment key={film.at} film={film} waits={cue < 2 && !said.beats} two={!!said.also} />) : null}
+      {(said.further?.length || (said.more && !doored)) && !said.beats && !brief && deep ? <Further parts={said.further || []} onLeave={onLeave} onRead={onRead} door={said.more && !doored ? (onRead ? <button type="button" className="trv-words__more" onClick={() => onRead(readOf(said.more))}><span>Read more</span>{QUESTIONS.find(({ slug }) => slug === readOf(said.more))?.question || 'The whole story'}</button> : <Link className="trv-words__more" to={said.more} onClick={onLeave}><span>Read more</span>{QUESTIONS.find(({ slug }) => slug === readOf(said.more))?.question || 'The whole story'}</Link>) : null} /> : null}
     </>
   );
   return (

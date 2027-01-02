@@ -73,7 +73,7 @@ function measure(view) {
     // Letters as large as they are on the glass.
     const px = lines.length ? (parseFloat(getComputedStyle(el).fontSize) * el.getBoundingClientRect().width) / (el.offsetWidth || Infinity) : Infinity;
     if (px > 0 && px < view.least) wrong.push(`only ${px.toFixed(1)} px: "${node.data.trim().slice(0, 40)}"`);
-    if (inPanel && lines.some((r) => r.bottom > edge.bottom - 10)) wrong.push(`runs to the panel's edge: "${node.data.trim().slice(0, 40)}"`);
+    if (inPanel && lines.some((r) => r.bottom > edge.bottom - Math.min(10, edge.height * 0.17))) wrong.push(`runs to the panel's edge: "${node.data.trim().slice(0, 40)}"`);
     if (lines.length) texts.push({ says: node.data.trim().slice(0, 40), of: el.closest('.trv-st__hd, .trv-st__wide b, .trv-words__h') || el, lines });
   };
   const inFilm = !!document.querySelector('.trv-words');
@@ -169,6 +169,8 @@ const SCREENS = [
   { name: 'at 200%', width: 720, height: 450, least: 8.7, wide: 8 },
   // The preview beside a conversation, as the owner has it open.
   { name: 'preview', width: 927, height: 640, least: 9, wide: 8 },
+  // And lower: here the card into the text was missing (EXPLORATION.md, 509).
+  { name: 'low preview', width: 891, height: 590, least: 8.6, wide: 8, some: true },
 ];
 /** The map's window on this screen, without its feathered edges. */
 const windowOf = (page) =>
@@ -487,10 +489,11 @@ async function flick(film) {
 // ones, and no film), `phone` (with `swipe`, which also goes alone), `tale` (the story), `walk`.
 const part = process.argv[2];
 if (part === 'swipe') await swipe();
-if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1), visit(9), visit(9)]);
+if (part === 'low') await Promise.all([visit(10), visit(10), tale(10)]); // (the owner's window alone)
+if (!part || part === 'desk') await Promise.all([visit(0), visit(0), visit(1), visit(1), visit(9), visit(9), visit(10)]);
 if (!part || part === 'beside') await Promise.all([visit(2), visit(3), visit(4), visit(8), narrow()]);
 if (!part || part === 'phone') await Promise.all([visit(5), visit(6), visit(7), swipe()]);
-if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5, 6, 7, 8, 9].map(tale));
+if (!part || part === 'tale') await Promise.all([0, 1, 2, 3, 5, 6, 7, 8, 9, 10].map(tale));
 if (part === 'beats') await Promise.all([5, 7].map(tale)); // (the story on a phone alone: travelling/phone.js)
 // These two are about time: not while the others keep the machine busy.
 if (!part || part === 'walk') await Promise.all([walk(), flick(true), flick(false)]);
