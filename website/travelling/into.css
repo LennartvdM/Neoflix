@@ -4,14 +4,14 @@
 .trv.reads .trv-stage > :not(.trv-film):not(.trv-opening):not(.trv-ground):not(.trv-haze) { opacity: 0 !important; pointer-events: none !important; transition: none !important; }
 @media (prefers-reduced-motion: no-preference) {
 .trv.reads .trv-stage > :not(.trv-film):not(.trv-opening):not(.trv-ground):not(.trv-haze) { transition: opacity 0.2s 0.16s !important; }
-.trv.reads .trv-stage > .trv-wayin > :is(.trv-wayin__brand, .trv-wayin__what, .trv-wayin__all, .trv-wayin__skip, .trv-moves) { translate: 0 -110px; transition: translate 0.22s cubic-bezier(0.5, 0, 0.9, 0.6) !important; }
+.trv.reads .trv-stage > .trv-wayin > :is(.trv-wayin__brand, .trv-wayin__what, .trv-wayin__skip, .trv-moves) { translate: 0 -110px; transition: translate 0.22s cubic-bezier(0.5, 0, 0.9, 0.6) !important; }
 /* (What is said at the things in the picture, and under it: the picture leaves those, so they are gone first and back last.) */
 .trv.reads .trv-stage > .trv-words > * ~ * { opacity: 0 !important; transition: opacity 0.1s !important; }
 
 /* Back: it lies under the paper again before that has gone, and the buttons come down from the edge last. */
 .trv.returns .trv-stage > :not(.trv-film, .trv-opening, .trv-ground, .trv-haze):not(.gone) { transition: none !important; animation: trv-into-under 0.16s 0.04s backwards; }
 .trv.returns .trv-stage > .trv-words:not(.gone) > * ~ * { animation: trv-into-under 0.2s 0.42s backwards; }
-.trv.returns .trv-stage > .trv-wayin > :is(.trv-wayin__brand, .trv-wayin__what, .trv-wayin__all, .trv-wayin__skip, .trv-moves) { animation: trv-into-down 0.34s 0.28s cubic-bezier(0.2, 0.8, 0.25, 1) backwards; }
+.trv.returns .trv-stage > .trv-wayin > :is(.trv-wayin__brand, .trv-wayin__what, .trv-wayin__skip, .trv-moves) { animation: trv-into-down 0.34s 0.28s cubic-bezier(0.2, 0.8, 0.25, 1) backwards; }
 }
 @keyframes trv-into-under { from { opacity: 0; } }
 @keyframes trv-into-down { from { translate: 0 -110px; } }

@@ -103,7 +103,7 @@
 .trv-console.is-away { opacity: 0; transform: translateY(-140px); pointer-events: none; }
 .trv-console > * { position: absolute; margin: 0; }
 
-.trv-console__brand { display: flex; align-items: baseline; left: 24px; top: 12px; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); white-space: nowrap; }
+.trv-console__brand { display: flex; align-items: baseline; left: 24px; top: 11px; font: 500 28px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); white-space: nowrap; }
 .trv-console__brand button { position: relative; display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
 /* (where only its four dots are left, a finger still finds it) */
 .trv-console__brand button::after { content: ''; position: absolute; inset: -18px -10px -18px -18px; }
@@ -123,18 +123,19 @@
 .trv-wayin.shown { opacity: 1; transition-delay: 0.3s; }
 .trv-wayin.shown button,
 .trv-wayin.shown a { pointer-events: auto; }
-.trv-wayin__brand { position: absolute; left: 38px; top: 22px; display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: 500 22px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); cursor: pointer; }
+.trv-wayin__brand { position: absolute; left: 38px; top: 20px; display: flex; align-items: center; gap: 0.32em; border: 0; background: none; padding: 0; font: 500 31px/1 var(--display); letter-spacing: -0.02em; color: var(--brand); cursor: pointer; }
 /* (a finger needs more than the letters) */
 .trv-wayin__brand::after { content: ''; position: absolute; inset: -14px -12px; }
-.trv-wayin__what { position: absolute; left: 38px; top: 66px; margin: 0; font: 400 calc(14px * var(--up))/1.45 var(--text); color: var(--ink-soft, var(--brand)); white-space: nowrap; transition: opacity 0.4s; }
+.trv-wayin__what { position: absolute; left: 38px; top: 72px; margin: 0; font: 400 calc(14px * var(--up))/1.45 var(--text); color: var(--ink-soft, var(--brand)); white-space: nowrap; transition: opacity 0.4s; }
 .trv-wayin__what span { display: block; }
 .trv-wayin__what span:first-child { font-weight: 600; color: var(--brand); }
 .trv-wayin__what.gone { opacity: 0; transition-duration: 0.2s; }
-.trv:not(.pocket).upright .trv-wayin__what { left: 156px; top: 12px; right: 292px; line-height: 1.25; white-space: normal; } /* (in a narrow window it goes on under itself, clear of "Skip to the questions") */
-.pocket.upright .trv-wayin__what { left: 30px; top: 78px; font-size: 23px; }
+.trv:not(.pocket).upright .trv-wayin__brand { font-size: 26px; }
+.trv:not(.pocket).upright .trv-wayin__what { left: 176px; top: 12px; right: 292px; line-height: 1.25; white-space: normal; } /* (in a narrow window it goes on under itself, clear of "Skip to the questions") */
+.pocket.upright .trv-wayin__what { left: 30px; top: 82px; font-size: 23px; }
 @media (max-height: 610px) { .pocket.upright .trv-wayin__what { top: 70px; line-height: 1.22; } } /* (there the thought of the first scene begins right under it) */
-.lying .trv-wayin__what { left: 302px; top: 18px; font-size: 14px; }
-.pocket.lying .trv-wayin__what { left: 306px; top: 15px; font-size: 17px; }
+.lying .trv-wayin__what { left: 236px; top: 18px; font-size: 14px; }
+.pocket.lying .trv-wayin__what { left: 236px; top: 15px; font-size: 17px; }
 .trv-wayin__skip { position: absolute; right: 122px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
 .trv-moves { position: absolute; border: 0; border-radius: 50%; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; cursor: pointer; background: rgba(28, 28, 110, 0.06); transition: background-color 0.2s; }
 .trv-moves:hover { background: rgba(59, 91, 219, 0.14); }
@@ -143,13 +144,6 @@
 .trv-wayin .trv-moves { right: 34px; top: 27px; background: rgba(255, 255, 255, 0.45); }
 .line .trv-moves { right: 62px; top: 13px; }
 .trv-wayin__skip:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
-/* The contents (and looking something up), beside the name: the same door at every place of the way in. */
-.trv-wayin__all { position: absolute; left: 150px; top: 28px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255, 255, 255, 0.45); color: var(--ink-soft, var(--brand)); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
-.trv-wayin__all:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
-.upright .trv-wayin__all.start { display: none; } /* (there it says what this is) */
-.upright .trv-wayin__all.fork { display: block; left: auto; right: 122px; }
-.pocket.upright .trv-wayin__all.fork { font-size: 23px; padding: 12px 22px; right: 100px; top: 20px; }
-.lying .trv-wayin__all { left: 176px; top: 16px; font-size: 17px; padding: 10px 18px; }
 .trv-wayin__on { text-decoration: none; position: absolute; left: 50%; bottom: 47px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; border: 0; border-radius: 999px; padding: 12px 18px 12px 24px; background: rgba(255, 255, 255, 0.7); color: var(--brand); font: 600 calc(14px * var(--up)) var(--text); cursor: pointer; box-shadow: var(--shadow); white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
 .trv-wayin__on:hover { background: #fff; }
 /* The page under this place (Page.jsx): beside the way on, and quieter than it. */
@@ -261,10 +255,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-console.line.open { height: 158px; background: rgba(248, 251, 255, 0.92); }
 .line .trv-console__brand small { position: absolute; left: 0; top: 74px; margin: 0; transition: opacity 0.2s; }
 .line:not(.open) .trv-console__brand small { opacity: 0; }
-.trv-console__contents { left: 140px; top: 14px; border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(28, 28, 110, 0.05); color: var(--ink-soft); font: 600 calc(13px * var(--up)) var(--text); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
-.trv-console__contents:hover { color: var(--brand); background: rgba(59, 91, 219, 0.14); }
 .line .trv-console__ask { left: 164px; top: 10px; width: 372px; }
-.line.films .trv-console__ask { left: 246px; width: 300px; }
+.line.films .trv-console__ask { left: 196px; width: 350px; }
 .line .trv-console__ask h2 { font-size: 20px; }
 .line .trv-console__units { left: 556px; top: 15px; }
 .line .trv-console__note { left: auto; right: 112px; top: 30px; translate: 0 -50%; width: auto; max-width: calc(250px * var(--up-row)); text-align: right; text-wrap: balance; line-height: 1.25; } /* (one source stays on one line; two take two, or they run into the hospitals) */
@@ -908,8 +900,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
    upright, with the film above and its caption at the foot. The same
    things in the same order (UPRIGHT in world.js). ─────────────────── */
 .snug .line .trv-console__ask { left: 154px; width: 314px; }
-.snug .line.films .trv-console__ask { left: 250px; width: 218px; }
-.snug .trv-console__contents { left: 138px; padding: 6px 11px; }
+.snug .line.films .trv-console__ask { left: 184px; width: 284px; }
 .snug .line .trv-console__ask h2 { font-size: 17.5px; }
 .snug .line .trv-console__units { left: 469px; gap: 2px; }
 .snug .line .trv-console__units button { padding: 5px 8px; }
@@ -924,11 +915,9 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 
 .upright .trv-console.line { height: 96px; }
 .upright .trv-console.line.open { height: 196px; }
-.upright .line .trv-console__brand { left: 22px; top: 15px; }
+.upright .line .trv-console__brand { left: 22px; top: 9px; }
 .upright .line .trv-logo, .lying .line .trv-logo { width: calc(var(--high) * 1.146); } /* (there the panel has room for its eye only) */
-.upright .line.line .trv-console__ask { left: 62px; top: 9px; width: auto; right: 116px; }
-.upright .line .trv-console__contents { left: auto; right: 112px; top: 13px; }
-.upright:not(.pocket) .line.line .trv-console__ask { right: 216px; }
+.upright .line.line .trv-console__ask { left: 76px; top: 9px; width: auto; right: 116px; }
 .upright .line .trv-console__ask h2 { font-size: 22px; }
 .upright .line .trv-console__more { top: 11px; }
 .upright .line .trv-moves { top: 11px; }
@@ -976,7 +965,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright.touch .trv-words__under { font-size: 25px; line-height: 1.75; column-gap: 14px; }
 .pocket.upright.touch .trv-words__under a { position: relative; }
 .pocket.upright.touch .trv-words__under a::after { content: ''; position: absolute; inset: -9px -8px; }
-.pocket.upright .trv-wayin__brand { font-size: 32px; left: 30px; top: 21px; }
+.pocket.upright .trv-wayin__brand { font-size: 38px; left: 30px; top: 17px; }
 .pocket.upright .trv-wayin__skip { font-size: 23px; padding: 12px 22px; right: 100px; top: 20px; }
 .pocket.upright .trv-moves { width: 62px; height: 62px; }
 .pocket.upright .trv-moves svg { width: 28px; }
@@ -995,7 +984,6 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket .trv-words__h.beat.on:first-child { transition-delay: 0s; }
 .trv-begins .trv-words__h.beat.on { transition: none; }
 .pocket.upright .trv-words.story.gone { animation-duration: 0.4s; }
-.pocket.upright .trv-wayin .trv-wayin__all { display: block; left: auto; right: 160px; top: 20px; font-size: 23px; font-weight: 500; padding: 12px 18px; background: none; }
 .pocket.upright .trv-wayin .trv-moves { background: none; opacity: 0.7; }
 .pocket.upright .trv-wayin .trv-wayin__more { left: 26px; top: auto; bottom: 32px; padding: 20px 26px; background: none; transition: opacity 0.8s 0.9s; }
 .pocket.upright .trv-wayin.tells .trv-wayin__more { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
@@ -1066,9 +1054,8 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .pocket.upright .trv-console { left: 0; right: 0; top: 0; width: 100%; border-radius: 0 0 26px 26px; }
 .pocket.upright .trv-console.line { height: 122px; }
 .pocket.upright .trv-console.line.open { height: 330px; }
-.pocket.upright .line .trv-console__brand { left: 18px; top: 18px; }
-.pocket .trv-console__contents, .lying .trv-console__contents { display: none; }
-.pocket.upright .line.line .trv-console__ask { left: 56px; top: 10px; right: 218px; }
+.pocket.upright .line .trv-console__brand { left: 18px; top: 16px; }
+.pocket.upright .line.line .trv-console__ask { left: 70px; top: 10px; right: 218px; }
 .pocket.upright .line .trv-console__ask h2 { font-size: 29px; }
 .pocket.upright .line .trv-console__ask b { font-size: 19px; }
 .pocket.upright .line .trv-console__more { width: 62px; height: 62px; right: 12px; top: 4px; }
@@ -1154,7 +1141,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .trv-words__aside small { font-size: 15px; }
 .lying .trv-words__aside + .trv-words__under > :not(.trv-words__more) { display: none; }
 .lying .trv-opens.path > span { left: 9px; top: 8px; font-size: 15px; padding: 2px 8px 3px; }
-.lying .trv-wayin__brand { left: 44px; top: 12px; font-size: 26px; }
+.lying .trv-wayin__brand { left: 44px; top: 13px; font-size: 32px; }
 .lying .trv-wayin__skip { top: 16px; right: 136px; font-size: 17px; padding: 10px 18px; }
 .lying .trv-wayin .trv-moves { top: 14px; right: 24px; }
 .lying .trv-moves { width: 44px; height: 44px; }
@@ -1164,7 +1151,7 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .lying .line .trv-console__brand { left: 44px; top: 16px; }
 .upright .line .trv-logo__word, .lying .line .trv-logo__word { display: none; }
 .lying .line .trv-console__brand small { display: none; }
-.lying .line.line .trv-console__ask { left: 84px; top: 9px; width: 400px; }
+.lying .line.line .trv-console__ask { left: 100px; top: 9px; width: 400px; }
 .lying .line .trv-console__ask h2 { font-size: 23px; }
 .lying .line .trv-console__ask b { font-size: 15px; }
 .lying.tight .line.line .trv-console__ask { width: 246px; top: 7px; height: 40px; gap: 9px; }

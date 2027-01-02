@@ -1236,9 +1236,10 @@ export default function Page({ slug, anchor: to, way, band, side, foot, said, is
         <nav className="trv-pg__crumb" aria-label="Where you are">
           {/* (Only there for who comes by with the Tab key: what a pointer gets by pointing, they get by stopping there.) */}
           <button type="button" className="trv-pg__tells" aria-pressed={stops} onClick={() => setStops(tells.stops(!stops))}><i aria-hidden="true" />Stop at the pictures too, and read what’s in them</button>
-          {/* The logo, as in the story's corner: to its start. With its name on the contents, and only its eye where the line says where one is. */}
-          <button type="button" className={`trv-pg__home${isContents ? ' named' : ''}`} onClick={() => does.onShut({ s: 0 })} aria-label="Neoflix: to the start of the story" title="To the start of the story"><Logo word={isContents} /></button>
-          {isContents ? null : <a href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }}>Contents</a>}
+          {/* The logo, as in the story's corner: the contents. On the contents itself it leads to the start of the story. */}
+          {isContents
+            ? <button type="button" className="trv-pg__home" onClick={() => does.onShut({ s: 0 })} aria-label="Neoflix: to the start of the story" title="To the start of the story"><Logo /></button>
+            : <a className="trv-pg__home" href="#contents" onClick={(event) => { event.preventDefault(); does.onRead(CONTENTS_PAGE); }} aria-label="Neoflix: the contents" title="Contents"><Logo /></a>}
           {/* Beside the column: what the page is about, and all there is on that. Without one: where it is in the story. */}
           {foot && about ? (
             <>

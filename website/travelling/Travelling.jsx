@@ -1054,9 +1054,9 @@ function Provenance({ q, u, tab, onLeave, onSheet }) {
  * Where the film plays there is no depth to set: what comes up by staying is two lines and two signs then, and
  * "Next door / Further on / Underneath" told a visitor nothing. (Space still brings it now.)
  */
-/** What the logo says to who can't see it. */
-const HOME = 'Neoflix: to the start of the story';
-function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onHome, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, onSheet, films, asks, children }) {
+/** What the logo says to who can't see it, and to who rests on it. */
+const CONTENTS = { 'aria-label': 'Neoflix: the contents', title: 'Contents: everything on these pages, and looking something up' };
+function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, onSheet, films, asks, children }) {
   const question = QUESTIONS[q];
   const tab = away ? -1 : 0;
   // One line, until you ask for the rest of it.
@@ -1065,13 +1065,11 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onHome,
   return (
     <section className={`trv-console is-panel${away ? ' is-away' : ''}${hasWalked ? ' walked' : ''}${narrow ? '' : ' line'}${films ? ' films' : ''}${open ? ' open' : ''}${published ? ' published' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
       <h1 className="trv-console__brand">
-        <button type="button" onClick={onHome} tabIndex={tab} aria-label={HOME} title="To the start of the story">
+        <button type="button" onClick={onAll} tabIndex={tab} {...CONTENTS}>
           <Logo />
         </button>
         {films ? null : <small>a design study</small>}
       </h1>
-      {/* The same door in words, in the same spot as on the way in. (Not on a phone: no room. Not without a film: there the question itself stands here, in full.) */}
-      {narrow || !films ? null : <button type="button" className="trv-console__contents" onClick={onAll} tabIndex={tab} title="Everything on these pages, and looking something up">Contents</button>}
       <div className="trv-console__ask">
         <b>{number(q)}</b>
         {/* Where the words stand in the film the question is among them, over its answer: then this is its name, as on the wall and on the route. */}
@@ -1535,7 +1533,6 @@ function Story({ look }) {
     }, 150);
     return () => window.clearInterval(finds);
   }, [reading]);
-  const goHome = () => moveTo({ s: 0 });
   const shut = (to) => {
     walkedRef.current = 0;
     const { history, location } = window;
@@ -1988,14 +1985,12 @@ function Story({ look }) {
           {/* On the way in the stage has no controls: a name, a way past, and how to move. */}
           {flow ? null : (
             <div className={`trv-wayin${onStory ? ' shown' : ''}${STAGE.phone && onStory && beat < beatsAt(nameOf(state)) - 1 ? ' tells' : ''}${closing ? ' closing' : ''}`} inert={onStory ? undefined : ''}>
-              {/* The owner's own logo, and the way home: the start of the story. (At the start it only does its turn.) The contents have a button of their own beside it. */}
-              <button type="button" className="trv-wayin__brand" onClick={goHome} aria-label={HOME} title={s === 0 ? undefined : 'To the start of the story'}>
+              {/* The owner's own logo, and the door to everything there is: one, in the same spot at every place (the owner, 2027-01-02: "Let the logo eat the 'contents' function"). */}
+              <button type="button" className="trv-wayin__brand" onClick={() => read(CONTENTS_PAGE, null, true)} {...CONTENTS}>
                 <Logo />
               </button>
               {/* What this is and where it comes from, for who has never heard of it: at the first place only (EXPLORATION.md, 461). */}
               <p className={`trv-wayin__what${s === 0 ? '' : ' gone'}`} aria-hidden={s === 0 ? undefined : true}>{WHAT.map((line) => <span key={line}>{line} </span>)}</p>
-              {/* Everything there is, and looking something up: one door, in the same spot at every place of the way in. (Upright there is only room for it at the wall.) */}
-              <button type="button" className={`trv-wayin__all${s === FORK ? ' fork' : s === 0 ? ' start' : ''}`} onClick={() => read(CONTENTS_PAGE, null, true)} title="Everything on these pages, and looking something up">Contents</button>
               {noFilm ? null : <Moves />}
               {s === FORK || STAGE.phone ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
                 {closing ? 'Back to the questions' : 'Skip to the questions'}
@@ -2039,7 +2034,6 @@ function Story({ look }) {
             walked={flow || trail.length > 1}
             onStep={(d) => take('along', d, state)}
             onAll={() => read(CONTENTS_PAGE, null, true)}
-            onHome={goHome}
             onGo={go}
             depth={depth}
             held={held || wide}

@@ -101,6 +101,14 @@ async function tries({ where, to, lead, by, again = 0 }) {
     }
     if (up.out) says('its label sticks out of the window');
     if (up.over.length) says(`its label lies over "${up.over.join('", "')}"`);
+    // (What leads to the film of a real session plays that, over the story; Escape puts it away.)
+    if (lead.reel) {
+      if (!(await page.waitForSelector('.trv-reel.on:not(.text)', { timeout: 15000 }).catch(() => null))) return void says('a press on it does not open the film');
+      await page.waitForTimeout(800);
+      await page.keyboard.press('Escape');
+      if (!(await page.waitForFunction(() => !document.querySelector('.trv-reel.on:not(.text)'), null, { timeout: 8000 }).catch(() => null))) says('Escape does not shut the film');
+      return undefined;
+    }
     if (!(await page.waitForSelector('.trv-pg h1', { timeout: 15000 }).catch(() => null))) return void says('a press on it opens nothing');
     const heading = lead.sheet ? SHEETS[lead.sheet].title : lead.part;
     const lands = await waits(() => page.evaluate((name) => {
