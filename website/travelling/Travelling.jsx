@@ -15,7 +15,7 @@ import { useBacks } from './backs.js';
 import Peeks from './peek/door.jsx';
 import { Reel, playFrom } from './reel/Reel.jsx';
 import { close as shutFilm, useReel } from './reel/reel.js';
-import { LAST as PLAYED, drawnAt, useAutoplay } from './autoplay.js';
+import { LAST as END, useAutoplay } from './autoplay.js';
 import { CONTENTS_PAGE, ORDER, homeOf, pageAddress, pageUnder, partAt, partUnder, readAt, titleOf, toPage, toStory as toStoryAddress } from './site.js';
 import { firstGoes } from './first.js';
 import {
@@ -1059,7 +1059,8 @@ function Provenance({ q, u, tab, onLeave, onSheet }) {
  * Where the film plays there is no depth to set: what comes up by staying is two lines and two signs then, and
  * "Next door / Further on / Underneath" told a visitor nothing. (Space still brings it now.)
  */
-/** What the logo says to who can't see it, and to who rests on it. */
+/** What the logo says to who can't see it, and to who rests on it: in the story past its beginning, and elsewhere. */
+const TO_START = { 'aria-label': 'Neoflix: back to the start', title: 'Back to the start' };
 const CONTENTS = { 'aria-label': 'Neoflix: the contents', title: 'Contents: everything on these pages, and looking something up' };
 function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, depth, held, onDepth, published, onPublished, wide, onWide, onLeave, onSheet, films, asks, children }) {
   const question = QUESTIONS[q];
@@ -1070,7 +1071,7 @@ function Console({ away, narrow, walked: hasWalked, q, u, onStep, onAll, onGo, d
   return (
     <section className={`trv-console is-panel${away ? ' is-away' : ''}${hasWalked ? ' walked' : ''}${narrow ? '' : ' line'}${films ? ' films' : ''}${open ? ' open' : ''}${published ? ' published' : ''}`} aria-label="Controls" inert={away ? '' : undefined}>
       <h1 className="trv-console__brand">
-        <button type="button" onClick={onAll} tabIndex={tab} {...CONTENTS}>
+        <button type="button" onClick={onAll} tabIndex={tab} {...(films ? TO_START : CONTENTS)}>
           <Logo />
         </button>
         {films ? null : <small>a design study</small>}
@@ -1283,7 +1284,7 @@ function Moves({ tab }) {
   const still = useStill();
   const [spares] = useState(SPARES);
   if (spares) return null;
-  const label = still ? 'Let it move' : 'Stop the movement';
+  const label = still ? 'Play' : 'Pause';
   return (
     <button type="button" className="trv-moves" aria-label={label} title={label} tabIndex={tab} onClick={() => setStill(!still)}>
       <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -1293,17 +1294,15 @@ function Moves({ tab }) {
   );
 }
 
-/** One button: it plays the story by itself; pressed again it runs it back (autoplay.js). It says what pressing it does. */
-function Plays({ mode, stays, bare, onPress }) {
-  const back = mode === 'plays';
-  const stops = mode === 'rewinds' && stays;
-  const says = back ? 'Rewind' : stops ? 'Stop at the start' : 'Play the story';
+/** The story by itself: on, or off (autoplay.js). Not the pause button: that one stops what moves, this as well. */
+function Autoplay({ on, rests, bare, onPress }) {
   return (
-    <button type="button" className={`trv-plays${bare ? ' bare' : ''}`} onClick={onPress} aria-label={says} title={back ? 'Rewind to the beginning. Space stops it here.' : mode === 'rests' ? 'Play on. It also goes on by itself once nobody touches it.' : says}>
+    <button type="button" className={`trv-plays${bare ? ' bare' : ''}${on ? ' on' : ''}`} onClick={onPress} aria-pressed={on} aria-label="Autoplay" title={on ? 'Autoplay is on: the story walks on by itself, and begins again at the end' : rests ? 'Autoplay waits while you look around. Press to go on now.' : 'The story walks on by itself, and begins again at the end'}>
       <svg viewBox="0 0 20 20" aria-hidden="true">
-        {back ? <path d="M10 4.8v10.4L2.6 10zM17.6 4.8v10.4L10.2 10z" /> : stops ? <path d="M5.4 5.4h9.2v9.2H5.4z" /> : <path d="M6 4.2v11.6l9.2-5.8z" />}
+        <path className="line" d="M15.9 6.1A7.1 7.1 0 1 0 17.1 10M16.6 2.9v3.7h-3.7" />
+        <path d="M8.2 7v6l4.7-3z" />
       </svg>
-      {bare ? null : says}
+      {bare ? null : 'Autoplay'}
     </button>
   );
 }
@@ -1317,8 +1316,6 @@ function Plays({ mode, stays, bare, onPress }) {
  */
 /** `?look`: the pattern sheet, everything it is made of and a control for each (Board.jsx). */
 const Board = lazy(() => import('./Board.jsx'));
-const theRewind = () => import('./Rewind.jsx');
-const Rewind = lazy(theRewind);
 export default function Travelling(props) {
   const [board, setBoard] = useState(() => new URLSearchParams(window.location.search).has('look'));
   useEffect(() => {
@@ -1602,7 +1599,20 @@ function Story({ look }) {
     flightRef
   );
   const rewinds = auto.mode === 'rewinds' && !reading;
-  useEffect(() => { if (auto.mode === 'plays' && !noFilm) theRewind().catch(() => {}); }, [auto.mode]); // (it is there before it is needed: a stand may have no network by then)
+  const autoRef = useRef(auto);
+  autoRef.current = auto;
+  useEffect(() => {
+    if (!rewinds) return undefined;
+    let over = false;
+    const done = () => {
+      over = true;
+      autoRef.current.begin();
+      autoRef.current.began();
+    };
+    // (A place of the eight questions, or beyond the end: from the end.)
+    if (!flightRef.current.rewinds?.(Math.min(stateRef.current.s ?? END, END), arrange(sceneOf(0)).film, done)) done();
+    return () => void (over || flightRef.current.rewinds?.(null));
+  }, [rewinds]);
   const idleRef = useRef(published || flow || !!reading || rewinds);
   idleRef.current = published || flow || !!reading || rewinds;
 
@@ -1980,7 +1990,7 @@ function Story({ look }) {
               begins={s === 0 && !another} // (that is a video, in our own colours)
               back={comesBack}
               flightRef={flightRef}
-              next={auto.mode === 'plays' && s === PLAYED ? sceneOf(0) : onStory && s < FORK ? sceneOf(s + 1) : ahead != null ? sceneOf(null, ahead) : sceneOf(onStory ? CLOSING : FORK)}
+              next={auto.mode === 'plays' && s === END ? sceneOf(0) : onStory && s < FORK ? sceneOf(s + 1) : ahead != null ? sceneOf(null, ahead) : sceneOf(onStory ? CLOSING : FORK)}
               shown={filmed}
               still={reduced || prefersReducedMedia()}
               w={stageW}
@@ -2027,15 +2037,15 @@ function Story({ look }) {
           {/* On the way in the stage has no controls: a name, a way past, and how to move. */}
           {flow ? null : (
             <div className={`trv-wayin${onStory ? ' shown' : ''}${STAGE.phone && onStory && beat < beatsAt(nameOf(state)) - 1 ? ' tells' : ''}${closing ? ' closing' : ''}`} inert={onStory ? undefined : ''}>
-              {/* The owner's own logo, and the door to everything there is: one, in the same spot at every place (the owner, 2027-01-02: "Let the logo eat the 'contents' function"). */}
-              <button type="button" className="trv-wayin__brand" onClick={() => read(CONTENTS_PAGE, null, true)} {...CONTENTS}>
+              {/* The owner's own logo: one, in the same spot at every place. It runs the story back to its beginning; there it is the door to everything there is ("clicking the neoflix logo at the start screen turns the record reflect refine home page", 2027-01-02). */}
+              <button type="button" className="trv-wayin__brand" onClick={() => (s === 0 && auto.mode !== 'rewinds' ? read(CONTENTS_PAGE, null, true) : auto.back())} {...(s === 0 ? CONTENTS : TO_START)}>
                 <Logo />
               </button>
               {noFilm ? null : <Moves />}
               <span className="trv-wayin__ways">
-                {(onStory && s <= PLAYED) || auto.mode !== 'off' ? <Plays mode={auto.mode} stays={auto.stays} bare={STAGE.phone} onPress={auto.press} /> : null}
-                {s === FORK || STAGE.phone ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
-                  {closing ? 'Back to the questions' : 'Skip to the questions'}
+                {(onStory && s <= END) || auto.mode !== 'off' ? <Autoplay on={auto.on} rests={auto.mode === 'rests'} bare={STAGE.phone} onPress={auto.press} /> : null}
+                {STAGE.phone || (s >= END && !closing) ? null : <button type="button" className="trv-wayin__skip" onClick={() => (closing ? toStory(FORK) : moveTo({ s: END }))}>
+                  {closing ? 'Back to the questions' : 'Skip to the end'}
                 </button>}
               </span>
               {/* The page under this place: the same thing, in full (site.js). */}
@@ -2065,12 +2075,6 @@ function Story({ look }) {
             </div>
           )}
 
-          {rewinds ? (
-            <Suspense fallback={null}>
-              <Rewind from={drawnAt(s)} onBoard={s === PLAYED && lit && filmed} flightRef={flightRef} w={stageW} h={stageH} onBegin={auto.begin} onDone={auto.began} />
-            </Suspense>
-          ) : null}
-
           <Console
             away={onStory && !flow}
             onLeave={onLeave}
@@ -2082,7 +2086,7 @@ function Story({ look }) {
             asks={filmed}
             walked={flow || trail.length > 1}
             onStep={(d) => take('along', d, state)}
-            onAll={() => read(CONTENTS_PAGE, null, true)}
+            onAll={() => (flow || noFilm ? read(CONTENTS_PAGE, null, true) : auto.back())}
             onGo={go}
             depth={depth}
             held={held || wide}

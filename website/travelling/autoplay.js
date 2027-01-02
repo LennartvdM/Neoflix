@@ -1,23 +1,25 @@
 /**
- * autoplay.js — the story by itself, for a stand or a conference.
+ * autoplay.js — the story by itself, for a stand or a conference; and run back to its beginning.
  *
- * The owner, 2027-01-02: "give the story an autoplay button and a rewind button (same button just click it multiple times) that way they can play it at stands and
- * conferences. The story … loops back after the 2D whiteboard slide with a rewind animation".
+ * The owner, 2027-01-02: "give the story an autoplay button … that way they can play it at stands and conferences". And, having had one button for everything: "The rewind
+ * button is redundant, that's already the neoflix logo … What I want is an autoplay button, which should be different from the pause play button because you can't have
+ * those three in one button"; and the other hospitals are "the point where auto play would wind back".
  *
- * One button. It plays: every place for as long as there is something to see (`STAYS`), and then on, with the same step as a scroll. After the class at the whiteboard
- * (`LAST`) it is run back (Rewind.jsx) and begins again. Pressed while it plays, it runs back from where one is, to the beginning, and stands there; pressed again, it plays.
+ * So three things, each with a place of its own:
+ *   Autoplay     on or off. On: every place for as long as there is something to see (`STAYS`), then on, with the same step as a scroll. After the last (`LAST`, the four units) it
+ *                is run back (film/rewind.js) and begins again.
+ *   Pause        stops all that moves, this as well, and lets it go on (`Moves` in Travelling.jsx).
+ *   The logo     runs it back from wherever one is (`back`); pressed once more meanwhile one is there.
  * Whoever scrolls, swipes or opens something has it in their own hands from there; a stand where nobody has touched anything for a while goes on by itself (`ALONE`).
- * Space or Escape stops it where it is. Nobody moving the pointer: no buttons and no pointer in the picture (`QUIET`, autoplay.css).
+ * Space or Escape turns it off where it is. Nobody moving the pointer: no buttons and no pointer in the picture (`QUIET`, autoplay.css).
  */
 import { useEffect, useRef, useState } from 'react';
 import { STORY } from './places.js';
 
 /** So many seconds of film after one has come somewhere it walks on: the last thing there that one should have seen has happened by then (film/storyboard.js). */
-export const STAYS = { moment: 13.5, beside: 17, offer: 11, rounds: 9, onfilm: 7.5, desk: 13, notes: 18, peer: 14.5, plan: 16.5, together: 19.5, packet: 10, wider: 16.5, teach: 40.7 };
-export const LAST = STORY.findIndex(({ id }) => id === 'teach');
-/** Where in the drawing on the whiteboard (film/marker.js, its seconds) each of them is: from there it is run back. */
-const DRAWN = { moment: 2.7, beside: 3.0, offer: 5.2, rounds: 6.2, onfilm: 8.4, desk: 11, notes: 12.6, peer: 15.4, plan: 16.6, together: 19, packet: 21.4, wider: 22.6, teach: 27.4 };
-export const drawnAt = (s) => DRAWN[STORY[s]?.id] ?? DRAWN.teach;
+export const STAYS = { moment: 13.5, beside: 17, offer: 11, rounds: 9, onfilm: 7.5, desk: 13, notes: 18, peer: 14.5, plan: 16.5, together: 19.5, packet: 10, wider: 16.5, teach: 40.7, units: 13 };
+/** The end of the story: where it is run back, and where "Skip to the end" leads. */
+export const LAST = STORY.findIndex(({ id }) => id === 'units');
 /** On a phone a place is said in beats (phone.js): so long for each before the last. */
 const BEAT = 5;
 const QUIET = 2600; // (ms)
@@ -26,7 +28,7 @@ const TICK = 200;
 
 /**
  * `at`: { s, place, beat, beats, lit, reading, still, runs (whether a rewind is to be seen here) }; `does`: { on(): one step; again(): the beginning, at once; shut(): out of a page }.
- * Gives { mode: 'off' | 'plays' | 'rewinds' | 'rests', stays: it plays on after the rewind, quiet, press, begin, began (the rewind has been run, and is over) }.
+ * Gives { mode: 'off' | 'plays' | 'rewinds' | 'rests', stays: it plays on after the rewind, quiet; on: it is switched on; press: the button; back: the logo; begin, began: the rewind has been run, and is over }.
  */
 export function useAutoplay(at, does, flightRef) {
   const [mode, setMode] = useState('off');
@@ -55,10 +57,17 @@ export function useAutoplay(at, does, flightRef) {
     const { s } = atRef.current;
     wasStill.current = atRef.current.still;
     touched.current = performance.now();
-    if (mode === 'plays') rewinds(false);
+    if (mode === 'plays') setMode('off');
     else if (mode === 'rewinds') setStays(!stays);
     else if (s == null || s > LAST) rewinds(true);
     else setMode('plays');
+  };
+  /** From wherever one is; switched on it plays on after that. Once more: one is there. */
+  const back = () => {
+    touched.current = performance.now();
+    if (mode !== 'rewinds') return rewinds(mode !== 'off');
+    begin();
+    return began();
   };
   const began = () => setMode(stays ? 'plays' : 'off');
 
@@ -150,5 +159,5 @@ export function useAutoplay(at, does, flightRef) {
     };
   }, [mode === 'off']);
 
-  return { mode, stays, quiet: quiet && mode !== 'off' && mode !== 'rests', press, begin, began };
+  return { mode, on: mode === 'plays' || (mode === 'rewinds' && stays), quiet: quiet && mode !== 'off' && mode !== 'rests', press, back, begin, began };
 }

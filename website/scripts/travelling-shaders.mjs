@@ -65,7 +65,7 @@ for (const [n, name] of way.entries()) {
 }
 await browser.close();
 /** It was 236 and 49 until a lamp nobody saw was taken out of the recording (2026-12-26); 109 and 15 since two more went out in the questions. */
-const MOST = { all: 120, late: 19 };
+const MOST = { all: 121, late: 19 }; // (121 since 2027-01-02: at the fork things are cut off at the ceiling too, three planes where the corridor has two)
 const good = wide || (all <= MOST.all && late <= MOST.late);
 console.log(`[travelling-shaders] ${all} made, ${late} of them while something moves${good ? ': all good' : `; ${MOST.all} and ${MOST.late} at most`}`);
 process.exit(good ? 0 : 1);

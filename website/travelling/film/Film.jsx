@@ -205,6 +205,15 @@ export default function Film({ scene, unit, round = 0, begins, back, next, shown
   // Whether everybody of the first scene has come in: in the video, or in the film where that doesn't play (the second sentence waits for it).
   flightRef.current.allIn = () => (plays ? timeRef.current : bakedRef.current?.on() ? bakedRef.current.time() : 0) >= IN;
   flightRef.current.clock = () => (plays ? timeRef.current : bakedRef.current?.on() ? bakedRef.current.time() : stageRef.current || opening ? 0 : null);
+  // The story run back to its beginning (rewind.js), from its place `from`; `to`: where the picture is there. `done` once there is only the ring on the floor; then it is begun anew. With nothing: not, after all. False: there is no film to do it with.
+  flightRef.current.rewinds = (from, to, done) => {
+    const s = ready && plays && shown && !still && stageRef.current;
+    endsRef.current = null;
+    if (from == null) return !!stageRef.current?.stays();
+    if (!s) return false;
+    endsRef.current = { at: timeRef.current + s.rewinds(from, timeRef.current, to), done };
+    return true;
+  };
   flightRef.current.away = (name) => stageRef.current?.away(name) ?? null;
   flightRef.current.says = (name) => (still ? -1 : (stageRef.current?.says(name) ?? -1));
   flightRef.current.prints = (name) => (still ? null : stageRef.current?.prints(name) ?? null);
@@ -248,6 +257,7 @@ export default function Film({ scene, unit, round = 0, begins, back, next, shown
     goes();
     return () => cancelAnimationFrame(raf);
   }, [x, y, tall, w, h, shownAt, page, still]);
+  const endsRef = useRef(null); // when it has been run back
   const ratioRef = useRef(1);
   const givesRef = useRef({ ratio: 1, thrift: isLight(), shadows: true });
   const paceRef = useRef(null);
@@ -291,7 +301,7 @@ export default function Film({ scene, unit, round = 0, begins, back, next, shown
   useEffect(() => {
     if (!ready) return;
     const was = wasRef.current;
-    if (was && was.w === w && was.h === h && was.scale === scale && !still) {
+    if (was && was.w === w && was.h === h && was.scale === scale && !still && !flightRef.current.anew) {
       if (was.y !== y || was.tall !== tall || was.x !== x || was.shownAt !== shownAt) {
         // (The stage is a little larger under a page: the picture begins where it was in the window.)
         glideRef.current = { was: sameIn(was.at(), was.shownAt / shownAt, w, h), from: timeRef.current, by: was.page !== page ? (page ? INTO : BACK).film : null };
@@ -385,7 +395,7 @@ export default function Film({ scene, unit, round = 0, begins, back, next, shown
     const goes = () => {
       if (!stageRef.current) return;
       if (steps) steps.shift()();
-      else steps = stageRef.current.steps(next);
+      else steps = [...stageRef.current.steps(next), ...stageRef.current.readies()];
       if (steps.length) timer = setTimeout(goes, BREATH);
     };
     timer = setTimeout(goes, 2600 + lastedRef.current * 1000);
@@ -453,6 +463,12 @@ export default function Film({ scene, unit, round = 0, begins, back, next, shown
       const moves = glideRef.current?.by;
       if (moves !== INTO.film || now - glideRef.current.began > moves.waits + moves.lands) stageRef.current.calms(flightRef.current.calm, moves === BACK.film);
       stageRef.current.points(flightRef.current.point);
+      const ends = endsRef.current;
+      if (ends && timeRef.current >= ends.at) {
+        endsRef.current = null;
+        stageRef.current.draw(timeRef.current);
+        return void ends.done();
+      }
       if (!perf) return void stageRef.current.draw(timeRef.current);
       const between = lasted ? (now - lasted) / 1000 : 0;
       lasted = now;

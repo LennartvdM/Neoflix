@@ -5754,3 +5754,15 @@ The rewind (`Rewind.jsx`) is the drawing on that whiteboard, which already tells
 Not asked for, and there for a stand: who scrolls or opens a page has it in hand, and after a minute and a half without anybody (four on a page) it goes on by itself; without a moving pointer the buttons and the pointer go; the screen is asked not to go dark. Space stops it where it is. Without motion, or without WebGL, it goes round without the rewind.
 
 `scripts/travelling-autoplay.mjs` (needs `dist/` served) goes through all of that. Seen only in the test browser: not on a real screen at a stand, nor for hours on end.
+
+### 517. The rewind in 3D, and three buttons instead of one (2027-01-02)
+
+The owner, of 516: "The rewind must be a 3D animation … an animation that looks like it rewinds the entire story, but it's its own self contained animation that also skips loading all that comes with the story." "The rewind button is redundant, that's already the neoflix logo … What I want is an autoplay button, which should be different from the pause play button". "'Skip to questions' is also a poorly chosen button because the questions aren't that important, it should be 'skip to the end' and that's the 'other hospitals are already doing it'. Which is also the point where auto play would wind back."
+
+**The rewind** is a film of its own (`film/rewind.js`): the corridor once more, with all fourteen places as very simple rooms. One steps back from it, so nothing flashes past; he runs backwards in the middle, where the eye can stay, and looks over his shoulder now and then. In every room the one thing that happened there is undone as he comes by: the line goes back into the pen, the cards come off the board, the coffee goes back into the pot, the recording into the camera and the camera to who offered it. The clocks on the walls go the wrong way. At the table everybody goes, and on the ring that is left the film begins. From the end 8.4 s, from the second place 3.1. Half of what a scene draws or less: 98 draws and 0.19 million triangles (the four units: 372 and 0.87). Nothing of the story is loaded for it. The whiteboard that ran back in 516 is gone.
+
+**The buttons**: Autoplay (on or off, filled while it is on), Skip to the end (the four units; gone from there on), Pause. The logo runs the story back from wherever one is, also from a question; pressed again one is there; at the beginning it opens the contents, as it did.
+
+**At the fork** (the owner's picture): what comes down from the ceiling is cut off at the frame as well (`cut` in `fork.js`), and the rods reach the ceiling. In the same picture three questions hung out of their white label: a label is as wide as its words now, and the letters get smaller before it is wider than its room.
+
+Seen only in the test browser, at a few pictures a second: how fast it feels is for a real machine.

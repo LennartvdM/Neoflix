@@ -20,9 +20,8 @@
  * of time, as everything here.
  *
  *   const film = marker()
- *   film.texture                    what is on the board (transparent where nothing is); film.canvas: the same, to put on a page (../Rewind.jsx). `dots`: in a metre
+ *   film.texture                    what is on the board (transparent where nothing is)
  *   film.draw(u, { wiped, gone, title, chapter })   second `u` of it; `wiped`: where the cloth has been, [x, y] on the board; `gone` 0..1;
- *                                   `back`: { k, t } it is being run back, `k` 0..1 how fast, at second `t` of that; `boil`: which drawing of the same thing it is, if somebody else counts;
  *                                   `title`: { n, q } second `q` of the writing of title `n`; `chapter`: the title it is under by now (-1: none yet)
  *   TITLES                          [{ name, at }]: before which second of it each is written; TITLE: how long that takes, and its moments
  *   pen(n, q)                       where the marker is meanwhile: [x, y]
@@ -39,6 +38,7 @@ import { PHASES } from '../../wider/content/places.js';
 
 export const SHEET = { w: 4.3, h: 2.5 };
 export const LASTS = 27.4;
+const DOTS = 290; // in a metre
 const RATE = 10; // drawings in a second
 
 const PEN = '#3f49ad';
@@ -124,7 +124,7 @@ const SENT = [[0.98, 0.34, TINT.teal], [1.42, 0.95, TINT.mist], [1.5, 1.68, TINT
 const ROUND = { x: 0.12, y: 0.45, half: 1.98, deep: 0.13 };
 const NEAR = { y: 0.15, s: 0.84 };
 
-export function marker({ dots: DOTS = 290 } = {}) {
+export function marker() {
   const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(SHEET.w * DOTS), height: Math.round(SHEET.h * DOTS) });
   const c = canvas.getContext('2d');
   const texture = new THREE.CanvasTexture(canvas);
@@ -396,36 +396,18 @@ export function marker({ dots: DOTS = 290 } = {}) {
     c.restore();
   };
 
-  /** It is being run back: what was there rushes by, and the sign for it in the corner. */
-  const rushes = (k, t) => {
-    for (let i = 0; i < 9; i += 1) {
-      const long = 0.5 + 1.1 * rnd(i * 3.7 + 1);
-      const x = ((t * (3.4 + 2.2 * rnd(i * 5.1)) + 7 * rnd(i * 9.3)) % (SHEET.w + 2 * long)) - SHEET.w / 2 - long;
-      const y = 0.16 + (SHEET.h - 0.3) * ((i + 0.5 * rnd(i * 2.9)) / 9);
-      ink([[x - long / 2, y], [x, y + 0.004], [x + long / 2, y]], { color: '#c3cbf2', w: 0.02, k: 0.75 * k });
-    }
-  };
-  // (Every corner three points close together: a line here goes round its points, and with one of them for a corner they were two drops, or quotation marks.)
-  const WEDGE = [[0.2, 0.15], [0, 0], [0.2, -0.15]].flatMap(([x, y], i, all) => {
-    const to = ([a, b]) => [mix(x, a, 0.09), mix(y, b, 0.09)];
-    return [to(all.at(i - 1)), [x, y], [x, y], to(all[(i + 1) % 3])];
-  });
-  const sign = (k) => [0, 0.23].forEach((dx) => ink([...WEDGE, WEDGE[0]].map(([x, y]) => [1.52 + dx + x, 2.17 + y]), { color: TEAL, fill: TINT.teal, w: 0.034, shaky: 0.004, k }));
-
   let last = '';
   return {
     texture,
-    canvas,
-    titles: TITLES,
-    draw(u, { wiped = [], gone = 0, title: now = null, chapter = -1, back = null, boil = null } = {}) {
+    draw(u, { wiped = [], gone = 0, title: now = null, chapter = -1 } = {}) {
       const frame_ = Math.floor(clamp(u, 0, LASTS) * RATE + 1e-6);
       const q = now?.q ?? 0;
       const boils = Math.floor((u + q) * RATE * 0.6 + 1e-6); // done, it still lives
       // (While a word is written there are more of them: the line has to keep up with the hand.)
-      const key = `${frame_} ${boils} ${wiped.length} ${gone.toFixed(2)} ${chapter} ${now ? Math.floor(q * 24) : ''} ${back ? back.t : ''}`;
+      const key = `${frame_} ${boils} ${wiped.length} ${gone.toFixed(2)} ${chapter} ${now ? Math.floor(q * 24) : ''}`;
       if (key === last) return;
       last = key;
-      nth = boil ?? boils;
+      nth = boils;
       line = 0;
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.globalCompositeOperation = 'source-over';
@@ -437,11 +419,9 @@ export function marker({ dots: DOTS = 290 } = {}) {
         if (Math.abs(aside) < SHEET.w) {
           c.save();
           c.translate(aside, 0);
-          if (back) rushes(back.k, back.t);
           play(clamp(frame_ / RATE, 0, LASTS));
           // (The one before goes off with what was under it.)
           if (chapter >= 0 && (!now || q < TITLE.small)) title(chapter, 1, 1);
-          if (back) sign(back.k);
           c.restore();
         }
         if (now) title(now.n, along(q), io(clamp((q - TITLE.small) / 0.42)));

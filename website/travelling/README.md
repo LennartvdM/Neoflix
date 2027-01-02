@@ -308,8 +308,11 @@ slide to slide, or between questions and units, only changes the address and add
 under the film. A page one asks for (a link in the text, the column beside it, the contents) does: Back is the page before, where one was reading
 it (`kept.at`, Page.jsx).
 
-**By itself** (`autoplay.js`, `Rewind.jsx`; the owner, 2027-01-02, for stands and conferences): one button plays the story and, pressed again, runs it back. How long each place stays is in `STAYS`: change it with a scene.
-After the whiteboard it is run back as a drawing and begins again. `scripts/travelling-autoplay.mjs` checks it.
+**By itself** (`autoplay.js`; the owner, 2027-01-02, for stands and conferences): three things, each with its own button. **Autoplay** is on or off; how long each place stays is in `STAYS`, and after the four units
+(`LAST`, where "Skip to the end" leads as well) it is run back and begins again. **Pause** stops all that moves, this too. **The logo** runs the story back from wherever one is; pressed again one is there at once, and at
+the beginning it opens the contents. The rewind is a small film of its own (`film/rewind.js`): the corridor with every place as a very simple room, each undone as he runs by, backwards. Nothing of the scenes is loaded
+for it, and it is a quarter of the work of one. A new place in the story needs a room there (`ROOMS`, in the story's order). `node scripts/film-strip.mjs out.png units:0= --rewind 13@12 --step 0.1 --quick --at 13,14,15`
+shows it; `scripts/travelling-autoplay.mjs` checks all of this.
 
 ## Stepping back
 

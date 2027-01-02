@@ -47,8 +47,8 @@ export default function fork({ scene }) {
     const { g, inside, lies } = niche(tone, ROOMS[i].w, H);
     group.add(g);
     const play = act(inside, ROOMS[i].w);
-    // Whoever comes in from the side is not there yet beyond the frame.
-    const cut = [new THREE.Plane(new THREE.Vector3(1, 0, 0)), new THREE.Plane(new THREE.Vector3(-1, 0, 0))];
+    // Whoever comes in from the side is not there yet beyond the frame; nor what comes down from the ceiling (the owner, 2027-01-02: "The cameras aren't masked by the opening of the frame").
+    const cut = [[1, 0], [-1, 0], [0, -1]].map(([x, y]) => new THREE.Plane(new THREE.Vector3(x, y, 0)));
     const ground = groundIn(cut);
     inside.traverse((o) => {
       if (o.material === GROUND) o.material = ground;
@@ -131,7 +131,8 @@ export default function fork({ scene }) {
         o.g.position.set(at.x + there, at.y + (at.h / 2) * (1 - k), at.z);
         const half = (at.w / 2 - 0.05 * at.s) * k;
         const x = at.x + there + group.position.x;
-        [o.cut[0].constant, o.cut[1].constant] = [half - x, half + x];
+        const roof = at.y + at.h / 2 + (at.h / 2 - 0.05 * at.s) * k;
+        [o.cut[0].constant, o.cut[1].constant, o.cut[2].constant] = [half - x, half + x, roof];
         o.play(clock, ease.io(o.by), o.k);
       });
       [...rooms.keys()].sort((a, b) => all[a].z - all[b].z || a - b).forEach((i, n) => rooms[i].lies(n));

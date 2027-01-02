@@ -30,6 +30,7 @@ import { headcam } from './headcam.js';
 import { softens } from './soften.js';
 import { makeTints } from './tints.js';
 import { gives, makeNotice } from './notice.js';
+import { PLACES, makeRewind } from './rewind.js';
 import { leads, makePointing } from './pointing.js';
 
 export const CAMERA_HOME = { x: 0, y: 2.5, z: 12.4, tx: 0, ty: 1.32, tz: 0, fov: 26, roll: 0, dives: 0 };
@@ -80,6 +81,8 @@ function springs(it, to, dt, { stiff, rests } = LEAN) {
   }
 }
 
+/** Run back (rewind.js): how high the frame is then, in parts of the window, and where its middle; and the seconds in which the one picture goes over into the other. */
+const BACKS = { tall: 0.68, wide: 0.5, high: 0.74, y: 0.57, from: 380, to: 520 };
 const COLOURS = 420; // what is on film gets its colours, or gives them back (ms)
 
 /** What takes long and is kept once it is made (whoever goes by in the building, by kind; the gloves): in turns, before there is a stage at all. */
@@ -214,6 +217,36 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
   let hurried = 0; // and how often they were
   const more = [hero, blind.touch, ...blind.ticks]; // what stands in every scene and is in none of them
   const lean = { to: null, k: 0, x: 0, y: 0, in: [0, 1, 2].map(() => ({ at: 0, goes: 0 })) }; // where the pointer is, and how far the picture has leaned
+
+  const rewind = makeRewind();
+  let runs = null; // it is being run back: { from, since, frame: where the picture was, to: where that of the beginning is }
+  const wider = { left: -15, right: 15 }; // (the light, for three rooms at once)
+  /** The story is run back: nothing of the scenes is there, only rewind.js. */
+  const drawsBack = (t) => {
+    const { from, since, was, to } = runs;
+    const { cam, out, end } = rewind.draw(from, t - since);
+    const at = (f) => mix(was[f], to[f], end);
+    const seen = { ...frame, x: mix(at('x'), frame.w / 2, out), y: mix(at('y'), frame.h * BACKS.y, out), tall: mix(at('tall'), Math.min(frame.h * BACKS.tall, frame.w * (frame.h > frame.w ? BACKS.high : BACKS.wide)), out) };
+    camera.position.set(cam.x, cam.y, cam.z);
+    camera.lookAt(cam.tx, cam.ty, cam.tz);
+    camera.fov = cam.fov;
+    const wide = seen.tall * 1.55;
+    camera.aspect = 1.55;
+    camera.setViewOffset(wide, seen.tall, wide / 2 - seen.x, seen.tall / 2 - seen.y, frame.w, frame.h);
+    if (!key.shadow.autoUpdate) key.shadow.needsUpdate = true;
+    seenLast = seen;
+    cel.render(scene, camera);
+  };
+  /** What of the film is in the way of that: away with it, or back. */
+  const sets = (yes) => {
+    if (yes) [now, ...leaving].forEach((s) => s && there(on(s.name), false));
+    [hero, stand, blind, building.group, giants.group].forEach((o) => (o.visible = !yes));
+    floor.visible = key.castShadow;
+    if (yes) scene.add(rewind.group);
+    else rewind.group.removeFromParent();
+    Object.assign(key.shadow.camera, yes ? wider : { left: -8, right: 8 });
+    key.shadow.camera.updateProjectionMatrix();
+  };
 
   let drew = null;
   let shaded = 9; // how many frames ago the shadows were drawn (`thrift`)
@@ -457,7 +490,15 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
      * arrived. 'here': the visit opens on it, at the moment of arriving. 'skip': there by a link, from anywhere (`SKIP`). 'anew': as if there had been nothing before it (../Rewind.jsx).
      */
     go(name, unit, t, at = 'start') {
+      if (runs && at !== 'anew') api.stays();
       if (at === 'anew') {
+        if (runs) {
+          // What is left there is a ring on a floor: the same as the film begins with.
+          drawsBack(t);
+          cel.keeps(BACKS.to);
+          sets(false);
+          runs = null;
+        }
         [now, ...leaving].forEach((s) => s && there(on(s.name), false));
         [now, rides, leaving, caught, dove, drew] = [null, null, [], null, null, null];
         by.cuts();
@@ -503,6 +544,41 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
         after.cuts();
       }
     },
+    /**
+     * Runs the story back to its beginning, from place `from` of it (0: the first) at second `t`; `to`: where the picture is there ({ x, y, tall }). Gives how long that takes. Then it is for `go`, 'anew', to begin.
+     */
+    rewinds(from, t, to) {
+      if (!runs && seenLast && now) {
+        api.draw(t);
+        cel.keeps(BACKS.from);
+      }
+      const { x, y, tall } = frame;
+      runs = { from: clamp(from, 1, PLACES - 1), since: t, was: { x, y, tall }, to };
+      renderer.covered = false;
+      canvas.removeAttribute('data-whole');
+      sets(true);
+      return rewind.lasts(runs.from);
+    },
+    /** Not, after all: the film is there again, where it was. */
+    stays() {
+      if (!runs) return;
+      runs = null;
+      sets(false);
+    },
+    /** What that needs, in turns (as `steps`): made, and its shaders. */
+    readies() {
+      if (rewind.made()) return [];
+      return [...rewind.steps(), () => {
+        if (runs) return;
+        const parts = rewind.group.children.map((o) => [o, o.visible]);
+        parts.forEach(([o]) => (o.visible = true));
+        scene.add(rewind.group);
+        renderer.compile(scene, camera);
+        renderer.getContext().flush();
+        rewind.group.removeFromParent();
+        parts.forEach(([o, was]) => (o.visible = was));
+      }];
+    },
     /** Where the scene that is on has got to, to go on from there another time (`resumes`); null while anybody is on the way. */
     leaves(t) {
       if (!api.arrived(t)) return null;
@@ -545,12 +621,13 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     },
     /** Whether they are where they were going (and not on the way there, or between two units). */
     arrived(t) {
-      if (!now || rides || now.next != null) return false;
+      if (!now || rides || runs || now.next != null) return false;
       const { name, prev, unit, since, start, from } = now;
       return t >= (prev != null ? since + turnOf(name, prev, unit) : Math.max(start + on(name).journey, start < from ? from + (now.skips || BACK) : 0));
     },
     /** The one picture of a scene that tells it best, for who wants no motion. Gives the second it is of: from there it can go on. */
     still(name, unit) {
+      api.stays();
       leaving.forEach((s) => there(on(s.name), false));
       if (now && now.name !== name) there(on(now.name), false);
       const s = on(name);
@@ -570,6 +647,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
     draw(t) {
       if (!now) return;
       second = t;
+      if (runs) return void drawsBack(t);
       notice.off();
       const s = on(now.name);
       if (tints.is()) tints.paints(scene);
@@ -738,6 +816,7 @@ export function makeStage(canvas, scenes, { shadows = 2048, checks = true, airs 
       }));
       scene.environment?.dispose();
       giants.dispose();
+      rewind.dispose();
       cel.dispose();
       renderer.dispose();
     },

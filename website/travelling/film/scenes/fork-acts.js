@@ -89,7 +89,7 @@ function recorded(room) {
   const own = sight([-0.56, 0.98, 0.16], [0.28, 0.66, 0.16], 0.36);
   const more = [-1, 1].map((side) => {
     const g = new THREE.Group();
-    const rod = at(pill(0.03, 0.5, clay(INK.sky)), 0, 0.3, 0);
+    const rod = at(pill(0.03, 1.3, clay(INK.sky)), 0, 0.7, 0); // (through the ceiling: cut off there, fork.js)
     const it = slab(0.24, 0.17, 0.2, clay('#5068d8'), { r: 0.05 });
     it.rotation.set(0.6, -side * 0.5, 0);
     const eye = at(ball(0.055, glow(INK.mint, 0.7)), -side * 0.08, -0.05, 0.1);

@@ -710,7 +710,10 @@ button.trv-wayin__on.first i { animation: trv-nudge 1.6s ease-in-out infinite; }
 .trv-opens { position: absolute; z-index: 1; padding: 0; border: 0; background: none; border-radius: 22px; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
 .trv-opens:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 /* The fork: a room is a way in, with its name in a corner, as a page of a comic has. */
-.trv-opens.path > span { position: absolute; left: 14px; top: 13px; max-width: calc(100% - 28px); padding: 4px 11px 5px; border-radius: 9px; background: rgba(255, 255, 255, 0.9); font: 500 15px/1.2 var(--display); color: var(--brand); white-space: nowrap; animation: trv-appear 0.5s 0.3s ease-out backwards; }
+/* (The longest question is 14.3 of its letters wide: it gets smaller before it is wider than its room, and never than what it lies on. The owner's picture of 2027-01-02 had three of them hanging out of it.) */
+.trv-opens.path { container-type: inline-size; --tick: 0px; }
+.trv-opens.path.asked { --tick: 17px; }
+.trv-opens.path > span { position: absolute; left: 10px; top: 11px; padding: 4px 11px 5px; border-radius: 9px; background: rgba(255, 255, 255, 0.9); font: 500 clamp(12px, calc((100cqw - 42px - var(--tick)) / 14.3), 15px)/1.2 var(--display); color: var(--brand); white-space: nowrap; animation: trv-appear 0.5s 0.3s ease-out backwards; }
 .trv-opens.path.looks { z-index: 3 !important; }
 /* Before there is a film: the room as a plain tile, that goes as the film comes. */
 .trv-opens.path::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 9px; border: 3px solid #f3f6fc; background: linear-gradient(var(--tone) 78%, #e8eefa 78%); box-shadow: 0 4px 14px rgba(60, 80, 160, 0.16); opacity: 0; transition: opacity 0.7s; }

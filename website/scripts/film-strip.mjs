@@ -18,6 +18,7 @@
  * `--pale`: what is on film in the colours of all the rest, as beside a text (film/footage.js, `colours`).
  * `--upright`: as in an upright window, the film at the top (try --size 192x370).
  * `--point fork:3@16,fork:-1@19`: the visitor points at the fourth thing there from second 16 on, and at none from 19.
+ * `--rewind 13@3`: from second 3 on the story is run back, from its 13th place (film/rewind.js; 0 is the first). Take `--step 0.05` with it.
  * `--quick`: with a `--step`, what lies in between is played and not drawn.
  * `--over 220x195@14,-1x0@16`: the pointer is there in the picture from second 14 on, and nowhere from 16 (film/notice.js). Take `--step 0.05` with it.
  * `--step 0.08`: draws what lies between two pictures as well, that finely: for a scene that keeps count of its own time.
@@ -49,6 +50,7 @@ const quick = args.includes('--quick') && args.splice(args.indexOf('--quick'), 1
 const points = opt('point', '').split(',').filter(Boolean).map((one) => { const [, name, n, sec] = one.match(/^(\w+):(-?\d+)@([\d.]+)$/); return { name, n: Number(n), at: Number(sec) }; });
 const overs = opt('over', '').split(',').filter(Boolean).map((one) => { const [, x, y, sec] = one.match(/^(-?\d+)x(-?\d+)@([\d.]+)$/); return { point: [Number(x), Number(y)], at: Number(sec) }; });
 const degree = opt('degree', '');
+const back = opt('rewind', '').split('@').filter(Boolean).map(Number);
 const swap = opt('swap', '').split('|'); // --swap "spectacles.js|WORN = 1|WORN = 3": one thing otherwise in one file, to compare
 const thrift = args.includes('--thrift') && args.splice(args.indexOf('--thrift'), 1);
 const bare = args.includes('--bare') && args.splice(args.indexOf('--bare'), 1);
@@ -106,6 +108,8 @@ stage.size(${w}, ${h}, 1); stage.thrift(${!!thrift || !!bare}); if (${!!bare}) s
           while (next < plan.length && plan[next].at <= t) { if (next) stage.draw(plan[next].at); frame(plan[next]); stage.go(plan[next].name, plan[next].unit, plan[next].at, plan[next].end); next += 1; }
           while (pointed < points.length && points[pointed].at <= t) { stage.picks(points[pointed].name, points[pointed].n); pointed += 1; }
           const over = ${JSON.stringify(overs)}.filter((o) => o.at <= t).pop(); stage.points(over && over.point[0] >= 0 ? over.point : null);
+          if (${back.length ? `t >= ${back[1] ?? 0} && !window.runs` : false}) { const [x, y, tall] = [${w * 0.58}, ${h * 0.5}, ${h * 0.9}]; window.runs = t + stage.rewinds(${back[0]}, t, { x, y, tall }); stage.look({ x, y, tall }); }
+          if (window.runs && t >= window.runs) { window.runs = Infinity; stage.go(plan[0].name, 0, t, 'anew'); }
           ${quick ? 'stage.renderer.render = all.indexOf(t) < 3 || times.some((one) => one >= t && one - t < 0.15) ? renders : () => {};' : ''} const t0 = performance.now(); stage.draw(t); took.push(performance.now() - t0);
           if (await wind()) stage.draw(t);
           const n = times.indexOf(t); if (n < 0) continue;
