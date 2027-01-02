@@ -229,3 +229,11 @@ The custom code "Old addresses" is the new one (`moved.mjs`): an old address goe
 (`linkTo`, `sheetAddress` in `travelling/site.js`). The units' sheets and two notes in the panel still named the old toolbox; gone, and `own-parts.mjs` knows the words.
 **Can't be done here:** an old address that ends in `.pdf` gets Framer's bare "Not found", before any code of ours. And `docs.neoflix.care` is still the old GitBook: nothing here leads to it, but it's on the same domain (DNS, the owner's).
 **Small, for next time:** in a narrow table on a plain page "Confidentiality" breaks in the middle (1185 wide, "The review of the literature").
+
+## 22 · The story by itself, the logo in its corner, plainer headings (2027-01-02)
+
+**The owner:** "Put it on neoflix.care". Release `106a4eea7`, up to commit `86e933c`. Held back as before: the chapter about a mistake (`held.patch`).
+
+**Went up:** the button that plays the story and runs it back (`travelling/autoplay.js`), the logo's place, and the headings without clipped tails (24 parts with another name or text).
+**Typed in Framer itself**, so not in any file of ours and changed there by hand: the links under "What there is to use" on the contents (their source is `wider/content/tools.js`) and the headings of the chapter's own page. Five of them still had the old wording. Whoever renames a tool changes it in both places.
+**Checked live:** `live.mjs` and `links.mjs` all good (63 pages, 2187 links within the site); play, rewind and beginning again work on neoflix.care.
