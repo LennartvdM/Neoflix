@@ -169,9 +169,9 @@ During the study, Leiden recorded stabilisation at birth, intubation and surfact
   },
   'the-first-look': {
     title: 'Who sees it first?',
-    text: `In Leiden, the people who are in it. They go through the recording with the chair before anybody else sees it, which gives them the chance to explain what the camera missed and to think about what they’d like to ask the group. After that they decide whether it can be shown.
+    text: `In Leiden, the people who are in it. Before the others see it they go through it with the chair, the colleague who is going to lead the session. They can explain what the camera missed, and think about what they’d like to ask. Then they decide whether it can be shown.
 
-It does take time: preparing a session costs the chair two to three hours, with this included, and on a busy unit it would be tempting to skip. The staff who were interviewed valued it, though, and you can see why if the alternative is watching yourself for the first time in front of a full room.
+It takes time: two to three hours for the chair to prepare a session, with this included. On a busy unit it would be tempting to skip, though the staff who were interviewed valued it. Otherwise you’d be watching yourself for the first time in front of a full room.
 
 Elsewhere it’s arranged more loosely. In one of the hospitals in Philadelphia staff can open the recordings and look at them on their own, and in Melbourne somebody who led a resuscitation can go through it [with a senior doctor](/questions/other-uses#Coaching in Melbourne) first.`,
     open: 'How much time it takes the people in the recording.',
@@ -227,9 +227,9 @@ The team has learned from it too. After parents had told them what they had need
   },
   'what-changed': {
     title: 'What changed because of it?',
-    text: `Mostly small things, and a few that took months. Leiden wrote down what came up in the sessions, and after nine months that was 120 points. Seven in ten were colleagues doing the same thing in different ways, and those went round as tips. The rest led to training, a change in a protocol or equipment, or [a question for an expert](/questions/other-uses#From a recording to a study).
+    text: `Mostly small things, and a few that took months. After each session in Leiden a small group went through what had come up, and after nine months that was 120 points. Seven in ten were colleagues doing the same thing in different ways, and those went round as tips. The rest led to training, a change in a protocol or equipment, or [a question for an expert](/questions/other-uses#From a recording to a study).
 
-Not everything held the first time. Twenty-five points came back on a later recording and needed another round, as with the gloves further down this page. [Watching together with Vienna](/questions/two-units#Seven differences) led to a few more changes, in both units.`,
+Twenty-five of them came back on a later recording and needed another round. [Watching together with Vienna](/questions/two-units#Seven differences) led to a few more changes, in both units.`,
     open: 'Whether the changes made a difference to the babies.',
     from: ['Paper 3', 'Paper 6'],
     sheets: ['points'],

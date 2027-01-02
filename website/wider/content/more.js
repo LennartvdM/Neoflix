@@ -56,11 +56,6 @@ export const MORE = {
       from: ['Toolbox 6', 'Paper 5', 'Paper 6', 'Melbourne'],
     },
     {
-      kind: 'passage',
-      text: 'Although more cameras present to record the procedures would provide a more comprehensive view, it would also take more time to set up. Therefore, we chose one or two camera angles to record the neonatal procedures to minimise the time required to prepare for recording.',
-      who: 'The team in Leiden', from: ['Paper 4'],
-    },
-    {
       kind: 'clip', name: 'In use',
       clips: [
         { src: '/travelling/clips/gopro.mp4', alt: 'A colleague switches on the GoPro in the resuscitation room and steps back; two others are at the bed behind them.', what: 'The GoPro is switched on in the resuscitation room.' },
@@ -68,6 +63,20 @@ export const MORE = {
         { src: '/travelling/clips/through-the-glasses.mp4', alt: 'A room on the unit, first from the height of a table, then moving as the glasses are picked up. Somebody with a phone comes over and shows what was filmed on it.', what: 'What the glasses record themselves: first from the table, then as they’re picked up. At the end a colleague shows, on a phone, how they were put on.' },
       ],
       from: ['Toolbox 6'],
+    },
+    {
+      kind: 'table', name: 'What the units use',
+      gist: 'This is what the four use by now, and not what you need to begin. Look here if you’d like to know what a set-up like theirs shows, and who can be recognised on it.',
+      heads: ['', 'Delivery or resuscitation room', 'On the unit', 'Who can be recognised'],
+      rows: [
+        ['Leiden', 'A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Eye-tracking glasses (Tobii Pro)', 'Everybody, except on the recording of the hands, which has no sound'],
+        ['Vienna', 'Fixed cameras, among them a GoPro, and glasses', 'The same, with glasses from Tobii Pro and ViewPoint System', 'The baby and the staff'],
+        ['Philadelphia, University hospital', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'Mobile cameras and eye-tracking glasses (Tobii Pro)', 'The baby and the staff'],
+        ['Philadelphia, Children’s Hospital', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'Not described', 'The staff, on the wide angle'],
+        ['Melbourne', 'One GoPro with an extra wide lens, fixed to the resuscitator with magnets, for the whole room and with the monitor in the picture as well', 'Not described', 'The baby, and the staff by their voices'],
+      ],
+      note: 'As the units describe it themselves. Melbourne says that its lens takes in the whole room, and also that of the staff you see hands and arms. Models will have changed since.',
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 6'],
     },
     {
       kind: 'steps', name: 'The sound in Leiden',
@@ -112,18 +121,9 @@ export const MORE = {
       from: ['Paper 1', 'Leiden', 'Philadelphia', 'Melbourne'],
     },
     {
-      kind: 'table', name: 'What the units use',
-      gist: 'This is what the four use by now, and not what you need to begin. Look here if you’d like to know what a set-up like theirs shows, and who can be recognised on it.',
-      heads: ['', 'Delivery or resuscitation room', 'On the unit', 'Who can be recognised'],
-      rows: [
-        ['Leiden', 'A GoPro for the whole room, with a microphone. A webcam on the baby and the hands, together with the respiratory function monitor.', 'Eye-tracking glasses (Tobii Pro)', 'Everybody, except on the recording of the hands, which has no sound'],
-        ['Vienna', 'Fixed cameras, among them a GoPro, and glasses', 'The same, with glasses from Tobii Pro and ViewPoint System', 'The baby and the staff'],
-        ['Philadelphia, University hospital', 'One view from above the bed, one of the room for caesarean sections, a wide angle, and the monitor, with sound (LiveCapture)', 'Mobile cameras and eye-tracking glasses (Tobii Pro)', 'The baby and the staff'],
-        ['Philadelphia, Children’s Hospital', 'One view from above the bed, a wide angle, and the monitor, with sound (LiveCapture)', 'Not described', 'The staff, on the wide angle'],
-        ['Melbourne', 'One GoPro with an extra wide lens, fixed to the resuscitator with magnets, for the whole room and with the monitor in the picture as well', 'Not described', 'The baby, and the staff by their voices'],
-      ],
-      note: 'As the units describe it themselves. Melbourne says that its lens takes in the whole room, and also that of the staff you see hands and arms. Models will have changed since.',
-      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 6'],
+      kind: 'text', name: 'And then somebody looks at it',
+      text: 'In the film from Leiden it’s Ruben who made a recording, during an evening shift. The catheter kept slipping back. The next morning Ruben asks a colleague to get the recording, and they go through it before the others see it.\n\nThat’s where recording ends and reflecting begins: [Who sees it first?](/questions/the-first-look)',
+      from: ['film'],
     },
   ],
   'the-room': [
@@ -204,6 +204,7 @@ So the sessions changed along the way. They added a closing round, in which the 
   'the-first-look': [
     {
       kind: 'dialogue', name: 'Ruben looks back', at: 57,
+      gist: 'The morning after the procedure, before the others have seen it. The colleague begins with what Ruben remembers.',
       lines: [
         { who: 'Colleague', text: 'I’m curious. What do you remember about the procedure?' },
         { who: 'Ruben', text: 'I found it difficult to get the catheter right. I could see everything clearly, however actually inserting the catheter was tough.' },
@@ -250,7 +251,20 @@ So the sessions changed along the way. They added a closing round, in which the 
       who: 'The team in Leiden', from: ['Paper 4'],
     },
     {
+      kind: 'table', name: 'How the units arrange it',
+      heads: ['', 'Who can see a recording', 'What staff are asked'],
+      rows: [
+        ['Leiden', 'The people in it, with the chair, and after that the session', 'Before recording, afterwards, and again before it’s shown, if they can be recognised'],
+        ['Vienna', 'The study team, on a computer with a password, and staff during a review', 'Verbal consent; at which point isn’t described'],
+        ['Philadelphia, University hospital', 'Everybody who works on the unit, also on their own', 'They are informed. Consent is only needed for education elsewhere.'],
+        ['Philadelphia, Children’s Hospital', 'Those who have permission from the audiovisual committee', 'Not described'],
+        ['Melbourne', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked. For the consultants there’s a standing consent.'],
+      ],
+      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4', 'Weimar 2025'],
+    },
+    {
       kind: 'list', name: 'Which recording to show',
+      gist: 'With more recordings than sessions, somebody has to choose. In Leiden they went by this.',
       lines: [
         'One with picture and sound that are good enough to follow what happens.',
         'One of the procedure that it’s about that month. Leiden took three kinds in turn.',
@@ -263,6 +277,7 @@ So the sessions changed along the way. They added a closing round, in which the 
     },
     {
       kind: 'table', name: 'Cutting and blurring',
+      gist: 'Mostly there’s nothing to edit: you write down the times and show those parts. Sometimes you’d want to.',
       heads: ['', 'When you’d want it', 'How'],
       rows: [
         ['Showing only a part', 'Nearly always. In half an hour there’s room for about fifteen minutes of recording.', 'Write down the times, and go straight to them while you show it. Then there’s nothing to edit, and no second copy to look after.'],
@@ -276,16 +291,9 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Toolbox 9.2', 'Paper 6', 'Toolbox 11.3'],
     },
     {
-      kind: 'table', name: 'How the units arrange it',
-      heads: ['', 'Who can see a recording', 'What staff are asked'],
-      rows: [
-        ['Leiden', 'The people in it, with the chair, and after that the session', 'Before recording, afterwards, and again before it’s shown, if they can be recognised'],
-        ['Vienna', 'The study team, on a computer with a password, and staff during a review', 'Verbal consent; at which point isn’t described'],
-        ['Philadelphia, University hospital', 'Everybody who works on the unit, also on their own', 'They are informed. Consent is only needed for education elsewhere.'],
-        ['Philadelphia, Children’s Hospital', 'Those who have permission from the audiovisual committee', 'Not described'],
-        ['Melbourne', 'Whoever led the resuscitation can go through it first with a senior doctor, and decide against showing it to a group', 'To agree before recording, and more formally before a session, by word of mouth, email or text. Usually the fellow who manages the airway and the nurse in charge of the monitoring are asked. For the consultants there’s a standing consent.'],
-      ],
-      from: ['Leiden', 'Vienna', 'Philadelphia', 'Melbourne', 'Paper 4', 'Weimar 2025'],
+      kind: 'text', name: 'And then the others see it',
+      text: 'Ruben had a question for the others: how they keep the catheter in place. It goes to the session together with the recording.\n\nFrom here on more people are looking, also those who weren’t there. [Who is in the room?](/questions/the-room) is about them, and [What does a session look like?](/questions/a-session) goes through the half hour itself. What they do with it afterwards is the third step, refining: [What changed because of it?](/questions/what-changed)',
+      from: ['film', 'Paper 4'],
     },
   ],
   // The toolbox's quick-start, its fourteen steps in its own four parts, in our words (the story's session made these); then what Leiden ran into.
@@ -527,6 +535,41 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 3'],
     },
     {
+      kind: 'dialogue', name: 'A bend in a catheter', at: 272,
+      gist: 'Most of them were small, and could be used straight away. This is one from the film. Ruben had asked how others keep the catheter in place, and then a colleague noticed what Ruben had done with it.',
+      lines: [
+        { who: 'Colleague', text: 'I noticed you used a curve, and it worked really well. Do you do that often?' },
+        { who: 'Colleague', text: 'I wonder if others use that too.' },
+        { who: 'Ruben', text: 'For me the key takeaway is the catheter bend. I’ll definitely do that next time, you saw how much easier it made things.' },
+      ],
+      note: 'Shortened, and without the voice-over in between.',
+      from: ['film', 'Paper 3'],
+    },
+    {
+      kind: 'steps', name: 'How a point is followed up',
+      gist: 'This is how Leiden went on with what came up, so that a point didn’t stay behind in the session.',
+      steps: [
+        { title: 'Go through it soon after the session', text: 'With a small group from every profession, the notes, and what people wrote on [the forms](/sheets/afterwards).' },
+        { title: 'Decide what kind of point it is', text: 'A tip, something to practise, a protocol or a question. That determines who takes it further.' },
+        { title: 'Tell everybody', text: 'Also those who weren’t there.' },
+        { title: 'Look again', text: 'Leiden reviewed one kind of procedure a month and three in turn, so each came round after three months. One in five points came back at that stage and needed another round.' },
+      ],
+      from: ['Paper 3', 'Paper 4'],
+    },
+    {
+      kind: 'table', name: 'When once wasn’t enough',
+      gist: 'Not everything held the first time. These are four points that came back. After this the gloves and the time-out are told from the beginning.',
+      heads: ['', 'What they did first', 'What they did next', 'And then'],
+      rows: [
+        ['Gloves by the sink', 'Changed the protocol, and told everybody', 'Told them again, in the newsletter', 'On later recordings the rule was followed.'],
+        ['A light that has to go into a sterile bag, and hardly fits', 'Shared tips on how to do it', 'Ordered larger bags, and made a short film with one', 'On later recordings the larger bags were used.'],
+        ['Connecting the pulse oximeter properly', 'Shared tips on how to do it', 'Gave it more attention in the training', 'It didn’t come up again.'],
+        ['Clear instructions', 'Showed good examples in the course', 'Made a time-out, with a checklist', 'It became part of ordinary care, and has been adjusted since.'],
+      ],
+      note: 'Of the 120 points 25 came back after something had been done about them, and these four are the ones the paper describes. So if a tip doesn’t help, saying it again may do, but it may also be the equipment or the training. That last sentence is ours.',
+      from: ['Paper 3'],
+    },
+    {
       kind: 'steps', name: 'The gloves by the sink',
       steps: [
         { draw: 'changed/gloves1', title: 'They saw it', text: 'Before a line insertion somebody lays out the sterile gloves. On the recordings they turned out to be lying next to the sink, before people had washed their hands. That raises the risk of contamination.' },
@@ -558,35 +601,13 @@ So the sessions changed along the way. They added a closing round, in which the 
       from: ['Paper 3'],
     },
     {
-      kind: 'passage',
-      text: 'For me the key takeaway is the catheter bend. I’ll definitely do that next time, you saw how much easier it made things.',
-      who: 'Ruben, in the film, at the end of the session', from: ['film'],
-    },
-    {
-      kind: 'table', name: 'When once wasn’t enough',
-      heads: ['', 'What they did first', 'What they did next', 'And then'],
-      rows: [
-        ['Gloves by the sink', 'Changed the protocol, and told everybody', 'Told them again, in the newsletter', 'On later recordings the rule was followed.'],
-        ['A light that has to go into a sterile bag, and hardly fits', 'Shared tips on how to do it', 'Ordered larger bags, and made a short film with one', 'On later recordings the larger bags were used.'],
-        ['Connecting the pulse oximeter properly', 'Shared tips on how to do it', 'Gave it more attention in the training', 'It didn’t come up again.'],
-        ['Clear instructions', 'Showed good examples in the course', 'Made a time-out, with a checklist', 'It became part of ordinary care, and has been adjusted since.'],
-      ],
-      note: 'Of the 120 points 25 came back after something had been done about them, and these four are the ones the paper describes. So if a tip doesn’t help, saying it again may do, but it may also be the equipment or the training. That last sentence is ours.',
+      kind: 'text', name: 'On your own ward',
+      text: 'You don’t need 120 points. After a session, take one that somebody would like to do something about, and write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again. There’s [a form for it](/sheets/points). This advice is ours.',
       from: ['Paper 3'],
     },
     {
-      kind: 'steps', name: 'How a point is followed up',
-      steps: [
-        { title: 'Go through it soon after the session', text: 'With a small group from every profession, the notes, and what people wrote on [the forms](/sheets/afterwards).' },
-        { title: 'Decide what kind of point it is', text: 'A tip, something to practise, a protocol or a question. That determines who takes it further.' },
-        { title: 'Tell everybody', text: 'Also those who weren’t there.' },
-        { title: 'Look again', text: 'Leiden reviewed one kind of procedure a month and three in turn, so each came round after three months. One in five points came back at that stage and needed another round.' },
-      ],
-      from: ['Paper 3', 'Paper 4'],
-    },
-    {
-      kind: 'text', name: 'On your own ward',
-      text: 'You don’t need 120 points. After a session, take one that somebody would like to do something about, and write down three things: what it is, who takes it further, and when you’ll look at a recording of the same procedure again. There’s [a form for it](/sheets/points).\n\nThat last one is easily forgotten, and it’s how Leiden found out about the gloves. The advice is ours.',
+      kind: 'text', name: 'And then you record it again',
+      text: 'Whether a change has held shows when the same procedure is recorded again. With the gloves it hadn’t, the first time.\n\nSo refining ends where recording begins: [What do you record?](/questions/what-is-recorded)',
       from: ['Paper 3'],
     },
   ],

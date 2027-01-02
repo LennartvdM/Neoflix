@@ -491,6 +491,19 @@ function Before({ slug, thread, does }) {
   return <a className="trv-pg__before" href={to ? pageAddress(to) : '#contents'} data-peek={to ? `/questions/${to}` : undefined} onClick={onClick}><span>Before this</span><b>{stop ? stop.says : to ? PLACES[to].title : 'Contents'}</b></a>;
 }
 
+/**
+ * Over the name of a chapter: in which of the three steps it is (PHASES, places.js), with the way to the other two; after the third comes the first again. A trial, 2027-01-02 (the owner: "They may also need record
+ * reflect refine threaded and laced"): only the first chapter of each step has it, and those three hand over to each other at their end (more.js, “And then …”).
+ */
+function Step({ slug, does }) {
+  if (!PHASES.some(({ pages }) => pages[0] === slug)) return null;
+  return (
+    <nav className="trv-pg__step" aria-label="The three steps">
+      {PHASES.map(({ name, pages: [first] }) => (first === slug ? <b key={name} aria-current="step">{name}</b> : <Go key={name} to={`/questions/${first}`} does={does}>{name}</Go>))}
+    </nav>
+  );
+}
+
 /** On from here, at the end of a page: along the thread one follows, if there is one, and else in the order of the site. */
 function On({ slug, thread, does }) {
   const { was, will, before, next } = around(slug, thread);
@@ -543,6 +556,7 @@ function Place({ slug, does, on, along, thread, side }) {
         {/* On paper only: where this sheet is from. */}
         <p className="trv-pg__printed">Neoflix · {SITE_URL.replace(/^https?:\/\//, '')}{pageAddress(slug)}</p>
         <Before slug={slug} thread={thread} does={does} />
+        <Step slug={slug} does={does} />
         <h1 tabIndex={-1}>{title}</h1>
         <div className="trv-pg__answer">
           <Prose text={text} does={does} />
