@@ -5,9 +5,9 @@
  * subliminal"; and having had them behind the building, standing still: "It's too obscured and the scene transitions go too fast to read anything …
  * What if the words slowly scrolled in the background".
  *
- * So they are just before the back wall (`Z`): over the wall, the opening in it and the window of the office; behind whoever and whatever is in the room.
- * And they have a pace of their own (`PACE`). They go by the picture and not by the room: whoever walks on sees the building go past, and the word drift on as
- * if nothing happened. It goes by the film's own clock: whoever stops the film stops them.
+ * So they go by slowly, by themselves (`PACE`), and by the picture and not by the room: whoever walks on sees the building go past, and the word drift on
+ * as if nothing happened. They were before the wall for a moment, over all of it. The owner: "It should still be behind the wall panels", "And larger". So they
+ * are right behind it (`Z`): in the openings, and in the window of the office before the city. They go by the film's own clock: whoever stops the film stops them.
  *
  *   const giants = makeGiants(renderer)     giants.group: into the scene
  *   giants.draw(scene, t, camera, { w, h, x, tall }, much)      what is on, when, and where the picture stands in the window
@@ -18,14 +18,14 @@ import { SCENES } from '../world.js';
 import { STORY } from '../places.js';
 import { clamp } from './kit.js';
 
-const Z = -6; // (the wall's face is at -6.35, and nobody walks behind this)
+const Z = -7.2; // (the back of the wall is at -6.85)
 /** In heights of the frame: how large the letters are, how fast they go (a second), the room between a word and the same one again (in letters). */
-const [SIZE, PACE, GAP] = [0.38, 0.03, 0.55];
-/** In heights of the window: where a capital begins. Just under the bar, over everybody's head, and the same at every place. */
+const [SIZE, PACE, GAP] = [0.62, 0.04, 0.45];
+/** In heights of the window: where a capital begins. Just under the bar, and the same at every place. */
 const TOP = 0.075;
 const CAPITAL = 0.7; // of the letters' size
 const MUCH = 0.7; // of white. (A pale blue was tried too: gone before the city in the window.)
-const COMES = 1.4; // seconds
+const COMES = 1; // (seconds) and the next one only when the last is gone: both at once were one heap of letters
 const at = (id) => STORY.findIndex((s) => s.id === id);
 const STEPS = PHASES.map(({ name, from, to }) => ({ name, on: new Set(SCENES.story.slice(at(from), at(to) + 1)) }));
 const PX = 360; // a letter on its sheet
@@ -99,7 +99,7 @@ export function makeGiants(renderer) {
       const row = (c) => e[c * 4 + 2] - Z * e[c * 4 + 3];
       const deep = row(2);
       words.forEach((o) => {
-        const yes = o.on.has(scene);
+        const yes = o.on.has(scene) && !words.some((other) => other !== o && other.k);
         if (yes && !o.k) o.from = t;
         o.k = clamp(o.k + ((yes ? 1 : -1) * dt) / COMES);
         o.mesh.visible = !!o.u.map.value && o.k * much > 0 && Math.abs(deep) > 1e-9;
