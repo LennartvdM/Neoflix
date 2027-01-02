@@ -962,6 +962,12 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 506. The step one is in, in giant letters (2027-01-02)
+The owner: "What if we placed record reflect refine in giant letters in the backdrop of the story, subtle but large, almost like subliminal".
+The film has no background of its own, so they stand behind the canvas (`Giants` in `Travelling.jsx`): the walls and everybody in the building go by in front of them, and nothing had to change in the film. White, half there, so what is written over them only gets easier to read.
+Record stands from slide 3 to 5, Reflect from 6 to 10, Refine from 11 to 13. Nowhere else: before it nobody has an idea yet, and after it, it is about your unit. A word is wider than the opening in the wall and reads on as one walks: "Rec", "eco", "ord".
+In the office (6 to 8) there is a city outside the window and no word; Reflect begins to be seen at the calendar.
+
 ### 505. Record, reflect, refine is back (2027-01-02)
 The owner, over the text of the site from before: "Record reflect refine is genuinely good and the catchphrase. It's gone missing entirely". It had shrunk to the title of one paper.
 It stands under the name on the first slide now, and the contents begin with it: three steps, each with a picture out of the story, what one does, and the three pages it leads to (`PHASES` in `wider/content/places.js`). The sixteen slides are as they were.
