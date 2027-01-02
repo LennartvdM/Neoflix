@@ -248,13 +248,22 @@
 /* Neoflix in short (in-short.js): the whole site on one page, so close together; each chapter a name with a sentence under it. */
 .trv-pg__read.short { --apart: clamp(44px, 7vh, 64px); }
 .short.trv-pg__read .trv-pg__part > .trv-pg__list { max-width: none; }
-.short .trv-pg__list p { max-width: var(--measure); }
-.short .trv-pg__list ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 22px 34px; }
-.short .trv-pg__list li { padding: 0; font-size: calc(16px * var(--letters)); line-height: 1.5; }
-.short .trv-pg__list li:not(.was)::before { display: none; }
-.short .trv-pg__list li > a { display: block; width: fit-content; margin-bottom: 3px; font: 500 calc(18px * var(--letters))/1.3 var(--display); }
-.short .trv-pg__list li.was::before { left: -14px; top: 4px; bottom: 4px; width: 3px; height: auto; border-radius: 2px; background: var(--teal); }
-.short .trv-pg__list li.was::after { content: 'You were here'; display: block; margin-top: 4px; font-size: calc(14px * var(--letters)); color: var(--teal); }
+.short .trv-pg__list > p { max-width: var(--measure); }
+.trv-pg__brieflies.trv-pg__brieflies ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 34px 30px; }
+.trv-pg__brieflies.trv-pg__brieflies ul:is(:has(> :nth-child(4):last-child), :has(> :nth-child(7):last-child)) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 34px 24px; } /* (four in a row, so that none is left by itself) */
+.trv-pg__brieflies.trv-pg__brieflies li { padding: 0; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 15 5 5; font-size: calc(16px * var(--letters)); line-height: 1.5; }
+.trv-pg__brieflies.trv-pg__brieflies li::before { display: none; }
+.trv-pg__brieflies.trv-pg__brieflies li p { margin: 0; }
+.trv-pg__brieflies.trv-pg__brieflies .scene { cursor: pointer; margin-bottom: 12px; padding: 10px 12px; border-radius: calc(14px * var(--corners)); background: var(--c-card); }
+.trv-pg__brieflies.trv-pg__brieflies li p > a { display: block; width: fit-content; margin-bottom: 3px; font: 500 calc(18px * var(--letters))/1.3 var(--display); }
+.trv-pg__brieflies.trv-pg__brieflies li.was .scene { box-shadow: 0 0 0 2px var(--teal); }
+.trv-pg__brieflies.trv-pg__brieflies li.was::after { content: 'You were here'; display: block; margin-top: 4px; font-size: calc(14px * var(--letters)); color: var(--teal); }
+/* (Where there is room for one only: the scene small beside its words, so that all of it stays one page to go through.) */
+@container leaf (max-width: 35em) {
+  .trv-pg__brieflies.trv-pg__brieflies li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 0 16px; align-items: start; }
+  .trv-pg__brieflies.trv-pg__brieflies .scene { margin: 2px 0 0; padding: 6px; }
+  .trv-pg__brieflies.trv-pg__brieflies li.was::after { grid-column: 2; }
+}
 .trv-pg__shortly { margin-bottom: clamp(26px, 3.6cqi, 44px); }
 .trv-pg__list li { position: relative; padding-left: 26px; }
 .trv-pg__list li::before { content: ''; position: absolute; left: 2px; top: 0.68em; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }

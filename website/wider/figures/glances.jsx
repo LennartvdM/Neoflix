@@ -10,24 +10,24 @@ import { Person, TONES } from './people';
 import { Back, LINE, Paper, Stroke } from './ranin';
 
 const BLUE = 'var(--c-doctor)'; const TEAL = 'var(--c-nurse)';
-const P = ({ x, as, look = 0.6, k = 0.8, y = 92, hands, ...more }) => <Person x={x} y={y} k={k} as={as} look={look} hands={hands || [[-22.4, -18.7], [22.4, -18.7]]} {...more} />;
-const Hand = ({ x, y, as, r = 4.8 }) => <circle cx={x} cy={y} r={r} fill={TONES[as].skin} stroke={TONES[as].line} strokeWidth="1.3" />;
-const Row = ({ of, y = 78, k = 0.56 }) => of.map(([as, x]) => <Back key={x} x={x} y={y} k={k} as={as} />);
+export const P = ({ x, as, look = 0.6, k = 0.8, y = 92, hands, ...more }) => <Person x={x} y={y} k={k} as={as} look={look} hands={hands || [[-22.4, -18.7], [22.4, -18.7]]} {...more} />;
+export const Hand = ({ x, y, as, r = 4.8 }) => <circle cx={x} cy={y} r={r} fill={TONES[as].skin} stroke={TONES[as].line} strokeWidth="1.3" />;
+export const Row = ({ of, y = 78, k = 0.56 }) => of.map(([as, x]) => <Back key={x} x={x} y={y} k={k} as={as} />);
 /** A screen round (x, y), 100 by 58 times `k`; `off`: there is nothing on it. */
-const Screen = ({ x, y = 32, k = 1, off, who, children }) => (
+export const Screen = ({ x, y = 32, k = 1, off, who, children }) => (
   <g transform={`translate(${x} ${y}) scale(${k * 0.658})`}><rect x="-76" y="-44" width="152" height="88" rx="10" fill={off ? 'none' : 'var(--c-wash)'} stroke={LINE} strokeWidth="2.6" strokeDasharray={off ? '6 7' : undefined} strokeLinecap="round" />{off ? null : children ? <g className="nfg-film">{children}</g> : <Recorded who={!!who} />}</g>
 );
 /** `left`: its tail is on the right, for who stands there. */
-const Says = ({ x, y, is = '?', k = 1, left }) => (
+export const Says = ({ x, y, is = '?', k = 1, left }) => (
   <g transform={`translate(${x} ${y}) scale(${k})`}><path transform={left ? 'scale(-1 1)' : undefined} d="M-10 -15 h20 q6 0 6 6 v10 q0 6 -6 6 h-7 l-5 6 v-6 h-8 q-6 0 -6 -6 v-10 q0 -6 6 -6 z" fill="#fff" stroke={is === 'yes' ? TEAL : is === '?' ? BLUE : LINE} strokeWidth="1.7" strokeLinejoin="round" />
     {is === '?' ? <><Stroke d="M-3.4 -7.4 q0.5 -3.6 4 -3.6 q3.6 0 3.6 3 q0 2 -3.6 3.6" w={2} c="var(--c-brand)" /><circle cx="0.6" cy="1" r="1.4" fill="var(--c-brand)" /></> : is === 'yes' ? <Stroke d="M-5.6 -4.4 l4 4 l7.6 -8.4" w={2.5} c={TEAL} /> : <Stroke d="M-9 -8.6 h18 M-9 -3 h12" w={2.5} c="var(--c-pen-pale)" />}</g>
 );
 /** Yes or no: it is up to whoever stands under it. */
-const Either = ({ x, y }) => <g transform={`translate(${x} ${y})`}><path d="M-17 -15 h34 q6 0 6 6 v10 q0 6 -6 6 h-18 l-5 6 v-6 h-11 q-6 0 -6 -6 v-10 q0 -6 6 -6 z" fill="#fff" stroke={TEAL} strokeWidth="1.7" strokeLinejoin="round" /><Stroke d="M-15 -4 l3.4 3.4 l6.6 -7.4" w={2.4} c={TEAL} /><Stroke d="M6 -8 l7.4 7.4 M13.4 -8 l-7.4 7.4" w={2.4} c="var(--c-brand)" /></g>;
-const Lens = ({ x, y, r = 0, k = 1 }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`}><rect x="-13" y="-9" width="26" height="18" rx="4.4" fill="var(--c-wash-cool)" stroke={LINE} strokeWidth="1.6" /><circle cx="-3" r="5.4" fill="var(--c-pen-dark)" /></g>;
-const Bed = ({ x, y = 72, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}><Stroke d="M-30 4 V20 M30 4 V20" w={3.6} /><rect x="-42" y="-2" width="84" height="9" rx="4.5" fill="#fff" stroke={LINE} strokeWidth="1.5" /><Child y={-11} k={0.78} /></g>;
-const Desk = ({ x, w = 70, y = 68 }) => <><Stroke d={`M${x - w / 2 + 7} ${y + 6} V92 M${x + w / 2 - 7} ${y + 6} V92`} w={3.6} /><rect x={x - w / 2} y={y} width={w} height="7" rx="3.5" fill="#fff" stroke={LINE} strokeWidth="1.5" /></>;
-const Laptop = ({ x, y = 68, children }) => <g transform={`translate(${x} ${y})`}><rect x="-22" y="-32" width="44" height="29" rx="4" fill="var(--c-pen-dark)" />{children || <svg x="-19" y="-29" width="38" height="23" viewBox="-60 -36 118 74" preserveAspectRatio="xMidYMid slice"><Recorded who={false} line={false} /></svg>}<path d="M-28 -4 H28 L25 0 H-25 Z" fill="var(--c-pen-soft)" stroke={LINE} strokeWidth="1.3" strokeLinejoin="round" /></g>;
+export const Either = ({ x, y }) => <g transform={`translate(${x} ${y})`}><path d="M-17 -15 h34 q6 0 6 6 v10 q0 6 -6 6 h-18 l-5 6 v-6 h-11 q-6 0 -6 -6 v-10 q0 -6 6 -6 z" fill="#fff" stroke={TEAL} strokeWidth="1.7" strokeLinejoin="round" /><Stroke d="M-15 -4 l3.4 3.4 l6.6 -7.4" w={2.4} c={TEAL} /><Stroke d="M6 -8 l7.4 7.4 M13.4 -8 l-7.4 7.4" w={2.4} c="var(--c-brand)" /></g>;
+export const Lens = ({ x, y, r = 0, k = 1 }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`}><rect x="-13" y="-9" width="26" height="18" rx="4.4" fill="var(--c-wash-cool)" stroke={LINE} strokeWidth="1.6" /><circle cx="-3" r="5.4" fill="var(--c-pen-dark)" /></g>;
+export const Bed = ({ x, y = 72, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}><Stroke d="M-30 4 V20 M30 4 V20" w={3.6} /><rect x="-42" y="-2" width="84" height="9" rx="4.5" fill="#fff" stroke={LINE} strokeWidth="1.5" /><Child y={-11} k={0.78} /></g>;
+export const Desk = ({ x, w = 70, y = 68 }) => <><Stroke d={`M${x - w / 2 + 7} ${y + 6} V92 M${x + w / 2 - 7} ${y + 6} V92`} w={3.6} /><rect x={x - w / 2} y={y} width={w} height="7" rx="3.5" fill="#fff" stroke={LINE} strokeWidth="1.5" /></>;
+export const Laptop = ({ x, y = 68, children }) => <g transform={`translate(${x} ${y})`}><rect x="-22" y="-32" width="44" height="29" rx="4" fill="var(--c-pen-dark)" />{children || <svg x="-19" y="-29" width="38" height="23" viewBox="-60 -36 118 74" preserveAspectRatio="xMidYMid slice"><Recorded who={false} line={false} /></svg>}<path d="M-28 -4 H28 L25 0 H-25 Z" fill="var(--c-pen-soft)" stroke={LINE} strokeWidth="1.3" strokeLinejoin="round" /></g>;
 /** Seven years is the whole line. */
 const Kept = ({ share }) => <><rect x="8" y="80" width="184" height="9" rx="4.5" fill="var(--c-wash)" /><rect x="8" y="80" width={Math.max(3.2, 184 * share)} height="9" rx={share < 0.1 ? 1.6 : 4.5} fill={BLUE} /></>;
 

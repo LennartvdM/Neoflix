@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { MORE } from '../wider/content/more.js';
 import { PLACES } from '../wider/content/places.js';
 import { SHEETS } from '../wider/content/sheets.js';
+import { SHORTLY } from '../wider/content/in-short.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { ALT } from '../wider/figures/alt.js';
 import { MARKED, WHERE, keyOf } from '../wider/figures/where.js';
@@ -75,13 +76,15 @@ for (const [file, text] of Object.entries(sources)) for (const [tag] of text.rep
     const own = Object.values(sources).some((text) => new RegExp(`export (?:const|function) ${names[figure]}\\b(?:(?!\\nexport )[\\s\\S])*?(?:role="img"|<Marks [^>]*name=)`).test(text));
     if (own === !!ALT[figure]) wrong.push(`${figure}: ${own ? 'says itself what is in it, and so does alt.js' : 'nothing says what is in this scene (wider/figures/alt.js)'}`);
   }
-  for (const figure of Object.keys(ALT)) if (!used.has(figure) && !['glance', 'moment'].includes(figure)) wrong.push(`alt.js: ${figure} stands on no page`); // (those two come through Figure.jsx)
+  for (const figure of Object.keys(ALT)) if (!used.has(figure) && !['glance', 'moment', 'shortly', 'round'].includes(figure)) wrong.push(`alt.js: ${figure} stands on no page`); // (those two come through Figure.jsx)
   // A scrollytell says at every stop what is in its picture then; and a small picture that differs by where it stands has its words there.
   for (const [slug, at] of Object.entries(WHERE)) for (const [key, { figure }] of Object.entries(at)) {
     const part = (MORE[slug] || []).find((it) => keyOf(it) === key);
     if (!part?.tells || !new RegExp(`export const ${names[figure]} = [^\n]*<Walk `).test(Object.values(sources).join('\n'))) continue;
     if (ALT[figure]?.length !== part.tells.length) wrong.push(`${figure}: ${part.tells.length} stops, and words for the picture at ${ALT[figure]?.length ?? 0} of them (alt.js)`);
   }
+  const scenes = readFileSync(new URL('shortly.jsx', here), 'utf8');
+  for (const slug of SHORTLY.flatMap((group) => Object.keys(group.lines))) if (!ALT.shortly[slug] || !new RegExp(`^  (?:'${slug}'|${slug}): <>`, 'm').test(scenes)) wrong.push(`Neoflix in short: ${slug} has no scene, or no words for it (shortly.jsx, alt.js)`);
   for (const { name } of TOOLS) if (!ALT.moment[name]) wrong.push(`alt.js: nothing says what is in the picture of the list “${name}” (moment)`);
   for (const [figure, it] of Object.entries(ALT)) for (const text of [it].flatMap((x) => (typeof x === 'string' ? [x] : Object.values(x).flat()))) if (!/[.!?]$/.test(text)) wrong.push(`alt.js, ${figure}: not a whole sentence: “${text}”`);
 }

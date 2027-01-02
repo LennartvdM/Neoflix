@@ -30,7 +30,7 @@ import { LINKS, NAMES, PHASES, PLACES, WELCOME, bare, cut, paragraphs } from '..
 import { SHEETS } from '../wider/content/sheets.js';
 import { TOOLS } from '../wider/content/tools.js';
 import { find, inFilm } from '../wider/find.js';
-import Figure, { GLANCE, MOMENT, figureAt, sheetMark } from '../wider/figures/Figure';
+import Figure, { GLANCE, MOMENT, ROUND, SHORTLY, figureAt, sheetMark } from '../wider/figures/Figure';
 import { QUESTIONS, SOURCES, STORY, UNITS, answerOf, aloneOf } from './places.js';
 import { SITE_URL, resolveRouteMeta } from '../shared/routeMeta.js';
 import { ASK, CONTENTS, CONTENTS_PAGE, MARKS, ORDER, RESTS_ON, atPart, homeOf, pageAddress, pageUnder, partAddress, sameAddress } from './site.js';
@@ -323,7 +323,19 @@ function Part({ part, id, does, count }) {
       </section>
     );
   }
-  if (kind === 'list') return <section className="trv-pg__list">{head}<ul>{part.lines.map((l) => <li key={l} className={part.short && kept.came && l.includes(`](/questions/${kept.came})`) ? 'was' : undefined}><Line text={l} does={does} /></li>)}</ul>{foot}</section>;
+  if (part.short) {
+    // Neoflix in short: each page a scene, its name and a sentence. (Who points at the scene gets there too; the name is the link for everybody else.)
+    return (
+      <section className="trv-pg__list trv-pg__brieflies">
+        {head}
+        <ul>{part.lines.map((l) => {
+          const slug = cut(l)[0].to.split('/').pop();
+          return <li key={slug} className={kept.came === slug ? 'was' : undefined}><div className="scene" onClick={() => does.onRead(slug, null)}><Figure {...SHORTLY} part={{ name: slug }} /></div><p><Line text={l} does={does} /></p></li>;
+        })}</ul>
+      </section>
+    );
+  }
+  if (kind === 'list') return <section className="trv-pg__list">{head}<ul>{part.lines.map((l) => <li key={l}><Line text={l} does={does} /></li>)}</ul>{foot}</section>;
   if (kind === 'number') {
     return (
       <figure className="trv-pg__number">
@@ -566,6 +578,7 @@ function Place({ slug, does, on, along, thread, side }) {
         {slug === SHORT ? <Down does={does} /> : <Before slug={slug} thread={thread} does={does} />}
         <Up slug={slug} does={does} />
         <h1 tabIndex={-1}>{title}</h1>
+        {slug === SHORT ? <div className="trv-pg__round"><Figure {...ROUND} /></div> : null}
         <div className="trv-pg__answer">
           <Prose text={text} does={does} />
         </div>
