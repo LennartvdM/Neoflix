@@ -33,6 +33,7 @@ export const BROLL = {
   notes: { ratio: 800 / 500, lasts: 3.85 }, // a hand writes, beside the screen with the clips
   points: { ratio: 896 / 504, lasts: 3 }, // points at one of the clips, and a colleague writes it down
   plans: { ratio: 720 / 516, lasts: 3.95 }, // the next session, on the board
+  agreed: { ratio: 720 / 516, lasts: 3.9 }, // at that same board: turns round, smiles, and a thumb up
   watch: { ratio: 896 / 504, lasts: 4.15 }, // in a row at the table, looking at the same screen
   setup: { ratio: 640 / 336, lasts: 4.55 }, // lets go of the camera, steps back, looks whether it sees him, and goes to the others
 };

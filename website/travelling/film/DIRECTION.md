@@ -475,6 +475,8 @@ Parts: your hands, your words, your way with a patient.
   other staff the same procedure, so that's when the whole thing starts again
   but as a 2D animation on a whiteboard"). The procedure is ours: record it,
   watch it alone, then with one, then with all, pass it on. Not the medical one.
+- *Its titles* (the owner, 2027-01-02: "add record reflect refine as chapter titles in between the animations. And with him writing them
+  quickly by hand"): `lettering.js`. He shoves the drawing off the board, runs along it with the word, and back with the line under it.
 - *The drawing* (`marker.js`; "not just slides, he somehow figured out how to
   2D animate with a marker"). One drawing that goes on, never a next picture:
   what is in their head goes into the camera, comes out on a screen, is packed

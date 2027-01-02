@@ -21,7 +21,10 @@
  *
  *   const film = marker()
  *   film.texture                    what is on the board (transparent where nothing is)
- *   film.draw(u, { wiped, gone })   second `u` of it; `wiped`: where the cloth has been, [x, y] on the board; `gone` 0..1
+ *   film.draw(u, { wiped, gone, title, chapter })   second `u` of it; `wiped`: where the cloth has been, [x, y] on the board; `gone` 0..1;
+ *                                   `title`: { n, q } second `q` of the writing of title `n`; `chapter`: the title it is under by now (-1: none yet)
+ *   TITLES                          [{ name, at }]: before which second of it each is written; TITLE: how long that takes, and its moments
+ *   pen(n, q)                       where the marker is meanwhile: [x, y]
  *   LASTS                           seconds
  *   SHEET                           how large it is, in metres; x goes from -w/2 to w/2, y from 0 up
  *   looks(u)                        where on it something is going on: [x, y]
@@ -30,6 +33,8 @@ import * as THREE from 'three';
 import { clamp, ease, mix, rnd, seg, span } from './kit.js';
 import { poses } from './acting.js';
 import { path } from './hero.js';
+import { lettered } from './lettering.js';
+import { PHASES } from '../../wider/content/places.js';
 
 export const SHEET = { w: 4.3, h: 2.5 };
 export const LASTS = 27.4;
@@ -42,6 +47,18 @@ const PAPER = '#fcfdff';
 const TINT = { iris: '#c9d1ff', teal: '#bfe9ec', pale: '#e4ecf8', mist: '#d5dcf0' };
 
 const { out: quick, in: falls, io } = ease;
+
+// ── the three steps, as titles in between ──
+/** Nobody has an idea yet; it has been filmed; they have all looked at it. */
+const BEFORE = [2.8, 7.28, 19.6];
+export const TITLES = PHASES.map(({ name }, i) => ({ name, at: BEFORE[i] }));
+/** The drawing is shoved off; the word, and the line under it on the way back; one reads it; it goes up into its corner, and the drawing comes in again. */
+export const TITLE = { off: 0.38, from: 0.5, till: 2.75, small: 3.55, lasts: 4.05 };
+const [BIG, LOW] = [0.5, 0.68];
+const WRITTEN = TITLES.map(({ name }) => { const { wide } = lettered(name, { s: BIG }); return lettered(name, { x: -wide / 2, y: LOW, s: BIG }); });
+const CORNER = { x: -2.1, y: 2.17, k: 0.19 };
+const along = (q) => clamp((q - TITLE.from) / (TITLE.till - TITLE.from));
+export const pen = (n, q) => WRITTEN[n].at(along(q));
 const LOOP = Array.from({ length: 41 }, (_, i) => {
   const p = path((i % 40) / 40);
   return [p.x + 0.06, p.y - 0.25];
@@ -249,10 +266,10 @@ export function marker() {
 
     // ── the way it goes: drawn as it is done, round and round while it is watched ──
     let round = {};
-    if (u < 2.2) round = { b: 0 };
-    else if (u < 5.4) round = { b: seg(u, 2.2, 3.4, io) };
+    if (u < 1.9) round = { b: 0 };
+    else if (u < 5.4) round = { b: seg(u, 1.9, 2.75, io) };
     else if (u > 6.25 && u < 7.4) round = { b: seg(u, 6.3, 7.3, io) };
-    if (u > 2.2 && boxes > 0.01) knows(it.x, it.y, it.s * boxes, { ...round, k: 1 });
+    if (u > 1.9 && boxes > 0.01) knows(it.x, it.y, it.s * boxes, { ...round, k: 1 });
     // Watched alone: a bit on, stop, back, and that once more.
     const watch = span(u, 8.7, 9.0, 19.5, 19.8);
     if (watch > 0.01) {
@@ -366,13 +383,28 @@ export function marker() {
     if (u > 23.9) ink([[me.x + me.rx * me.s + 0.03, me.y + me.ry * me.s], [me.x + me.rx * me.s + 0.14, me.y + me.ry * me.s + 0.07]], { color: TEAL, w: 0.045 });
   };
 
+  /** Title `n`, written as far as `p`; `small`: 0 over the whole board, 1 in the corner. */
+  const title = (n, p, small) => {
+    const word = WRITTEN[n];
+    const [x0, y0] = [-word.wide / 2, LOW];
+    const k = mix(1, CORNER.k, small);
+    c.save();
+    c.translate(mix(x0, CORNER.x, small), mix(y0, CORNER.y, small));
+    c.scale(k, k);
+    c.translate(-x0, -y0);
+    word.strokes.forEach(({ points, from, till, under }) => p > from && ink(points, { b: clamp((p - from) / (till - from)), w: mix(under ? 0.06 : 0.085, under ? 0.09 : 0.115, small), color: under ? TEAL : PEN, shaky: 0.006 / k }));
+    c.restore();
+  };
+
   let last = '';
   return {
     texture,
-    draw(u, { wiped = [], gone = 0 } = {}) {
+    draw(u, { wiped = [], gone = 0, title: now = null, chapter = -1 } = {}) {
       const frame_ = Math.floor(clamp(u, 0, LASTS) * RATE + 1e-6);
-      const boils = Math.floor(u * RATE * 0.6 + 1e-6); // done, it still lives
-      const key = `${frame_} ${boils} ${wiped.length} ${gone.toFixed(2)}`;
+      const q = now?.q ?? 0;
+      const boils = Math.floor((u + q) * RATE * 0.6 + 1e-6); // done, it still lives
+      // (While a word is written there are more of them: the line has to keep up with the hand.)
+      const key = `${frame_} ${boils} ${wiped.length} ${gone.toFixed(2)} ${chapter} ${now ? Math.floor(q * 24) : ''}`;
       if (key === last) return;
       last = key;
       nth = boils;
@@ -382,7 +414,17 @@ export function marker() {
       c.clearRect(0, 0, canvas.width, canvas.height);
       if (gone < 1 && u >= 0) {
         c.setTransform(DOTS, 0, 0, -DOTS, canvas.width / 2, canvas.height);
-        play(clamp(frame_ / RATE, 0, LASTS));
+        const comes = now ? seg(q, TITLE.small, TITLE.small + 0.42, quick) : 1;
+        const aside = now ? (q < TITLE.small ? -seg(q, 0.08, TITLE.off, falls) : 1 - comes) * (SHEET.w + 0.1) : 0;
+        if (Math.abs(aside) < SHEET.w) {
+          c.save();
+          c.translate(aside, 0);
+          play(clamp(frame_ / RATE, 0, LASTS));
+          // (The one before goes off with what was under it.)
+          if (chapter >= 0 && (!now || q < TITLE.small)) title(chapter, 1, 1);
+          c.restore();
+        }
+        if (now) title(now.n, along(q), io(clamp((q - TITLE.small) / 0.42)));
         if (wiped.length > 1) {
           c.globalCompositeOperation = 'destination-out';
           c.globalAlpha = 1;

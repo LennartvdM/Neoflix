@@ -59,6 +59,7 @@ and **nothing out of `patient-check-first/`** (04, 10, 12) until the owner has c
 | `notes`, 3.9 s | `notes`, while the drawn pen is on the board | 13, 8.7–12.6 | a hand writes, beside the screen with the clips. Cropped to the hand and the paper; no badge in it |
 | `points`, 3 s | `peer` | 11, whole | points at one of the clips; the colleague writes it down |
 | `plans`, 4 s | `plan`, behind the calendar | 05, 0.2–4.2 | writes the next session on the board |
+| `agreed`, 3.9 s | `plan`, when the day is found and they all nod | the session film itself, 1:46.6–1:49.4 | turns round from that same board, smiles, and a thumb up (the owner, 2027-01-02: "That matches the second part of the jira chapter"). The film dissolves half a second later, so the last picture stays while it goes. The one place with two shots: the hand that writes, and whose it is |
 | `watch`, 4.2 s | `together`, behind the recording | 16, 11.4–15.6 | in a row at the table, and all of them look at the same screen |
 | `setup`, 4.6 s | `yours`, on the phone once it stands | *GoPro aangezet*, 5.3–9.9 | lets go, steps back, a hand before the lens to see whether it works, and off to the others |
 

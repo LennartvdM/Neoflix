@@ -26,6 +26,10 @@
  * and has seen this before: hands before their eyes in good time.
  * Two taps; and it starts again.
  *
+ * In between, the three steps as titles (the owner, 2027-01-02: "perfect to add record reflect refine as chapter titles in between the animations. And with him
+ * writing them quickly by hand to flex even more animation skill"): the drawing is shoved off the board, and they run along it and write the word, run back with
+ * the line under it, and there it is. Then it goes up into its corner, and the drawing goes on where it was. All the rest waits for that long (`told`).
+ *
  * This is the one place where a loop is the point. Who asks, who still writes,
  * and how they listen, is another one every time round.
  */
@@ -37,7 +41,7 @@ import { grasp, hold, poses, wide } from '../acting.js';
 import { jumps, steps } from '../handheld.js';
 import { note } from '../headcam.js';
 import { idly, life } from '../life.js';
-import { LASTS, SHEET, looks, marker } from '../marker.js';
+import { LASTS, SHEET, TITLE, TITLES, looks, marker, pen as writes_ } from '../marker.js';
 import { placed } from '../carry.js';
 import { MEETS, thinker } from '../thinker.js';
 
@@ -58,6 +62,20 @@ const FROM = 0.85; // the second the drawing begins
 const END = FROM + LASTS;
 const WIPE = [END + 0.85, END + 4.65];
 const ROUND = END + 8.0;
+const WRITES = TITLES.length * TITLE.lasts; // as long as all of the titles take
+/** At second `r` of a round: `s`, the second of all there is but the titles; `title`: { n, q }, second `q` of writing that one; `chapter`: the last that was. */
+const told = (r) => {
+  let s = r;
+  for (let n = 0; n < TITLES.length; n += 1) {
+    const at_ = FROM + TITLES[n].at;
+    if (s < at_) return { s, title: null, chapter: n - 1 };
+    if (s < at_ + TITLE.lasts) return { s: at_, title: { n, q: s - at_ }, chapter: n - 1 };
+    s -= TITLE.lasts;
+  }
+  return { s, title: null, chapter: TITLES.length - 1 };
+};
+/** Where whoever writes is, over a third of a second or so: a body doesn't go up and down with every letter. */
+const follows = (n, q) => [-0.18, -0.09, 0, 0.09, 0.18].reduce(([x, y], d) => { const [a, b] = writes_(n, q + d); return [x + a / 5, y + b / 5]; }, [0, 0]);
 export const BEHIND = placed({ x: B.x, y: 2.45, z: B.z - 0.65, s: 0.7 });
 const at = (x, y, z = 0.05) => [B.x + x, B.y + EDGE + y, B.z + z];
 
@@ -164,14 +182,14 @@ export default function teach({ scene }) {
     arrive: STOPS,
     journey: JOURNEY,
     alone: true,
-    still: JOURNEY + F + 25.8,
+    still: JOURNEY + F + WRITES + 25.8,
     dispose: () => film.dispose(),
     update({ t, entered: e, out, left, clock, hero, cam, away, short }) {
       const again = t - e > 0.5;
       if (left && !again) group.position.x -= short; // left on the way: there it stays, and not where it was going
-      const now = again ? e + F + 21 : t - JOURNEY;
-      const n = Math.floor(Math.max(now, 0) / ROUND); // the how-manieth time they tell it
-      const s = now - n * ROUND;
+      const now = again ? e + F + WRITES + 21 : t - JOURNEY;
+      const n = Math.floor(Math.max(now, 0) / (ROUND + WRITES)); // the how-manieth time they tell it
+      const { s, title, chapter } = told(now - n * (ROUND + WRITES));
       const luck = (j) => rnd(n * 7.7 + j * 3.1 + 1);
       const here = (again ? 1 : 1) * (1 - clamp(out * 1.5));
       const offset = again ? (left ? 0 : away) : rolls(t); // (from the other side the stage has not brought it yet)
@@ -186,7 +204,7 @@ export default function teach({ scene }) {
       const wipes = clamp((s - WIPE[0]) / (WIPE[1] - WIPE[0]));
       wiped.length = 0;
       if (wipes > 0) for (let i = 0; i <= wipes * PASSES * 12; i += 1) wiped.push(cloth(i / (PASSES * 12)));
-      film.draw(s < F ? -1 : s - F, { wiped, gone: seg(s, WIPE[1] - 0.15, WIPE[1] + 0.05) });
+      film.draw(s < F ? -1 : s - F, { wiped, title, chapter, gone: seg(s, WIPE[1] - 0.15, WIPE[1] + 0.05) });
 
       // ── the one who teaches ──
       const one = { ...HERE, ...body(clamp(s, 0, ROUND)) };
@@ -205,6 +223,26 @@ export default function teach({ scene }) {
         // They walk back; a step is a step.
         one.y += 0.06 * Math.abs(Math.sin(back * Math.PI * 4)) * (back < 1 ? 1 : 0);
         one.roll += 0.05 * Math.sin(back * Math.PI * 4);
+      }
+      // A title: shoved off, along the board and back, and look.
+      const q = title?.q ?? 0;
+      const tip = title ? writes_(title.n, q) : null;
+      const w = title ? span(q, 0.15, TITLE.from, TITLE.till, TITLE.till + 0.3) : 0; // they write
+      const shoves = title ? span(q, 0, 0.1, TITLE.off, TITLE.from + 0.05) : 0;
+      const shows = title ? span(q, TITLE.till + 0.05, TITLE.till + 0.35, TITLE.small + 0.1, TITLE.lasts) : 0;
+      if (title) {
+        const [px, py] = follows(title.n, q);
+        const up = clamp((py - 0.7) / 0.9);
+        one.x = mix(one.x, B.x + px - 0.42, w);
+        one.z = mix(one.z, B.z + 0.62, w);
+        one.turn = mix(mix(mix(one.turn, 1.5, shoves), 0.75, shows), Math.PI, w);
+        one.tall = mix(mix(one.tall, 1.04, shows), 1 + 0.2 * up, w);
+        one.lean = mix(mix(one.lean, -0.1, shows), 0.1, w);
+        one.down = mix(one.down, 0, Math.max(w, shows));
+        one.look = mix(one.look, 0, w);
+        // They run, small quick steps, and go up with what is high.
+        one.y = mix(one.y, 0.07 * Math.abs(Math.sin(q * 15)) + 0.5 * clamp(up - 0.25), w);
+        one.roll = mix(one.roll, 0.035 * Math.sin(q * 15) + 0.1 * span(q, TITLE.till - 0.5, TITLE.till - 0.35, TITLE.till - 0.15, TITLE.till), w);
       }
       // On their way in: they push, with an eye round the side of it.
       const pushes = again ? 0 : 1 - seg(t, STOPS + 0.05, STOPS + 0.4);
@@ -225,13 +263,13 @@ export default function teach({ scene }) {
       }
 
       const u = clamp(s - F, 0, LASTS);
-      const [fx, fy] = looks(u);
+      const [fx, fy] = tip ?? looks(u);
       const spot = a.set(...at(fx, fy, 0.1));
       spot.x += offset;
       const eyes = near(Math.atan2(spot.x - one.x, spot.z - 0.5 - one.z) - one.turn);
       const watches = span(s, 1.2, 1.6, F + 24.8, F + 25.2) * (1 - span(s, F + 13.7, F + 14.0, F + 16.2, F + 16.5)) * (1 - span(s, F + 7.6, F + 7.8, F + 10.2, F + 10.4)) * (1 - span(s, F + 18.5, F + 18.7, F + 20.0, F + 20.2));
       const tells = span(s, 2.6, 3.0, F + 3.2, F + 3.6); // to the class, with a look at the board now and then
-      one.look += clamp(eyes, -1, 1) * watches * (1 - tells * (nowAndThen(clock * 0.9)) * 0.9);
+      one.look += clamp(eyes, -1, 1) * (1 - Math.max(w, shoves)) * watches * (1 - tells * (nowAndThen(clock * 0.9)) * 0.9);
 
       // Hands. The right one has the marker.
       const talk = (i) => [(i ? 1 : -1) * (0.44 + 0.06 * Math.sin(clock * 2.3 + i)), 0.78 + 0.13 * Math.sin(clock * 3.1 + i * 1.9), 0.3 + 0.07 * Math.sin(clock * 2.7 + i)];
@@ -258,6 +296,8 @@ export default function teach({ scene }) {
         [pointing, points()],
         [waves, [0.52 + 0.13 * Math.sin(s * 9), 1.45, 0.1]],
         [shrugs, [0.62, 0.95, 0.12]],
+        [shoves, title ? to(at(mix(-1.1, -2.1, seg(q, 0.08, TITLE.off)), 1.25, 0.14)) : rest(1)],
+        [shows, points()],
       ]);
       if (pushes) {
         const side = (y, z) => grasp(one, [board.position.x - B.w / 2 - 0.02, y, B.z + z]);
@@ -271,6 +311,7 @@ export default function teach({ scene }) {
         l = hold(l, [[holds, [-0.12, 0.74, 0.42]]]);
         r = hold(r, [[holds, [0.06 + 0.06 * writes * Math.sin(s * 14), 0.82 + 0.04 * writes * Math.sin(s * 13), 0.47]], [seg(s, on - 0.35, on, falls) * (1 - seg(s, on + 0.35, on + 0.65)), to(at(x, y, 0.12))]]);
       });
+      if (w) r = hold(r, [[w, to(at(...tip, 0.16))]]);
       // The cloth.
       const has = s > END + 0.45 && s < ROUND - 0.72;
       l = hold(l, [
@@ -368,7 +409,7 @@ export default function teach({ scene }) {
           pose.lean += 0.3 * oh + 0.35 * sad;
           pose.down += 0.6 * sad;
           hl = hold([-0.16, 0.74, 0.4], [[oh, [-0.55, 1.5, 0.15]], [sad, [-0.34, 0.45, 0.2]]]);
-          hr = hold(hold([0.14 + 0.05 * Math.sin(s * 13) * writing, 0.8 + 0.03 * Math.sin(s * 13) * writing, 0.42], [[hand, [0.46, 1.92, 0.05]]]), [[oh, [0.55 + 0.1 * Math.sin(s * 14), 1.52, 0.15]], [sad, [0.34, 0.45, 0.2]]]);
+          hr = hold(hold([0.14 + 0.05 * Math.sin(clock * 13) * writing, 0.8 + 0.03 * Math.sin(clock * 13) * writing, 0.42], [[hand, [0.46, 1.92, 0.05]]]), [[oh, [0.55 + 0.1 * Math.sin(s * 14), 1.52, 0.15]], [sad, [0.34, 0.45, 0.2]]]);
         } else {
           pose.tall += 0.05 * oh * (0.5 + luck(8 + i) * 0.5);
           pose.lean -= 0.25 * oh * luck(8 + i);

@@ -962,6 +962,23 @@ The owner, of 467 on a phone: "The phone joke doesn't land because the header te
 - Where nothing moves the clauses come one by one as well, not typed.
 - Seen afterwards: under his case he went on, faintly, through the words. Where the case stands on the words he is nothing below it until they lift him.
 
+### 507. Titles by hand, and a thumb up (2027-01-02)
+
+The owner: "The 2d white board animation is also perfect to add record reflect refine as chapter titles in between the animations. And with him writing them quickly by
+hand to flex even more animation skill".
+
+On the board of `teach` (slide 13) the drawing now has three chapters. Before each he shoves the drawing aside, runs along the board and writes the word in two seconds and a
+bit, up on his toes for what is high, runs back with the line under it, and looks at us. The word goes up into its corner and stays there as the name of the chapter, and the
+drawing comes in again where it was. The words are the three steps themselves (`PHASES`), the letters are strokes of a pen and not a typeface (`film/lettering.js`), so the
+hand is always where the line ends. *Record* comes before the camera does, *Reflect* when it has been filmed, *Refine* when they have all looked. A round takes twelve seconds
+longer by it; nothing in the drawing itself went faster or slower.
+
+**Went wrong first:** the chapter before came back for a blink under the new title; the small title touched the thought cloud; he wrote with his hand a metre over his head.
+
+And the owner, of the session film: "The real life footage has a woman (that's veerle btw) putting her thumbs up in front of a white board. That matches the second part of the
+jira chapter". It is at 1:49. On slide 9 there was already a hand that writes on that very board, at the beginning; now, when the day is found and the last of them nods, one sees
+whose hand it is: she turns round, smiles, and up goes her thumb (`agreed`). The film dissolves half a second after that, so its last picture stays for a second while it goes.
+
 ### 506. The step one is in, in giant letters (2027-01-02)
 The owner: "What if we placed record reflect refine in giant letters in the backdrop of the story, subtle but large, almost like subliminal".
 Record from slide 3 to 5, Reflect from 6 to 10, Refine from 11 to 13. Nowhere else: before it nobody has an idea yet, and after it, it is about your unit.

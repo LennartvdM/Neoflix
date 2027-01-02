@@ -19,6 +19,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent
 FROM = SITE.parent / 'docs-content/.gitbook/assets'
 OWNER = Path(os.environ.get('NEOFLIX_CLIPS', 'neoflix-web-clips'))
+SESSION = Path(os.environ.get('NEOFLIX_SESSION', 'session.mp4'))  # the whole session film, as it is at SESSION_FILE (system/content/films.js)
 RUBEN, GOPRO, TOBII = 'Ruben zet bril op.mp4', 'GoPro aangezet op opvangkamer geknipt.mp4', 'opzetten tobii bril.mp4'
 DARK = 'eq=gamma=1.65:contrast=1.1:saturation=1.2'  # what the glasses filmed, in a dim room
 
@@ -32,6 +33,8 @@ CUTS = {
         'film': OWNER / '11-desk-pointing-at-clips.mp4', 'parts': [(0, 3.04)], 'size': '896:504', 'fps': 25},
     'broll/plans': {  # writes the next session on the board
         'film': OWNER / '05-whiteboard-sessie-20.mp4', 'parts': [(0.2, 4.2)], 'crop': '1200:860:380:20', 'size': '720:516', 'fps': 25},
+    'broll/agreed': {  # at the same board: turns round, smiles, and a thumb up. Out of the session film itself, which dissolves half a second after the thumb: so the last picture stays (`holds`) while it goes
+        'film': SESSION, 'parts': [(106.6, 109.4)], 'holds': 1.16, 'crop': '800:573:268:0', 'size': '720:516', 'fps': 25, 'still': 2.7},
     'broll/watch': {  # in a row at the table, and all of them look at the same screen
         'film': OWNER / '16-debrief-opening.mp4', 'parts': [(11.4, 15.6)], 'size': '896:504', 'fps': 25},
     'broll/setup': {  # lets go of the camera, steps back, looks whether it sees him, and goes to the others
@@ -60,7 +63,7 @@ def make(name):
     c = CUTS[name]
     steps = ','.join(filter(None, [f"crop={c['crop']}" if 'crop' in c else None, f"scale={c['size']}:flags=lanczos,setsar=1", c.get('look')]))
     graph = ';'.join(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,fps={c['fps']},{steps}[p{i}]" for i, (a, b) in enumerate(c['parts']))
-    graph += ';' + ''.join(f'[p{i}]' for i in range(len(c['parts']))) + f"concat=n={len(c['parts'])}:v=1:a=0,{OUT}[v]"
+    graph += ';' + ''.join(f'[p{i}]' for i in range(len(c['parts']))) + f"concat=n={len(c['parts'])}:v=1:a=0,{OUT}" + (f",tpad=stop_mode=clone:stop_duration={c['holds']}" if 'holds' in c else '') + '[v]'
     to = SITE / ('public/travelling' if name.startswith('clips/') else 'public/videos') / name
     to.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', FROM / c['film'], '-filter_complex', graph, '-map', '[v]', '-an', '-map_metadata', '-1',

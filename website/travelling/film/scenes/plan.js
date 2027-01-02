@@ -121,6 +121,7 @@ const highs = poses([[12.36, { h: LOW }], [12.76, { h: 0.8 }, falls], [LEAVES, {
 /** When it passes whose row: from the lowest up. */
 const PASSES = [13.3, 13.12, 12.96, 12.74, IN + 0.05];
 const DONE = 17.4;
+const AGREED = 11.55; // its thumb goes up 2.5 seconds on, when the last of them has nodded (PASSES, 14.12)
 const SHUT = 4.31; // turned to the screen
 const [CAL, FLAT_ON] = [2.2, 2.75]; // to the calendar: so that we see something of them; and straight
 const acts = poses([
@@ -371,7 +372,8 @@ export default function plan({ scene }) {
   board.position.set(BOARD.x, BOARD.y, BOARD.z);
   board.rotation.y = BOARD.turn;
   const photo = broll('plans', { h: 3.2 }); // on the wall beside the calendar: somebody real, who writes the next session on the board
-  group.add(board, session, other, photo);
+  const yes = broll('agreed', { h: 3.2 }); // and there, once the day is found: a thumb up (the owner, 2027-01-02: "That matches the second part of the jira chapter")
+  group.add(board, session, other, photo, yes);
   // Nobody sits there.
   const row = new THREE.Group();
   const white = clay('#ffffff');
@@ -416,8 +418,10 @@ export default function plan({ scene }) {
       const late_ = !again && !left && t < 0.2 && way ? stands(way.s.at(since), since, clock) : null;
       const goes = again ? 1 : 0;
       const now = t - JOURNEY + (again ? DONE : 0);
-      photo.plays(again ? e - AGAIN : now - 2.3, 1 - clamp(out * 4), !!left);
-      photo.position.set((STAGE.phone ? -2.35 : -2.75) + (left ? 0 : away), 3.5, -1.5);
+      // Who comes back finds it done: then only the thumb.
+      photo.plays(again ? -99 : now - 2.3, 1 - clamp(out * 4), !!left);
+      yes.plays(again ? e - AGAIN : now - AGREED, 1 - clamp(out * 4), !!left);
+      for (const o of [photo, yes]) o.position.set((STAGE.phone ? -2.35 : -2.75) + (left ? 0 : away), 3.5, -1.5);
       const rests = now > DONE;
       const life = lives(now - DONE);
       const here = left ? 0 : away;
