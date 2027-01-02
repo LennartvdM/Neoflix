@@ -8,9 +8,10 @@
  * They were laid over the picture then, with a pace of their own, first before the wall and then behind it ("It should still be behind the wall panels", "And larger").
  * And then: "The text should be lower and be part of the scene. It breaks perspective otherwise on transitions. We rely on the scroll to let people read it".
  *
- * So they stand on the floor, right behind the wall (`Z`), at every place its own: one sees them in the opening there, and in the window of the office before the city,
+ * So they stand just over the floor (on it, its far end cut off what the round letters have under the line), right behind the wall (`Z`), at every place its own: one sees them in the opening there, and in the window of the office before the city,
  * and they come and go with the building. Once one is there the word goes by, slowly (`PACE`), and on the way it stands still. By the film's own clock: whoever stops the film stops them.
  * In a room where more than one step happens the one goes before the other comes.
+ * On the way into the corridor there are none ("it's distracting and people don't get time to read it anyway"): the one there was goes as soon as one sets off (`NONE`).
  *
  *   const giants = makeGiants(renderer)     giants.group: into the scene
  *   giants.draw(places, scene, t, much)     places: [{ name, x }] as the building has them now (building.js, `places`); scene: who is on
@@ -30,6 +31,9 @@ const STARTS = -4.6; // where its first letter is when one comes in: just inside
 const HALF = 7.5; // as far as it goes behind the wall, to either side
 const MUCH = 0.7; // of white. (A pale blue was tried too: gone before the city in the window.)
 const COMES = 1; // seconds
+const GOES = 0.35; // and as long to be gone for the corridor
+const NONE = new Set(['rounds']);
+const OVER = 0.2; // how far over the floor they stand
 const at = (id) => STORY.findIndex((s) => s.id === id);
 const STEPS = PHASES.map(({ name, from, to }) => ({ name, on: new Set(SCENES.story.slice(at(from), at(to) + 1)) }));
 const PX = 360; // a letter on its sheet
@@ -78,7 +82,7 @@ export function makeGiants(renderer) {
         }`,
     });
     const mesh = new THREE.Mesh(sheet, stuff);
-    mesh.position.z = Z;
+    mesh.position.set(0, OVER, Z);
     mesh.visible = false;
     mesh.renderOrder = -70;
     mesh.layers.set(1); // (only the camera of the film itself sees it: in a recording made in this room there are no letters)
@@ -101,7 +105,8 @@ export function makeGiants(renderer) {
       last = t;
       signs.forEach((o) => { if (o.place && !places.some((p) => p.name === o.place)) Object.assign(o, { place: null, word: null, k: 0 }); });
       const room = roomOf(scene);
-      const now = words.find((w) => w.on.has(scene)) ?? null;
+      const none = NONE.has(scene);
+      const now = none ? null : words.find((w) => w.on.has(scene)) ?? null;
       if (now && !signs.some((o) => o.place === room)) Object.assign(signs.find((o) => !o.place) ?? signs[0], { place: room, word: null, k: 0 });
       signs.forEach((o) => {
         const i = places.findIndex((p) => p.name === o.place);
@@ -109,9 +114,9 @@ export function makeGiants(renderer) {
         if (i < 0) return;
         const { x } = places[i];
         // (What one leaves stays as it was, for as long as it is in sight.)
-        const word = o.place === room ? now : o.word;
+        const word = none ? null : o.place === room ? now : o.word;
         // Before it is in the window it is simply there.
-        const step = jumps || Math.abs(x) > 14 ? 1 : dt / COMES;
+        const step = jumps || Math.abs(x) > 14 ? 1 : dt / (none ? GOES : COMES);
         if (word !== o.word) o.k = clamp(o.k - step);
         if (word !== o.word && !o.k) Object.assign(o, { word, gone: 0 });
         if (word === o.word) o.k = clamp(o.k + step);

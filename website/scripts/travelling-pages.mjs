@@ -181,7 +181,7 @@ const inWindow = async (name, viewport, phone) => {
   await page.waitForSelector('.trv-pg__leaf:not(.goes) #trv-lookup', { timeout: 20000 }).catch(() => fault('a page', 'the logo does not open the contents'));
   await page.waitForTimeout(900);
   await page.click('.trv-pg__home', { timeout: 20000 }).catch(() => fault('the contents', 'the logo cannot be pressed'));
-  await page.waitForFunction(() => !document.querySelector('.trv-pg') && document.querySelector('.trv-wayin.shown .trv-wayin__what:not(.gone)'), null, { timeout: 20000 }).catch(() => fault('the contents', 'the logo does not lead to the start of the story'));
+  await page.waitForFunction(() => !document.querySelector('.trv-pg') && document.querySelector('.trv-wayin.shown') && !/[?&](at|q)=/.test(window.location.search), null, { timeout: 20000 }).catch(() => fault('the contents', 'the logo does not lead to the start of the story'));
   await page.waitForTimeout(700);
   const off = await page.evaluate(() => [...document.querySelectorAll('.trv-wayin .trv-logo__ring')].map((el) => Math.abs(parseFloat(el.style.rotate))));
   if (off.length !== 2 || off.some((x) => !(x < 4))) fault('the contents', `the logo's rings stay apart: ${off}`);

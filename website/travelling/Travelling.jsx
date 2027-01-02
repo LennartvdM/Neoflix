@@ -9,7 +9,7 @@ import WordsIn, { beatsAt, saidAt } from './Words.jsx';
 import Leads from './Leads.jsx';
 import { arrange, besidePage } from './captions.js';
 import { BACK } from './into.js';
-import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, WHAT, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
+import { QUESTIONS, UNITS, TOOLBOX_TREE, STORY, SOURCES, CHAPTER, aloneOf, answerOf } from './places.js';
 import { leaveWalk, leftWalk, endWalk } from './walk.js';
 import { useBacks } from './backs.js';
 import Peeks from './peek/door.jsx';
@@ -1990,8 +1990,6 @@ function Story({ look }) {
               <button type="button" className="trv-wayin__brand" onClick={() => read(CONTENTS_PAGE, null, true)} {...CONTENTS}>
                 <Logo />
               </button>
-              {/* What this is and where it comes from, for who has never heard of it: at the first place only (EXPLORATION.md, 461). */}
-              <p className={`trv-wayin__what${s === 0 ? '' : ' gone'}`} aria-hidden={s === 0 ? undefined : true}>{WHAT.map((line) => <span key={line}>{line} </span>)}</p>
               {noFilm ? null : <Moves />}
               {s === FORK || STAGE.phone ? null : <button type="button" className="trv-wayin__skip" onClick={() => toStory(FORK)}>
                 {closing ? 'Back to the questions' : 'Skip to the questions'}

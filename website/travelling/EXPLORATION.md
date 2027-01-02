@@ -5719,3 +5719,9 @@ card's wall; here it goes in under the card.
 
 **Kept**, with the three people. The route, the panel and the matrix
 don't show this station: they are about the questions.
+
+### 512. Nothing under the logo (2027-01-02)
+
+"remove the caption text. Just let the logo be". The three lines under the name at the first place (461) are gone, in every window. "Record, reflect, refine" is still the title of the contents and stands behind the story (`film/giants.js`).
+
+Also: the giant words stood on the floor, whose far end cut off the foot of the round letters; they stand just over it now. And on the way into the corridor there are none ("it's distracting and people don't get time to read it anyway"). The frame the browser drew round the logo after a visit to the contents is only there for who comes to it with the Tab key.

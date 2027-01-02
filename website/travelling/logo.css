@@ -5,3 +5,5 @@
 .trv-logo__ring { left: calc(var(--high) * -0.15); top: -15%; width: calc(var(--high) * 1.296); height: calc(var(--high) * 1.296); fill: #48c1c4; } /* (its own colour) */
 .trv-logo__ring.outer { top: -14.6%; }
 .trv-logo__word { right: 0; bottom: 0; height: 50%; width: calc(var(--high) * 2.258); fill: var(--brand); }
+/* A frame only for who came to it with the Tab key (Logo.jsx). */
+:is(.trv-wayin__brand, .trv-console__brand button):focus-visible:not([data-tabbed]) { outline: none !important; }
