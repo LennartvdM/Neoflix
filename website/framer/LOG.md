@@ -215,3 +215,17 @@ at its edges: there the words lie on the page (`engine/figure.jsx`, `.nfx-tells`
 `send.mjs` says so before anything goes up.
 **A card can hang inside the page's own scroller** (the one of the film does). A scrollytell in it took itself for one on the page, laid itself out and stood on a pale sheet. In a peek it stands still now, wherever that hangs (`Walk.jsx`, `pageOf`; `along.jsx`).
 Seen on neoflix.care: the film from film.neoflix.care in place, a button with its card, the press that goes to the section, the FAQ's line, four widths, no errors; `live.mjs` good. On Framer's own pages a link to the film still opens it at Vimeo: there is no player there. Not seen: Safari, an iPhone, a real phone.
+
+## 21 · A page for every source, our own film everywhere, and a check of every link (2027-01-02)
+
+**The owner:** "Let's publish this, then check the published site for broken links, old links, or links that still link to either the old site or vimeo or other detritus". Two releases: `33cac5204`, and after the check `382ce1714`.
+
+**Went up:** seven new pages (the six papers and the advice from Leiden; 30 in the CMS, 197 parts), four papers as PDF, the clip with the thumbs-up, and all that the preview had since 1 January. The contents in Framer says "Record, reflect, refine" with its three steps and has a fourth list, "Where it comes from".
+The custom code "Old addresses" is the new one (`moved.mjs`): an old address goes to its page here. **Held back:** the new wording of the chapter about a mistake (`held.patch`, README).
+**A link to the film** is our own page now, `/?read=a-session&film=<second>`, also on Framer's own pages.
+**A part whose drawing says it all** hid its opening line (`gist`) with its text; the drawing's component says that line now.
+
+**Found by the check** (`links.mjs`, new; run it after every release): no link to the site from before, GitBook or Vimeo. But on the full pages 153 links to a part, and those to the sheets, only worked with a click: opened in a new tab they came to a page without that part, or to none at all. They have the address of the full page now
+(`linkTo`, `sheetAddress` in `travelling/site.js`). The units' sheets and two notes in the panel still named the old toolbox; gone, and `own-parts.mjs` knows the words.
+**Can't be done here:** an old address that ends in `.pdf` gets Framer's bare "Not found", before any code of ours. And `docs.neoflix.care` is still the old GitBook: nothing here leads to it, but it's on the same domain (DNS, the owner's).
+**Small, for next time:** in a narrow table on a plain page "Confidentiality" breaks in the middle (1185 wide, "The review of the literature").

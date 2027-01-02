@@ -41,6 +41,7 @@ if (codeAt) {
   writeFileSync(resolve(out, 'send/programs.json'), JSON.stringify({
     code: readFileSync(resolve(out, '../in-framer.js'), 'utf8').replace("'__URL__'", JSON.stringify(codeAt)),
     cms: program('cms').replace("fetch('__URL__')", `fetch(${JSON.stringify(contentAt)})`),
+    moved: readFileSync(resolve(out, '../moved.html'), 'utf8'), // (no program: the text of the custom code "Old addresses")
     sheet: program('sheet').replace('= __LOOK__', () => `= { LOOK: ${given('LOOK')}, GROUPS: ${given('GROUPS')}, SPECIMENS: ${given('SPECIMENS')} }`),
   }));
 }

@@ -8,12 +8,15 @@ node framer/build.mjs                    # everything Framer needs → framer/ou
 node framer/stand-in.mjs                 # Framer's part played by us: server render, then the browser
 node framer/look.mjs <folder> '/@9000'   # pictures of that, and what goes wrong or is fetched
 node framer/live.mjs                       # after a release, on neoflix.care itself: does the opening play (the stand-in has all files at one address, the site doesn't)
+node framer/links.mjs                      # after a release: every link on neoflix.care leads somewhere, and nothing to the site from before, GitBook or Vimeo (a minute)
 npm i --no-save framer-api@5.2.1
 node framer/push.mjs --dry               # the whole way, nobody at the other end
 FRAMER_PROJECT=… FRAMER_API_KEY=… node framer/push.mjs   # into the project. Never publishes.
 ```
 
 A newer version of the site drops in by running `build` and `push` again; without a key: `build`, `stand-in` to look, `send`, upload `code.json` and `content.json`, `send` again with their addresses, upload `programs.json`, and run its three programs (`code`, `cms`, `sheet`: the end of `send.mjs` says how), publish. What `send` names as "by themselves" goes up first, and into `on-framer.json`. Nothing of the site is copied or forked; the few swaps are listed at the top of `build.mjs`.
+
+**What the owner has on hold** stays as it is live: `held.patch` puts that wording back in the source while `build.mjs` runs, which stops without it. From the root of the repository: `git apply website/framer/held.patch`, build, and `git apply -R website/framer/held.patch` before anything is committed. Now: the new wording of "What if it captured a mistake?". Once the owner says it may go live, take the patch away. `build.mjs` also stops on an address of the site from before, GitBook or Vimeo anywhere in what it made.
 
 ## What is native, what is code (to say so in the entry)
 

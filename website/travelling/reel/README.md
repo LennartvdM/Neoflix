@@ -5,7 +5,7 @@ means we can't encapsulate [it] in a piece of software that integrates into the 
 movie, build a player that's fit for this site, cut segment it, chapterise it".
 
 The film is at `SESSION_FILE` in `system/content/films.js` since 2027-01-01. With null there nothing of this shows, and every way to a moment is a link
-to Vimeo, as before.
+to the page with the film. Nothing here leads to Vimeo any more (the owner, 2027-01-02): a new tab gets `filmAt(second)`, the page about a session, ready to play from there.
 
 | File | What |
 | --- | --- |

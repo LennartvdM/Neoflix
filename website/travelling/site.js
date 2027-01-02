@@ -99,12 +99,16 @@ export function toStory(url) {
   if (PAGES.test(url.pathname)) url.pathname = '/travelling';
 }
 export const pageAddress = (slug) => (slug === CONTENTS_PAGE ? '/questions' : `/questions/${slug}`);
+/** What a link has in it. A click stays in the story; a link that is opened in a new tab, or sent to somebody, has to arrive at the same page and part. (In Framer the whole page is at ?read=: build.mjs.) */
+export const linkTo = (slug) => pageAddress(slug);
+export const sheetAddress = (slug, sheet) => `${linkTo(slug)}#sheet-${sheet}`;
+export const BOARD = '/travelling/?look'; // (the pattern sheet, Board.jsx)
 /**
  * A part of a page has an address of its own, to send to somebody: /questions/being-recorded#does-it-get-in-the-way. It is made from its name (more.js), so a new part has one by itself;
  * a sheet's is #sheet-<its name>. `sameAddress`: a name, or what somebody made of it, against a name.
  */
 const plain = (name) => name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-export const partAddress = (slug, part) => `${pageAddress(slug)}${part ? `#${plain(part)}` : ''}`;
+export const partAddress = (slug, part) => `${linkTo(slug)}${part ? `#${plain(part)}` : ''}`;
 export const sameAddress = (a, b) => plain(a) === plain(b);
 /** The part an address is of, as a page is opened at one (Page.jsx, `anchor`); null: its top. */
 export function partAt({ hash = '' } = {}) {

@@ -77,7 +77,7 @@ export default function WhatChanged() {
               <p className="wd-big">“For me the key takeaway is the catheter bend. I’ll definitely do that next time, you saw how much easier it made things.”</p>
             </blockquote>
             <Part id="film" />
-            <p className="wd-from"><a href="https://player.vimeo.com/video/1031329353?h=055dbf5101&amp;dnt=1#t=325s" target="_blank" rel="noopener">The session film, from 5:25</a>. The line is its own subtitle.</p>
+            <p className="wd-from"><a href="/questions/a-session?film=325" target="_blank" rel="noopener">The session film, from 5:25</a>. The line is its own subtitle.</p>
           </section>
 
           <section className="wd-say s12 wd-units">

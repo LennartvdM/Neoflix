@@ -6,7 +6,7 @@ import { useSyncExternalStore } from 'react';
 import { SESSION_FILE } from '../../system/content/films.js';
 import { SUBTITLES } from './subtitles.js';
 
-/** Where the film is, or null: then a quote is a link to Vimeo. (`NEOFLIX_FILM`: the preview has a copy of its own, and a check a film that says what second it is.) */
+/** Where the film is, or null: then a quote is only a quote. (`NEOFLIX_FILM`: the preview has a copy of its own, and a check a film that says what second it is.) */
 export const FILE = (globalThis.NEOFLIX_FILM ?? SESSION_FILE) || null;
 
 const STAYS = 7000; // ms it waits when a quote is over, for who wants to hear more; then it goes, and the cartoon is back
@@ -57,7 +57,7 @@ export function stands(host, el) {
 /** The film into the frame it is for. (Taken out and put back in one go it plays on.) */
 export const puts = (el) => { if (is.on && film.parentNode !== el) { const plays = !film.paused; el.prepend(film); if (plays && film.paused) starts(); } };
 
-/** Play from second `at`; `from`: [left, top, right, bottom] in the window of what was pressed (over the story it grows out of that); `to`: where the quote is over (none: it goes on). Says whether it can: if not, whoever asked is a link to Vimeo. */
+/** Play from second `at`; `from`: [left, top, right, bottom] in the window of what was pressed (over the story it grows out of that); `to`: where the quote is over (none: it goes on). Says whether it can: if not, whoever asked is a link to the page with the film. */
 export function press(at, { to = null, host = 'side', poster, from = null } = {}) {
   if (!FILE || !frames.size) return false;
   clearTimeout(leaves); looked = false;

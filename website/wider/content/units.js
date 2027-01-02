@@ -47,7 +47,7 @@ export const UNIT_SHEETS = {
       ] },
       { name: 'To ask them something', lines: ['neoflix@lumc.nl, or r.witlox@lumc.nl'] },
     ],
-    note: 'This is the unit’s own account, written for the old Neoflix toolbox, in our words. It doesn’t say when it was written, and we haven’t checked whether the addresses still hold.',
+    note: 'This is the unit’s own account, written for Neoflix, in our words. It doesn’t say when it was written, and we haven’t checked whether the addresses still hold.',
     from: [`${F}nicu-in-leiden-the-netherlands`],
   },
   vienna: {
@@ -80,7 +80,7 @@ export const UNIT_SHEETS = {
       ] },
       { name: 'To ask them something', lines: ['michael.b.wagner@meduniwien.ac.at'] },
     ],
-    note: 'This is the unit’s own account, written for the old Neoflix toolbox, in our words. It doesn’t say when it was written, and we haven’t checked whether the address still holds. For the sessions with Leiden, consent was obtained before recording, according to the paper about those. So it’s worth asking them how it is now.',
+    note: 'This is the unit’s own account, written for Neoflix, in our words. It doesn’t say when it was written, and we haven’t checked whether the address still holds. For the sessions with Leiden, consent was obtained before recording, according to the paper about those. So it’s worth asking them how it is now.',
     from: [`${F}nicu-in-vienna-austria`],
   },
   philadelphia: {
@@ -122,7 +122,7 @@ export const UNIT_SHEETS = {
       ] },
       { name: 'To ask them something', lines: ['herrickh@chop.edu'] },
     ],
-    note: 'This is their own account, written for the old Neoflix toolbox, in our words. It doesn’t say when it was written, and we haven’t checked whether the address still holds.',
+    note: 'This is their own account, written for Neoflix, in our words. It doesn’t say when it was written, and we haven’t checked whether the address still holds.',
     from: [`${F}nicu-in-philadelphia-pennsylvania-usa`],
   },
   melbourne: {
@@ -164,7 +164,7 @@ export const UNIT_SHEETS = {
       ] },
       { name: 'To ask them something', lines: ['doug.blank@monash.edu'] },
     ],
-    note: 'This is the unit’s own account, written for the old Neoflix toolbox, in our words. Its numbers go up to January 2024, and we haven’t checked whether the address still holds.',
+    note: 'This is the unit’s own account, written for Neoflix, in our words. Its numbers go up to January 2024, and we haven’t checked whether the address still holds.',
     from: [`${F}nicu-in-melbourne-australia`],
   },
 };
